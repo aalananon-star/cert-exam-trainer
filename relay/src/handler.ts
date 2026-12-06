@@ -150,8 +150,10 @@ async function handleAllowed(
     return json(502, { error: 'GitHub could not be reached' }, origin);
   }
   if (gh.status !== 201) {
-    // Shows in the Worker logs, so an expired token is easy to spot. The status only, never the token.
-    console.error('GitHub refused the issue', gh.status);
+    // Shows in the Worker logs, so an expired token is easy to spot. The status and GitHub's own short message
+    // (which says why, e.g. a missing permission), never the token.
+    const why = await gh.json().then((b) => String((b as { message?: unknown })?.message ?? '').slice(0, 200)).catch(() => '');
+    console.error('GitHub refused the issue', gh.status, why);
     return json(502, { error: `GitHub refused the issue (${gh.status})` }, origin);
   }
 

@@ -200,7 +200,7 @@ describe('relay handle', () => {
   it('logs the GitHub status for the owner, never the token', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     await handle(post(report()), env(), stubFetch({ github: [401] }).fn, () => DAY_START);
-    expect(log).toHaveBeenCalledWith('GitHub refused the issue', 401);
+    expect(log).toHaveBeenCalledWith('GitHub refused the issue', 401, expect.any(String));
     expect(JSON.stringify(log.mock.calls)).not.toContain(TOKEN);
     log.mockRestore();
   });

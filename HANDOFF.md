@@ -1,4 +1,20 @@
-# NEXT: CySA+ lessons, domain 2 (written 2026-11-11, after domain 1 lessons deployed). START HERE
+# NEXT (2026-12-06): new repo home; CySA+ domain 2 lessons live. START HERE
+
+**Repo moved.** The old GitHub repo is gone. This repo restarted with a clean history at
+<https://github.com/aalananon-star/cert-exam-trainer> (`main`, `Security`, `gh-pages`); the app's addresses (site, hashes
+URL, relay repo and allowed origin, harvester User-Agent) point there. Site: <https://aalananon-star.github.io/cert-exam-trainer/>.
+The old history (to 2026-11-11) is archived on the private GitLab copy; do not push the new history there.
+Git uses the `aalananon-star` gh login for this repo only (`credential.https://github.com.username`).
+
+**Deployed 2026-12-06:** CySA+ domain 2 lessons (16, objectives 2.1 to 2.4), release da14a4051c77 on `Security`.
+Next: CySA+ lessons domain 3 (3.1 to 3.3), then 4 (4.1, 4.2), by the method below.
+
+**Report relay:** Worker redeployed 2026-12-06 for the new repo; labels `content` and `from-app` made.
+`GITHUB_TOKEN` is a fine-grained token (aalananon-star, this repo only, Issues read and write) that **expires
+2027-12-01**: before then make a new one and run `npx wrangler secret put GITHUB_TOKEN` in `relay/` (no redeploy).
+Check the Turnstile widget lists `aalananon-star.github.io` as a hostname, then send one test report from the app.
+
+# (history) CySA+ lessons, domain 2 (written 2026-11-11, after domain 1 lessons deployed)
 
 Next session model: **Sonnet**. `gh issue list` first (only #19 open; its parts 1 to 3 are already live, only per-question diagrams remain and questions have no diagram field).
 Done: lessons are now per exam (`area` is the domain id; `areaTitle(meta, area)` in `src/domain/lesson.ts`; loader globs `src/banks/*/lessons/*.json`). CySA+ domain 1 = 24 lessons (4 per objective 1.1 to 1.6) in `src/banks/cysa/lessons/1.1.json` to `1.6.json`, reviewed (Sonnet subject + Haiku copy, fixers applied), full `npm run check` green, deployed (release cd0884483932). Method: `docs/content-drafting.md` section "Lessons"; tests in `src/banks/cysa/bank.test.ts`.
