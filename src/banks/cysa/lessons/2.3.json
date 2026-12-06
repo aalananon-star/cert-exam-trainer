@@ -1,0 +1,263 @@
+[
+  {
+    "id": "cs2-3-cvss-vs-epss",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Severity and likelihood: CVSS and EPSS",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "meaning": [
+      "A vulnerability score is a number that helps rank findings. The Common Vulnerability Scoring System (CVSS) rates how bad a flaw is technically. The Exploit Prediction Scoring System (EPSS) estimates how likely it is that someone will attack the flaw. They answer two different questions.",
+      "An analyst cares because a scanner can return thousands of findings and the team can fix only some of them this week. Reading each score for what it really says keeps urgent work from being buried under high numbers that attackers ignore."
+    ],
+    "rule": [
+      "CVSS version 3.1 has three metric groups (base, temporal, environmental). Version 4.0 renames temporal to threat and adds a fourth, supplemental, which gives extra context without changing the score. The base group describes the flaw itself: how it is reached (attack vector), how hard it is (attack complexity), whether an account or a user action is needed, and the effect on confidentiality (who can read the data), integrity (whether it can be changed) and availability (whether the service keeps running). A flaw that only lets an attacker read records has a confidentiality impact and none on the other two. The base group does not change over time or between organizations.",
+      "The temporal group (threat in version 4.0) changes as the world changes, for example when exploit code appears or a fix is released. The environmental group lets an organization adjust the score for its own setting, such as a firewall that blocks the service or a low need for confidentiality on that asset.",
+      "A base score from 0.0 to 10.0 maps to bands: None for 0.0, Low for 0.1 to 3.9, Medium for 4.0 to 6.9, High for 7.0 to 8.9 and Critical for 9.0 to 10.0.",
+      "A vector such as network, low complexity, no privileges and no user interaction means the flaw is easy to reach and easy to use. That says something about exploitability, but it still says nothing about whether anyone is attacking it.",
+      "EPSS gives a probability from 0 to 1 that the flaw will be exploited in real attacks in the next 30 days. It is refreshed as new threat data arrives. A value of 0.92 means a very likely target. A value of 0.01 means attacks are unlikely, not impossible.",
+      "Use both: CVSS for how much damage the flaw could do, EPSS for how soon trouble is likely."
+    ],
+    "example": {
+      "intro": "A weekly report for app-07.example.internal lists two open findings. The analyst must decide what the numbers say before choosing an order.",
+      "table": {
+        "caption": "Two findings from one report",
+        "head": [
+          "Finding",
+          "CVSS base",
+          "Band",
+          "EPSS"
+        ],
+        "rows": [
+          [
+            "Library flaw in a build tool",
+            "9.1",
+            "Critical",
+            "0.01"
+          ],
+          [
+            "Web framework flaw",
+            "6.5",
+            "Medium",
+            "0.84"
+          ]
+        ]
+      },
+      "steps": [
+        "The first finding has the higher base score, so if it were abused the technical damage would be larger. Its band is Critical.",
+        "The second finding has a much higher EPSS value, so attackers are far more likely to use it in the next 30 days.",
+        "The two scores point in different directions, so neither one alone gives the order. Nothing in the table shows where each flaw sits or how valuable the host is.",
+        "Next step: check whether either flaw is in the known exploited vulnerabilities (KEV) catalog, a list of flaws attackers are known to use, see how exposed each host is, and adjust with the environmental group before ranking."
+      ]
+    },
+    "trap": {
+      "wrong": "The Critical finding with a 9.1 must be fixed before the Medium one with a 6.5.",
+      "why": "A base score rates severity if the flaw is abused. It does not say whether anyone will abuse it. EPSS covers likelihood, and the organization's own setting covers context. Weigh the base score, the EPSS value and the asset context before you rank."
+    },
+    "checkIds": [
+      "cs4-2-3-mcq-001",
+      "cs4-2-3-mcq-002",
+      "cs4-2-3-mcq-021",
+      "cs4-2-3-mcq-022",
+      "cs4-2-3-mcq-024"
+    ]
+  },
+  {
+    "id": "cs2-3-exploited-and-exposed-first",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Ranking by exploitation, exposure and asset value",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "meaning": [
+      "Prioritizing means putting findings in the order the team will fix them. Good order combines three kinds of evidence: is the flaw being attacked now, can an attacker reach the asset, and what would the business lose if the asset fell.",
+      "An analyst cares because the same flaw on two hosts can deserve very different urgency. A ranking that ignores context sends effort to the wrong place."
+    ],
+    "rule": [
+      "A known exploited vulnerabilities (KEV) catalog lists flaws that attackers have already used in real intrusions. A scanner finding that matches an entry moves up, whatever its base score. A threat report of active scanning for a flaw has the same effect.",
+      "Exposure is how reachable the asset is. An internet-facing server can be reached by anyone, so it ranks above an internal-only server with the same flaw. An asset in a network with no outside link and few authorized users is less reachable.",
+      "Asset value is what the business loses if the asset is compromised. A server that processes customer payments or holds regulated data outranks a development sandbox that has the same flaw and the same score.",
+      "Exposure can only be judged for assets you know about. Continuous external asset discovery, also called attack surface management, regularly finds assets and services visible from outside, such as a forgotten test web application. Find the owner first, then remove the asset if it is unused or rank it like any other finding.",
+      "A common order is: known exploited first, then likelihood (the Exploit Prediction Scoring System, EPSS, estimate), then exposure and asset value, with the CVSS base score breaking ties. Follow the team's own written policy when it has one.",
+      "Lower rank is not the same as ignored. Isolated or low-value findings stay on the list with a later due date, since networks change."
+    ],
+    "example": {
+      "intro": "Two servers share the same missing patch for one flaw, with the same base score. An analyst adds context from the asset inventory and a threat report.",
+      "table": {
+        "caption": "Same flaw, two hosts",
+        "head": [
+          "Host",
+          "Exposure",
+          "Data held",
+          "Threat report"
+        ],
+        "rows": [
+          [
+            "web-02.example.internal",
+            "Reachable from the internet",
+            "Customer orders",
+            "Active scanning for this flaw"
+          ],
+          [
+            "lab-05.example.internal",
+            "Lab network only",
+            "Test data",
+            "Active scanning for this flaw"
+          ]
+        ]
+      },
+      "steps": [
+        "The flaw and its score are identical, so the score cannot separate the hosts.",
+        "The threat report applies to the flaw, so both hosts are covered by active exploitation.",
+        "Only web-02.example.internal can be reached from outside and it holds customer data, so it carries more risk.",
+        "The analyst ranks web-02.example.internal first and keeps lab-05.example.internal on the list with a later due date."
+      ]
+    },
+    "trap": {
+      "wrong": "The lab host is not reachable from the internet, so its finding can be dropped from the list.",
+      "why": "Isolation lowers reachability, so the finding can rank lower. It does not remove the flaw. Someone who gets onto the lab network could still use it, so it stays tracked and gets fixed in its turn."
+    },
+    "checkIds": [
+      "cs4-2-3-mcq-004",
+      "cs4-2-3-mcq-005",
+      "cs4-2-3-mcq-009",
+      "cs4-2-3-mcq-011",
+      "cs4-2-3-mcq-027"
+    ]
+  },
+  {
+    "id": "cs2-3-confirm-the-finding",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Confirming a finding before you rank it",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "meaning": [
+      "A scanner reports what it believes, not what is true. A true positive is a flaw that is reported and really present. A false positive is a flaw that is reported but not present. A false negative is a real flaw the scan did not report.",
+      "An analyst cares because ranking and patching a false positive wastes a maintenance window, while trusting a false negative leaves a real hole open. Confirmation comes before ranking."
+    ],
+    "rule": [
+      "Scanners often guess from a version banner (the version string a service reports about itself). Vendors sometimes backport a fix, which means they patch an older version without changing its number, so an old-looking banner can hide a fixed build. Compare the installed package and its changelog with the vendor advisory (the vendor's published security notice listing the flaw and the affected builds).",
+      "A credentialed scan logs in to the host and reads packages and settings. It sees far more than a scan from outside and gives fewer false results.",
+      "Where policy allows, an authorized and safe check of the behavior can confirm the flaw, for example a harmless request that shows the unsafe response. Never run a destructive test just to confirm.",
+      "A clean scan is not proof of a clean host. A test that finds a weakness the scan missed, such as a default password, shows a false negative and means the scan coverage needs work.",
+      "Record the outcome. A false positive is marked with the evidence so it does not return next week as a new finding."
+    ],
+    "example": {
+      "intro": "An external scan of files-01.example.internal reports a flaw in a remote access service. The analyst needs to know whether it is real before assigning work.",
+      "table": {
+        "caption": "Evidence for one finding",
+        "head": [
+          "Source",
+          "What it shows"
+        ],
+        "rows": [
+          [
+            "External scan",
+            "Flaw reported, from the service banner"
+          ],
+          [
+            "Credentialed scan",
+            "Flaw reported, installed package is an affected build"
+          ],
+          [
+            "Vendor advisory",
+            "Affected builds are the same ones the host runs"
+          ],
+          [
+            "Service log",
+            "Service started before the update was installed"
+          ]
+        ]
+      },
+      "steps": [
+        "The external scan alone rests on a banner, so it is only a lead.",
+        "The credentialed scan reads the real package, and it matches the advisory's affected builds. That is independent evidence from the host itself.",
+        "Together they support a true positive: the flaw is present, so it can be ranked.",
+        "The service log shows when the service started, which matters later when the fix is verified, but it does not change the finding."
+      ]
+    },
+    "trap": {
+      "wrong": "If a scan says a host is clean, the host has no flaws.",
+      "why": "A scan only finds what it can see and recognize. A scan without credentials, or one with old checks, can miss real flaws. A manual test, a credentialed scan or an advisory review can reveal a false negative, so treat a clean result as limited evidence."
+    },
+    "checkIds": [
+      "cs4-2-3-mcq-007",
+      "cs4-2-3-mcq-008",
+      "cs4-2-3-mcq-031"
+    ]
+  },
+  {
+    "id": "cs2-3-fix-test-verify",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Mitigating: patch, compensate and verify",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "meaning": [
+      "Mitigation means reducing the risk of a confirmed finding. The best way is to patch, which removes the flaw. When a patch is not possible yet, a compensating control (a different safeguard that lowers the risk) buys time. Either way the work is not done until it is checked.",
+      "An analyst cares because a rushed patch can break production, an unmanaged exception can last for years, and an unchecked fix can leave the flaw in place while the ticket says closed."
+    ],
+    "rule": [
+      "Test a patch before wide release. Roll it out in rings (a ring is one stage of the rollout, such as the pilot or a wave): a pilot group of representative systems first, then larger groups. Keep a rollback point (a way to undo the change) for each step.",
+      "When no fix exists or the system cannot be changed, apply a compensating control and track for the vendor fix. Examples are putting the system on its own virtual local area network (VLAN) behind an allow-list firewall rule, or turning off the vulnerable feature. This is the right choice for firmware that cannot be updated.",
+      "Fix the cause in code and settings too. For injection flaws, use parameterized statements and allow-list input checks, not keyword blocking. For a hard-coded secret such as an API key, move it to a vault, rotate it and load it at run time. Run static analysis in the build pipeline to catch both early. For configuration, drift detection compares live settings with the approved baseline and flags changes, such as a vendor installer switching off a required setting.",
+      "Record an exception with the owner, the reason, the compensating control and an expiry date. The expiry forces a review so the exception does not become permanent.",
+      "Verify with a rescan of the host and confirm the finding is gone. A successful install message is not proof.",
+      "If the finding remains, check whether the fix is really in effect. A service that has run since before the update may still have the old code loaded, so restart it and scan again."
+    ],
+    "example": {
+      "intro": "A vendor patch for a flaw must be applied to 200 servers. The team uses rings and watches each stage.",
+      "table": {
+        "caption": "Rollout record",
+        "head": [
+          "Ring",
+          "Servers",
+          "Outcome",
+          "Rescan"
+        ],
+        "rows": [
+          [
+            "Pilot",
+            "10",
+            "Patch applied, one app error found and rolled back",
+            "Not run"
+          ],
+          [
+            "Pilot, second try",
+            "10",
+            "A vendor-recommended compatibility option was turned on, patch applied, no errors",
+            "Finding gone"
+          ],
+          [
+            "Wave 1 ring",
+            "60",
+            "Patch applied, no errors",
+            "Finding gone"
+          ]
+        ]
+      },
+      "steps": [
+        "The pilot ring did its job: a small group found the app error before it reached 200 servers, and the rollback point restored service.",
+        "After the compatibility option was turned on the second pilot ran clean, and the rescan showed the finding gone, so that evidence supports moving on.",
+        "Wave 1 repeats the check on a larger group. Each ring is confirmed by a rescan, not by the install message.",
+        "The remaining servers follow the same steps, and the ticket closes only when the rescans are clean."
+      ]
+    },
+    "trap": {
+      "wrong": "The patch installed with no errors, so the vulnerability is fixed and the ticket can close.",
+      "why": "Installing and fixing are different things. The service may still run old code, or the wrong package may have been updated. Rescan, and if the finding persists, restart the service and scan again."
+    },
+    "checkIds": [
+      "cs4-2-3-mcq-012",
+      "cs4-2-3-mcq-015",
+      "cs4-2-3-mcq-017",
+      "cs4-2-3-mcq-018",
+      "cs4-2-3-mcq-019"
+    ]
+  }
+]

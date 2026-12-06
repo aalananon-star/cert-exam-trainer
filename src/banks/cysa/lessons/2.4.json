@@ -1,0 +1,195 @@
+[
+  {
+    "id": "cs2-4-control-type-and-function",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Controls: what they are made of and what they do",
+    "objectiveIds": ["2.4"],
+    "meaning": [
+      "A security control is any measure that lowers risk. Every control can be described with two separate labels: its type, which says what the control is made of, and its function, which says when it acts against an attack.",
+      "An analyst cares because a gap list is only useful when it is precise. Saying a site has alerts but cannot stop anything, or can stop things but cannot notice them, points to a different fix in each case."
+    ],
+    "rule": [
+      "Three types. A technical control is enforced by a system, such as encryption or a firewall rule. An administrative control is a policy, a procedure or a practice carried out by people, such as training or background checks. A physical control protects places and equipment, such as locks, bollards (short posts that block vehicles) or a mantrap (a two-door entry).",
+      "Four functions. A preventative control stops an event before it starts. A detective control notices an event and raises an alert or leaves a record. A responsive control acts while an attack is happening to halt or contain it. A corrective control repairs the damage or restores the prior state after the attack has ended.",
+      "Type and function are independent. A technical control can be preventative, detective, responsive or corrective, and the same is true of the other two types. Ask the two questions separately: what is it made of, and when does it act?",
+      "A compensating control is a stand-in. It is used when the normal control cannot be applied, and it must reduce risk about as much as the one it replaces."
+    ],
+    "example": {
+      "intro": "A review of the server room at site-b.example.internal lists five controls. The analyst labels each one with the two questions.",
+      "table": {
+        "caption": "Controls at one site",
+        "head": ["Control", "What it is made of", "When it acts", "Type", "Function"],
+        "rows": [
+          ["Badge reader on the server room door", "A door lock opened by registered badges", "Before anyone enters", "Physical", "Preventative"],
+          ["Rule that sends an alert when an administrator account is created outside the approved change window (the set time when changes may be made)", "A software rule", "After the account exists, to tell the team", "Technical", "Detective"],
+          ["Automatic block of a host that starts scanning other hosts", "A software action", "While the scan is running", "Technical", "Responsive"],
+          ["Restore of a mail server from backup after an outage", "A restore job", "After the outage has ended", "Technical", "Corrective"],
+          ["Weekly review of badge records by the security lead", "A practice carried out by people", "After the visits, to find odd ones", "Administrative", "Detective"]
+        ]
+      },
+      "steps": [
+        "The badge reader is made of a lock and a card system, so it protects a place, which makes it physical. It acts before entry, so it is preventative.",
+        "The new-administrator rule and the weekly badge review share the same function, detective, because both only notice and report. They differ in type, since one is software and one is a people practice.",
+        "The automatic block acts during the scan, which is the responsive function. The restore acts only after the outage is over, which is the corrective function.",
+        "Reading the whole table, the only preventative control is physical, so the site lists no technical preventative control. Adding one, for example requiring approval before an administrator account can be created, would balance the detective rules."
+      ]
+    },
+    "trap": {
+      "wrong": "Anything implemented in software is a preventative control.",
+      "why": "Software only tells you the type, which is technical. The function depends on when the control acts. A rule that raises an alert after the event is technical and detective, and a restore job is technical and corrective."
+    },
+    "checkIds": [
+      "cs4-2-4-mcq-001",
+      "cs4-2-4-mcq-003",
+      "cs4-2-4-mcq-004",
+      "cs4-2-4-mcq-005",
+      "cs4-2-4-mcq-006"
+    ]
+  },
+  {
+    "id": "cs2-4-residual-risk-and-appetite",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Residual risk against risk appetite",
+    "objectiveIds": ["2.4"],
+    "meaning": [
+      "Inherent risk is the rating of a scenario before any safeguards. Residual risk is what is left after the controls in place are counted. Risk appetite is how much risk leadership has said it will tolerate for that kind of risk.",
+      "The decision an analyst supports is a comparison: residual against appetite. It tells the owner whether to accept the risk, or to treat it further."
+    ],
+    "rule": [
+      "A simple rating multiplies likelihood by impact, each on a scale such as 1 to 5. A control usually lowers one factor. A standby provider lowers the likelihood of a long outage, while a backup lowers its impact. Rate each control by the factor it changes.",
+      "Recompute the score with the new factor. Residual score is the new likelihood times the impact. Do not subtract a number from the inherent score by guesswork.",
+      "Compare the residual score with the appetite threshold. A risk exceeds appetite only when the residual score is greater than the threshold. A score equal to the threshold is within appetite.",
+      "If the residual is within appetite, the owner may accept it (knowingly live with it) with a signed, dated decision. If it exceeds appetite, the owner must treat it: mitigate (add controls to lower likelihood or impact), transfer (shift the cost, for example by insurance or a contract), or avoid (stop the activity).",
+      "Transfer moves the cost but not the accountability. The data owner still answers for the data after a contract makes a provider pay for an outage."
+    ],
+    "example": {
+      "intro": "A risk register (the company list of its risks and their scores) extract for a small firm lists three risks. The register rates encryption as lowering likelihood. Impact is unchanged by the controls shown. The company states a threshold for each risk.",
+      "table": {
+        "caption": "Risk register extract",
+        "head": ["Risk", "Likelihood before", "Impact", "Inherent", "Control added", "Likelihood after", "Residual", "Threshold"],
+        "rows": [
+          ["Stolen laptop exposes client files", "4", "4", "16", "Full-disk encryption (the whole drive is encrypted)", "1", "4", "6"],
+          ["Stolen password used to read mail", "5", "4", "20", "Multifactor authentication (MFA)", "3", "12", "8"],
+          ["Provider outage stops order entry", "3", "3", "9", "Standby provider", "2", "6", "6"]
+        ]
+      },
+      "steps": [
+        "Residual is likelihood after times impact. For the laptop, 1 times 4 is 4. For the password risk, 3 times 4 is 12. For the outage, 2 times 3 is 6.",
+        "The laptop residual of 4 is below its threshold of 6, so the owner can accept it with a signed record.",
+        "The outage residual of 6 equals its threshold of 6. It is not greater, so it is within appetite and can be accepted, though the owner may still set a review date.",
+        "The password residual of 12 is greater than 8, so it exceeds appetite even though MFA already cut the score from 20. The owner must treat it further, for example by blocking older mail sign-in methods that skip MFA to lower likelihood again."
+      ]
+    },
+    "trap": {
+      "wrong": "Once controls bring the score down from its inherent value, the risk is handled.",
+      "why": "A lower score only means progress. The risk is handled when the residual score is within appetite, or when the owner has treated it further. The password risk fell from 20 to 12 and still exceeded its threshold of 8."
+    },
+    "checkIds": [
+      "cs4-2-4-mcq-007",
+      "cs4-2-4-mcq-008",
+      "cs4-2-4-mcq-009",
+      "cs4-2-4-mcq-010",
+      "cs4-2-4-mcq-014"
+    ]
+  },
+  {
+    "id": "cs2-4-policy-slo-sla-exceptions",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Policy, targets, agreements and exceptions",
+    "objectiveIds": ["2.4"],
+    "meaning": [
+      "Vulnerability work runs on written rules. A policy says what must be done and why, a time target says how fast, and an exception process says what happens when the rule cannot be met.",
+      "An analyst must tell these apart, because each one has a different owner and a different consequence when it is missed."
+    ],
+    "rule": [
+      "A security policy records management's high-level intent and is mandatory. It does not list configuration steps. Procedures give the steps, and guidelines are optional advice.",
+      "A service-level agreement (SLA) is a commitment made to another party, usually in a contract, and often carries a penalty such as a service credit (money or free service the provider owes the customer). A service-level objective (SLO) is an internal target with no contract behind it. A provider may promise 14 days in an SLA and aim for 10 days as an SLO.",
+      "A key performance indicator (KPI) is a measured figure, such as the share of critical findings fixed within target. It shows how well the team meets its SLOs and SLAs.",
+      "When a control cannot be applied, such as a patch that would break a business application, use a documented exception. The risk owner or committee with authority over that risk approves it, not the analyst who found the flaw and not the scanner administrator.",
+      "Before a vendor handles your data, review its independent audit report and questionnaire answers, and scale the depth of the review to how sensitive the data is. A vendor is also a supply chain risk, since a flaw or attack on it can reach you.",
+    "A good exception names the reason, the approver, a review date and a compensating control (a stand-in safeguard, such as isolating the host)."
+    ],
+    "example": {
+      "intro": "A company's vulnerability program documents show four statements. The analyst sorts them before a quarterly review.",
+      "table": {
+        "caption": "Statements from program documents",
+        "head": ["Statement", "Class"],
+        "rows": [
+          ["All internet-facing (reachable from the internet) servers must receive vendor security updates", "Policy"],
+          ["Fix critical findings on internet-facing hosts within 7 days; the team chose this goal and no contract refers to it", "SLO"],
+          ["The managed hosting contract requires high findings to be fixed in 14 days, or a credit applies", "SLA"],
+          ["The print server print-2.example.internal stays unpatched until 30 June because the patch breaks the label application; it is isolated, and the facilities owner signed the exception", "Exception"]
+        ]
+      },
+      "steps": [
+        "The first statement says what must happen in general terms and gives no steps or times, so it is a policy.",
+        "The second sets a time target the team chose, with no contract, so it is an SLO. Missing it hurts the program's KPI but triggers no credit.",
+        "The third is promised to another party with a credit as the consequence, so it is an SLA.",
+        "The fourth is a documented exception: it has a reason, a signature from the owner, an end date and a compensating control. Without those parts it would be an ignored patch, not an exception."
+      ]
+    },
+    "trap": {
+      "wrong": "If a patch cannot be applied, the analyst notes it in the ticket and the policy no longer applies to that host.",
+      "why": "A note is not approval. The policy still applies until the risk owner or committee approves a documented, time-limited exception, normally with a compensating control and a review date."
+    },
+    "checkIds": [
+      "cs4-2-4-mcq-015",
+      "cs4-2-4-mcq-016",
+      "cs4-2-4-mcq-017",
+      "cs4-2-4-mcq-018",
+      "cs4-2-4-mcq-027"
+    ]
+  },
+  {
+    "id": "cs2-4-sast-dast-sca-sbom",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Finding flaws in code and in components",
+    "objectiveIds": ["2.4"],
+    "meaning": [
+      "Software carries flaws in its own code and in the libraries it uses. Different checks look at different places, so an analyst must know which one answers which question.",
+      "When a new flaw in a shared library is announced, the first job is to find every product that contains it. A bill of materials makes that job fast."
+    ],
+    "rule": [
+      "Static application security testing (SAST) reads source code without running the program. It points to an exact file and line and suits early stages. Typical findings are a hard-coded credential (a password written into the source code) or a query built by pasting user input into the query text.",
+      "Dynamic application security testing (DAST) sends requests to a running application from outside, with no source needed. It finds problems that appear at run time, such as a missing security header (an instruction the server sends that tells the browser to apply a protection) or a weak setting on a live service. It reports a URL or parameter, not a source line.",
+      "Software composition analysis (SCA) checks the third-party libraries in a project against known-flaw databases and license terms.",
+      "A software bill of materials (SBOM) is a list of the components and versions in a product. It lets a team locate affected products when a new flaw is reported, and it gives customers visibility. It does not prove the code is free of flaws and does not replace applying updates.",
+      "A software supply chain compromise happens when a trusted vendor or component carries the attack, for example a signed update that contains a hidden way in (a backdoor). SCA and an SBOM help to see what you depend on.",
+      "The Software Assurance Maturity Model (SAMM) is different: it scores how mature an organization's secure development practices are across governance, design, implementation, verification and operations, and guides a plan to improve."
+    ],
+    "example": {
+      "intro": "A team reviews four items about the orders application. For each, the analyst names the check that fits.",
+      "table": {
+        "caption": "Items about one application",
+        "head": ["Item", "Check that fits"],
+        "rows": [
+          ["`orders.py` line 88 builds a database query by pasting the search box input into the query text", "SAST"],
+          ["The running /login page sets a session cookie (the small token that keeps a user logged in) without the Secure flag (a setting that stops it being sent over plain HTTP)", "DAST"],
+          ["The project uses library logutil version 2.1, which a flaw database lists as vulnerable", "SCA"],
+          ["A security advisory (a published notice about a flaw) names logutil 2.1 and the team must list every product that ships it", "SBOM"]
+        ]
+      },
+      "steps": [
+        "The query item is a fact about source text, found without running the program, and has an exact line. That points to SAST.",
+        "The cookie attribute shows only in a live response, so reading source would not reliably show it. A test against the running site points to DAST.",
+        "The library item compares a component and its version with a database of known flaws, which is the job of SCA.",
+        "The advisory question asks where a component is used. A current SBOM for each product answers it fastest, without scanning every system."
+      ]
+    },
+    "trap": {
+      "wrong": "A clean SAST report proves the running application is secure.",
+      "why": "SAST sees only source code. It misses deployment settings and run-time behavior, which DAST can show, and it does not check libraries, which SCA covers. A clean report is one piece of evidence, not proof."
+    },
+    "checkIds": [
+      "cs4-2-4-mcq-019",
+      "cs4-2-4-mcq-020",
+      "cs4-2-4-mcq-024",
+      "cs4-2-4-mcq-025",
+      "cs4-2-4-mcq-022"
+    ]
+  }
+]

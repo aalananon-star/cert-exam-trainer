@@ -1,0 +1,188 @@
+[
+  {
+    "id": "cs2-2-port-scan-states",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Reading port scan output: open, closed, filtered",
+    "objectiveIds": ["2.2"],
+    "meaning": [
+      "A port scanner such as Nmap or Masscan sends probes (test messages) to the ports of a host and records how each port answered. The answer is called the port state. It tells an analyst which services can be reached from where the scan ran.",
+      "An analyst cares because every wrong reading of a state either hides a real exposure or sends the team chasing a problem that is not there. The scan shows what answered, not what is safe."
+    ],
+    "rule": [
+      "Open means a service accepted the probe. Closed means the host replied that nothing is listening there, so the host is up and reachable but that port is unused. Filtered means no usable answer came back, because a firewall or filter dropped the probes, so the scanner cannot tell whether anything listens.",
+      "Filtered is unknown, not closed. A service may well run behind the filter. Re-test from a network position that the filter allows before saying anything about that port.",
+      "A port number alone is weak evidence. The `-sV` option asks each open port to report the service name and version, so the analyst can compare it with known flaws. The `-O` option guesses the operating system, and `-sn` only checks which hosts are alive.",
+      "A default Nmap scan first checks whether the host is up, and skips hosts that fail that check. If a firewall drops the check, a live host ends with a report that says Host seems down. The `-Pn` option skips the check and scans the ports anyway.",
+      "Masscan sends probes in parallel, without waiting for each reply, at a rate the analyst sets, so it covers huge address ranges quickly and lists the open ports it found. It does not identify software. An address that is missing from its output was only probed on the ports requested, so it is not proven offline."
+    ],
+    "example": {
+      "intro": "An analyst scans files-01.example.internal (203.0.113.30) from the office network with Nmap and the `-sV` option.",
+      "table": {
+        "caption": "Nmap result extract",
+        "head": ["Port", "State", "Service", "Version"],
+        "rows": [
+          ["445/tcp", "open", "smb", "Samba 4.9.5"],
+          ["3389/tcp", "filtered", "ms-wbt-server", ""],
+          ["8080/tcp", "closed", "http-proxy", ""]
+        ]
+      },
+      "steps": [
+        "Port 445 is open, and the reported release is Samba 4.9.5. That names the software to look up for known flaws, but it does not by itself show the host is vulnerable.",
+        "Port 8080 is closed. The host answered, so it is up and the path to it works, but nothing listens on that port.",
+        "Port 3389 is filtered. Something between the scanner and the host drops those probes. The scan proves nothing about whether remote desktop runs there, so the next step is to scan from the management network or ask the firewall owner.",
+        "The version column is empty for the two ports that are not open, which is expected because only open ports can be interrogated."
+      ]
+    },
+    "trap": {
+      "wrong": "Port 3389 shows filtered, so it is closed and the remote desktop service is not exposed.",
+      "why": "Filtered means the scanner got no answer, not that it was refused. A closed port sends a clear reply, a filtered one stays silent. The service may be running and reachable from a place the filter allows. Treat it as unknown and test again from another position."
+    },
+    "checkIds": [
+      "cs4-2-2-mcq-003",
+      "cs4-2-2-mcq-004",
+      "cs4-2-2-mcq-005",
+      "cs4-2-2-mcq-006"
+    ]
+  },
+  {
+    "id": "cs2-2-authenticated-scan-results",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Scanner reports: credentials, info items and confidence",
+    "objectiveIds": ["2.2"],
+    "meaning": [
+      "A vulnerability scanner such as Nessus or OpenVAS tests hosts and writes a report of findings. Each finding carries a severity and often a confidence or reliability value. The report is a set of claims to check, not a list of proven facts.",
+      "An analyst cares because teams spend real effort on every finding. Knowing how the scan was run and how reliable each claim is decides which findings to fix, which to confirm first and which to treat as plain inventory."
+    ],
+    "rule": [
+      "A scan without credentials sees the host only as the network sees it. A scan with credentials logs in and reads package lists, patch data and settings from the inside, so it finds more missing patches and gives more reliable results. More findings after logging in are expected, because the login lets the scan read the inside of the host.",
+      "Info items are facts about the host, such as an installed service version or an operating system name. They are not exposures. Keep them: they feed the asset inventory and later version matching.",
+      "A quality of detection (QoD) value in OpenVAS states how reliable the detection method was. A low value means the finding is a guess from indirect signs, such as a banner (the greeting text a service sends about itself), so confirm it by hand before reporting it.",
+      "Validate a doubtful finding with independent evidence. Read the real version or patch level on the host itself, and retest by a different method. Running the same check (plugin) again repeats the same possible error.",
+      "A finding is a false positive when the scanner reports a flaw that the host does not have. The opposite, a false negative, is a real flaw that the scan missed. A clean report is only as good as the access the scan had."
+    ],
+    "example": {
+      "intro": "A team scans app-14.example.internal twice with the same scan policy (the saved list of checks). The first scan has no login, and the second uses a read-only account (one that can look but not change anything).",
+      "table": {
+        "caption": "Findings by scan type",
+        "head": ["Item", "No login", "With login"],
+        "rows": [
+          ["Missing operating system patches", "0", "17"],
+          ["Info items: installed software list", "0", "1"],
+          ["Exposed management page", "1", "1"],
+          ["Outdated library, QoD value 30 percent", "1", "1"]
+        ]
+      },
+      "steps": [
+        "The 17 patch findings appear only with the login because patch data lives inside the host, where network probes cannot see. The first scan was not wrong, it was limited.",
+        "The software list is an Info item. It is not a problem to fix, but the team keeps it as inventory to match against future advisories.",
+        "The management page shows up both times, so it is visible from the network and is worth review on its own merits.",
+        "The outdated library has a low detection value in both scans. Before it is reported, the analyst reads the library version on the host and compares it with the fixed version."
+      ]
+    },
+    "trap": {
+      "wrong": "The scan with no login found almost nothing, so the host is well patched.",
+      "why": "An unauthenticated scan cannot read patch data from inside the host, so a short report mostly reflects its limited view. The clue is the difference between scans: when a login reveals many more findings, the first report understated the risk. Judge a clean result by what access the scan had."
+    },
+    "checkIds": [
+      "cs4-2-2-mcq-015",
+      "cs4-2-2-mcq-016",
+      "cs4-2-2-mcq-019",
+      "cs4-2-2-mcq-028"
+    ]
+  },
+  {
+    "id": "cs2-2-web-scanner-alerts",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Web scanner alerts: severity, confidence and evidence",
+    "objectiveIds": ["2.2"],
+    "meaning": [
+      "Web scanners such as Zed Attack Proxy (ZAP), Nikto and Nuclei test a web application or server and print alerts. Each alert has a name, a location and usually a severity rating. Some also state how sure the tool is, and some show the evidence it matched.",
+      "An analyst cares because web scans produce many alerts, and a few are false positives. Reading severity together with confidence and evidence decides what to verify first and what to report."
+    ],
+    "rule": [
+      "Severity (ZAP calls this Risk) says how bad the flaw would be if real. Confidence says how sure the tool is that it is real. ZAP shows both as Risk and Confidence. A high severity with low confidence is a lead to verify, not a finding to report as proven.",
+      "Check the evidence line. If the matched text is only the harmless string the scanner sent, the page may only reflect the input back, without acting on it. Replay the request by hand or in a proxy (a tool that sits between the browser and the site and records requests), which can hold a request, let the tester change it and forward it.",
+      "Nikto checks a web server for risky default files, old server software and misconfigurations. A server banner that names an old release suggests unpatched software, while default files and directory listings are information exposure (data the server reveals that it should not) and a long list of allowed HTTP methods (the actions the server accepts, such as GET or PUT) is a hardening point (a setting to tighten).",
+      "Nuclei runs templates, each a request plus the response that counts as a match, and prints the template name, protocol, severity and address on each line. An exposed environment file marked high can reveal passwords, so check it first. An info-level technology fingerprint (a note of which software the site uses) can wait.",
+      "Order the work by severity and by what an attacker could reach, then confirm each item before it goes in a report."
+    ],
+    "example": {
+      "intro": "A scan of portal.example.internal returns three web alerts. The analyst has one hour before the report is due.",
+      "table": {
+        "caption": "Web scan alerts",
+        "head": ["Alert", "Risk", "Confidence", "Evidence"],
+        "rows": [
+          ["Backup file exposed at `/site.zip`", "High", "High", "HTTP status 200 (the page loaded) and a zip header (the start-of-file marker of a zip archive)"],
+          ["SQL injection (input that changes a database query) in `id` parameter", "High", "Low", "Page text differed on one request"],
+          ["Server banner shows old release", "Low", "Medium", "Header names an old version"]
+        ]
+      },
+      "steps": [
+        "The backup file is both high risk and high confidence, and the evidence is a successful download. It is real, so the analyst reports it and arranges removal now.",
+        "The injection alert has the same risk but low confidence, because one different response could have many causes. It is a lead. The analyst replays the request with controlled changes before deciding.",
+        "The banner points to old software, so the analyst notes it and checks the patch level on the host, since a banner can be out of date or changed.",
+        "The order is confirmed exposure, then the lead to verify, then the low item."
+      ]
+    },
+    "trap": {
+      "wrong": "Both of the first two alerts are rated High, so both are confirmed flaws.",
+      "why": "The risk rating says how serious the flaw would be if it were real, not whether it is real. The confidence and the evidence give that answer. A high alert with low confidence needs verification, while one with a successful download as evidence is already proven."
+    },
+    "checkIds": [
+      "cs4-2-2-mcq-012",
+      "cs4-2-2-mcq-013",
+      "cs4-2-2-mcq-014",
+      "cs4-2-2-mcq-018"
+    ]
+  },
+  {
+    "id": "cs2-2-cloud-container-code-scanners",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Cloud, container and code scanners: what each can see",
+    "objectiveIds": ["2.2"],
+    "meaning": [
+      "Some scanners do not probe network addresses at all. Cloud posture tools (tools that check how the cloud account is configured) such as Prowler and ScoutSuite read account settings, a container scanner such as Trivy reads the packages inside an image, and an infrastructure as code (IaC) scanner such as Checkov reads the template files before anything is built.",
+      "An analyst cares because each tool sees only its own layer. A clean report from one says nothing about the layers it cannot see, and its output has to be read for status, severity and the resource affected."
+    ],
+    "rule": [
+      "ScoutSuite and Prowler collect configuration through the cloud provider's programming interfaces (APIs) and report each check as pass or fail, with a severity and the resource named. A pass needs no work whatever its severity. Start with failures, and among them the highest severity and the most exposed resource, such as a cloud storage bucket (a container for stored files) readable by anyone.",
+      "Trivy lists known vulnerable packages in container images (packaged copies of an application and its files) and file systems, with the installed version and a Fixed Version column. A blank fixed version means no patch exists yet, so upgrading is not possible and the team needs a workaround that reduces the risk, or a written decision to accept the risk.",
+      "Checkov reads Terraform files (code that describes cloud resources) without running them, so it adds the most value early, before deployment, by catching insecure settings in the template.",
+      "A code scanner cannot see drift: a change made by hand on the running resource after deployment. If the code passes but the live resource is exposed, drift is the likely cause, and a cloud posture scan of the account is what finds it.",
+      "Use the tools together. Code scans prevent, posture scans detect what is actually running, and image scans catch what is inside the packages."
+    ],
+    "example": {
+      "intro": "A team reviews a posture summary for the account acct-test after the Terraform checks for its resources passed in the automated build checks.",
+      "table": {
+        "caption": "Posture check summary",
+        "head": ["Status", "Severity", "Check", "Resource"],
+        "rows": [
+          ["Passed", "high", "database_encrypted", "db-orders"],
+          ["Failed", "high", "queue_open_to_all", "queue-intake"],
+          ["Failed", "low", "tag_owner_missing", "vm-build-02"],
+          ["Passed", "medium", "key_rotation_enabled", "key-main"]
+        ]
+      },
+      "steps": [
+        "The two passes need no fix, even though one has high severity, because a pass means the check found no gap.",
+        "The open queue is the only high-severity failure, so it is fixed first.",
+        "The missing tag is a low-severity failure and waits in the normal queue.",
+        "The Terraform checks passed in the pipeline, so the template is clean and the exposure probably came from a manual change on the live resource. The analyst checks the change history, reverts the live setting and redeploys from the template so the drift is removed."
+      ]
+    },
+    "trap": {
+      "wrong": "The code scan passed on the Terraform files, so the deployed resources cannot be exposed.",
+      "why": "A code scanner reads only the files. It cannot see a setting that someone changed by hand on the running resource afterward. A passing code scan means the template is clean, and a posture scan of the live account shows what is actually deployed."
+    },
+    "checkIds": [
+      "cs4-2-2-mcq-021",
+      "cs4-2-2-mcq-023",
+      "cs4-2-2-mcq-025",
+      "cs4-2-2-mcq-033"
+    ]
+  }
+]

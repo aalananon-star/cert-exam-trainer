@@ -1,0 +1,192 @@
+[
+  {
+    "id": "cs2-1-credentialed-vs-uncredentialed",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Credentialed and uncredentialed scans",
+    "objectiveIds": ["2.1"],
+    "meaning": [
+      "A vulnerability scan can look at a host from the network only (uncredentialed, also called unauthenticated), or it can sign in with an account and read the host from the inside (credentialed, also called authenticated). The two give very different amounts of detail about the same machine.",
+      "An analyst cares because the choice decides what the report can and cannot say. A short report from an uncredentialed scan is not a sign of a healthy host."
+    ],
+    "rule": [
+      "An uncredentialed scan sees what the network exposes: open ports, service banners (the name and version a service reports about itself when contacted) and flaws that can be tested from outside. It cannot read installed patches, local packages, registry values or account settings.",
+      "A credentialed scan logs in and reads those local details, so it finds missing operating system (OS) patches, outdated software and weak local settings. It usually reports more findings and fewer false alarms.",
+      "Use a purpose-made scan account with only the rights that scanning needs, not a shared or personal administrator login. Store its secret in a password vault (a protected store for passwords and keys), and monitor the account, because a stolen scan account is a powerful tool for an attacker.",
+      "The two views complement each other. The uncredentialed view is close to what an outside attacker sees. The credentialed view is the better one for patch and configuration work.",
+      "When a credentialed scan fails to sign in, many tools fall back to uncredentialed results. Check the report for login failures before trusting a short list."
+    ],
+    "example": {
+      "intro": "The team scans app-07.example.internal (192.0.2.30) twice on the same night, once without credentials and once with a read-only scan account.",
+      "table": {
+        "caption": "Findings for one server, two scans",
+        "head": ["Finding type", "Uncredentialed", "Credentialed"],
+        "rows": [
+          ["Open ports and banners", "3 reported", "3 reported"],
+          ["Missing OS patches", "0 reported", "9 reported"],
+          ["Outdated local software", "0 reported", "4 reported"],
+          ["Weak local password setting", "0 reported", "1 reported"]
+        ]
+      },
+      "steps": [
+        "Both scans agree on the network view: three open ports with the same banners.",
+        "Only the credentialed scan lists patches, software and local settings, because only it could read them from inside the host.",
+        "The zero patch findings in the first scan mean the scanner could not see patch data. They do not show that the host is patched.",
+        "The team keeps the credentialed scan as the source for patch work, and checks that the scan account has read-only rights."
+      ]
+    },
+    "trap": {
+      "wrong": "The uncredentialed scan found no missing patches, so the server is fully patched.",
+      "why": "Without a login the scanner cannot read patch data at all, so it reports nothing about patches. Zero findings of a type the scan cannot see is silence, not proof. Run a credentialed scan to find out."
+    },
+    "checkIds": [
+      "cs4-2-1-mcq-014",
+      "cs4-2-1-mcq-015",
+      "cs4-2-1-mcq-016",
+      "cs4-2-1-mcq-028"
+    ]
+  },
+  {
+    "id": "cs2-1-agent-agentless-vantage",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Agents, scanners and where they sit",
+    "objectiveIds": ["2.1"],
+    "meaning": [
+      "A scan reaches a host in one of two ways. A network scanner sends probes (test messages sent to see whether a host answers) across the network (agentless). An agent is a small program installed on the host that checks it locally and reports to a management server.",
+      "The method and the position of the scanner decide which hosts get assessed at all. A host the scanner cannot reach, or one with no agent, simply never appears in the results."
+    ],
+    "rule": [
+      "Agentless scanning needs nothing installed on the target. It suits appliances and locked-down systems, but the scanner needs a network path to the host.",
+      "Agent-based scanning reads local settings and patches, and reports outward, so it works for roaming laptops and for hosts behind a firewall that blocks inbound probes. The cost is deploying and updating an agent on every host, and a host with no agent is not covered.",
+      "A firewall or a Virtual Local Area Network (VLAN) boundary between scanner and target can block probes. An empty result then reflects the path, not the host. Fix it by placing a scanner inside the segment (a part of the network separated from the rest) or by adding a narrow approved rule for the scanner address.",
+      "An external scan, run from the internet side, shows what an outside attacker can see of the perimeter. An internal scan shows what someone already inside, or an attacker who has moved on from one host to reach others, could reach. A weakness found only by the internal scan is still a real finding.",
+      "Pick the method for each group of assets, then confirm coverage against the inventory."
+    ],
+    "example": {
+      "intro": "A coverage review compares what the network scanner and the agent console last saw for three assets.",
+      "table": {
+        "caption": "Last assessment per asset",
+        "head": ["Asset", "Network scanner", "Agent report"],
+        "rows": [
+          ["db-02.example.internal", "Scanned last night", "No agent installed"],
+          ["lt-218.example.internal", "No answer in the last 6 scans", "Reported 2 hours ago"],
+          ["fw-edge.example.internal", "Scanned last night", "Agent cannot be installed"]
+        ]
+      },
+      "steps": [
+        "The database server is covered by the network scanner, and no agent is needed for that to work.",
+        "The laptop never answered the scanner, yet the agent reported two hours ago. It was away from the office network, so the agent is the method that covers it.",
+        "The appliance cannot take an agent, so the network scanner stays its method.",
+        "The team keeps both methods, because neither covers all three assets alone."
+      ]
+    },
+    "trap": {
+      "wrong": "The laptop is missing from the scan results, so it has no findings.",
+      "why": "A missing host means it was not assessed, not that it is clean. The laptop was off the network when the scans ran. Absence from a report is a coverage gap to close, for example with an agent."
+    },
+    "checkIds": [
+      "cs4-2-1-mcq-007",
+      "cs4-2-1-mcq-010",
+      "cs4-2-1-mcq-011",
+      "cs4-2-1-mcq-013",
+      "cs4-2-1-mcq-029"
+    ]
+  },
+  {
+    "id": "cs2-1-passive-active-discovery",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Active and passive discovery",
+    "objectiveIds": ["2.1"],
+    "meaning": [
+      "Before assessing weaknesses, a team needs to know what is on the network. Active discovery sends probes and notes who answers. Passive discovery listens to traffic that is already flowing and notes who is talking.",
+      "An analyst cares because the two find different hosts, and because probing can upset fragile equipment while listening cannot."
+    ],
+    "rule": [
+      "Active scanning (a sweep or a port scan) finds live hosts and open ports. A discovery or mapping scan only charts the network layout. It does not test for vulnerabilities.",
+      "Passive scanning watches a copy of the traffic (for example from a mirror port or network tap). It sends nothing, so it adds no load, which makes it the safe choice for fragile devices such as programmable logic controllers (PLCs) in a plant. It only sees hosts that actually talk during the watch.",
+      "A host that stays silent to probes may be powered off, or a firewall may be filtering the probes. A host that is quiet on the wire may just be idle. Neither silence proves the host is absent.",
+      "Device fingerprinting (guessing the OS and device type from how a host replies) also uses the banners (the name and version a service reports about itself) it shows. A fingerprint is an estimate, not a fact. If it disagrees with the inventory, confirm which record is wrong before acting.",
+      "Combine both methods, and compare the results with the asset inventory."
+    ],
+    "example": {
+      "intro": "In the plant network 198.51.100.0/24 (a block of 256 addresses), a passive sensor ran for a day. An active sweep ran in a maintenance window the same week.",
+      "table": {
+        "caption": "Discovery results for three addresses",
+        "head": ["Address", "Seen by passive sensor", "Answered active sweep"],
+        "rows": [
+          ["198.51.100.20", "Yes", "Yes"],
+          ["198.51.100.21", "Yes", "No"],
+          ["198.51.100.22", "No", "Yes"]
+        ]
+      },
+      "steps": [
+        "Address .20 appears in both views, so it is a live host that talks and answers.",
+        "Address .21 was seen talking, so it exists, yet it ignored the sweep. A filter or a setting that ignores probes is a likely cause, and the active scan alone would have missed it.",
+        "Address .22 answered the sweep but sent no traffic the sensor caught. It is live but quiet, and the passive view alone would have missed it.",
+        "Each method missed one host, so the inventory should use both, with probes kept off the fragile devices."
+      ]
+    },
+    "trap": {
+      "wrong": "Address .21 did not answer the sweep, so no host is there.",
+      "why": "Not answering a probe is not the same as not existing. The sensor saw .21 on the wire. A firewall, a setting or a device that ignores probes can all hide a live host from an active scan."
+    },
+    "checkIds": [
+      "cs4-2-1-mcq-017",
+      "cs4-2-1-mcq-018",
+      "cs4-2-1-mcq-019",
+      "cs4-2-1-mcq-021",
+      "cs4-2-1-mcq-022"
+    ]
+  },
+  {
+    "id": "cs2-1-safe-scan-planning",
+    "exam": "CS0-004",
+    "area": "2",
+    "title": "Planning a scan that does no harm",
+    "objectiveIds": ["2.1"],
+    "meaning": [
+      "A scan is traffic aimed at production systems (the live systems people depend on), so it must be planned. Planning sets what is in scope, when the scan runs, how hard it pushes and who is told.",
+      "A poorly planned scan can slow customers or crash an old appliance, and a scan with no scope list can miss whole systems. A good plan keeps every system assessed and the business running."
+    ],
+    "rule": [
+      "Scope comes from the asset inventory. A new subsidiary or network needs an inventory before its first scan. Hosts that answer but are not in the inventory are unmanaged assets: find the owner and record them, do not ignore them.",
+      "Pick a schedule that avoids busy periods and clashes with backups or batch jobs such as payroll runs.",
+      "Scan speed and intensity matter. For fragile systems, throttle the scan, lower the number of parallel checks and avoid intrusive checks (checks that could disrupt or crash the target). Test the settings first on a staging copy of the system, or on a less critical system.",
+      "Data sensitivity and criticality shape the plan. Systems rated sensitive or fragile get careful settings and coordination with their owners. They stay in scope, because they are the ones that most need assessment.",
+      "Rules from outside, such as a law or contract, set the minimum scan frequency and scope. PCI DSS (the Payment Card Industry Data Security Standard) expects internal and external scans at least quarterly and after significant changes, and external scans must be run by an approved scanning vendor.",
+      "Scans can also check settings against a security baseline (the agreed secure configuration a host should match). CIS benchmarks (Center for Internet Security hardening guides for a specific system) are a common baseline. A failed baseline check means a setting must change, not that a patch is missing. The ISO 27000 series guides building and running a formal set of security controls, and scan evidence can support it."
+    ],
+    "example": {
+      "intro": "A draft plan for the order database in 198.51.100.0/24 is reviewed before approval.",
+      "table": {
+        "caption": "Draft scan plan",
+        "head": ["Setting", "Draft value"],
+        "rows": [
+          ["Start time", "Saturday 11:30, the busiest retail hour"],
+          ["Parallel checks", "50"],
+          ["Scope list", "100 inventoried hosts"],
+          ["Sweep result for the range", "112 hosts answered"]
+        ]
+      },
+      "steps": [
+        "The start time lands on peak load, so the scan should move to an off-peak window.",
+        "Fifty parallel checks is heavy for a production database. The team lowers it, throttles the scan and tests the profile on a copy.",
+        "The sweep found 12 more hosts than the inventory lists. Those are unmanaged assets, so the team finds their owners and records them.",
+        "The database stays in scope with careful settings. The team tells its owner when the scan will run."
+      ]
+    },
+    "trap": {
+      "wrong": "The database is fragile and critical, so it should be left out of the scan to be safe.",
+      "why": "Removing a critical system leaves it unassessed, and it is the one whose weaknesses cost the most. The answer is a careful plan: off-peak timing, throttling, tested settings and owner coordination."
+    },
+    "checkIds": [
+      "cs4-2-1-mcq-003",
+      "cs4-2-1-mcq-005",
+      "cs4-2-1-mcq-023",
+      "cs4-2-1-mcq-024",
+      "cs4-2-1-mcq-025"
+    ]
+  }
+]
