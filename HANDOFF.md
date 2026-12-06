@@ -12,7 +12,11 @@ Next: CySA+ lessons domain 3 (3.1 to 3.3), then 4 (4.1, 4.2), by the method belo
 **Report relay:** Worker redeployed 2026-12-06 for the new repo; labels `content` and `from-app` made.
 `GITHUB_TOKEN` is a fine-grained token (aalananon-star, this repo only, Issues read and write) that **expires
 2027-12-01**: before then make a new one and run `npx wrangler secret put GITHUB_TOKEN` in `relay/` (no redeploy).
-Check the Turnstile widget lists `aalananon-star.github.io` as a hostname, then send one test report from the app.
+Turnstile widget lists `aalananon-star.github.io`. Checked end to end 2026-12-06: a report from the live site became
+issue #1 (closed as a test). The Worker log now gives GitHub's reason on a refusal ("Resource not accessible by
+personal access token" = the token lacks Issues write on this repo). Failed attempts that pass Turnstile count toward
+the 5-an-hour limit; for testing, delete the `rl:h:` key (`npx wrangler kv key list/delete --binding RELAY_KV --remote`)
+and wait a minute (KV spreads changes in up to 60 s).
 
 # (history) CySA+ lessons, domain 2 (written 2026-11-11, after domain 1 lessons deployed)
 
