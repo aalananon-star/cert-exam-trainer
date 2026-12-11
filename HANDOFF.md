@@ -44,7 +44,10 @@ and 1280 px (2 passed), which opens all 60 lesson pages. A browser run on `dist-
 
 **Left to do next session, in order:**
 1. 57 of 615 items still use the fallback "Learn more" search phrase; add `searchTerm` where it matters.
-2. The lessons are committed but not deployed; the live site still reports "0 lessons" for DS0-002.
+2. **Lessons deployed 2026-12-11:** release `97c7ff3438a0` on `Security` (60 lessons added), gh-pages commit
+   `b12b663`; `npm run hashes -- --check` reports the published release of 2026-12-11 (commit `3d158c8`),
+   DS0-002 615 questions and 60 lessons, exam hash `9ced2ca2…`. Live site: card shows 615 questions, the Learn
+   screen lists 60 lessons in six domain groups and opens one.
 3. **Deployed 2026-12-11:** release `71368af4fd82` on `Security` (615 questions added), gh-pages commit `09db5d7`.
    `npm run hashes -- --check` says the content is the published release of 2026-12-11 (commit `a4fbfeb`).
    Live site shows `CompTIA DataSys+ (DS0-002)` with `Stock: 615 questions`.
