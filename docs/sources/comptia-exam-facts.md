@@ -13,7 +13,8 @@ Passing scores are on the 100 to 900 scale. "VERIFY" marks a figure with one sou
 | A+ Core 2 | 220-1202 (V15) | 90 | 90 | 700 | Current |
 | Tech+ | FC0-U71 | 70 or 75 (VERIFY) | 60 | 650 | Current |
 | Network+ | N10-009 | 90 | 90 | 720 | Current |
-| Security+ | SY0-701 | 90 | 90 | 750 | Current |
+| Security+ | SY0-701 | 90 | 90 | 750 | Retires 2027-06-11 (English), 2027-08-13 (other languages) |
+| Security+ | SY0-801 (V8) | 90 | 90 | 750 | Current; launched 2026-11-17. Verified 2026-12-11: `docs/sources/SY0-801.md` |
 | Linux+ | XK0-006 (V8) | 90 | 90 | 720 (VERIFY) | Current; launched 2025-07-15 |
 | Server+ | SK0-005 | 90 | 90 | 750 | Current; SK0-006 exists as a draft (copyright 2026) |
 | Cloud+ | CV0-004 | 90 | 90 | 750 | Current |
@@ -33,6 +34,7 @@ Passing scores are on the 100 to 900 scale. "VERIFY" marks a figure with one sou
 - **220-1202:** Operating Systems 28, Security 28, Software Troubleshooting 23, Operational Procedures 21. (Third-party; VERIFY.)
 - **N10-009:** Networking Concepts 23, Network Implementation 20, Network Operations 19, Network Security 14, Network Troubleshooting 24. (One source differs; VERIFY.)
 - **SY0-701:** General Security Concepts 12; Threats, Vulnerabilities, and Mitigations 22; Security Operations 28; the other two not found.
+- **SY0-801:** General Security Concepts 16, Threats, Vulnerabilities, and Attacks 24, Security Architecture 19, Security Operations 27, Security Program Management and Oversight 14. (Objectives PDF, verified 2026-12-11.)
 - **XK0-006:** Services and User Management 20, Security 18, Automation, Orchestration, and Scripting 17, Troubleshooting 22; System Management not found (23 by subtraction; VERIFY).
 - **SK0-005:** Server Hardware Installation and Management 18, Server Administration 28; the other two not found.
 - **CV0-004:** Cloud Architecture 23, Deployment 19, Security 19, Operations 17, Troubleshooting 12, DevOps Fundamentals 10. (One third-party source; others disagree; VERIFY.)

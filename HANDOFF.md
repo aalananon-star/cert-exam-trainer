@@ -50,12 +50,24 @@ Checked on the live site: the deployed bundle holds all 57 phrases, and finished
 (for example `list backup files folder`, `retrieval service no results`, `client connection to replica`) with their own
 phrase in the Learn more button, so none of them falls back to the objective wording.
 
-**Next bank: Security+ V8 (SY0-801).** Research only so far, in `content-drafts/sy0-801/` (git-ignored):
-`facts.md` (V8, launched 17 Nov 2026, 90 questions, 90 minutes, pass 750 of 100-900, English, V7 retires 11 Jun 2027;
-five domains 16/24/19/27/14), `objectives.md` (all 27 objective sentences verbatim from the official PDF, with their
-topic bullets) and `acronyms.md` (106 printed acronyms in document order, with the printed quirks). The objectives
-PDF prints no version number, and the comptia.org page calls the document "version 2.0". Nothing is built or
-registered yet: no `src/banks/sy801/`, no meta, no paths entry.
+**Next bank: Security+ V8 (SY0-801).** Research is in git now: `docs/sources/SY0-801.md` (exam facts, five domains
+16/24/19/27/14, all 27 objective sentences, 106 printed acronyms and their quirks, the preview caveat), plus a row and
+weights in `docs/sources/comptia-exam-facts.md`. The plan is `docs/superpowers/plans/2026-12-11-sy0-801-bank.md`:
+810 items (30 per objective: 702 MCQ + 108 PBQ), id prefix `sy8`, folder `sy801`, 81 lessons, then deploy. Nothing is
+built or registered yet: no `src/banks/sy801/`, no meta, no paths entry. The working copies of the research (source
+notes and the full topic bullet lists) stay in `content-drafts/sy0-801/` and are git-ignored.
+
+**SecAI+ diagram fix (2026-12-11).** The owner reported that the stage fields under `cy1-2-2-diagram-001`
+("A request passes through six stages…") overlapped and that one field seemed missing. Both were real:
+- `DiagramView` placed each zone at its own `left`/`top` percentage with `position: absolute` and `max-width: 40%`,
+  so a long label made neighbouring boxes overlap. Zones now render in a grid under the picture
+  (`.diagram-zones`, `repeat(auto-fit, minmax(14rem, 1fr))` in `src/ui/exam/exam.css`), so they cannot overlap at any
+  width. This changes every diagram PBQ in every bank.
+- The item had no zone for stage 5, so the model stage had no field. Added `z-model` ("Stage 5: model") and the label
+  "Model version pinned after review", updated `placements`, `partExplanations`, `explanation` and `pbqWeight` (5 to 6).
+Verified: `npx vitest run src/banks/secai src/ui/exam/pbq` (33 passed), `BOUNDS_EXAM=CY0-001`, `DS0-002` and `DA0-002`
+bounds runs (8 passed each), and a browser run on `dist-single` that found the item at 1280 px and 360 px: 6 fields,
+0 overlapping pairs, with the six stage names in order.
 
 **Left to do next session, in order:**
 1. **Lessons deployed 2026-12-11:** release `97c7ff3438a0` on `Security` (60 lessons added), gh-pages commit
