@@ -997,7 +997,10 @@
     "explanation": "A renamed field no longer matches the loader's map, which is a schema mismatch. A later arrival, the same host and a larger file are observations that do not break the field map.",
     "acronyms": [],
     "status": "approved",
-    "searchTerm": "feed schema mismatch error"
+    "searchTerm": "feed schema mismatch error",
+    "partExplanations": {
+      "h1": "A renamed field breaks the loader field map, so the loader cannot bind the column."
+    }
   },
   {
     "id": "ds2-6-2-hotspot-002",
@@ -1057,7 +1060,10 @@
     "explanation": "The reader decodes with a single-byte set while the writer produced two-byte characters, so accented letters split into pairs of wrong characters. Batch size, timeout and trimming do not change how bytes are decoded.",
     "acronyms": [],
     "status": "approved",
-    "searchTerm": "character encoding garbled accents"
+    "searchTerm": "character encoding garbled accents",
+    "partExplanations": {
+      "h1": "The reader decodes the bytes with the wrong character set, so two-byte characters arrive as two wrong characters."
+    }
   },
   {
     "id": "ds2-6-2-hotspot-003",
@@ -1117,7 +1123,10 @@
     "explanation": "A hash that no longer matches proves the bytes changed after the sender wrote them, which is corruption. The other three are format or content problems that a mapping rule or a data check can handle.",
     "acronyms": [],
     "status": "approved",
-    "searchTerm": "data corruption integrity error"
+    "searchTerm": "data corruption integrity error",
+    "partExplanations": {
+      "h1": "A hash that no longer matches the sender value means the bytes changed after they were written."
+    }
   },
   {
     "id": "ds2-6-2-hotspot-004",
@@ -1177,7 +1186,10 @@
     "explanation": "A wait on a transaction identifier means the session is blocked by another transaction, not that its own plan is slow. Rows examined and disk reads point to plan or I/O cost, and the encoding line affects text only.",
     "acronyms": [],
     "status": "approved",
-    "searchTerm": "lock wait versus slow query"
+    "searchTerm": "lock wait versus slow query",
+    "partExplanations": {
+      "h1": "The session waits on another transaction identifier, so a lock holds it, not its own query plan."
+    }
   },
   {
     "id": "ds2-6-2-terminal-001",

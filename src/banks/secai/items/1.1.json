@@ -1817,12 +1817,12 @@
     },
     "explanation": "A federated round distributes the model, trains locally, returns only updates, screens and aggregates them, and then checks whether another round is needed.",
     "partExplanations": {
-      "s1": "Aggregation comes after updates arrive.",
-      "s2": "Distribution of the model starts the round.",
-      "s3": "Local training happens before anything is returned.",
-      "s4": "Only updates leave the device, after local training.",
-      "s5": "Checking whether the model reached the target accuracy closes the round and decides whether to repeat.",
-      "s6": "Screening updates before combining them catches malicious or faulty clients."
+      "0": "Distribution of the model starts the round.",
+      "1": "Local training happens before anything is returned.",
+      "2": "Only updates leave the device, after local training.",
+      "3": "Screening updates before combining them catches malicious or faulty clients.",
+      "4": "Aggregation comes after updates arrive.",
+      "5": "Checking whether the model reached the target accuracy closes the round and decides whether to repeat."
     },
     "acronyms": [],
     "status": "approved",

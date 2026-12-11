@@ -2200,12 +2200,12 @@
     },
     "explanation": "Files can only be appended once their columns line up, and duplicates that span files appear only after appending. Duplicates are removed before imputing so they do not bias the median. Revenue depends on complete quantities, and the bands depend on revenue.",
     "partExplanations": {
-      "s1": "Appending needs matching column names and types.",
-      "s2": "Appending stacks the rows of all three files.",
-      "s3": "Duplicates across files are visible only in the combined table.",
-      "s4": "Imputing after deduplication keeps repeated rows from skewing the median.",
-      "s5": "The derived revenue needs the imputed quantities.",
-      "s6": "Bins are applied to the revenue column, so they come last."
+      "0": "Appending needs matching column names and types.",
+      "1": "Appending stacks the rows of all three files.",
+      "2": "Duplicates across files are visible only in the combined table.",
+      "3": "Imputing after deduplication keeps repeated rows from skewing the median.",
+      "4": "The derived revenue needs the imputed quantities.",
+      "5": "Bins are applied to the revenue column, so they come last."
     },
     "acronyms": [],
     "status": "approved",
@@ -3805,11 +3805,11 @@
     },
     "explanation": "Look at the keys first, then make them comparable and unique, and only then join. Checking row counts and totals afterwards proves the join neither lost nor duplicated rows.",
     "partExplanations": {
-      "s1": "Profiling shows what needs fixing before anything changes.",
-      "s2": "A text \"007\" never matches a number 7, so types must agree first; converting also exposes hidden duplicates such as \"007\" and 7, which the next step resolves.",
-      "s3": "Duplicate keys would repeat rows in the result.",
-      "s4": "The join runs once the keys are clean.",
-      "s5": "Reconciling counts and totals catches lost or repeated rows."
+      "0": "Profiling shows what needs fixing before anything changes.",
+      "1": "A text \"007\" never matches a number 7, so types must agree first; converting also exposes hidden duplicates such as \"007\" and 7, which the next step resolves.",
+      "2": "Duplicate keys would repeat rows in the result.",
+      "3": "The join runs once the keys are clean.",
+      "4": "Reconciling counts and totals catches lost or repeated rows."
     },
     "searchTerm": "safe join checklist keys"
   },

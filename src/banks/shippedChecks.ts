@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { acronymCovered, extractAcronyms, questionText } from '../acronyms/extract';
 import { CONTENT_TARGETS, answerBalance, coverage, listPositionTokens, longestOptionTell, nearDuplicates, objectiveQuotas, pbqTypeCounts } from '../content';
-import { isPbqTemplate } from '../domain/pbq';
+import { isPbqTemplate, partIds, type DiagramPayload } from '../domain/pbq';
 import { effectivePick, stemStatesPick } from '../domain/pick';
 import type { ExamMeta, Question } from '../domain/types';
 import { searchPhrase } from '../learn/learn';
@@ -55,6 +55,31 @@ export function describeShippedBank(meta: ExamMeta, items: Question[], opts: Shi
       expect(items.filter((q) => searchPhrase(q, meta).trim() === '').map((q) => q.id)).toEqual([]);
       const onFallback = items.filter((q) => !q.searchTerm).length;
       console.info(`${meta.code}: ${onFallback} of ${items.length} questions still use the fallback search phrase`);
+    });
+
+    it('keys every part explanation by a real part', () => {
+      // Order parts are positions (0, 1, ...), so a note keyed by step id would never show on the results screen.
+      const bad = items.flatMap((q) => {
+        if (!isPbqTemplate(q.type) || !q.partExplanations) return [];
+        const ids = partIds(q);
+        return Object.keys(q.partExplanations).filter((k) => !ids.includes(k)).map((k) => `${q.id}: ${k}`);
+      });
+      expect(bad).toEqual([]);
+    });
+
+    it('gives every numbered diagram box its own field, with no gap in the numbering', () => {
+      const num = (s: string) => Number(s.trim().match(/^(?:stage|step|phase)?\s*(\d{1,2})\b/i)?.[1]);
+      const bad: string[] = [];
+      for (const q of items.filter((x) => x.type === 'pbq-diagram')) {
+        const d = q.payload as DiagramPayload;
+        const zoneNums = d.zones.map((z) => num(z.name)).filter((n) => Number.isFinite(n));
+        if (zoneNums.length < 2) continue;
+        const gaps = Array.from({ length: Math.max(...zoneNums) }, (_, i) => i + 1).filter((n) => !zoneNums.includes(n));
+        if (gaps.length) bad.push(`${q.id}: no field for ${gaps.join(', ')}`);
+        const unfilled = d.nodes.map((n) => num(n.text ?? '')).filter((n) => Number.isFinite(n) && !zoneNums.includes(n));
+        if (unfilled.length) bad.push(`${q.id}: numbered box ${unfilled.join(', ')} has no field`);
+      }
+      expect(bad).toEqual([]);
     });
 
     it('every acronym token and tag has an expansion', () => {
