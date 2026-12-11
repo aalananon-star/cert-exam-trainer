@@ -495,7 +495,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Column-level encryption with a key the analysts lack"
+          "text": "Masking of the salary column for the analyst role"
         },
         {
           "id": "b",
@@ -516,7 +516,7 @@
         "a"
       ]
     },
-    "explanation": "Encrypting the column keeps the individual values unreadable to a role without the key, while totals can be produced by a controlled path. A backup protects a copy, a schema-wide read account exposes every column, and row-level security filters rows without hiding the amount.",
+    "explanation": "Masking shows the analysts a hidden or rounded amount while the report still runs over the real column. A backup protects a copy, a schema-wide read account exposes every column, and row-level security filters rows without hiding the amount.",
     "acronyms": [],
     "searchTerm": "column level encryption reporting",
     "status": "approved"

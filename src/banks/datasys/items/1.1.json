@@ -956,7 +956,7 @@
         },
         {
           "id": "b",
-          "text": "The engine no longer guarantees a transaction across several orders"
+          "text": "A report that joins orders to customer records needs a different design"
         },
         {
           "id": "c",
@@ -978,7 +978,7 @@
         "b"
       ]
     },
-    "explanation": "One document reads as one unit, which removes the joins for a whole order, and a document store gives weaker guarantees across several documents. Joins to other entities are exactly what the change gives up, documents need no declared fields, and repeating field names can raise storage use.",
+    "explanation": "One document reads as one unit, which removes the joins for a whole order, and a report that joins orders to customer records needs a different design because a document store has no joins across documents. Line items cannot be joined inside the engine, documents need no declared fields, and repeating field names can raise storage use.",
     "acronyms": [],
     "searchTerm": "document versus normalized tables",
     "status": "approved"

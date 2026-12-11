@@ -1335,7 +1335,7 @@
             },
             {
               "id": "none",
-              "text": "None, with the back-end call made under a service credential"
+              "text": "None, with the back-end call attempted as the signed-in user"
             }
           ]
         },
@@ -1363,7 +1363,7 @@
         "rotation": "scheduled"
       }
     },
-    "explanation": "A dedicated service account with a registered principal name lets clients request the right ticket, and delegation limited to the one back-end service keeps a compromise narrow. A person's account or the machine account blurs attribution, an unregistered name leaves clients unable to request a ticket, unconstrained delegation can impersonate users anywhere, and a credential that never rotates stays usable after a leak.",
+    "explanation": "A dedicated service account with a registered principal name lets clients request the right ticket, and delegation limited to the one back-end service keeps a compromise narrow. A person account or the machine account blurs attribution, an unregistered name leaves clients unable to request a ticket, no delegation breaks the second hop, unconstrained delegation can impersonate users anywhere, and a credential that never rotates stays usable after a leak.",
     "partExplanations": {
       "identity": "A dedicated account keeps the service's activity separate and auditable.",
       "spn": "Clients request a ticket for the registered name; without it the request fails.",

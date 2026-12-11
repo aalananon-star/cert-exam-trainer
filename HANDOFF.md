@@ -13,15 +13,27 @@
   `BOUNDS_EXAM=DS0-002 npx playwright test --project=bounds` (8 passed, 360 px and 1280 px).
   Full unit suite: one flaky 5 s DOM timeout (`MockExamFlow > scores a perfect run`) under load; it passes alone.
 
+**Blind review done (2026-12-11).** Six reviewers answered all 615 items from answer-free copies
+(`content-drafts/review/blind/`, made by `make-blind.cjs`); 604 answers were comparable and 603 matched the key.
+Fixes applied:
+- **One wrong key:** `ds2-5-1-data-001` field f3 asked which change cuts the restore file count, but a nightly full also
+  cuts it. The field now asks which change makes every restore need exactly two files, which keeps the differential key.
+- Items that were unclear or had no rule: `ds2-1-1-mcq-024` (engine-dependent option b replaced), `ds2-4-1-mcq-013`
+  (key changed from column encryption to masking, since analysts still need to report), `ds2-2-1-diagram-001`
+  (placement rule added), `ds2-4-3-config-003` (no-delegation option now fails the double hop), `ds2-4-4-order-001`
+  (stem no longer calls the finding confirmed), `ds2-5-1-order-002` (dependency stated), `ds2-5-3-mcq-022`
+  (stem now covers the application tier), `ds2-3-3-mcq-011` (standard named), and the three broken PBQs
+  `ds2-6-1-terminal-001`, `ds2-6-1-terminal-002` and `ds2-6-3-diagram-001` (missing hosts, field and stage names).
+- Remaining soft flags (wording only, no key error): `ds2-2-3-mcq-015`, `ds2-3-1-mcq-019`, `ds2-3-2-mcq-014`,
+  `ds2-3-2-mcq-025`, `ds2-3-3-mcq-021`, `ds2-4-1-mcq-007`, `ds2-4-2-mcq-004`, `ds2-4-3-mcq-019`, `ds2-5-1-mcq-005`,
+  `ds2-1-3-mcq-023`, `ds2-2-2-mcq-002`, `ds2-1-1-mcq-021` (near-duplicate theme).
+- Verified after the fixes: `npx vitest run src/banks/datasys` (19 passed) and
+  `BOUNDS_EXAM=DS0-002 npm run check-bounds` (8 passed).
+
 **Left to do next session, in order:**
-1. Blind subject review of the 615 items: one reviewer answers with `answer`/`explanation` stripped, per domain.
-   All items are `status: "approved"` from a single drafter pass. Highest-risk facts: `ds2-3-1-mcq-012` (deadlock
-   victim), `ds2-3-1-mcq-019` (read-only switch when a volume fills), `ds2-3-2-mcq-008` (log reuse), `ds2-3-2-mcq-018`
-   (online index build), `ds2-4-2-mcq-019` (72-hour breach deadline), `ds2-5-1-mcq-014` (differential with a corrupt
-   file), `ds2-1-2-mcq-019` (HAVING without GROUP BY differs by engine).
-2. 57 of 615 items still use the fallback "Learn more" search phrase; add `searchTerm` where it matters.
-3. Phase 2: lessons (`src/banks/datasys/lessons/<domain>.json`), about 3 per objective, as CySA+ has.
-4. `npm run check` (full gate, e2e included), then `npm run hashes -- --check` and `npm run deploy` (`-- --yes`
+1. 57 of 615 items still use the fallback "Learn more" search phrase; add `searchTerm` where it matters.
+2. Phase 2: lessons (`src/banks/datasys/lessons/<domain>.json`), about 3 per objective, as CySA+ has.
+3. `npm run check` (full gate, e2e included), then `npm run hashes -- --check` and `npm run deploy` (`-- --yes`
    after reading the changed-id list). Deploy publishes 615 new hashes.
 
 # (history) 2026-12-06: new repo home; CySA+ domain 2 lessons live
