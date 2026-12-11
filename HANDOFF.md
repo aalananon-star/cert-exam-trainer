@@ -1,4 +1,4 @@
-# NEXT (2026-12-11): SY0-801 bank drafted and blind-reviewed; lessons and deploy left. START HERE
+# NEXT (2026-12-11): SY0-801 is live (release 436d027fa011). START HERE
 
 **Done this session:** CompTIA Security+ V8 (SY0-801) is registered as the sixth exam, with all 816 items drafted.
 - `src/banks/sy801/` holds `meta.ts` (5 domains 16/24/19/27/14, 27 objectives, 106 printed acronyms plus SLA, SLO,
@@ -49,8 +49,14 @@ now carries the lesson block: 81 lessons, three per objective, real objectives, 
 MCQ checks, unique ids. `npx vitest run src/banks/sy801`: 29/29. A reviewer script
 (`content-drafts/lessons/sy801/check.cjs`, git-ignored) mirrors the schema and passed all 27 files.
 
-**Left to do next session, in order:**
-1. Task 6: `npm run check`, `npm run build:single`, `BOUNDS_EXAM=SY0-801 npm run check-bounds`, then deploy and confirm the live card and the Learn screen.
+**Shipped (2026-12-11).** `npm run check` cleared lint, typecheck and both builds. The unit suite passed except one
+5 s timeout in `MockExamFlow.test.tsx`, which passes alone (16/16). The e2e run had 135 passed, 3 `responsive.spec.ts`
+timeouts at 30 s that pass alone (4/4). `BOUNDS_EXAM=SY0-801 npm run check-bounds`: 8 passed. Deploy pushed release
+`436d027fa011` and gh-pages `c1a6952`. Live at <https://aalananon-star.github.io/cert-exam-trainer/>: the card reads
+"CompTIA Security+ (SY0-801), Stock: 816 questions", and the Learn screen lists 81 lessons in five domains; the first
+opens. Screenshots: `content-drafts/live-sy801-home.png` and `content-drafts/live-sy801-learn.png` (git-ignored).
+
+**Left to do:** nothing on this plan. The card says 816, because the quota section raised the total from 810.
 
 # (history) DS0-002 bank in the repo, not yet reviewed or deployed
 
