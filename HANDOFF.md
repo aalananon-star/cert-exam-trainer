@@ -82,6 +82,12 @@ and the part rules (`content-drafts/audit/`). Results:
 - Two new checks in `shippedChecks` run for every bank: every part explanation must be keyed by a real part, and every
   numbered diagram box must have its own field with no gap in the numbering. Both pass on all five banks (149 tests).
 
+**Deployed 2026-12-11:** release `39b591b4be77` on `Security` (CY0-001 5 questions, DA0-002 14, CS0-004 1,
+DS0-002 5), gh-pages commit `d753b40`. `npm run hashes -- --check` says the content is the published release of
+2026-12-11 (commit `5249370`). Checked on the live site (bundle `index-Co7canP6.js`): the SecAI+ diagram item showed
+6 stage fields with 0 overlapping pairs at 1280 px and at 360 px, and an order-only practice session's review showed
+all 6 part notes for its item.
+
 **Left to do next session, in order:**
 1. **Lessons deployed 2026-12-11:** release `97c7ff3438a0` on `Security` (60 lessons added), gh-pages commit
    `b12b663`; `npm run hashes -- --check` reports the published release of 2026-12-11 (commit `3d158c8`),
