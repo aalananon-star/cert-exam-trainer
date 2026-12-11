@@ -1,0 +1,191 @@
+[
+  {
+    "id": "ds1-4-round-trips-and-query-per-row",
+    "exam": "DS0-002",
+    "area": "1",
+    "title": "Round trips: the cost of asking many small questions",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "meaning": [
+      "A database conversation has a fixed cost before any row is read: the request travels over the network, the server parses it, plans it and sends a reply. A screen that sends one query per row pays that cost once per row.",
+      "An administrator cares because the query-per-row pattern, often called the N plus 1 problem, grows with the data. It looks fast on a test set of ten rows and slow on a page with fifty, and the database shows many look-alike statements rather than one slow one."
+    ],
+    "rule": [
+      "Look for the pattern in the statement log: many statements with the same text and only a parameter changed, one after another. When the count of statements rises with the number of rows on the page, a mapping layer is loading a related record per row.",
+      "The fix is to ask once. A join, or a fetch that loads the related rows in one statement, returns the same data in one round trip. Do this at the mapping layer with an eager load setting, not by a loop over the results.",
+      "Send batches when you must send many changes. One insert with many value rows, or one set-based update, costs one parse and one plan. The same change sent row by row repeats that work for every row and holds locks longer.",
+      "Keep transactions short. A transaction that waits while a person types holds locks and connections for as long as the person takes, so other sessions queue behind a decision that has nothing to do with them.",
+      "Size the connection pool to the database, not to the user count. A pool of twenty connections serving three hundred active users makes requests wait for a free connection, and a larger pool only moves the queue into the database, where it costs memory and context switching."
+    ],
+    "example": {
+      "intro": "A page shows fifty orders and, for each one, the name of the customer. The first version sends a separate lookup for each order.",
+      "table": {
+        "caption": "One page, two designs",
+        "head": [
+          "Design",
+          "Statements sent",
+          "Where the time goes"
+        ],
+        "rows": [
+          [
+            "Query per row",
+            "1 plus 50",
+            "Network and planning, 50 times"
+          ],
+          [
+            "One join",
+            "1",
+            "One plan, one reply"
+          ],
+          [
+            "Batched update of 1000 rows",
+            "1",
+            "One parse, one plan, one commit"
+          ]
+        ]
+      },
+      "steps": [
+        "The statement log shows fifty-one statements and fifty of them differ only in the order identifier, so the page matches the query-per-row pattern.",
+        "Replace the loop with one join on the order table, and read only the columns the page shows.",
+        "Measure again: the statement count should not change when the page shows more rows. That is the sign the fix worked."
+      ]
+    },
+    "trap": {
+      "wrong": "The page is slow because the queries are slow, so each one needs tuning.",
+      "why": "Fifty small queries can each take a millisecond and still add up, because the cost is per call, not per row read. Check the number of statements before you tune any single one. Many fast look-alike statements point to a round-trip problem, not a plan problem."
+    },
+    "checkIds": [
+      "ds2-1-4-mcq-001",
+      "ds2-1-4-mcq-005",
+      "ds2-1-4-mcq-012",
+      "ds2-1-4-mcq-013"
+    ]
+  },
+  {
+    "id": "ds1-4-indexes-and-the-shape-of-a-filter",
+    "exam": "DS0-002",
+    "area": "1",
+    "title": "Why a filter ignores the index",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "meaning": [
+      "An index is a sorted structure that lets the engine find rows without reading the table. It helps only when the filter matches how the index is built. A filter that wraps the column in a function, or an index that leads with the wrong column, leaves the engine with a full scan.",
+      "An administrator cares because the query text looks reasonable while the plan reads every row. The usual fixes are small: compare the column plainly, and order the index columns as the query uses them."
+    ],
+    "rule": [
+      "Start with the plan. A full scan on a filtered lookup over a large table means the engine found no usable index, and the first fix is an index on the filtered column, not more memory.",
+      "Keep the column bare on one side of the comparison. A condition such as a function applied to the column, or a cast of it, prevents the engine from using the index on that column, because the sorted values no longer match the compared values. Compare against a normalized value stored once, or build an index on the expression.",
+      "Order matters in a composite index. The first column should be the one the query filters on with equality, and the next should support the sort or the extra filter. An index on the sort column alone cannot seek, and an index on the filter column alone still has to sort.",
+      "Bind values instead of building text. A parameterized statement reuses one plan for many calls, while a new string per call forces a parse and a plan each time and also opens the door to injection. Bound values keep the plan cache useful and the code safe.",
+      "Plans depend on statistics. After a large load or a delete of most rows, refresh statistics so the engine sees the new distribution, and check the plan again. A plan chosen for yesterday's data can be the reason today's query scans."
+    ],
+    "example": {
+      "intro": "A support screen looks up one customer by email. The table has two million rows and an index on the email column. The screen takes four seconds.",
+      "table": {
+        "caption": "Three versions of one filter",
+        "head": [
+          "Filter",
+          "Index used",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "`UPPER(email) = ...`",
+            "No",
+            "The function hides the column values from the index"
+          ],
+          [
+            "`email = ...`",
+            "Yes",
+            "Plain comparison on the indexed column"
+          ],
+          [
+            "`status = ... ORDER BY created_at`",
+            "Only with both columns",
+            "Needs a composite index that leads with status"
+          ]
+        ]
+      },
+      "steps": [
+        "The screen wraps the column in a function to ignore case, so the index cannot be used and every row is read.",
+        "Store the address in one case at write time, or build an index on the expression, then compare the column plainly.",
+        "For the second query, create a composite index that leads with status and carries the sort column, so the engine can seek and then read rows in order."
+      ]
+    },
+    "trap": {
+      "wrong": "An index on a column is enough, so any query that mentions that column will be fast.",
+      "why": "An index helps only when the comparison matches its shape. Wrapping the column in a function, comparing a different type, or filtering on the second column of a composite index leaves the index unused. Read the plan to see which access path the engine chose."
+    },
+    "checkIds": [
+      "ds2-1-4-mcq-007",
+      "ds2-1-4-mcq-008",
+      "ds2-1-4-mcq-020",
+      "ds2-1-4-mcq-010"
+    ]
+  },
+  {
+    "id": "ds1-4-measure-then-prove-the-change",
+    "exam": "DS0-002",
+    "area": "1",
+    "title": "Measure first, then prove the change",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "meaning": [
+      "A slow screen can lose time in the browser, the application code, the network or the database. Guessing which part is slow leads to changes that cost work and fix nothing. The first step is always a measurement that separates those parts.",
+      "An administrator cares because a change is only an improvement if a number says so. The same measurement, taken before and after on a realistic data set, is what turns an opinion into evidence."
+    ],
+    "rule": [
+      "Measure where the time goes before you change code. Compare the time the page takes with the time the database reports for its statements. A page that takes four seconds while the statements take half a second is not a database problem.",
+      "Count statements and time them at realistic volume. A test on an empty or tiny database chooses a different plan and hides both the round-trip cost and the scan, so the number it gives is meaningless.",
+      "Capture the statements the mapping layer generates. Most frameworks can log them, and that log is the only reliable way to see what the code actually sends. The same log shows repeated look-alike statements, over-wide selects and missing filters.",
+      "Test a library or engine upgrade on a realistic copy before release. A new version can change the generated statements or the chosen plans, and a build that passes on an empty database will not show the difference.",
+      "Trim the data the code asks for. A mapping layer that reads thirty columns to show three, or tracks every row for a later change that never happens, makes the server do work that no screen uses. Select the columns, disable tracking for read-only work, and page results at the server."
+    ],
+    "example": {
+      "intro": "A report page takes six seconds. The team has three candidate fixes: more memory, a rewrite of one query, or a change to the mapping layer.",
+      "table": {
+        "caption": "What each measurement shows",
+        "head": [
+          "Measurement",
+          "Result",
+          "Conclusion"
+        ],
+        "rows": [
+          [
+            "Statement count",
+            "121 statements for 40 rows",
+            "Query-per-row pattern"
+          ],
+          [
+            "Time inside the database",
+            "0.9 seconds of 6",
+            "Most time is outside the database"
+          ],
+          [
+            "Rows sent to the page",
+            "40 rows, 30 columns each",
+            "Reads far more than the screen shows"
+          ]
+        ]
+      },
+      "steps": [
+        "The count of 121 statements for 40 rows is the query-per-row pattern, so one fix is to load the related rows in one statement.",
+        "Most of the time is outside the database, so more database memory would not help. The network and the page rendering need their own measurement.",
+        "Select the three columns the screen shows and disable tracking for this read. Then repeat all three measurements on the same data and compare."
+      ]
+    },
+    "trap": {
+      "wrong": "The query is the slow part, because the page is slow and the page reads from the database.",
+      "why": "Every page reads from the database, but that does not show where the time goes. Compare server time with total time, and count the statements. A quick query sent two hundred times spends its time in round trips, not in the query plan."
+    },
+    "checkIds": [
+      "ds2-1-4-mcq-017",
+      "ds2-1-4-mcq-024",
+      "ds2-1-4-mcq-018",
+      "ds2-1-4-mcq-021"
+    ]
+  }
+]

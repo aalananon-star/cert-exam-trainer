@@ -1,0 +1,208 @@
+[
+  {
+    "id": "ds4-1-three-states-of-data",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "Three states of data, three different controls",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "meaning": [
+      "A database keeps the same rows in three places at once: on a disk or backup, on the wire between the client and the server, and in memory while a query runs. Each state is open to a different attack, so each state needs a control of its own.",
+      "The analyst cares because a finding usually names the state that was left open. Naming the state tells you which control to ask for and which claim to stop trusting."
+    ],
+    "rule": [
+      "At rest means files, backups, replicas and dumps that sit on storage. Volume encryption, table or column encryption, and a key held away from the data protect this state. If the key file sits beside the backup, a thief who copies the backup copies the key as well.",
+      "In motion means values that travel from the client, through the application and to the server. Transport Layer Security (TLS) on the connection protects the session, and the client must check the certificate so an impostor in the path is refused. Turning validation off removes that check.",
+      "In use means rows that sit in memory while a query runs. Confidential computing keeps that memory private to the running workload, so a memory dump taken from the host or from another tenant fails.",
+      "Pick the control by the state, then test the key story. Ask where the key lives, who may use it, how it is rotated and whether old data stays readable after rotation. A control with a weak key story protects nothing.",
+      "A single record can need all three. A card number is encrypted on the disk, sent inside a protected session and decrypted in memory, so a design that covers one state still leaves two paths in."
+    ],
+    "example": {
+      "intro": "A team reviews three findings from a security assessment of one order database. Each finding names a different place where a record lives.",
+      "table": {
+        "caption": "Three findings, one record",
+        "head": [
+          "Finding",
+          "State",
+          "Control that fits"
+        ],
+        "rows": [
+          [
+            "The nightly backup sits on a share with open read access",
+            "At rest",
+            "Volume encryption, with the key in a separate vault"
+          ],
+          [
+            "The application accepts any certificate from the server",
+            "In motion",
+            "A validated certificate on the connection"
+          ],
+          [
+            "A report job dumps decrypted rows into a temporary table in memory",
+            "In use",
+            "A confidential computing boundary around the job"
+          ]
+        ]
+      },
+      "steps": [
+        "The backup is stored, so it is at rest. Encryption helps only if the key is not on the same share.",
+        "The session is travelling, so it is in motion. A certificate that the client validates stops a host in the middle from reading the session.",
+        "The rows are being worked on, so they are in use. Encryption on disk does nothing here, because the data is already decrypted.",
+        "The three findings need three fixes. Each one closes one state, and none of them closes the other two."
+      ]
+    },
+    "trap": {
+      "wrong": "Once the database disk is encrypted, the data is safe.",
+      "why": "Disk encryption covers one state only. Values leave the disk as readable data when they travel to a client and when a query loads them into memory. Ask which state each control covers, and check that a control exists for all three."
+    },
+    "checkIds": [
+      "ds2-4-1-mcq-001",
+      "ds2-4-1-mcq-003",
+      "ds2-4-1-mcq-017",
+      "ds2-4-1-mcq-018",
+      "ds2-4-1-mcq-022"
+    ]
+  },
+  {
+    "id": "ds4-1-hide-or-break-the-link",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "Masking, anonymization, tokenization and suppression",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "meaning": [
+      "Four techniques change or hide values in a table, and they are easy to mix up. They differ in two ways: what still works after the change, and whether someone can get the original value back.",
+      "The analyst cares because each one answers a different need. A support agent must still check a number that a caller reads out, while an analyst must report on a set that no one can trace back to a person."
+    ],
+    "rule": [
+      "Masking hides part of each value, for example all but the last four characters, while the record stays usable. The full value still exists in the source table, so masking is not a way to publish data.",
+      "Anonymization breaks the link between a row and a person. The result must not be reversible, even when someone combines it with public records.",
+      "Tokenization replaces a value with a reference and keeps the mapping in a separate vault. The reference means nothing on its own, so a system that must not hold card numbers can hold tokens instead.",
+      "Suppression leaves a value or a row out. Suppressing a small count, such as a cell under five patients, stops the count from pointing at one person.",
+      "Choose by the work that must continue: match a record (masking), report on the whole set without identity (anonymization), pass a reference between systems (tokenization), hide a small group (suppression)."
+    ],
+    "example": {
+      "intro": "A retail company receives four requests in one week. Each request needs a different treatment of the same customer table.",
+      "table": {
+        "caption": "Four requests for one table",
+        "head": [
+          "Request",
+          "Technique",
+          "What must still work"
+        ],
+        "rows": [
+          [
+            "Support confirms the last four digits of a card",
+            "Masking",
+            "The agent compares what the caller reads out"
+          ],
+          [
+            "A university receives purchase history for research",
+            "Anonymization",
+            "Totals and trends, with no route back to a person"
+          ],
+          [
+            "The order system must not store card numbers",
+            "Tokenization",
+            "Charges run through the payment provider"
+          ],
+          [
+            "A health report hides cells with fewer than five patients",
+            "Suppression",
+            "Every other cell stays visible"
+          ]
+        ]
+      },
+      "steps": [
+        "Support needs a partial value and a working record, so masking fits. The agent cannot see the full number.",
+        "Research needs the pattern of purchases, not the people, so the rows are anonymized before they leave.",
+        "The order system needs to name a payment without holding it, so a token from the provider fits.",
+        "The health report keeps its totals but leaves out a small cell that could point at one patient.",
+        "One table can serve all four needs, as long as each copy is treated before it is used."
+      ]
+    },
+    "trap": {
+      "wrong": "A masked table is anonymized, so it can be shared freely.",
+      "why": "Masking keeps the rest of the row, and a birth date with a postal code often points at one person. Anonymization must survive a match against other sources. Treat a masked extract as confidential until a test shows it cannot be re-identified."
+    },
+    "checkIds": [
+      "ds2-4-1-mcq-004",
+      "ds2-4-1-mcq-005",
+      "ds2-4-1-mcq-006",
+      "ds2-4-1-mcq-014",
+      "ds2-4-1-mcq-023"
+    ]
+  },
+  {
+    "id": "ds4-1-few-rights-and-a-clean-end",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "Few rights, a trail, and a clean end of life",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "meaning": [
+      "A data security review asks three questions about the people and systems that touch a database: what may they reach, what did they do, and what is left when the data is no longer needed. Each question has a control.",
+      "The analyst cares because most database incidents start with an account that had more rights than its job needed, or end with data that outlived its purpose in a backup or a retired disk."
+    ],
+    "rule": [
+      "Least privilege gives an account only the objects and actions its work needs. A reporting service reads four tables, so it gets read rights on those four and nothing else. Rights that come with a job title belong in a role, not in a personal grant.",
+      "Reviews keep rights honest. A quarterly review looks for dormant accounts, accounts with wider grants than their role, and connection requests from hosts that should not reach the database. A dormant account is disabled first and its owner confirms whether it is still needed.",
+      "Records show what happened. Authentication and grant changes go to a log that the database team cannot edit. When an intrusion is suspected, take a copy of the table and log files with hashes before anyone runs a query against the live data.",
+      "A delete in the live table does not remove the rows from backups, replicas and exports, so a retention or erasure job must cover those copies as well.",
+      "At the end of life, destroy the key that protects the data. Crypto-shredding makes every encrypted block unreadable at once and leaves a record of the act. A quick format or a file delete leaves the blocks in place."
+    ],
+    "example": {
+      "intro": "An account review of a sales database turns up four findings. The team must choose the first action for each.",
+      "table": {
+        "caption": "Findings from one account review",
+        "head": [
+          "Finding",
+          "Risk",
+          "First action"
+        ],
+        "rows": [
+          [
+            "40 accounts have not signed in for a year",
+            "Standing access with no owner watching",
+            "Disable them, then ask the owners"
+          ],
+          [
+            "The reporting account holds control on every schema",
+            "A fault or an attacker can change any object",
+            "Replace the grants with read rights on the four tables it uses"
+          ],
+          [
+            "Sessions arrive from a subnet outside the contract",
+            "An unknown host can reach the database",
+            "Block the range, then trace the source"
+          ],
+          [
+            "An old disk leaves the building with live tables",
+            "Data is readable after disposal",
+            "Destroy the volume key and verify a sample"
+          ]
+        ]
+      },
+      "steps": [
+        "The dormant accounts are the fastest win: disabling them removes access at once, and the owner decides whether the account returns.",
+        "The reporting account is over-granted, so read rights on the four tables close the gap without breaking the report.",
+        "The unknown subnet is not an account problem at all, so the network rule changes first and the session source is traced.",
+        "The disk still holds readable data, so the key is destroyed before it leaves and a sample check proves the result."
+      ]
+    },
+    "trap": {
+      "wrong": "Deleting the rows from the table completes a retention job.",
+      "why": "Backups, replicas and old exports still hold the rows, and a restore would bring them back. State how long a backup may keep a deleted record, then confirm that restores from that window are handled the same way."
+    },
+    "checkIds": [
+      "ds2-4-1-mcq-008",
+      "ds2-4-1-mcq-009",
+      "ds2-4-1-mcq-010",
+      "ds2-4-1-mcq-019",
+      "ds2-4-1-mcq-020"
+    ]
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "ds6-3-prompts-context-and-limits",
+    "exam": "DS0-002",
+    "area": "6",
+    "title": "Prompts, context and answers that are invented",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "meaning": [
+      "A large language model (`LLM`) answers from the text in the request, called the prompt, and from what it learned during training. It has no live view of your database and no memory beyond the conversation.",
+      "An analyst cares because an assistant that sounds confident can name a column that does not exist. The prompt and the settings decide how much of that risk you carry."
+    ],
+    "rule": [
+      "Prompt engineering changes the request, not the model: the instructions, the examples, the output format and the role the assistant should take. It is the cheapest control and the first one to try.",
+      "Sampling settings decide how much variation a reply has. A temperature above zero gives different answers to the same prompt. For extraction and other repeatable work, set it to zero so the same input gives the same output.",
+      "The context window is the fixed amount of text a request can hold. In a long chat the oldest turns fall out of it, which is why a detail from the first message is lost. Restate the key facts or summarize the earlier turns.",
+      "An ungrounded answer invents detail that fits the pattern. A precise figure that appears in no supplied document is the classic sign. Ask for quotes from the source text and check each claim against it.",
+      "Generated code and `SQL` need the same review. The model may name tables or columns that do not exist, so validate against the live schema and run the code against a copy before it touches production."
+    ],
+    "example": {
+      "intro": "A team builds a helper that turns support tickets into short summaries for a queue. Two summaries of the same ticket come back with different wording, and one names a product version that the ticket never mentions.",
+      "table": {
+        "caption": "Two runs of the same request",
+        "head": [
+          "Run",
+          "Summary",
+          "Problem"
+        ],
+        "rows": [
+          [
+            "First",
+            "Printer drops from the network after update 4.2",
+            "Faithful to the ticket"
+          ],
+          [
+            "Second",
+            "Printer fails after update 5.0, firmware fault suspected",
+            "Version and cause appear nowhere in the ticket"
+          ]
+        ]
+      },
+      "steps": [
+        "The two summaries differ because the sampling setting allows variation. For a queue summary that people compare, a fixed setting gives a stable result.",
+        "The second run invented a version and a cause. This is a made-up answer, not a reading of the ticket, and it would send the queue in the wrong direction.",
+        "Add a rule to the prompt: use only the ticket text, quote the sentence for each claim, and write unknown where the text is silent.",
+        "Test with a ticket that has no clear cause. A good assistant says so, and a weak one invents a cause."
+      ]
+    },
+    "trap": {
+      "wrong": "Setting the temperature to zero makes the answers correct.",
+      "why": "A low setting makes the reply repeatable, not true. The same wrong column or invented figure comes back every time, which can look like confidence. Correctness comes from grounding the answer in supplied text and checking it."
+    },
+    "checkIds": [
+      "ds2-6-3-mcq-009",
+      "ds2-6-3-mcq-012",
+      "ds2-6-3-mcq-018",
+      "ds2-6-3-mcq-019"
+    ]
+  },
+  {
+    "id": "ds6-3-retrieval-and-fresh-data",
+    "exam": "DS0-002",
+    "area": "6",
+    "title": "Retrieval: giving the assistant the right pages",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "meaning": [
+      "Retrieval-augmented generation (`RAG`) splits a body of documents into passages, finds the passages closest to the question, and puts them in the prompt. The model then writes an answer from those pages rather than from memory.",
+      "An analyst cares because most wrong answers about policy, prices or schemas are retrieval faults: the right page was never found, or the page found is out of date."
+    ],
+    "rule": [
+      "Split the source into passages small enough to fit the context window, with some overlap so a sentence that crosses a boundary still appears whole. Store a numeric vector for each passage.",
+      "At question time, compare the question vector with the stored vectors, take the closest passages and place them in the prompt. Quality depends on the split, the overlap and the match, not on the model alone.",
+      "The index ages faster than the documents. When a policy or price list changes, the passages must be rebuilt, or the assistant will cite the retired version with full confidence.",
+      "Stale data shows in the answers: prices from an earlier quarter, products added last week missing from the reply, a policy revision that the assistant still calls current.",
+      "Controls that work: require a citation for each factual claim, show the retrieved passages next to the answer, and test with questions the documents cannot answer. A good assistant says that it does not know."
+    ],
+    "example": {
+      "intro": "A company loads its travel policy into a retrieval assistant. The policy is revised in March: the hotel limit rises and the approval step moves to a new portal.",
+      "table": {
+        "caption": "Questions after the March revision",
+        "head": [
+          "Question",
+          "Answer given",
+          "Fault"
+        ],
+        "rows": [
+          [
+            "What is the hotel limit?",
+            "The old limit, with the February policy cited",
+            "Index not rebuilt"
+          ],
+          [
+            "Where do I request approval?",
+            "The old portal, with a February page cited",
+            "Index not rebuilt"
+          ],
+          [
+            "Can I book a flight for a colleague?",
+            "A clear answer from the current policy",
+            "None"
+          ]
+        ]
+      },
+      "steps": [
+        "Both wrong answers cite a February page, so the model did its job: it quoted what retrieval returned. The fault is in the index.",
+        "Rebuild the passages from the March document, then ask the same questions again. Both answers should now cite the March page.",
+        "Add a check to the load step: record the document version and its date with every passage, so an old citation is visible in the answer.",
+        "Keep a set of questions that the documents cannot answer, and run it after every rebuild. An assistant that invents an answer there is not ready."
+      ]
+    },
+    "trap": {
+      "wrong": "An answer with a citation is reliable because the source is named.",
+      "why": "A citation proves only that some passage was retrieved, and that passage may be old, loosely related or about another product. Read the cited passage and compare its date and scope with the question before you trust the claim."
+    },
+    "checkIds": [
+      "ds2-6-3-mcq-002",
+      "ds2-6-3-mcq-010",
+      "ds2-6-3-mcq-017",
+      "ds2-6-3-mcq-021",
+      "ds2-6-3-mcq-022"
+    ]
+  },
+  {
+    "id": "ds6-3-automation-tools-and-review",
+    "exam": "DS0-002",
+    "area": "6",
+    "title": "Choosing the tool: rules, learning, libraries and a person",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "meaning": [
+      "Not every repetitive task needs a model. Some jobs follow fixed rules against a stable screen, some need a pattern learned from examples, and some need a person to approve the result.",
+      "An analyst cares because the wrong tool costs more than the manual work it replaces. A rule based robot breaks on a moved button, and a model trained on the wrong sample gives confident nonsense."
+    ],
+    "rule": [
+      "Robotic process automation (`RPA`) copies a person's fixed steps against an interface. It is quick to build and easy to explain, and it fails as soon as the layout changes, because it looks for the same button in the same place.",
+      "Machine learning (`ML`) fits when the rule cannot be written down but examples exist, such as sorting messages into categories. It needs labelled data, a test split and a check that new data still looks like the training data.",
+      "Libraries do the data work. `pandas` filters, groups and joins labelled tables; NumPy gives typed arrays and fast element-wise math; scikit-learn splits data, trains a model and scores it. In R, the tidyverse packages reshape, group and summarize.",
+      "Human in the loop (`HITL`) keeps a person on the decision. Use it when an error is costly or hard to undo, such as a refund, a customer reply or a change to production data. The person approves, and the record shows who did.",
+      "Generated code and `SQL` need review before they run. Check the names against the live schema, grant the least access the job needs, and run it against a copy first. A person owns the result, not the assistant."
+    ],
+    "example": {
+      "intro": "A finance team enters supplier invoices into a portal. Each invoice has a fixed form, and the totals must match to the cent before payment.",
+      "table": {
+        "caption": "Task and the tool that fits",
+        "head": [
+          "Task",
+          "Tool",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "Copy totals into fixed portal fields",
+            "Rule based automation",
+            "The steps and the layout are the same every day"
+          ],
+          [
+            "Flag invoices that look unusual",
+            "Machine learning",
+            "No simple rule describes an unusual invoice"
+          ],
+          [
+            "Release payment",
+            "A person approves",
+            "A wrong payment is hard to reverse"
+          ]
+        ]
+      },
+      "steps": [
+        "Start with the steps. The portal entry is fixed, so a recorded sequence with a check on each field is enough and needs no training data.",
+        "The unusual invoice check has no written rule. A model trained on past reviewed invoices can score new ones, as long as the finance team reviews the flags.",
+        "Payment is not automated at all. The robot fills the form and the person approves, so an error is caught before money moves.",
+        "Plan for change. The portal team must warn about layout changes, and the robot must fail loudly on a missing field rather than type into the wrong one."
+      ]
+    },
+    "trap": {
+      "wrong": "An AI model is the modern choice for any repetitive task, so use it in place of fixed scripting.",
+      "why": "When the steps and the interface are stable, a fixed script is cheaper, faster and easier to test, and it fails with a clear message. A model adds training data, evaluation and drift checks. Choose by the shape of the task, not by what is new."
+    },
+    "checkIds": [
+      "ds2-6-3-mcq-003",
+      "ds2-6-3-mcq-006",
+      "ds2-6-3-mcq-008",
+      "ds2-6-3-mcq-011",
+      "ds2-6-3-mcq-016"
+    ]
+  }
+]

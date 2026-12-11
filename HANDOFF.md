@@ -30,9 +30,21 @@ Fixes applied:
 - Verified after the fixes: `npx vitest run src/banks/datasys` (19 passed) and
   `BOUNDS_EXAM=DS0-002 npm run check-bounds` (8 passed).
 
+**Lessons added (2026-12-11).** 60 lessons, 3 for each of the 20 objectives, in
+`src/banks/datasys/lessons/<objective>.json` (20 files, one array each), in the CySA+ shape: `meaning`, `rule`
+(no `formula`), `example` with a table and steps, `trap`, and 3 to 5 approved MCQ `checkIds` from the same
+objective. Ids start with `ds<domain>-`. No lesson has a `diagram`, because `src/banks/lessons.test.ts` compares the
+full diagram-lesson map exactly. `meta.ts` gained three community acronyms that the prose uses: CN, GMT, SHA.
+`src/banks/datasys/bank.test.ts` now passes `lessonText` and the primer topics to the acronym check and asserts the
+area, the three-lessons-per-objective target, the check ids, the `ds<area>-` prefix and unique ids.
+Verified: `node content-drafts/lessons/validate.cjs src/banks/datasys/lessons/*.json` (no problems), full unit suite
+128 files passed at `--maxWorkers=3`, `npm run build:single`, and the bounds e2e "every other screen" test at 360 px
+and 1280 px (2 passed), which opens all 60 lesson pages. A browser run on `dist-single` showed the Learn screen lists
+60 lessons, opens one, and starts its check ("Item 1 of 3").
+
 **Left to do next session, in order:**
 1. 57 of 615 items still use the fallback "Learn more" search phrase; add `searchTerm` where it matters.
-2. Phase 2: lessons (`src/banks/datasys/lessons/<domain>.json`), about 3 per objective, as CySA+ has.
+2. The lessons are committed but not deployed; the live site still reports "0 lessons" for DS0-002.
 3. **Deployed 2026-12-11:** release `71368af4fd82` on `Security` (615 questions added), gh-pages commit `09db5d7`.
    `npm run hashes -- --check` says the content is the published release of 2026-12-11 (commit `a4fbfeb`).
    Live site shows `CompTIA DataSys+ (DS0-002)` with `Stock: 615 questions`.

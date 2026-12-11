@@ -1,0 +1,201 @@
+[
+  {
+    "id": "ds5-1-backup-types-and-restore-chains",
+    "exam": "DS0-002",
+    "area": "5",
+    "title": "Full, differential and incremental: what a restore needs",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "meaning": [
+      "A backup plan answers one question: which files bring the database back to a chosen moment? Full, differential and incremental backups record changes at different rates, so each plan needs a different chain of files. The chain, not any single file, is the unit that restores a database.",
+      "A database administrator (DBA) picks the mix that fits the size of the database, the time the copy may run, and the restore time the business accepts."
+    ],
+    "rule": [
+      "A full backup copies every used page, or every row for a logical dump. It stands alone: restore it and you hold the state at the moment the copy started.",
+      "A differential backup copies every change since the last full backup. It grows through the week, but any single differential plus the full backup reaches the state at the end of that differential. Use the newest one, because older differentials add nothing.",
+      "An incremental backup copies only the changes since the last backup of any type. Files stay small, but the chain is strict: apply the full backup, then every incremental in order. One missing link stops the restore at the day before it.",
+      "The smallest valid restore is a full backup plus, for a differential plan, one differential; for an incremental plan, every incremental back to the full. A corrupt differential can be skipped because the next one already holds its changes. A missing incremental cannot, because each holds only its own period.",
+      "Compare the costs. Differentials give short restores and larger backup files. Incrementals keep nightly jobs small and make restores long and fragile. Choose by which cost hurts more: the backup window or the recovery time."
+    ],
+    "example": {
+      "intro": "A sales database takes a full backup on Sunday and a differential each night. The team must restore the Thursday state.",
+      "table": {
+        "caption": "Differential plan: Sunday full, then one differential each night",
+        "head": [
+          "Night",
+          "File written",
+          "Restore to this night needs"
+        ],
+        "rows": [
+          [
+            "Sunday",
+            "full",
+            "the full file only"
+          ],
+          [
+            "Monday",
+            "differential",
+            "the full file plus the Monday file"
+          ],
+          [
+            "Wednesday",
+            "differential",
+            "the full file plus the Wednesday file"
+          ],
+          [
+            "Thursday",
+            "differential",
+            "the full file plus the Thursday file"
+          ]
+        ]
+      },
+      "steps": [
+        "To reach Thursday night, restore Sunday's full backup and then the Thursday differential. Wednesday's file is not needed, and applying it would write the same changes twice.",
+        "If Wednesday's differential is corrupt, nothing changes: Thursday's file already holds every change since Sunday.",
+        "Now run the same week with incrementals. To reach Thursday you need the Sunday full backup and the Monday, Tuesday, Wednesday and Thursday files, applied in order.",
+        "Lose Tuesday's incremental and the restore stops at Monday night. No later file fills the gap, because each holds only its own day."
+      ]
+    },
+    "trap": {
+      "wrong": "A differential backup holds only the changes since the night before.",
+      "why": "That describes an incremental backup. A differential reaches back to the last full backup, so it grows every night and one newest file is enough. Read the plan's definitions before you pick files for a restore."
+    },
+    "checkIds": [
+      "ds2-5-1-mcq-001",
+      "ds2-5-1-mcq-002",
+      "ds2-5-1-mcq-003",
+      "ds2-5-1-mcq-014",
+      "ds2-5-1-mcq-015"
+    ]
+  },
+  {
+    "id": "ds5-1-physical-logical-snapshot-and-point-in-time",
+    "exam": "DS0-002",
+    "area": "5",
+    "title": "Copy methods: physical, logical, snapshot and point in time",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "meaning": [
+      "A backup can copy storage, copy statements, or freeze the storage for a moment. Each method has its own use: rebuild the same engine, move data to another engine, or undo a mistake quickly.",
+      "A DBA also needs a consistent copy. A database that keeps changing during the copy can produce rows that never existed at one moment."
+    ],
+    "rule": [
+      "A physical backup copies the data files and log files of the engine. Restores are fast and exact, but the copy fits that engine and that file layout. This is the usual base for a recovery plan.",
+      "A logical dump writes schema and rows as Structured Query Language (SQL) statements. Any engine that reads those statements can load them, so a dump moves one table to another platform. Writing and restoring a dump is slower on a large database.",
+      "A storage snapshot records the volume at one moment, usually by copying only changed blocks, so it takes seconds and uses little space. It protects against a bad change, not against loss of the array: the snapshot lives on the same storage as the data.",
+      "A consistent copy is taken from one point in time. The options are a quiet period with no writes, a snapshot, or a dump from a replica that takes no writes. Without one, a dump of several tables can hold an order whose rows were deleted halfway through the run.",
+      "With full recovery and log backups, a restore can stop at a chosen moment: restore the full backup, then apply log backups up to, but not including, the mistake. The result is the state a minute before the bad delete, not the state at the last nightly copy."
+    ],
+    "example": {
+      "intro": "An analyst deletes the wrong rows at 14:05. The database takes a full backup each night at 01:00, log backups every 15 minutes, and a storage snapshot each hour.",
+      "table": {
+        "caption": "What each copy can reach after the delete",
+        "head": [
+          "Copy",
+          "Written",
+          "Reaches"
+        ],
+        "rows": [
+          [
+            "full backup",
+            "01:00",
+            "the state at 01:00"
+          ],
+          [
+            "log backup",
+            "14:00",
+            "the state at 14:00, once applied to the full"
+          ],
+          [
+            "storage snapshot",
+            "14:00",
+            "the state at 14:00, on the same array only"
+          ]
+        ]
+      },
+      "steps": [
+        "Restore the 01:00 full backup to a test instance.",
+        "Apply log backups in order up to the 14:00 file. The 14:15 file holds the delete at 14:05, so stop before it.",
+        "Check that the deleted rows are back, then copy them to production or point the application at the restored copy.",
+        "Do not treat the snapshot as the only copy. It cannot help if the array itself is lost."
+      ]
+    },
+    "trap": {
+      "wrong": "A snapshot is a full backup, so it can replace the nightly copy.",
+      "why": "A snapshot is a view of one volume at one moment, and it stays on the same storage. Lose the array and you lose the snapshot with the data. Keep snapshots for fast undo, and keep a separate copy on other media for a disaster."
+    },
+    "checkIds": [
+      "ds2-5-1-mcq-004",
+      "ds2-5-1-mcq-005",
+      "ds2-5-1-mcq-010",
+      "ds2-5-1-mcq-012"
+    ]
+  },
+  {
+    "id": "ds5-1-operating-and-proving-backups",
+    "exam": "DS0-002",
+    "area": "5",
+    "title": "Run the job, then prove the copy works",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "meaning": [
+      "A backup job that reports success has only said that it wrote a file. The copy must be checked, stored safely, kept as long as the rules demand, and restored on purpose at least once.",
+      "This lesson covers the controls around the job: schedule, verification, retention, off-site copies and test restores."
+    ],
+    "rule": [
+      "Schedule the heavy copy when users are quiet. If a full backup now runs into business hours, add nightly differentials and keep the full weekly. Do not move the full into the busy period and do not drop compression to save time.",
+      "Verify each file inside the same automated job. Write a checksum, read the file back, compare the values and list the archive contents. Also alert on a missed run, because a silent skip leaves the site with no current copy.",
+      "Keep retention by rule, not by disk size. When a regulation asks for years of monthly copies, archive a monthly copy to storage with a long life. A longer window on the production volume still expires.",
+      "Test restores on a separate instance, never over production. A test proves that the file opens, the schema loads, the rows arrive and the restore finishes inside the time target. Reading the job log proves nothing about the file.",
+      "Keep one copy off site. Encrypt the media, sign it in and out, and store it where a fire or a flood cannot reach both copies."
+    ],
+    "example": {
+      "intro": "A nightly job writes `sales_full_2026-12-07.tar.gz` and reports success. The operator must show that the file is usable.",
+      "table": {
+        "caption": "Checks that run in the nightly job",
+        "head": [
+          "Check",
+          "How",
+          "Catches"
+        ],
+        "rows": [
+          [
+            "checksum",
+            "compare the stored hash with the hash of the file",
+            "a truncated file or a media error"
+          ],
+          [
+            "read back",
+            "`tar tf sales_full_2026-12-07.tar.gz`",
+            "an archive that will not open"
+          ],
+          [
+            "restore test",
+            "load into the test instance",
+            "schema or row errors, and a slow restore"
+          ]
+        ]
+      },
+      "steps": [
+        "Compute the hash after the write and compare it with the value the job recorded. A difference means the bytes on disk do not match what was written.",
+        "List the archive contents. A truncated file fails here even when the job log says success.",
+        "Restore into the test instance and count rows in a key table. Compare the count with production for that night.",
+        "Time the restore. If it runs longer than the recovery time target, change the plan: a faster disk, more frequent full backups, or a shorter chain."
+      ]
+    },
+    "trap": {
+      "wrong": "The backup log says success, so the restore will work.",
+      "why": "The log reports what the copy process did, not what the file holds. A bug, a full disk or a media error can leave a file that will not open. Only a test restore shows that the file, the schema and the rows are usable, so schedule one and record the result."
+    },
+    "checkIds": [
+      "ds2-5-1-mcq-006",
+      "ds2-5-1-mcq-009",
+      "ds2-5-1-mcq-011",
+      "ds2-5-1-mcq-013",
+      "ds2-5-1-mcq-016"
+    ]
+  }
+]

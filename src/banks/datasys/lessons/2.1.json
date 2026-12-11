@@ -1,0 +1,211 @@
+[
+  {
+    "id": "ds2-1-requirements-capacity",
+    "exam": "DS0-002",
+    "area": "2",
+    "title": "Planning from requirements: volume, load and storage",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "meaning": [
+      "A database plan starts with what the business needs and ends with a size, a place to store the data and enough sessions for the users. Guesses in any of those three cost money later, because a full volume stops writes and too few connections stop users.",
+      "A database administrator cares because these choices are hard to reverse. A storage type or an instance size chosen without the numbers becomes a migration in the middle of the year."
+    ],
+    "rule": [
+      "Start from requirements. List the features the current platform lacks, the reports people need, the growth they expect and the recovery targets. Ask the owners of each system, not only the developers. The requirements list is the input to every later decision.",
+      "Turn growth into a volume size. Take the rows added each year, multiply by the average row size with its indexes, multiply by the years the platform must last, then add headroom for sorts, temporary work and index rebuilds. A volume that fits today's rows but not next year's is a plan to fail.",
+      "Match the storage to how it is read. Direct-attached storage (DAS) gives one server low-latency random reads with no shared file system. A storage area network (SAN) gives block storage that several servers can use. Network-attached storage (NAS) gives a shared file system for imports and exports, not for the database files themselves.",
+      "Count the sessions. Each caller that keeps a connection while it waits holds a slot. Compare the peak count with the engine limit and with the memory per session, then use a connection pool so idle callers do not hold a slot.",
+      "Place the data where the rules allow. A hospital that must keep patient records in its own building can still use cloud capacity for month-end reporting if only copies leave the site. State which data may leave and which must stay."
+    ],
+    "example": {
+      "intro": "A retailer plans a new order database. The business expects 40 million order rows a year, and the platform must last three years.",
+      "table": {
+        "caption": "Sizing inputs and the result",
+        "head": [
+          "Input",
+          "Value"
+        ],
+        "rows": [
+          [
+            "New rows a year",
+            "40 million"
+          ],
+          [
+            "Average row with indexes",
+            "400 bytes"
+          ],
+          [
+            "Three-year total",
+            "about 48 gigabytes"
+          ],
+          [
+            "Headroom for rebuilds and temporary work",
+            "25 percent"
+          ],
+          [
+            "Volume to request",
+            "60 gigabytes"
+          ]
+        ]
+      },
+      "steps": [
+        "Rows times row size gives about 16 gigabytes a year, so three years need about 48 gigabytes.",
+        "A quarter more covers index rebuilds and temporary tables, so the team requests a 60-gigabyte volume.",
+        "The application team reports a peak of 800 sessions, so the pool is set below the engine limit and the memory per session is checked against the server.",
+        "The orders must stay on site, so the volume sits on the local array and only the month-end copies go to the cloud."
+      ]
+    },
+    "trap": {
+      "wrong": "Size the volume for the rows that exist at go-live, then add more when it fills.",
+      "why": "Growth is known before go-live, and a full volume stops writes at the worst moment. Size for the planned life plus headroom, and set an alert at about 80 percent so growth is a planned change, not an outage."
+    },
+    "checkIds": [
+      "ds2-2-1-mcq-001",
+      "ds2-2-1-mcq-002",
+      "ds2-2-1-mcq-003",
+      "ds2-2-1-mcq-005",
+      "ds2-2-1-mcq-027"
+    ]
+  },
+  {
+    "id": "ds2-1-service-levels",
+    "exam": "DS0-002",
+    "area": "2",
+    "title": "The service-level agreement and who keeps it",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "meaning": [
+      "A service-level agreement (SLA) is the written promise about a database service: how often it must be available, how fast support answers, and what happens when the promise is missed. It is a contract, not a design document.",
+      "A database administrator cares because the SLA decides what counts as success each month, and the service model decides who does which task when the database runs in someone else's cloud."
+    ],
+    "rule": [
+      "An SLA names measurable targets: uptime, the response time for each severity level, the hours of support, the planned maintenance windows and any credit for a missed target. Fast support is not a target. A first response within 30 minutes for a severity 1 incident is a target.",
+      "Measure with numbers, not feelings. A rate such as the percentage of incidents closed within four hours is a key performance indicator (KPI). Report it each month with the uptime figure, the incidents that breached a target and the steps taken.",
+      "Use the escalation path before the clock runs out. When little response time is left, call the next level and state the impact. One engineer working quietly past the deadline turns a missed target into a long outage.",
+      "The service model sets the owner. With database as a service (DBaaS) the provider patches the engine and takes backups. With infrastructure as a service (IaaS) the customer still installs and patches the engine. With software as a service (SaaS) the customer can export its data but cannot change the schema.",
+      "Keep the promise and the design apart. The SLA says what the service must do; capacity, indexes and tests say how. A design choice that breaks a target is a change to discuss with the service owner, not a quiet exception."
+    ],
+    "example": {
+      "intro": "A team reviews the monthly service report for one database service that moved to a provider's DBaaS offering during the month.",
+      "table": {
+        "caption": "Monthly service report",
+        "head": [
+          "Measure",
+          "Target",
+          "This month"
+        ],
+        "rows": [
+          [
+            "Uptime",
+            "99.9 percent",
+            "99.95 percent"
+          ],
+          [
+            "Severity 1 first response",
+            "30 minutes",
+            "22 minutes average"
+          ],
+          [
+            "Incidents closed within four hours",
+            "95 percent",
+            "91 percent"
+          ],
+          [
+            "Breaches",
+            "none",
+            "2 severity 2 incidents"
+          ]
+        ]
+      },
+      "steps": [
+        "Uptime and first response met their targets, so those lines are not breaches.",
+        "The closure rate is below target. Both slow incidents waited for a vendor patch.",
+        "The report states the cause and the action: a vendor case was opened and a workaround was written down.",
+        "Because the service moved to DBaaS, the backup and patching lines now belong to the provider and are checked against its own report."
+      ]
+    },
+    "trap": {
+      "wrong": "Moving the database to a cloud service moves every duty to the provider.",
+      "why": "The service model decides the split. The provider patches and backs up the engine in DBaaS, but the customer still owns its data, its accounts, its schema and its queries. Read the contract line by line before you remove a task from the team's procedure."
+    },
+    "checkIds": [
+      "ds2-2-1-mcq-006",
+      "ds2-2-1-mcq-007",
+      "ds2-2-1-mcq-009",
+      "ds2-2-1-mcq-014",
+      "ds2-2-1-mcq-028"
+    ]
+  },
+  {
+    "id": "ds2-1-deploy-test-validate",
+    "exam": "DS0-002",
+    "area": "2",
+    "title": "Deploy in phases, then test and validate",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "meaning": [
+      "A database deployment is a sequence, not one event: prepare the server, create the instance, change the release, then load the data. Each step has its own check, and skipping one moves the fault into production.",
+      "A database administrator cares because testing and validation find different faults. A test shows that the system behaves; validation shows that the data is right. An import can finish without an error and still be wrong."
+    ],
+    "rule": [
+      "Prepare the host before the engine: free disk space for the data and the logs, memory for the session cache, a supported operating system and the network settings. Then create the instance with its parameters, storage size and network placement, and record what you checked.",
+      "Change the release as a phase of its own. When a new engine version is needed, plan the move and a way back, because a release that breaks one query is found by the application, not by the installer.",
+      "Load the data with a measured rate and a place to restart. Note the row count of the source and of the target, so the load can be proved complete.",
+      "Test the behavior after every change. A functional test runs the application against the new schema. A regression test reruns the same queries and compares the output with the previous run. A load test measures response time at the expected rate. A stress test finds the limit, where processor use stays low and response times climb because work waits in a queue.",
+      "Validate the data against rules: counts match the source, nulls appear only in columns that allow them, values parse as their type, totals agree, and every child row has a parent row. Validation is the only step that catches a wrong value that arrived without an error."
+    ],
+    "example": {
+      "intro": "A team finishes a migration and runs the checks in its plan. The application signs in and the reports look right.",
+      "table": {
+        "caption": "Checks after the migration",
+        "head": [
+          "Check",
+          "Kind",
+          "Result"
+        ],
+        "rows": [
+          [
+            "The application signs in and lists orders",
+            "functional test",
+            "pass"
+          ],
+          [
+            "Report totals match last month",
+            "regression test",
+            "pass"
+          ],
+          [
+            "3 000 rows hold a null in a required column",
+            "validation",
+            "fail"
+          ],
+          [
+            "12 customers are missing after the load",
+            "validation",
+            "fail"
+          ]
+        ]
+      },
+      "steps": [
+        "The functional test proves the application works with the new schema, so the connection and the column names are right.",
+        "The regression test proves the reports did not change, so the migration kept the values it should have kept.",
+        "Validation found two data faults. The nulls break a rule the old table enforced, and the missing customers leave orders without a parent.",
+        "Fix the load and rerun validation. A failed data check is not a warning to pass on to the next team."
+      ]
+    },
+    "trap": {
+      "wrong": "The import finished with no errors, so the data is correct.",
+      "why": "An import checks its own syntax, not your business rules. It will load a date as text and accept a child row whose parent is missing. Counts, types, nulls, totals and parent rows are what prove the data is right."
+    },
+    "checkIds": [
+      "ds2-2-1-mcq-013",
+      "ds2-2-1-mcq-019",
+      "ds2-2-1-mcq-024",
+      "ds2-2-1-mcq-026",
+      "ds2-2-1-mcq-030"
+    ]
+  }
+]

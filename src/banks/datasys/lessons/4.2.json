@@ -1,0 +1,206 @@
+[
+  {
+    "id": "ds4-2-classify-before-you-handle",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "A label decides how a record is handled",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "meaning": [
+      "A classification label such as public, internal or confidential tells everyone who may see a record and how long it stays. The label is the link between a rule in a policy and a setting in the database.",
+      "The analyst cares because the same table can hold records of several classes, and each class brings its own handling. Without labels, teams treat every table the same way: too open for the sensitive rows and too expensive for the rest."
+    ],
+    "rule": [
+      "Personal data is any value that points to one person: a name, an address, an email address, a phone number or an account number. Personal health information (PHI) adds health details and carries stricter handling. Card data falls under the Payment Card Industry Data Security Standard (PCI DSS), even when the card number sits in a table that is used for another purpose.",
+      "Labels must reach the systems. A column tag can drive masking, a row filter can limit which rows a role sees, and an export rule can block a download of a confidential table. A label that lives only in a spreadsheet changes nothing.",
+      "Development and test copies follow the same labels. Replace real values with invented ones, or mask the sensitive columns, before a tester opens the copy. A copy with restricted access still holds real identities.",
+      "A table with no obvious name column can still hold personal data. A birth date with a postal code, a free text note or a support ticket often points at one person, so classify by what the row can reveal, not by the column names."
+    ],
+    "example": {
+      "intro": "A company sorts the tables of its customer platform into three classes before it writes access rules.",
+      "table": {
+        "caption": "Three tables and the rule each label brings",
+        "head": [
+          "Table",
+          "Class",
+          "Rule that follows"
+        ],
+        "rows": [
+          [
+            "Product price list",
+            "Public",
+            "Read access for all staff and for the website"
+          ],
+          [
+            "Customer contact details",
+            "Confidential",
+            "Masked in test copies, access by business need, kept two years after the last order"
+          ],
+          [
+            "Clinic treatment notes",
+            "Personal health information",
+            "Access by care team only, no export to a shared drive, kept as the health rule requires"
+          ]
+        ]
+      },
+      "steps": [
+        "The price list identifies no one, so it can be open.",
+        "Contact details point at people, so the copy used by testers carries invented values and the live table has a retention limit.",
+        "Treatment notes are health data, so access follows the care team and the export is blocked.",
+        "The label decided all three rules. Writing the rules table by table without a label is how a class gets missed."
+      ]
+    },
+    "trap": {
+      "wrong": "A table with no name or address column holds no personal data.",
+      "why": "Combinations identify people. A birth date, a postal code and a purchase date often single out one customer, and free text fields hold names written by hand. Classify the row by what it can reveal."
+    },
+    "checkIds": [
+      "ds2-4-2-mcq-005",
+      "ds2-4-2-mcq-006",
+      "ds2-4-2-mcq-016",
+      "ds2-4-2-mcq-022",
+      "ds2-4-2-mcq-024"
+    ]
+  },
+  {
+    "id": "ds4-2-how-long-to-keep-it",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "Retention: keep what you must, remove what you may",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "meaning": [
+      "A retention policy names each record type, its owner, how long it stays and what happens at the end of that period. It is the document that turns a legal duty and a storage cost into a routine job.",
+      "The analyst cares because records that stay too long create risk, and records removed too early break a legal duty. The policy is also the first thing an auditor asks for."
+    ],
+    "rule": [
+      "A retention schedule lists the record type, the owner and the period. A schedule that says only keep everything fails both duties: it holds personal data past its purpose and it pays to store what nobody reads.",
+      "At the end of the active period, the record moves to archive if a rule still requires it. Deleting at that point breaks the rule, and masking does not change the duty to keep the record.",
+      "A legal hold suspends deletion for the records in a matter. The deletion job checks for a hold before it removes anything, and the records stay past their normal date until the matter closes.",
+      "Deletion covers copies. Backups, replicas and exports still hold a deleted row, so the policy states how long a backup may keep it and how a restore from that window is handled.",
+      "A person can ask for their data to be removed. The erasure right applies when no lawful reason to keep the record remains, so the retention rule and the request are read together, not against each other."
+    ],
+    "example": {
+      "intro": "A records team applies one schedule to the tables of an order system. Each record type has its own age.",
+      "table": {
+        "caption": "One schedule, four record types",
+        "head": [
+          "Record",
+          "Age and rule",
+          "Action now"
+        ],
+        "rows": [
+          [
+            "Open support ticket",
+            "Active work",
+            "Keep in production"
+          ],
+          [
+            "Closed invoice",
+            "Four years old, legal period is seven",
+            "Move to archive"
+          ],
+          [
+            "Marketing click log",
+            "Past its 30-day window",
+            "Delete now"
+          ],
+          [
+            "Contract under legal hold",
+            "Past its normal date, matter open",
+            "Keep until the hold is lifted"
+          ]
+        ]
+      },
+      "steps": [
+        "The open ticket is in use, so it stays where the team works.",
+        "The invoice must be held but is rarely read, so archive storage fits.",
+        "The click log is past its stated window and no rule requires it, so it is deleted.",
+        "The contract is past its date, but the hold stops the deletion job. The policy must state that the job checks the hold first."
+      ]
+    },
+    "trap": {
+      "wrong": "The rows are gone from the table, so the retention job is finished.",
+      "why": "Backups and replicas still hold them until those copies age out, and a restore brings them back. The policy needs a limit for copies and a rule for restores from within that window."
+    },
+    "checkIds": [
+      "ds2-4-2-mcq-002",
+      "ds2-4-2-mcq-003",
+      "ds2-4-2-mcq-009",
+      "ds2-4-2-mcq-013",
+      "ds2-4-2-mcq-021"
+    ]
+  },
+  {
+    "id": "ds4-2-law-follows-the-data",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "Privacy law, requests and borders",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "meaning": [
+      "Privacy law does not stay in the country where the servers sit. It follows the person the record is about, and it sets duties on collection, use, storage, transfer and notice of a breach.",
+      "The analyst cares because these duties turn into database work: a lawful basis recorded beside the data, a request answered within a deadline, and a region choice that keeps records where the law requires them."
+    ],
+    "rule": [
+      "The General Data Protection Regulation (GDPR) sets principles for personal data: lawfulness, minimization, accuracy, limits on storage, integrity and confidentiality, and accountability. Minimization means the sign-up form asks only for what the service uses.",
+      "Processing needs a lawful basis, and consent must be recorded so the company can show it. A newsletter without a record of how each subscriber agreed has no proof of its basis.",
+      "A person has rights: a copy of their data within the legal deadline, correction of errors, erasure when no lawful reason remains, and a portable copy in a usable format.",
+      "A breach that exposes personal data goes to the regulator within 72 hours of discovery. The clock starts when the company knows, so the incident process must reach that decision quickly.",
+      "Sovereignty is a country's claim of law over data about its people. Residency is the narrower rule about where the data is stored. A transfer to a country without an adequacy decision needs a legal safeguard such as standard contractual clauses. Tokenizing card numbers takes the card data out of the company's audit scope."
+    ],
+    "example": {
+      "intro": "A company that sells across three countries reviews four events in one quarter.",
+      "table": {
+        "caption": "Four events and the duty each triggers",
+        "head": [
+          "Event",
+          "Rule",
+          "Duty"
+        ],
+        "rows": [
+          [
+            "A customer asks what data the company holds about them",
+            "Right of access",
+            "Reply with a copy within the legal deadline"
+          ],
+          [
+            "A laptop with customer records is lost",
+            "Breach notice",
+            "Tell the regulator within 72 hours of discovery"
+          ],
+          [
+            "Records about local citizens move to another region",
+            "Residency and sovereignty",
+            "Keep them in the region, or add an approved safeguard"
+          ],
+          [
+            "Card numbers are stored for later charges",
+            "Card data rules",
+            "Tokenize, or keep the card data inside the audited scope"
+          ]
+        ]
+      },
+      "steps": [
+        "The access request is a duty with a deadline, so the team gathers the records and replies in time.",
+        "The lost laptop may be a breach, so the team starts the 72-hour clock at discovery and records the decision.",
+        "The move crosses a border, so the region rule and a safeguard decide whether it is allowed.",
+        "Stored card numbers broaden the audit, so tokenization is the cheaper route."
+      ]
+    },
+    "trap": {
+      "wrong": "Only the law of the country that hosts the servers applies.",
+      "why": "Sovereignty follows the person the record is about. A company can host in one country and still owe duties to a customer in another, and a transfer to a third country may need a safeguard."
+    },
+    "checkIds": [
+      "ds2-4-2-mcq-004",
+      "ds2-4-2-mcq-010",
+      "ds2-4-2-mcq-011",
+      "ds2-4-2-mcq-012",
+      "ds2-4-2-mcq-019"
+    ]
+  }
+]

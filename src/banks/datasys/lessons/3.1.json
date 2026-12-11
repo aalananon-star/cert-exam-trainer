@@ -1,0 +1,125 @@
+[
+  {
+    "id": "ds3-1-1-baseline-before-threshold",
+    "exam": "DS0-002",
+    "area": "3",
+    "title": "Set alert limits from a baseline, not from habit",
+    "objectiveIds": ["3.1"],
+    "meaning": [
+      "A baseline is a record of how the server behaves when nothing is wrong: processor, memory, disk and response time over a normal week. Without it, an administrator cannot say whether a reading is high for this server.",
+      "A data administrator uses the baseline twice. It sets limits that match the server's own range, and it turns a later reading into a judgement: is this different from the normal week, or is it the normal week?"
+    ],
+    "rule": [
+      "Capture the baseline over a full cycle, including the nightly batch and the quiet weekend. Record the same hours and weekdays that you will compare later, because load follows the business calendar.",
+      "Compare like with like. Load at 10:00 on a Tuesday belongs next to last Tuesday at 10:00, not next to a Sunday night. Throughput, the work completed per unit of time, and response time, the delay a user feels, are separate readings and can move in opposite directions.",
+      "Set the limit from the baseline plus headroom, and add a limit on what users feel, such as response time. A fixed percentage that ignores the baseline either fires all day or never fires.",
+      "Alert on the state that matters, not on the event that passes. Free space near its floor is a condition to watch. A nightly write burst that frees the space again is not.",
+      "Keep the alert list short. Route by severity, repeat an alert while its condition lasts, and remove noise instead of raising every limit by the same amount."
+    ],
+    "example": {
+      "intro": "A database sits at 85% processor use for hours. Users say the order screen takes six seconds. The administrator compares today with the baseline for the same weekday.",
+      "table": {
+        "caption": "Readings at 10:00 on a weekday, `db-04.example.internal`",
+        "head": ["Reading", "Baseline", "Today"],
+        "rows": [
+          ["Processor use", "62%", "85%"],
+          ["Order screen response", "0.4 seconds", "6.2 seconds"],
+          ["Disk free", "38%", "36%"]
+        ]
+      },
+      "steps": [
+        "Processor use is well above the baseline, and the response time users report has grown with it, so this is a real change.",
+        "Free space moved by two points, which is inside the normal range, so storage is not the cause.",
+        "A fixed limit at 90% would still be silent. The limit belongs just above the baseline, with a response-time alert beside it.",
+        "The next step is to find what is using the processor, not to buy more of it."
+      ]
+    },
+    "trap": {
+      "wrong": "A fixed limit such as 90% is safer than a baseline limit, because it never depends on history.",
+      "why": "One limit for every server either floods the mailbox on a busy host or stays silent on a host that is slow well below the limit. The baseline says what this server does when it is healthy, so the limit can sit above that range and still catch the day it changes. Add a check on response time, which is what users notice."
+    },
+    "checkIds": ["ds2-3-1-mcq-001", "ds2-3-1-mcq-002", "ds2-3-1-mcq-004", "ds2-3-1-mcq-016"]
+  },
+  {
+    "id": "ds3-1-2-read-resource-signals",
+    "exam": "DS0-002",
+    "area": "3",
+    "title": "Read the resource signals: processor, memory, disk and queues",
+    "objectiveIds": ["3.1"],
+    "meaning": [
+      "Each resource fails in its own way. The processor shows a queue of work, memory shows misses in the buffer cache, storage shows slow input and output, and the database shows waits on locks and other events. The pattern of readings shows which resource is short.",
+      "A data administrator reads the pattern before changing hardware, because the cheapest fix is the one aimed at the true cause."
+    ],
+    "rule": [
+      "High processor use on its own says little. Pair it with the top wait events and the longest running statements, which show what the processor is doing.",
+      "Memory pressure shows as a falling buffer cache hit ratio and rising page faults, because the server keeps evicting pages that it needs again soon.",
+      "Storage pressure shows in operations per second, in the time each operation takes, and in the queue depth. A deep queue with high latency means the storage cannot keep up, whatever its size.",
+      "Some readings belong to the host, not the database. The run queue for the processor and the disk queue belong to the operating system, so they show pressure below the engine.",
+      "Collection itself costs work. Sample on a sensible interval, and when the agent competes with the workload, collect less often or read from a replica."
+    ],
+    "example": {
+      "intro": "Users report slow reports on a server whose processor use looks normal. The administrator reads one hour of samples.",
+      "table": {
+        "caption": "One hour of readings on `db-07.example.internal`",
+        "head": ["Reading", "Value", "Normal range"],
+        "rows": [
+          ["Buffer cache hit ratio", "91%", "98 to 99%"],
+          ["Page faults per second", "4,200", "under 200"],
+          ["Processor use", "58%", "40 to 75%"],
+          ["Disk queue depth", "1.2", "under 4"]
+        ]
+      },
+      "steps": [
+        "The cache hit ratio is below its range and page faults are far above it, so the server re-reads data that it should hold in memory.",
+        "Processor use and the disk queue are inside their ranges, so neither one is the limit.",
+        "The finding is a memory shortage for the working set, not a slow disk and not a busy processor."
+      ]
+    },
+    "trap": {
+      "wrong": "High processor use always means the processor is the bottleneck.",
+      "why": "A processor can be busy while it waits for memory or for a lock, and a query can be slow while the processor sits half idle. Read processor use together with the wait events and the resource that shows pressure. If the waits are on storage or on locks, more cores change nothing."
+    },
+    "checkIds": ["ds2-3-1-mcq-006", "ds2-3-1-mcq-008", "ds2-3-1-mcq-009", "ds2-3-1-mcq-020", "ds2-3-1-mcq-025"]
+  },
+  {
+    "id": "ds3-1-3-when-work-cannot-finish",
+    "exam": "DS0-002",
+    "area": "3",
+    "title": "When work cannot finish: slots, locks and deadlines",
+    "objectiveIds": ["3.1"],
+    "meaning": [
+      "A database can look healthy and still refuse work. Every engine limits open sessions, the rows one transaction may hold, and the time a job may take. When a limit is reached, the failure shows as an error or a late report, not as heavy load.",
+      "A data administrator learns these failure shapes because each has a different fix: release idle sessions, shorten the transaction that holds a row, or move a job away from its competitor."
+    ],
+    "rule": [
+      "A too-many-connections error means every allowed session is in use. Often the pool is smaller than peak demand, or the application holds sessions that it no longer needs. Many open sessions with little work confirm the second cause.",
+      "A lock wait appears when one transaction holds a row that another needs. The second session waits, then reads only committed data once the first finishes or rolls back.",
+      "A deadlock is a cycle: two sessions each hold what the other wants. The engine picks one as the victim, rolls its transaction back and returns an error, so the other can finish. The fix is the order in which the code takes locks, not a new server.",
+      "A deadline is a requirement, so watch duration and the finish clock. An alert on failure alone misses the run that ends at 07:00 and leaves the morning reports empty.",
+      "Watch log growth as a limit too. Rotation with a retention limit caps the space, while a log that grows with no reuse ends in a full volume and failed writes."
+    ],
+    "example": {
+      "intro": "The nightly load must finish by 05:00. One morning the reports are empty, and the job log shows no failure.",
+      "table": {
+        "caption": "Nightly run of `load_orders`",
+        "head": ["Time", "Event"],
+        "rows": [
+          ["02:00", "job started"],
+          ["02:40", "waiting on a row held by `report_daily`"],
+          ["03:10", "still waiting, finish window was 03:00"],
+          ["03:12", "alert: past finish window"]
+        ]
+      },
+      "steps": [
+        "The job did not fail. It never got the row it needed, so a failure alert would have stayed silent.",
+        "The finish-window alert caught it, which is why duration and the clock must be watched.",
+        "The holder is a report that ran late, so the fix is to separate the two schedules or shorten the report transaction, not to add memory."
+      ]
+    },
+    "trap": {
+      "wrong": "A deadlock means the engine is faulty, so the server should be restarted.",
+      "why": "The engine ends a deadlock by itself: it rolls back one transaction with an error and lets the other continue. A restart throws away every session and leaves the lock order that caused the cycle unchanged. Read the two statements and make them take the same rows in the same order."
+    },
+    "checkIds": ["ds2-3-1-mcq-012", "ds2-3-1-mcq-013", "ds2-3-1-mcq-018", "ds2-3-1-mcq-023", "ds2-3-1-mcq-027"]
+  }
+]

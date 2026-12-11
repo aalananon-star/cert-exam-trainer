@@ -1,0 +1,204 @@
+[
+  {
+    "id": "ds1-2-statements-by-family",
+    "exam": "DS0-002",
+    "area": "1",
+    "title": "Which statement belongs to which family",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "meaning": [
+      "Structured Query Language (SQL) statements split into families by what they change: the structure, the rows, the reading of rows, the permissions, or the transaction that wraps a set of changes. The family tells you who may run the statement, whether it can be undone, and whether it can run inside an open transaction.",
+      "An administrator cares because a statement that looks harmless can change structure. Saving a query as a view is structure work, while copying rows into a table is data work, and the two need different privileges."
+    ],
+    "rule": [
+      "Data definition language (DDL) changes the shape of the database: create, alter and drop tables, views, indexes and other objects. Most engines commit a DDL statement on its own, so it cannot be rolled back with the rest of a transaction.",
+      "Data manipulation language (DML) changes rows: insert, update and delete, including insert from a select. Data query language (DQL) reads rows with select. Grading one statement as both is a common error; select changes nothing and belongs to DQL even when it feeds an insert.",
+      "Transaction control language (TCL) marks the boundaries: begin, commit and rollback, with savepoint to keep a point to return to. A commit makes the changes permanent and visible to other sessions; a rollback undoes everything since the last boundary.",
+      "Data control language (DCL) hands out or removes privileges with grant and revoke. It is how a role gets the right to read one table and not another.",
+      "Objects the database keeps matter as much as statements. A view stores a query, not rows. A trigger fires as part of a change, so every caller is covered. A procedure is called as a statement and may manage its own transaction. A function returns a value, so it can sit in a select list and run once per row."
+    ],
+    "example": {
+      "intro": "A developer asks for four changes to a sales database in one ticket.",
+      "table": {
+        "caption": "Four requests and their families",
+        "head": [
+          "Request",
+          "Statement",
+          "Family"
+        ],
+        "rows": [
+          [
+            "Add a note column to orders",
+            "`ALTER TABLE orders ADD COLUMN note text`",
+            "Data definition language (DDL)"
+          ],
+          [
+            "Save the monthly summary as a reusable query",
+            "`CREATE VIEW monthly_summary AS SELECT ...`",
+            "DDL"
+          ],
+          [
+            "Change the tier of one region",
+            "`UPDATE customers SET tier = ... WHERE region = ...`",
+            "Data manipulation language (DML)"
+          ],
+          [
+            "Undo the change if the count is wrong",
+            "`ROLLBACK`",
+            "Transaction control language (TCL)"
+          ]
+        ]
+      },
+      "steps": [
+        "The first two changes alter or define objects, so they are DDL and usually commit on their own. Run them outside the data transaction.",
+        "The tier change is DML and can sit inside a transaction with a check before the commit.",
+        "The rollback undoes only the data change, because the column and the view already committed. Plan the order so that structure changes happen after the data is verified."
+      ]
+    },
+    "trap": {
+      "wrong": "Every statement can be undone with a rollback before it commits.",
+      "why": "Many engines commit DDL immediately, so a dropped column or a replaced view cannot be rolled back. Check the engine's behavior, take a backup or a saved definition before structure changes, and keep structure work separate from the data transaction."
+    },
+    "checkIds": [
+      "ds2-1-2-mcq-001",
+      "ds2-1-2-mcq-003",
+      "ds2-1-2-mcq-022",
+      "ds2-1-2-mcq-004"
+    ]
+  },
+  {
+    "id": "ds1-2-joins-and-set-operations",
+    "exam": "DS0-002",
+    "area": "1",
+    "title": "Joining rows and combining result sets",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "meaning": [
+      "Most useful questions need two tables at once: customers with their orders, orders with their lines. A join states how to match the rows. The choice of join decides which unmatched rows survive, and that changes the row count the report shows.",
+      "An administrator cares because a wrong join rarely fails. It returns a plausible but wrong answer, such as a total that counts an order twice or a customer list that silently drops people."
+    ],
+    "rule": [
+      "An inner join keeps only pairs that match on the stated condition. A customer with no order does not appear at all, which is right when the report is about orders and wrong when it is about customers.",
+      "A left join keeps every row of the left table and fills the right-hand columns with null where nothing matched. A right join does the same from the other side. Put the table whose rows must all survive on the left, and test for null in the other table to find the gaps.",
+      "A cross join pairs every row with every row, so three rows times four rows gives twelve. It is useful for building a date spine or a full grid, and dangerous by accident, because the row count multiplies.",
+      "One row can match many rows, so a join can repeat a value. A customer with five orders appears five times in a customer report. Use a distinct list or a subquery with exists when each customer must appear once.",
+      "Union stacks two result sets and removes duplicate rows; union all keeps every row, including repeats. Union all is faster because it skips the comparison, so use it when the sets cannot overlap, and use union when a row may arrive from both sides."
+    ],
+    "example": {
+      "intro": "A team builds a customer report and a regional total from the same two tables. The customer table has 100 rows, the order table 250, and 40 customers have no orders.",
+      "table": {
+        "caption": "What each join returns",
+        "head": [
+          "Query",
+          "Rows returned",
+          "Effect"
+        ],
+        "rows": [
+          [
+            "Inner join",
+            "250",
+            "Only customers with orders"
+          ],
+          [
+            "Left join from customers",
+            "290",
+            "All 100 customers, nulls where no order"
+          ],
+          [
+            "Cross join",
+            "25000",
+            "Every pair, useful only for a grid"
+          ]
+        ]
+      },
+      "steps": [
+        "The customer list needs the left join, because the 40 customers with no order must still appear, and the null check finds them.",
+        "The regional total needs the inner join, because a null order total would break the sum and adds nothing.",
+        "The cross join of the two tables answers no real question here, so it is a mistake. Read the row count first: a jump far above the larger table means the join fanned out."
+      ]
+    },
+    "trap": {
+      "wrong": "If the query runs, the join is correct, because a wrong join would raise an error.",
+      "why": "A join with a missing or loose condition returns rows instead of an error. Compare the output row count with the count of the table you expect one row per, and check the totals against a hand count. Duplicates from a fan-out are the usual cause of inflated sums."
+    },
+    "checkIds": [
+      "ds2-1-2-mcq-008",
+      "ds2-1-2-mcq-009",
+      "ds2-1-2-mcq-012",
+      "ds2-1-2-mcq-019"
+    ]
+  },
+  {
+    "id": "ds1-2-grouping-and-window-functions",
+    "exam": "DS0-002",
+    "area": "1",
+    "title": "Grouping rows, filtering groups and ranking them",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "meaning": [
+      "A report usually asks for one row per group, such as orders per customer, with a count or a total. Grouping collapses many rows into one, and the rules about which columns may appear are strict for a reason.",
+      "An administrator cares because a group query that lists a column outside the grouping returns arbitrary values in some engines and an error in others. Knowing the order of evaluation explains both."
+    ],
+    "rule": [
+      "The engine filters rows with where, then groups with group by, then filters groups with having, then sorts with order by. A condition that tests an aggregate belongs in having, because the aggregate does not exist when where runs.",
+      "Every column in the select list must be grouped or wrapped in an aggregate. One value per group is the promise of the result, so a bare column with no grouping has no single value to show.",
+      "COUNT(*) counts rows. COUNT(column) counts non-null values in that column, so it returns a smaller number when some rows have null there. A report that mixes the two shows different totals for the same table.",
+      "A window function computes across a set of rows without collapsing them. Each row keeps its identity and gains a rank, a running total or a position. That is how a report shows every employee and also a number inside each department.",
+      "The three ranking functions behave differently on ties. `ROW_NUMBER` gives every row a different number. `RANK` gives tied rows the same number and then skips, so three tied first places are followed by 4. `DENSE_RANK` also gives tied rows the same number but does not skip, so the next row is 2."
+    ],
+    "example": {
+      "intro": "Three employees in one department are ranked by salary. Two earn the same amount, and the report must show all three numbering styles.",
+      "table": {
+        "caption": "One department ranked three ways",
+        "head": [
+          "Employee",
+          "Salary",
+          "`ROW_NUMBER`",
+          "`RANK`",
+          "`DENSE_RANK`"
+        ],
+        "rows": [
+          [
+            "Ana",
+            "90000",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "Ben",
+            "90000",
+            "2",
+            "1",
+            "1"
+          ],
+          [
+            "Cara",
+            "80000",
+            "3",
+            "3",
+            "2"
+          ]
+        ]
+      },
+      "steps": [
+        "Ana and Ben tie, so `RANK` and `DENSE_RANK` both give them 1. `ROW_NUMBER` breaks the tie by an order the query must state, such as the employee name.",
+        "Cara is third by `ROW_NUMBER` and by `RANK`, because `RANK` skips the shared second place. `DENSE_RANK` puts her at 2, because it counts distinct values.",
+        "Pick by the question. A top-three list needs dense rank so ties do not push people out; a numbered list needs row number so every row is distinct."
+      ]
+    },
+    "trap": {
+      "wrong": "Filtering a group with where works if the aggregate is written in the same way as in the select list.",
+      "why": "The where clause runs before grouping, so no aggregate exists there and the engine rejects it. Move the condition to having, which runs after the groups are formed, and keep where for conditions on single rows."
+    },
+    "checkIds": [
+      "ds2-1-2-mcq-017",
+      "ds2-1-2-mcq-010",
+      "ds2-1-2-mcq-020",
+      "ds2-1-2-mcq-007"
+    ]
+  }
+]

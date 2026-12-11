@@ -1,0 +1,125 @@
+[
+  {
+    "id": "ds3-3-1-normal-forms",
+    "exam": "DS0-002",
+    "area": "3",
+    "title": "Normal forms: one fact in one place",
+    "objectiveIds": ["3.3"],
+    "meaning": [
+      "Normalization is the rule that each fact is stored once, in the table that owns it. The forms are steps: first remove repeating groups, then remove values that depend on part of a key, then remove values that depend on another column that is not a key.",
+      "A data administrator uses the forms to stop update faults, where one row changes and another keeps the old value."
+    ],
+    "rule": [
+      "First normal form: no repeating groups. Three phone columns become rows in a phone table, so a fourth number needs no schema change.",
+      "Second normal form: every non-key column depends on the whole key. In an order line keyed by order and product, the product name depends on the product alone, so it belongs in the product table.",
+      "Third normal form: no non-key column depends on another non-key column. A country and its currency that follow the customer belong with the customer, not with each invoice.",
+      "Every fault has the same result: a value must be changed in many rows, and the rows drift apart.",
+      "Denormalize on purpose, for a measured reason. Copying a customer name into an order to avoid a five-table nightly join is valid if the copy is refreshed and the team accepts the extra write cost. A view over the normalized tables is the cheaper first choice for a read-only report."
+    ],
+    "example": {
+      "intro": "An invoice table stores the customer's country and currency next to each invoice line.",
+      "table": {
+        "caption": "Invoice rows with a transitive dependency",
+        "head": ["invoice_id", "customer_id", "country", "currency"],
+        "rows": [
+          ["1001", "c-88", "se", "sek"],
+          ["1002", "c-88", "se", "sek"],
+          ["1003", "c-91", "gb", "gbp"]
+        ]
+      },
+      "steps": [
+        "Country and currency follow customer `c-88`, not the invoice, so a customer move must edit every past invoice.",
+        "Move both columns to the customer table and keep only `customer_id` here, so each non-key column depends on the key alone.",
+        "If a report needs the country, join the customer table or build a view, and accept the join as the price of one copy of the fact."
+      ]
+    },
+    "trap": {
+      "wrong": "A table with a primary key is automatically in third normal form.",
+      "why": "A key stops duplicate rows. It does not stop a non-key column from depending on another non-key column. Check each non-key column against the key and against the other non-key columns. Country and currency in an invoice table pass the key test and still break third normal form."
+    },
+    "checkIds": ["ds2-3-3-mcq-005", "ds2-3-3-mcq-019", "ds2-3-3-mcq-020", "ds2-3-3-mcq-031"]
+  },
+  {
+    "id": "ds3-3-2-indexes-the-optimizer-can-use",
+    "exam": "DS0-002",
+    "area": "3",
+    "title": "Indexes the optimizer can actually use",
+    "objectiveIds": ["3.3"],
+    "meaning": [
+      "An index is a sorted copy of some columns. The engine can seek into it only when the query filter matches the index shape: the leading columns, a plain comparison on the column, and a useful share of the rows.",
+      "A data administrator checks the plan, because an index that exists is not an index that is used."
+    ],
+    "rule": [
+      "A composite index on region and order_date serves filters on region, and on region plus order_date. A filter on order_date alone cannot seek, because the leading column is missing.",
+      "Selectivity matters. If 98% of the rows share one status, a scan is often cheaper than the index for that filter, so the optimizer skips the index.",
+      "A function on the column hides the index: upper(last_name) cannot seek an index on last_name. Use an expression index, or store the normalized value.",
+      "Every index costs writes and space. Check reads before you add one, and drop the indexes that no query uses.",
+      "Confirmation is the plan, not the schema: a seek on the new index, and a row count read close to the number of rows returned."
+    ],
+    "example": {
+      "intro": "Three filters on the same table are compared on one server.",
+      "table": {
+        "caption": "Three filters and their plans, table `orders` with 3 million rows",
+        "head": ["Filter", "Plan"],
+        "rows": [
+          ["region = 'north'", "seek on `idx_region_date`"],
+          ["order_date = '2026-11-02'", "scan of `orders`"],
+          ["upper(customer_name) = 'smith'", "scan, index on `customer_name` unused"]
+        ]
+      },
+      "steps": [
+        "The first query uses the leading column, so the index serves it.",
+        "The second filter names only the second column. Add an index on order_date, or a composite that starts with it.",
+        "The third wraps the column in a function, so the plain index is invisible. Store a normalized column, or index the expression."
+      ]
+    },
+    "trap": {
+      "wrong": "An index on a column always speeds up a filter on that column.",
+      "why": "The optimizer weighs the index against a scan by using statistics. A filter that matches most rows, a function around the column, or a missing leading column all lead to a scan, and the index then adds write cost for nothing. Read the plan before you trust the index."
+    },
+    "checkIds": ["ds2-3-3-mcq-003", "ds2-3-3-mcq-004", "ds2-3-3-mcq-021", "ds2-3-3-mcq-022", "ds2-3-3-mcq-024"]
+  },
+  {
+    "id": "ds3-3-3-what-a-session-can-see",
+    "exam": "DS0-002",
+    "area": "3",
+    "title": "What a session can see while others write",
+    "objectiveIds": ["3.3"],
+    "meaning": [
+      "Isolation levels trade consistency against concurrency. A lower level lets more sessions run at once but allows readings that never existed in a committed state.",
+      "A data administrator picks the lowest level that meets the need, because a stricter level holds locks or versions longer and slows the system."
+    ],
+    "rule": [
+      "Read uncommitted allows a dirty read: a session sees a change that another session has not committed, and that change may still be rolled back.",
+      "Read committed allows only committed data, but a second read in the same transaction can see different rows, because other sessions commit in between.",
+      "Repeatable read keeps the rows a session has already read stable. Under the SQL standard it still allows new rows to appear in a repeated range query; serializable also prevents those.",
+      "When two sessions update the same row, the second waits until the first commits or rolls back, then reads the committed value. A long transaction holds that wait open, so keep transactions short.",
+      "Raise the level only for the steps that need it, such as a balance transfer, and keep reporting on a lower level."
+    ],
+    "example": {
+      "intro": "Two sessions touch the same account row, which holds 500. Both use the default read committed level.",
+      "table": {
+        "caption": "Two sessions on account `a-401`",
+        "head": ["Time", "Session 1", "Session 2"],
+        "rows": [
+          ["t1", "begin", ""],
+          ["t2", "update balance to 300", ""],
+          ["t3", "", "update balance, blocked"],
+          ["t4", "commit", ""],
+          ["t5", "", "update proceeds on 300"]
+        ]
+      },
+      "steps": [
+        "At t3 the second session cannot proceed, because the first holds the row.",
+        "At t4 the first commits, so the second reads 300, the committed value.",
+        "A dirty read would have shown 300 before the commit. Under read committed that cannot happen.",
+        "If the first session had rolled back instead, the second would have read 500 again."
+      ]
+    },
+    "trap": {
+      "wrong": "A session that waits for a row will read the other session's uncommitted change once it proceeds.",
+      "why": "Under read committed it reads the committed value only, after the other session commits or rolls back. Seeing an uncommitted value is a dirty read, allowed only at read uncommitted, and a change that was later rolled back would have been read as if it were real."
+    },
+    "checkIds": ["ds2-3-3-mcq-010", "ds2-3-3-mcq-011", "ds2-3-3-mcq-027"]
+  }
+]

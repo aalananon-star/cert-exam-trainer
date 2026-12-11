@@ -1,0 +1,127 @@
+[
+  {
+    "id": "ds3-2-1-patch-with-a-way-back",
+    "exam": "DS0-002",
+    "area": "3",
+    "title": "Apply a database patch with a way back",
+    "objectiveIds": ["3.2"],
+    "meaning": [
+      "A database patch changes the engine that holds the business data, so a failed install becomes an outage with no simple undo. The work before the install matters as much as the install.",
+      "A data administrator plans the patch as a change: read what it fixes and breaks, prove it on a copy, keep a tested restore point, and know the rollback before the window opens."
+    ],
+    "rule": [
+      "Read the release notes for fixed defects, known issues, version requirements and changes in behaviour. A patch can change a query plan even when no table has changed.",
+      "Test on a copy with representative data and the same extensions. A clean test database hides the problems that real data shows.",
+      "Take a backup and prove that it restores, or set a restore point, before the first file is replaced. An untested backup is not a rollback plan.",
+      "Run a data integrity check before and after, so a fault found later can be placed before or after the change. The check looks for damaged pages, broken links between an index and its table, and other inconsistencies that the engine can detect.",
+      "If the check reports corruption, do not repair in place first. Find the last verified backup and restore it, or rebuild the damaged object, and keep the damaged copy for analysis."
+    ],
+    "example": {
+      "intro": "A vendor releases a security patch for the database engine. The team writes a patch plan for one server.",
+      "table": {
+        "caption": "Patch plan for `db-11.example.internal`",
+        "head": ["Step", "When", "Proof"],
+        "rows": [
+          ["Read notes and test on the copy", "week before", "test queries pass"],
+          ["Backup and test restore", "night of the change", "restore log, row counts"],
+          ["Integrity check", "before and after", "no errors reported"],
+          ["Install and restart", "inside the window", "engine version, sample report"]
+        ]
+      },
+      "steps": [
+        "The copy test covers the schema, the extensions and the heavy reports, not only the installer.",
+        "The restore test shows that the backup is usable, so the way back exists before it is needed.",
+        "An integrity check on both sides separates an old fault from a new one.",
+        "The sample report proves that the engine runs and that the plans still return correct rows."
+      ]
+    },
+    "trap": {
+      "wrong": "A vendor patch is safe because the vendor tested it.",
+      "why": "The vendor tests the engine, not your schema, your extensions or your queries. A new version can pick a different plan for a report that was fast before. Test with your own data and keep a restore point that you have proved."
+    },
+    "checkIds": ["ds2-3-2-mcq-001", "ds2-3-2-mcq-002", "ds2-3-2-mcq-003", "ds2-3-2-mcq-022"]
+  },
+  {
+    "id": "ds3-2-2-indexes-and-statistics",
+    "exam": "DS0-002",
+    "area": "3",
+    "title": "Keep indexes and statistics fit for the optimizer",
+    "objectiveIds": ["3.2"],
+    "meaning": [
+      "The optimizer chooses a plan from statistics about the data and from the indexes that exist. Inserts, deletes and bulk loads make both stale: index pages fill and split, and the statistics no longer describe the table.",
+      "A data administrator keeps that information current so the engine can pick today the same good plan it picked last month."
+    ],
+    "rule": [
+      "Fragmentation builds up as pages split. Rebuild or reorganize the index, and use an online option when the table must stay available.",
+      "An index that nobody reads still costs every insert, update and delete, and it takes space. Check usage before you keep it.",
+      "Statistics must follow a bulk load. A load of millions of rows changes the data distribution, and a plan built on the old shape can pick the wrong index or scan instead of seek.",
+      "Read the plan to see what the optimizer intends: which index it seeks, where it scans, and where it sorts. A plan that scans a large table for a few rows is the signal to look at indexes and statistics.",
+      "Tune before you buy. A query that reads a large table for a few rows usually needs a better index or a simpler filter, not more processor or memory."
+    ],
+    "example": {
+      "intro": "A monthly report slows down after a load of four million orders. The administrator reviews the index and the plan.",
+      "table": {
+        "caption": "Index and plan review on `orders`",
+        "head": ["Check", "Reading"],
+        "rows": [
+          ["Fragmentation of `idx_orders_customer`", "62%"],
+          ["Reads of `idx_orders_status` in 90 days", "0"],
+          ["Last statistics update", "before the 4 million row load"],
+          ["Plan for the top report", "scan of `orders`, 3.2 million rows"]
+        ]
+      },
+      "steps": [
+        "The fragmented index is rebuilt, preferably online, because joins use it.",
+        "The unused index on `status` is a candidate to drop, after a check that no month-end report needs it.",
+        "Statistics are refreshed and the plan is read again. A seek on the customer index should replace the scan."
+      ]
+    },
+    "trap": {
+      "wrong": "More indexes always make the database faster.",
+      "why": "Each index must be updated on every write. A large set of indexes slows inserts and updates, and it can lead the optimizer to a worse plan. Add an index for a known query, then check the plan and the write cost."
+    },
+    "checkIds": ["ds2-3-2-mcq-005", "ds2-3-2-mcq-006", "ds2-3-2-mcq-007", "ds2-3-2-mcq-019", "ds2-3-2-mcq-020"]
+  },
+  {
+    "id": "ds3-2-3-change-control-for-schema",
+    "exam": "DS0-002",
+    "area": "3",
+    "title": "Ship schema changes through change control",
+    "objectiveIds": ["3.2"],
+    "meaning": [
+      "A schema change is code that runs against live data. Change control exists so that the same change reaches every environment in the same way, and so that it can be undone.",
+      "A data administrator treats each migration as a small, recorded, reversible step with an owner and a window."
+    ],
+    "rule": [
+      "Keep every schema script in version control, and apply it with the same tool on development, test and production. A change made by hand in production cannot be repeated.",
+      "Run the migration on a copy first, including the rollback. One change per migration keeps a failure small.",
+      "Write the rollback before the migration: a script that reverses it, or a restore point that you have tested. A migration that fails halfway leaves the schema in neither state.",
+      "Record the approval, the owner, the time, the objects touched and the check that proves success. After the release, record what actually ran and any deviation from the plan.",
+      "Use the maintenance window and respect the change freeze. Refresh test data from production only with masking, so real personal data does not leave the production boundary."
+    ],
+    "example": {
+      "intro": "A release adds a column to the orders table. The team completes the change record before the window.",
+      "table": {
+        "caption": "Change record, release 2026-12-04",
+        "head": ["Field", "Value"],
+        "rows": [
+          ["Change", "add `shipped_at` to `orders`"],
+          ["Owner", "data platform team"],
+          ["Rollback", "drop column script, tested on a copy"],
+          ["Window", "02:00 to 03:00"],
+          ["Proof", "row counts, report check, plan review"]
+        ]
+      },
+      "steps": [
+        "The rollback script was tested on the copy, so the change is reversible.",
+        "The window avoids the nightly load and the morning reports.",
+        "The proof covers rows, output and plans, which are the three things a schema change can break."
+      ]
+    },
+    "trap": {
+      "wrong": "If a migration ran without error on the test server, it is safe to run in production.",
+      "why": "Test data differs in size and shape, so a change that is quick on a small table can lock a huge one for an hour. Test on a copy with production-sized data, and run the change inside a window with a tested rollback."
+    },
+    "checkIds": ["ds2-3-2-mcq-011", "ds2-3-2-mcq-014", "ds2-3-2-mcq-015", "ds2-3-2-mcq-017", "ds2-3-2-mcq-023"]
+  }
+]

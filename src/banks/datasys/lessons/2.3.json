@@ -1,0 +1,211 @@
+[
+  {
+    "id": "ds2-3-name-to-session",
+    "exam": "DS0-002",
+    "area": "2",
+    "title": "From a host name to a signed-in session",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "meaning": [
+      "An application reaches a database through a chain: a name, an address, a port, a database name and an account. Each link can fail in its own way, and the error usually names the link that broke.",
+      "A database administrator cares because most connection faults are found by reading that chain in order, not by restarting the server."
+    ],
+    "rule": [
+      "The Domain Name System (DNS) turns the name into an address. Clients keep the answer for a time to live, so after a server moves, some clients keep the old address until their copy expires.",
+      "A database server normally has a fixed address, because clients, firewall rules and connection settings all name that address. A pool of handed-out addresses suits laptops, not a database. A connection setting carries the host, the port, the database name and the credentials.",
+      "Read the error to find the broken link. If the port answers and the sign-in fails, the path works and the fault is an account, a password or a permission.",
+      "Opening a connection costs time. A connection pool keeps a set of open sessions and lends them to callers, which removes that cost from every request.",
+      "A firewall that drops idle sessions breaks overnight jobs that wait quietly. Send a keepalive, raise the idle limit, or reconnect before the limit; the connection is the cause, not the query. Transport Layer Security (TLS) adds one more check: the client validates the server certificate, so a wrong name or an expired certificate stops the session even when the path is fine."
+    ],
+    "example": {
+      "intro": "An application cannot reach its database. A support engineer runs four tests in order and records the results.",
+      "table": {
+        "caption": "Connection test results",
+        "head": [
+          "Test",
+          "Result",
+          "Reading"
+        ],
+        "rows": [
+          [
+            "Look up `db01.example.internal`",
+            "returns `10.20.8.11`",
+            "the name works"
+          ],
+          [
+            "Open the database port",
+            "accepted",
+            "the path and the rule allow the client"
+          ],
+          [
+            "Sign in as `app_ro`",
+            "authentication failed",
+            "account, password or permission"
+          ],
+          [
+            "Leave a session idle for 45 minutes",
+            "connection reset",
+            "idle limit or keepalive"
+          ]
+        ]
+      },
+      "steps": [
+        "The name and the port pass, so the route and the firewall rule from the application subnet are correct.",
+        "The sign-in fails after the port answers, so look at the account, its password and its permissions, not at the network.",
+        "The long idle session is dropped, which matches a firewall limit shorter than the job. A keepalive removes the fault."
+      ]
+    },
+    "trap": {
+      "wrong": "A failed connection means the network is down, so ask the network team first.",
+      "why": "Read the error before you escalate. A name that does not resolve, a refused port, a failed sign-in and a dropped idle session have four different owners. Checking the chain in order finds the fault on the first try."
+    },
+    "checkIds": [
+      "ds2-2-3-mcq-003",
+      "ds2-2-3-mcq-004",
+      "ds2-2-3-mcq-014",
+      "ds2-2-3-mcq-015",
+      "ds2-2-3-mcq-020"
+    ]
+  },
+  {
+    "id": "ds2-3-subnets-and-rules",
+    "exam": "DS0-002",
+    "area": "2",
+    "title": "Where the database sits and who may reach it",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "meaning": [
+      "A database is reached over a network path that other people can change. Its placement and its rules decide which hosts can open a session and which cannot.",
+      "A database administrator cares because these controls are the first line around the data. A database on the open internet is a target; a database in a private subnet with one open port is a service."
+    ],
+    "rule": [
+      "In a client/server database system, the client sends the statement and the server runs it. The client receives only the result rows, so the data never travels to the client as a file.",
+      "Put the database in a private subnet. It has no route from the internet, and only the hosts that need it can reach it.",
+      "Allow one port from one source. A rule that permits the database port only from the application subnet enforces the design; a rule that permits it from any address does not.",
+      "Reach the database yourself through a controlled path: a virtual private network (VPN) or a jump host on a management subnet. Do not open the database port to the internet so that an administrator can work from home.",
+      "A cloud region can span more than one zone. Copies in two zones survive the loss of one data centre, and the provider copies the data between them, so the service stays up without a wider rule."
+    ],
+    "example": {
+      "intro": "A team writes the rules for one database subnet. The application servers sit in their own subnet and the administrators work from a management subnet.",
+      "table": {
+        "caption": "Rules for one database subnet",
+        "head": [
+          "Source",
+          "Port",
+          "Decision"
+        ],
+        "rows": [
+          [
+            "application subnet",
+            "database port",
+            "allow"
+          ],
+          [
+            "management subnet",
+            "terminal port",
+            "allow, through the jump host"
+          ],
+          [
+            "internet",
+            "database port",
+            "deny"
+          ],
+          [
+            "office network",
+            "database port",
+            "deny; use the VPN"
+          ]
+        ]
+      },
+      "steps": [
+        "Only the application subnet reaches the database port, so the rule enforces the design and not just the application code.",
+        "Administrators come in through the management subnet, so the database port stays closed to the internet.",
+        "The office rule is denied because the VPN puts the administrator on the management subnet, which is already allowed.",
+        "A copy in a second zone keeps the service up when one data centre fails, and no rule widens."
+      ]
+    },
+    "trap": {
+      "wrong": "Only the application uses the database port, so the rule can allow any source.",
+      "why": "A rule that allows any source also allows an attacker who has reached the network. The rule must name the source, because the database cannot tell an application query from a scan."
+    },
+    "checkIds": [
+      "ds2-2-3-mcq-005",
+      "ds2-2-3-mcq-006",
+      "ds2-2-3-mcq-017",
+      "ds2-2-3-mcq-023",
+      "ds2-2-3-mcq-025"
+    ]
+  },
+  {
+    "id": "ds2-3-spread-load",
+    "exam": "DS0-002",
+    "area": "2",
+    "title": "Spread the load and remove the single point",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "meaning": [
+      "One server in one place is one failure. A load balancer, a read copy and a second zone each take work away from that single server, and each one adds a health check or a copy rule to keep working.",
+      "A database administrator cares because a connection path with a single point of failure fails as a whole, and because reports that run on the primary slow the work that users wait for."
+    ],
+    "rule": [
+      "A load balancer spreads incoming connections across servers and stops sending traffic to one whose health check fails. Name-based round robin hands out addresses in turn and cannot see that a server is down.",
+      "A health check must test the service, not only the host: the port answers and a simple statement returns a result. A check that only pings the machine keeps sending traffic to a database that cannot answer a query.",
+      "A read replica takes reporting queries off the primary. The report uses the replica, the report code stays the same, and the replica may be a moment behind.",
+      "Two zones in one region remove the single data centre. The service survives the loss of one zone, and the copies still need a rule for how they are kept in step.",
+      "A single point can also be a name, a port or a rule. Two address records with one dead server still fail for a client that picks the dead address, so the fix is a balancer that checks health, not more records."
+    ],
+    "example": {
+      "intro": "A team lists the parts of its connection path and asks what each failure does to users.",
+      "table": {
+        "caption": "What fails when one part fails",
+        "head": [
+          "Part",
+          "If it fails",
+          "Effect"
+        ],
+        "rows": [
+          [
+            "one of two application servers",
+            "health check fails",
+            "traffic moves; users see no change"
+          ],
+          [
+            "primary database",
+            "writes stop",
+            "outage until failover"
+          ],
+          [
+            "one of two address records",
+            "client picks the dead address",
+            "timeout for some clients"
+          ],
+          [
+            "rule for the application subnet",
+            "no session opens",
+            "outage until the rule is restored"
+          ]
+        ]
+      },
+      "steps": [
+        "The application tier already survives one lost server because the balancer checks health and moves traffic.",
+        "The database does not, so a copy in a second zone with failover is the next change.",
+        "The name with two records still fails for some clients, so it is not a redundancy fix on its own.",
+        "The rule is a single point too, so it belongs in the change review where a removal is noticed."
+      ]
+    },
+    "trap": {
+      "wrong": "Two addresses for one name make the database highly available.",
+      "why": "The client still chooses one address and waits for a timeout when that server is down. High availability needs a health check and a failover decision, or a copy that takes over. Two records only spread clients."
+    },
+    "checkIds": [
+      "ds2-2-3-mcq-001",
+      "ds2-2-3-mcq-002",
+      "ds2-2-3-mcq-018",
+      "ds2-2-3-mcq-019",
+      "ds2-2-3-mcq-028"
+    ]
+  }
+]

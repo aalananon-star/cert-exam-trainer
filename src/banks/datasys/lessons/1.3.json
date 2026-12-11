@@ -1,0 +1,193 @@
+[
+  {
+    "id": "ds1-3-where-the-code-runs",
+    "exam": "DS0-002",
+    "area": "1",
+    "title": "Client side, database side, or a scheduled job",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "meaning": [
+      "The same rule can live in the application, in a script on a workstation, or inside the database. Where it lives decides who it covers, which account it runs as and what it can reach.",
+      "An administrator cares because a rule in one caller's code protects only that caller. A rule in the database, or in the account that every caller shares, protects the data itself."
+    ],
+    "rule": [
+      "A client-side script runs on a workstation or an application server. It connects with its own credentials and can be changed without touching the database, which makes it quick to update and easy to bypass, because any other caller keeps its own copy of the logic.",
+      "A server-side object runs inside the database: a stored procedure, a function or a trigger. Every caller passes through it, so the rule holds even for a new application. A procedure that writes an export file needs a database-side permission for that folder, which is separate from the right to read the table.",
+      "A scheduled job runs with no signed-in person. It sees the job account, not the developer's desktop profile, so mapped drives, personal folders and interactive prompts are gone. A script that works in a terminal can fail at 02:00 for that reason alone.",
+      "A check in the browser is a convenience, not a control. The visitor can skip it or change the request, so the server must repeat every check that protects data. Client-side validation saves a round trip and nothing more.",
+      "When one rule must hold for every writer, put it in the database at the point of change. A trigger fires as part of the change itself, while an application check can be forgotten by the next application."
+    ],
+    "example": {
+      "intro": "A team must make sure no order is written with a discount above 30 percent. Three placements are proposed.",
+      "table": {
+        "caption": "One rule, three placements",
+        "head": [
+          "Placement",
+          "Who it covers",
+          "What it needs"
+        ],
+        "rows": [
+          [
+            "Browser form check",
+            "Only visitors who use the form",
+            "Nothing, but it is easy to skip"
+          ],
+          [
+            "Order service code",
+            "Only that service",
+            "A deploy for every change"
+          ],
+          [
+            "Database constraint or trigger",
+            "Every writer of the table",
+            "A database change and a test"
+          ]
+        ]
+      },
+      "steps": [
+        "The browser check stays for fast feedback, but it cannot be the control, because a direct call skips it.",
+        "The service check helps, yet a second service or a manual script would bypass it.",
+        "The database rule covers every writer, including future ones. Keep the cheaper checks as well, because they give a better message earlier."
+      ]
+    },
+    "trap": {
+      "wrong": "A rule enforced in the application is enough, because the application is the only thing that writes to the database.",
+      "why": "Administrators, batch scripts, imports and the next application all reach the same tables. A constraint or trigger in the database is the only place where one rule holds for all of them. Application checks still save time, but they are not the guarantee."
+    },
+    "checkIds": [
+      "ds2-1-3-mcq-001",
+      "ds2-1-3-mcq-002",
+      "ds2-1-3-mcq-003",
+      "ds2-1-3-mcq-012"
+    ]
+  },
+  {
+    "id": "ds1-3-shell-text-and-exit-status",
+    "exam": "DS0-002",
+    "area": "1",
+    "title": "Shell scripts: text streams, quoting and exit status",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "meaning": [
+      "A shell script is a list of commands that a shell reads and runs in order. Each command reads text in, writes text out, and reports a status when it ends. Those three facts explain most failures in scripts that touch a database.",
+      "An administrator cares because a database job built from shell commands fails quietly when a value splits, a status is ignored or a log is overwritten. Each fault has a small, standard fix."
+    ],
+    "rule": [
+      "A pipeline passes the output of one command as the input of the next. In a Unix shell that stream is plain text, so a tool such as awk or sed can rewrite millions of lines with a regular expression. In PowerShell the stream carries objects, so a later command can read properties by name instead of parsing text.",
+      "Quote every variable that can hold a space or a wildcard. An unquoted list of database names splits a name with a space into two words, and the loop then runs twice with wrong names. Double quotes keep one value and still allow variable expansion.",
+      "A command ends with a status: zero for success, non-zero for failure. A chain with two ampersands runs the next command only after a success, so a failed load stops the report instead of feeding it stale data. Check the status when the steps are separate.",
+      "Choose the redirect with care. A single greater-than sign replaces the file, so a log written that way keeps only the last run. A double greater-than sign appends, so the tenth run adds a tenth block and the history survives.",
+      "Keep the work in the database when the set is large. A loop that calls the client once per database pays the connection cost each time; one client call that runs a set-based statement pays it once."
+    ],
+    "example": {
+      "intro": "A nightly chain loads two tables and then builds a report. The first version of the script has three faults.",
+      "table": {
+        "caption": "Three faulty lines and the fix",
+        "head": [
+          "Line",
+          "Fault",
+          "Fix"
+        ],
+        "rows": [
+          [
+            "`for db in $DBS; do load $db; done`",
+            "Unquoted list splits names with spaces",
+            "Quote the loop variable and the list"
+          ],
+          [
+            "`load.sh; report.sh`",
+            "Report runs even after a failed load",
+            "Join them with two ampersands"
+          ],
+          [
+            "`echo done > load.log`",
+            "Overwrites the log on every run",
+            "Use two greater-than signs to append"
+          ]
+        ]
+      },
+      "steps": [
+        "Quote the list and the loop variable so each database name stays one argument.",
+        "Chain the load and the report with two ampersands, so a non-zero status stops the chain.",
+        "Append to the log and include the status and the time, so a failure can be traced later."
+      ]
+    },
+    "trap": {
+      "wrong": "If the script printed no error, every step succeeded.",
+      "why": "The shell reports the status of the last command it ran, and earlier failures pass by unless something checks them. A failed step followed by a successful echo leaves a zero status. Chain the steps or test each status, and write both the status and the output to the log."
+    },
+    "checkIds": [
+      "ds2-1-3-mcq-004",
+      "ds2-1-3-mcq-015",
+      "ds2-1-3-mcq-010",
+      "ds2-1-3-mcq-016",
+      "ds2-1-3-mcq-005"
+    ]
+  },
+  {
+    "id": "ds1-3-interpreter-paths-and-secrets",
+    "exam": "DS0-002",
+    "area": "1",
+    "title": "The same script under a different interpreter and account",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "meaning": [
+      "A script depends on its environment as much as on its own lines: which interpreter runs it, which packages it can import, which folders it can reach and which account it runs as. A change in any of those turns a working script into a failing one.",
+      "An administrator cares because the scheduled run is the one that matters. It has the least help available and no person watching, so the environment must be stated, not inherited by luck."
+    ],
+    "rule": [
+      "A first line such as a hash mark followed by an exclamation mark and an interpreter path names the program that runs the file. Without it, the script runs under whatever shell started it, which may not support the syntax inside.",
+      "A script that works in a terminal but fails in the job has a different environment, not a different script. The job account may lack the program folder in its search path, may start in another working directory, or may not receive the variables that the developer's profile sets.",
+      "Packages installed for one project belong in a virtual environment, which keeps its own folder of libraries. That stops a script from importing a package that only exists on the developer's machine, and stops two projects from needing different versions of the same package.",
+      "Name the interpreter that is present on the host. If a host provides both python and python3, a script that must run unchanged should use the name that exists everywhere and check the version it needs, rather than assume one.",
+      "Never write a password in the script or in a connection string in version control. Read it at run time from a secret store or from the job account's protected environment, and grant that account the least privilege the job needs. A script with a plain-text password leaks it to everyone who can read the file."
+    ],
+    "example": {
+      "intro": "A loader runs from a developer's integrated development environment (IDE) in 12 seconds and fails every night. The job log says the module is not found.",
+      "table": {
+        "caption": "Two runs of one script",
+        "head": [
+          "Setting",
+          "Developer IDE",
+          "Nightly job"
+        ],
+        "rows": [
+          [
+            "Interpreter",
+            "Python 3 from the project environment",
+            "System Python with few packages"
+          ],
+          [
+            "Packages",
+            "Project folder on the import path",
+            "Only the system folders"
+          ],
+          [
+            "Working directory",
+            "Project root",
+            "The job account home folder"
+          ]
+        ]
+      },
+      "steps": [
+        "The module exists only in the project environment, so the job cannot import it. Create a virtual environment for the job and install the same versions there.",
+        "Use full paths for input and output files, because the working directory differs.",
+        "Run the script once under the job account before the next night, and keep the password in the secret store that account can read."
+      ]
+    },
+    "trap": {
+      "wrong": "A script that ran correctly once will keep running correctly, because nothing in the file changed.",
+      "why": "The file stayed the same while the environment moved: a patch upgraded a library, an account lost a permission, a folder moved. State the interpreter, the package set and the paths in the job itself, and test under the account that runs it."
+    },
+    "checkIds": [
+      "ds2-1-3-mcq-006",
+      "ds2-1-3-mcq-008",
+      "ds2-1-3-mcq-009",
+      "ds2-1-3-mcq-017",
+      "ds2-1-3-mcq-021"
+    ]
+  }
+]

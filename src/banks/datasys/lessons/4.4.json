@@ -1,0 +1,220 @@
+[
+  {
+    "id": "ds4-4-shrink-the-way-in",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "Shrink the way in: exposure, zones and trust",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "meaning": [
+      "Database security starts with the question of who can reach the server at all. A listener on a public address, an old rule that allows any host and a flat network give an attacker a path before any account is tried.",
+      "The analyst cares because these findings are cheap to fix and expensive to ignore. Removing a path is stronger than watching it, and it holds even when a password is weak."
+    ],
+    "rule": [
+      "Exposure is the first check. A database listener must not answer on a public address. Clients reach it through the application, a private network or a proxy, and the listener binds to the interfaces the design needs.",
+      "Firewall rules follow the design, not the history. A rule that allows any host to any database on any port, left from an old migration, is a finding on its own. Replace it with a rule per client and per port, and remove it when the work ends.",
+      "Place servers by role. A web server that queries a database sits in a perimeter network, not beside the data, so a breach of the web tier does not put the database on the same segment.",
+      "Zero Trust architecture (ZTA) removes trust that comes from network position. Micro-segmentation adds a policy for each workload pair, so a host that is inside the office network still needs a reason and a check to reach the database.",
+      "Attack surface is what the software offers. Remove the vendor's example administrator login, disable features and services that nobody uses, and close ports that the application does not call.",
+      "Physical control belongs in the same list. A locked room, an access list and a record of entry protect the host that no firewall can reach through the network."
+    ],
+    "example": {
+      "intro": "An assessment of a new order platform lists four findings in the network layer.",
+      "table": {
+        "caption": "Four network findings",
+        "head": [
+          "Finding",
+          "Risk",
+          "First action"
+        ],
+        "rows": [
+          [
+            "The listener answers on a public address",
+            "Anyone on the internet can try the port",
+            "Bind it to the private interface and block the public path"
+          ],
+          [
+            "A rule allows any host to any port",
+            "One compromised laptop reaches every database",
+            "Replace it with rules per client and per port"
+          ],
+          [
+            "The web server sits in the database subnet",
+            "A web breach lands beside the data",
+            "Move it to the perimeter network"
+          ],
+          [
+            "Every host in the office can reach the database",
+            "Position alone grants access",
+            "Add a policy for each workload pair"
+          ]
+        ]
+      },
+      "steps": [
+        "A public listener is the largest opening, so it is closed first and the clients keep their private path.",
+        "The any-to-any rule is replaced by named rules, which also shows the owner of each path.",
+        "Moving the web server separates the tiers, so a web flaw no longer sits next to the data.",
+        "A policy per workload pair removes the trust that came from being inside the office."
+      ]
+    },
+    "trap": {
+      "wrong": "A host inside the office network is trusted, so the database may accept it.",
+      "why": "That trust is what an attacker uses after one laptop is compromised. Zero Trust asks for a check on every connection, and micro-segmentation limits each workload to the peers it needs."
+    },
+    "checkIds": [
+      "ds2-4-4-mcq-001",
+      "ds2-4-4-mcq-002",
+      "ds2-4-4-mcq-009",
+      "ds2-4-4-mcq-013",
+      "ds2-4-4-mcq-018"
+    ]
+  },
+  {
+    "id": "ds4-4-patch-and-prove",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "Patch on a plan, and leave a record",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "meaning": [
+      "A database server is a piece of software with a published list of flaws. Patching removes the flaws that are known, and a record of the work shows that the control ran.",
+      "The analyst cares because an unpatched server gives an attacker a known method that needs no guessing. The same care applies to the settings around the software, and to the evidence that both were handled."
+    ],
+    "rule": [
+      "Order the work: assess the exposure, test the update, apply it, verify the version and record the change. A critical update with a fixed deadline takes an emergency path through the same steps, with a shorter test window.",
+      "A known flaw on an internet-facing server is an open method, not a theory. An update that is listed but not applied leaves the flaw in place, and a test that never runs leaves doubt about the fix.",
+      "Least privilege limits the damage from a flaw that is not fixed yet. An application account that only reads three tables gives an attacker little to change, even if the query path is weak.",
+      "Administrator actions must be recorded. When a breach review finds that administrator actions were never logged, the missing record is itself the gap: no one can say what changed or when.",
+      "Watch the data directory. An unfamiliar process that writes there, together with a weak grant or a missing update, points at tampering rather than at normal maintenance.",
+      "Physical protection is a control like any other. Locks, badges and an entry record keep the host safe from someone who never needs the network."
+    ],
+    "example": {
+      "intro": "A team handles a critical database update that the vendor published with a fixed deadline.",
+      "table": {
+        "caption": "One update, five steps",
+        "head": [
+          "Step",
+          "Action",
+          "Record left"
+        ],
+        "rows": [
+          [
+            "Assess",
+            "List the servers with the affected version and their exposure",
+            "The list and the owner of each server"
+          ],
+          [
+            "Test",
+            "Apply the update in a copy of the production set",
+            "The test result and the rollback plan"
+          ],
+          [
+            "Apply",
+            "Run the update in the change window",
+            "The change ticket and the operator"
+          ],
+          [
+            "Verify",
+            "Check the version and run the smoke test",
+            "The version output and the test result"
+          ],
+          [
+            "Record",
+            "Note the date, the scope and any server still pending",
+            "A record an auditor can follow"
+          ]
+        ]
+      },
+      "steps": [
+        "The assessment names the servers and their exposure, so the deadline has a scope.",
+        "The test proves the update runs and gives a way back if it fails.",
+        "The apply step happens in a window, so users know when the work starts.",
+        "The verify step proves the new version is live, and the record shows the work happened for the servers that remain."
+      ]
+    },
+    "trap": {
+      "wrong": "An update is done once it appears in the vendor list.",
+      "why": "A listed update changes nothing until it is applied, verified and recorded. Check the version on the host, run a test that exercises the fixed path, and keep the record so the next review can see it."
+    },
+    "checkIds": [
+      "ds2-4-4-mcq-007",
+      "ds2-4-4-mcq-010",
+      "ds2-4-4-mcq-012",
+      "ds2-4-4-mcq-014",
+      "ds2-4-4-mcq-020"
+    ]
+  },
+  {
+    "id": "ds4-4-the-code-and-the-model",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "The code that talks to the data",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "meaning": [
+      "Most database attacks arrive through code that a developer wrote: a statement built from user input, an export left in a public folder, or a model trained on data that someone else chose. The database is the target, but the way in is the application.",
+      "The analyst cares because these paths are invisible in a patch list. They need a review of the code, the exports and the data that feeds a model."
+    ],
+    "rule": [
+      "Structured Query Language (SQL) injection happens when a statement is built by joining input to text. The input then changes the statement. Bound parameters send the value as data, so it can never do that.",
+      "A web application firewall in front of a weak application helps, but it does not close the hole. The fix is in the code, because the next request can be shaped to pass the filter.",
+      "Least privilege limits what a successful injection can reach. An account that only reads three tables gives an attacker little to steal and nothing to change.",
+      "Exports leave copies in places the database team does not watch. A nightly dump in a web server's public folder is a public download. Move exports to a controlled location and remove the copy when the transfer ends.",
+      "Training data needs a source check. A large public set can carry samples that someone shaped to change the model. Look for odd rows, a sudden change in labels and approval patterns that break the usual trend, rather than a slow seasonal shift.",
+      "Administrator actions, failed sign-ins and grant changes go to a log that the team can review, so a weakness that was used leaves a trace."
+    ],
+    "example": {
+      "intro": "A review of a loan platform finds four weaknesses on the path between the user and the data.",
+      "table": {
+        "caption": "Four weaknesses on one path",
+        "head": [
+          "Finding",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          [
+            "A search box changes the statement",
+            "Input joined to SQL text",
+            "Bind the input as a parameter"
+          ],
+          [
+            "A firewall is the only defense on that path",
+            "The flaw is still in the code",
+            "Fix the statement; keep the firewall as an extra layer"
+          ],
+          [
+            "The nightly dump sits in a public folder",
+            "The export was never moved",
+            "Write it to a controlled share and delete the copy"
+          ],
+          [
+            "The model started approving unusual applicants",
+            "The new feed carried shaped samples",
+            "Check the source and the rows before the next training run"
+          ]
+        ]
+      },
+      "steps": [
+        "The search box changes the statement, so the code binds the input instead of joining it.",
+        "The firewall stays, but as a second layer, because the flaw is fixed in the statement.",
+        "The dump moves out of the public folder, and the copy is removed after the transfer.",
+        "The model change follows a feed change, so the team checks the source and the rows before the next run."
+      ]
+    },
+    "trap": {
+      "wrong": "A firewall in front of the application makes injection harmless.",
+      "why": "A filter can be bypassed by a request shape it does not expect, and it does nothing for a query that the application builds from an internal value. Bound parameters remove the flaw at the point where it exists."
+    },
+    "checkIds": [
+      "ds2-4-4-mcq-003",
+      "ds2-4-4-mcq-004",
+      "ds2-4-4-mcq-015",
+      "ds2-4-4-mcq-017",
+      "ds2-4-4-mcq-019"
+    ]
+  }
+]

@@ -1,0 +1,193 @@
+[
+  {
+    "id": "ds6-1-batch-stream-change-feeds",
+    "exam": "DS0-002",
+    "area": "6",
+    "title": "Timing: batch pulls, streams and change feeds",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "meaning": [
+      "Data acquisition is also a choice about time: when the copy runs, and how old the copy may be. The same source can be read in a nightly pull, listened to as a stream of events, or watched through its change log.",
+      "An analyst cares because this choice sets the design of everything after it. A report that is always a day late and an order that is counted twice both start here."
+    ],
+    "rule": [
+      "A scheduled batch reads a table or a file window at a fixed time and lands the rows together. It is easy to repeat and easy to audit. The cost is freshness: the copy is only as new as the last run, and a heavy read needs a quiet source or a short query window.",
+      "A streaming feed sends each event as it happens. Choose it when a decision must return before the transaction ends, such as a risk score inside a card authorization. The costs are a long-running connection, rules for order, and a plan for events that arrive twice.",
+      "Change data capture (`CDC`) reads the source transaction log and moves only inserted, updated and deleted rows. It keeps a target close to the source with little query load. It depends on the source keeping its log long enough, and it needs one consistent starting point before the first change is applied.",
+      "Choose by required freshness and by what the source allows. Daily totals from one short window point to a scheduled extract. A decision inside the transaction points to a stream. A near-real-time copy that must not load the source points to log-based change capture.",
+      "Every change feed needs a starting state: take a snapshot, record where the log stood at that moment, then apply changes from that point. Without the snapshot the target learns what changed, not what was already there."
+    ],
+    "example": {
+      "intro": "A retailer keeps stock in an order system and wants three different views of it. The team has to name one acquisition pattern for each view.",
+      "table": {
+        "caption": "Stock views and the pattern that fits each one",
+        "head": [
+          "View",
+          "Pattern",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "Morning stock report",
+            "Scheduled batch",
+            "A nightly read of the stock table is enough"
+          ],
+          [
+            "Block a sale at checkout",
+            "Streaming",
+            "The answer must return inside the sale call"
+          ],
+          [
+            "Warehouse copy of stock",
+            "Change data capture",
+            "Only changed rows move, with little load on the order system"
+          ]
+        ]
+      },
+      "steps": [
+        "Start from the decision each view supports: a report can wait a day, a checkout cannot.",
+        "The checkout check rules out a nightly pull, because the rows would be a day old. It also needs the answer before the sale completes, which a stream gives and a batch does not.",
+        "The warehouse copy only has to stay close to the source. Reading the log moves less data than a full pull and does not slow the order system.",
+        "Load the snapshot first, then start applying changes from the recorded log position, so the warehouse holds the full stock list and not only recent edits."
+      ]
+    },
+    "trap": {
+      "wrong": "A streaming feed is always the better choice because it gives the freshest data.",
+      "why": "Freshness has a price: an open connection, duplicate events to handle, and order to defend. Many consumers still want one settled number per day, and a stream alone cannot give that without a batch reconciliation. Choose the pattern from the decision that the data must support, not from how new it looks."
+    },
+    "checkIds": [
+      "ds2-6-1-mcq-010",
+      "ds2-6-1-mcq-015",
+      "ds2-6-1-mcq-019"
+    ]
+  },
+  {
+    "id": "ds6-1-connect-to-the-source",
+    "exam": "DS0-002",
+    "area": "6",
+    "title": "Paths into a source: drivers, endpoints and shares",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "meaning": [
+      "Before any row moves, a path must exist. A program can open a database through a driver, call a service endpoint, or read a file from a share. Each path has its own rules for access and for failure.",
+      "An analyst cares because the wrong path costs time, or does not work at all. A driver that the runtime already supports, a share the host can mount and an endpoint that the provider documents are the cheapest paths."
+    ],
+    "rule": [
+      "Database drivers follow the runtime. A Java program uses the Java Database Connectivity (`JDBC`) interface. `ODBC` is a call-level interface that many database engines and many runtimes support, including .NET services that must reach more than one engine through one layer.",
+      "Service endpoints differ by contract. A representational state transfer (`REST`) call to a documented endpoint returns records in a stated format, often `JSON`. `SOAP` wraps each message in an `XML` envelope against a published contract with named operations. A remote procedure call (`RPC`) asks a remote host to run a named procedure and return the result.",
+      "File shares fit inside one network. `NFS` shares a directory between Linux hosts, and `SMB` shares a folder between Windows hosts. Rights come from the share and from the file system, so both must allow the service account.",
+      "Over the public internet, use a transfer service that encrypts and records each transfer, such as `SFTP` or a managed file transfer service. A mounted share is not an audit trail.",
+      "Reach is not access. The host needs a route to the port, a name the client can resolve, and an account with read rights on the objects that the job needs, and on nothing more."
+    ],
+    "example": {
+      "intro": "A team adds a nightly pricing load. Three hosts must reach three sources, and each source offers several ways in.",
+      "table": {
+        "caption": "Hosts, sources and the path chosen",
+        "head": [
+          "Host",
+          "Source",
+          "Path"
+        ],
+        "rows": [
+          [
+            "Java load job",
+            "Pricing database",
+            "`JDBC` from the database vendor"
+          ],
+          [
+            "Windows report service",
+            "Shared drop folder on another Windows server",
+            "`SMB` share, read-only account"
+          ],
+          [
+            "Partner price list",
+            "Public endpoint that returns `JSON`",
+            "Documented `REST` call"
+          ]
+        ]
+      },
+      "steps": [
+        "Match the path to the runtime first: the Java job already has a driver for its engine, so it needs no extra layer.",
+        "The Windows service reads files, not tables, and the other server already publishes a folder. An `SMB` share with a read-only account is the shortest path, and no new transfer step is needed.",
+        "The partner offers a documented endpoint. A call to it avoids parsing pages and keeps the agreed format, which is safer than scraping a web page.",
+        "Check the route and the account for each path before the first run. A path that works for one host proves nothing about another host in a different subnet."
+      ]
+    },
+    "trap": {
+      "wrong": "`ODBC` is a Windows-only interface, so a Linux job must use `JDBC`.",
+      "why": "`ODBC` is a general call-level interface with implementations on many systems, and `JDBC` is the Java-specific one. Pick by the runtime that will run the job and by the driver the source supports, then test from the host that will connect."
+    },
+    "checkIds": [
+      "ds2-6-1-mcq-006",
+      "ds2-6-1-mcq-007",
+      "ds2-6-1-mcq-008",
+      "ds2-6-1-mcq-004"
+    ]
+  },
+  {
+    "id": "ds6-1-shape-before-load",
+    "exam": "DS0-002",
+    "area": "6",
+    "title": "Shape the payload: format, transform order and gates",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "meaning": [
+      "Raw records rarely fit the target. Fields need renaming, types need fixing, and nested records need flattening. The format of the file and the place where the transform runs both decide how hard that work is.",
+      "An analyst cares because a transform that runs in the wrong place overloads a small server or throws away a raw copy that a later replay needs."
+    ],
+    "rule": [
+      "Extract, transform, load (`ETL`) cleans the data before it lands. The target receives finished rows, so a small or costly target is not asked to do heavy work. It fits a source team that hands over raw copies and will not change them.",
+      "Extract, load, transform (`ELT`) loads raw rows first and transforms them inside the target. It fits a warehouse with spare compute and a team that wants the raw copy kept for audit and replay.",
+      "Format follows the shape of the record. Delimited and fixed-position files hold one record per line with no nesting. `JSON` holds nested records, such as one order object with its line items. `XML` carries attributes on elements and repeated elements in a stated order.",
+      "Gate the rows before the write. Compare the file hash with the manifest, confirm that the delivered columns match the staging table, and check the row count against the sender. Fail the run instead of writing part of a batch.",
+      "Keep the raw copy when the target allows it. When a transform rule changes, the raw rows can be replayed without asking the source for the file again."
+    ],
+    "example": {
+      "intro": "A supplier sends a catalog in which each product carries a list of size and color options. The target is a reporting database with little spare processor time.",
+      "table": {
+        "caption": "Catalog feed options",
+        "head": [
+          "Question",
+          "Choice",
+          "Why"
+        ],
+        "rows": [
+          [
+            "What format carries the options?",
+            "`JSON`, one object per product",
+            "Each product has a variable number of options"
+          ],
+          [
+            "Where does the transform run?",
+            "Before the load",
+            "The reporting database has little spare processor time"
+          ],
+          [
+            "What stops a partial batch?",
+            "Hash, column and row count checks",
+            "The run fails before any row is written"
+          ]
+        ]
+      },
+      "steps": [
+        "Count the parts of a record. A product has a variable number of options, so a flat list of fields would need a repeated group or a second file.",
+        "`JSON` keeps one product and its options in one object, and the loader can flatten it into the two target tables.",
+        "The target has little spare processor time, so flattening and renaming belong in the loader, before the write.",
+        "Run the gate first: hash against the manifest, columns against the staging table, row count against the sender note. A feed with a missing column then fails cleanly, with no half-loaded catalog."
+      ]
+    },
+    "trap": {
+      "wrong": "Loading raw rows first means the data is not checked until much later.",
+      "why": "The checks sit at the gate before the write, whatever the transform order. Transforming after the load moves the cleaning step, not the validation. Keep the hash, column and count checks in the load job even when the transform runs inside the target."
+    },
+    "checkIds": [
+      "ds2-6-1-mcq-001",
+      "ds2-6-1-mcq-002",
+      "ds2-6-1-mcq-012",
+      "ds2-6-1-mcq-020"
+    ]
+  }
+]

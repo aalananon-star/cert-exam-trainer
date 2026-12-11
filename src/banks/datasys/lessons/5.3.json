@@ -1,0 +1,198 @@
+[
+  {
+    "id": "ds5-3-ha-aims-and-single-points-of-failure",
+    "exam": "DS0-002",
+    "area": "5",
+    "title": "High availability: find the single points of failure",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "meaning": [
+      "High availability (HA) keeps a service usable when one part fails. It reduces downtime. It does not promise zero data loss, which is a separate design choice.",
+      "The work starts with a map of the parts a request needs, then removes every part whose loss stops the service."
+    ],
+    "rule": [
+      "A single point of failure is any part that the service needs and that has no second copy or second path: one server, one disk array, one power feed, one network link, one load balancer.",
+      "Redundancy means a second copy that can carry the load. A spare server that can take over is n+1. Two active servers that share the work are also redundant, as long as one can carry the whole load when the other stops.",
+      "Redundancy must reach every layer. Two database servers that share one storage array still fail when the array fails. Two servers in one room still fail when the room loses power, so add an uninterruptible power supply (UPS) and a second site for the parts that matter.",
+      "Availability is the share of time a service is usable. Each extra nine costs more, so match the target to the business: minutes of downtime a year for a payment system, hours for an internal report.",
+      "A health check decides when to switch. It must test the work the client needs, not only whether the process runs, or it keeps traffic on a node that cannot answer."
+    ],
+    "example": {
+      "intro": "An order site uses one database server with disks inside it, one application server and one network link.",
+      "table": {
+        "caption": "Parts of one request, and what happens when each fails",
+        "head": [
+          "Part",
+          "Copies",
+          "If it fails"
+        ],
+        "rows": [
+          [
+            "application server",
+            "1",
+            "site down"
+          ],
+          [
+            "database server with local disks",
+            "1",
+            "site down, and the data is on the failed disks"
+          ],
+          [
+            "network link",
+            "1",
+            "site unreachable"
+          ],
+          [
+            "power feed",
+            "1",
+            "both servers stop"
+          ]
+        ]
+      },
+      "steps": [
+        "List the parts in the order that a request touches them.",
+        "Mark every part with one copy. Here every part is a single point of failure.",
+        "Add a second application server behind a load balancer, move the database to shared storage with a second controller, and add a second network link and a UPS.",
+        "Check the list again. Shared storage is now the only unpaired part, so replicate the database to a second site or accept that risk in writing."
+      ]
+    },
+    "trap": {
+      "wrong": "Two servers mean the database is highly available.",
+      "why": "Availability depends on every part, not on the number of servers. Two servers that share one array, one switch or one power feed fail together. Map the request path, find the parts with one copy, and fix those before adding more servers."
+    },
+    "checkIds": [
+      "ds2-5-3-mcq-001",
+      "ds2-5-3-mcq-002",
+      "ds2-5-3-mcq-012",
+      "ds2-5-3-mcq-014",
+      "ds2-5-3-mcq-016"
+    ]
+  },
+  {
+    "id": "ds5-3-replication-sync-async-and-lag",
+    "exam": "DS0-002",
+    "area": "5",
+    "title": "Replication: synchronous, asynchronous and the lag between",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "meaning": [
+      "Replication keeps a second copy of the data. The mode decides whether a write waits for that copy, and that decides whether a failure loses data.",
+      "Lag is the price of a copy that does not wait. A replica that runs behind cannot serve reads that must be current."
+    ],
+    "rule": [
+      "Synchronous replication sends each write to the second copy and waits for it to confirm before the client is told that the write succeeded. A failure of the primary loses no committed work, but every write now pays the network delay to the second copy.",
+      "Asynchronous replication confirms the write on the primary and sends it onward afterward. Writes stay fast, but a failure can lose the writes not yet sent or applied.",
+      "Database mirroring keeps a paired copy in step and can switch roles. It is replication with a failover partner, so the same choice of mode applies.",
+      "A read replica receives changes seconds or minutes after the primary. Reads sent to it can be stale: a customer who just saved a change may not see it. Send only reads that tolerate lag.",
+      "Distance adds delay. Synchronous replication across a wide area network (WAN) slows every write. That is why long-distance copies are usually asynchronous, and why the plan states the data loss it accepts."
+    ],
+    "example": {
+      "intro": "A team compares two designs for the same database. One keeps a synchronous copy in a second zone of the region. The other keeps an asynchronous copy in another region.",
+      "table": {
+        "caption": "Two copies, two trade-offs",
+        "head": [
+          "Design",
+          "Write waits?",
+          "Data loss on failure",
+          "Write speed"
+        ],
+        "rows": [
+          [
+            "synchronous, second zone",
+            "yes, for the second zone",
+            "no committed work",
+            "slower by the zone round trip"
+          ],
+          [
+            "asynchronous, other region",
+            "no",
+            "the changes not yet shipped",
+            "unchanged"
+          ]
+        ]
+      },
+      "steps": [
+        "Start from the recovery point objective (RPO). A no-loss target rules out asynchronous replication.",
+        "Measure the delay that synchronous writes add in the chosen zones. If writes slow past the target, move the copy closer or accept asynchronous mode.",
+        "For the asynchronous copy, measure how far behind it runs under normal load, and state that gap as the data loss.",
+        "Send reporting reads to the replica, but keep reads that must be current on the primary."
+      ]
+    },
+    "trap": {
+      "wrong": "A replica always holds the same data as the primary.",
+      "why": "Only synchronous replication waits for the copy. An asynchronous replica runs behind, and the gap grows under load or on a slow link. Check the lag before you read from a replica, and learn how far behind it is before you promote it."
+    },
+    "checkIds": [
+      "ds2-5-3-mcq-003",
+      "ds2-5-3-mcq-004",
+      "ds2-5-3-mcq-005",
+      "ds2-5-3-mcq-009",
+      "ds2-5-3-mcq-023"
+    ]
+  },
+  {
+    "id": "ds5-3-quorum-failover-and-split-brain",
+    "exam": "DS0-002",
+    "area": "5",
+    "title": "Quorum, promotion and split brain",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "meaning": [
+      "When a node fails, the rest of the cluster must agree on who leads. Without a rule for that agreement, two nodes can both claim to be primary and both accept writes.",
+      "Split brain is that state: two copies take changes, and one set of changes must be thrown away. Quorum, promotion steps and health checks exist to prevent it."
+    ],
+    "rule": [
+      "A cluster uses quorum: a majority of voting nodes must agree before a write is accepted. A group that cannot reach a majority stops accepting writes, which is safer than two primaries.",
+      "Split brain happens when a link fails and both sides keep running. Each side believes the other is gone and accepts writes. When the link returns, the two histories cannot both be kept.",
+      "A failover promotes the standby and then points clients at it. Clients need an address that follows the new primary, and the old primary must not accept writes when it returns, so the promotion steps cover both.",
+      "A health check that is too eager causes false failovers. A busy node misses a reply, is marked as failed, and traffic moves while it still serves. Test the check under load and require several misses before acting.",
+      "Test a failover on purpose, in a quiet period, and measure the takeover. Confirm that clients reconnect, that the old primary rejoins as a standby, and that no committed transaction is lost."
+    ],
+    "example": {
+      "intro": "A three-node cluster loses the network link between node A and nodes B and C. Node A still runs and still receives writes.",
+      "table": {
+        "caption": "What each side of the split sees and does",
+        "head": [
+          "Side",
+          "Votes reached",
+          "Action",
+          "Result"
+        ],
+        "rows": [
+          [
+            "node A alone",
+            "1 of 3",
+            "refuses writes, because it has no majority",
+            "no second primary"
+          ],
+          [
+            "nodes B and C",
+            "2 of 3",
+            "elects a new primary and takes traffic",
+            "service continues"
+          ]
+        ]
+      },
+      "steps": [
+        "With quorum enforced, node A stops accepting writes as soon as it loses the majority.",
+        "Nodes B and C elect a new primary and carry on. No committed client write is lost.",
+        "When the link returns, node A joins as a standby and receives the changes that it missed.",
+        "Without the quorum rule, node A keeps taking orders that B and C never see. Those rows must then be dropped or merged by hand."
+      ]
+    },
+    "trap": {
+      "wrong": "The node with the newest data should keep accepting writes during a partition.",
+      "why": "The side that cannot reach a majority cannot know what the other side is doing. Letting it write creates two versions of the truth. Enforce quorum so one side stops, then promote the side with the majority and the newer logs."
+    },
+    "checkIds": [
+      "ds2-5-3-mcq-010",
+      "ds2-5-3-mcq-013",
+      "ds2-5-3-mcq-015",
+      "ds2-5-3-mcq-019",
+      "ds2-5-3-mcq-021"
+    ]
+  }
+]

@@ -1,0 +1,213 @@
+[
+  {
+    "id": "ds4-3-prove-who-is-asking",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "Prove who is asking, then hand out a limit",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "meaning": [
+      "Authentication answers one question: is the caller the person or the service it claims to be? Authorization answers the next: what may that caller do? Confusing the two is how a design gives away too much.",
+      "The analyst cares because a stolen password should not open an account, and a token issued for one task should not reach every system. Each layer takes a separate control."
+    ],
+    "rule": [
+      "Factors come in three kinds: something you know, something you have and something you are. Multifactor authentication (MFA) uses two different kinds. Two passwords, or a password and a secret question, are both knowledge factors and prove the same thing twice.",
+      "The second factor must not travel on the same channel as the first. A code from a hardware token in a pocket works after a password leak, while a confirmation email to the same mailbox fails when the attacker already reads that mailbox.",
+      "Per-account lockout misses password spraying, where an attacker tries a few common passwords across many accounts and stays under the threshold for each one. Count failures per source address, and add a second factor so a correct password is not enough.",
+      "Single sign-on (SSO) and federation give one session to many applications, which removes passwords but widens the reach of a stolen session. Grant each application only the scopes it uses, and revoke the session when a device or a user is suspect.",
+      "Tokens carry the limit. Open Authorization issues an access token for an agreed scope, so the app reaches only what the user approved. OpenID Connect adds a signed identity token when the service must also know who the user is."
+    ],
+    "example": {
+      "intro": "A support team reports four sign-in problems in one week. Each one has a different cause and a different fix.",
+      "table": {
+        "caption": "Four sign-in problems",
+        "head": [
+          "Problem",
+          "Cause",
+          "Fix that closes it"
+        ],
+        "rows": [
+          [
+            "A leaked password opened an account",
+            "Password alone was enough",
+            "Add a possession factor that is separate from the password"
+          ],
+          [
+            "Many accounts each failed twice overnight",
+            "Spraying stayed under the per-account lockout",
+            "Rate limit per source address, then require a second factor"
+          ],
+          [
+            "One stolen session reached every application",
+            "SSO gave the session a wide reach",
+            "Narrow the scopes and revoke suspect sessions"
+          ],
+          [
+            "A mobile app read orders for the user",
+            "The app needed a delegated, limited right",
+            "An access token for the read scope only"
+          ]
+        ]
+      },
+      "steps": [
+        "The leaked password points at a missing second kind of factor, so the team adds a hardware token.",
+        "The quiet failures across many accounts are spraying, so the team limits attempts from one source and requires a second factor.",
+        "The stolen session shows the cost of SSO, so scopes shrink and a session revoke path exists.",
+        "The mobile app needs to act for the user without the password, which is what a scoped access token does."
+      ]
+    },
+    "trap": {
+      "wrong": "Two prompts at sign-in mean the account has multifactor authentication.",
+      "why": "Count the kinds, not the prompts. A password followed by a secret question is one kind, used twice. A factor is only a second one when it comes from another kind, such as a device the attacker does not hold."
+    },
+    "checkIds": [
+      "ds2-4-3-mcq-004",
+      "ds2-4-3-mcq-005",
+      "ds2-4-3-mcq-006",
+      "ds2-4-3-mcq-009",
+      "ds2-4-3-mcq-014"
+    ]
+  },
+  {
+    "id": "ds4-3-give-only-what-the-job-needs",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "Grants, roles and the end of access",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "meaning": [
+      "Authorization decides what an authenticated account may read, change or administer. The smallest set of rights that lets the work run is the target, and every extra right is a path someone can take after a mistake.",
+      "The analyst cares because shared logins, owner roles kept out of habit and accounts left after a person leaves are common findings. Each one hides who did what and widens the damage from one stolen credential."
+    ],
+    "rule": [
+      "Give each person a named account. A shared login cannot show who ran a statement, and it cannot be disabled for one person without stopping the others.",
+      "Grant by object and action. A reporting service that reads four tables gets read rights on those four. Control on a whole schema or the owner role adds changes the job never makes, including the right to grant access to others.",
+      "Role-based access control (RBAC) groups rights by job title, which keeps the model small and easy to review. When the decision also depends on the department, the time of day or the state of the device, attribute-based access control (ABAC) reads those attributes in one policy.",
+      "Many near-identical roles are a sign of role explosion: 240 roles for small differences in read access cannot be reviewed. Replace the variants with a few job roles plus attribute rules.",
+      "The end of access is part of the design. Disable the account, revoke its live sessions and tokens, and look for local database logins that survive a directory change. Service accounts need no interactive sign-in, and vendor access should be named, time-bound and limited to the task.",
+      "Record failed sign-ins, lockouts and changes to grants. Those events are the evidence that the controls work, and they answer the question of who gave access to whom."
+    ],
+    "example": {
+      "intro": "A database team reviews four access requests and one departure in the same week.",
+      "table": {
+        "caption": "Requests and the grant that fits",
+        "head": [
+          "Request",
+          "Grant",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "A nightly report reads four tables",
+            "Read rights on the four tables",
+            "The smallest set that runs the job"
+          ],
+          [
+            "A nurse needs records for the current shift only",
+            "A policy that reads department, shift and device state",
+            "The decision needs attributes beyond a job title"
+          ],
+          [
+            "A vendor must fix a fault for two days",
+            "A named, time-bound account for the task",
+            "Access ends without a second request"
+          ],
+          [
+            "An administrator leaves at noon",
+            "Disable, revoke sessions and tokens, check local logins",
+            "A disabled account can still own a live session"
+          ]
+        ]
+      },
+      "steps": [
+        "The report needs read access, so the grant names the four tables rather than the schema.",
+        "The nurse case needs the shift and the device, so the team writes an attribute policy instead of a new role.",
+        "The vendor needs a short, narrow grant, so the account carries an end date.",
+        "The departure needs more than a disable, because sessions and local logins outlive the directory entry."
+      ]
+    },
+    "trap": {
+      "wrong": "The owner role is simpler, and only the team uses the account, so the risk is small.",
+      "why": "The owner role also carries the right to change objects and to grant access, so one stolen credential can hand out more access or drop a table. Simplicity is not the measure; the rights the job actually uses are."
+    },
+    "checkIds": [
+      "ds2-4-3-mcq-001",
+      "ds2-4-3-mcq-002",
+      "ds2-4-3-mcq-011",
+      "ds2-4-3-mcq-013",
+      "ds2-4-3-mcq-015"
+    ]
+  },
+  {
+    "id": "ds4-3-certificates-and-clocks",
+    "exam": "DS0-002",
+    "area": "4",
+    "title": "Certificates, chains and clocks",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "meaning": [
+      "A certificate is how a server proves its name to a client, and how a client decides that the server is the one it meant to reach. The proof rests on three checks: the name, the validity dates and a chain to an authority the client trusts.",
+      "The analyst cares because most certificate failures look the same to a user and have very different causes. Reading the error tells you whether to change a name, install an intermediate, fix a clock or renew."
+    ],
+    "rule": [
+      "The name must match. A client checks the host name it dialed against the subject and the subject alternative names in the certificate, so a missing alias fails even when the file is current.",
+      "The chain must reach a trusted root. A server sends its certificate and the intermediate that links it to the root. If the intermediate is missing, the client cannot build the path, and a second copy of the server certificate does not help.",
+      "Expiry is a known date. Keep an inventory of every certificate with an alert well before the date. A rule that turns validation off during peak hours removes the protection rather than fixing the cause.",
+      "Kerberos depends on time. A ticket carries issue and expiry times, so a host whose clock differs from the server by more than the allowed gap has its tickets refused. Sync clocks from a trusted source.",
+      "On Kerberos, a service principal name (SPN) ties a service instance to the account whose key encrypts its tickets. A wrong or missing name means the client cannot get a usable ticket, so the service fails to start."
+    ],
+    "example": {
+      "intro": "Four database services fail to start on the same morning. The error text points at a different part of the certificate or time check each time.",
+      "table": {
+        "caption": "Four failures and their causes",
+        "head": [
+          "Error",
+          "Cause",
+          "Fix"
+        ],
+        "rows": [
+          [
+            "Certificate expired",
+            "The renewal date passed",
+            "Renew, and add an alert before the next date"
+          ],
+          [
+            "Name does not match the host",
+            "The name dialed is not listed in the certificate",
+            "Add the alias, or dial the name the certificate carries"
+          ],
+          [
+            "Cannot build a path to a trusted root",
+            "The intermediate is missing on the server",
+            "Install the intermediate with the server certificate"
+          ],
+          [
+            "Target principal name is incorrect",
+            "The service principal name does not match the account",
+            "Register the name on the service account"
+          ]
+        ]
+      },
+      "steps": [
+        "An expiry error is a date problem, so the certificate is renewed and an alert prevents the next outage.",
+        "A name error means the client dialed a name the certificate does not carry, so one of the two names changes.",
+        "A chain error means a file is missing, so the intermediate is installed beside the server certificate.",
+        "The Kerberos error is a name-to-account mapping, so the service principal name is registered on the right account."
+      ]
+    },
+    "trap": {
+      "wrong": "A certificate that has not expired will always be accepted.",
+      "why": "The client also checks the name it dialed and the chain to a trusted root, and the server checks the clock for ticket times. An unexpired certificate still fails on a name mismatch, a missing intermediate or a large clock difference."
+    },
+    "checkIds": [
+      "ds2-4-3-mcq-003",
+      "ds2-4-3-mcq-007",
+      "ds2-4-3-mcq-008",
+      "ds2-4-3-mcq-017",
+      "ds2-4-3-mcq-018"
+    ]
+  }
+]

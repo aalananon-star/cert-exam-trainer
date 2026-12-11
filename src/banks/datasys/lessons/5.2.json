@@ -1,0 +1,201 @@
+[
+  {
+    "id": "ds5-2-rpo-rto-and-what-the-plan-records",
+    "exam": "DS0-002",
+    "area": "5",
+    "title": "Recovery targets: how much data and how much time",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "meaning": [
+      "A disaster recovery (DR) plan starts with two numbers for each critical system: how much committed work the business may lose, and how long the system may stay down. Every later design choice follows from them.",
+      "The plan also needs the documents, contacts and steps that let a team rebuild a system without the people who built it."
+    ],
+    "rule": [
+      "The recovery point objective (RPO) is the most data the business accepts losing, measured in time. An RPO of 15 minutes means copies must capture changes at least every 15 minutes. If one log backup takes longer to write than the RPO allows, that design cannot meet the target.",
+      "The recovery time objective (RTO) is the longest acceptable outage. It sets the size of the standby, the speed of the restore and the number of people on call. A plan that promises two hours but needs a license key nobody can find does not meet its RTO.",
+      "A business impact analysis sets these numbers from the cost of downtime, not from what the technology can do. The DBA supplies the facts: restore speed, copy size and the order in which systems depend on each other.",
+      "For each database, the plan records the RPO, the RTO, the copy location, the restore steps, the owner and the order in which systems come back. Systems that others depend on return first.",
+      "Failover moves work to the standby. Failback moves it home after the primary is repaired, and it is a separate, planned operation with its own checks."
+    ],
+    "example": {
+      "intro": "A payment service and an internal wiki share one database server. The team writes a separate DR entry for each.",
+      "table": {
+        "caption": "Two systems, two sets of targets",
+        "head": [
+          "System",
+          "RPO",
+          "RTO",
+          "Design"
+        ],
+        "rows": [
+          [
+            "payments",
+            "5 minutes",
+            "1 hour",
+            "synchronous standby in a second zone"
+          ],
+          [
+            "wiki",
+            "24 hours",
+            "2 days",
+            "nightly dump, restored on demand"
+          ]
+        ]
+      },
+      "steps": [
+        "Set the payment RPO from the data: five minutes of orders is the most the business will refund or rebuild by hand.",
+        "Check the copy against it. Log backups every five minutes meet a five-minute RPO only if each one finishes well inside five minutes.",
+        "Give the wiki looser targets and accept a slower restore. The same effort on both systems wastes money.",
+        "Write both entries in the plan, with owners and restore steps, and test the payment failover first."
+      ]
+    },
+    "trap": {
+      "wrong": "One RPO and one RTO can cover every database.",
+      "why": "The targets come from the cost of losing data and time for each system. A payment service and a wiki need different copies and different standby sizes, so the plan states the targets per system and tests them per system."
+    },
+    "checkIds": [
+      "ds2-5-2-mcq-001",
+      "ds2-5-2-mcq-002",
+      "ds2-5-2-mcq-007",
+      "ds2-5-2-mcq-008",
+      "ds2-5-2-mcq-018"
+    ]
+  },
+  {
+    "id": "ds5-2-dr-sites-and-standby-modes",
+    "exam": "DS0-002",
+    "area": "5",
+    "title": "DR sites and standby modes: cold, warm and hot",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "meaning": [
+      "A DR site is a place and a set of systems that can take over. Sites differ in how much already runs there and in how current the data is, and those two facts set the cost and the recovery time.",
+      "The standby can be offline, running with old data, or kept in step with the primary. Each choice matches a different pair of targets."
+    ],
+    "rule": [
+      "A cold site has space, power and network, but no running systems. Cost is low and recovery is slow, because hardware and software must be installed and the data restored.",
+      "A warm site has servers ready but not running the current copy. A restore or a replication step catches the data up. Recovery takes hours, and the age of the data sets the data loss.",
+      "A hot site runs a current copy and can take traffic at once. Recovery is fast and the cost is highest, because the second copy runs all the time.",
+      "A standby that stays offline and receives log backups every five minutes is a warm design. The primary sends the changes and the standby applies them when it starts, so the gap between the last applied log and the failure is the data loss.",
+      "Place the second copy far enough away. Two sites in one building share a power feed, two zones in one region share a provider failure, and only another region survives the loss of a whole region, at a higher cost and with more network delay."
+    ],
+    "example": {
+      "intro": "A retailer compares three DR designs for its order database, which has an RPO of 15 minutes and an RTO of 4 hours.",
+      "table": {
+        "caption": "Three designs measured against the targets",
+        "head": [
+          "Design",
+          "Data age at failure",
+          "Time to take traffic",
+          "Meets both targets"
+        ],
+        "rows": [
+          [
+            "cold site with weekly tapes",
+            "up to 7 days",
+            "more than a day",
+            "no"
+          ],
+          [
+            "warm site, logs every 5 minutes",
+            "5 minutes",
+            "about 3 hours",
+            "yes"
+          ],
+          [
+            "hot site, synchronous copy",
+            "none",
+            "minutes",
+            "yes, at the highest cost"
+          ]
+        ]
+      },
+      "steps": [
+        "Check the data age against the 15-minute RPO. The weekly tape fails; both five-minute designs pass.",
+        "Check the time to take traffic against the 4-hour RTO. The cold site fails.",
+        "Compare cost. The warm design meets both targets. The hot design also meets them and costs far more, so choose warm unless the business needs zero loss.",
+        "Record the chosen design, its data age and its take-over time in the plan."
+      ]
+    },
+    "trap": {
+      "wrong": "A second copy in another building on the same campus survives any disaster.",
+      "why": "One power feed, one flood plain or one network link can reach both buildings. Put the copy where a single event cannot reach both, and state in the plan which failure the design covers. A test that loses both sites at once shows the gap."
+    },
+    "checkIds": [
+      "ds2-5-2-mcq-005",
+      "ds2-5-2-mcq-014",
+      "ds2-5-2-mcq-020"
+    ]
+  },
+  {
+    "id": "ds5-2-testing-and-keeping-the-plan-current",
+    "exam": "DS0-002",
+    "area": "5",
+    "title": "Test the plan, then fix what the test finds",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "meaning": [
+      "An untested DR plan is a guess. A test shows whether the standby starts, whether the team can follow the steps, and whether the restore fits the time target.",
+      "Each test type has its own cost and risk, so teams start with the cheapest and safest, then move to a real failover."
+    ],
+    "rule": [
+      "A tabletop exercise is a discussion. The team walks through the plan against a scenario and touches no systems. It costs nothing and finds gaps in names, contacts and the order of steps.",
+      "A test restore of production data into an isolated network proves the file and the steps without touching live systems. Isolation matters because a restored copy can send mail, poll queues or accept writes meant for production.",
+      "A failover test moves real traffic to the standby and back. It proves the takeover and the failback, and it finds missing license keys, Domain Name System (DNS) records and client settings.",
+      "Before a failover test, confirm the people on call, the checkpoint, the rollback step and the fact that both sites hold the same data. During the test, record the time of each step. After it, record what took longer than planned and what failed.",
+      "Keep the plan current. Re-test after any large change: new storage, a new database version, a new owner, a new region. Fix each gap a test finds, give the plan an owner and a review date, and keep a copy with the contact list off site."
+    ],
+    "example": {
+      "intro": "A team replaces its storage platform and then runs the yearly DR test. The restore takes nine hours against a four-hour target.",
+      "table": {
+        "caption": "Test results and the gaps they show",
+        "head": [
+          "Step",
+          "Planned",
+          "Actual",
+          "Gap"
+        ],
+        "rows": [
+          [
+            "start the standby",
+            "15 minutes",
+            "45 minutes",
+            "license key held on the failed host"
+          ],
+          [
+            "apply log backups",
+            "1 hour",
+            "5 hours",
+            "logs written only to the old array"
+          ],
+          [
+            "take traffic",
+            "15 minutes",
+            "20 minutes",
+            "none"
+          ]
+        ]
+      },
+      "steps": [
+        "Write down the time of each step, not only the total.",
+        "Fix the license key: store keys and install media with the plan, off site.",
+        "Fix the log location: ship log backups to the DR site, not only to a volume that dies with the primary.",
+        "Run the test again after the fixes and record the new times. A plan that has never met its target in a test has not met it."
+      ]
+    },
+    "trap": {
+      "wrong": "The plan passed last year, so it still works this year.",
+      "why": "A plan ages with every change: versions, storage, staff, addresses and providers. A test run before a platform change proves the old design, not the new one. Re-test after each large change and fix the gaps the test finds."
+    },
+    "checkIds": [
+      "ds2-5-2-mcq-004",
+      "ds2-5-2-mcq-010",
+      "ds2-5-2-mcq-011",
+      "ds2-5-2-mcq-015",
+      "ds2-5-2-mcq-021"
+    ]
+  }
+]

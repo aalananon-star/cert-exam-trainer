@@ -1,0 +1,200 @@
+[
+  {
+    "id": "ds2-2-schema-logical-physical",
+    "exam": "DS0-002",
+    "area": "2",
+    "title": "Logical design and physical design",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "meaning": [
+      "A database design exists twice. The logical design says which entities exist, how they relate and which attributes they hold, with no product in mind. The physical design says how one engine stores them: types, lengths, indexes, partitions and files.",
+      "A database administrator cares because the two change for different reasons. A vendor needs the logical design to propose work; the engine needs the physical one to run. A change to either often forces a change to the other."
+    ],
+    "rule": [
+      "The logical design names entities, attributes, keys and relationships, and it follows the business rules. It ignores vendor types, so a date is a date and not one engine's timestamp type. A new team can read it without knowing the product.",
+      "The physical design picks the types and lengths, the indexes, the partition key, the file placement and the storage. Widening a column from 20 to 40 characters is a physical change with logical effects, because the design documents and the applications that read that column must follow.",
+      "An entity relationship diagram shows the shape: boxes for entities, lines for relationships and a symbol at each end for how many rows may take part. A crow's foot marks the many end. One customer places many orders is drawn as one to many.",
+      "The foreign key lives in the child table. The order table stores the customer key so each order points to one customer, and the database rejects an order that points to nothing. A many-to-many relationship needs a table in the middle: a book has many authors and an author writes many books, so a link table holds one row per pair.",
+      "Choose the key with care. A natural key comes from the business, such as an order number. A surrogate key is a number the database generates. A surrogate key survives a change to the business rule and keeps joins narrow, but the business number still needs a unique constraint."
+    ],
+    "example": {
+      "intro": "A team writes down four statements from one design review and must say which design each one belongs to.",
+      "table": {
+        "caption": "Four statements from one design",
+        "head": [
+          "Statement",
+          "Design"
+        ],
+        "rows": [
+          [
+            "An order belongs to exactly one customer",
+            "logical"
+          ],
+          [
+            "`customer_id` is a 36-character identifier with an index",
+            "physical"
+          ],
+          [
+            "A book has many authors and an author writes many books",
+            "logical"
+          ],
+          [
+            "Table `book_author` has a two-column primary key",
+            "physical"
+          ]
+        ]
+      },
+      "steps": [
+        "The first and third rows say what the business allows, so they stay true when the engine changes.",
+        "The second and fourth rows name a type, a length, an index and a table, so they belong to one implementation.",
+        "When the identifier length changes, the physical row changes and the logical row does not, but the documents and the applications that read that column must be updated with it."
+      ]
+    },
+    "trap": {
+      "wrong": "A surrogate key makes the business number unnecessary.",
+      "why": "The generated number identifies the row, but people still quote the order number and the business still requires it to be unique. Keep a unique constraint on the natural key, or two orders can carry the same number and the reports will disagree with the ledger."
+    },
+    "checkIds": [
+      "ds2-2-2-mcq-001",
+      "ds2-2-2-mcq-002",
+      "ds2-2-2-mcq-005",
+      "ds2-2-2-mcq-020",
+      "ds2-2-2-mcq-022"
+    ]
+  },
+  {
+    "id": "ds2-2-workload-and-consistency",
+    "exam": "DS0-002",
+    "area": "2",
+    "title": "Shape the schema for the workload and its guarantees",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "meaning": [
+      "A transaction system and a reporting system hold the same data for different reasons. One protects each small change; the other reads many rows at once. The shape of the tables follows that difference.",
+      "A database administrator cares because the wrong shape shows up as slow reports or as numbers that disagree after a failed change. The form of the schema and the guarantee around a transaction belong together."
+    ],
+    "rule": [
+      "A transaction system normalizes. Each fact is stored once, so an update touches one row and cannot leave two copies that disagree. Third normal form is the usual target for tables that take many short inserts and updates.",
+      "A reporting system may denormalize. Repeating the customer name on each order row removes a join from every report. That is a deliberate trade of storage and update work for read speed, and a load job keeps the copy in step.",
+      "A transaction must be atomic, consistent, isolated and durable (ACID). Either every part of a transfer happens or none does. A committed change survives a power loss. Two sessions cannot see each other's half-finished work.",
+      "A BASE design gives up immediate consistency to stay available. Each copy of the data catches up a moment later. That suits a catalog that can show a price a second late, but not a ledger.",
+      "Choose per workload, not per company. One database can hold normalized transaction tables and a denormalized reporting table fed by a nightly job, and each part keeps the guarantee its readers need."
+    ],
+    "example": {
+      "intro": "A retail system keeps two tables for the same orders. One takes the day's work and one answers the monthly report.",
+      "table": {
+        "caption": "Two tables, two jobs",
+        "head": [
+          "Table",
+          "Shape",
+          "Why"
+        ],
+        "rows": [
+          [
+            "`orders`",
+            "third normal form",
+            "thousands of small updates each minute"
+          ],
+          [
+            "`customer_id` in `orders`",
+            "a foreign key, not a name",
+            "a corrected address changes one row"
+          ],
+          [
+            "`sales_monthly`",
+            "customer name repeated",
+            "three-year roll-ups with no join"
+          ],
+          [
+            "`sales_monthly` load",
+            "nightly job",
+            "keeps the copy in step"
+          ]
+        ]
+      },
+      "steps": [
+        "The order table holds each fact once, so a corrected customer name changes one parent row and every order follows.",
+        "The report table repeats the name on purpose, so a roll-up reads one table and no join runs across millions of rows.",
+        "The copy is safe only because the job runs each night and the report tolerates yesterday's name.",
+        "If the report needed the current name at once, the copy would be wrong and the join would be the better choice."
+      ]
+    },
+    "trap": {
+      "wrong": "A repeated column means the report table is badly designed.",
+      "why": "Denormalization is a choice, not a mistake, when the reader tolerates a delay and a controlled job keeps the copy true. It is a fault only when nothing updates the copy, or when a transaction table copies data that must change at once."
+    },
+    "checkIds": [
+      "ds2-2-2-mcq-007",
+      "ds2-2-2-mcq-009",
+      "ds2-2-2-mcq-013",
+      "ds2-2-2-mcq-016",
+      "ds2-2-2-mcq-021"
+    ]
+  },
+  {
+    "id": "ds2-2-documentation",
+    "exam": "DS0-002",
+    "area": "2",
+    "title": "Documents that must stay true",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "meaning": [
+      "A database carries a small set of documents: the data dictionary, the system design document (SDD), the standard operating procedure (SOP) for each routine job, and the record of schema changes. Each answers a question that the code alone cannot.",
+      "A database administrator cares because people who did not build the system must run it, audit it and change it. A document nobody updates is worse than none, because it is still believed."
+    ],
+    "rule": [
+      "The data dictionary describes each column: its meaning, its type and length, whether it allows nulls, its allowed values and its links to other tables. It answers the question an analyst asks when a column name such as `ord_stat_cd` means nothing.",
+      "The SDD describes the design and the reasoning: entities, relationships, the physical choices and the constraints. It is the document a vendor reads before a proposal, and the one that explains why a table repeats a value on purpose.",
+      "An SOP covers one routine job: who runs it, when, with which account, how to tell that it worked and who to call when it fails. The same document carries the compliance lines, such as the patch window and the record that proves a patch was applied.",
+      "The change record keeps the schema history: which version added which column, when and why. Update the dictionary and the design document in the same change, so a widened column appears in all three.",
+      "A procedure that copies production data into a test database needs a step to remove or mask personal data before developers get access. Write that step into the SOP, because a test copy is still real data."
+    ],
+    "example": {
+      "intro": "Four people ask four questions about one database in the same week. Each question has one owner document.",
+      "table": {
+        "caption": "Who reads which document",
+        "head": [
+          "Question",
+          "Document"
+        ],
+        "rows": [
+          [
+            "What does `ord_stat_cd` mean and which values are allowed?",
+            "data dictionary"
+          ],
+          [
+            "Who runs the nightly index rebuild, and who is called when it fails?",
+            "SOP"
+          ],
+          [
+            "Why does this report table repeat the customer name?",
+            "design document"
+          ],
+          [
+            "Which version added the `loyalty_id` column?",
+            "change record"
+          ]
+        ]
+      },
+      "steps": [
+        "Each question has one owner document, so the answer does not depend on who remembers the decision.",
+        "The change record and the dictionary are updated in the same change, so the version and the column definition never disagree.",
+        "An auditor who needs proof of patching reads the SOP. An analyst who needs the meaning of a column reads the dictionary."
+      ]
+    },
+    "trap": {
+      "wrong": "The documents are written at go-live and stay as they are.",
+      "why": "Every schema change, new job and new data source makes one of them wrong. Make the update part of the change, not a task for later. A dictionary that shows a 20-character column after the table was widened to 40 sends the next developer down the wrong path."
+    },
+    "checkIds": [
+      "ds2-2-2-mcq-003",
+      "ds2-2-2-mcq-010",
+      "ds2-2-2-mcq-011",
+      "ds2-2-2-mcq-023",
+      "ds2-2-2-mcq-028"
+    ]
+  }
+]

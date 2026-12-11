@@ -1,0 +1,196 @@
+[
+  {
+    "id": "ds6-2-schema-drift-and-bad-values",
+    "exam": "DS0-002",
+    "area": "6",
+    "title": "When the shape changes: drift, positions and bad values",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "meaning": [
+      "A feed that worked for months can break overnight without anyone touching the loader. The usual cause is a change at the source: a renamed field, an added column, a wider value or a date written in another order.",
+      "An analyst cares because the failure message often names the symptom, not the cause. Reading the first failing record tells you which part of the agreed shape moved."
+    ],
+    "rule": [
+      "A missing or renamed field stops the reader at the first record with a key error. Compare the delivered column names with the staging contract before reading rows, and report the field that is absent.",
+      "An added column in the middle breaks a loader that reads by position, because every later value shifts by one place. Read by header name where the format allows it, or fix the offsets together with the provider.",
+      "Missing values break arithmetic. A type error on an empty value means the rule for that case was never decided. Choose it before the math runs: drop the row, substitute a default, or send it to a quarantine table.",
+      "Date text without a stated order is ambiguous: `03/04/2026` is March in one convention and April in another. Set the format explicitly in the parser and test the boundary rows.",
+      "Staging columns sized to an old limit truncate or reject longer values. Size the column to the agreed maximum, or reject the row with its length so the provider can see the problem."
+    ],
+    "example": {
+      "intro": "A payroll feed loads into a staging table each night. One morning the load stops on the first record, and the provider says that nothing changed.",
+      "table": {
+        "caption": "First three records as delivered",
+        "head": [
+          "Record",
+          "Fields delivered",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Header",
+            "`staff_no`, `cost_centre`, `hours`",
+            "Accepted"
+          ],
+          [
+            "First row",
+            "`staff_no`, `cost_centre`, `hours`",
+            "Key error on `cost_centre`"
+          ],
+          [
+            "Provider note",
+            "New field added for reporting",
+            "Not told to the loader team"
+          ]
+        ]
+      },
+      "steps": [
+        "The error names `cost_centre`, which is the second field. An added field in the middle would shift the values, so check the header and the loader setting first.",
+        "The header now carries an extra name, but the loader map was written for the old field list and reads by name. The name it expects no longer arrives.",
+        "The mapping was never updated. Add the field to the staging table and to the map, then reload the same file from the start.",
+        "Ask the provider for a change note with every schema change, and make the loader fail with the missing name before it reads any rows."
+      ]
+    },
+    "trap": {
+      "wrong": "If the file size and the row count match the last run, the data inside must be fine.",
+      "why": "A file can keep the same size and count while a field moves, a date flips its order or a value becomes unreadable. Check the header and a sample of values against the contract, not only the totals."
+    },
+    "checkIds": [
+      "ds2-6-2-mcq-002",
+      "ds2-6-2-mcq-012",
+      "ds2-6-2-mcq-017",
+      "ds2-6-2-mcq-007",
+      "ds2-6-2-mcq-005"
+    ]
+  },
+  {
+    "id": "ds6-2-bytes-and-file-integrity",
+    "exam": "DS0-002",
+    "area": "6",
+    "title": "Bytes that travel badly: character sets and corruption",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "meaning": [
+      "Files pass through disks, networks and encryption before they reach a loader. Each step can change a byte or hide one, and the damage often survives a row count check.",
+      "An analyst cares because two very different faults look alike in the log: a wrong character set and a damaged file both produce strange values. The order of the checks separates them."
+    ],
+    "rule": [
+      "A character set mismatch shows as accented letters that become symbols or question marks. The reader decoded the file with a different set than the writer used. Decode with the writer's set, usually Unicode, and keep that setting in the load job.",
+      "Some writers put an invisible mark at the start of a file to show which order the bytes follow. That mark joins the first header name, so the mapping for the first column never matches. Strip it, or read the file in a mode that ignores it.",
+      "Corruption keeps the size and the count while changing values in the middle. A bad disk, a cut transfer or a decrypt with the wrong key all give this shape. Compare the file hash with the value the sender recorded.",
+      "Check in this order: hash, row count, required columns, then a sample of values. Each check rules out a cause and points to the next one, and the hash is the only one that proves the bytes arrived as sent.",
+      "Keep the received file unchanged and load from a copy. If the check has to run again, the evidence is still there."
+    ],
+    "example": {
+      "intro": "A partner sends a daily price file by a managed transfer. The loader reports a column mapping error, and later a few prices look wrong.",
+      "table": {
+        "caption": "What the loader recorded for one file",
+        "head": [
+          "Check",
+          "Result",
+          "Reading"
+        ],
+        "rows": [
+          [
+            "Hash against the manifest",
+            "Different",
+            "The bytes changed after the sender wrote them"
+          ],
+          [
+            "Row count",
+            "Equal",
+            "No rows were added or lost"
+          ],
+          [
+            "First header name",
+            "Leading invisible mark",
+            "The first name does not match the map"
+          ]
+        ]
+      },
+      "steps": [
+        "The hash differs, so the file is not the one the sender recorded. That finding outranks the mapping error, because the content is in doubt.",
+        "The equal row count narrows the damage: whole rows did not disappear, so suspect a partial overwrite or a bad disk sector rather than a cut transfer.",
+        "The invisible mark on the first header name is a separate, harmless fault that only breaks the map. Strip it and fix the mapping.",
+        "Ask the partner to resend and compare the new hash before loading. Load the marked file only after the hash matches, and keep it as the evidence of the first attempt."
+      ]
+    },
+    "trap": {
+      "wrong": "The file opens in a spreadsheet, so the transfer was clean.",
+      "why": "A viewer shows what it can parse and hides damage in individual values. Only the hash proves that the bytes match what the sender recorded. A file can open, keep its row count and still hold altered prices."
+    },
+    "checkIds": [
+      "ds2-6-2-mcq-001",
+      "ds2-6-2-mcq-014",
+      "ds2-6-2-mcq-010",
+      "ds2-6-2-mcq-020"
+    ]
+  },
+  {
+    "id": "ds6-2-connections-timeouts-retries",
+    "exam": "DS0-002",
+    "area": "6",
+    "title": "When the job cannot reach, wait or repeat safely",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "meaning": [
+      "Many load failures happen after the data is ready: a host cannot sign in, a read takes too long, or a service is briefly down. Each needs a different action, and a blind retry makes some of them worse.",
+      "An analyst cares because the first action decides whether the night is lost. Tell a permission problem from a transient one before you touch the schedule."
+    ],
+    "rule": [
+      "A sign-in failure on a new host often means the account is limited to known hosts or networks, not that the password is wrong. Check host based rules and the network path before a reset.",
+      "A protocol error on one host after a database upgrade points to an old client driver on that host. Update the driver there; the other clients that still connect prove the server is well.",
+      "A timeout on a large read means the query no longer fits the limit. Page the extract into batches that finish inside it, and treat a growing run time as a signal to plan a wider change.",
+      "Transient answers such as a service unavailable code or a dropped connection call for a retry with exponential backoff and a bounded count. Permanent faults, such as bad credentials or a changed schema, need a fix and will fail again on every attempt.",
+      "A repeat must be safe. Merge on the business key, or replace a partition, so a partial run can start again without writing a second copy of the same rows."
+    ],
+    "example": {
+      "intro": "A nightly load fails three nights in a row. The team captured the first error from each run.",
+      "table": {
+        "caption": "First error per run",
+        "head": [
+          "Night",
+          "First error",
+          "Likely cause"
+        ],
+        "rows": [
+          [
+            "Monday",
+            "Login failed for user `etl_svc`",
+            "New load host not allowed by the account"
+          ],
+          [
+            "Tuesday",
+            "Query cancelled after 30 seconds",
+            "Read of the full table outgrew the limit"
+          ],
+          [
+            "Wednesday",
+            "Service returned 503, recovered in 20 minutes",
+            "Short outage at the source"
+          ]
+        ]
+      },
+      "steps": [
+        "Separate permanent from transient. A sign-in failure from a host that never connected before is a rule to change, and a retry will not clear it.",
+        "The cancelled query is a size problem. Split the read into date batches that finish well inside the limit rather than raising the timeout with no evidence.",
+        "The 503 is transient, so retry with exponential backoff and a capped number of attempts. Record each attempt, so a long outage is visible rather than silent.",
+        "Before any rerun, confirm that the load merges on the business key. Without that, the Tuesday partial run would be written twice on the retry."
+      ]
+    },
+    "trap": {
+      "wrong": "Rerun the job from the start whenever it fails; a retry usually works.",
+      "why": "A retry is safe only when the write can be repeated. If the first attempt wrote rows before it failed, a plain rerun adds duplicates. Make the load idempotent first, then retry the transient faults and fix the permanent ones."
+    },
+    "checkIds": [
+      "ds2-6-2-mcq-003",
+      "ds2-6-2-mcq-009",
+      "ds2-6-2-mcq-011",
+      "ds2-6-2-mcq-004",
+      "ds2-6-2-mcq-006"
+    ]
+  }
+]
