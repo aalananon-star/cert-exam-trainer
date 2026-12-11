@@ -1825,7 +1825,7 @@
       "2.2"
     ],
     "difficulty": 2,
-    "pbqWeight": 5,
+    "pbqWeight": 6,
     "stem": "A request passes through six stages from the client to the model and back out. Place each control at the stage where it belongs.",
     "payload": {
       "width": 600,
@@ -1928,6 +1928,12 @@
           "name": "Stage 4: prompt building"
         },
         {
+          "id": "z-model",
+          "x": 402,
+          "y": 140,
+          "name": "Stage 5: model"
+        },
+        {
           "id": "z-egress",
           "x": 500,
           "y": 140,
@@ -1952,6 +1958,10 @@
           "text": "Fixed prompt template with a user slot"
         },
         {
+          "id": "pin",
+          "text": "Model version pinned after review"
+        },
+        {
           "id": "rate",
           "text": "Rate limit and quota check"
         },
@@ -1971,10 +1981,11 @@
         "z-policy": "rate",
         "z-inspect": "fw",
         "z-assembly": "tmpl",
+        "z-model": "pin",
         "z-egress": "redact"
       }
     },
-    "explanation": "The caller is identified first, usage limits then apply to that identity, prompt screening checks the input, prompt building combines safe system text with the user slot just before the model, and redaction runs on the reply in the last stage. Retraining and index rebuilds are offline jobs, not stages on the request path.",
+    "explanation": "The caller is identified first, usage limits then apply to that identity, prompt screening checks the input, prompt building combines safe system text with the user slot just before the model, the model stage runs only the version that passed review, and redaction runs on the reply in the last stage. Retraining and index rebuilds are offline jobs, not stages on the request path.",
     "acronyms": [],
     "status": "approved",
     "partExplanations": {
@@ -1982,6 +1993,7 @@
       "z-policy": "Rate limits and quotas are counted against the identified caller.",
       "z-inspect": "The prompt firewall screens the input before the prompt is built or sent to the model.",
       "z-assembly": "The template builds the final prompt with user text confined to its slot.",
+      "z-model": "A pinned version means the model that was tested is the one that answers.",
       "z-egress": "Output redaction checks the reply before the client receives it."
     },
     "searchTerm": "AI request pipeline control placement"

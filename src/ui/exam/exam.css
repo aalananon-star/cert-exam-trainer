@@ -29,9 +29,9 @@
 .order-list button { min-width: 2.75rem; min-height: 2.75rem; }
 .diagram { position: relative; width: 100%; max-width: 50rem; }
 .diagram svg { display: block; width: 100%; height: 100%; }
-.diagram .zone { position: absolute; background: var(--bg); }
-.diagram .zone { max-width: 40%; }
-.diagram .zone select { min-width: 8rem; max-width: 100%; }
+.diagram-zones { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.diagram-zones .zone { background: var(--bg); }
+.diagram-zones select { width: 100%; min-width: 0; }
 @media (max-width: 40rem) {
   .diagram { aspect-ratio: auto !important; }
   .diagram svg { height: auto; }

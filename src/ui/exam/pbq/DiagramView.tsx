@@ -3,8 +3,6 @@ import type { DiagramPayload } from '../../../domain/pbq';
 import type { PbqProps } from './PbqView';
 import { Boxes, ChipPool, DropTarget, PartSelect, inOrder } from './parts';
 
-const pct = (n: number, of: number) => `${(n / of) * 100}%`;
-
 export function DiagramView({ item, value, onChange }: PbqProps) {
   const p = item.question.payload as DiagramPayload;
   const labels = inOrder(p.labels, item.elementOrder);
@@ -47,11 +45,15 @@ export function DiagramView({ item, value, onChange }: PbqProps) {
           })}
           <Boxes nodes={p.nodes} />
         </svg>
-        {p.zones.map((z) => (
-          <DropTarget key={z.id} className="zone" style={{ left: pct(z.x, p.width), top: pct(z.y, p.height) }} onDrop={(id) => set(z.id, id)}>
-            <PartSelect label={z.name} values={labels} value={value[z.id] ?? ''} onChange={(id) => set(z.id, id)} />
-          </DropTarget>
-        ))}
+        <ul className="diagram-zones">
+          {p.zones.map((z) => (
+            <li key={z.id}>
+              <DropTarget className="zone" onDrop={(id) => set(z.id, id)}>
+                <PartSelect label={z.name} values={labels} value={value[z.id] ?? ''} onChange={(id) => set(z.id, id)} />
+              </DropTarget>
+            </li>
+          ))}
+        </ul>
       </div>
     </>
   );
