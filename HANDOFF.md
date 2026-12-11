@@ -1,4 +1,19 @@
-# NEXT (2026-12-11): SY0-801 is live (release 436d027fa011). START HERE
+# NEXT (2026-12-11): SOT-001 (SecOT+) started; SY0-801 is live. START HERE
+
+**SOT-001 build started (2026-12-11).** SecOT+ launched 2026-12-08 (SOT-001 V1, 95 questions, 90 minutes, pass 750,
+objectives document version 2.1). Registered as the seventh exam:
+- `docs/sources/SOT-001.md` holds the facts, the 31 objectives, the domain scope and the printed acronym forms.
+- `src/banks/sot001/` holds `meta.ts` (six domains 14/17/14/18/22/15, 31 objectives, 137 printed acronyms plus 37
+  community terms), `meta.test.ts`, `fixture.ts` (four OT questions), `items.ts`, `questions.ts`, `bank.test.ts` and
+  31 empty item files.
+- Registered in `paths.ts` (`SOT-001` -> `sot001`/`so1`), `metas.ts`, `index.ts`, `paths.test.ts`,
+  `tests/e2e/bounds.spec.ts` and `scripts/hashes-lib.test.ts`.
+- Plan: `docs/superpowers/plans/2026-12-11-sot-001-bank.md`. Quota 26 per objective (22 MCQ + 4 PBQ), 806 items.
+- Green: `npx vitest run src/banks/sot001 src/banks/paths.test.ts src/banks/registry.test.ts` (29 passed, 2 skipped),
+  `tsc --noEmit`, `npm run lint`. The bank has no items yet, so it is not deployed.
+- Next: draft the 31 objectives (Task 3), one agent per objective, domain 1 first.
+
+# (history) SY0-801 is live (release 436d027fa011)
 
 **Done this session:** CompTIA Security+ V8 (SY0-801) is registered as the sixth exam, with all 816 items drafted.
 - `src/banks/sy801/` holds `meta.ts` (5 domains 16/24/19/27/14, 27 objectives, 106 printed acronyms plus SLA, SLO,
@@ -89,7 +104,8 @@ Tooling: `content-drafts/lessons/sy801/{AUDIT.md,verify.cjs}` (git-ignored). Che
 problems`; `verify.cjs` `386 checked questions, no problems` (3 to 5 per lesson, no repeat in an objective, all
 approved MCQs of that objective); bank tests 29/29; tsc and lint clean. **Not deployed yet.**
 
-**Left to do:** deploy this lesson change when the next release goes out. The card says 816, because the quota section raised the total from 810.
+**Left to do for 801:** nothing. The lesson change shipped as release `7dd86f5e8e42` (gh-pages `4d18807`): the live
+Learn screen shows the new check lists, and the 1.3 lesson check shows the salt question at item 4 of 5.
 
 # (history) DS0-002 bank in the repo, not yet reviewed or deployed
 

@@ -12,6 +12,7 @@ import { dataPlusItems } from '../src/banks/dataplus/items';
 import { shippedLessons } from '../src/banks/lessons';
 import { EXAM_METAS } from '../src/banks/metas';
 import { secAiItems } from '../src/banks/secai/items';
+import { sot001Items } from '../src/banks/sot001/items';
 import { sy801Items } from '../src/banks/sy801/items';
 import { parseExamMeta, parseQuestion } from '../src/domain/schema';
 import type { Question } from '../src/domain/types';
@@ -20,7 +21,7 @@ import { localHashes } from '../src/integrity/local';
 import { HASHES_BRANCH, HASHES_FILE, nextManifest, type ExamDiff, type Manifest } from '../src/integrity/manifest';
 import { describeChanges, publishHashes, readPublished, releaseHashes, shippedHashes, waitForPublished, type ReleaseOptions } from './hashes-lib';
 
-const ITEMS: Record<string, Question[]> = { 'DA0-002': dataPlusItems, 'CY0-001': secAiItems, 'AT0-001': autoOpsItems, 'CS0-004': cysaItems, 'DS0-002': dataSysItems, 'SY0-801': sy801Items };
+const ITEMS: Record<string, Question[]> = { 'DA0-002': dataPlusItems, 'CY0-001': secAiItems, 'AT0-001': autoOpsItems, 'CS0-004': cysaItems, 'DS0-002': dataSysItems, 'SY0-801': sy801Items, 'SOT-001': sot001Items };
 
 describe('shippedHashes', { timeout: 60_000 }, () => {
   const fromDisk = shippedHashes(process.cwd());

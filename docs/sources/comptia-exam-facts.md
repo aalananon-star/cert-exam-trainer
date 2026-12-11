@@ -25,7 +25,7 @@ Passing scores are on the 100 to 900 scale. "VERIFY" marks a figure with one sou
 | CloudNetX | CNX-001 | 90 | 165 | Pass/fail, no scaled score | Current; launched 2025-02-18 |
 | DataAI (was DataX) | DY0-001 | VERIFY | VERIFY | VERIFY | Renamed 2026-01-21 |
 | Project+ | PK0-005 | 90 | 90 | 710 | Current |
-| SecOT+ | SOT-001 | TBD | TBD | TBD | Not out: due December 2026, objectives are a draft |
+| SecOT+ | SOT-001 (V1) | 95 | 90 | 750 | Current; launched 2026-12-08. Verified 2026-12-11: `docs/sources/SOT-001.md` |
 | AI Fundamentals, AI Essentials | none found | | | | Courses with a completion credential; no public exam blueprint found |
 
 ## Domain weights found
@@ -35,6 +35,7 @@ Passing scores are on the 100 to 900 scale. "VERIFY" marks a figure with one sou
 - **N10-009:** Networking Concepts 23, Network Implementation 20, Network Operations 19, Network Security 14, Network Troubleshooting 24. (One source differs; VERIFY.)
 - **SY0-701:** General Security Concepts 12; Threats, Vulnerabilities, and Mitigations 22; Security Operations 28; the other two not found.
 - **SY0-801:** General Security Concepts 16, Threats, Vulnerabilities, and Attacks 24, Security Architecture 19, Security Operations 27, Security Program Management and Oversight 14. (Objectives PDF, verified 2026-12-11.)
+- **SOT-001:** OT Systems and Safety Foundations 14, OT Risk Management 17, OT Threat Intelligence 14, OT Cybersecurity Architecture, Design, and Engineering 18, OT Security Operations 22, OT Incident Management 15. (Objectives PDF version 2.1, verified 2026-12-11.)
 - **XK0-006:** Services and User Management 20, Security 18, Automation, Orchestration, and Scripting 17, Troubleshooting 22; System Management not found (23 by subtraction; VERIFY).
 - **SK0-005:** Server Hardware Installation and Management 18, Server Administration 28; the other two not found.
 - **CV0-004:** Cloud Architecture 23, Deployment 19, Security 19, Operations 17, Troubleshooting 12, DevOps Fundamentals 10. (One third-party source; others disagree; VERIFY.)
