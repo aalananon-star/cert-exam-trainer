@@ -33,8 +33,12 @@ Fixes applied:
 **Left to do next session, in order:**
 1. 57 of 615 items still use the fallback "Learn more" search phrase; add `searchTerm` where it matters.
 2. Phase 2: lessons (`src/banks/datasys/lessons/<domain>.json`), about 3 per objective, as CySA+ has.
-3. `npm run check` (full gate, e2e included), then `npm run hashes -- --check` and `npm run deploy` (`-- --yes`
-   after reading the changed-id list). Deploy publishes 615 new hashes.
+3. **Deployed 2026-12-11:** release `71368af4fd82` on `Security` (615 questions added), gh-pages commit `09db5d7`.
+   `npm run hashes -- --check` says the content is the published release of 2026-12-11 (commit `a4fbfeb`).
+   Live site shows `CompTIA DataSys+ (DS0-002)` with `Stock: 615 questions`.
+   Gate note: `npm run check` passed lint, typecheck and both builds; unit needs `--maxWorkers=3` on this machine
+   (default workers time out one 5 s DOM test); e2e has 3 x 30 s timeouts in `responsive.spec.ts` under load, and that
+   file passes 14/14 alone. Nothing else is outstanding for the bank.
 
 # (history) 2026-12-06: new repo home; CySA+ domain 2 lessons live
 
