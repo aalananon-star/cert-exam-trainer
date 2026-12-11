@@ -1,1 +1,1230 @@
-[]
+[
+  {
+    "id": "so1-2-5-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 1,
+    "stem": "A plant wants every change to a control system assessed before it is made. What is the main purpose of this change management process?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To stop every change until the next annual shutdown"
+        },
+        {
+          "id": "b",
+          "text": "To find the effect of a change on safety and production before it is made"
+        },
+        {
+          "id": "c",
+          "text": "To record which technician worked the most overtime"
+        },
+        {
+          "id": "d",
+          "text": "To replace the asset register with a list of open tickets"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Change management looks at what a change will do to the process, the people and the equipment while it can still be stopped. It does not block all change until a shutdown, track overtime or replace the asset register. The value is the review before the change, not the paperwork after it.",
+    "acronyms": [],
+    "searchTerm": "purpose of change management",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 1,
+    "stem": "A vendor publishes a firmware update for a programmable logic controller (PLC) model used on the line. What is the first step in change management?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Identify the change and record it against the affected assets"
+        },
+        {
+          "id": "b",
+          "text": "Install it on the production PLC at once, just to see what happens"
+        },
+        {
+          "id": "c",
+          "text": "Send the release note to the whole company"
+        },
+        {
+          "id": "d",
+          "text": "Order the update for every model the vendor sells"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The process starts when the change is identified and written down with the assets it touches, so the team can assess it. Installing it first is an untested change to a live process. A company-wide note and an order for other models do not describe or assess this change.",
+    "acronyms": [
+      "PLC"
+    ],
+    "searchTerm": "identify firmware change",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A technician replaces a failed power supply with an identical spare from the plant store, following a written procedure that was approved last year. Why is this a low-risk change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the technician has done it many times before without any problem at all"
+        },
+        {
+          "id": "b",
+          "text": "Because the part costs less than the old one"
+        },
+        {
+          "id": "c",
+          "text": "Because the procedure and the spare were reviewed and approved in advance"
+        },
+        {
+          "id": "d",
+          "text": "Because the unit is already stopped for the repair"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A pre-approved procedure with a tested, identical spare carries little new risk, so it can go ahead under that approval and still be recorded. Personal experience, price and a stopped unit do not show that the change was assessed. The approval already covers this exact task.",
+    "acronyms": [],
+    "searchTerm": "pre-approved like-for-like spare",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A security team reads that a vendor patch fixes a flaw in an application. The plant runs an older release of that application. What does the applicability check decide?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the patch fixes a flaw that anyone has reported anywhere"
+        },
+        {
+          "id": "b",
+          "text": "Whether the vendor will refund the support fee"
+        },
+        {
+          "id": "c",
+          "text": "Whether the plant has staff free on the day"
+        },
+        {
+          "id": "d",
+          "text": "Whether the flaw exists in the version the plant actually runs"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Applicability asks whether this change matters to the versions, configurations and processes in use here. A patch for another release may fix nothing on this plant, or may not install at all. Staff availability belongs to scheduling, not to applicability.",
+    "acronyms": [],
+    "searchTerm": "patch applicability version check",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A fix for an exposed service is ready, but the plant has no maintenance window for six weeks. What is the best action?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply a compensating control now and schedule the fix for the window"
+        },
+        {
+          "id": "b",
+          "text": "Apply the fix to the live controller at once with no test"
+        },
+        {
+          "id": "c",
+          "text": "Close the finding because no window exists"
+        },
+        {
+          "id": "d",
+          "text": "Wait six weeks and take no other action"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "When the change cannot be made safely now, a compensating control reduces the exposure until the window opens, and the fix stays on the schedule. An untested change to a live controller risks the process; closing the finding hides the risk; waiting with no action leaves the service exposed.",
+    "acronyms": [],
+    "searchTerm": "compensating control until window",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 1,
+    "stem": "Before a change is approved, the team writes down how to return the system to its previous state. What is this document called?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The change calendar"
+        },
+        {
+          "id": "b",
+          "text": "The rollback plan"
+        },
+        {
+          "id": "c",
+          "text": "The asset register"
+        },
+        {
+          "id": "d",
+          "text": "The safety data sheet"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A rollback plan lists the steps and the saved state needed to undo the change if it fails. The calendar says when work happens, the asset register lists equipment, and the safety data sheet describes a chemical. Without a rollback plan, a failed change can leave the process down with no way back.",
+    "acronyms": [],
+    "searchTerm": "rollback plan before change",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A team will change a control loop that sets the temperature of a dryer. Why test the new logic on a staging controller first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the staging controller is newer than the plant unit"
+        },
+        {
+          "id": "b",
+          "text": "Because testing in staging removes the need for approval"
+        },
+        {
+          "id": "c",
+          "text": "So the loop is seen running without putting product at risk"
+        },
+        {
+          "id": "d",
+          "text": "So the vendor can raise the price of the change"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A staging controller lets the team watch the new logic drive a simulated process, so a bad tuning value shows up before the real dryer overheats or spoils product. Testing does not replace approval, and hardware age and price are not the reason. The point is to find process effects safely.",
+    "acronyms": [],
+    "searchTerm": "test change on staging controller",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 3,
+    "stem": "A plant freezes changes during its busiest production month. A contractor asks to update an engineering workstation in that month because the update is convenient. What is the correct answer?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Allow it, because the workstation is not part of the process"
+        },
+        {
+          "id": "b",
+          "text": "Allow it, because the contractor has a support contract"
+        },
+        {
+          "id": "c",
+          "text": "Refuse every change in that month, including security fixes"
+        },
+        {
+          "id": "d",
+          "text": "Keep the freeze, and handle any urgent fix as a documented exception"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A change freeze protects production, so convenience is not a reason to break it. An urgent fix still moves through a documented exception with approval and a record. Refusing every change would include a fix for an active attack, which the exception path exists to allow.",
+    "acronyms": [],
+    "searchTerm": "change freeze production month",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A change will alter the logic that controls the mix ratio for a food product. Beyond the security team, who must approve it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The process owner, who answers for product quality"
+        },
+        {
+          "id": "b",
+          "text": "The parts supplier, because it holds the warranty"
+        },
+        {
+          "id": "c",
+          "text": "The help desk, because it takes the support calls"
+        },
+        {
+          "id": "d",
+          "text": "The training team, because staff may need a course"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A mix-ratio change can make product that must be scrapped or recalled, so the process owner accepts that risk. The supplier, the help desk and the training team have roles, but they do not own the process outcome. Approval sits with the person accountable for the process.",
+    "acronyms": [],
+    "searchTerm": "process owner approves control change",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 3,
+    "stem": "A change passed its test in staging, but the team never tried the rollback plan. What risk does this leave?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The change will cost more than the quote"
+        },
+        {
+          "id": "b",
+          "text": "The test results will expire before the window"
+        },
+        {
+          "id": "c",
+          "text": "The vendor will refuse to support the new version"
+        },
+        {
+          "id": "d",
+          "text": "A failed change may leave no proven way back"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A rollback plan is a claim until someone runs it, so an untested plan can fail on the night it is needed and leave the plant stopped. Cost, test age and vendor support matter, but none of them is the recovery risk. Test the backout the same way you test the change.",
+    "acronyms": [],
+    "searchTerm": "untested rollback plan risk",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A change will stop a conveyor for two hours. What should the team do before the work starts?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The crews who run the line, their department head and the process owner"
+        },
+        {
+          "id": "b",
+          "text": "Tell the vendor's sales contact the next day"
+        },
+        {
+          "id": "c",
+          "text": "Tell the affected crews, their department head and the process owner"
+        },
+        {
+          "id": "d",
+          "text": "Say nothing, so the crews do not worry about it"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The people who run and own the process need the timing and the effect, so they can plan around the stop and report problems. A security site and a sales contact do not reach them, and silence leaves operators to find the stop by surprise. Communication is part of the change, not an extra.",
+    "acronyms": [],
+    "searchTerm": "communicate planned conveyor stop",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 1,
+    "stem": "A firewall rule change is implemented and verified. What must be updated so the next investigator sees the real design?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The network diagram and the configuration record"
+        },
+        {
+          "id": "b",
+          "text": "The staff holiday calendar and the on-call rota for the month"
+        },
+        {
+          "id": "c",
+          "text": "The vendor price list"
+        },
+        {
+          "id": "d",
+          "text": "The office seating plan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The as-built diagram and the configuration record must match what is installed, or the next engineer works from a false picture. Holiday, price and seating records do not describe the network. A change is not finished until its documentation is.",
+    "acronyms": [],
+    "searchTerm": "update as-built record after change",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A vendor support engineer joins a remote session and edits a switch setting to fix a fault. How should the plant treat this edit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "As an incident, because a fault was reported"
+        },
+        {
+          "id": "b",
+          "text": "As a change, because a setting was altered"
+        },
+        {
+          "id": "c",
+          "text": "As routine maintenance that needs no record"
+        },
+        {
+          "id": "d",
+          "text": "As a security event only, with no operational review"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The fault was the incident; the edit is a change to a controlled setting, so it needs assessment, approval and a record like any other. Calling it routine leaves no trace, and treating it only as a security event skips the effect on the process. Remote work does not sit outside change control.",
+    "acronyms": [],
+    "searchTerm": "vendor remote edit is a change",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 3,
+    "stem": "A firmware change to a safety controller cannot be reversed once it is written. What must the approval decide before the change is made?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Which technician holds the programming laptop"
+        },
+        {
+          "id": "b",
+          "text": "How to hide the change from the audit log"
+        },
+        {
+          "id": "c",
+          "text": "Whether the vendor will send a spare controller"
+        },
+        {
+          "id": "d",
+          "text": "That the accepted risk and the recovery plan are sound without a backout"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "When there is no way back, the decision rests on the accepted risk and on a recovery plan that does not depend on a rollback, such as a proven spare and a restart procedure. Laptop custody and a spare alone do not cover a failed write, and hiding the change defeats the record.",
+    "acronyms": [],
+    "searchTerm": "irreversible change risk approval",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A team plans to replace a network module during a short shutdown. What should it confirm before it books the window?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "That the spare and a tested backup are available"
+        },
+        {
+          "id": "b",
+          "text": "That the weather forecast is clear for the day"
+        },
+        {
+          "id": "c",
+          "text": "That the vendor's marketing team has approved the model"
+        },
+        {
+          "id": "d",
+          "text": "That the change costs less than the previous one"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A short window leaves no time to order parts, so the spare and a tested configuration backup must be on hand first. Weather, marketing approval and cost do not restore a failed module. Availability is part of the change determination.",
+    "acronyms": [],
+    "searchTerm": "spare availability before window",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A change owner picks 10:00 on a Tuesday for a controller update because the office staff are free. What is wrong with this choice?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because office staff must be present for the whole day"
+        },
+        {
+          "id": "b",
+          "text": "The update needs daylight to be visible"
+        },
+        {
+          "id": "c",
+          "text": "It ignores the production schedule and the shift handover"
+        },
+        {
+          "id": "d",
+          "text": "It leaves no time for the vendor to invoice"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The window must fit the plant, so it follows the production plan, the shift pattern and the handover, when operators are present and the line can stop. Office availability, daylight and invoicing do not decide when a controller can be updated. A midday update in a running plant exposes the busiest shift.",
+    "acronyms": [],
+    "searchTerm": "change window follows production",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 3,
+    "stem": "A change is implemented and works, but the team never updates the monitoring baseline. What problem appears next?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The controller will lose its configuration the next time it reboots"
+        },
+        {
+          "id": "b",
+          "text": "The old baseline will make normal behavior look like an anomaly"
+        },
+        {
+          "id": "c",
+          "text": "The vendor warranty becomes void at once"
+        },
+        {
+          "id": "d",
+          "text": "The change will be erased from the audit log"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Detection compares activity with a known baseline, so a baseline from before the change flags the new normal as suspicious and buries real alerts in noise. A reboot does not revert the configuration, and warranty and audit records are separate. Rebaseline as part of the change closeout.",
+    "acronyms": [],
+    "searchTerm": "rebaseline after change",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "An attack is active, and a firewall rule blocks the exploited path within minutes under the emergency change process. What must still happen?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because the change was urgent"
+        },
+        {
+          "id": "b",
+          "text": "The rule must be removed at the end of the shift"
+        },
+        {
+          "id": "c",
+          "text": "The operator on duty must be disciplined for acting"
+        },
+        {
+          "id": "d",
+          "text": "The change is recorded and reviewed after the attack is contained"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "An emergency change may skip the queue, not the record, so it is written down and reviewed once the pressure is off. Removing a working block would reopen the path, and the operator acted correctly. The review checks the rule, its effect on the process and what to change in the normal process.",
+    "acronyms": [],
+    "searchTerm": "emergency change review after",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO items belong in a change request for a control system update?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The assets and processes the change will touch"
+        },
+        {
+          "id": "b",
+          "text": "The technician's training history"
+        },
+        {
+          "id": "c",
+          "text": "The rollback plan and the test result"
+        },
+        {
+          "id": "d",
+          "text": "The vendor's marketing brochure"
+        },
+        {
+          "id": "e",
+          "text": "The office fire drill schedule"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A reviewer needs to know what the change touches and how it will be undone if it fails, so those two belong in the request. Training history, a brochure and a drill schedule do not describe the change or its risk. Without scope and rollback, approval is a guess.",
+    "acronyms": [],
+    "searchTerm": "change request contents assets rollback",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO changes need a full review rather than a pre-approved procedure?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Replacing a failed indicator lamp with an identical spare"
+        },
+        {
+          "id": "b",
+          "text": "Changing the logic of a safety instrumented function"
+        },
+        {
+          "id": "c",
+          "text": "Swapping a damaged network cable for the same type"
+        },
+        {
+          "id": "d",
+          "text": "Updating firmware on the controller that holds a pressure loop"
+        },
+        {
+          "id": "e",
+          "text": "Clearing a known fault with the vendor's documented reset"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "A safety function and a pressure loop can hurt people or damage equipment if the change behaves differently, so both need assessment and approval. A lamp, a cable and a documented reset are like-for-like or vendor-specified steps that a standing procedure already covers.",
+    "acronyms": [
+      "SIS"
+    ],
+    "searchTerm": "changes needing full review",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A change will stop a packaging line for four hours. Which TWO groups must be told before it starts?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The crews who run the line"
+        },
+        {
+          "id": "b",
+          "text": "Every employee in the company"
+        },
+        {
+          "id": "c",
+          "text": "The supplier of the packaging film"
+        },
+        {
+          "id": "d",
+          "text": "The process owner for the line"
+        },
+        {
+          "id": "e",
+          "text": "The training vendor for the office staff"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "The operators need the timing so they can stop and restart the line, and the process owner accepts the loss and the risk. A company-wide note, a film supplier and a training vendor are not affected by this stop. Tell the people who act on the information.",
+    "acronyms": [],
+    "searchTerm": "who to notify line stop",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO facts make a proposed change high risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The change was approved once before"
+        },
+        {
+          "id": "b",
+          "text": "The change touches a safety instrumented function"
+        },
+        {
+          "id": "c",
+          "text": "The new version has never run on this controller model"
+        },
+        {
+          "id": "d",
+          "text": "The vendor is based in the same country"
+        },
+        {
+          "id": "e",
+          "text": "The work will happen on the day shift"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "c"
+      ]
+    },
+    "explanation": "A safety function can shut the plant down or fail to, and an untested version on this model can behave in ways no one has seen, so both raise risk. Earlier approval, the vendor's location and the shift do not by themselves increase the effect of a failure.",
+    "acronyms": [],
+    "searchTerm": "high risk change facts",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of a planned control system change in the order they should run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Assess applicability and the risk to safety and production"
+        },
+        {
+          "id": "s4",
+          "text": "Implement the change, verify the process and update the records"
+        },
+        {
+          "id": "s2",
+          "text": "Obtain approval from the asset, system and process owners"
+        },
+        {
+          "id": "s6",
+          "text": "Tell the crews and book the production window"
+        },
+        {
+          "id": "s3",
+          "text": "Record the request with the affected assets"
+        },
+        {
+          "id": "s5",
+          "text": "Test the change and prove the rollback on a staging system"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s3",
+        "s1",
+        "s5",
+        "s2",
+        "s6",
+        "s4"
+      ]
+    },
+    "explanation": "The request is recorded first, then assessed for applicability and risk. Testing and the rollback proof come before approval, because the approvers need the result. Communication and the window follow approval, and the change closes when the records are updated.",
+    "partExplanations": {
+      "0": "Nothing can be assessed until the request and its assets are written down.",
+      "1": "Applicability and the process risk decide how deep the review must go.",
+      "2": "A test and a proven rollback give the approvers the evidence they need.",
+      "3": "Approval comes after the evidence, not before it.",
+      "4": "The crews are told and the window is booked once the change is approved.",
+      "5": "Implementation ends with a process check and updated documentation."
+    },
+    "acronyms": [],
+    "searchTerm": "control system change steps",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each role to the duty it holds during a change.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Process owner"
+        },
+        {
+          "id": "p2",
+          "text": "System owner"
+        },
+        {
+          "id": "p3",
+          "text": "Asset owner"
+        },
+        {
+          "id": "p4",
+          "text": "Department head"
+        },
+        {
+          "id": "p5",
+          "text": "Security team"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Accepts the effect on product and process"
+        },
+        {
+          "id": "c2",
+          "text": "Keeps the configuration and patch state of the system"
+        },
+        {
+          "id": "c3",
+          "text": "Accounts for the physical asset and its records"
+        },
+        {
+          "id": "c4",
+          "text": "Releases the staff and the shift time for the work"
+        },
+        {
+          "id": "c5",
+          "text": "Checks the security effect and any exception record"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5"
+      }
+    },
+    "explanation": "The process owner accepts the effect on the product, the system owner keeps the configuration, the asset owner accounts for the equipment, the department head frees the people, and the security team reviews the security effect.",
+    "partExplanations": {
+      "p1": "The process owner answers for quality and output.",
+      "p2": "The system owner holds the configuration and patch state.",
+      "p3": "The asset owner keeps the equipment record.",
+      "p4": "The department head frees staff and shift time.",
+      "p5": "The security team checks the security effect and exceptions."
+    },
+    "acronyms": [],
+    "searchTerm": "change roles and duties",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each change into the path it should follow.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Pre-approved procedure"
+        },
+        {
+          "id": "b2",
+          "text": "Full review"
+        },
+        {
+          "id": "b3",
+          "text": "Emergency change"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Replacing a failed indicator lamp with an identical spare"
+        },
+        {
+          "id": "i2",
+          "text": "Updating the firmware of the safety controller"
+        },
+        {
+          "id": "i3",
+          "text": "Blocking an exploited remote path during an active attack"
+        },
+        {
+          "id": "i4",
+          "text": "Changing the screen layout operators use on an HMI"
+        },
+        {
+          "id": "i5",
+          "text": "Swapping a damaged network cable for the same type"
+        },
+        {
+          "id": "i6",
+          "text": "Applying a vendor hotfix to restart a stopped line"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b3",
+        "i4": "b2",
+        "i5": "b1",
+        "i6": "b3"
+      }
+    },
+    "explanation": "A like-for-like lamp or cable fits the pre-approved procedure. Firmware on a safety controller and a change to an operator screen need assessment and approval. An active attack and a stopped line are emergencies that are recorded and reviewed afterward.",
+    "partExplanations": {
+      "i1": "An identical spare covered by a standing procedure is pre-approved.",
+      "i2": "Safety firmware can change how the plant shuts down, so it needs a full review.",
+      "i3": "A live attack allows the emergency path, with a record later.",
+      "i4": "The screen changes what operators see, so it needs review and approval.",
+      "i5": "A same-type cable swap is covered by the standing procedure.",
+      "i6": "A hotfix that restarts production goes through the emergency path."
+    },
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "sort changes by approval path",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-5-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the path each change should follow.",
+    "payload": {
+      "fields": [
+        {
+          "id": "spare",
+          "label": "Replace a failed sensor with the identical spare named in the approved procedure",
+          "options": [
+            {
+              "id": "pre",
+              "text": "Apply under the existing approval"
+            },
+            {
+              "id": "review",
+              "text": "Raise a change request for review"
+            },
+            {
+              "id": "emergency",
+              "text": "Use the emergency change process"
+            }
+          ]
+        },
+        {
+          "id": "safety",
+          "label": "Upgrade the firmware of the plant safety controller",
+          "options": [
+            {
+              "id": "pre",
+              "text": "Apply under the existing approval"
+            },
+            {
+              "id": "review",
+              "text": "Raise a change request for review"
+            },
+            {
+              "id": "emergency",
+              "text": "Use the emergency change process"
+            }
+          ]
+        },
+        {
+          "id": "attack",
+          "label": "Block an actively exploited remote port during an attack",
+          "options": [
+            {
+              "id": "pre",
+              "text": "Apply under the existing approval"
+            },
+            {
+              "id": "review",
+              "text": "Raise a change request for review"
+            },
+            {
+              "id": "emergency",
+              "text": "Use the emergency change process"
+            }
+          ]
+        },
+        {
+          "id": "setpoint",
+          "label": "Change a temperature set point for a new product",
+          "options": [
+            {
+              "id": "pre",
+              "text": "Apply under the existing approval"
+            },
+            {
+              "id": "review",
+              "text": "Raise a change request for review"
+            },
+            {
+              "id": "emergency",
+              "text": "Use the emergency change process"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "spare": "pre",
+        "safety": "review",
+        "attack": "emergency",
+        "setpoint": "review"
+      }
+    },
+    "explanation": "The spare is covered by a procedure that was already approved. Safety firmware and a set point change affect the process, so both go through review. An active attack allows the emergency path, and it is recorded and reviewed after.",
+    "partExplanations": {
+      "spare": "The procedure already covers this exact replacement.",
+      "safety": "A safety controller change needs assessment and approval.",
+      "attack": "The emergency path exists for an active attack.",
+      "setpoint": "A new product set point changes the process, so it needs review."
+    },
+    "acronyms": [],
+    "searchTerm": "change path per situation",
+    "status": "approved"
+  }
+]

@@ -1,1 +1,1392 @@
-[]
+[
+  {
+    "id": "so1-3-4-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "Three intrusion reports describe the same sequence: a scan, a stolen vendor account and then a program download to a controller. Which kind of indicator is that sequence?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A file hash"
+        },
+        {
+          "id": "b",
+          "text": "A malicious domain name"
+        },
+        {
+          "id": "c",
+          "text": "A registry key"
+        },
+        {
+          "id": "d",
+          "text": "A tactic, technique and procedure (TTP)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A TTP describes how a group works, so the same steps across three plants link the reports even when the addresses and files differ. A hash, a domain and a registry key are single artifacts, not a method. The behaviour is the durable part of the report.",
+    "acronyms": [
+      "TTP"
+    ],
+    "searchTerm": "TTP sequence across plants",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A plant has no internet path. A vendor warns of a malicious file and gives its hash. How can the team use that hash here?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Send it to the SIEM as a search term for web proxy logs"
+        },
+        {
+          "id": "c",
+          "text": "Add it to the PLC program as a comment for the operators on shift"
+        },
+        {
+          "id": "b",
+          "text": "Match files on removable media and engineering laptops against it"
+        },
+        {
+          "id": "d",
+          "text": "Use it to reset the service account password"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A hash identifies a file, so the plant can scan the place files arrive: USB drives and laptops. There is no web proxy log to search, a comment in the program changes nothing, and a password reset does not find the file. Match the indicator type to the path it can travel.",
+    "acronyms": [
+      "SIEM",
+      "PLC",
+      "USB"
+    ],
+    "searchTerm": "hash use air-gapped plant",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 1,
+    "stem": "A team must find variants of a known malicious toolkit in files collected from USB drives. Which format fits the job?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An address block list"
+        },
+        {
+          "id": "b",
+          "text": "A YARA rule"
+        },
+        {
+          "id": "c",
+          "text": "A STIX bundle"
+        },
+        {
+          "id": "d",
+          "text": "A numeric score"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A YARA rule describes byte and text patterns that a scanner looks for in files, which is exactly the job here. An address list blocks traffic, a STIX bundle carries indicators between tools, and a score rates severity. Only the rule reads file contents.",
+    "acronyms": [
+      "YARA",
+      "STIX",
+      "USB"
+    ],
+    "searchTerm": "YARA rule file scan",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A team must send 40 indicators to an ISAC so member tools can import them without reformatting. Which format fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "c",
+          "text": "A STIX bundle"
+        },
+        {
+          "id": "a",
+          "text": "A spreadsheet of addresses with a written note"
+        },
+        {
+          "id": "b",
+          "text": "A slide deck of screenshots"
+        },
+        {
+          "id": "d",
+          "text": "A YARA rule for each address"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "STIX is the structured, machine-readable format that indicator-sharing tools import, so each member keeps its own tooling. A spreadsheet, screenshots and a rule per address all need manual work, and a YARA rule describes files, not addresses.",
+    "acronyms": [
+      "STIX",
+      "YARA",
+      "ISAC"
+    ],
+    "searchTerm": "STIX share indicators with ISAC",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 1,
+    "stem": "A water utility wants early warning of attacks on other utilities under a trust agreement. Which source fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A public social media account"
+        },
+        {
+          "id": "c",
+          "text": "A bug bounty programme"
+        },
+        {
+          "id": "b",
+          "text": "The sector ISAC"
+        },
+        {
+          "id": "d",
+          "text": "An OEM firmware download page"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An ISAC exists so organisations in one sector share incidents and indicators under agreed trust rules. A social account is public and unverified, a bounty covers the company's own services, and a firmware page lists updates, not attacks.",
+    "acronyms": [
+      "ISAC",
+      "OEM"
+    ],
+    "searchTerm": "ISAC sector early warning",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 1,
+    "stem": "A plant runs controllers from a single vendor. Which source gives the most direct warning of a flaw in those controllers?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A general news site"
+        },
+        {
+          "id": "b",
+          "text": "A volunteer feed of office malware"
+        },
+        {
+          "id": "d",
+          "text": "A peer plant's social media post"
+        },
+        {
+          "id": "c",
+          "text": "The vendor security advisory feed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The vendor knows its own product line and publishes the affected versions with the fix. News, a general feed and a peer post may repeat the news later or miss the firmware detail. For a device flaw, the maker's advisory is the first source to check.",
+    "acronyms": [],
+    "searchTerm": "vendor advisory controller firmware flaw",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A national agency publishes an advisory that a group is targeting electric utilities and lists indicators. What is the best use of it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Block every listed address at once, without any review of its age or owner"
+        },
+        {
+          "id": "b",
+          "text": "File it and wait for the next audit"
+        },
+        {
+          "id": "c",
+          "text": "Compare the indicators with plant logs, then monitor the ones that fit"
+        },
+        {
+          "id": "d",
+          "text": "Send the list to all staff as a warning email"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An advisory is a lead: the team checks whether the listed activity appears in its own data, then watches the matching indicators. Blocking everything at once can break real traffic, filing it wastes the warning, and a staff email changes no control.",
+    "acronyms": [],
+    "searchTerm": "government advisory compare plant logs",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 1,
+    "stem": "A company offers a bounty for flaws in its customer web portal. What can the OT team expect from that programme?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Findings about the portal, not the plant controllers"
+        },
+        {
+          "id": "b",
+          "text": "A full audit of the ladder logic that runs the plant controllers"
+        },
+        {
+          "id": "c",
+          "text": "Free firmware updates for old controllers"
+        },
+        {
+          "id": "d",
+          "text": "Guaranteed notice before any attacker acts"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A bounty pays researchers for flaws in the scope it names, and that scope is the portal. Plant logic sits outside it, firmware comes from the vendor, and no programme can promise advance notice of an attack. Read the scope before counting on a bounty.",
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "bug bounty scope portal",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "An engineer sees a social media post claiming a new malware family targets HMIs. What should the team do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Block all HMI remote access at once, before the claim is checked"
+        },
+        {
+          "id": "c",
+          "text": "Ignore it, because posts are never true"
+        },
+        {
+          "id": "d",
+          "text": "Repost the claim from the plant account"
+        },
+        {
+          "id": "b",
+          "text": "Treat it as a lead and check vendor and agency sources"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Social posts arrive early and unverified, so the team confirms the claim with the vendor or an agency before it changes a control. A sudden block can stop maintenance work, ignoring it loses the warning, and reposting spreads an unconfirmed claim. Confirm first, then act.",
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "social media unverified claim HMI",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A free community feed lists indicators but updates irregularly. What is the main risk of relying on it alone?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It costs more than a paid feed"
+        },
+        {
+          "id": "b",
+          "text": "Its entries may be stale or unverified"
+        },
+        {
+          "id": "c",
+          "text": "It cannot be imported by any tool"
+        },
+        {
+          "id": "d",
+          "text": "It carries only TTPs, never an address or a file hash"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An irregular volunteer feed can carry old addresses and unconfirmed claims, so a block based on it may miss the new attack or hit a real host. It is free, tools can import it, and it does carry addresses. Use it with a second source.",
+    "acronyms": [
+      "TTP"
+    ],
+    "searchTerm": "volunteer feed stale entries",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 1,
+    "stem": "What does a paid commercial feed usually add over a free list of indicators?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A guarantee that no attack will succeed"
+        },
+        {
+          "id": "c",
+          "text": "Access to the plant's own logs"
+        },
+        {
+          "id": "b",
+          "text": "Context, curation and support"
+        },
+        {
+          "id": "d",
+          "text": "Firmware for old controllers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A commercial feed earns its price by checking entries, adding context such as the campaign behind an address, and answering questions. It cannot promise safety, see the plant's logs or supply firmware. The context is what saves analyst time.",
+    "acronyms": [],
+    "searchTerm": "paid feed context curation",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A feed lists an address seen as a command server 90 days ago. Why is a long block risky?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Addresses are reassigned, so the block may hit a customer"
+        },
+        {
+          "id": "b",
+          "text": "The address may now answer faster"
+        },
+        {
+          "id": "c",
+          "text": "The feed never repeats an address"
+        },
+        {
+          "id": "d",
+          "text": "Firewalls are not able to hold an entry older than ninety days"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Addresses change owners, so an old attacker address can belong to an ordinary customer today, and the block then stops real traffic. Speed, feed repetition and firewall age limits are not the risk. Set an expiry and review before a long block.",
+    "acronyms": [],
+    "searchTerm": "aged IP address reassigned block",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A feed lists a malicious domain. The plant has no DNS path to the internet. What is the right use of that indicator?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Block it at the plant DNS server, which will never receive a lookup for it"
+        },
+        {
+          "id": "c",
+          "text": "Add it to the PLC program as a blocked tag"
+        },
+        {
+          "id": "d",
+          "text": "Discard it, because domains never matter"
+        },
+        {
+          "id": "b",
+          "text": "Use it on the office and boundary side, not inside the plant"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A domain indicator only fires where name lookups happen, so it belongs to the office and the boundary. A block inside the plant protects nothing, a PLC has no domain list, and discarding it loses a useful boundary control. Place the indicator where its traffic exists.",
+    "acronyms": [
+      "DNS",
+      "PLC"
+    ],
+    "searchTerm": "domain indicator no DNS path",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "An indicator names the account `svc_backup`. Where should the team look first in the plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "b",
+          "text": "In the firewall rule set for the plant boundary"
+        },
+        {
+          "id": "a",
+          "text": "In the sign-in logs of jump hosts and HMIs"
+        },
+        {
+          "id": "c",
+          "text": "In the firmware version list"
+        },
+        {
+          "id": "d",
+          "text": "In the physical badge log"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An account indicator shows up where that account signs in, such as jump hosts and HMIs. Firewall rules, firmware versions and badge records do not record account use. Search the authentication logs first, then widen.",
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "username indicator sign-in logs",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 1,
+    "stem": "An engineering workstation shows a new Run key that starts a program at every logon. Which indicator type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A host-based indicator"
+        },
+        {
+          "id": "b",
+          "text": "A network flow record"
+        },
+        {
+          "id": "c",
+          "text": "A user identity"
+        },
+        {
+          "id": "d",
+          "text": "A firmware checksum"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A registry change is recorded on the host, so it is a host-based indicator. A flow record describes traffic, an identity describes an account, and a checksum describes a firmware image. Look for it with host data, not firewall logs.",
+    "acronyms": [],
+    "searchTerm": "registry Run key host indicator",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "An engineering workstation runs a process that is not in the plant's approved baseline. What does this most likely indicate?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A routine vendor update"
+        },
+        {
+          "id": "c",
+          "text": "A change to the network path"
+        },
+        {
+          "id": "b",
+          "text": "Possible unauthorized code on the host"
+        },
+        {
+          "id": "d",
+          "text": "A weak password policy"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A baseline lists the programs that should run, so a new process may be unauthorized code until the team proves otherwise. A vendor update goes through change control and joins the baseline, a path change is network data, and password policy is unrelated. Compare the process with the baseline and its signer.",
+    "acronyms": [],
+    "searchTerm": "abnormal process baseline engineering workstation",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "The historian log for one shift is missing, while the process kept running. What should the analyst suspect first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The plant was idle for the whole shift, so nothing was logged"
+        },
+        {
+          "id": "c",
+          "text": "A firmware upgrade"
+        },
+        {
+          "id": "d",
+          "text": "A normal retention rule"
+        },
+        {
+          "id": "b",
+          "text": "Possible log tampering or a collection failure"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A gap while the process ran points to a broken collector or to someone removing or stopping the log. An idle plant would show no process activity, a firmware upgrade has its own record, and retention does not delete one shift in the middle of a run. Check the collector, then the host.",
+    "acronyms": [],
+    "searchTerm": "missing log gap tampering",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A remote support session to a controller stayed open for 14 hours, long after the maintenance window. Why is this worth investigating?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Long sessions always mean the vendor fixed the fault much faster"
+        },
+        {
+          "id": "b",
+          "text": "It exceeds the approved window and may hide hands-on changes"
+        },
+        {
+          "id": "c",
+          "text": "Sessions cannot last that long"
+        },
+        {
+          "id": "d",
+          "text": "It proves the vendor is at fault"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A session indicator is abnormal when it outlives its window: the vendor may have stayed connected while the plant was unattended, and changes can be made without a witness. Speed is not the point, sessions can last, and one session does not prove fault. Match the session log to the approved work order.",
+    "acronyms": [],
+    "searchTerm": "long remote session past window",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A feed lists addresses and domains. Which TWO are worth acting on at the boundary between the plant and the office network?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A domain the plant has never used, seen in IDMZ proxy logs"
+        },
+        {
+          "id": "b",
+          "text": "An outside address contacting the IDMZ historian"
+        },
+        {
+          "id": "c",
+          "text": "A domain seen only on a home user's phone"
+        },
+        {
+          "id": "d",
+          "text": "An address printed in a marketing email footer"
+        },
+        {
+          "id": "e",
+          "text": "The printer's own internal address"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Both findings cross the boundary: a proxy log shows the domain being used, and an outside host is reaching the historian. A home phone, a marketing footer and the printer's own address are not plant traffic, so blocking them changes nothing at the boundary.",
+    "acronyms": [
+      "IDMZ"
+    ],
+    "searchTerm": "boundary indicators IDMZ proxy",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO reasons make a TTP more durable than an indicator such as an address?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It describes behaviour that survives new infrastructure"
+        },
+        {
+          "id": "b",
+          "text": "It can be shared in a spreadsheet"
+        },
+        {
+          "id": "c",
+          "text": "It stays useful when addresses and files change"
+        },
+        {
+          "id": "d",
+          "text": "It never needs a review"
+        },
+        {
+          "id": "e",
+          "text": "It is always shorter to write"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A TTP is the method, so a new address or file does not make it obsolete. It can be shared like any text, but that is not why it lasts, and no indicator is exempt from review. Write detections around the method and keep the artifacts as supporting detail.",
+    "acronyms": [
+      "TTP"
+    ],
+    "searchTerm": "TTP durable over indicators",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "Before blocking an address from a feed, which TWO questions matter most?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "How old is the entry?"
+        },
+        {
+          "id": "b",
+          "text": "Can any plant host reach that address?"
+        },
+        {
+          "id": "c",
+          "text": "Is the address a round number?"
+        },
+        {
+          "id": "d",
+          "text": "Did the feed use a logo on its page?"
+        },
+        {
+          "id": "e",
+          "text": "Is the address longer than ten characters?"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Age tells the team whether the address may have changed owners, and reachability tells it whether the block can affect the plant at all. Number shape, a logo and text length say nothing about the risk. Check both answers before a rule goes in.",
+    "acronyms": [],
+    "searchTerm": "block address age reachability",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO steps validate an indicator before the team acts on it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Check the asset inventory for the named host or address"
+        },
+        {
+          "id": "b",
+          "text": "Run the file in a sandbox away from the plant"
+        },
+        {
+          "id": "c",
+          "text": "Forward it to every employee"
+        },
+        {
+          "id": "d",
+          "text": "Wait for the next annual audit"
+        },
+        {
+          "id": "e",
+          "text": "Delete the matching logs"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The inventory says whether the indicator even points at something the plant owns, and a sandbox shows what the file does without risking a controller. Broadcasting, waiting a year and deleting logs either spread noise or destroy evidence. Validate, then contain.",
+    "acronyms": [],
+    "searchTerm": "validate indicator inventory sandbox",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Use the indicator table to answer each question about this plant.",
+    "payload": {
+      "caption": "Indicators from a sector feed, checked against plant data",
+      "columns": [
+        "Indicator",
+        "Kind",
+        "Where seen",
+        "Age",
+        "Path to the plant"
+      ],
+      "rows": [
+        [
+          "203.0.113.44",
+          "IP address",
+          "Plant firewall log",
+          "2 days",
+          "Reaches the plant only through the IDMZ proxy"
+        ],
+        [
+          "update-check.example",
+          "Domain name",
+          "Office proxy log",
+          "1 day",
+          "No DNS path from the plant"
+        ],
+        [
+          "9f2c41d0a7",
+          "File hash",
+          "Vendor USB drive",
+          "3 days",
+          "File found on an engineering laptop"
+        ],
+        [
+          "svc_backup",
+          "User name",
+          "HMI sign-in log",
+          "6 hours",
+          "Used at 02:10, outside the shift"
+        ],
+        [
+          "Registry Run key",
+          "Registry entry",
+          "Engineering workstation",
+          "1 day",
+          "Starts a program at logon"
+        ],
+        [
+          "198.51.100.9",
+          "IP address",
+          "Historian session log",
+          "5 hours",
+          "Session still open to an unknown host"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "boundary",
+          "label": "Which indicator should be blocked at the IDMZ first?",
+          "options": [
+            {
+              "id": "ip44",
+              "text": "The address 203.0.113.44"
+            },
+            {
+              "id": "domain",
+              "text": "The domain update-check.example"
+            },
+            {
+              "id": "hash",
+              "text": "The file hash 9f2c41d0a7"
+            }
+          ]
+        },
+        {
+          "id": "inside",
+          "label": "How many indicators are tied to a control-network device?",
+          "options": [
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            },
+            {
+              "id": "four",
+              "text": "4"
+            }
+          ]
+        },
+        {
+          "id": "unused",
+          "label": "Which indicator has no useful path inside the plant?",
+          "options": [
+            {
+              "id": "domain",
+              "text": "The domain name"
+            },
+            {
+              "id": "hash",
+              "text": "The file hash"
+            },
+            {
+              "id": "registry",
+              "text": "The registry entry"
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "label": "Which action fits the file hash?",
+          "options": [
+            {
+              "id": "scan",
+              "text": "Scan removable media and laptops for the file"
+            },
+            {
+              "id": "dns",
+              "text": "Add the hash to the DNS block list"
+            },
+            {
+              "id": "reset",
+              "text": "Reset the service account password"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "boundary": "ip44",
+        "inside": "four",
+        "unused": "domain",
+        "action": "scan"
+      }
+    },
+    "partExplanations": {
+      "boundary": "The address was seen on the plant firewall and reaches the plant through the IDMZ proxy, so the IDMZ is where it can be stopped.",
+      "inside": "Four indicators touch control-network devices: the hash on the engineering laptop, the user name on the HMI, the registry entry on the workstation, and the address in the historian session.",
+      "unused": "No plant host can look up the domain, because the plant has no DNS path, so it cannot be acted on inside.",
+      "action": "A hash identifies a file, so scanning the places files arrive is the action it supports."
+    },
+    "explanation": "The table places each indicator by the path it can take: the boundary address, the four control-network findings, the domain with no lookup path, and the hash that only a file scan can use.",
+    "acronyms": [
+      "IP",
+      "IDMZ",
+      "DNS",
+      "USB",
+      "HMI"
+    ],
+    "searchTerm": "IOC triage table plant",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each source or format to the job it does.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "A sector body shares indicators with member plants under a trust agreement"
+        },
+        {
+          "id": "p2",
+          "text": "A controller vendor names a firmware flaw and the fixed release"
+        },
+        {
+          "id": "p3",
+          "text": "A national agency warns of a campaign against utilities and lists indicators"
+        },
+        {
+          "id": "p4",
+          "text": "A file pattern that a scanner matches against files on a USB drive"
+        },
+        {
+          "id": "p5",
+          "text": "A structured bundle of indicators that another tool can import"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "ISAC"
+        },
+        {
+          "id": "c2",
+          "text": "OEM advisory"
+        },
+        {
+          "id": "c3",
+          "text": "Government agency"
+        },
+        {
+          "id": "c4",
+          "text": "YARA rule"
+        },
+        {
+          "id": "c5",
+          "text": "STIX bundle"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5"
+      }
+    },
+    "partExplanations": {
+      "p1": "Sector members sharing under trust is the job of an ISAC.",
+      "p2": "The maker's advisory is the source for its own firmware flaw.",
+      "p3": "A national warning about a campaign comes from a government agency.",
+      "p4": "A file pattern for a scanner is a YARA rule.",
+      "p5": "A structured bundle for another tool is STIX."
+    },
+    "explanation": "Each prompt names a source by its job: sector sharing (ISAC), the maker own flaw notice (OEM), a national warning, a file pattern for a scanner, and a structured bundle for another tool.",
+    "acronyms": [
+      "ISAC",
+      "OEM",
+      "YARA",
+      "STIX",
+      "USB"
+    ],
+    "searchTerm": "threat source to job match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each indicator into the kind of data that would show it.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Network data"
+        },
+        {
+          "id": "b2",
+          "text": "Host data"
+        },
+        {
+          "id": "b3",
+          "text": "Identity data"
+        },
+        {
+          "id": "b4",
+          "text": "Behaviour across plants"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "The address 203.0.113.44 appears in a firewall log"
+        },
+        {
+          "id": "i2",
+          "text": "A file matches the hash 9f2c41d0a7"
+        },
+        {
+          "id": "i3",
+          "text": "A new Run key starts a program at logon"
+        },
+        {
+          "id": "i4",
+          "text": "The account svc_backup signs in at 02:10"
+        },
+        {
+          "id": "i5",
+          "text": "The same three steps appear in reports from three plants"
+        },
+        {
+          "id": "i6",
+          "text": "A lookup for update-check.example comes from a plant host"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b2",
+        "i4": "b3",
+        "i5": "b4",
+        "i6": "b1"
+      }
+    },
+    "partExplanations": {
+      "i1": "An address in a firewall log is network data.",
+      "i2": "A file hash is read from the file on a host.",
+      "i3": "A registry key is recorded on the host.",
+      "i4": "An account sign-in is identity data.",
+      "i5": "The same steps across plants describe behaviour, which is a TTP.",
+      "i6": "A domain lookup is network traffic."
+    },
+    "explanation": "The kind of data follows the evidence: firewall and lookup records are network data, file and registry findings are host data, an account is identity data, and the same steps across plants are behaviour.",
+    "acronyms": [
+      "TTP"
+    ],
+    "searchTerm": "indicator kind of data sort",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-4-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the source or format that fits each situation.",
+    "payload": {
+      "fields": [
+        {
+          "id": "usb",
+          "label": "A file on a USB drive must be checked for a known toolkit, and the plant has no internet path",
+          "options": [
+            {
+              "id": "yara",
+              "text": "A YARA rule scan"
+            },
+            {
+              "id": "stix",
+              "text": "A STIX bundle"
+            },
+            {
+              "id": "oem",
+              "text": "The vendor advisory"
+            },
+            {
+              "id": "session",
+              "text": "A session and log review"
+            }
+          ]
+        },
+        {
+          "id": "share",
+          "label": "Indicators must go to the sector ISAC so member tools can import them",
+          "options": [
+            {
+              "id": "yara",
+              "text": "A YARA rule scan"
+            },
+            {
+              "id": "stix",
+              "text": "A STIX bundle"
+            },
+            {
+              "id": "oem",
+              "text": "The vendor advisory"
+            },
+            {
+              "id": "session",
+              "text": "A session and log review"
+            }
+          ]
+        },
+        {
+          "id": "firmware",
+          "label": "The controller vendor publishes a flaw and a fixed firmware release",
+          "options": [
+            {
+              "id": "yara",
+              "text": "A YARA rule scan"
+            },
+            {
+              "id": "stix",
+              "text": "A STIX bundle"
+            },
+            {
+              "id": "oem",
+              "text": "The vendor advisory"
+            },
+            {
+              "id": "session",
+              "text": "A session and log review"
+            }
+          ]
+        },
+        {
+          "id": "remote",
+          "label": "A remote session to the historian ran past its approved window",
+          "options": [
+            {
+              "id": "yara",
+              "text": "A YARA rule scan"
+            },
+            {
+              "id": "stix",
+              "text": "A STIX bundle"
+            },
+            {
+              "id": "oem",
+              "text": "The vendor advisory"
+            },
+            {
+              "id": "session",
+              "text": "A session and log review"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "usb": "yara",
+        "share": "stix",
+        "firmware": "oem",
+        "remote": "session"
+      }
+    },
+    "partExplanations": {
+      "usb": "A YARA rule scans file contents without any network path.",
+      "share": "STIX is the structured form that sharing tools import.",
+      "firmware": "The maker's advisory names the flaw and the fixed release.",
+      "remote": "An overlong session is found in the session and log records."
+    },
+    "explanation": "Each situation needs the source that can answer it: a file scan for a removable drive, a STIX bundle to share, the vendor advisory for firmware, and the session records for an overlong remote session.",
+    "acronyms": [
+      "USB",
+      "YARA",
+      "STIX",
+      "ISAC",
+      "OEM"
+    ],
+    "searchTerm": "choose feed or format situation",
+    "status": "approved"
+  }
+]

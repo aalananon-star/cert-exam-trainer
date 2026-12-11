@@ -1,1 +1,1306 @@
-[]
+[
+  {
+    "id": "so1-2-1-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 1,
+    "stem": "A pipeline company writes that it accepts no risk that could injure a worker, and that it accepts short outages of its billing system. What does this statement set?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The disaster recovery plan for the control network"
+        },
+        {
+          "id": "b",
+          "text": "The risk appetite of the company"
+        },
+        {
+          "id": "c",
+          "text": "The business impact analysis for each site"
+        },
+        {
+          "id": "d",
+          "text": "The change approval matrix for the plants"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Risk appetite states how much risk the organization will take to reach its objectives, including the risks it will not take at all. A recovery plan, an impact analysis and a change matrix are documents that act on risks after the appetite is set. They do not decide what the company is willing to accept.",
+    "acronyms": [],
+    "searchTerm": "risk appetite statement example",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "Who should approve the operational technology (OT) security policy for a water utility?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The control system vendor during commissioning"
+        },
+        {
+          "id": "b",
+          "text": "The shift supervisor at each treatment plant"
+        },
+        {
+          "id": "c",
+          "text": "A steering group of plant operations and security leaders"
+        },
+        {
+          "id": "d",
+          "text": "The purchasing team that buys and installs every controller at the site"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A policy binds the whole organization, so leaders from plant operations and security approve it together and own the trade-offs it makes. A vendor, a single supervisor or a purchasing team has only part of the picture and no authority over the other sites.",
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "OT security policy approval",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A patch closes a serious flaw in a plant controller, but applying it stops the line for four hours. Operations asks to wait until the annual shutdown. What is the best governance decision?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply the patch now without telling operations, because security comes first"
+        },
+        {
+          "id": "b",
+          "text": "Assess the risk with operations and schedule a tested patch in the next approved window"
+        },
+        {
+          "id": "c",
+          "text": "Skip the patch, because a shutdown always costs more than a breach"
+        },
+        {
+          "id": "d",
+          "text": "Let each operator decide whether to patch the console on their shift"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A governance decision weighs the flaw against the production loss and records a tested plan with an owner and a date. A silent patch breaks the change process, skipping the patch accepts an unrecorded risk, and an operator cannot make a plant-wide decision alone.",
+    "acronyms": [],
+    "searchTerm": "patch versus production governance",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which statement separates business continuity from disaster recovery?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Continuity rebuilds servers, while recovery keeps processes running"
+        },
+        {
+          "id": "b",
+          "text": "Continuity applies only to office systems, while recovery applies only to plants"
+        },
+        {
+          "id": "c",
+          "text": "Continuity keeps critical processes running during the event, while recovery restores systems after it"
+        },
+        {
+          "id": "d",
+          "text": "They are two names for the same plan at different sites"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Continuity is about keeping the critical process alive while the disruption lasts, often with manual steps or a standby site. Recovery is about rebuilding the damaged systems afterward. Option a swaps the two, option b invents a split that does not exist, and option d denies the difference.",
+    "acronyms": [],
+    "searchTerm": "business continuity versus disaster recovery",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A regional grid operator is attacked through its control network. Why is this treated as a national security matter?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the attack used tools from another country"
+        },
+        {
+          "id": "b",
+          "text": "Because the operator lost money on the day of the attack"
+        },
+        {
+          "id": "c",
+          "text": "Because the attack broke a software licence agreement"
+        },
+        {
+          "id": "d",
+          "text": "Because a failure can harm people and services beyond the company"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Critical infrastructure carries services that whole regions depend on, so its loss can injure people and disrupt other sectors. The origin of the tools, the operator's revenue and a licence breach do not by themselves make an event a national security concern.",
+    "acronyms": [],
+    "searchTerm": "critical infrastructure national security",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 1,
+    "stem": "A pipeline operator must report a control-system incident to a regulator within 24 hours. Which driver does this requirement show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Regulatory compliance"
+        },
+        {
+          "id": "b",
+          "text": "Reputational impact"
+        },
+        {
+          "id": "c",
+          "text": "A reliability commitment"
+        },
+        {
+          "id": "d",
+          "text": "A quality target for the product"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A fixed reporting duty set by a regulator is a compliance obligation, and missing it brings its own penalty. Reputation, reliability and product quality matter, but none of them creates the 24-hour report.",
+    "acronyms": [],
+    "searchTerm": "incident reporting regulator driver",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A plant keeps an unsupported control system in service because an upgrade is expensive. The regulator then suspends its operating licence. Which consequence is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A slower patch cycle for the site"
+        },
+        {
+          "id": "b",
+          "text": "A higher insurance premium next year"
+        },
+        {
+          "id": "c",
+          "text": "Loss of the legal right to operate"
+        },
+        {
+          "id": "d",
+          "text": "A longer audit schedule for the company"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A suspended licence stops the plant from operating lawfully, which is the strongest form of non-compliance. A patch delay, an insurance price and an audit plan are smaller consequences and do not stop production.",
+    "acronyms": [],
+    "searchTerm": "non-compliance licence suspension",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "An outage at a water utility reaches the national news. Customers say they no longer trust the company. Which business impact is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A quality impact on the treated water"
+        },
+        {
+          "id": "b",
+          "text": "A financial impact from repair costs"
+        },
+        {
+          "id": "c",
+          "text": "An operational impact on the pumping process"
+        },
+        {
+          "id": "d",
+          "text": "A reputational impact"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Lost trust after public coverage is reputational harm, and it can outlast the outage itself. Water quality, repair cost and the pumping process are separate impacts; the stem describes what customers now think of the company.",
+    "acronyms": [],
+    "searchTerm": "reputational impact outage",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A tampered control loop causes a batch of medicine to fail its purity test. Which business impact does the failed batch show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A quality impact"
+        },
+        {
+          "id": "b",
+          "text": "A reputational impact"
+        },
+        {
+          "id": "c",
+          "text": "A national security impact"
+        },
+        {
+          "id": "d",
+          "text": "A reliability impact"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A batch that fails its purity test is a quality failure, and it can force a recall. Reputation may suffer later and reliability describes uptime, but the failed test is the quality impact itself. National security is not at stake in this small case.",
+    "acronyms": [],
+    "searchTerm": "quality impact failed batch",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 3,
+    "stem": "A remote-support tool would save travel cost but adds a new path into the plant network. Which consideration comes first in the decision?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The travel budget for the year"
+        },
+        {
+          "id": "b",
+          "text": "The age of the support laptops"
+        },
+        {
+          "id": "c",
+          "text": "The number of vendors who ask for access"
+        },
+        {
+          "id": "d",
+          "text": "The chance the new path can harm people or the environment"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "In an operational technology (OT) setting, safety and environmental harm come before cost and convenience, so a new path is judged first on what it could do to the process. Travel savings, laptop age and vendor demand matter only after that test is passed.",
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "remote support safety first",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "An asset owner is accountable for the risk on a boiler control system, and a site engineer does the work. In the Responsible, Accountable, Consulted, Informed (RACI) model, which role does the engineer hold for the task?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Accountable"
+        },
+        {
+          "id": "b",
+          "text": "Responsible"
+        },
+        {
+          "id": "c",
+          "text": "Consulted"
+        },
+        {
+          "id": "d",
+          "text": "Informed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The person who performs the work is responsible, while the accountable owner answers for the outcome and approves it. Consulted people give advice, and informed people are told what was decided.",
+    "acronyms": [
+      "RACI"
+    ],
+    "searchTerm": "RACI responsible versus accountable",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 1,
+    "stem": "What does a business impact analysis (BIA) give a continuity plan?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The critical processes and how long each can stop"
+        },
+        {
+          "id": "b",
+          "text": "The list of firewall rules and allowed ports for each network zone"
+        },
+        {
+          "id": "c",
+          "text": "The patch level of every controller"
+        },
+        {
+          "id": "d",
+          "text": "The names of the approved equipment vendors"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A BIA ranks the processes the business cannot do without and sets the time each one can be unavailable. Firewall rules, patch levels and vendor lists are useful records, but they do not set what must keep running and for how long.",
+    "acronyms": [
+      "BIA"
+    ],
+    "searchTerm": "business impact analysis output",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which document states how the supervisory control and data acquisition (SCADA) servers will be rebuilt at the secondary site after a flood?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The acceptable use policy"
+        },
+        {
+          "id": "b",
+          "text": "The disaster recovery plan"
+        },
+        {
+          "id": "c",
+          "text": "The change calendar"
+        },
+        {
+          "id": "d",
+          "text": "The asset register"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The disaster recovery plan holds the steps to restore systems and data at another site. The acceptable use policy covers staff behavior, the change calendar lists planned work, and the asset register records what exists.",
+    "acronyms": [
+      "SCADA"
+    ],
+    "searchTerm": "disaster recovery plan restore site",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 3,
+    "stem": "Operations wants to bypass a safety interlock to meet a monthly target. What is the correct governance response?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Let the shift lead approve the bypass and note it in the log"
+        },
+        {
+          "id": "b",
+          "text": "Refuse the bypass and stop production for the rest of the month"
+        },
+        {
+          "id": "c",
+          "text": "Escalate the risk to the accountable owner for a formal decision"
+        },
+        {
+          "id": "d",
+          "text": "Ask the vendor to raise the interlock limit for the site"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A safety interlock protects people, so any change to it needs a formal risk decision by the owner who answers for that risk, with the safety case recorded. A shift lead lacks that authority, a blanket refusal ignores the business, and a vendor cannot decide the company's risk.",
+    "acronyms": [],
+    "searchTerm": "safety interlock bypass governance",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A customer contract requires an annual operational technology (OT) security audit and gives the customer the right to see the report. Which driver does this requirement show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A legal requirement in a contract"
+        },
+        {
+          "id": "b",
+          "text": "A national security order"
+        },
+        {
+          "id": "c",
+          "text": "A reliability target for the plant"
+        },
+        {
+          "id": "d",
+          "text": "A quality standard for the product"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A clause a customer writes into a contract creates a legal duty, and breaking it can end the contract or bring a claim. It is not a government order, an uptime target or a product standard, though audits can support all three.",
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "contract audit legal driver",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A plant promises its customers 99.5% uptime. Which driver does this promise create for security work?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A quality impact on each batch"
+        },
+        {
+          "id": "b",
+          "text": "A national security duty"
+        },
+        {
+          "id": "c",
+          "text": "An environmental permit condition"
+        },
+        {
+          "id": "d",
+          "text": "A reliability commitment"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "An uptime promise is a reliability commitment, and security work that prevents outages protects it. Batch quality, national security and an environmental permit are different duties with their own measures.",
+    "acronyms": [],
+    "searchTerm": "uptime reliability driver",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A tank overfill sends chemicals into a river. Which business safety impact is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A financial impact from lost sales"
+        },
+        {
+          "id": "b",
+          "text": "A reputational impact from news coverage"
+        },
+        {
+          "id": "c",
+          "text": "Environmental harm"
+        },
+        {
+          "id": "d",
+          "text": "A quality impact on the next batch"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A release into a river is harm to the environment, which the objectives list under business safety. Lost sales and news coverage may follow, and the next batch may be fine; the impact described is the spill itself.",
+    "acronyms": [],
+    "searchTerm": "environmental harm overfill",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 3,
+    "stem": "A regulator orders a report after an incident, and the company's insurer requires its own notice. Which statement is correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Both obligations apply, and both notices must be sent"
+        },
+        {
+          "id": "b",
+          "text": "The regulator notice replaces the insurer notice"
+        },
+        {
+          "id": "c",
+          "text": "The insurer notice must wait until the regulator replies"
+        },
+        {
+          "id": "d",
+          "text": "Only the larger of the two duties applies"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A regulatory report and an insurance notice come from different duties, and each has its own deadline and audience. Sending one does not satisfy the other, and waiting for a reply can miss the insurer's deadline.",
+    "acronyms": [],
+    "searchTerm": "regulator and insurer notification",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are business drivers, rather than technical controls, for an operational technology (OT) security program?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A firewall rule that blocks remote desktop traffic"
+        },
+        {
+          "id": "b",
+          "text": "A new safety regulation for chemical plants"
+        },
+        {
+          "id": "c",
+          "text": "An antivirus signature update for the consoles"
+        },
+        {
+          "id": "d",
+          "text": "A lower insurance premium for audited sites"
+        },
+        {
+          "id": "e",
+          "text": "A password rotation schedule for operators"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "A regulation and an insurance price change why the company spends on security; they come from outside the control room. The firewall rule, the signature update and the password schedule are technical controls that carry out the decision.",
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "business drivers OT security",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO items belong in a governance structure for operational technology (OT) security?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A list of open ports on each controller"
+        },
+        {
+          "id": "b",
+          "text": "A steering group that meets on a set schedule"
+        },
+        {
+          "id": "c",
+          "text": "A packet capture from last week"
+        },
+        {
+          "id": "d",
+          "text": "A named accountable owner for each critical asset"
+        },
+        {
+          "id": "e",
+          "text": "A backup tape rotation log"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "Governance names who decides and who answers for each risk, and gives them a forum to meet. Port lists, packet captures and tape logs are operational records; they support decisions but do not make them.",
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "OT governance structure",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are examples of business impact from a control-system incident?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A product recall for contaminated batches"
+        },
+        {
+          "id": "b",
+          "text": "A longer password policy"
+        },
+        {
+          "id": "c",
+          "text": "Loss of the operating licence"
+        },
+        {
+          "id": "d",
+          "text": "A new network switch in the control room"
+        },
+        {
+          "id": "e",
+          "text": "An updated antivirus signature"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A recall and a lost licence are outcomes the business feels: money, trust and the right to operate. A password rule, a switch and a signature update are technical changes, not impacts.",
+    "acronyms": [],
+    "searchTerm": "business impact recall licence",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO statements about business continuity are correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It restores data only from backup tapes"
+        },
+        {
+          "id": "b",
+          "text": "It covers the critical processes during a disruption"
+        },
+        {
+          "id": "c",
+          "text": "It replaces the incident response plan"
+        },
+        {
+          "id": "d",
+          "text": "It sets how long each process can be down"
+        },
+        {
+          "id": "e",
+          "text": "It applies only to office computers and networks"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "Continuity keeps the critical processes alive and states how long each may stop before the harm becomes unacceptable. It is wider than tape restores, it works alongside the incident response plan rather than replacing it, and it covers plant processes as well as office systems.",
+    "acronyms": [],
+    "searchTerm": "business continuity statements",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each situation to the driver it shows.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "A regulator orders a report within 24 hours of any control-system incident"
+        },
+        {
+          "id": "p2",
+          "text": "A customer contract requires an annual audit and a copy of the report"
+        },
+        {
+          "id": "p3",
+          "text": "A tank spill could reach the river beside the plant"
+        },
+        {
+          "id": "p4",
+          "text": "A grid operator is a likely target of a state attack"
+        },
+        {
+          "id": "p5",
+          "text": "One hour of lost output costs the plant 40,000 dollars"
+        },
+        {
+          "id": "p6",
+          "text": "The company promises customers 99.5% uptime"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Regulatory compliance"
+        },
+        {
+          "id": "c2",
+          "text": "Contractual legal duty"
+        },
+        {
+          "id": "c3",
+          "text": "Environmental safety"
+        },
+        {
+          "id": "c4",
+          "text": "National security"
+        },
+        {
+          "id": "c5",
+          "text": "Financial impact"
+        },
+        {
+          "id": "c6",
+          "text": "Reliability commitment"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5",
+        "p6": "c6"
+      }
+    },
+    "explanation": "A regulator's order is compliance, a customer clause is a legal duty, a spill is environmental safety, a state target is national security, a cost per hour is financial impact, and an uptime promise is reliability. Each driver brings its own evidence and its own deadline.",
+    "partExplanations": {
+      "p1": "A regulator sets a reporting duty, which is compliance.",
+      "p2": "A clause in a customer contract creates a legal duty.",
+      "p3": "A spill that can reach a river is an environmental safety risk.",
+      "p4": "A state attack on critical infrastructure is a national security concern.",
+      "p5": "A stated cost per hour is a financial impact.",
+      "p6": "An uptime promise to customers is a reliability commitment."
+    },
+    "acronyms": [],
+    "searchTerm": "match driver to situation",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each statement into the part of the program it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "appetite",
+          "text": "Risk appetite"
+        },
+        {
+          "id": "continuity",
+          "text": "Business continuity"
+        },
+        {
+          "id": "recovery",
+          "text": "Disaster recovery"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "The company will not accept any risk of a safety incident"
+        },
+        {
+          "id": "i2",
+          "text": "Run the treatment process from the backup control room during a power loss"
+        },
+        {
+          "id": "i3",
+          "text": "Rebuild the historian at the secondary site after the flood"
+        },
+        {
+          "id": "i4",
+          "text": "Accept only risks that cost less than the insurance deductible"
+        },
+        {
+          "id": "i5",
+          "text": "Move operators to the manual bypass while the network is down"
+        },
+        {
+          "id": "i6",
+          "text": "Restore the engineering workstation from the golden image"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "appetite",
+        "i2": "continuity",
+        "i3": "recovery",
+        "i4": "appetite",
+        "i5": "continuity",
+        "i6": "recovery"
+      }
+    },
+    "explanation": "Risk appetite sets what the company will and will not accept. Continuity keeps the process running while the disruption lasts, through a standby control room or manual steps. Recovery rebuilds systems after the event.",
+    "partExplanations": {
+      "i1": "A rule about which risks are never accepted is risk appetite.",
+      "i2": "Running from another control room keeps the process alive during the event.",
+      "i3": "Rebuilding a system after the flood is recovery.",
+      "i4": "A spending limit for accepted risks sets the appetite.",
+      "i5": "Manual operation keeps production going during the outage.",
+      "i6": "Restoring a workstation image is a recovery step."
+    },
+    "acronyms": [],
+    "searchTerm": "appetite continuity recovery sort",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "An operational technology (OT) risk review records four sites in one register. Use the table to answer each part.",
+    "payload": {
+      "caption": "OT risk register, four sites",
+      "columns": [
+        "Site",
+        "Asset",
+        "Main driver",
+        "Residual risk",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "North plant",
+          "Boiler control",
+          "Safety",
+          "Medium",
+          "Mitigate"
+        ],
+        [
+          "River plant",
+          "Intake pumps",
+          "Environmental",
+          "High",
+          "Mitigate"
+        ],
+        [
+          "East depot",
+          "Billing server",
+          "Financial",
+          "Low",
+          "Accept"
+        ],
+        [
+          "West plant",
+          "Historian",
+          "Reliability",
+          "Medium",
+          "Transfer"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "driver",
+          "label": "Main driver recorded for the East depot",
+          "options": [
+            {
+              "id": "rel",
+              "text": "Reliability"
+            },
+            {
+              "id": "safe",
+              "text": "Safety"
+            },
+            {
+              "id": "fin",
+              "text": "Financial"
+            },
+            {
+              "id": "env",
+              "text": "Environmental"
+            }
+          ]
+        },
+        {
+          "id": "highest",
+          "label": "Site with the highest residual risk",
+          "options": [
+            {
+              "id": "north",
+              "text": "North plant"
+            },
+            {
+              "id": "river",
+              "text": "River plant"
+            },
+            {
+              "id": "east",
+              "text": "East depot"
+            },
+            {
+              "id": "west",
+              "text": "West plant"
+            }
+          ]
+        },
+        {
+          "id": "decision",
+          "label": "Decision recorded for the West plant, where a vendor contract covers historian loss",
+          "options": [
+            {
+              "id": "mit",
+              "text": "Mitigate"
+            },
+            {
+              "id": "acc",
+              "text": "Accept"
+            },
+            {
+              "id": "avo",
+              "text": "Avoid"
+            },
+            {
+              "id": "tra",
+              "text": "Transfer"
+            }
+          ]
+        },
+        {
+          "id": "escalate",
+          "label": "Site the steering group must review first",
+          "options": [
+            {
+              "id": "river2",
+              "text": "River plant"
+            },
+            {
+              "id": "north2",
+              "text": "North plant"
+            },
+            {
+              "id": "east2",
+              "text": "East depot"
+            },
+            {
+              "id": "west2",
+              "text": "West plant"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "driver": "fin",
+        "highest": "river",
+        "decision": "tra",
+        "escalate": "river2"
+      }
+    },
+    "explanation": "The table names financial as the East depot driver and gives the River plant the only high residual risk. The West plant already transfers its historian risk to the vendor, so the contract, not more work, covers it. A high residual risk at a site beside a river is the first item for the steering group.",
+    "partExplanations": {
+      "driver": "The East depot row reads Financial.",
+      "highest": "River plant is the only row rated High.",
+      "decision": "A vendor contract that covers the loss is a transfer.",
+      "escalate": "High residual environmental risk at the River plant needs the steering group's decision first."
+    },
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "risk register residual risk table",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-1-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of setting and using a risk appetite in the order they run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Choose a treatment for each risk that is above the appetite"
+        },
+        {
+          "id": "s1",
+          "text": "Define the business objectives and the critical processes"
+        },
+        {
+          "id": "s6",
+          "text": "Report the position to the steering group on a set schedule"
+        },
+        {
+          "id": "s2",
+          "text": "Set the risk appetite with the accountable owners"
+        },
+        {
+          "id": "s5",
+          "text": "Record the decisions in the risk register"
+        },
+        {
+          "id": "s3",
+          "text": "Assess each risk against the appetite"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The objectives and critical processes come first, because the appetite is set for them. Owners then set the appetite, risks are assessed against it, treatments are chosen for what is above it, decisions are recorded, and the steering group gets a regular report.",
+    "partExplanations": {
+      "0": "Objectives and critical processes define what the appetite protects.",
+      "1": "Owners set how much risk the company will take.",
+      "2": "Each risk is compared with the appetite.",
+      "3": "Risks above the appetite get a treatment.",
+      "4": "The register records what was decided and who owns it.",
+      "5": "The steering group reviews the position on a schedule."
+    },
+    "acronyms": [],
+    "searchTerm": "risk appetite process order",
+    "status": "approved"
+  }
+]

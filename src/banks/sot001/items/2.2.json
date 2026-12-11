@@ -1,1 +1,668 @@
-[]
+[
+  {
+    "id": "so1-2-2-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 1,
+    "stem": "An OT security team keeps a risk register. What does the register give the program?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A list of every device that is joined to the plant network" },
+        { "id": "b", "text": "Each open risk with its owner, rating and planned treatment" },
+        { "id": "c", "text": "The vendor support date for each controller in the plant" },
+        { "id": "d", "text": "A copy of the firewall rule set that protects the plant" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The register is the program's record of open risk: what could happen, how bad it is, who owns it and what the team plans to do. A device list is an asset inventory, support dates belong in asset records, and firewall rules are a control, not a risk record.",
+    "acronyms": ["OT"],
+    "searchTerm": "risk register purpose",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 1,
+    "stem": "A program rates each risk as low, medium, high or critical. What makes this scale useful?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It removes the need to name an owner for each risk" },
+        { "id": "b", "text": "It replaces the need for a risk assessment method" },
+        { "id": "c", "text": "It gives every risk the same treatment and timeline" },
+        { "id": "d", "text": "It orders the work so effort goes to the largest risk first" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A shared scale lets the team compare unlike risks and spend limited effort on the largest first. It does not remove owners, replace the assessment method or make every risk equal; those would defeat the purpose of rating them.",
+    "acronyms": [],
+    "searchTerm": "risk level scale priority",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "A water utility asks an outside firm to rate its OT security program against a framework. What does the assessment give the team?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A baseline of current practice and the gaps to close" },
+        { "id": "b", "text": "A list of every open vulnerability on the plant network" },
+        { "id": "c", "text": "A signed contract that covers the vendor's support" },
+        { "id": "d", "text": "A guarantee that no security incident will occur" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A maturity assessment compares practice with a framework and shows where the program stands and what to improve. It is not a vulnerability scan, it is not a contract, and no assessment can guarantee that no incident will happen.",
+    "acronyms": ["OT"],
+    "searchTerm": "maturity assessment gaps",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "A team compares its patching cycle with peer utilities in the same sector. Which use of that benchmark is best?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Copy the peer patch window exactly, without a review" },
+        { "id": "b", "text": "Prove that the team's current cycle cannot improve" },
+        { "id": "c", "text": "Find where the team sits and set a realistic target" },
+        { "id": "d", "text": "Replace the risk register with the peer list" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A benchmark shows the team's position against similar organizations and helps set a target that fits its own plant. Copying another site's window ignores local constraints, a benchmark never proves that improvement is impossible, and it cannot replace the risk register.",
+    "acronyms": [],
+    "searchTerm": "benchmark target patching cycle",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "A program has 40 gaps from its maturity assessment. What is the road map for?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Closing every gap in the current week, before any planning starts" },
+        { "id": "b", "text": "Ordering the work by risk and dependency over several phases" },
+        { "id": "c", "text": "Recording who reported each gap" },
+        { "id": "d", "text": "Listing the gaps without dates or owners" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The road map turns gaps into a sequence of phases, with the largest risks and the dependencies first, so the program can deliver over time. A list without dates or owners cannot be tracked, and no real plant closes 40 gaps in a week.",
+    "acronyms": [],
+    "searchTerm": "road map phases dependencies",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "In a RACI chart for OT security, how many roles are accountable for one activity?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Exactly one" },
+        { "id": "b", "text": "One for each department that takes part" },
+        { "id": "c", "text": "As many as the activity has separate tasks" },
+        { "id": "d", "text": "None, because the team that does the work is responsible" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Accountable means the single person who owns the outcome, so a decision has one owner. Responsible roles can be many, and Consulted and Informed roles can be many, but splitting accountability leaves no one answerable.",
+    "acronyms": ["RACI", "OT"],
+    "searchTerm": "RACI accountable one owner",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "A standard change needs input from the plant engineer, who must be asked before the decision is made. Which RACI role is that?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Responsible" },
+        { "id": "b", "text": "Accountable" },
+        { "id": "c", "text": "Informed" },
+        { "id": "d", "text": "Consulted" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A consulted role gives input before the decision. A responsible role does the work, an accountable role owns the outcome, and an informed role is told after the decision rather than asked before it.",
+    "acronyms": ["RACI"],
+    "searchTerm": "RACI consulted input before decision",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 1,
+    "stem": "Why does an OT security program name a system owner for each critical system?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "So the owner can approve every firewall rule in the plant" },
+        { "id": "b", "text": "So the vendor knows who signs the service invoice" },
+        { "id": "c", "text": "So one person accepts the system's risk and approves its changes" },
+        { "id": "d", "text": "So the security team can skip an asset inventory" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A named owner is the person who understands the system, accepts its residual risk and approves changes to it. The role is not a firewall administrator, an invoice signer or a reason to skip the inventory; those tasks and records still need their own owners.",
+    "acronyms": ["OT"],
+    "searchTerm": "system owner accepts risk",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "A vendor agreement must state the deliverables and timeline for one specific upgrade. Which document holds them?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The master service agreement" },
+        { "id": "b", "text": "The statement of work" },
+        { "id": "c", "text": "The memorandum of understanding" },
+        { "id": "d", "text": "The non-disclosure agreement" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A statement of work sets the deliverables, schedule and price for a defined piece of work. The master service agreement holds the general terms, a memorandum of understanding records intent without enforceable detail, and a non-disclosure agreement protects information.",
+    "acronyms": ["MSA", "SOW", "MOU", "NDA"],
+    "searchTerm": "statement of work deliverables",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "A plant security team promises the operations team a four-hour response to a critical alert. Which agreement is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An internal service-level agreement" },
+        { "id": "b", "text": "An external service-level agreement" },
+        { "id": "c", "text": "A master service agreement" },
+        { "id": "d", "text": "A statement of work" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Both groups are inside the same company, so the promise is an internal service-level agreement. An external agreement binds another organization, a master service agreement holds general contract terms, and a statement of work covers a defined project.",
+    "acronyms": ["SLA", "MSA", "SOW"],
+    "searchTerm": "internal SLA response time",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "Two organizations agree in general terms to share threat alerts, with no payment and no enforceable service level. Which document fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A master service agreement" },
+        { "id": "b", "text": "A statement of work" },
+        { "id": "c", "text": "A memorandum of understanding" },
+        { "id": "d", "text": "A service-level agreement" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A memorandum of understanding records that the parties intend to work together, without the enforceable detail of a contract. A master service agreement and a statement of work carry obligations, and a service-level agreement sets measurable service targets.",
+    "acronyms": ["MOU", "MSA", "SOW", "SLA"],
+    "searchTerm": "MOU intent no payment",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "A program reports the share of OT assets in the risk registry and the time taken to close critical findings. What do these two measures show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The number of controllers installed in the plant" },
+        { "id": "b", "text": "How well the program covers and resolves risk" },
+        { "id": "c", "text": "The network speed between the plant sites" },
+        { "id": "d", "text": "The cost of the next external audit" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Coverage of the register and the time to close a critical finding both describe how the program works, not how much equipment it owns. A controller count, a link speed and an audit cost are facts about the plant or the budget, not measures of program performance.",
+    "acronyms": ["OT"],
+    "searchTerm": "program metrics coverage closure",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 1,
+    "stem": "What makes security awareness training for plant staff different from office training?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It is given only once, when a person is hired" },
+        { "id": "b", "text": "It uses only written exams and no discussion" },
+        { "id": "c", "text": "It avoids any mention of process safety so that staff do not become alarmed" },
+        { "id": "d", "text": "It uses plant scenarios, such as a USB drive found in a control room" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Plant staff recognize their own environment, so a found USB drive, a vendor laptop or a strange email about a controller works better than an office example. Training is repeated rather than given once, and safety belongs in it because a security action can affect a physical process.",
+    "acronyms": ["USB"],
+    "searchTerm": "OT awareness training scenarios",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "A program rates one pipeline control system as critical. What does that rating change first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The priority of its controls, tests and recovery plans" },
+        { "id": "b", "text": "The color of the cabinet that holds its controllers" },
+        { "id": "c", "text": "The invoice the vendor sends for support" },
+        { "id": "d", "text": "The number of users allowed on the plant Wi-Fi" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Criticality tells the program where to spend effort: stronger controls, more frequent tests and a tested recovery plan for the system that matters most. Cabinet color, vendor billing and guest Wi-Fi use do not follow from the rating.",
+    "acronyms": [],
+    "searchTerm": "criticality controls priority",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 1,
+    "stem": "What does a security standard do that a policy does not?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "States the management intent for security across the whole plant" },
+        { "id": "b", "text": "Lists the exact commands for one task" },
+        { "id": "c", "text": "Sets the measurable requirement that meets the policy" },
+        { "id": "d", "text": "Records the decision of a meeting" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A policy states intent and the high-level rules, while a standard states the measurable requirement, such as a patch window or a password length. Exact commands belong in a procedure, and meeting decisions belong in minutes.",
+    "acronyms": [],
+    "searchTerm": "policy versus standard",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 1,
+    "stem": "What is the purpose of the OT security policy?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "To list the steps for restoring a historian" },
+        { "id": "b", "text": "To state management's security intent and the rules that apply" },
+        { "id": "c", "text": "To record the owner of each open risk" },
+        { "id": "d", "text": "To name the firewall vendor and its support contract for the plant" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The policy is management's statement of intent and the rules that follow from it, and it applies across the plant. Restoration steps belong in a procedure or runbook, risk owners live in the register, and the policy does not select a vendor.",
+    "acronyms": ["OT"],
+    "searchTerm": "OT security policy intent",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "A technician must scan a USB drive at the plant kiosk. Which document should the technician follow?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The standard operating procedure" },
+        { "id": "b", "text": "The plant security policy, which states management intent" },
+        { "id": "c", "text": "The maturity assessment" },
+        { "id": "d", "text": "The program road map" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A standard operating procedure gives the exact steps for a routine task, which is what the technician needs at the kiosk. The policy states intent, the assessment rates the program, and the road map plans future work.",
+    "acronyms": ["SOP", "USB"],
+    "searchTerm": "SOP steps kiosk scan",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.2"],
+    "difficulty": 3,
+    "stem": "Who should approve a change to the OT security standard?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Any technician who follows the standard each day" },
+        { "id": "b", "text": "The vendor that supplied the plant firewall" },
+        { "id": "c", "text": "The external auditor alone, after the change is already in force" },
+        { "id": "d", "text": "The document owner, with the affected system owners consulted" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The document owner is accountable for the standard, and the system owners confirm the change fits their systems before it is approved. A technician, a vendor and an auditor may give input, but none of them owns the document.",
+    "acronyms": ["OT"],
+    "searchTerm": "standard change owner approval",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "Which TWO items belong in a master service agreement (MSA) package for an OT support vendor?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Procurement requirements for the service" },
+        { "id": "b", "text": "The incident postmortem from last year" },
+        { "id": "c", "text": "The service-level agreement that sets response times" },
+        { "id": "d", "text": "A list of every firewall rule in the plant" },
+        { "id": "e", "text": "The safety briefing slides shown to visitors" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "An MSA package sets what is bought and the service levels attached to it, so procurement requirements and the service-level agreement belong in it. A past postmortem, the firewall rule set and visitor slides are records from other work.",
+    "acronyms": ["MSA", "OT", "SLA"],
+    "searchTerm": "MSA package procurement SLA",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "Which TWO measures show that the security program is working, rather than that one control is switched on?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The number of rules in the plant firewall" },
+        { "id": "b", "text": "The share of critical findings closed within the agreed time" },
+        { "id": "c", "text": "The count of programmable controllers in the plant" },
+        { "id": "d", "text": "The trend of repeat findings across successive audits" },
+        { "id": "e", "text": "The age of the oldest network switch still in service" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "Closure time and repeat findings show whether the program resolves risk and whether fixes last. A rule count, a controller count and the age of a switch describe what the plant contains, not how well the program performs.",
+    "acronyms": ["PLC"],
+    "searchTerm": "program measures closure repeat findings",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "stem": "Which TWO stakeholders must take part in an OT security program review?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The manager of plant operations" },
+        { "id": "b", "text": "A vendor sales representative" },
+        { "id": "c", "text": "The owner of each critical system" },
+        { "id": "d", "text": "A customer who buys the plant's product" },
+        { "id": "e", "text": "A visitor from another site" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "The program changes how the plant runs, so operations and the owners of the critical systems must take part. A sales representative, a customer and a visitor have no role in accepting the plant's risk.",
+    "acronyms": ["OT"],
+    "searchTerm": "program review stakeholders operations owners",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.2"],
+    "difficulty": 3,
+    "stem": "Which TWO signs show that an OT security program is maturing?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Every accepted risk has an owner and a review date" },
+        { "id": "b", "text": "Results from its measures set the next road map items" },
+        { "id": "c", "text": "Its policy is used unchanged from another company" },
+        { "id": "d", "text": "Every control is built in house, with no vendor help" },
+        { "id": "e", "text": "The risk register is closed to new entries" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "A maturing program knows who owns each accepted risk, reviews it, and uses its own measures to plan the next work. Copying another company's policy, refusing all vendor help and closing the register to new risk all work against improvement.",
+    "acronyms": ["OT"],
+    "searchTerm": "maturity signs owners measures",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of building an OT security program road map in the order they should run.",
+    "payload": {
+      "steps": [
+        { "id": "s1", "text": "Assess current practice against a framework" },
+        { "id": "s2", "text": "Review progress with stakeholders each quarter" },
+        { "id": "s3", "text": "Agree the scope and list the critical systems" },
+        { "id": "s4", "text": "Assign owners, dates and budget to each item" },
+        { "id": "s5", "text": "Set the target maturity and risk appetite" },
+        { "id": "s6", "text": "List the gaps and order them by risk" }
+      ]
+    },
+    "answer": { "order": ["s3", "s1", "s5", "s6", "s4", "s2"] },
+    "explanation": "Scope and critical systems come first, then the assessment shows current practice. The target and appetite set the aim, the gaps are ordered by risk, and owners, dates and budget turn them into a plan. The quarterly review keeps the plan current.",
+    "partExplanations": {
+      "0": "Scope and critical systems decide what the road map covers.",
+      "1": "The assessment shows where practice stands today.",
+      "2": "The target maturity and appetite set the aim for the plan.",
+      "3": "Gaps are ordered by risk before work is scheduled.",
+      "4": "Owners, dates and budget make each item a real commitment.",
+      "5": "The quarterly review checks progress and updates the plan."
+    },
+    "acronyms": ["OT"],
+    "searchTerm": "program road map order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each statement to the document it belongs in.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "States management's security intent for the plant" },
+        { "id": "p2", "text": "Sets the measurable time allowed to install a critical patch" },
+        { "id": "p3", "text": "Gives the exact steps to restore a historian" },
+        { "id": "p4", "text": "Sets the response time a support vendor must meet" },
+        { "id": "p5", "text": "Names the deliverables and dates for one controller upgrade" },
+        { "id": "p6", "text": "Records a general intent to share alerts with a peer utility" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "Policy" },
+        { "id": "c2", "text": "Standard" },
+        { "id": "c3", "text": "Standard operating procedure" },
+        { "id": "c4", "text": "Service-level agreement" },
+        { "id": "c5", "text": "Statement of work" },
+        { "id": "c6", "text": "Memorandum of understanding" }
+      ]
+    },
+    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5", "p6": "c6" } },
+    "explanation": "The policy states intent, the standard sets a measurable requirement, and the procedure gives the exact steps. A service-level agreement sets response times, a statement of work names deliverables and dates, and a memorandum of understanding records intent to cooperate.",
+    "partExplanations": {
+      "p1": "Intent and the high-level rules belong in the policy.",
+      "p2": "A measurable patch window is a standard.",
+      "p3": "Exact restoration steps are a standard operating procedure.",
+      "p4": "A vendor response time is a service-level agreement.",
+      "p5": "Deliverables and dates for one job belong in a statement of work.",
+      "p6": "A general intent to share alerts is a memorandum of understanding."
+    },
+    "acronyms": ["SOP", "SLA", "SOW", "MOU"],
+    "searchTerm": "document type match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each statement into the kind of document it belongs to.",
+    "payload": {
+      "buckets": [
+        { "id": "b1", "text": "Policy" },
+        { "id": "b2", "text": "Standard" },
+        { "id": "b3", "text": "Process" },
+        { "id": "b4", "text": "Standard operating procedure" }
+      ],
+      "items": [
+        { "id": "i1", "text": "Only approved removable media may enter the control network" },
+        { "id": "i2", "text": "A critical patch must be tested within 30 days of release" },
+        { "id": "i3", "text": "The steps to add a user to the historian" },
+        { "id": "i4", "text": "The sequence from risk identification to treatment approval" },
+        { "id": "i5", "text": "All vendor remote access must pass through the jump box" },
+        { "id": "i6", "text": "The exact commands to back up a controller program" }
+      ]
+    },
+    "answer": { "placements": { "i1": "b1", "i2": "b2", "i3": "b4", "i4": "b3", "i5": "b1", "i6": "b4" } },
+    "explanation": "A policy states the rule, a standard sets a measurable requirement, a process describes the flow between roles, and a procedure gives the exact steps. Media and remote access rules set intent; the patch window is measurable; the risk flow is a process; the user steps and backup commands are procedures.",
+    "partExplanations": {
+      "i1": "A rule about what may enter the network is policy.",
+      "i2": "A 30-day test window is a measurable standard.",
+      "i3": "Exact user-creation steps are a procedure.",
+      "i4": "The flow from risk to approval is a process.",
+      "i5": "A rule that all remote access uses the jump box is policy.",
+      "i6": "Exact backup commands are a procedure."
+    },
+    "acronyms": ["SOP"],
+    "searchTerm": "document type sort policy standard process",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-2-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["2.2"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Set the RACI role for each person in these program activities.",
+    "payload": {
+      "fields": [
+        {
+          "id": "approve",
+          "label": "The plant manager accepts the residual risk for a critical system",
+          "options": [
+            { "id": "r", "text": "Responsible (does the work)" },
+            { "id": "a", "text": "Accountable (owns the outcome)" },
+            { "id": "c", "text": "Consulted (asked before the decision)" },
+            { "id": "i", "text": "Informed (told after the decision)" }
+          ]
+        },
+        {
+          "id": "report",
+          "label": "The security analyst builds the monthly program metrics report",
+          "options": [
+            { "id": "r", "text": "Responsible (does the work)" },
+            { "id": "a", "text": "Accountable (owns the outcome)" },
+            { "id": "c", "text": "Consulted (asked before the decision)" },
+            { "id": "i", "text": "Informed (told after the decision)" }
+          ]
+        },
+        {
+          "id": "legal",
+          "label": "Legal reviews the master service agreement before signature",
+          "options": [
+            { "id": "r", "text": "Responsible (does the work)" },
+            { "id": "a", "text": "Accountable (owns the outcome)" },
+            { "id": "c", "text": "Consulted (asked before the decision)" },
+            { "id": "i", "text": "Informed (told after the decision)" }
+          ]
+        },
+        {
+          "id": "ops",
+          "label": "Operators are told when the patch standard changes",
+          "options": [
+            { "id": "r", "text": "Responsible (does the work)" },
+            { "id": "a", "text": "Accountable (owns the outcome)" },
+            { "id": "c", "text": "Consulted (asked before the decision)" },
+            { "id": "i", "text": "Informed (told after the decision)" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "approve": "a", "report": "r", "legal": "c", "ops": "i" } },
+    "explanation": "The person who accepts the risk owns the outcome, so the plant manager is accountable. The analyst does the reporting work, legal gives input before signature, and operators are told after the decision.",
+    "partExplanations": {
+      "approve": "Accepting residual risk is an accountable decision.",
+      "report": "Building the report is the responsible work.",
+      "legal": "A review before signature is consulted input.",
+      "ops": "A notice after the change informs operators."
+    },
+    "acronyms": ["RACI"],
+    "searchTerm": "RACI role assignment program",
+    "status": "approved"
+  }
+]

@@ -1,1 +1,1282 @@
-[]
+[
+  {
+    "id": "so1-3-3-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 1,
+    "stem": "A plant laptop still runs a client with a flaw that the vendor fixed a year ago. An attacker uses the public exploit against that client. Which vector is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A misconfigured firewall rule"
+        },
+        {
+          "id": "b",
+          "text": "Exploitation of an unpatched vulnerability"
+        },
+        {
+          "id": "c",
+          "text": "An on-path attack on the plant network"
+        },
+        {
+          "id": "d",
+          "text": "Removable media brought in by a visitor"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The flaw was fixed by the vendor but never applied, so the attacker used a known weakness in software that is still running, which is vulnerability exploitation. A firewall rule, an on-path position and a removable drive are different vectors and none of them depends on an old client version.",
+    "acronyms": [],
+    "searchTerm": "unpatched client public exploit",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 1,
+    "stem": "Three support engineers at a vendor use one shared login to reach a customer plant. Which risk does this create?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The plant loses the safety instrumented system that guards the line"
+        },
+        {
+          "id": "b",
+          "text": "The vendor cannot bill for the support hours"
+        },
+        {
+          "id": "c",
+          "text": "The plant network gains a faster remote link"
+        },
+        {
+          "id": "d",
+          "text": "Third-party remote access that cannot be tied to one person"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A shared vendor login is a remote access vector held by several people, so an action in the plant cannot be traced to one engineer. A safety system, billing and link speed are not changed by how many people know one password.",
+    "acronyms": [],
+    "searchTerm": "shared vendor login remote access",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 1,
+    "stem": "A worker finds a Universal Serial Bus (USB) drive labeled with the plant name in the control room and plugs it into an engineering workstation. Which vector is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Removable media"
+        },
+        {
+          "id": "b",
+          "text": "A rogue wireless access point"
+        },
+        {
+          "id": "c",
+          "text": "A supply chain firmware change"
+        },
+        {
+          "id": "d",
+          "text": "An on-path attack on the control link"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The drive is carried into the plant by hand and read by the workstation, which is the removable media vector. A rogue access point, a firmware change and an on-path position all require different paths and none of them needs a found drive.",
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "found USB drive control room",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A caller says he is from the controller vendor and asks an operator to read out the six-digit code that just arrived on her phone. Which vector is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A phishing email with an invoice attached"
+        },
+        {
+          "id": "b",
+          "text": "A QR code on a vendor poster"
+        },
+        {
+          "id": "c",
+          "text": "A voice call that impersonates a vendor"
+        },
+        {
+          "id": "d",
+          "text": "A rogue base station near the plant"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A live call in which someone claims a trusted role and asks for a one-time code is vishing, the voice form of social engineering. An email, a printed code and a radio device each reach the operator in a different way and none of them is a phone call. A printed quick response (QR) code is one more path that needs a scan.",
+    "acronyms": [
+      "QR"
+    ],
+    "searchTerm": "vishing vendor one-time code",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A billing clerk receives an email that says a supplier invoice is overdue and opens the attached document. Which vector is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A misconfiguration on the mail server"
+        },
+        {
+          "id": "b",
+          "text": "A phishing message with an attachment"
+        },
+        {
+          "id": "c",
+          "text": "An on-path attack on the office network"
+        },
+        {
+          "id": "d",
+          "text": "A firmware change in a controller"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The message uses a familiar overdue-invoice story to make the clerk open a file, which is phishing with an attachment. A mail setting, a network position and controller firmware are separate vectors and none of them explains the lure itself.",
+    "acronyms": [],
+    "searchTerm": "phishing overdue invoice attachment",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "An engineer's phone loses service for an hour. Then the carrier reports a password reset, and the sign-in codes for her plant account stop arriving. Which vector does this describe?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A rogue base station on the plant roof"
+        },
+        {
+          "id": "b",
+          "text": "A QR code that opened a fake portal"
+        },
+        {
+          "id": "c",
+          "text": "A phishing email that stole a password from the engineer"
+        },
+        {
+          "id": "d",
+          "text": "A subscriber identity module (SIM) swap"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The number was moved to another SIM, so the phone loses service and the codes go to the attacker, which is a SIM swap. A rogue base station captures traffic but does not move the number, and a QR code or a phish would not stop the phone's normal service. A printed quick response (QR) code is one more path that needs a scan.",
+    "acronyms": [
+      "QR",
+      "SIM"
+    ],
+    "searchTerm": "SIM swap lost service codes",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "A device in the staff car park pretends to be the plant's cell tower and logs the equipment phones that attach to it. Which vector is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A rogue base station"
+        },
+        {
+          "id": "b",
+          "text": "A SIM swap at the carrier"
+        },
+        {
+          "id": "c",
+          "text": "A malicious charging cable"
+        },
+        {
+          "id": "d",
+          "text": "A QR code on a fuel pump"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A fake tower that phones attach to is a rogue base station, and it can collect identifiers and traffic from nearby devices. A SIM swap moves one number at the carrier, a charging cable acts by contact, and a QR code needs a scan.",
+    "acronyms": [
+      "SIM",
+      "QR"
+    ],
+    "searchTerm": "rogue base station fake tower",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A quick response (QR) code sticker is placed over the parts-ordering poster in the plant store. Staff who scan it reach a page that asks for their work sign-in. Which vector is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A voice call to the store phone"
+        },
+        {
+          "id": "b",
+          "text": "An email sent to the store inbox"
+        },
+        {
+          "id": "c",
+          "text": "A tampered QR code on printed material"
+        },
+        {
+          "id": "d",
+          "text": "A rogue wireless access point"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The sticker is a changed QR code on material staff already trust, which sends the phone to a page the attacker controls. A call, an email and a wireless access point each reach staff by another path and none of them is a printed code.",
+    "acronyms": [
+      "QR"
+    ],
+    "searchTerm": "QR code sticker fake portal",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A group supported by a national government stays in a water utility for eight months and copies the design of a treatment process. Which actor fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An unintentional insider"
+        },
+        {
+          "id": "b",
+          "text": "A nation-state advanced persistent threat (APT)"
+        },
+        {
+          "id": "c",
+          "text": "A hacktivist collective that posts a public demand online"
+        },
+        {
+          "id": "d",
+          "text": "A criminal crew that sells stolen cards"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Long dwell time, government backing and theft of a process design fit a nation-state advanced persistent threat. An accidental insider, a protest group and a card-selling crew would each show a different motive, target and time in the network.",
+    "acronyms": [
+      "APT"
+    ],
+    "searchTerm": "nation state APT design theft",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A crew encrypts a plant historian and the file server, then posts a payment page with a countdown. Which actor and motive fit best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A hacktivist with a political demand"
+        },
+        {
+          "id": "b",
+          "text": "A nation-state stealing process data for its own industry"
+        },
+        {
+          "id": "c",
+          "text": "An insider who made a mistake"
+        },
+        {
+          "id": "d",
+          "text": "A cybercriminal group seeking extortion"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Encryption followed by a payment page and a countdown is extortion by a criminal group. A hacktivist usually states a cause, a nation-state copies data rather than selling its return, and a mistake does not produce a payment demand.",
+    "acronyms": [],
+    "searchTerm": "ransomware extortion plant historian",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 1,
+    "stem": "A line operator disables a safety interlock so the line keeps running through the end of the shift. Which actor type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An intentional insider"
+        },
+        {
+          "id": "b",
+          "text": "An accidental insider"
+        },
+        {
+          "id": "c",
+          "text": "A nation-state actor"
+        },
+        {
+          "id": "d",
+          "text": "A hacktivist"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The operator knows the interlock protects people and turns it off on purpose to meet a production goal, so the act is intentional. An accidental insider would not know the effect, and a state group or a protest group is not in this story.",
+    "acronyms": [],
+    "searchTerm": "operator disables safety interlock",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "During a rushed repair, a technician plugs an engineering laptop into a switch port that reaches the plant floor. The laptop then answers requests for a human-machine interface (HMI) address. Which vector does this show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A supply chain firmware change"
+        },
+        {
+          "id": "b",
+          "text": "A phishing message to the technician"
+        },
+        {
+          "id": "c",
+          "text": "A misconfiguration on the network"
+        },
+        {
+          "id": "d",
+          "text": "A rogue base station near the plant"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A port that lets a repair laptop reach the plant and take a plant address is a network misconfiguration, often an access or address plan error. Firmware, phishing and radio devices each act by another path and none of them follows from a wrong switch port.",
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "wrong switch port exposes HMI",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "An attacker who controls an office file server uses it to reach an engineering workstation, then the plant network. Which vector does this path describe?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A removable media transfer"
+        },
+        {
+          "id": "b",
+          "text": "A pivot from office systems to operational technology (OT)"
+        },
+        {
+          "id": "c",
+          "text": "A voice call to the control room"
+        },
+        {
+          "id": "d",
+          "text": "A voice call to the control room from someone claiming to be a vendor"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The attacker starts in the office network and moves through a shared host into the control network, which is the information technology to operational technology pivot. Media, a phone call and a printed code are different entries and none of them uses an office server as a bridge. A printed quick response (QR) code is one more path that needs a scan.",
+    "acronyms": [
+      "OT",
+      "QR"
+    ],
+    "searchTerm": "IT to OT pivot file server",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "An attacker on the plant network answers address resolution requests so that traffic for the gateway passes through the attacker's host first. Which vector is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An on-path attack"
+        },
+        {
+          "id": "b",
+          "text": "An unauthorized device"
+        },
+        {
+          "id": "c",
+          "text": "A firmware supply chain change"
+        },
+        {
+          "id": "d",
+          "text": "A phishing message"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Answering address resolution requests for another host puts the attacker between two devices, which is an on-path attack. An unauthorized device merely joins the network, a firmware change alters a product, and phishing needs a message, so none of them explains the changed path.",
+    "acronyms": [],
+    "searchTerm": "ARP spoofing on-path plant",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A wireless access point with the plant network name appears on the plant floor, but no one in the plant team installed it. Which vector is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A subscriber identity module (SIM) swap at the carrier"
+        },
+        {
+          "id": "b",
+          "text": "A phishing message to staff"
+        },
+        {
+          "id": "c",
+          "text": "A removable media drop"
+        },
+        {
+          "id": "d",
+          "text": "An unauthorized device on the network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A device on the plant floor that no one authorized or recorded is an unauthorized device, and it can offer a path into the control network. A SIM swap, a message and a dropped drive each work through another route and none of them is a wireless access point.",
+    "acronyms": [
+      "SIM"
+    ],
+    "searchTerm": "rogue access point plant network name",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "After taking over an HMI, an attacker uses its saved administrator session to open shares on the historian. Which vector is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A phishing email to the operator"
+        },
+        {
+          "id": "b",
+          "text": "A tampered QR code"
+        },
+        {
+          "id": "c",
+          "text": "Lateral movement with reused credentials"
+        },
+        {
+          "id": "d",
+          "text": "A rogue base station"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The attacker moves from one plant host to another with a session that was already trusted, which is lateral movement. Email, a printed code and a radio device are ways in, and none of them is the step from the HMI to the historian.",
+    "acronyms": [
+      "HMI",
+      "QR"
+    ],
+    "searchTerm": "lateral movement HMI historian",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A new programmable logic controller (PLC) arrives with a hidden maintenance account in its firmware. The vendor build process added it. Which vector is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A misconfigured firewall rule"
+        },
+        {
+          "id": "b",
+          "text": "A supply chain firmware change"
+        },
+        {
+          "id": "c",
+          "text": "An on-path attack on the plant link"
+        },
+        {
+          "id": "d",
+          "text": "An insider mistake at the plant"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The account came inside the product the vendor shipped, so the change reaches the plant through the supply chain. A firewall rule, a network position and a plant mistake are all local, and none of them puts a hidden account into new firmware.",
+    "acronyms": [
+      "PLC"
+    ],
+    "searchTerm": "PLC firmware hidden account supply chain",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A contractor's account still works three weeks after the contract ended, and someone signs in with it from outside the plant. Which vector is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compromised account credentials"
+        },
+        {
+          "id": "b",
+          "text": "A rogue wireless access point"
+        },
+        {
+          "id": "c",
+          "text": "A QR code on a poster"
+        },
+        {
+          "id": "d",
+          "text": "A supply chain firmware change"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The account should have been closed, so its working credentials let someone in, which is account compromise. A rogue access point, a printed code and a firmware change each need another path and none of them depends on an old login still being valid.",
+    "acronyms": [
+      "QR"
+    ],
+    "searchTerm": "terminated contractor active account",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are remote access vectors into a plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A vendor support link into a line controller"
+        },
+        {
+          "id": "b",
+          "text": "A staff virtual private network (VPN) account"
+        },
+        {
+          "id": "c",
+          "text": "A USB drive left in a meeting room"
+        },
+        {
+          "id": "d",
+          "text": "A QR code on the canteen wall"
+        },
+        {
+          "id": "e",
+          "text": "A phishing email to the finance team"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A vendor support link and a staff VPN account both give a person a session from outside the plant, which is remote access. A drive, a printed code and an email reach an asset or a person by other paths and do not by themselves open a remote session.",
+    "acronyms": [
+      "VPN",
+      "USB",
+      "QR"
+    ],
+    "searchTerm": "remote access vectors plant",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO actions most clearly show an intentional insider rather than an accident?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An engineer copies process files to a personal drive before leaving"
+        },
+        {
+          "id": "b",
+          "text": "A supervisor turns off audit logging for the night shift"
+        },
+        {
+          "id": "c",
+          "text": "A technician types a set point one decimal place wrong"
+        },
+        {
+          "id": "d",
+          "text": "A fitter plugs a network cable into the wrong port"
+        },
+        {
+          "id": "e",
+          "text": "A planner forgets a badge in another building"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Copying files out before leaving and turning off logging both serve a hidden purpose, which fits an intentional insider. A wrong set point, a wrong port and a forgotten badge are common mistakes with no gain for the person, so they fit an accidental insider.",
+    "acronyms": [],
+    "searchTerm": "intentional insider hidden purpose",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are cell-based vectors?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Moving a phone number to a new subscriber identity module (SIM)"
+        },
+        {
+          "id": "b",
+          "text": "A fake tower that nearby phones attach to"
+        },
+        {
+          "id": "c",
+          "text": "A QR code that opens a fake portal"
+        },
+        {
+          "id": "d",
+          "text": "A USB drive with a firmware file"
+        },
+        {
+          "id": "e",
+          "text": "A call that asks for a one-time code"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A moved SIM and a fake tower both act on the cellular link a phone or a modem uses, so they are cell-based vectors. A printed code, a drive and a voice call use other paths, and the call in option e is vishing rather than a cellular attack.",
+    "acronyms": [
+      "SIM",
+      "QR",
+      "USB"
+    ],
+    "searchTerm": "cell based vectors SIM rogue tower",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "An operator says plant traffic sometimes reaches the wrong host. Which TWO findings point to an on-path attack?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The gateway address resolves to a different hardware address twice in one day"
+        },
+        {
+          "id": "b",
+          "text": "Two different addresses answer to the same hardware address"
+        },
+        {
+          "id": "c",
+          "text": "The historian disk is nearly full"
+        },
+        {
+          "id": "d",
+          "text": "A floor printer is offline"
+        },
+        {
+          "id": "e",
+          "text": "The plant clock drifts by three seconds a day"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A gateway that changes hardware address, and two addresses that claim one hardware address, both mean someone answers for another host, which is an on-path attack. Disk space, a printer and clock drift are separate faults and none of them changes who answers for an address.",
+    "acronyms": [],
+    "searchTerm": "on-path duplicate hardware address",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each plant weakness to the control that best reduces it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "A contractor plugs a found drive into an engineering workstation"
+        },
+        {
+          "id": "p2",
+          "text": "A vendor needs a remote session with a line controller"
+        },
+        {
+          "id": "p3",
+          "text": "An office laptop can reach the plant network directly"
+        },
+        {
+          "id": "p4",
+          "text": "A new controller still has the password it shipped with"
+        },
+        {
+          "id": "p5",
+          "text": "An unknown wireless adapter appears on the plant floor"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Scan media at a kiosk before any plant use"
+        },
+        {
+          "id": "c2",
+          "text": "Jump host with multifactor authentication for each session"
+        },
+        {
+          "id": "c3",
+          "text": "Industrial demilitarized zone between office and plant"
+        },
+        {
+          "id": "c4",
+          "text": "Change the credentials before the device is connected"
+        },
+        {
+          "id": "c5",
+          "text": "Wireless monitoring with a device allow list"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5"
+      }
+    },
+    "explanation": "Each control closes the path in its prompt: a scan kiosk stops a found drive, a jump host with a second factor limits a vendor session, an industrial demilitarized zone keeps office traffic out of the plant, new credentials remove a shipped password, and monitoring with an allow list finds an unknown radio device.",
+    "partExplanations": {
+      "p1": "Media checked at a kiosk never reaches the workstation unchecked.",
+      "p2": "A jump host with a second factor gives the vendor one controlled path.",
+      "p3": "A demilitarized zone stands between the office network and the control network.",
+      "p4": "A password changed before connection removes the shipped login.",
+      "p5": "Monitoring plus an allow list exposes a wireless device no one approved."
+    },
+    "acronyms": [],
+    "searchTerm": "OT vector controls match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "Sort each event into the actor type it fits best.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Unintentional insider"
+        },
+        {
+          "id": "b2",
+          "text": "Intentional insider"
+        },
+        {
+          "id": "b3",
+          "text": "Hacktivist"
+        },
+        {
+          "id": "b4",
+          "text": "Cybercriminal"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "An engineer pastes plant drawings into a public chatbot to save time"
+        },
+        {
+          "id": "i2",
+          "text": "A supervisor keeps a copy of the safety override code after leaving the role"
+        },
+        {
+          "id": "i3",
+          "text": "A group defaces the utility website to protest a pipeline"
+        },
+        {
+          "id": "i4",
+          "text": "A crew encrypts the historian and posts a payment page"
+        },
+        {
+          "id": "i5",
+          "text": "A technician plugs a cable into the wrong switch during a rushed repair"
+        },
+        {
+          "id": "i6",
+          "text": "A staff member sells shift schedules to an outside broker"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b3",
+        "i4": "b4",
+        "i5": "b1",
+        "i6": "b2"
+      }
+    },
+    "explanation": "The chatbot paste and the wrong cable are mistakes by people with no harmful aim. The kept override code and the sold schedules both serve the person's own interest, so they are intentional insider acts. The defacement states a cause, and the encrypted historian with a payment page is extortion for money.",
+    "partExplanations": {
+      "i1": "A public tool used to save time is a mistake, not a plan.",
+      "i2": "Keeping a privileged code after the role ends serves a hidden purpose.",
+      "i3": "A public protest against a pipeline is a hacktivist act.",
+      "i4": "Encryption with a payment demand is criminal extortion.",
+      "i5": "A cable in the wrong port is a common repair mistake.",
+      "i6": "Selling schedules for money is an intentional insider act."
+    },
+    "acronyms": [],
+    "searchTerm": "OT threat actor types sort",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "Put the steps of a path from an office network into a plant in the order they run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Move from the office server to an engineering workstation"
+        },
+        {
+          "id": "s1",
+          "text": "Send a phishing message to an office user"
+        },
+        {
+          "id": "s6",
+          "text": "Write persistence into the programmable logic controller (PLC) logic"
+        },
+        {
+          "id": "s3",
+          "text": "Sign in to the plant remote access service from outside"
+        },
+        {
+          "id": "s2",
+          "text": "Capture the user's virtual private network (VPN) credentials"
+        },
+        {
+          "id": "s5",
+          "text": "Reach the control network through the workstation"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The path starts with a message, takes the user's credentials, uses them for a remote sign-in, then moves through a workstation into the control network, and only then writes persistence into the controller. Each step needs the one before it.",
+    "partExplanations": {
+      "0": "The phishing message is the way in.",
+      "1": "The captured credentials are what the remote sign-in uses.",
+      "2": "The remote session puts the attacker inside the plant network.",
+      "3": "The office server leads to an engineering workstation.",
+      "4": "The workstation is the bridge into the control network.",
+      "5": "Persistence in the controller comes last, once the path is held."
+    },
+    "acronyms": [
+      "PLC",
+      "VPN"
+    ],
+    "searchTerm": "IT to OT pivot order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-3-hotspot-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "An engineer reports that her plant account was used by someone else. Select every event in the phone record that points to a subscriber identity module (SIM) swap.",
+    "payload": {
+      "width": 600,
+      "height": 240,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 270,
+          "h": 50,
+          "text": "14:02 Service drops to no signal"
+        },
+        {
+          "id": "n2",
+          "x": 310,
+          "y": 10,
+          "w": 270,
+          "h": 50,
+          "text": "14:05 Normal call to the site office"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 80,
+          "w": 270,
+          "h": 50,
+          "text": "14:06 Carrier password reset from a new browser"
+        },
+        {
+          "id": "n4",
+          "x": 310,
+          "y": 80,
+          "w": 270,
+          "h": 50,
+          "text": "14:09 Sign-in codes stop arriving"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 150,
+          "w": 270,
+          "h": 50,
+          "text": "14:12 Account signs in from another city"
+        }
+      ],
+      "spots": [
+        {
+          "id": "s1",
+          "x": 10,
+          "y": 10,
+          "w": 270,
+          "h": 50,
+          "name": "14:02 Service drops to no signal"
+        },
+        {
+          "id": "s2",
+          "x": 310,
+          "y": 10,
+          "w": 270,
+          "h": 50,
+          "name": "14:05 Normal call to the site office"
+        },
+        {
+          "id": "s3",
+          "x": 10,
+          "y": 80,
+          "w": 270,
+          "h": 50,
+          "name": "14:06 Carrier password reset from a new browser"
+        },
+        {
+          "id": "s4",
+          "x": 310,
+          "y": 80,
+          "w": 270,
+          "h": 50,
+          "name": "14:09 Sign-in codes stop arriving"
+        },
+        {
+          "id": "s5",
+          "x": 10,
+          "y": 150,
+          "w": 270,
+          "h": 50,
+          "name": "14:12 Account signs in from another city"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "A sudden loss of service, a carrier password reset from a browser no one here used, codes that stop arriving and a sign-in from another city all fit a number moved to another SIM. A normal call at 14:05 shows the line still worked for calls at that moment and does not fit the pattern.",
+    "partExplanations": {
+      "s1": "A phone that loses service without moving is what a swapped line looks like.",
+      "s2": "A completed call is ordinary and points away from a swap.",
+      "s3": "A carrier reset from an unknown browser is how the attacker takes the account.",
+      "s4": "One-time codes go to the new SIM, so the real owner stops receiving them.",
+      "s5": "A sign-in from another city follows the account takeover."
+    },
+    "acronyms": [
+      "SIM"
+    ],
+    "searchTerm": "SIM swap phone record indicators",
+    "status": "approved"
+  }
+]

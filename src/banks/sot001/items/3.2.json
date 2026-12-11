@@ -1,1 +1,1327 @@
-[]
+[
+  {
+    "id": "so1-3-2-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "Stuxnet damaged centrifuges at a uranium plant while the operator displays showed normal readings. What did this event teach defenders about controller security?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A tampered plant can be spotted by watching the operator display"
+        },
+        {
+          "id": "b",
+          "text": "Controller logic can be changed to cause damage while the display looks normal"
+        },
+        {
+          "id": "c",
+          "text": "Rotating equipment cannot be damaged by software alone"
+        },
+        {
+          "id": "d",
+          "text": "Only plants with an internet connection are at risk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Stuxnet changed the controller program and fed the displays a normal picture, so the damage ran unseen. Watching the display did not help, and software alone did cause physical damage. The plant had no internet path, so that was not the limit either.",
+    "acronyms": [],
+    "searchTerm": "Stuxnet controller logic display",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "An engineer suspects that a controller program was altered during a vendor visit, although the human-machine interface (HMI) shows every value in range. What should the engineer check first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The controller program against the approved copy"
+        },
+        {
+          "id": "b",
+          "text": "The trend history on the operator display, which still looked normal"
+        },
+        {
+          "id": "c",
+          "text": "Whether the alarm horn still sounds"
+        },
+        {
+          "id": "d",
+          "text": "The operator shift log for the visit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The display is fed by the controller, so a changed program can report false values. The approved copy of the logic shows whether anything changed. Trends, the horn and the shift log can all look normal while the logic is wrong.",
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "verify controller program approved copy",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "A plant network has no internet connection. Investigators find the malware on engineering workstations that were updated from a contractor laptop. Which route did the malware use?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A denial-of-service flood from the internet"
+        },
+        {
+          "id": "b",
+          "text": "A rogue wireless access point outside the fence"
+        },
+        {
+          "id": "c",
+          "text": "Removable media used during the update visit"
+        },
+        {
+          "id": "d",
+          "text": "A compromised cloud account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An isolated network still accepts files on drives and laptops that people carry in, and that was the path in. A flood, an outside wireless point and a cloud account all need a network path that this plant did not have.",
+    "acronyms": [],
+    "searchTerm": "air gap removable media route",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "At a petrochemical plant, Triton changed the logic of the safety instrumented system (SIS). Why did defenders treat this as a new level of risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It encrypted documents on office computers"
+        },
+        {
+          "id": "b",
+          "text": "It copied customer records to an outside server"
+        },
+        {
+          "id": "c",
+          "text": "It only changed the colors on the operator display"
+        },
+        {
+          "id": "d",
+          "text": "The safety system is the last barrier that brings the process to a safe state"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The safety system exists to shut the process down safely when control fails, so an attack on it can remove the last barrier. File encryption, data theft and display changes are different effects and do not explain the concern.",
+    "acronyms": [
+      "SIS"
+    ],
+    "searchTerm": "Triton safety instrumented system risk",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "After Triton, a refinery reviews how its safety instrumented system (SIS) is protected. Which step fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Connect the safety system to the business network so it can be patched from the office"
+        },
+        {
+          "id": "b",
+          "text": "Keep the safety system independent and alert on any logic change"
+        },
+        {
+          "id": "c",
+          "text": "Let operators disable the safety system during long production runs"
+        },
+        {
+          "id": "d",
+          "text": "Use one engineering workstation for both the safety system and the process controllers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Independence is what lets the safety system act when the control system is compromised, and a logic-change alert shows tampering. Joining it to the business network, disabling it for production or sharing a workstation all remove that separation.",
+    "acronyms": [
+      "SIS"
+    ],
+    "searchTerm": "protect SIS independence logic change",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "The 2015 attack on the Ukrainian grid, run with BlackEnergy 3, began on office computers. How did the attackers get in?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Through a spear-phishing document with a malicious macro"
+        },
+        {
+          "id": "b",
+          "text": "By guessing the password that protects the controller program"
+        },
+        {
+          "id": "c",
+          "text": "By cutting a fiber cable between substations"
+        },
+        {
+          "id": "d",
+          "text": "By sending industrial commands from the internet"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A document with a macro gave the attackers a foothold in the office network, and from there they reached the control systems. Controllers keep no password to guess, a cut cable is physical damage, and the commands came from inside, not from the internet.",
+    "acronyms": [],
+    "searchTerm": "BlackEnergy spear phishing office network",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "During the BlackEnergy attack, operators lost the human-machine interface (HMI) and could not see the state of the grid. What lesson does this give?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Modern control rooms do not need a display"
+        },
+        {
+          "id": "b",
+          "text": "A grid keeps running safely with no view of its state"
+        },
+        {
+          "id": "c",
+          "text": "Losing visibility can be as serious as losing control"
+        },
+        {
+          "id": "d",
+          "text": "Backups remove the need for a working display"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Without a view, operators cannot tell what the plant is doing or whether an action worked, so they lose safe control even if the equipment still runs. A display is essential, a grid without a view is not safe, and a backup does not replace live status.",
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "loss of visibility OT incident",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "Industroyer sent valid control commands straight to grid equipment. Why could it do that?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The utility had shared its administrator password"
+        },
+        {
+          "id": "b",
+          "text": "The equipment was reachable from the internet through a firewall rule"
+        },
+        {
+          "id": "c",
+          "text": "The attackers held a vendor signing certificate"
+        },
+        {
+          "id": "d",
+          "text": "The grid protocols carry commands with no authentication"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Many grid protocols were built for reliability, not for proving who sent a command, so a host that speaks the protocol is obeyed. A shared password, an internet path and a certificate are not needed for that.",
+    "acronyms": [],
+    "searchTerm": "Industroyer protocol no authentication",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "Which control best reduces an Industroyer-style attack that speaks the grid protocol directly?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer password on the operator display, changed every ninety days"
+        },
+        {
+          "id": "b",
+          "text": "Monitoring the control protocol and limiting which hosts may send it"
+        },
+        {
+          "id": "c",
+          "text": "A firewall that blocks every email attachment"
+        },
+        {
+          "id": "d",
+          "text": "A daily antivirus scan of office laptops"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The attack is valid protocol traffic, so the defense is to see it and to allow only the hosts that should speak it. A display password, an attachment filter and an office scan do not watch the control protocol at all.",
+    "acronyms": [],
+    "searchTerm": "monitor control protocol allowed hosts",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "FrostyGoop sent Modbus commands to heating controllers in Ukrainian cities. From where did the commands come?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A business network host that could reach the controllers"
+        },
+        {
+          "id": "b",
+          "text": "A satellite uplink owned by the attacker"
+        },
+        {
+          "id": "c",
+          "text": "A maintenance laptop inside the control room"
+        },
+        {
+          "id": "d",
+          "text": "A public cloud service"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The commands came from a compromised host on the business side that had a route to the control network, which is why the boundary between the two mattered. No satellite, in-room laptop or cloud service carried them.",
+    "acronyms": [],
+    "searchTerm": "FrostyGoop Modbus business network",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "Which change most reduces the chance that a FrostyGoop-style Modbus write disrupts a district heating plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the colors on the operator display so an unusual write stands out"
+        },
+        {
+          "id": "b",
+          "text": "Add more printers to the plant office"
+        },
+        {
+          "id": "c",
+          "text": "Segment the control network and alert on writes from unexpected hosts"
+        },
+        {
+          "id": "d",
+          "text": "Lengthen the operator password to twelve characters"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The attack needs a path to the controllers and a host that writes to them, so segmentation removes the path and an alert catches the writes. Display colors, printers and a longer operator password do not touch either one.",
+    "acronyms": [],
+    "searchTerm": "Modbus write detection segmentation",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "Colonial Pipeline shut down its pipeline after attackers hit its billing system. Why did an attack on billing stop the pipeline?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The pipeline protocol was encrypted"
+        },
+        {
+          "id": "b",
+          "text": "The attackers opened valves directly"
+        },
+        {
+          "id": "c",
+          "text": "The controllers were destroyed"
+        },
+        {
+          "id": "d",
+          "text": "Operations depended on business systems that were no longer trustworthy"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The company could not trust the systems it uses to track and bill deliveries, so it stopped the flow as a precaution. No valve was opened, no controller was destroyed and protocol encryption played no part.",
+    "acronyms": [],
+    "searchTerm": "Colonial Pipeline billing dependency",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "The SolarWinds attackers hid in a signed vendor update for a management tool. Which step best limits that risk in an OT support network?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Block every vendor update for good"
+        },
+        {
+          "id": "b",
+          "text": "Restrict what the management tool may reach and watch how it behaves"
+        },
+        {
+          "id": "c",
+          "text": "Remove logging so the tool runs faster"
+        },
+        {
+          "id": "d",
+          "text": "Give the tool administrator rights on every controller so it can fix any fault"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A signed update can still be malicious, so the tool should reach only what it needs and its behavior should be visible. Blocking all updates leaves known flaws open, logging helps rather than hurts, and more rights increase the damage.",
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "vendor update supply chain least privilege",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "NotPetya wiped Maersk systems around the world. Which asset let the company recover?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A tested offline backup"
+        },
+        {
+          "id": "b",
+          "text": "The antivirus quarantine folder"
+        },
+        {
+          "id": "c",
+          "text": "A copy kept on the same domain controller"
+        },
+        {
+          "id": "d",
+          "text": "The attacker decryption key"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The recovery came from a copy that the malware could not reach, and it had been tested. A quarantine folder is not a recovery set, a copy on a wiped server goes with it, and no key was given.",
+    "acronyms": [],
+    "searchTerm": "wiper offline backup recovery",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "AcidRain disabled satellite modems used by remote sites. Which resilience step fits that lesson?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep an alternate communication path for remote sites"
+        },
+        {
+          "id": "b",
+          "text": "Remove all remote monitoring"
+        },
+        {
+          "id": "c",
+          "text": "Use the same modem model at every site"
+        },
+        {
+          "id": "d",
+          "text": "Store passwords on the modem itself"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A second path keeps a remote site reachable when its satellite link fails, which is the resilience the event calls for. Removing monitoring loses visibility, one modem model widens a single fault, and storing secrets on the device adds risk.",
+    "acronyms": [],
+    "searchTerm": "satellite link alternate path resilience",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "The 2024 CrowdStrike event stopped many Windows hosts with a faulty sensor update. It was not an attack. What does it teach an OT site?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Endpoint agents are never needed on a plant network"
+        },
+        {
+          "id": "b",
+          "text": "Only attackers can cause an outage"
+        },
+        {
+          "id": "c",
+          "text": "Weather is the main cause of stopped hosts"
+        },
+        {
+          "id": "d",
+          "text": "One agent update can stop many hosts, so stage updates and keep recovery media"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A single faulty update reached many machines at once, which is an availability risk with no attacker involved. Agents still have a role, outages have many causes, and staged rollout plus recovery media limits the blast radius.",
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "faulty agent update availability",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "A shared airline check-in service from Collins Aerospace failed, and many airlines could not check in passengers. Which risk does this show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Each airline had its own unrelated failure on the same morning"
+        },
+        {
+          "id": "b",
+          "text": "A shared third-party service can stop many operators at once"
+        },
+        {
+          "id": "c",
+          "text": "Check-in systems are operational technology"
+        },
+        {
+          "id": "d",
+          "text": "Paper tickets are the main cause of delays"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "One supplier served many airlines, so its outage became their outage, which is concentrated third-party risk. The failure was shared rather than separate, check-in is a business service, and paper tickets are not the cause here.",
+    "acronyms": [],
+    "searchTerm": "shared third-party service outage risk",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which event is an example of direct impact on OT equipment?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "SolarWinds"
+        },
+        {
+          "id": "b",
+          "text": "Colonial Pipeline"
+        },
+        {
+          "id": "c",
+          "text": "Industroyer opening circuit breakers"
+        },
+        {
+          "id": "d",
+          "text": "The 2024 CrowdStrike update"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Industroyer sent commands that operated grid equipment, so the effect reached the process itself. SolarWinds and CrowdStrike hit business and host software, and Colonial was a business-system attack that stopped operations as a precaution.",
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "direct versus indirect OT impact",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO lessons come from the Triton attack on a safety instrumented system (SIS)?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the safety system independent and monitor its logic"
+        },
+        {
+          "id": "b",
+          "text": "Encrypt the operator display to stop the attack"
+        },
+        {
+          "id": "c",
+          "text": "Test that safety logic cannot be changed from the business network"
+        },
+        {
+          "id": "d",
+          "text": "Move the safety logic onto the process controller"
+        },
+        {
+          "id": "e",
+          "text": "Give operators the safety system administrator password"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The attack reached the safety logic, so defenders must keep the safety system apart and confirm that no business path can change it. Encrypting a display, merging the safety logic into the process controller and sharing an administrator password all weaken that separation.",
+    "acronyms": [
+      "SIS"
+    ],
+    "searchTerm": "Triton lessons safety independence",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO signs would suggest a FrostyGoop-style write to heating controllers?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Coil writes from a host that never sent them before"
+        },
+        {
+          "id": "b",
+          "text": "A set point changes with no work order behind it"
+        },
+        {
+          "id": "c",
+          "text": "A printer jams in the plant office"
+        },
+        {
+          "id": "d",
+          "text": "The clock on the operator display drifts by a minute"
+        },
+        {
+          "id": "e",
+          "text": "Antivirus definitions are one day old"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A write from an unexpected host and a set point that no one ordered both point to commands sent outside the normal process. A printer, a clock drift and old definitions say nothing about control writes.",
+    "acronyms": [],
+    "searchTerm": "Modbus write indicators setpoint change",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "A wiper like the one used against Maersk has destroyed the disks on the plant historian and engineering hosts. Which TWO recovery steps fit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Restore from an offline backup that has been tested"
+        },
+        {
+          "id": "b",
+          "text": "Rebuild the hosts instead of trusting a cleaned one"
+        },
+        {
+          "id": "c",
+          "text": "Rejoin the same encrypted domain controller"
+        },
+        {
+          "id": "d",
+          "text": "Reuse the install media that was in the plant"
+        },
+        {
+          "id": "e",
+          "text": "Wait for a decryption key from the attacker"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A wiper destroys data, so recovery needs a copy it could not reach, and a rebuilt host is safer than a cleaned one with unknown leftovers. The encrypted controller, the plant media and a promised key cannot be trusted.",
+    "acronyms": [],
+    "searchTerm": "wiper recovery rebuild backup",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO controls reduce the risk from a trusted vendor update like the one in SolarWinds or the faulty sensor update in 2024?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Stage the update on a small group before the rest"
+        },
+        {
+          "id": "b",
+          "text": "Give the management agent broad rights so it can fix anything"
+        },
+        {
+          "id": "c",
+          "text": "Restrict what the agent may reach and watch its traffic"
+        },
+        {
+          "id": "d",
+          "text": "Apply every update to all hosts in the same hour"
+        },
+        {
+          "id": "e",
+          "text": "Delete update logs so the rollout is faster"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A small first group shows a bad update before it reaches everything, and limited reach plus monitoring caps what a bad agent can do. Broad rights, a same-hour rollout and no logs all increase the damage.",
+    "acronyms": [],
+    "searchTerm": "vendor update staged rollout least privilege",
+    "status": "approved",
+    "partExplanations": {}
+  },
+  {
+    "id": "so1-3-2-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "An Industroyer-style attack has opened breakers at a substation. Put the response steps in the order they should run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Confirm with operations that the field is safe to work in"
+        },
+        {
+          "id": "s2",
+          "text": "Capture controller logs and control protocol traffic"
+        },
+        {
+          "id": "s3",
+          "text": "Restore the controllers from the approved configuration"
+        },
+        {
+          "id": "s4",
+          "text": "Isolate the affected control network segment"
+        },
+        {
+          "id": "s5",
+          "text": "Report the event to the regulator and the operator"
+        },
+        {
+          "id": "s6",
+          "text": "Validate the process with operations before it returns to service"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s4",
+        "s2",
+        "s3",
+        "s6",
+        "s5"
+      ]
+    },
+    "explanation": "Safety comes first, then the segment is isolated so commands stop. Evidence is captured before any restore, the controllers are restored from the approved copy, the process is validated with operations, and the report closes the event.",
+    "partExplanations": {
+      "0": "People and the process must be safe before anyone works on the network.",
+      "1": "Isolation stops further commands from reaching the equipment.",
+      "2": "Logs and traffic are captured before the restore overwrites them.",
+      "3": "Controllers return to the approved configuration.",
+      "4": "Operations confirms the process behaves before it carries load again.",
+      "5": "The regulatory and operator report follows the technical work."
+    },
+    "acronyms": [],
+    "searchTerm": "grid incident response order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-2-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each event to the lesson it left for OT defenders.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Stuxnet"
+        },
+        {
+          "id": "p2",
+          "text": "Triton"
+        },
+        {
+          "id": "p3",
+          "text": "Industroyer"
+        },
+        {
+          "id": "p4",
+          "text": "FrostyGoop"
+        },
+        {
+          "id": "p5",
+          "text": "Colonial Pipeline"
+        },
+        {
+          "id": "p6",
+          "text": "The 2024 CrowdStrike update"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "A business system outage can stop operations"
+        },
+        {
+          "id": "c2",
+          "text": "Controller logic can be changed while displays look normal"
+        },
+        {
+          "id": "c3",
+          "text": "One faulty agent update can stop many hosts"
+        },
+        {
+          "id": "c4",
+          "text": "The safety system is itself a target"
+        },
+        {
+          "id": "c5",
+          "text": "Control protocols accept commands without proof of the sender"
+        },
+        {
+          "id": "c6",
+          "text": "A host on the business network can write to controllers"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c4",
+        "p3": "c5",
+        "p4": "c6",
+        "p5": "c1",
+        "p6": "c3"
+      }
+    },
+    "explanation": "Each event is matched to its lasting lesson: hidden logic changes, a safety-system target, unauthenticated control commands, a business-to-control path, business dependency and a mass agent failure.",
+    "partExplanations": {
+      "p1": "Stuxnet hid damage behind normal readings.",
+      "p2": "Triton showed that safety logic is a target.",
+      "p3": "Industroyer used control protocols that do not authenticate.",
+      "p4": "FrostyGoop reached controllers from the business network.",
+      "p5": "Colonial stopped the pipeline because billing systems failed.",
+      "p6": "The CrowdStrike update stopped hosts without an attacker."
+    },
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "historic OT events lessons match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-2-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each event by whether its main impact was direct or indirect for OT environments.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "direct",
+          "text": "Direct impact on OT"
+        },
+        {
+          "id": "indirect",
+          "text": "Indirect impact"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Stuxnet damaged centrifuge drives"
+        },
+        {
+          "id": "i2",
+          "text": "Triton changed safety-system logic"
+        },
+        {
+          "id": "i3",
+          "text": "Industroyer operated circuit breakers"
+        },
+        {
+          "id": "i4",
+          "text": "FrostyGoop wrote heating set points"
+        },
+        {
+          "id": "i5",
+          "text": "Colonial Pipeline stopped because billing failed"
+        },
+        {
+          "id": "i6",
+          "text": "SolarWinds hid in a vendor management update"
+        },
+        {
+          "id": "i7",
+          "text": "AcidRain wiped satellite modems for remote sites"
+        },
+        {
+          "id": "i8",
+          "text": "The CrowdStrike update stopped plant workstations"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "direct",
+        "i2": "direct",
+        "i3": "direct",
+        "i4": "direct",
+        "i5": "indirect",
+        "i6": "indirect",
+        "i7": "indirect",
+        "i8": "indirect"
+      }
+    },
+    "explanation": "Direct events reached the control equipment or its logic. Indirect events reached business software, communications or shared services first, and the plant felt the effect through that dependency.",
+    "partExplanations": {
+      "i1": "The malware changed the drive behavior in the plant.",
+      "i2": "The safety logic itself was altered.",
+      "i3": "The commands moved real breakers.",
+      "i4": "The writes changed how the heating plant ran.",
+      "i5": "A business billing failure stopped the pipeline.",
+      "i6": "A management product update carried the intrusion.",
+      "i7": "Communications modems were wiped, not the process.",
+      "i8": "Host software stopped, and the plant lost its workstations."
+    },
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "direct indirect OT impact sort",
+    "status": "approved"
+  },
+  {
+    "id": "so1-3-2-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "A review compares the recovery of four plant incidents. Use the table to answer each question.",
+    "payload": {
+      "caption": "Recovery after four OT incidents",
+      "columns": [
+        "Incident",
+        "Main effect",
+        "Hours to restore",
+        "Offline copy used"
+      ],
+      "rows": [
+        [
+          "Incident A",
+          "Controller logic changed",
+          "720",
+          "No"
+        ],
+        [
+          "Incident B",
+          "Safety logic changed",
+          "96",
+          "No"
+        ],
+        [
+          "Incident C",
+          "Breakers opened",
+          "72",
+          "Yes"
+        ],
+        [
+          "Incident D",
+          "Heating set points written",
+          "48",
+          "Yes"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "longest",
+          "label": "Which incident took the longest to restore?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Incident A"
+            },
+            {
+              "id": "b",
+              "text": "Incident B"
+            },
+            {
+              "id": "c",
+              "text": "Incident C"
+            },
+            {
+              "id": "d",
+              "text": "Incident D"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "label": "How many incidents were restored from an offline copy?",
+          "options": [
+            {
+              "id": "one",
+              "text": "1"
+            },
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            }
+          ]
+        },
+        {
+          "id": "safety",
+          "label": "Which incident shows that a safety system was the target?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Incident A"
+            },
+            {
+              "id": "b",
+              "text": "Incident B"
+            },
+            {
+              "id": "c",
+              "text": "Incident C"
+            },
+            {
+              "id": "d",
+              "text": "Incident D"
+            }
+          ]
+        },
+        {
+          "id": "under",
+          "label": "How many incidents were restored in under 100 hours?",
+          "options": [
+            {
+              "id": "one",
+              "text": "1"
+            },
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "longest": "a",
+        "count": "two",
+        "safety": "b",
+        "under": "three"
+      }
+    },
+    "explanation": "Incident A took 720 hours, the longest. Incidents C and D used an offline copy, so the count is two. Incident B changed safety logic. Incidents B, C and D took 96, 72 and 48 hours, all under 100.",
+    "partExplanations": {
+      "longest": "720 hours is more than 96, 72 or 48.",
+      "count": "Incidents C and D show Yes for an offline copy.",
+      "safety": "Only Incident B lists a change to safety logic.",
+      "under": "B at 96, C at 72 and D at 48 are all under 100 hours."
+    },
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "incident recovery table OT",
+    "status": "approved"
+  }
+]

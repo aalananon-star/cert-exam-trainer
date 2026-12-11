@@ -1,1 +1,1316 @@
-[]
+[
+  {
+    "id": "so1-2-3-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "A plant uses the National Institute of Standards and Technology (NIST) risk framework for its assessment. What does the framework give the team?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A repeatable structure and common terms for the work"
+        },
+        {
+          "id": "b",
+          "text": "A list of every device on the plant network"
+        },
+        {
+          "id": "c",
+          "text": "A guarantee that no assessed risk will occur"
+        },
+        {
+          "id": "d",
+          "text": "A fixed budget for the controls it recommends"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A framework sets the steps and the language, so two teams assess the same plant the same way and can compare results. It does not inventory devices, remove risk or fund the work; those come from the team and the business.",
+    "acronyms": [
+      "NIST"
+    ],
+    "searchTerm": "risk framework purpose",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A risk entry records a likelihood of 4 and a consequence of 5 for a pump failure during peak production. What does the consequence value describe?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "How often the pump is likely to fail next year during peak production"
+        },
+        {
+          "id": "b",
+          "text": "How much harm the failure would cause if it happened"
+        },
+        {
+          "id": "c",
+          "text": "How quickly the pump can be repaired"
+        },
+        {
+          "id": "d",
+          "text": "How many pumps of this type the plant runs"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Consequence describes the size of the harm: lost production, injury, environmental release or cost. Frequency belongs to likelihood, repair speed is part of recovery, and the number of units says nothing about this event.",
+    "acronyms": [],
+    "searchTerm": "likelihood versus consequence",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Before assessing risks, a team lists the plant assets and the network paths between them. Why is this scoping step needed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It proves that the plant has no unpatched devices"
+        },
+        {
+          "id": "b",
+          "text": "It replaces the need for a site walkdown"
+        },
+        {
+          "id": "c",
+          "text": "It sets what the assessment covers, so nothing important is missed"
+        },
+        {
+          "id": "d",
+          "text": "It gives the vendor a list of parts to sell"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Scope decides the boundary of the review: which assets, which network, which interfaces. Without it a team can spend weeks on a minor system and never look at the controller that runs the line. Scoping finds no flaws and does not replace a physical check.",
+    "acronyms": [],
+    "searchTerm": "scope before risk assessment",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A team describes the threat surface of a plant. Which element is the exposure?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A group that has attacked similar plants before"
+        },
+        {
+          "id": "b",
+          "text": "The path an attacker would need to take to reach a controller"
+        },
+        {
+          "id": "c",
+          "text": "The harm a stopped line would cause to the business"
+        },
+        {
+          "id": "d",
+          "text": "A maintenance port reachable from the business network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Exposure is the thing that is open to contact: a reachable port, a shared drive, a wireless link. The actor, the path and the business harm are separate parts of the threat-surface picture.",
+    "acronyms": [],
+    "searchTerm": "exposure in threat surface",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A plant adds a vendor remote-support path. Which assessment method fits this change best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A scenario-based assessment of how the path could be used"
+        },
+        {
+          "id": "b",
+          "text": "A quantitative review of last year's spare-parts spend"
+        },
+        {
+          "id": "c",
+          "text": "A failure-mode review of the plant's pressure sensors"
+        },
+        {
+          "id": "d",
+          "text": "An inventory count of the operator workstations"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A new remote path is a new way in, so a scenario walks through who can use it, from where and what they could reach. Spare parts, pressure sensors and a workstation count do not describe how the new path changes exposure.",
+    "acronyms": [],
+    "searchTerm": "scenario based assessment remote access",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A failure-mode and criticality review ranks two assets. Which asset should be reviewed first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The one with the newest firmware release"
+        },
+        {
+          "id": "b",
+          "text": "The one whose failure stops a safety function"
+        },
+        {
+          "id": "c",
+          "text": "The one with the longest service contract"
+        },
+        {
+          "id": "d",
+          "text": "The one with the most spare parts on the shelf"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Criticality ranks by what a failure does, and a safety function carries the highest consequence. Firmware age, contract length and spare stock affect recovery, not the harm of the failure itself.",
+    "acronyms": [],
+    "searchTerm": "failure mode criticality safety function",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "A team scores risks as low, medium or high in a workshop. Which assessment type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A quantitative assessment with money values"
+        },
+        {
+          "id": "b",
+          "text": "A penetration test of the control network"
+        },
+        {
+          "id": "c",
+          "text": "A qualitative assessment with ranked scales"
+        },
+        {
+          "id": "d",
+          "text": "An adversarial emulation of a known group"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Qualitative methods order risks with words or ranks, which is fast and needs no cost data. Quantitative methods use numbers such as money or downtime hours, while a test or an emulation gathers evidence rather than scoring a workshop.",
+    "acronyms": [],
+    "searchTerm": "qualitative risk assessment",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "An architecture review finds that the plant historian shares a flat network with the business file servers. Why could a penetration test have missed this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A test always needs a production shutdown"
+        },
+        {
+          "id": "b",
+          "text": "A test cannot reach any network device"
+        },
+        {
+          "id": "c",
+          "text": "A test reports only missing patches"
+        },
+        {
+          "id": "d",
+          "text": "A test shows what is reachable, not the design that allows it"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A test proves that a path works today, but it does not name the design choice that created the path or the other routes built the same way. The review reads the design and finds the missing separation, which the team then fixes once for every path.",
+    "acronyms": [],
+    "searchTerm": "architecture review versus penetration test",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "A mature team runs an adversarial emulation against a test cell that copies the plant. What does this method add to the assessment?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A test of detection and response against realistic behaviour"
+        },
+        {
+          "id": "b",
+          "text": "A full count of every asset, cable run and spare part in the plant"
+        },
+        {
+          "id": "c",
+          "text": "A signed acceptance of the remaining risk"
+        },
+        {
+          "id": "d",
+          "text": "A replacement for the risk register"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An emulation copies the tactics of a real group, so the team learns whether its monitoring and response would notice the activity and how fast. It does not inventory assets, accept risk or replace the register; it feeds evidence into them.",
+    "acronyms": [],
+    "searchTerm": "adversarial emulation value",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A risk register holds twenty entries. Which addition makes an entry actionable?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The date the assessment workshop was held"
+        },
+        {
+          "id": "b",
+          "text": "An owner, a treatment and a due date"
+        },
+        {
+          "id": "c",
+          "text": "The name of the framework that was used"
+        },
+        {
+          "id": "d",
+          "text": "A copy of the site floor plan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An entry becomes work when someone owns it, a treatment is chosen and a date is set. The workshop date, framework name and floor plan give context but nobody to act and no deadline.",
+    "acronyms": [],
+    "searchTerm": "risk register actionable entry",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Before a control is assessed, the team writes an acceptance criterion. What does that criterion state?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Which vendor will supply the control"
+        },
+        {
+          "id": "b",
+          "text": "How much the control will cost to maintain over its whole service life"
+        },
+        {
+          "id": "c",
+          "text": "What must be true for the control to count as effective"
+        },
+        {
+          "id": "d",
+          "text": "Who will operate the control each shift"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The criterion sets the pass line before anyone looks, so the result does not depend on who is assessing or how tired the team is. Vendor, cost and operator are decisions that follow the result.",
+    "acronyms": [],
+    "searchTerm": "control acceptance criteria",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A plant stores backups in a vendor's certified data center and relies on the vendor's own controls there. How is that risk recorded?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "As a risk the plant has transferred to its insurer, with the policy on file"
+        },
+        {
+          "id": "b",
+          "text": "As a risk that no longer exists"
+        },
+        {
+          "id": "c",
+          "text": "As a risk the plant must assess itself in full"
+        },
+        {
+          "id": "d",
+          "text": "As inherited risk, with the vendor's evidence on file"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Inherited risk is the part of the exposure that another party controls, so the plant records it and keeps the evidence that the vendor's controls work. The risk still exists, and insurance is a separate treatment, not proof of control.",
+    "acronyms": [],
+    "searchTerm": "inherited risk vendor",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "One site reviews firewall rules only after an incident; another reviews them on a set schedule with a named owner. What does this difference show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A difference in control maturity"
+        },
+        {
+          "id": "b",
+          "text": "A difference in the number of firewalls"
+        },
+        {
+          "id": "c",
+          "text": "A difference in the plant's production volume"
+        },
+        {
+          "id": "d",
+          "text": "A difference in the vendor's warranty terms"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Maturity describes whether a control runs by habit, by schedule or by measured process. A scheduled review with an owner is more mature than a review that only happens after a failure. Device count, output and warranty do not describe how the control is run.",
+    "acronyms": [],
+    "searchTerm": "control maturity indicator",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "A team keeps a controls calendar. What does the calendar do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Lists the assets that have no owner"
+        },
+        {
+          "id": "b",
+          "text": "Schedules each recurring control check for the year"
+        },
+        {
+          "id": "c",
+          "text": "Records the outcome of every past incident and the lessons from it"
+        },
+        {
+          "id": "d",
+          "text": "Holds the vendor contracts for each control"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The calendar turns control checks into planned work: what is checked, by whom and when. Asset ownership, incident history and contracts live in other records and do not schedule the checks.",
+    "acronyms": [],
+    "searchTerm": "controls calendar purpose",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A plant assesses a vendor that will support its control network remotely. Which evidence answers the third-party risk question best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The vendor's sales brochure for the support plan"
+        },
+        {
+          "id": "b",
+          "text": "The length of the vendor's standard contract"
+        },
+        {
+          "id": "c",
+          "text": "An independent audit report and the access the vendor will hold"
+        },
+        {
+          "id": "d",
+          "text": "The number of plants the vendor already supports"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Third-party risk turns on what the vendor can reach and whether its controls have been checked by someone independent. A brochure, a contract length and a customer count say nothing about the vendor's actual security or the access it will have here.",
+    "acronyms": [],
+    "searchTerm": "third party evidence audit access",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "A plant buys spare controllers from a reseller at a low price. Which supply chain check matters most before they are installed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The colour of the enclosure matches the existing units in the same panel"
+        },
+        {
+          "id": "b",
+          "text": "The shipping box arrived without visible damage"
+        },
+        {
+          "id": "c",
+          "text": "The reseller offers a longer payment term"
+        },
+        {
+          "id": "d",
+          "text": "The provenance and firmware match the manufacturer's record"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Counterfeit or altered hardware can carry unwanted firmware, so the unit's provenance and firmware are checked against the manufacturer before it touches the plant. Colour, box condition and payment terms do not show what is inside the device.",
+    "acronyms": [],
+    "searchTerm": "supply chain counterfeit controller firmware",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "A plant network includes a stand-alone controller that has no network link. Why is it still in the assessment scope?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "People and removable media can carry a problem to it"
+        },
+        {
+          "id": "b",
+          "text": "A stand-alone system cannot have any risk"
+        },
+        {
+          "id": "c",
+          "text": "It sends its logs to the central server"
+        },
+        {
+          "id": "d",
+          "text": "It shares a power supply with the office"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Isolation removes network paths but not the laptop, the universal serial bus (USB) drive or the technician who programs the device on site. A stand-alone system still has risk, keeps local logs, and its power supply does not decide the scope.",
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "stand alone system scope",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "A board must choose between two designs for a new line. When is a quantitative assessment worth its extra cost?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "When the team has no historical data at all to base a number on"
+        },
+        {
+          "id": "b",
+          "text": "When the two options must be compared in money and downtime"
+        },
+        {
+          "id": "c",
+          "text": "When the assessment must finish within one hour"
+        },
+        {
+          "id": "d",
+          "text": "When nobody can agree on a risk scale"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Quantitative work earns its cost when a decision turns on comparable numbers, such as expected annual loss or hours of lost output. Without data it cannot be done, a one-hour deadline fits a qualitative ranking, and a disputed scale is a workshop problem.",
+    "acronyms": [],
+    "searchTerm": "quantitative assessment when worth it",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO inputs make a likelihood rating credible?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Incident records from this plant or this sector"
+        },
+        {
+          "id": "b",
+          "text": "The vendor's marketing material for the device"
+        },
+        {
+          "id": "c",
+          "text": "The size of the team that runs the plant"
+        },
+        {
+          "id": "d",
+          "text": "Published exploitation of the device or protocol in use"
+        },
+        {
+          "id": "e",
+          "text": "The number of meeting rooms in the office"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "Likelihood rests on evidence that this kind of event happens and that this device or protocol can be attacked. Marketing, team size and office layout do not change how often the event occurs.",
+    "acronyms": [],
+    "searchTerm": "credible likelihood inputs",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO findings show that a control exists only on paper?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The procedure is stored in the document library"
+        },
+        {
+          "id": "b",
+          "text": "The control has a named owner in the register"
+        },
+        {
+          "id": "c",
+          "text": "Two identical controllers carry different settings"
+        },
+        {
+          "id": "d",
+          "text": "The control was reviewed last quarter"
+        },
+        {
+          "id": "e",
+          "text": "Operators cannot show the procedure being followed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c",
+        "e"
+      ]
+    },
+    "explanation": "A written control that is not applied shows up as drift between identical devices and as staff who cannot demonstrate the practice. A stored document, a named owner and a recent review are signs of good administration, not proof that the control runs.",
+    "acronyms": [],
+    "searchTerm": "paper control signs",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO details belong in the threat-surface description of a plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The make and model of the coffee machine"
+        },
+        {
+          "id": "b",
+          "text": "The paths where the business network meets the control network"
+        },
+        {
+          "id": "c",
+          "text": "The name of the plant manager"
+        },
+        {
+          "id": "d",
+          "text": "The devices reachable from outside the control network"
+        },
+        {
+          "id": "e",
+          "text": "The colour scheme of the operator screens"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "A threat surface is the set of ways in, so the boundary paths and the reachable devices are its core. The other details are either unrelated to exposure or describe something that cannot be used to reach the plant.",
+    "acronyms": [],
+    "searchTerm": "threat surface details",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO conditions make a risk acceptance valid?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An owner with authority signs it and sets a review date"
+        },
+        {
+          "id": "b",
+          "text": "The vendor agrees that the risk is acceptable"
+        },
+        {
+          "id": "c",
+          "text": "The team accepts it verbally in a meeting"
+        },
+        {
+          "id": "d",
+          "text": "The acceptance names the reason and the limits"
+        },
+        {
+          "id": "e",
+          "text": "The risk stays off the register to avoid confusion"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "A valid acceptance records who took the decision, why, what it covers and when it is reviewed, so it can be defended later. A vendor cannot accept the plant's risk, a verbal note leaves no evidence, and hiding the entry defeats the register.",
+    "acronyms": [],
+    "searchTerm": "valid risk acceptance",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of a plant risk assessment in the order they should run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Compare the ratings with the acceptance criteria"
+        },
+        {
+          "id": "s1",
+          "text": "Define the scope: assets, network and boundary paths"
+        },
+        {
+          "id": "s6",
+          "text": "Schedule the follow-up check in the controls calendar"
+        },
+        {
+          "id": "s2",
+          "text": "Identify the threats and the exposure at each path"
+        },
+        {
+          "id": "s5",
+          "text": "Record a treatment with an owner and a due date"
+        },
+        {
+          "id": "s3",
+          "text": "Rate likelihood and consequence for each risk"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The review sets its boundary first, then finds what could reach the plant, rates each risk, and compares the result with the agreed pass line. Each risk that fails the line gets a treatment and an owner, and the next check goes on the calendar.",
+    "partExplanations": {
+      "0": "Scope sets what the review covers before any risk is named.",
+      "1": "Threats and exposure are identified inside the scope.",
+      "2": "Each risk is rated for likelihood and consequence.",
+      "3": "The ratings are compared with the acceptance criteria.",
+      "4": "A treatment with an owner and a date follows a failed criterion.",
+      "5": "The follow-up check is scheduled so the treatment is verified."
+    },
+    "acronyms": [],
+    "searchTerm": "risk assessment order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each situation to the assessment method that fits it best.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "A vendor will support the plant through a new remote path"
+        },
+        {
+          "id": "p2",
+          "text": "A new line is still on the drawing board"
+        },
+        {
+          "id": "p3",
+          "text": "The team must show whether an intruder would be detected today"
+        },
+        {
+          "id": "p4",
+          "text": "The plant must rank which failed asset hurts production most"
+        },
+        {
+          "id": "p5",
+          "text": "The board must compare two options in money and downtime"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Third-party risk assessment"
+        },
+        {
+          "id": "c2",
+          "text": "Architecture review"
+        },
+        {
+          "id": "c3",
+          "text": "Adversarial emulation"
+        },
+        {
+          "id": "c4",
+          "text": "Failure mode and criticality review"
+        },
+        {
+          "id": "c5",
+          "text": "Quantitative assessment"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5"
+      }
+    },
+    "explanation": "Each method answers a different question: what a supplier can reach, what the design allows, whether activity would be seen, which failure hurts most, and what each option costs in numbers.",
+    "partExplanations": {
+      "p1": "The vendor's access and its own controls are third-party risk.",
+      "p2": "A design that does not exist yet is read, not tested.",
+      "p3": "An emulation shows whether detection and response work.",
+      "p4": "Criticality ranks assets by the effect of their failure.",
+      "p5": "A money comparison needs quantitative figures."
+    },
+    "acronyms": [],
+    "searchTerm": "assessment method match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Use the risk register extract to answer each question. The score is likelihood multiplied by consequence.",
+    "payload": {
+      "caption": "Risk register extract, line 4 plant",
+      "columns": [
+        "Risk",
+        "Asset",
+        "Likelihood",
+        "Consequence",
+        "Score",
+        "Treatment"
+      ],
+      "rows": [
+        [
+          "R-01",
+          "Vendor remote link",
+          "4",
+          "5",
+          "20",
+          "Mitigate"
+        ],
+        [
+          "R-02",
+          "Unpatched HMI",
+          "3",
+          "4",
+          "12",
+          "Mitigate"
+        ],
+        [
+          "R-03",
+          "Shared laptop password",
+          "2",
+          "3",
+          "6",
+          "Accept"
+        ],
+        [
+          "R-04",
+          "Legacy RTU without authentication",
+          "5",
+          "4",
+          "20",
+          "Mitigate"
+        ],
+        [
+          "R-05",
+          "Spare drive left in the office",
+          "1",
+          "4",
+          "4",
+          "Avoid"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "worst",
+          "label": "Which risk has the highest score?",
+          "options": [
+            {
+              "id": "r01",
+              "text": "R-01"
+            },
+            {
+              "id": "r02",
+              "text": "R-02"
+            },
+            {
+              "id": "r04",
+              "text": "R-04"
+            },
+            {
+              "id": "r05",
+              "text": "R-05"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "label": "How many risks score above 10?",
+          "options": [
+            {
+              "id": "one",
+              "text": "One"
+            },
+            {
+              "id": "two",
+              "text": "Two"
+            },
+            {
+              "id": "three",
+              "text": "Three"
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Which entry must be reviewed first if the plant can fix only one risk this month?",
+          "options": [
+            {
+              "id": "shared",
+              "text": "R-03, because it is the cheapest to fix"
+            },
+            {
+              "id": "remote",
+              "text": "R-01 or R-04, because both reach the top score"
+            },
+            {
+              "id": "spare",
+              "text": "R-05, because it is the lowest score"
+            }
+          ]
+        },
+        {
+          "id": "legacy",
+          "label": "What makes R-04 urgent beyond its score?",
+          "options": [
+            {
+              "id": "auth",
+              "text": "The device accepts commands without authentication"
+            },
+            {
+              "id": "age",
+              "text": "The device has been in service for many years"
+            },
+            {
+              "id": "spare",
+              "text": "The plant holds a spare unit in stock"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "worst": "r01",
+        "count": "three",
+        "review": "remote",
+        "legacy": "auth"
+      }
+    },
+    "explanation": "R-01 and R-04 both score 20, so either can be the highest and both should be worked before the rest. R-01, R-02 and R-04 score above 10, which is three entries. R-04 is urgent because an unauthenticated controller can be commanded by anyone who reaches it, whatever its age.",
+    "partExplanations": {
+      "worst": "R-01 scores 4 times 5, which is 20; R-04 also scores 20, so either answer is the top score.",
+      "count": "R-01, R-02 and R-04 are above 10; R-03 and R-05 are not.",
+      "review": "Two entries share the top score, so both outrank the cheaper and the lowest ones.",
+      "legacy": "No authentication means any reachable sender can issue commands."
+    },
+    "acronyms": [
+      "HMI",
+      "RTU"
+    ],
+    "searchTerm": "risk register extract",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the risk treatment that fits each situation.",
+    "payload": {
+      "fields": [
+        {
+          "id": "removable",
+          "label": "A design change can remove the risky service from the new line",
+          "options": [
+            {
+              "id": "avoid",
+              "text": "Avoid"
+            },
+            {
+              "id": "accept",
+              "text": "Accept"
+            },
+            {
+              "id": "transfer",
+              "text": "Transfer"
+            }
+          ]
+        },
+        {
+          "id": "insure",
+          "label": "A fire risk is covered by an insurance policy",
+          "options": [
+            {
+              "id": "mitigate",
+              "text": "Mitigate"
+            },
+            {
+              "id": "transfer",
+              "text": "Transfer"
+            },
+            {
+              "id": "avoid",
+              "text": "Avoid"
+            }
+          ]
+        },
+        {
+          "id": "segments",
+          "label": "New segmentation would make an attack path much harder",
+          "options": [
+            {
+              "id": "mitigate",
+              "text": "Mitigate"
+            },
+            {
+              "id": "accept",
+              "text": "Accept"
+            },
+            {
+              "id": "transfer",
+              "text": "Transfer"
+            }
+          ]
+        },
+        {
+          "id": "outage",
+          "label": "A low score cannot be fixed before the outage, and the owner signs the review date",
+          "options": [
+            {
+              "id": "avoid",
+              "text": "Avoid"
+            },
+            {
+              "id": "accept",
+              "text": "Accept"
+            },
+            {
+              "id": "mitigate",
+              "text": "Mitigate"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "removable": "avoid",
+        "insure": "transfer",
+        "segments": "mitigate",
+        "outage": "accept"
+      }
+    },
+    "explanation": "Removing the service avoids the risk, insurance transfers the financial loss, segmentation mitigates by lowering the chance of success, and a documented decision with a review date accepts a low risk for now.",
+    "partExplanations": {
+      "removable": "Dropping the service removes the exposure rather than reducing it.",
+      "insure": "The insurer carries the loss, which is transfer.",
+      "segments": "Segmentation lowers the chance that the path can be used.",
+      "outage": "A signed, time-limited decision to live with the risk is acceptance."
+    },
+    "acronyms": [],
+    "searchTerm": "risk treatment choice",
+    "status": "approved"
+  }
+]

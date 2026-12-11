@@ -14,7 +14,10 @@ objectives document version 2.1). Registered as the seventh exam:
 - **Domain 1 drafted:** 130 items (1.1–1.5, 26 each: 18 single, 4 multi, 4 PBQs). `check-drafts` prints
   `130 items ... no problems`; four config keys were moved off option index 0 to pass the select-key clustering check.
   `npx vitest run src/banks/sot001` 21/21; `tsc` and lint clean.
-- Next: draft domains 2 to 6 (26 objectives, 676 items), then the sweep, review, lessons and ship (Tasks 3–6).
+- **Domains 2 and 3 drafted:** 234 more items (2.1–2.5 and 3.1–3.4, 26 each), so the bank holds 364 items across 14
+  objectives. `check-drafts` prints `364 items ... no problems`; `npx vitest run src/banks/sot001` 21/21.
+  `so1-2-3-order-001` was flagged for showing its steps in the answer order; the display order changed, the answer did not.
+- Next: draft domains 4 to 6 (17 objectives, 442 items), then the sweep, review, lessons and ship (Tasks 3–6).
 
 # (history) SY0-801 is live (release 436d027fa011)
 
