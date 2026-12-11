@@ -1,1 +1,804 @@
-[]
+[
+  {
+    "id": "sy8-2-3-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 1,
+    "stem": "A sticker with a square code is placed over the payment code on a parking meter. Scanning it opens a payment page that does not belong to the city. Which vector does the sticker use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A QR code on physical signage" },
+        { "id": "b", "text": "A macro in an email attachment" },
+        { "id": "c", "text": "A USB drive left at the meter" },
+        { "id": "d", "text": "A Bluetooth pairing request" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The sticker carries a QR code, which sends the phone to a page the attacker controls, so the vector is image-based. A macro needs a document the user opens, a USB drive needs a free port, and a pairing request needs a nearby radio device; none of them is in this scenario.",
+    "acronyms": ["QR", "USB"],
+    "searchTerm": "QR code sticker parking meter",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 1,
+    "stem": "A customer gets a text message on a phone that says a parcel is held and includes a link to reschedule delivery. The link opens a fake sign-in page. Which vector is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An instant message on a desktop client" },
+        { "id": "b", "text": "A text message sent by SMS" },
+        { "id": "c", "text": "A recorded voice call" },
+        { "id": "d", "text": "A link inside a PDF invoice" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A short text message to a phone number is the message-based SMS vector, often called smishing when it carries a lure. A desktop instant message arrives in a chat client, a voice call carries no link to click, and a PDF invoice would arrive as an attachment, not as a text.",
+    "acronyms": ["SMS", "PDF"],
+    "searchTerm": "SMS delivery link phishing",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "A staff member answers the phone. The caller says they are from the service desk and asks for the six-digit code the staff member just received. Which vector does the caller use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An email that carries a malicious attachment" },
+        { "id": "b", "text": "A QR code printed on a wall poster" },
+        { "id": "c", "text": "A voice call that impersonates support" },
+        { "id": "d", "text": "A chat message from a colleague" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A phone call in which someone claims to be a trusted helper and asks for a one-time code is vishing, a message-based voice vector. An email attachment, a QR code and a chat message are all different vectors, and none of them is a live voice call.",
+    "acronyms": ["QR"],
+    "searchTerm": "vishing service desk one-time code",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "A team installs a chat workspace add-on from an unknown vendor. The add-on can read every channel and post as any member. Which vector does the add-on open?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A malicious email attachment" },
+        { "id": "b", "text": "A dropped USB device" },
+        { "id": "c", "text": "A Bluetooth keyboard sniffer" },
+        { "id": "d", "text": "A collaboration tool integration" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "An add-on inside a chat workspace is a collaboration tool integration, so it can read and post with the permissions the team grants it. Email attachments, a dropped USB device and a Bluetooth keyboard reach the endpoint through other paths and cannot read the workspace channels.",
+    "acronyms": ["USB"],
+    "searchTerm": "collaboration tool add-on permissions",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 1,
+    "stem": "A finance team receives an invoice as a word-processing file. The file runs a script as soon as it is opened. Which vector is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An attachment with an embedded macro" },
+        { "id": "b", "text": "A browser extension that reads every web page" },
+        { "id": "c", "text": "A remote desktop session" },
+        { "id": "d", "text": "A Bluetooth peripheral" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A document that runs a script when opened carries an embedded macro, the attachment-based vector. A browser extension runs inside the browser, a remote desktop session gives remote control of the screen, and a Bluetooth peripheral pairs over radio, so none of them fits a file that runs code on open.",
+    "acronyms": [],
+    "searchTerm": "embedded macro invoice attachment",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "An attacker sends a document in Rich Text Format. The victim opens it in a word processor, which handles the content without the protections of a newer format. Which vector is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A signed PDF with no links" },
+        { "id": "b", "text": "An RTF document attachment" },
+        { "id": "c", "text": "A plain-text email body" },
+        { "id": "d", "text": "A chat message with no file" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "RTF documents are attachment-based vectors because a word processor parses their content and older formats lack the sandboxing of newer ones. A signed PDF with no links has no active content, a plain-text body cannot run code, and a chat message with no file carries nothing to open.",
+    "acronyms": ["PDF", "RTF"],
+    "searchTerm": "RTF document attachment risk",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "A supplier sends a PDF invoice that contains a button linking to a sign-in page. The button opens a page that copies the company sign-in form. Which vector does the button use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An attachment that runs a macro" },
+        { "id": "b", "text": "A USB device that mounts as a removable drive" },
+        { "id": "c", "text": "Embedded content that opens the browser" },
+        { "id": "d", "text": "A VPN client on an old version" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The button is embedded content that hands the user to a web page, so the attack runs in the browser. It does not need a macro, does not mount a drive, and does not depend on the VPN client, and the fake sign-in page is what makes the browser vector dangerous.",
+    "acronyms": ["PDF", "USB", "VPN"],
+    "searchTerm": "PDF embedded link fake sign-in",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "A free browser extension asks for permission to read and change data on all websites. Which vector does this permission create?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An attachment with a macro" },
+        { "id": "b", "text": "A remote desktop gateway" },
+        { "id": "c", "text": "A Bluetooth headset" },
+        { "id": "d", "text": "A browser extension with broad access" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "An extension that can read and change every site is a browser-based vector, because it sees pages, forms and cookies on each visit. A macro needs a document, a remote desktop gateway is a network service, and a Bluetooth headset carries audio, so none of them reaches web page content.",
+    "acronyms": [],
+    "searchTerm": "browser extension all sites permission",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 3,
+    "stem": "An attacker copies a session cookie from a shared laptop and uses it to resume a signed-in session without knowing the password. Which vector is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A stolen session token in the browser" },
+        { "id": "b", "text": "A brute-force attack on the password" },
+        { "id": "c", "text": "A password spray against the directory" },
+        { "id": "d", "text": "A scan of the network for open ports" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The cookie holds a session token, and copying it lets the attacker take over the open session, which is a browser-based vector. Brute force and password spraying both guess credentials, and a port scan only maps services, so none of them reuses a live session.",
+    "acronyms": [],
+    "searchTerm": "session cookie stolen token",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 1,
+    "stem": "A branch router still uses the password printed on its label, and its admin page answers requests from the internet. Which vector does this expose?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An endpoint that runs a hidden keylogger" },
+        { "id": "b", "text": "A network infrastructure device" },
+        { "id": "c", "text": "A tablet with a rogue app" },
+        { "id": "d", "text": "A tablet on the guest network" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The router is a network infrastructure device, and a known password on an internet-facing admin page lets an attacker change its settings. An endpoint keylogger, a rogue app and a guest tablet are endpoint or mobile vectors, and none of them is the device that carries the branch traffic.",
+    "acronyms": [],
+    "searchTerm": "router default password internet admin",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 3,
+    "stem": "An attacker who takes over the management console of a virtualization host starts an extra virtual machine beside the production servers. Which vector does this use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A rogue USB device" },
+        { "id": "b", "text": "A malicious browser extension" },
+        { "id": "c", "text": "A virtualized device on the host" },
+        { "id": "d", "text": "A watering hole website" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A virtual machine started on a compromised host is a virtualized device vector, and it can reach the same virtual network as the servers. A USB device needs a port, an extension runs in a browser, and a watering hole is a compromised website, so none of them puts a new machine on the host.",
+    "acronyms": ["USB"],
+    "searchTerm": "virtualization host rogue virtual machine",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "A small company publishes a remote desktop service directly on the internet so staff can work from home. Attackers try common passwords against it all night. Which vector is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An email attachment that carries a hidden macro" },
+        { "id": "b", "text": "An NFC tag fixed to the door" },
+        { "id": "c", "text": "A PDF with an embedded link" },
+        { "id": "d", "text": "A remote access service open to the internet" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A remote desktop service that answers from the internet is a remote access vector, and password guessing against it is the usual follow-up. A macro needs a document, an NFC tag needs a phone held close, and a PDF link needs a click, so none of them offers a login prompt around the clock.",
+    "acronyms": ["NFC", "PDF"],
+    "searchTerm": "remote desktop exposed internet",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "A lab machine runs a remote screen-sharing service that needs no password, and its port is open to the whole campus network. Which vector does this create?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A screen-sharing service without a password" },
+        { "id": "b", "text": "An extension that reads web pages" },
+        { "id": "c", "text": "A QR code stuck on a lab poster" },
+        { "id": "d", "text": "An email with an RTF attachment" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A remote screen-sharing service with no password is a remote access vector, and any host on the campus network can take the screen. An extension, a QR code and an RTF attachment reach a user through the browser, a phone scan or a file, and none of them gives control of this machine.",
+    "acronyms": ["QR", "RTF"],
+    "searchTerm": "VNC no password open port",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "Warehouse staff share one VPN account because each person found the sign-up slow. Which risk does this create?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A browser cookie that expires sooner than the session" },
+        { "id": "b", "text": "Remote access credentials known to many people" },
+        { "id": "c", "text": "A printer that accepts LAN jobs" },
+        { "id": "d", "text": "A macro that runs on only one host" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "One shared VPN login means many people hold the remote access credentials, so the account cannot be tied to one person and a single leak opens the network. Cookies, printers and macros do not depend on who holds a VPN account, so none of them follows from the shared login.",
+    "acronyms": ["VPN", "LAN"],
+    "searchTerm": "shared VPN account remote access",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 3,
+    "stem": "An intruder runs commands on a workstation with a scripting tool that ships with the operating system, so no new file is installed. Which vector is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A malicious USB drive" },
+        { "id": "b", "text": "A rogue wireless access point" },
+        { "id": "c", "text": "A built-in tool already on the endpoint" },
+        { "id": "d", "text": "An attachment that runs a macro" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Using a tool that already exists on the host is the living-off-the-land part of the endpoint-based vector, and it leaves no new file for a scanner to find. A USB drive, a rogue access point and a macro attachment each add something to the machine or the network, which is not what happened here.",
+    "acronyms": ["USB"],
+    "searchTerm": "living off the land built-in tool",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 1,
+    "stem": "An office IP camera still has the factory password, and its video stream answers requests from the internet. Which vector does this expose?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A virtualized device running on a shared host" },
+        { "id": "b", "text": "A browser extension with broad access" },
+        { "id": "c", "text": "A remote desktop gateway" },
+        { "id": "d", "text": "An IoT device with default credentials" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A camera is an Internet of Things device, and the factory password plus internet exposure is the usual way it is taken over. A virtual machine, an extension and a remote desktop gateway are different vectors, and none of them is the camera itself.",
+    "acronyms": ["IP", "IoT"],
+    "searchTerm": "IP camera default password IoT",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 3,
+    "stem": "A managed service provider gives its staff one remote support tool that reaches every customer network. An attacker breaches the provider. Which vector reaches the customers?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A managed service provider in the supply chain" },
+        { "id": "b", "text": "A USB drive dropped in a car park" },
+        { "id": "c", "text": "A QR code stuck on a poster" },
+        { "id": "d", "text": "An office printer left unpatched" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The provider's remote support tool is a supply chain path, so one breach at the provider reaches every customer it serves. A dropped drive, a QR code and a printer each need a person or a host at the customer site, and none of them follows from the provider's access.",
+    "acronyms": ["QR", "USB"],
+    "searchTerm": "managed service provider supply chain",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 1,
+    "stem": "A worker finds a USB drive in the car park, plugs it into a company laptop to learn who owns it, and the drive runs a program. Which vector is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A phishing email" },
+        { "id": "b", "text": "A malicious external drive" },
+        { "id": "c", "text": "A rogue website" },
+        { "id": "d", "text": "A Bluetooth pairing request" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A drive planted for someone to find is the external media vector. A phishing email needs a message, a rogue website needs a visit, and a pairing request needs a radio device, so none of them explains a program that ran from the found drive.",
+    "acronyms": ["USB"],
+    "searchTerm": "malicious USB drive found car park",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "Members of one industry group all read the same news site. Attackers compromise the site so it serves code to its visitors. Which vector is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A supply chain software update" },
+        { "id": "b", "text": "A USB drive left at reception" },
+        { "id": "c", "text": "A watering hole website" },
+        { "id": "d", "text": "A remote desktop open to the internet" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A site that a group already trusts, changed to attack its visitors, is a watering hole, and it is human-based because it relies on the group's habit. A software update, a dropped drive and an open remote desktop reach the victim through other paths.",
+    "acronyms": ["USB"],
+    "searchTerm": "watering hole trusted website",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 1,
+    "stem": "At the office entrance, a person with no badge follows an employee through the security door before it closes. Which vector is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Shoulder surfing a screen from a nearby desk" },
+        { "id": "b", "text": "Skimming a card reader" },
+        { "id": "c", "text": "A phishing message" },
+        { "id": "d", "text": "Tailgating through a controlled door" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Walking in behind an authorized person uses the door control without breaking it, which is tailgating, a physical vector. Shoulder surfing reads a screen, skimming copies a card, and phishing arrives as a message, so none of them gets a body through a door.",
+    "acronyms": [],
+    "searchTerm": "tailgating access vestibule",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "A visitor brings an unsecured Bluetooth keyboard that pairs with any nearby device that asks. Which signal-based vector does this create?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An unsecured Bluetooth peripheral" },
+        { "id": "b", "text": "An NFC tag that opens a link" },
+        { "id": "c", "text": "A radio frequency jammer" },
+        { "id": "d", "text": "A malicious USB drive" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A Bluetooth keyboard that pairs with anything lets a nearby attacker send keystrokes to the host, and Bluetooth is a signal-based vector. An NFC tag needs a touch, a jammer blocks traffic rather than injecting input, and a USB drive is not a radio device.",
+    "acronyms": ["NFC", "USB"],
+    "searchTerm": "Bluetooth keyboard unsecured pairing",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.3"],
+    "difficulty": 3,
+    "stem": "An office workstation on the same flat network can reach the controller that runs a factory line. Which vector does the flat network create?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A virtualized device on a host" },
+        { "id": "b", "text": "An operational technology device reachable from the office" },
+        { "id": "c", "text": "A browser extension on a laptop" },
+        { "id": "d", "text": "A USB drive dropped at reception" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The factory controller is an operational technology device, and a flat network lets an ordinary workstation reach it, which is the OT-based vector. A virtual machine, a browser extension and a dropped drive are different vectors and do not depend on the network path between office and plant.",
+    "acronyms": ["OT", "USB"],
+    "searchTerm": "operational technology flat network",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "A user reports that a page offered to install a helper so a document would display. Which TWO details mark this as a browser-based vector?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The helper is an extension that asks to read all sites" },
+        { "id": "b", "text": "The page runs script that rewrites the sign-in form" },
+        { "id": "c", "text": "The message that carried the link arrived by email" },
+        { "id": "d", "text": "The laptop uses a wired network connection" },
+        { "id": "e", "text": "The document was opened during work hours" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "An extension with access to every site, and script that changes the page the user sees, both act inside the browser. How the link arrived, whether the laptop is wired, and the time of day say nothing about the vector once the page is open.",
+    "acronyms": [],
+    "searchTerm": "browser based vector extension script",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "Which TWO are supply chain-based sources of an attack?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A managed service provider with remote access to customer sites" },
+        { "id": "b", "text": "A logistics provider that ships devices with preinstalled software" },
+        { "id": "c", "text": "A QR code stuck over a cafe menu" },
+        { "id": "d", "text": "A visitor who follows staff through a door" },
+        { "id": "e", "text": "A browser cookie left on a shared laptop" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "A provider with remote access, and a shipper that supplies devices with software already on them, both reach the customer through a partner, which is the supply chain. A QR sticker, a follower at the door and a leftover cookie are physical, human and browser vectors.",
+    "acronyms": ["QR"],
+    "searchTerm": "supply chain third-party providers",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.3"],
+    "difficulty": 3,
+    "stem": "Which THREE are human-based vectors?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Someone claims to be a contractor and asks for a door code" },
+        { "id": "b", "text": "A visitor pass is handed to a person who did not sign in" },
+        { "id": "c", "text": "A copied fingerprint image is used on a biometric reader" },
+        { "id": "d", "text": "A USB drive is left in a meeting room" },
+        { "id": "e", "text": "An unsecured Bluetooth keyboard accepts any pairing" },
+        { "id": "f", "text": "A router keeps the password printed on its label" }
+      ]
+    },
+    "answer": { "correct": ["a", "b", "c"] },
+    "explanation": "A false contractor, a passed-on visitor pass and a copied fingerprint all use people or their identity, which is the human-based vector. A dropped drive is external media, an open Bluetooth keyboard is signal-based, and a factory router password is a network infrastructure weakness.",
+    "acronyms": ["USB"],
+    "searchTerm": "human based vectors impersonation visitor",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "stem": "Which TWO conditions make a signal-based vector easier to use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A Bluetooth peripheral accepts pairing from any device nearby" },
+        { "id": "b", "text": "An NFC sticker opens a web link as soon as a phone touches it" },
+        { "id": "c", "text": "A printer keeps the password it shipped with" },
+        { "id": "d", "text": "A remote desktop service answers from the internet" },
+        { "id": "e", "text": "A VPN account is shared by a whole team" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "Open Bluetooth pairing and an NFC sticker that acts on contact both use radio signals at short range, which is the signal-based vector. A printer password, an exposed remote desktop and a shared VPN account are separate vectors and do not depend on a nearby radio link.",
+    "acronyms": ["NFC", "VPN"],
+    "searchTerm": "Bluetooth NFC signal vector",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-data-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Use the incident table for one month to answer each question.",
+    "payload": {
+      "caption": "Reported incidents by vector, one month",
+      "columns": ["Vector", "Reports", "Blocked"],
+      "rows": [
+        ["Email attachment", "42", "30"],
+        ["SMS link", "18", "9"],
+        ["USB device", "6", "6"],
+        ["QR code", "12", "3"],
+        ["Chat app file", "8", "4"]
+      ],
+      "chart": { "kind": "bar", "labelColumn": 0, "valueColumn": 1 },
+      "fields": [
+        {
+          "id": "total",
+          "label": "Total reports for the month",
+          "options": [
+            { "id": "76", "text": "76" },
+            { "id": "86", "text": "86" },
+            { "id": "90", "text": "90" }
+          ]
+        },
+        {
+          "id": "worst",
+          "label": "Vector with the most reports that no control stopped",
+          "options": [
+            { "id": "sms", "text": "SMS link" },
+            { "id": "qr", "text": "QR code" },
+            { "id": "mail", "text": "Email attachment" }
+          ]
+        },
+        {
+          "id": "share",
+          "label": "Share of all reports that a control blocked, to the nearest whole percent",
+          "options": [
+            { "id": "52", "text": "52%" },
+            { "id": "60", "text": "60%" },
+            { "id": "65", "text": "65%" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "total": "86", "worst": "mail", "share": "60" } },
+    "explanation": "The reports add up to 86. Subtracting blocked from reports leaves 12 email, 9 SMS, 0 USB, 9 QR and 4 chat reports that got through, so email attachments left the most. The controls blocked 52 of 86 reports, which is about 60%.",
+    "partExplanations": {
+      "total": "42 + 18 + 6 + 12 + 8 = 86 reports.",
+      "worst": "Unblocked counts are 12, 9, 0, 9 and 4, so the email attachment leads with 12.",
+      "share": "30 + 9 + 6 + 3 + 4 = 52 blocked; 52 / 86 = 0.605, which rounds to 60%."
+    },
+    "acronyms": ["SMS", "QR", "USB"],
+    "searchTerm": "incident reports by vector",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-diagram-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Label the five stages of an email attack that ends on a file server.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [
+        { "id": "n1", "x": 20, "y": 40, "w": 90, "h": 60, "text": "1" },
+        { "id": "n2", "x": 140, "y": 40, "w": 90, "h": 60, "text": "2" },
+        { "id": "n3", "x": 260, "y": 40, "w": 90, "h": 60, "text": "3" },
+        { "id": "n4", "x": 380, "y": 40, "w": 90, "h": 60, "text": "4" },
+        { "id": "n5", "x": 500, "y": 40, "w": 90, "h": 60, "text": "5" }
+      ],
+      "edges": [
+        { "from": "n1", "to": "n2" },
+        { "from": "n2", "to": "n3" },
+        { "from": "n3", "to": "n4" },
+        { "from": "n4", "to": "n5" }
+      ],
+      "zones": [
+        { "id": "z1", "x": 20, "y": 150, "name": "Stage 1" },
+        { "id": "z2", "x": 140, "y": 150, "name": "Stage 2" },
+        { "id": "z3", "x": 260, "y": 150, "name": "Stage 3" },
+        { "id": "z4", "x": 380, "y": 150, "name": "Stage 4" },
+        { "id": "z5", "x": 500, "y": 150, "name": "Stage 5" }
+      ],
+      "labels": [
+        { "id": "l1", "text": "Message reaches the inbox" },
+        { "id": "l2", "text": "User opens the attachment" },
+        { "id": "l3", "text": "Embedded macro runs a script" },
+        { "id": "l4", "text": "Host contacts an outside server" },
+        { "id": "l5", "text": "Attacker reaches a file server" }
+      ]
+    },
+    "answer": { "placements": { "z1": "l1", "z2": "l2", "z3": "l3", "z4": "l4", "z5": "l5" } },
+    "explanation": "The message arrives first, the user opens the attachment, the macro runs, the host calls out to the attacker, and only then does the attacker move to the file server. Each stage depends on the one before it.",
+    "partExplanations": {
+      "z1": "Delivery to the inbox starts the path.",
+      "z2": "The attachment needs a user to open it.",
+      "z3": "The macro is what runs on the endpoint.",
+      "z4": "The outbound call gives the attacker a channel.",
+      "z5": "Reaching the file server is the last step."
+    },
+    "acronyms": [],
+    "searchTerm": "email attack path stages",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-config-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Choose the control that best reduces each vector.",
+    "payload": {
+      "fields": [
+        {
+          "id": "usb",
+          "label": "A USB drive is found in the lobby and plugged in by a worker",
+          "options": [
+            { "id": "mail", "text": "Block all email attachments" },
+            { "id": "ports", "text": "Disable unused USB ports" },
+            { "id": "bt", "text": "Turn off Bluetooth on the laptops" }
+          ]
+        },
+        {
+          "id": "macro",
+          "label": "A word-processing file from the internet runs a script on open",
+          "options": [
+            { "id": "macros", "text": "Block macros in files from the internet" },
+            { "id": "readers", "text": "Remove the PDF readers" },
+            { "id": "pw", "text": "Require a longer sign-in password" }
+          ]
+        },
+        {
+          "id": "ext",
+          "label": "A browser extension asks to read and change every site",
+          "options": [
+            { "id": "printer", "text": "Disable the office printer" },
+            { "id": "chat", "text": "Block the team chat app" },
+            { "id": "allow", "text": "Allow only reviewed extensions" }
+          ]
+        },
+        {
+          "id": "rdp",
+          "label": "A remote desktop service answers directly from the internet",
+          "options": [
+            { "id": "fw", "text": "Widen the firewall rule" },
+            { "id": "note", "text": "Send staff a warning email" },
+            { "id": "gate", "text": "Require MFA behind a gateway" }
+          ]
+        },
+        {
+          "id": "cam",
+          "label": "A camera still uses the password it shipped with",
+          "options": [
+            { "id": "creds", "text": "Change the password and isolate the camera" },
+            { "id": "alerts", "text": "Turn off the camera motion alerts" },
+            { "id": "guest", "text": "Put the camera on the guest network" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "usb": "ports", "macro": "macros", "ext": "allow", "rdp": "gate", "cam": "creds" } },
+    "explanation": "Each control closes the path the vector uses: unused ports stop a found drive, a macro policy stops the document script, an allow list stops unvetted extensions, a gateway with MFA stops direct remote desktop logins, and new credentials with isolation stop a default-password camera.",
+    "partExplanations": {
+      "usb": "Disabling unused ports means the found drive has nowhere to plug in.",
+      "macro": "Blocking internet macros stops the script before it runs.",
+      "ext": "An allow list keeps unvetted extensions off the browser.",
+      "rdp": "A gateway with MFA means the service no longer answers the internet directly.",
+      "cam": "A new password and its own network segment remove both the default login and the reach."
+    },
+    "acronyms": ["USB", "PDF", "MFA"],
+    "searchTerm": "controls for common vectors",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-3-hotspot-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": ["2.3"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Select every part of this message summary that marks it as a phishing attempt.",
+    "payload": {
+      "width": 560,
+      "height": 260,
+      "nodes": [
+        { "id": "n1", "x": 10, "y": 10, "w": 250, "h": 40, "text": "From: SecurePay Billing" },
+        { "id": "n2", "x": 290, "y": 10, "w": 250, "h": 40, "text": "Reply-To: helpdesk@relay-mail.example" },
+        { "id": "n3", "x": 10, "y": 90, "w": 250, "h": 40, "text": "Subject: Your monthly statement" },
+        { "id": "n4", "x": 290, "y": 90, "w": 250, "h": 40, "text": "Attachment: statement_july.rtf" },
+        { "id": "n5", "x": 10, "y": 170, "w": 250, "h": 40, "text": "Link target: login-check.example/verify" }
+      ],
+      "spots": [
+        { "id": "s1", "x": 10, "y": 10, "w": 250, "h": 40, "name": "From: SecurePay Billing" },
+        { "id": "s2", "x": 290, "y": 10, "w": 250, "h": 40, "name": "Reply-To: helpdesk@relay-mail.example" },
+        { "id": "s3", "x": 10, "y": 90, "w": 250, "h": 40, "name": "Subject: Your monthly statement" },
+        { "id": "s4", "x": 290, "y": 90, "w": 250, "h": 40, "name": "Attachment: statement_july.rtf" },
+        { "id": "s5", "x": 10, "y": 170, "w": 250, "h": 40, "name": "Link target: login-check.example/verify" }
+      ]
+    },
+    "answer": { "selected": ["s2", "s4", "s5"] },
+    "explanation": "The reply address is on a different domain from the sender, the attachment is an RTF file that a word processor will parse, and the link goes to a domain that has nothing to do with the billing service. The display name, the plain subject line and the time of arrival carry no sign of a phish on their own.",
+    "partExplanations": {
+      "s1": "A display name alone does not prove anything, because anyone can set one.",
+      "s2": "A reply address on another domain sends the answer to the attacker.",
+      "s3": "A plain subject line says nothing about the sender.",
+      "s4": "An RTF attachment is parsed by a word processor, which makes it a common attack file.",
+      "s5": "A link to an unrelated domain is where the credential theft happens."
+    },
+    "acronyms": ["RTF"],
+    "searchTerm": "phishing message indicators hotspot",
+    "status": "approved"
+  }
+]

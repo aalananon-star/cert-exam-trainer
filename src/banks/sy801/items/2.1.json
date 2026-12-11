@@ -1,1 +1,803 @@
-[]
+[
+  {
+    "id": "sy8-2-1-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 1,
+    "stem": "A scan reports a base score of 9.8 for a flaw in a file service. What does that score describe?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "How severe the flaw is, from its own characteristics" },
+        { "id": "b", "text": "How likely this network is to be attacked tonight" },
+        { "id": "c", "text": "How many hosts here run the affected service" },
+        { "id": "d", "text": "How many staff hours the fix will take" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The base score rates the severity of the flaw itself, using fixed characteristics such as how it is reached and what it allows. It says nothing about this network's exposure, the number of hosts or the effort to fix, which come from the environment and the team.",
+    "acronyms": [],
+    "searchTerm": "CVSS base score meaning",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 1,
+    "stem": "An advisory names a flaw with a CVE identifier. What does that identifier give the team?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The severity score, set by the reporter" },
+        { "id": "b", "text": "A public name for one known vulnerability" },
+        { "id": "c", "text": "A list of the hosts here that are exposed" },
+        { "id": "d", "text": "The patch that fixes the flaw, ready to install" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A CVE entry gives one shared name so that advisories, scanners and reports all point at the same flaw. It is not a score, it does not list this network's hosts, and it does not carry the patch itself.",
+    "acronyms": ["CVE"],
+    "searchTerm": "CVE identifier purpose",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 1,
+    "stem": "A risk list holds two entries: a phishing campaign aimed at the industry, and a mail server missing its updates. Which reading is correct?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The campaign is a threat and the server is a vulnerability" },
+        { "id": "b", "text": "The campaign is a vulnerability and the server is a threat" },
+        { "id": "c", "text": "Both are threats, because either can cause harm" },
+        { "id": "d", "text": "Both are vulnerabilities, because either can be fixed" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A threat is something that can cause harm, and a vulnerability is a weakness that a threat can use. The campaign is the threat, and the unpatched server is the weakness it could exploit.",
+    "acronyms": [],
+    "searchTerm": "threat versus vulnerability difference",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 1,
+    "stem": "A register gives one entry a likelihood of high and an impact of low. What does the impact value describe?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "How often the event is expected to happen" },
+        { "id": "b", "text": "How much damage the event would cause" },
+        { "id": "c", "text": "How hard the event is to detect in logs" },
+        { "id": "d", "text": "How long the fix will take to test" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Impact measures the harm an event would do, while likelihood measures how probable it is. The two values combine into the risk, and neither says how hard detection is or how long a fix takes.",
+    "acronyms": [],
+    "searchTerm": "likelihood versus impact risk",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "A monitoring team subscribes to a feed of current attacker infrastructure. What is the best use of that feed?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Set the severity score of each internal weakness" },
+        { "id": "b", "text": "Block or alert on known attacker addresses as they appear" },
+        { "id": "c", "text": "Replace the internal vulnerability scan" },
+        { "id": "d", "text": "Prove that every host has its updates" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A threat feed gives fresh, outside information, and addresses used by attackers are most useful for blocking and alerting. It cannot score internal weaknesses, replace a scan of the internal estate or show which hosts are patched.",
+    "acronyms": [],
+    "searchTerm": "threat feed use blocking",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "In the threat intelligence life cycle, which stage shares the finished findings with the people who can act on them?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Direction" },
+        { "id": "b", "text": "Collection" },
+        { "id": "c", "text": "Dissemination" },
+        { "id": "d", "text": "Feedback" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Dissemination passes the analyzed findings to the teams that need them. Direction sets the questions, collection gathers the raw data, and feedback checks the results afterwards.",
+    "acronyms": [],
+    "searchTerm": "threat intelligence life cycle dissemination",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "Which stage of the threat intelligence life cycle decides the questions the team will try to answer?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Processing" },
+        { "id": "b", "text": "Direction" },
+        { "id": "c", "text": "Analysis" },
+        { "id": "d", "text": "Dissemination" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Direction sets the priority questions and the scope before any data is gathered. Processing cleans the raw data, analysis draws the conclusions, and dissemination shares them.",
+    "acronyms": [],
+    "searchTerm": "threat intelligence direction stage",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "Two flaws carry the same score. One sits on an internet-facing payment server, the other on an isolated test laptop. Which should be fixed first, and why?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The test laptop, because test systems often hold copies of real production data" },
+        { "id": "b", "text": "Either, because equal scores mean equal risk" },
+        { "id": "c", "text": "Neither, until a later scan finds a higher score" },
+        { "id": "d", "text": "The payment server, because it is exposed and its loss would hurt" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Priority weighs the score against exposure and the value of the asset, so the reachable payment server comes first. A test laptop is a weaker target, equal scores do not mean equal risk here, and waiting for a better score leaves the exposed host open.",
+    "acronyms": [],
+    "searchTerm": "vulnerability prioritization exposed asset",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "A weakness has a published exploit that attackers are already using. How should that change its priority?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Lower it, because the exploit is already public" },
+        { "id": "b", "text": "Leave it, because only the base score sets priority" },
+        { "id": "c", "text": "Lower it, because public exploits often fail" },
+        { "id": "d", "text": "Raise it, because an attack is more likely now" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Known exploitation raises the likelihood that the flaw will be used against the organization, so its priority goes up. Public exploit code is a danger rather than a comfort, and a score alone misses what attackers are doing.",
+    "acronyms": [],
+    "searchTerm": "exploited in the wild priority",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "Which statement describes how a CVE entry and a CVSS score relate?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A CVE names the flaw; a CVSS score rates its severity" },
+        { "id": "b", "text": "A CVSS score names the flaw; a CVE rates its severity" },
+        { "id": "c", "text": "Both name the flaw, and each one rates its severity" },
+        { "id": "d", "text": "Both rate the severity, and neither one names the flaw" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The CVE entry is the shared identifier, and CVSS is the scoring method that puts a number on severity. Neither role swaps, and the two together still do not set the local priority.",
+    "acronyms": ["CVE", "CVSS"],
+    "searchTerm": "CVE versus CVSS roles",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 3,
+    "stem": "A team adjusts its CVSS assessment to reflect how much one server matters in its own network. Which metric group holds that adjustment?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The base group" },
+        { "id": "b", "text": "The environmental group" },
+        { "id": "c", "text": "The exploit group" },
+        { "id": "d", "text": "The remediation group" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The environmental group carries the local context, such as how important the affected system is and what mitigations are already in place. The base group describes the flaw's own traits, and the other two names are not metric groups.",
+    "acronyms": ["CVSS"],
+    "searchTerm": "CVSS environmental metric group",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 1,
+    "stem": "A storage bucket is set to allow public reads, although nothing in the service needs that access. Which kind of weakness is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A zero-day flaw" },
+        { "id": "b", "text": "A supply chain attack" },
+        { "id": "c", "text": "A misconfiguration" },
+        { "id": "d", "text": "A protocol downgrade" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The software has a setting that allows too much, and a wrong value in that setting is a misconfiguration. It is not an unknown flaw, a compromise of a supplier or a forced fallback to an older protocol.",
+    "acronyms": [],
+    "searchTerm": "public bucket misconfiguration",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 1,
+    "stem": "Attackers are using a flaw that the vendor has not yet fixed and has only just heard about. How is the flaw described?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A misconfiguration" },
+        { "id": "b", "text": "A zero-day vulnerability" },
+        { "id": "c", "text": "A patched weakness with a known score" },
+        { "id": "d", "text": "A false positive from the scanner" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A zero-day is used before a fix exists, which leaves defenders with no patch to apply. A misconfiguration is a wrong setting, a patched weakness is already fixed, and a false positive is not a real flaw.",
+    "acronyms": [],
+    "searchTerm": "zero-day vulnerability definition",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "A flaw lets an attacker read a database of customer records. Which impact matters most in the risk assessment?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A small drop in disk speed while the flaw stays open" },
+        { "id": "b", "text": "Extra log lines from the database server" },
+        { "id": "c", "text": "Loss of confidentiality, with legal and trust costs" },
+        { "id": "d", "text": "A higher software licence count next year" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Reading customer records exposes personal data, which brings legal duties, notice costs and lost trust, so confidentiality is the main impact. Disk speed, extra log lines and licence counts are minor operational effects.",
+    "acronyms": [],
+    "searchTerm": "impact of exposed customer records",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "A team wants the most reliable view of which attacks have already hit this company. Which source should it use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A news article about the industry" },
+        { "id": "b", "text": "The company's own alert and incident history" },
+        { "id": "c", "text": "A vendor page that advertises a product" },
+        { "id": "d", "text": "A post from an anonymous social account" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The company's own records show what actually reached its systems and how it was handled. Industry news, marketing pages and anonymous posts can inform a wider picture, but none of them shows this organization's own history.",
+    "acronyms": [],
+    "searchTerm": "internal incident history intelligence source",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "Three flaws have equal scores. Which pair of facts best decides which one to fix first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The exposure of each asset and whether exploits exist" },
+        { "id": "b", "text": "The order in which the scanner listed them" },
+        { "id": "c", "text": "The length of each scanner report line" },
+        { "id": "d", "text": "The date each host was first added to the central asset inventory" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Exposure and known exploitation separate equal scores, because they change the chance that a flaw is used and how much a success would cost. Scan order, report line length and inventory dates say nothing about risk.",
+    "acronyms": [],
+    "searchTerm": "prioritize equal vulnerability scores",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "Which public source adds severity scores and fix references to published CVE entries?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The company AUP" },
+        { "id": "b", "text": "The change advisory board" },
+        { "id": "c", "text": "The NVD" },
+        { "id": "d", "text": "The SIEM console" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The NVD enriches CVE entries with scores and references that teams can use for triage. An acceptable use policy and a change board are internal governance, and a console shows alerts rather than a public vulnerability record.",
+    "acronyms": ["CVE", "NVD", "AUP", "SIEM"],
+    "searchTerm": "NVD CVE enrichment",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "A base score runs from 0.0 to 10.0. What does a score of 0.0 mean?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The scanner failed to finish" },
+        { "id": "b", "text": "The flaw has no CVE entry" },
+        { "id": "c", "text": "The metrics measure no impact at all" },
+        { "id": "d", "text": "The vendor has not scored the flaw" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Zero is the bottom of the scale and means the chosen metrics find no measurable impact. It is not an error, a missing CVE entry or an absent vendor score.",
+    "acronyms": ["CVE"],
+    "searchTerm": "CVSS score zero meaning",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 3,
+    "stem": "A feed of attacker addresses has not updated for three weeks. What is the main risk of blocking traffic from it?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The firewall will reject the whole list" },
+        { "id": "b", "text": "The file will be too large to load" },
+        { "id": "c", "text": "Every address on it will be internal" },
+        { "id": "d", "text": "Some addresses may now belong to innocent hosts" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Addresses are reassigned over time, so a stale list can name hosts that are no longer hostile, and blocking them breaks real traffic. The firewall does not refuse a list for being old, size is not the issue, and attacker addresses are rarely internal.",
+    "acronyms": [],
+    "searchTerm": "stale threat feed risk",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "Which change most raises the likelihood that a known flaw will be exploited?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The server's disk is replaced with a larger model" },
+        { "id": "b", "text": "The team adds a second log server beside the first one on the same rack" },
+        { "id": "c", "text": "The host is renamed to match the asset list" },
+        { "id": "d", "text": "The service moves from an isolated segment to a public one" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Exposure to the internet lets anyone reach the flaw, which is the largest jump in likelihood. A larger disk, an extra log server and a new host name change nothing about who can reach the service.",
+    "acronyms": [],
+    "searchTerm": "exposure raises exploit likelihood",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 3,
+    "stem": "A critical flaw sits on a system that cannot be patched for a month. The team blocks the vulnerable port at the firewall and records the finding. What next step is best?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Keep the block in place and track the flaw until the patch is possible" },
+        { "id": "b", "text": "Close the finding as a false positive" },
+        { "id": "c", "text": "Drop the finding, because the port is blocked now and the system is safe" },
+        { "id": "d", "text": "Delay the patch by a year and forget the entry" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The block is a temporary mitigation, so the flaw stays open in the record until a real fix lands, and the block must be checked in the meantime. Closing it as false or treating the block as a permanent fix hides a real flaw from later scans and audits.",
+    "acronyms": [],
+    "searchTerm": "temporary mitigation track finding",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "Which stage of the threat intelligence life cycle checks whether the answers met the questions asked?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Direction" },
+        { "id": "b", "text": "Collection" },
+        { "id": "c", "text": "Processing" },
+        { "id": "d", "text": "Feedback" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Feedback reviews the outcome against the original questions and improves the next round. Direction sets the questions, collection gathers data, and processing cleans it before analysis.",
+    "acronyms": [],
+    "searchTerm": "threat intelligence feedback stage",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "Which TWO raise the likelihood that a published vulnerability will be exploited here?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A working exploit is available to anyone" },
+        { "id": "b", "text": "The affected service is reachable from the internet" },
+        { "id": "c", "text": "The server has a redundant power supply" },
+        { "id": "d", "text": "The team writes the flaw into a ticket" },
+        { "id": "e", "text": "The server disk is encrypted at rest" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "Ready exploit code and internet reachability both make an attack easier to carry out. A redundant supply, a ticket and disk encryption do not make the flaw easier to reach or use.",
+    "acronyms": [],
+    "searchTerm": "exploit availability increases likelihood",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "Which TWO are stages of the threat intelligence life cycle?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Collection" },
+        { "id": "b", "text": "Dissemination" },
+        { "id": "c", "text": "Escalation" },
+        { "id": "d", "text": "Reimaging" },
+        { "id": "e", "text": "Billing" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "Collection gathers the raw data, and dissemination shares the finished findings. Escalation, reimaging and billing belong to incident handling and operations, not to the intelligence cycle.",
+    "acronyms": [],
+    "searchTerm": "threat intelligence cycle stages",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "stem": "Which TWO details most help a team prioritize a vulnerability?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "How critical the affected asset is" },
+        { "id": "b", "text": "Whether attackers are exploiting the flaw now" },
+        { "id": "c", "text": "How many pages the report runs to" },
+        { "id": "d", "text": "When the scanner licence expires" },
+        { "id": "e", "text": "Who ran the scan that morning" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "Asset criticality and active exploitation change how much a fix is worth and how soon it is needed. Report length, licence dates and the scan operator say nothing about risk.",
+    "acronyms": [],
+    "searchTerm": "vulnerability prioritization asset criticality",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.1"],
+    "difficulty": 3,
+    "stem": "Which TWO statements about a CVE entry are correct?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It gives one shared identifier for a known flaw" },
+        { "id": "b", "text": "It points readers to references about the flaw" },
+        { "id": "c", "text": "It always ships the vendor's fix" },
+        { "id": "d", "text": "It sets the fix order for your own network" },
+        { "id": "e", "text": "It proves the flaw is being exploited today" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "The entry standardizes the name and gives references that lead to more detail. It does not carry a fix, does not prioritize for a given network and does not show that attacks are happening.",
+    "acronyms": ["CVE"],
+    "searchTerm": "CVE record contents",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-data-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Use the scan results to triage the findings. The team fixes the most urgent finding first.",
+    "payload": {
+      "caption": "Scan results: score, reachability and exploitation",
+      "columns": ["Finding", "Score", "Reachable from internet", "Exploit used in the wild"],
+      "rows": [
+        ["A", "9.8", "Yes", "Yes"],
+        ["B", "8.1", "Yes", "No"],
+        ["C", "7.5", "No", "No"],
+        ["D", "6.5", "No", "Yes"],
+        ["E", "5.3", "Yes", "No"]
+      ],
+      "fields": [
+        {
+          "id": "first",
+          "label": "Finding to fix first",
+          "options": [
+            { "id": "a", "text": "A" },
+            { "id": "b", "text": "B" },
+            { "id": "c", "text": "C" },
+            { "id": "d", "text": "D" },
+            { "id": "e", "text": "E" }
+          ]
+        },
+        {
+          "id": "reachable",
+          "label": "How many findings are reachable from the internet",
+          "options": [
+            { "id": "two", "text": "2" },
+            { "id": "three", "text": "3" },
+            { "id": "four", "text": "4" }
+          ]
+        },
+        {
+          "id": "offline",
+          "label": "Highest-scoring finding that is not reachable from the internet",
+          "options": [
+            { "id": "c", "text": "C" },
+            { "id": "d", "text": "D" },
+            { "id": "e", "text": "E" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "first": "a", "reachable": "three", "offline": "c" } },
+    "explanation": "Finding A has the top score and is both reachable and exploited, so it comes first. Three findings are reachable: A, B and E. Outside the reachable group, C at 7.5 is higher than D at 6.5.",
+    "partExplanations": {
+      "first": "A combines the highest score with internet access and active exploitation.",
+      "reachable": "A, B and E are marked reachable, so the count is three.",
+      "offline": "Among C and D, C scores 7.5 and D scores 6.5, so C is higher."
+    },
+    "acronyms": [],
+    "searchTerm": "triage scan results by exposure",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-diagram-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Label the six stages of the threat intelligence life cycle in the order they run.",
+    "payload": {
+      "width": 620,
+      "height": 240,
+      "nodes": [
+        { "id": "n1", "x": 20, "y": 20, "w": 170, "h": 60 },
+        { "id": "n2", "x": 225, "y": 20, "w": 170, "h": 60 },
+        { "id": "n3", "x": 430, "y": 20, "w": 170, "h": 60 },
+        { "id": "n4", "x": 20, "y": 140, "w": 170, "h": 60 },
+        { "id": "n5", "x": 225, "y": 140, "w": 170, "h": 60 },
+        { "id": "n6", "x": 430, "y": 140, "w": 170, "h": 60 }
+      ],
+      "edges": [
+        { "from": "n1", "to": "n2" },
+        { "from": "n2", "to": "n3" },
+        { "from": "n3", "to": "n4" },
+        { "from": "n4", "to": "n5" },
+        { "from": "n5", "to": "n6" }
+      ],
+      "zones": [
+        { "id": "z1", "x": 20, "y": 20, "name": "Stage 1" },
+        { "id": "z2", "x": 225, "y": 20, "name": "Stage 2" },
+        { "id": "z3", "x": 430, "y": 20, "name": "Stage 3" },
+        { "id": "z4", "x": 20, "y": 140, "name": "Stage 4" },
+        { "id": "z5", "x": 225, "y": 140, "name": "Stage 5" },
+        { "id": "z6", "x": 430, "y": 140, "name": "Stage 6" }
+      ],
+      "labels": [
+        { "id": "direction", "text": "Set the questions" },
+        { "id": "collection", "text": "Gather the data" },
+        { "id": "processing", "text": "Clean the data" },
+        { "id": "analysis", "text": "Analyze the findings" },
+        { "id": "dissemination", "text": "Share the findings" },
+        { "id": "feedback", "text": "Review the results" }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "direction",
+        "z2": "collection",
+        "z3": "processing",
+        "z4": "analysis",
+        "z5": "dissemination",
+        "z6": "feedback"
+      }
+    },
+    "explanation": "The cycle starts by deciding what to find out, then gathers and cleans raw data. Analysis turns it into findings, dissemination shares them, and feedback measures whether the questions were answered.",
+    "partExplanations": {
+      "z1": "Direction sets the questions before any data is collected.",
+      "z2": "Collection gathers the raw data.",
+      "z3": "Processing cleans and formats the collected data.",
+      "z4": "Analysis turns the data into findings.",
+      "z5": "Dissemination shares the findings with the teams that need them.",
+      "z6": "Feedback checks the results against the questions and improves the next round."
+    },
+    "acronyms": [],
+    "searchTerm": "threat intelligence life cycle diagram",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-config-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A payment host has a critical flaw and cannot be patched this week. Choose the right handling for each item.",
+    "payload": {
+      "fields": [
+        {
+          "id": "group",
+          "label": "Metric group that accounts for this server's role in the network",
+          "options": [
+            { "id": "base", "text": "Base" },
+            { "id": "env", "text": "Environmental" },
+            { "id": "other", "text": "Remediation" }
+          ]
+        },
+        {
+          "id": "priority",
+          "label": "Effect of the known exploit on priority",
+          "options": [
+            { "id": "up", "text": "Raises priority" },
+            { "id": "down", "text": "Lowers priority" },
+            { "id": "same", "text": "No effect" }
+          ]
+        },
+        {
+          "id": "action",
+          "label": "Best action until the patch is available",
+          "options": [
+            { "id": "block", "text": "Block the vulnerable service at the firewall" },
+            { "id": "close", "text": "Close the finding as a false positive" },
+            { "id": "wait", "text": "Wait for the next scan and change nothing" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "group": "env", "priority": "up", "action": "block" } },
+    "explanation": "The environmental group carries local context such as the host's importance. Active exploitation raises priority, and a temporary block cuts exposure until the patch can be applied.",
+    "partExplanations": {
+      "group": "How much the server matters here is an environmental factor.",
+      "priority": "A flaw that is already exploited is more likely to be used, so its priority rises.",
+      "action": "Blocking the vulnerable service reduces exposure while a real fix waits."
+    },
+    "acronyms": [],
+    "searchTerm": "configure vulnerability handling decision",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-1-hotspot-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A finding card is shown. Select every field that raises the priority of this finding.",
+    "payload": {
+      "width": 480,
+      "height": 260,
+      "nodes": [
+        { "id": "n1", "x": 10, "y": 10, "w": 220, "h": 40, "text": "Reachable from internet: Yes" },
+        { "id": "n2", "x": 250, "y": 10, "w": 220, "h": 40, "text": "Vendor: Acme Storage" },
+        { "id": "n3", "x": 10, "y": 70, "w": 220, "h": 40, "text": "Exploit used in the wild: Yes" },
+        { "id": "n4", "x": 250, "y": 70, "w": 220, "h": 40, "text": "Report length: 14 pages" },
+        { "id": "n5", "x": 10, "y": 130, "w": 220, "h": 40, "text": "Host: payment-db-01" },
+        { "id": "n6", "x": 250, "y": 130, "w": 220, "h": 40, "text": "Scanner: internal tool" },
+        { "id": "n7", "x": 10, "y": 190, "w": 220, "h": 40, "text": "Score: 9.8" },
+        { "id": "n8", "x": 250, "y": 190, "w": 220, "h": 40, "text": "Ticket owner: A. Reed" }
+      ],
+      "spots": [
+        { "id": "reach", "x": 10, "y": 10, "w": 220, "h": 40, "name": "Reachable from internet: Yes" },
+        { "id": "vendor", "x": 250, "y": 10, "w": 220, "h": 40, "name": "Vendor: Acme Storage" },
+        { "id": "wild", "x": 10, "y": 70, "w": 220, "h": 40, "name": "Exploit used in the wild: Yes" },
+        { "id": "pages", "x": 250, "y": 70, "w": 220, "h": 40, "name": "Report length: 14 pages" },
+        { "id": "host", "x": 10, "y": 130, "w": 220, "h": 40, "name": "Host: payment-db-01" },
+        { "id": "scanner", "x": 250, "y": 130, "w": 220, "h": 40, "name": "Scanner: internal tool" },
+        { "id": "score", "x": 10, "y": 190, "w": 220, "h": 40, "name": "Score: 9.8" },
+        { "id": "owner", "x": 250, "y": 190, "w": 220, "h": 40, "name": "Ticket owner: A. Reed" }
+      ]
+    },
+    "answer": { "selected": ["reach", "wild", "host", "score"] },
+    "explanation": "Internet reachability, active exploitation, a payment database and a top score all raise priority. The vendor name, report length, scanner type and ticket owner say nothing about how urgent the finding is.",
+    "partExplanations": {
+      "reach": "A service anyone can reach is easier to attack, so priority rises.",
+      "wild": "An exploit already in use is a live danger.",
+      "host": "A payment database holds high-value data, so a failure there costs more.",
+      "score": "A score of 9.8 marks the flaw as critical."
+    },
+    "acronyms": [],
+    "searchTerm": "finding fields that raise priority",
+    "status": "approved"
+  }
+]

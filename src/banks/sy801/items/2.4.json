@@ -1,1 +1,757 @@
-[]
+[
+  {
+    "id": "sy8-2-4-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 1,
+    "stem": "A vendor stopped issuing security fixes for a payroll application that the finance team still uses every day. Which risk does this create?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "New flaws in it stay unpatched" },
+        { "id": "b", "text": "Its licence renews without review" },
+        { "id": "c", "text": "Its files grow larger each month" },
+        { "id": "d", "text": "Its backups stop running on schedule" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A product past its support date receives no fixes, so a newly found flaw can be used and will not be repaired. Licence renewal, file growth and backup schedules are ordinary operations issues, and none of them leaves a known flaw open.",
+    "acronyms": [],
+    "searchTerm": "unsupported product missing security fixes",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 1,
+    "stem": "A file server has missed three months of operating system updates, and the vendor lists fixes for flaws that the server still has. Which action removes those known flaws?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Restart the server every night" },
+        { "id": "b", "text": "Apply the missing updates after testing" },
+        { "id": "c", "text": "Move the server to a different rack" },
+        { "id": "d", "text": "Raise the log retention period" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The missing updates hold the vendor fixes, so testing and applying them removes the flaws the vendor has already repaired. A nightly restart, a new rack position and longer log retention change nothing about the code on the server.",
+    "acronyms": [],
+    "searchTerm": "unpatched system apply updates",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "A factory keeps a control console on an operating system the vendor no longer supports, and the vendor software refuses to run on a newer version. What is the best long-term action?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Add a longer password to the console" },
+        { "id": "b", "text": "Power off the console at night" },
+        { "id": "c", "text": "Replace it with a supported console" },
+        { "id": "d", "text": "Copy the console disk every week" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "An obsolete system cannot be fixed, so the lasting answer is a replacement that still gets support. A longer password, a nightly power-off and weekly disk copies all leave the unsupported code in use, and the first of them only slows one way in.",
+    "acronyms": [],
+    "searchTerm": "obsolete system replace supported model",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "A security team finds a laptop on the office network that no asset record lists and no management agent reports on. Which weakness does this show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A browser with no updates" },
+        { "id": "b", "text": "A weak wireless passphrase" },
+        { "id": "c", "text": "A stale firewall rule" },
+        { "id": "d", "text": "An unmanaged system" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A device that no record and no agent cover is unmanaged: no one knows its patch level or its owner. An outdated browser, a weak passphrase and a stale rule are separate flaws, and the stem gives no evidence of any of them.",
+    "acronyms": [],
+    "searchTerm": "unmanaged system unknown laptop",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 1,
+    "stem": "A web server still accepts connections on a file-sharing port that the application never uses. What is the safest change?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Close the unused port" },
+        { "id": "b", "text": "Move the service to a higher port number" },
+        { "id": "c", "text": "Log every connection to the port" },
+        { "id": "d", "text": "Add a second firewall in front of it" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The service is not needed, so removing it from the network is the cleanest fix and leaves nothing to attack. A different port number still exposes the same service, logging records attacks rather than stopping them, and a second firewall leaves the open port in place.",
+    "acronyms": [],
+    "searchTerm": "unused port open service",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 3,
+    "stem": "A program checks that a file exists and then opens it a moment later. An attacker swaps the file between the two steps, so the program opens a different file than the one it checked. Which weakness is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A buffer overflow" },
+        { "id": "b", "text": "A time-of-check to time-of-use race" },
+        { "id": "c", "text": "A directory traversal" },
+        { "id": "d", "text": "A replay of an old request" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The gap between the check and the use lets the attacker change what the program acts on, which is the time-of-check to time-of-use race. A buffer overflow writes past a memory boundary, directory traversal reaches other folders, and a replay resends a captured request.",
+    "acronyms": [],
+    "searchTerm": "race condition between check and use",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "Users install an update they downloaded from a look-alike site, and the installer is signed with a key the company never trusted. Which control would have stopped the install?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A longer password policy" },
+        { "id": "b", "text": "A nightly backup of the application server" },
+        { "id": "c", "text": "Check the signer against a trusted list" },
+        { "id": "d", "text": "A screen lock after five minutes" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A malicious update carries a signature from an untrusted signer, so a check against the trusted list rejects it before it runs. Password length, backups and screen locks do not inspect the installer, and a backup would only help after the damage.",
+    "acronyms": [],
+    "searchTerm": "malicious update trusted signer",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "Developers put a database password inside the application source, and the repository is shared with contractors. What is the best fix?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Rename the variable that holds the password" },
+        { "id": "b", "text": "Add the repository to a deny list" },
+        { "id": "c", "text": "Compress the source before sharing" },
+        { "id": "d", "text": "Move it to a managed store and rotate it" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Moving the secret out of the code keeps it away from everyone who can read the repository, and rotating it makes the leaked copy useless. A new variable name, a deny list and compression all leave the same password in the source.",
+    "acronyms": [],
+    "searchTerm": "hardcoded secret source repository",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 3,
+    "stem": "When a payment call fails, the service catches the error, logs nothing, and marks the order paid anyway. Which weakness does this show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Exception handling that fails open" },
+        { "id": "b", "text": "A race condition between two updates" },
+        { "id": "c", "text": "A hardcoded secret in the source" },
+        { "id": "d", "text": "An unsupported library version" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The error path skips the check and leaves the safer state, which is failing open, and the missing log hides it. Nothing in the stem shows a timing gap, a stored secret or an unmaintained library.",
+    "acronyms": [],
+    "searchTerm": "unsafe exception handling fails open",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "An attacker logs in as a low-privilege user, then exploits a flaw in the kernel to gain full control of the host. Which kind of vulnerability is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A public storage setting" },
+        { "id": "b", "text": "An operating system flaw" },
+        { "id": "c", "text": "A wireless protocol weakness" },
+        { "id": "d", "text": "A leaked source repository" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The kernel is part of the operating system, so a flaw that turns a normal login into full control is an operating system vulnerability. A storage setting, a wireless protocol and a leaked repository are different surfaces, and none of them matches a kernel flaw.",
+    "acronyms": [],
+    "searchTerm": "operating system kernel privilege escalation",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 3,
+    "stem": "A virtual machine breaks out of its guest boundary and reaches the hypervisor that runs the other guests on the host. Which attack surface does this show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The physical network switch" },
+        { "id": "b", "text": "The wireless access point" },
+        { "id": "c", "text": "The virtualization layer" },
+        { "id": "d", "text": "The backup tape library" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The guest climbed out through the hypervisor, which is the virtualization layer that keeps guests apart. A switch, an access point and a tape library sit on other layers and play no part in a guest escape.",
+    "acronyms": [],
+    "searchTerm": "virtual machine escape hypervisor",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 3,
+    "stem": "A flaw is being used in attacks, and the vendor has not published a fix yet. Which response reduces risk in the meantime?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Wait for the vendor to publish a fix" },
+        { "id": "b", "text": "Remove the application from the inventory" },
+        { "id": "c", "text": "Raise the severity score to the maximum" },
+        { "id": "d", "text": "Add a temporary blocking rule" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "With no fix available, a control that blocks the way the flaw is reached cuts the exposure until the vendor ships a patch. Waiting leaves the system open, removing the inventory entry hides the risk without reducing it, and a higher score only describes the problem.",
+    "acronyms": [],
+    "searchTerm": "zero day compensating control",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "An application stores user passwords with a fast hash and no salt. Which change removes this weakness?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Use a slow, salted password hash" },
+        { "id": "b", "text": "Hash the stored hash a second time" },
+        { "id": "c", "text": "Limit passwords to eight characters" },
+        { "id": "d", "text": "Email each user their stored hash" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A slow, salted hash makes each guess expensive and stops one precomputed table from covering every user. A second hash of the same fast kind is still fast, an eight-character limit weakens the password, and emailing hashes exposes them.",
+    "acronyms": [],
+    "searchTerm": "password hashing salt speed",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "A service account still uses the password it was given four years ago, and three former contractors know it. Which action removes the risk?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Add the account to a monitoring view" },
+        { "id": "b", "text": "Rotate the password and remove the old access" },
+        { "id": "c", "text": "Rename the account to a neutral name" },
+        { "id": "d", "text": "Raise the log level for the account" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A new password ends the value of the old one, and removing the contractors' access takes away their way in. Monitoring, renaming and extra logging help you notice use, but they leave the known password valid.",
+    "acronyms": [],
+    "searchTerm": "stale service account password rotation",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 1,
+    "stem": "An employee plugs an unauthorised wireless access point into a wall port, and laptops in the area start joining it. Which control stops this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A stronger sign-in password for all staff" },
+        { "id": "b", "text": "A longer log retention period" },
+        { "id": "c", "text": "Port security for known devices only" },
+        { "id": "d", "text": "A weekly full backup" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A rogue device needs a live wall port, so port security that admits only known devices shuts the connection down. Password strength, log retention and backups do not control what may attach to a switch port.",
+    "acronyms": [],
+    "searchTerm": "rogue wireless access point port security",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 3,
+    "stem": "A marketing team buys a file-sharing service with a company card and stores campaign material there. Which risk does this create?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The files will be backed up twice" },
+        { "id": "b", "text": "The service will run out of disk space" },
+        { "id": "c", "text": "The team will need more office suite training" },
+        { "id": "d", "text": "Company data sits outside the approved controls" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A service nobody approved receives company material with no review of its access rules, backups or logging, so the data leaves the controls the company set. Double backups, disk space and office suite training are not the security problem.",
+    "acronyms": [],
+    "searchTerm": "shadow information technology unapproved service",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 1,
+    "stem": "A meeting room speaker with Bluetooth pairing left open sits within range of the car park. Which change reduces the risk?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Disable pairing when the room is empty" },
+        { "id": "b", "text": "Give the speaker a fixed network address" },
+        { "id": "c", "text": "Move the speaker nearer the window" },
+        { "id": "d", "text": "Add the speaker to the asset register" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Pairing left open lets anyone in range try to connect, so turning it off when the room is unused closes that path. A fixed address, a window position and an asset entry change nothing about who may pair with the speaker.",
+    "acronyms": [],
+    "searchTerm": "bluetooth pairing left open low power",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 3,
+    "stem": "A support assistant reads documents that customers upload and follows instructions it finds inside them. Which weakness does this open?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A buffer overflow in the chat window" },
+        { "id": "b", "text": "Prompt injection through uploaded content" },
+        { "id": "c", "text": "A weak wireless encryption setting" },
+        { "id": "d", "text": "A stale service account" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Content the model was only meant to read can carry instructions, so an uploader can steer the assistant, which is prompt injection. A buffer overflow is a memory flaw, wireless encryption covers the radio link, and a stale account is a credential problem.",
+    "acronyms": [],
+    "searchTerm": "language model prompt injection uploads",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "A company accepts sign-ins from every application in a partner's identity provider by default. Which change limits the risk?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Add a second password to the partner portal" },
+        { "id": "b", "text": "Log every sign-in to a local file" },
+        { "id": "c", "text": "Trust only the applications you name" },
+        { "id": "d", "text": "Move the portal to a new server" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Trust should cover the applications you know, so naming them and reviewing the list stops an unexpected one from using the trust. A second password, local logging and a new server do not change which applications the partner may assert.",
+    "acronyms": [],
+    "searchTerm": "identity provider trust scope review",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "A staff phone is rooted so that system files can be changed, and it still receives company email. Which control best limits the risk?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A longer email password" },
+        { "id": "b", "text": "A daily mailbox export" },
+        { "id": "c", "text": "A bigger screen lock pattern for the phone" },
+        { "id": "d", "text": "A check that blocks non-compliant phones" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A rooted phone has lost the guarantees the company relies on, so a compliance check can keep it away from company mail. A longer password, an export and a bigger pattern do not detect the modified system or stop the phone from reading mail.",
+    "acronyms": [],
+    "searchTerm": "rooted mobile device compliance check",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 3,
+    "stem": "A cloud storage bucket allows anonymous read access, though the team meant it for internal use only. Which change closes the exposure?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Block public access on the bucket" },
+        { "id": "b", "text": "Rename the bucket to a random name" },
+        { "id": "c", "text": "Turn on versioning for the bucket" },
+        { "id": "d", "text": "Copy the objects to another bucket" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The exposure is the public read setting, so blocking public access removes it. A random name only makes the bucket harder to guess and does not close an anonymous read, versioning keeps older copies, and a copy lands with the same setting unless it is changed too.",
+    "acronyms": [],
+    "searchTerm": "public object storage anonymous access",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "A developer uploads a test file with live access keys to a public code repository. Which response is right?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Delete the file and keep the keys" },
+        { "id": "b", "text": "Revoke the keys, then remove the file" },
+        { "id": "c", "text": "Make the repository private and keep the keys" },
+        { "id": "d", "text": "Add a licence file to the repository" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Anyone may have copied the keys already, so they must be revoked first, and the file is removed afterwards. Deleting the file or making the repository private leaves working keys in unknown hands, and a licence file changes nothing.",
+    "acronyms": [],
+    "searchTerm": "leaked keys public repository",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "A network scan finds 40 devices that appear in no asset record. Which TWO controls reduce the risk from these unmanaged systems?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Admit only known devices at each switch port" },
+        { "id": "b", "text": "Extend the log retention period" },
+        { "id": "c", "text": "Discover the devices and enrol them in the asset system" },
+        { "id": "d", "text": "Turn off the wireless network completely" },
+        { "id": "e", "text": "Shorten the password reset interval" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "Admitting only known devices keeps unknown hardware off the network, and discovery plus enrolment gives each device an owner and a patch level. Longer log retention, a full wireless shutdown and faster password resets do not identify or control these devices.",
+    "acronyms": [],
+    "searchTerm": "unmanaged devices network admission discovery",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "stem": "Live access keys have appeared in a public repository. Which TWO steps limit the harm?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Rewrite the repository history and stop there" },
+        { "id": "b", "text": "Revoke the exposed keys and issue new ones" },
+        { "id": "c", "text": "Add a licence file to the repository" },
+        { "id": "d", "text": "Add a secret scan that blocks new commits" },
+        { "id": "e", "text": "Raise the repository size limit" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "Revoking the keys makes the leaked copies useless, and a scan that blocks new commits stops the same mistake. A history rewrite alone leaves the keys valid, while a licence file and a size limit do nothing for secrets.",
+    "acronyms": [],
+    "searchTerm": "secret scanning block commits",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.4"],
+    "difficulty": 3,
+    "stem": "Which THREE findings suggest that staff use unapproved cloud services?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Proxy logs show uploads to a file-sharing site nobody approved" },
+        { "id": "b", "text": "The office printer needs a new toner cartridge" },
+        { "id": "c", "text": "Expense claims list personal storage subscriptions" },
+        { "id": "d", "text": "The nightly backup finishes earlier than before" },
+        { "id": "e", "text": "Mail records point to an unknown outside provider" },
+        { "id": "f", "text": "A meeting room projector is replaced" }
+      ]
+    },
+    "answer": { "correct": ["a", "c", "e"] },
+    "explanation": "Unapproved uploads, paid subscriptions and outside mail records all show services in use that the company did not choose. A toner order, a faster backup and a projector swap are ordinary equipment events and say nothing about cloud services.",
+    "acronyms": [],
+    "searchTerm": "unsanctioned cloud service signs",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["2.4"],
+    "difficulty": 3,
+    "stem": "A fleet of tablets runs an out-of-date browser and has no management profile. Which TWO steps reduce this attack surface?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Enrol the tablets in a management profile" },
+        { "id": "b", "text": "Give each tablet a longer passcode" },
+        { "id": "c", "text": "Update the browser and block side-loaded apps" },
+        { "id": "d", "text": "Replace the tablet cases" },
+        { "id": "e", "text": "Move the tablets to the guest wireless network" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "A management profile lets the company set and check the tablet, and the browser update with blocked side-loading removes two ways in. A passcode protects one device at sign-in, cases are cosmetic, and the guest network does not change the browser or the apps.",
+    "acronyms": [],
+    "searchTerm": "tablet management browser update",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-match-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["2.4"],
+    "difficulty": 1,
+    "pbqWeight": 5,
+    "stem": "Match each finding to the kind of weakness it shows.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "A flaw is attacked before the vendor publishes a fix" },
+        { "id": "p2", "text": "A file is swapped between the check and the open" },
+        { "id": "p3", "text": "A finance team subscribes to a service nobody approved" },
+        { "id": "p4", "text": "A storage bucket can be read by anyone with the link" },
+        { "id": "p5", "text": "A payroll console runs on a system with no more vendor fixes" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "Unsupported product" },
+        { "id": "c2", "text": "Zero-day flaw" },
+        { "id": "c3", "text": "Time-of-check to time-of-use race" },
+        { "id": "c4", "text": "Public object storage" },
+        { "id": "c5", "text": "Unapproved service in use" }
+      ]
+    },
+    "answer": {
+      "pairs": { "p1": "c2", "p2": "c3", "p3": "c5", "p4": "c4", "p5": "c1" }
+    },
+    "explanation": "Each finding names a different surface: a flaw with no fix, a timing gap, an unapproved service, open storage and a product past support.",
+    "partExplanations": {
+      "p1": "No fix exists yet, so the attack uses a zero-day flaw.",
+      "p2": "The changed file exploits the gap between check and use.",
+      "p3": "A service bought outside the approval process is an unapproved service in use.",
+      "p4": "Anonymous read access is a public object storage setting.",
+      "p5": "A product with no more vendor fixes is unsupported."
+    },
+    "acronyms": [],
+    "searchTerm": "vulnerability types matching",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-buckets-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each finding into the kind of weakness it shows.",
+    "payload": {
+      "buckets": [
+        { "id": "b1", "text": "Patch and support" },
+        { "id": "b2", "text": "Configuration" },
+        { "id": "b3", "text": "Credentials" }
+      ],
+      "items": [
+        { "id": "i1", "text": "A server runs a library version the vendor stopped supporting" },
+        { "id": "i2", "text": "A database password is written in a shared script" },
+        { "id": "i3", "text": "A storage bucket allows anonymous reads" },
+        { "id": "i4", "text": "A service account keeps the password it was created with" },
+        { "id": "i5", "text": "A workstation has missed six months of updates" },
+        { "id": "i6", "text": "A management page is reachable from the internet" }
+      ]
+    },
+    "answer": {
+      "placements": { "i1": "b1", "i2": "b3", "i3": "b2", "i4": "b3", "i5": "b1", "i6": "b2" }
+    },
+    "explanation": "Support and patch level cover the library and the missed updates; configuration covers the bucket setting and the reachable page; credentials cover the stored password and the unchanged service account.",
+    "partExplanations": {
+      "i1": "An unsupported library has no more vendor fixes.",
+      "i2": "A password in a shared script is a stored secret.",
+      "i3": "Anonymous read access is a setting on the bucket.",
+      "i4": "A password that never changes is a stale credential.",
+      "i5": "Six months without updates leaves known flaws in place.",
+      "i6": "A page open to the internet is an exposure set by configuration."
+    },
+    "acronyms": [],
+    "searchTerm": "weakness types sorting",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-order-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["2.4"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A zero-day flaw is announced for a product your team runs. Put the response steps in the order they should run.",
+    "payload": {
+      "steps": [
+        { "id": "s3", "text": "Test the vendor patch in a staging copy" },
+        { "id": "s5", "text": "Verify the fix and record the change" },
+        { "id": "s1", "text": "Confirm which systems run the affected version" },
+        { "id": "s4", "text": "Deploy the tested patch to production" },
+        { "id": "s2", "text": "Apply a temporary blocking rule at the edge" }
+      ]
+    },
+    "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
+    "explanation": "Find the affected systems first, cut the exposure while no fix exists, test the patch when it arrives, deploy it, and verify the result.",
+    "partExplanations": {
+      "0": "You cannot protect systems you have not identified.",
+      "1": "A temporary blocking rule cuts exposure while no patch exists.",
+      "2": "The vendor patch is tested on a copy before production.",
+      "3": "Only the tested patch goes to production.",
+      "4": "Verification and the change record close the response."
+    },
+    "acronyms": [],
+    "searchTerm": "zero day response order",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-2-4-terminal-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": ["2.4"],
+    "difficulty": 3,
+    "pbqWeight": 3,
+    "stem": "A review of an old application server shows the listening services below. Work through each step.",
+    "payload": {
+      "output": [
+        "$ sudo ss -tlnp",
+        "State  Recv-Q Send-Q Local Address:Port  Process",
+        "LISTEN 0      128          0.0.0.0:22    users:((\"sshd\",pid=812,fd=3))",
+        "LISTEN 0      128          0.0.0.0:23    users:((\"telnetd\",pid=914,fd=3))",
+        "LISTEN 0      128          0.0.0.0:8081  users:((\"node\",pid=1533,fd=21))",
+        "LISTEN 0      128        127.0.0.1:5432  users:((\"postgres\",pid=1021,fd=7))"
+      ],
+      "steps": [
+        {
+          "id": "obsolete",
+          "label": "Choose the service that sends its traffic without encryption",
+          "options": [
+            { "id": "o1", "text": "The service on port 23" },
+            { "id": "o2", "text": "The service on port 22" },
+            { "id": "o3", "text": "The service on port 5432" },
+            { "id": "o4", "text": "The service on port 8081" }
+          ]
+        },
+        { "id": "stop", "label": "Type a command that stops and disables the telnet service" },
+        {
+          "id": "block",
+          "label": "Choose the second control that keeps the port closed at the edge",
+          "options": [
+            { "id": "o1", "text": "Allow inbound traffic to port 23" },
+            { "id": "o2", "text": "Deny inbound traffic to port 23" },
+            { "id": "o3", "text": "Move the service to port 2323" },
+            { "id": "o4", "text": "Log traffic to port 23 only" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "obsolete": ["o1"],
+        "stop": [
+          "systemctl disable --now telnetd",
+          "systemctl disable --now telnetd.service",
+          "systemctl stop telnetd",
+          "systemctl stop telnetd.service",
+          "systemctl disable telnetd",
+          "systemctl mask telnetd",
+          "service telnetd stop"
+        ],
+        "block": ["o2"]
+      }
+    },
+    "explanation": "Telnet on port 23 carries credentials and data as plain text, so it is the obsolete listener to remove. Stopping and disabling its unit keeps it off after a reboot, and a firewall rule denying port 23 covers the edge while the service stays gone. Port 22 is the secure shell, 5432 listens only on the loopback address, and 8081 belongs to the application.",
+    "partExplanations": {
+      "obsolete": "Port 23 is telnet, which sends everything in plain text.",
+      "stop": "systemctl disable --now stops the unit and keeps it off after a reboot.",
+      "block": "A deny rule for port 23 closes the edge path as a second layer."
+    },
+    "acronyms": [],
+    "searchTerm": "listening service telnet exposure",
+    "status": "approved"
+  }
+]

@@ -1,1 +1,1642 @@
-[]
+[
+  {
+    "id": "sy8-2-5-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A hospital finds its shared files renamed with a strange extension, and a note on the desktop demands payment in exchange for the decryption key. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Ransomware"
+        },
+        {
+          "id": "b",
+          "text": "A logic bomb"
+        },
+        {
+          "id": "c",
+          "text": "A rootkit"
+        },
+        {
+          "id": "d",
+          "text": "Spyware"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Ransomware encrypts files and demands payment for the key, which is exactly what the renamed files and the note show. A logic bomb triggers on a condition such as a date but does not by itself demand a payment; a rootkit hides an attacker's tools; and spyware collects information quietly instead of locking files.",
+    "acronyms": [],
+    "searchTerm": "ransomware encrypted files note",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A file server slows to a crawl, and the same malicious program appears on every host that shares the network, although no one opened an attachment. Which malware type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A trojan hidden in a game installer"
+        },
+        {
+          "id": "b",
+          "text": "A worm that spreads by itself"
+        },
+        {
+          "id": "c",
+          "text": "Adware bundled with a free tool"
+        },
+        {
+          "id": "d",
+          "text": "A keylogger on the sign-in screen"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A worm copies itself across a network without a user action, so hosts fall one after another with no attachment opened. A trojan needs someone to run the file it hides in, adware shows advertising rather than spreading, and a keylogger records keystrokes on one host instead of spreading.",
+    "acronyms": [],
+    "searchTerm": "worm self spreading network",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 1,
+    "stem": "A user installs a free file converter. It converts files as promised, but each time it runs it also opens a back door into the host. Which malware type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A worm"
+        },
+        {
+          "id": "b",
+          "text": "A logic bomb"
+        },
+        {
+          "id": "c",
+          "text": "A trojan"
+        },
+        {
+          "id": "d",
+          "text": "Ransomware"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A trojan pretends to be useful software and hides its real function, which is the working converter with a back door. A worm spreads by itself over the network, a logic bomb waits for a trigger before it acts, and ransomware encrypts files for payment.",
+    "acronyms": [],
+    "searchTerm": "trojan disguised useful software",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 3,
+    "stem": "An analyst cannot find a known malicious service in the process list, and the driver it uses is also hidden from the endpoint tool. Which malware type gives this behavior?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Adware"
+        },
+        {
+          "id": "b",
+          "text": "A virus"
+        },
+        {
+          "id": "c",
+          "text": "A keylogger"
+        },
+        {
+          "id": "d",
+          "text": "A rootkit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A rootkit hides its processes, drivers and files from the operating system and from many security tools, which explains why the service cannot be seen. Adware displays ads, a virus attaches to files and usually shows up in scans, and a keylogger records input but does not need to hide a whole driver.",
+    "acronyms": [],
+    "searchTerm": "rootkit hidden process driver",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "An administrator finds code in the payroll tool that will delete the archive once a named former employee is still listed after a set date. What is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A logic bomb"
+        },
+        {
+          "id": "b",
+          "text": "A worm"
+        },
+        {
+          "id": "c",
+          "text": "Spyware"
+        },
+        {
+          "id": "d",
+          "text": "A rootkit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A logic bomb runs when a condition is met, here a name still being present after a set date. A worm spreads across hosts, spyware gathers data such as browsing habits, and a rootkit hides tools rather than waiting for a condition.",
+    "acronyms": [],
+    "searchTerm": "logic bomb conditional trigger",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 3,
+    "stem": "An alert shows `powershell.exe` started by a document reader and running a script only in memory, with no new file written to disk. Which malware type fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A virus that infects executables"
+        },
+        {
+          "id": "b",
+          "text": "Fileless malware that runs in memory"
+        },
+        {
+          "id": "c",
+          "text": "Adware that shows pop-ups"
+        },
+        {
+          "id": "d",
+          "text": "Ransomware that encrypts files"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Fileless malware lives in memory and uses a trusted tool such as a shell, so a scan of the disk finds nothing new. A virus needs a file to infect, adware shows advertising, and ransomware encrypts files, which would leave changed files behind.",
+    "acronyms": [],
+    "searchTerm": "fileless malware memory shell",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 1,
+    "stem": "A person without a badge waits behind an employee and walks through the secure door before it closes. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Shoulder surfing"
+        },
+        {
+          "id": "b",
+          "text": "Skimming"
+        },
+        {
+          "id": "c",
+          "text": "Tailgating"
+        },
+        {
+          "id": "d",
+          "text": "Forced entry"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Tailgating follows an authorized person through a door they opened, with no force used. Shoulder surfing watches a screen or keypad, skimming copies card data with a fake reader, and forced entry uses physical pressure on the door.",
+    "acronyms": [],
+    "searchTerm": "tailgating secure door",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 1,
+    "stem": "A visitor in an open office watches an employee type a password reset code from a nearby desk. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Tailgating"
+        },
+        {
+          "id": "b",
+          "text": "Vishing"
+        },
+        {
+          "id": "c",
+          "text": "Skimming"
+        },
+        {
+          "id": "d",
+          "text": "Shoulder surfing"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Shoulder surfing means reading information by looking over someone's shoulder, which is what the visitor does. Tailgating is entering a door behind someone, vishing is a phone call, and skimming copies a card through a device.",
+    "acronyms": [],
+    "searchTerm": "shoulder surfing watching screen",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A card reader at a fuel pump has a loose overlay that copies card data before the real reader sees it. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Skimming"
+        },
+        {
+          "id": "b",
+          "text": "Quishing"
+        },
+        {
+          "id": "c",
+          "text": "Shoulder surfing"
+        },
+        {
+          "id": "d",
+          "text": "Whaling"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Skimming uses a fake reader or overlay to copy card details at a payment point. Quishing uses a QR code, shoulder surfing watches a person, and whaling is a phishing email aimed at a senior executive.",
+    "acronyms": [
+      "QR"
+    ],
+    "searchTerm": "card skimming overlay reader",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A web service goes down as thousands of hosts, most of them home routers, send requests at the same moment. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A protocol downgrade"
+        },
+        {
+          "id": "b",
+          "text": "A distributed denial-of-service attack"
+        },
+        {
+          "id": "c",
+          "text": "A replay attack"
+        },
+        {
+          "id": "d",
+          "text": "Directory traversal"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A distributed denial-of-service attack uses many hosts, often a botnet of compromised routers, to overwhelm a service. A protocol downgrade weakens encryption during a handshake, a replay attack resends captured traffic, and directory traversal reads files outside the web root.",
+    "acronyms": [
+      "DDoS"
+    ],
+    "searchTerm": "distributed denial of service botnet",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 3,
+    "stem": "A client and a server agree on an old, weak version of `TLS` although both support a newer one. Which attack produced this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Cache poisoning"
+        },
+        {
+          "id": "b",
+          "text": "On-path sniffing"
+        },
+        {
+          "id": "c",
+          "text": "A protocol downgrade"
+        },
+        {
+          "id": "d",
+          "text": "A replay attack"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A protocol downgrade pushes two parties onto an older, weaker protocol version, and an attacker in the middle can then read or alter traffic. Cache poisoning plants false records, sniffing reads traffic but does not force the version, and a replay resends captured messages.",
+    "acronyms": [
+      "TLS"
+    ],
+    "searchTerm": "protocol downgrade weaker version",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "An attacker between a laptop and the wireless access point relays traffic and can read it in both directions. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Spoofing a web page"
+        },
+        {
+          "id": "b",
+          "text": "Cache poisoning"
+        },
+        {
+          "id": "c",
+          "text": "A replay attack"
+        },
+        {
+          "id": "d",
+          "text": "An on-path attack"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "An on-path attacker sits between two parties and relays their traffic, so both sides talk through the attacker. Spoofing fakes an identity, cache poisoning plants false name records, and a replay resends a captured message later.",
+    "acronyms": [],
+    "searchTerm": "on path attacker relay traffic",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A resolver stores a false address for a bank's domain, so customers reach a look-alike site. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Domain name cache poisoning"
+        },
+        {
+          "id": "b",
+          "text": "A protocol downgrade"
+        },
+        {
+          "id": "c",
+          "text": "A replay attack"
+        },
+        {
+          "id": "d",
+          "text": "A distributed denial-of-service attack"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Cache poisoning gives a resolver a false record, so every user who asks for the name is sent to the attacker's address. A downgrade weakens a protocol version, a replay resends traffic, and a denial-of-service attack blocks access instead of redirecting it.",
+    "acronyms": [
+      "DNS"
+    ],
+    "searchTerm": "domain cache poisoning resolver",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 1,
+    "stem": "A text message says a parcel is held at a depot and links to a site that asks for card details. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Vishing"
+        },
+        {
+          "id": "b",
+          "text": "Smishing"
+        },
+        {
+          "id": "c",
+          "text": "Whaling"
+        },
+        {
+          "id": "d",
+          "text": "Tailgating"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Smishing is phishing sent by text message, which is what the parcel message is. Vishing is a phone call, whaling targets a senior executive by email, and tailgating is entering a building behind someone.",
+    "acronyms": [
+      "SMS"
+    ],
+    "searchTerm": "smishing text message parcel",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A caller claims to be from the bank fraud team and asks the customer to read out a one-time code. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Smishing"
+        },
+        {
+          "id": "b",
+          "text": "Quishing"
+        },
+        {
+          "id": "c",
+          "text": "Vishing"
+        },
+        {
+          "id": "d",
+          "text": "A deepfake video call"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Vishing is a voice call that pressures the target into giving information or a code. Smishing arrives as a text message, quishing arrives as a QR code, and a deepfake video call uses generated video rather than a phone call.",
+    "acronyms": [
+      "QR"
+    ],
+    "searchTerm": "vishing phone call code",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "An email written to look like a legal notice goes to the chief executive and asks for a transfer to a new account. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Spear phishing of a junior clerk"
+        },
+        {
+          "id": "b",
+          "text": "Quishing"
+        },
+        {
+          "id": "c",
+          "text": "Vishing"
+        },
+        {
+          "id": "d",
+          "text": "Whaling"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Whaling is phishing aimed at a very senior person such as a chief executive. A junior clerk is not the target here, quishing uses a QR code, and vishing uses a phone call rather than email.",
+    "acronyms": [
+      "QR"
+    ],
+    "searchTerm": "whaling executive email transfer",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A poster in the staff room shows a QR code for a new payroll app, and the code leads to a page that asks for the company password. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Quishing"
+        },
+        {
+          "id": "b",
+          "text": "Smishing"
+        },
+        {
+          "id": "c",
+          "text": "Tailgating"
+        },
+        {
+          "id": "d",
+          "text": "Skimming"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Quishing uses a QR code to send the target to an attacker's page. Smishing uses a text message, tailgating is a physical entry trick, and skimming copies card data at a reader.",
+    "acronyms": [
+      "QR"
+    ],
+    "searchTerm": "quishing QR code poster",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 3,
+    "stem": "A clerk joins a video call in which a person who looks and sounds like the director asks for an urgent payment, but the face and voice are generated. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Vishing"
+        },
+        {
+          "id": "b",
+          "text": "A deepfake"
+        },
+        {
+          "id": "c",
+          "text": "Whaling"
+        },
+        {
+          "id": "d",
+          "text": "Skimming"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A deepfake uses generated video or audio to imitate a real person, which is what the clerk sees and hears. Vishing is a phone call, whaling is a phishing email to a senior person, and skimming copies card data.",
+    "acronyms": [],
+    "searchTerm": "deepfake video call payment",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 3,
+    "stem": "An application crashes and then runs attacker code after it receives a very long value in one input field. Which weakness is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Directory traversal"
+        },
+        {
+          "id": "b",
+          "text": "Injection of a query"
+        },
+        {
+          "id": "c",
+          "text": "A buffer overflow"
+        },
+        {
+          "id": "d",
+          "text": "A replay attack"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A buffer overflow writes past the space reserved for input, which crashes the process and can hand control to the attacker's code. Directory traversal reads files outside the web root, injection inserts commands into a query, and a replay resends captured traffic.",
+    "acronyms": [],
+    "searchTerm": "buffer overflow long input",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A request for `../../etc/passwd` on a web server returns a system file. Which attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Injection"
+        },
+        {
+          "id": "b",
+          "text": "A replay attack"
+        },
+        {
+          "id": "c",
+          "text": "Privilege escalation"
+        },
+        {
+          "id": "d",
+          "text": "Directory traversal"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Directory traversal uses parent-folder segments to escape the web root and read files the site should not serve. Injection puts commands into a query, a replay resends a captured request, and privilege escalation gains a higher level of access on the host.",
+    "acronyms": [],
+    "searchTerm": "directory traversal parent folder",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "An attacker tries the same three common passwords against 500 accounts, once per account, and stays under the lockout threshold. Which credential attack is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Password spraying"
+        },
+        {
+          "id": "b",
+          "text": "Brute force against one account"
+        },
+        {
+          "id": "c",
+          "text": "User enumeration"
+        },
+        {
+          "id": "d",
+          "text": "An MFA bypass"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Password spraying spreads a few common passwords across many accounts so no single account locks, which matches the pattern. Brute force concentrates many guesses on one account, user enumeration only discovers which names exist, and an MFA bypass defeats the second factor rather than guessing passwords.",
+    "acronyms": [
+      "MFA"
+    ],
+    "searchTerm": "password spraying many accounts",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A user signs in from an office in one state and, eight minutes later, from a city on another continent, with both sign-ins successful. Which indicator is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Concurrent sessions"
+        },
+        {
+          "id": "b",
+          "text": "Impossible travel"
+        },
+        {
+          "id": "c",
+          "text": "Account lockout"
+        },
+        {
+          "id": "d",
+          "text": "Log manipulation"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Impossible travel flags sign-ins from places too far apart for the time between them, which is what the eight-minute gap shows. Concurrent sessions means two active sessions at once, account lockout means failed attempts froze the account, and log manipulation means records were changed or removed.",
+    "acronyms": [],
+    "searchTerm": "impossible travel sign in locations",
+    "status": "approved",
+    "type": "mcq-single"
+  },
+  {
+    "id": "sy8-2-5-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "An analyst reviews a workstation after a suspected compromise. Which TWO findings are indicators of compromise?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An unsigned program running from a temporary folder"
+        },
+        {
+          "id": "b",
+          "text": "A browser cache cleared by the user at sign-out"
+        },
+        {
+          "id": "c",
+          "text": "An outbound connection to an address no one can account for"
+        },
+        {
+          "id": "d",
+          "text": "A printer driver updated by the print server"
+        },
+        {
+          "id": "e",
+          "text": "A scheduled backup that ran at 01:00"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "An unsigned program in a temporary folder and traffic to an unexplained address both point to malicious activity. A cleared cache, a managed printer driver update and a scheduled backup are all normal events that need no investigation on their own.",
+    "acronyms": [],
+    "searchTerm": "indicators of compromise workstation",
+    "status": "approved",
+    "type": "mcq-multi"
+  },
+  {
+    "id": "sy8-2-5-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A sign-in log shows several thousand failed attempts overnight. Which TWO patterns describe credential attacks rather than other activity?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "One common password tried against many accounts"
+        },
+        {
+          "id": "b",
+          "text": "Many passwords tried against a single account"
+        },
+        {
+          "id": "c",
+          "text": "A file's timestamp changed after an edit"
+        },
+        {
+          "id": "d",
+          "text": "A link flooded with traffic from many hosts"
+        },
+        {
+          "id": "e",
+          "text": "A badge copied to enter a server room"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Trying one password across many accounts is spraying, and trying many passwords on one account is brute force; both are credential attacks. A changed timestamp is a file-system artifact, flooding a link is a denial-of-service attack, and a copied badge is a physical intrusion.",
+    "acronyms": [],
+    "searchTerm": "credential attack patterns failed logins",
+    "status": "approved",
+    "type": "mcq-multi"
+  },
+  {
+    "id": "sy8-2-5-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "stem": "A report lists several attacks. Which TWO are network attacks rather than social engineering?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Intercepting traffic between two hosts"
+        },
+        {
+          "id": "b",
+          "text": "Planting a false address in a resolver cache"
+        },
+        {
+          "id": "c",
+          "text": "Calling a user and pretending to be the service desk"
+        },
+        {
+          "id": "d",
+          "text": "Posting a QR code that leads to a fake page"
+        },
+        {
+          "id": "e",
+          "text": "Texting a user about a held parcel"
+        },
+        {
+          "id": "f",
+          "text": "Leaving a USB drive in a car park"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Intercepting traffic is an on-path attack, and a false resolver record is cache poisoning; both work at the network layer. A phone call, a QR poster, a text message and a dropped USB drive all rely on a person doing something, so they are social engineering.",
+    "acronyms": [
+      "USB",
+      "QR"
+    ],
+    "searchTerm": "network attacks versus social engineering",
+    "status": "approved",
+    "type": "mcq-multi"
+  },
+  {
+    "id": "sy8-2-5-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 3,
+    "stem": "A code review finds several weaknesses in one web application. Which THREE are application attacks rather than human or network tricks?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Inserting a command into a database query"
+        },
+        {
+          "id": "b",
+          "text": "Writing past the end of an input buffer"
+        },
+        {
+          "id": "c",
+          "text": "Requesting parent folders to read a system file"
+        },
+        {
+          "id": "d",
+          "text": "Following an employee through a locked door"
+        },
+        {
+          "id": "e",
+          "text": "Sending a fake invoice to a senior manager"
+        },
+        {
+          "id": "f",
+          "text": "Reading a code from a screen in an open office"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "explanation": "Injection, a buffer overflow and directory traversal all abuse how the application handles input, so they are application attacks. Following someone through a door, sending a fake invoice and reading a screen are physical or social engineering attacks.",
+    "acronyms": [],
+    "searchTerm": "application attack types code review",
+    "status": "approved",
+    "type": "mcq-multi"
+  },
+  {
+    "id": "sy8-2-5-data-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Use the sign-in events table to answer each question.",
+    "payload": {
+      "caption": "Sign-in events, 2026-12-11",
+      "columns": [
+        "Time",
+        "User",
+        "Source",
+        "Result",
+        "Note"
+      ],
+      "rows": [
+        [
+          "07:58",
+          "alice",
+          "198.51.100.24",
+          "success",
+          "office range"
+        ],
+        [
+          "08:10",
+          "alice",
+          "203.0.113.77",
+          "success",
+          "distant range, 12 minutes later"
+        ],
+        [
+          "09:01",
+          "bob",
+          "192.0.2.40",
+          "failure",
+          "wrong password"
+        ],
+        [
+          "09:01",
+          "bob",
+          "192.0.2.40",
+          "failure",
+          "wrong password"
+        ],
+        [
+          "09:02",
+          "bob",
+          "192.0.2.40",
+          "failure",
+          "wrong password"
+        ],
+        [
+          "09:02",
+          "bob",
+          "192.0.2.40",
+          "failure",
+          "wrong password"
+        ],
+        [
+          "09:03",
+          "bob",
+          "192.0.2.40",
+          "failure",
+          "wrong password"
+        ],
+        [
+          "09:03",
+          "bob",
+          "192.0.2.40",
+          "success",
+          "correct password"
+        ],
+        [
+          "10:30",
+          "carol",
+          "198.51.100.9",
+          "success",
+          "laptop"
+        ],
+        [
+          "10:32",
+          "carol",
+          "198.51.100.9",
+          "success",
+          "desktop, second session"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "travel",
+          "label": "User whose events show impossible travel",
+          "options": [
+            {
+              "id": "bob",
+              "text": "bob"
+            },
+            {
+              "id": "alice",
+              "text": "alice"
+            },
+            {
+              "id": "carol",
+              "text": "carol"
+            }
+          ]
+        },
+        {
+          "id": "bobfails",
+          "label": "Failed sign-ins for bob before the success",
+          "options": [
+            {
+              "id": "6",
+              "text": "6"
+            },
+            {
+              "id": "3",
+              "text": "3"
+            },
+            {
+              "id": "5",
+              "text": "5"
+            }
+          ]
+        },
+        {
+          "id": "pattern",
+          "label": "Best label for bob's pattern",
+          "options": [
+            {
+              "id": "brute",
+              "text": "Brute force against one account"
+            },
+            {
+              "id": "spray",
+              "text": "Password spraying across accounts"
+            },
+            {
+              "id": "travel",
+              "text": "Impossible travel"
+            }
+          ]
+        },
+        {
+          "id": "carol",
+          "label": "Indicator shown by carol's last two events",
+          "options": [
+            {
+              "id": "lockout",
+              "text": "Account lockout"
+            },
+            {
+              "id": "log",
+              "text": "Log manipulation"
+            },
+            {
+              "id": "concurrent",
+              "text": "Concurrent sessions"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "travel": "alice",
+        "bobfails": "5",
+        "pattern": "brute",
+        "carol": "concurrent"
+      }
+    },
+    "explanation": "Alice signs in twice from ranges that are far apart 12 minutes apart, which is impossible travel. Bob fails five times and then succeeds from one source, the shape of brute force on one account. Carol holds two active sessions on different devices at the same time.",
+    "partExplanations": {
+      "travel": "Two successful sign-ins 12 minutes apart from distant ranges cannot both be alice at a keyboard.",
+      "bobfails": "Rows at 09:01, 09:01, 09:02, 09:02 and 09:03 all failed, so five attempts failed.",
+      "pattern": "Many guesses on one account from one address is brute force, not spraying across accounts.",
+      "carol": "A laptop and a desktop session open together are concurrent sessions."
+    },
+    "acronyms": [],
+    "searchTerm": "sign in events impossible travel",
+    "status": "approved",
+    "type": "pbq-data"
+  },
+  {
+    "id": "sy8-2-5-diagram-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A workstation was infected by a document that arrived by email. Label each stage of the attack with the event that happened there.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 30,
+          "w": 120,
+          "h": 60,
+          "text": "1 Email delivery"
+        },
+        {
+          "id": "n2",
+          "x": 170,
+          "y": 30,
+          "w": 120,
+          "h": 60,
+          "text": "2 Execution"
+        },
+        {
+          "id": "n3",
+          "x": 320,
+          "y": 30,
+          "w": 120,
+          "h": 60,
+          "text": "3 Persistence"
+        },
+        {
+          "id": "n4",
+          "x": 470,
+          "y": 30,
+          "w": 110,
+          "h": 60,
+          "text": "4 Data theft"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 20,
+          "y": 180,
+          "name": "Stage 1"
+        },
+        {
+          "id": "z2",
+          "x": 170,
+          "y": 180,
+          "name": "Stage 2"
+        },
+        {
+          "id": "z3",
+          "x": 320,
+          "y": 180,
+          "name": "Stage 3"
+        },
+        {
+          "id": "z4",
+          "x": 470,
+          "y": 180,
+          "name": "Stage 4"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "An invoice arrives with an attached document"
+        },
+        {
+          "id": "l2",
+          "text": "A script runs when the reader opens the document"
+        },
+        {
+          "id": "l3",
+          "text": "A scheduled task is added to run at sign-in"
+        },
+        {
+          "id": "l4",
+          "text": "An archive is sent to an outside address"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3",
+        "z4": "l4"
+      }
+    },
+    "explanation": "Each label belongs to the stage it names: delivery brings the document, execution runs the script, persistence adds the scheduled task, and the last stage sends data out.",
+    "partExplanations": {
+      "z1": "Delivery is the message and its attachment reaching the user.",
+      "z2": "Execution is the script starting when the document is opened.",
+      "z3": "A scheduled task survives a restart, which is persistence.",
+      "z4": "Sending an archive out is the data theft stage."
+    },
+    "acronyms": [],
+    "searchTerm": "attack chain email document stages",
+    "status": "approved",
+    "type": "pbq-diagram"
+  },
+  {
+    "id": "sy8-2-5-config-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "An analyst reviews four alerts from one workstation. Set each alert to the kind of indicator it shows.",
+    "payload": {
+      "fields": [
+        {
+          "id": "proc",
+          "label": "The program svc_update.exe runs from the user Temp folder and connects to an unknown address every 60 seconds",
+          "options": [
+            {
+              "id": "process",
+              "text": "Malicious process"
+            },
+            {
+              "id": "logs",
+              "text": "Log manipulation"
+            },
+            {
+              "id": "lockout",
+              "text": "Account lockout"
+            }
+          ]
+        },
+        {
+          "id": "hash",
+          "label": "A file's hash matches a value on the threat feed",
+          "options": [
+            {
+              "id": "timestamp",
+              "text": "Timestamp"
+            },
+            {
+              "id": "hash",
+              "text": "Known malicious hash"
+            },
+            {
+              "id": "strings",
+              "text": "Plaintext strings"
+            }
+          ]
+        },
+        {
+          "id": "artifact",
+          "label": "A browser shortcut sits in the startup folder, but no installer created it",
+          "options": [
+            {
+              "id": "concurrent",
+              "text": "Concurrent sessions"
+            },
+            {
+              "id": "downgrade",
+              "text": "Protocol downgrade"
+            },
+            {
+              "id": "artifact",
+              "text": "File-system artifact"
+            }
+          ]
+        },
+        {
+          "id": "logs",
+          "label": "The audit log has no entries from 02:00 to 03:00, although the service kept running",
+          "options": [
+            {
+              "id": "logs",
+              "text": "Log manipulation"
+            },
+            {
+              "id": "travel",
+              "text": "Impossible travel"
+            },
+            {
+              "id": "resource",
+              "text": "Excessive resource consumption"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "proc": "process",
+        "hash": "hash",
+        "artifact": "artifact",
+        "logs": "logs"
+      }
+    },
+    "explanation": "A program in a temporary folder that calls out on a timer is a suspicious process, and a hash seen on a threat feed is a known-bad file. An unexplained startup shortcut is a file-system artifact, and a gap in the audit log while the service ran points to log manipulation.",
+    "partExplanations": {
+      "proc": "The path and the regular outbound call make the running program the indicator.",
+      "hash": "The file's hash is on the feed, so the file itself is known to be malicious.",
+      "artifact": "A startup entry with no installer behind it is left-over markup on the file system.",
+      "logs": "Missing records for a period when the service ran mean someone edited or deleted them."
+    },
+    "acronyms": [],
+    "searchTerm": "indicator classification process hash artifact",
+    "status": "approved",
+    "type": "pbq-config"
+  },
+  {
+    "id": "sy8-2-5-hotspot-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A user reports that a workstation behaves oddly. Select every entry below that points to possible malware.",
+    "payload": {
+      "width": 480,
+      "height": 220,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "invoice.pdf.exe in Downloads"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "photo.jpg in Pictures"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "text": "svchost.exe run from Temp"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "text": "chrome.exe in Program Files"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "text": "update.ps1 in Startup folder"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "text": "readme.txt on the Desktop"
+        }
+      ],
+      "spots": [
+        {
+          "id": "s1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "invoice.pdf.exe in Downloads"
+        },
+        {
+          "id": "s2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "photo.jpg in Pictures"
+        },
+        {
+          "id": "s3",
+          "x": 10,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "name": "svchost.exe run from Temp"
+        },
+        {
+          "id": "s4",
+          "x": 250,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "name": "chrome.exe in Program Files"
+        },
+        {
+          "id": "s5",
+          "x": 10,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "name": "update.ps1 in Startup folder"
+        },
+        {
+          "id": "s6",
+          "x": 250,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "name": "readme.txt on the Desktop"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "s1",
+        "s3",
+        "s5"
+      ]
+    },
+    "explanation": "A double extension in a download folder hides an executable behind a document name. A system process name running from a user Temp folder is out of place. A script in the startup folder runs at every sign-in and needs an owner. A picture, a browser from Program Files and a text file are ordinary.",
+    "partExplanations": {
+      "s1": "invoice.pdf.exe is an executable, not a document, and the trailing name is meant to mislead.",
+      "s3": "A system process name run from a user temp folder is a classic disguise for malware.",
+      "s5": "A startup script runs automatically for that user, which is a persistence method."
+    },
+    "acronyms": [],
+    "searchTerm": "malware file indicators hotspot",
+    "status": "approved",
+    "type": "pbq-hotspot"
+  }
+]
