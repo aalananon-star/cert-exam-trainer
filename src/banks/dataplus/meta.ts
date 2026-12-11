@@ -119,5 +119,18 @@ export const dataPlusMeta: ExamMeta = {
     { term: 'GMT', expansion: 'Greenwich Mean Time', source: 'community' },
     { term: 'PID', expansion: 'Process Identifier', alternates: ['Process ID'], source: 'community' },
     { term: 'UTC', expansion: 'Coordinated Universal Time', source: 'community' },
+    // community: everyday data and analytics terms, so a learner meets them here and in the questions.
+    { term: 'ACL', expansion: 'Access Control List', source: 'community' },
+    { term: 'AES', expansion: 'Advanced Encryption Standard', source: 'community' },
+    { term: 'HSM', expansion: 'Hardware Security Module', source: 'community' },
+    { term: 'HTTPS', expansion: 'Hypertext Transfer Protocol Secure', source: 'community' },
+    { term: 'KMS', expansion: 'Key Management Service', source: 'community' },
+    { term: 'MD5', expansion: 'Message Digest 5', source: 'community' },
+    { term: 'RAID', expansion: 'Redundant Array of Independent Disks', source: 'community' },
+    { term: 'RBAC', expansion: 'Role-based Access Control', source: 'community' },
+    { term: 'RSA', expansion: 'Rivest-Shamir-Adleman', source: 'community' },
+    { term: 'SMB', expansion: 'Server Message Block', source: 'community' },
+    { term: 'iSCSI', expansion: 'Internet Small Computer Systems Interface', source: 'community' },
+    { term: 'SOX', expansion: 'Sarbanes-Oxley', source: 'community' },
   ],
 };

@@ -4,20 +4,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 1,
     "stem": "A payroll site must stop an attacker on the network from reading the traffic between a browser and the server. Which control does that?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Encrypting the session with TLS" },
-        { "id": "b", "text": "Hashing each request body before it is sent" },
-        { "id": "c", "text": "Compressing the session traffic before it is sent" },
-        { "id": "d", "text": "Signing the session traffic with the server key" }
+        {
+          "id": "a",
+          "text": "Encrypting the session with TLS"
+        },
+        {
+          "id": "b",
+          "text": "Hashing each request body before it is sent"
+        },
+        {
+          "id": "c",
+          "text": "Compressing the session traffic before it is sent"
+        },
+        {
+          "id": "d",
+          "text": "Signing the session traffic with the server key"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "TLS encrypts the session, so an attacker who copies the packets sees ciphertext. A hash is one-way and does not hide the content, compression shrinks the traffic without protecting it, and a signature proves origin and integrity but leaves the content readable.",
-    "acronyms": ["TLS"],
+    "acronyms": [
+      "TLS"
+    ],
     "searchTerm": "TLS encrypts traffic in transit",
     "status": "approved"
   },
@@ -26,18 +46,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "A sender must let a recipient confirm that a contract file came from the sender and was not changed on the way. What does the sender do?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Encrypt the file with the sender's public key" },
-        { "id": "b", "text": "Sign a hash of the file with the sender's private key" },
-        { "id": "c", "text": "Sign the file with the recipient's public key" },
-        { "id": "d", "text": "Hash the file with the recipient's private key" }
+        {
+          "id": "a",
+          "text": "Encrypt the file with the sender's public key"
+        },
+        {
+          "id": "b",
+          "text": "Sign a hash of the file with the sender's private key"
+        },
+        {
+          "id": "c",
+          "text": "Sign the file with the recipient's public key"
+        },
+        {
+          "id": "d",
+          "text": "Hash the file with the recipient's private key"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A signature made with the sender's private key can be checked by anyone who holds the sender's public key, and it covers a hash of the file, so any later change breaks the check. Encrypting with the sender's own public key hides nothing from an attacker, signing needs the signer's own private key, and the sender does not hold the recipient's private key.",
     "acronyms": [],
     "searchTerm": "digital signature sender private key",
@@ -48,18 +86,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 1,
     "stem": "Which description fits a cryptographic hash?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A two-way transform that the right key can reverse" },
-        { "id": "b", "text": "A shared secret that both parties must know first" },
-        { "id": "c", "text": "A one-way transform to a fixed-length value" },
-        { "id": "d", "text": "A key pair used to encrypt and decrypt messages" }
+        {
+          "id": "a",
+          "text": "A two-way transform that the right key can reverse"
+        },
+        {
+          "id": "b",
+          "text": "A shared secret that both parties must know first"
+        },
+        {
+          "id": "c",
+          "text": "A one-way transform to a fixed-length value"
+        },
+        {
+          "id": "d",
+          "text": "A key pair used to encrypt and decrypt messages"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A hash takes input of any size and returns a value of fixed length, and it cannot be reversed to the input. A reversible transform is encryption, a shared secret is a symmetric key, and a key pair belongs to asymmetric encryption, not to hashing.",
     "acronyms": [],
     "searchTerm": "hash function one way fixed length",
@@ -70,18 +126,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "Two staff members pick the same password, yet their stored values are different. Which practice explains this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A unique random salt per stored password" },
-        { "id": "b", "text": "A longer key length for the hash function" },
-        { "id": "c", "text": "A second copy of the hash kept in escrow" },
-        { "id": "d", "text": "A shared private key used for both accounts" }
+        {
+          "id": "a",
+          "text": "A unique random salt per stored password"
+        },
+        {
+          "id": "b",
+          "text": "A longer key length for the hash function"
+        },
+        {
+          "id": "c",
+          "text": "A second copy of the hash kept in escrow"
+        },
+        {
+          "id": "d",
+          "text": "A shared private key used for both accounts"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A salt is different for every stored password, so equal passwords hash to different values. Key length changes the strength of one hash, an escrow copy does not change the output, and a private key is not part of password storage.",
     "acronyms": [],
     "searchTerm": "password salt unique hash",
@@ -92,18 +166,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "The only administrator who knew the backup encryption key has left the company. Records must still be recoverable. Which arrangement makes that possible?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A longer key length for future backups" },
-        { "id": "b", "text": "A key escrow held by a trusted recovery service" },
-        { "id": "c", "text": "A copy of the key on the administrator's old laptop" },
-        { "id": "d", "text": "A new self-signed certificate for the backup server" }
+        {
+          "id": "a",
+          "text": "A longer key length for future backups"
+        },
+        {
+          "id": "b",
+          "text": "A key escrow held by a trusted recovery service"
+        },
+        {
+          "id": "c",
+          "text": "A copy of the key on the administrator's old laptop"
+        },
+        {
+          "id": "d",
+          "text": "A new self-signed certificate for the backup server"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Key escrow keeps a protected third copy that the organization can reach when the normal holder is gone. A longer key does not bring back a lost one, the old laptop may be wiped or unavailable, and a certificate does not decrypt the backups.",
     "acronyms": [],
     "searchTerm": "key escrow recovery backups",
@@ -114,18 +206,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 1,
     "stem": "Which service does a certificate authority provide when it issues a certificate?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It stores the private keys of every server it certifies" },
-        { "id": "b", "text": "It encrypts all traffic between the server and its clients" },
-        { "id": "c", "text": "It confirms an identity and signs its public key" },
-        { "id": "d", "text": "It shortens the key so browsers can read it faster" }
+        {
+          "id": "a",
+          "text": "It stores the private keys of every server it certifies"
+        },
+        {
+          "id": "b",
+          "text": "It encrypts all traffic between the server and its clients"
+        },
+        {
+          "id": "c",
+          "text": "It confirms an identity and signs its public key"
+        },
+        {
+          "id": "d",
+          "text": "It shortens the key so browsers can read it faster"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A certificate authority checks who owns a name and then signs a certificate that binds that identity to a public key. The private key stays with the owner, traffic encryption is done by the session protocol, and shortening a key would weaken it.",
     "acronyms": [],
     "searchTerm": "certificate authority signs public key",
@@ -136,20 +246,43 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "A gateway must learn whether a certificate was revoked without downloading the issuer's full list. Which mechanism does that?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A CSR sent by the server" },
-        { "id": "b", "text": "An OCSP response from the issuer" },
-        { "id": "c", "text": "A CRL downloaded from the issuer" },
-        { "id": "d", "text": "A PKI trust anchor file" }
+        {
+          "id": "a",
+          "text": "A CSR sent by the server"
+        },
+        {
+          "id": "b",
+          "text": "An OCSP response from the issuer"
+        },
+        {
+          "id": "c",
+          "text": "A CRL downloaded from the issuer"
+        },
+        {
+          "id": "d",
+          "text": "A PKI trust anchor file"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "The online certificate status protocol answers a question about one certificate, which avoids the whole list. A certificate revocation list is that full list, a certificate signing request asks for a new certificate, and a public key infrastructure is the system that holds all the parts.",
-    "acronyms": ["CSR", "OCSP", "CRL", "PKI"],
+    "acronyms": [
+      "CSR",
+      "OCSP",
+      "CRL",
+      "PKI"
+    ],
     "searchTerm": "OCSP versus certificate revocation list",
     "status": "approved"
   },
@@ -158,18 +291,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "A lab web server presents a certificate that it signed itself. What happens when an outside user opens the site?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The browser warns it cannot trust the certificate" },
-        { "id": "b", "text": "The browser blocks the site at the network layer" },
-        { "id": "c", "text": "A public authority renews the certificate automatically" },
-        { "id": "d", "text": "The session is encrypted with the site's private key alone" }
+        {
+          "id": "a",
+          "text": "The browser warns it cannot trust the certificate"
+        },
+        {
+          "id": "b",
+          "text": "The browser blocks the site at the network layer"
+        },
+        {
+          "id": "c",
+          "text": "A public authority renews the certificate automatically"
+        },
+        {
+          "id": "d",
+          "text": "The session is encrypted with the site's private key alone"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A browser trusts a certificate only when it chains to a root already in its store, and a self-signed certificate has no such chain, so the browser warns. The network still carries the traffic, no outside authority is involved, and a session uses both keys, not just the private one.",
     "acronyms": [],
     "searchTerm": "self-signed certificate browser warning",
@@ -180,18 +331,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 3,
     "stem": "A team buys a certificate for `*.shop.example.com`. Which name does it cover?",
     "payload": {
       "options": [
-        { "id": "a", "text": "`shop.example.com`" },
-        { "id": "b", "text": "`eu.orders.shop.example.com`" },
-        { "id": "c", "text": "`orders.shop.example.com`" },
-        { "id": "d", "text": "`example.com`" }
+        {
+          "id": "a",
+          "text": "`shop.example.com`"
+        },
+        {
+          "id": "b",
+          "text": "`eu.orders.shop.example.com`"
+        },
+        {
+          "id": "c",
+          "text": "`orders.shop.example.com`"
+        },
+        {
+          "id": "d",
+          "text": "`example.com`"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A wildcard replaces exactly one label on the left, so it covers orders.shop.example.com and nothing else here. It does not cover the parent name itself, two labels deep, or the bare domain.",
     "acronyms": [],
     "searchTerm": "wildcard certificate single label",
@@ -202,18 +371,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "What does a server send to a certificate authority in a certificate signing request?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Its private key, so the authority can confirm ownership" },
-        { "id": "b", "text": "A copy of the authority's root certificate" },
-        { "id": "c", "text": "The list of certificates the authority revoked" },
-        { "id": "d", "text": "Its public key with the identity details to be certified" }
+        {
+          "id": "a",
+          "text": "Its private key, so the authority can confirm ownership"
+        },
+        {
+          "id": "b",
+          "text": "A copy of the authority's root certificate"
+        },
+        {
+          "id": "c",
+          "text": "The list of certificates the authority revoked"
+        },
+        {
+          "id": "d",
+          "text": "Its public key with the identity details to be certified"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "The request carries the public key and the names to certify, and the requester signs it with the private key, which never leaves the server. The root certificate is already held by the authority, and the revocation list is something the authority publishes.",
     "acronyms": [],
     "searchTerm": "certificate signing request contents",
@@ -224,18 +411,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "Most secure sessions use asymmetric encryption only to agree on a session key. Why?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Asymmetric operations are far slower for bulk data" },
-        { "id": "b", "text": "Asymmetric keys cannot be kept secret" },
-        { "id": "c", "text": "Symmetric keys cannot be exchanged at all" },
-        { "id": "d", "text": "Asymmetric encryption cannot work with certificates" }
+        {
+          "id": "a",
+          "text": "Asymmetric operations are far slower for bulk data"
+        },
+        {
+          "id": "b",
+          "text": "Asymmetric keys cannot be kept secret"
+        },
+        {
+          "id": "c",
+          "text": "Symmetric keys cannot be exchanged at all"
+        },
+        {
+          "id": "d",
+          "text": "Asymmetric encryption cannot work with certificates"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Asymmetric math is expensive, so it is used once to protect a fast symmetric key, which then carries the bulk of the data. Asymmetric keys can be kept secret, symmetric keys are exchanged under asymmetric protection, and certificates exist to carry asymmetric public keys.",
     "acronyms": [],
     "searchTerm": "asymmetric only for session key",
@@ -246,18 +451,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 3,
     "stem": "Two offices must agree on a shared secret while an attacker records every packet. Which property of a key exchange makes this safe?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The secret is sent once, protected by a password both sides know" },
-        { "id": "b", "text": "Each side derives the secret without sending it" },
-        { "id": "c", "text": "The secret is hidden in a packet header using obfuscation" },
-        { "id": "d", "text": "The secret is sent in clear text, then replaced with a session key" }
+        {
+          "id": "a",
+          "text": "The secret is sent once, protected by a password both sides know"
+        },
+        {
+          "id": "b",
+          "text": "Each side derives the secret without sending it"
+        },
+        {
+          "id": "c",
+          "text": "The secret is hidden in a packet header using obfuscation"
+        },
+        {
+          "id": "d",
+          "text": "The secret is sent in clear text, then replaced with a session key"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "In a key exchange each side sends public values and both derive the same secret, which never crosses the link and cannot be worked out from the recorded packets. Sending the secret, even under a shared password, and hiding it by obfuscation both leave it recoverable.",
     "acronyms": [],
     "searchTerm": "key exchange shared secret",
@@ -268,18 +491,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 1,
     "stem": "A laptop with customer files is stolen from a car. Which control keeps the files unreadable to the thief?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A screen lock that asks for a password after a minute" },
-        { "id": "b", "text": "A file integrity check that runs at each boot" },
-        { "id": "c", "text": "Full disk encryption unlocked by a passphrase at boot" },
-        { "id": "d", "text": "A backup copy of the drive held at the office" }
+        {
+          "id": "a",
+          "text": "A screen lock that asks for a password after a minute"
+        },
+        {
+          "id": "b",
+          "text": "A file integrity check that runs at each boot"
+        },
+        {
+          "id": "c",
+          "text": "Full disk encryption unlocked by a passphrase at boot"
+        },
+        {
+          "id": "d",
+          "text": "A backup copy of the drive held at the office"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Full disk encryption keeps the whole drive as ciphertext, so the files stay unreadable without the passphrase. A screen lock is bypassed by removing the drive, an integrity check only notices change, and a backup helps recovery but not confidentiality.",
     "acronyms": [],
     "searchTerm": "stolen laptop full disk encryption",
@@ -290,20 +531,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "One report file must stay encrypted when it is copied to a USB drive, while the rest of the laptop stays readable. Which level fits?",
     "payload": {
       "options": [
-        { "id": "a", "text": "File-level encryption" },
-        { "id": "b", "text": "Full disk encryption" },
-        { "id": "c", "text": "Volume encryption" },
-        { "id": "d", "text": "Database encryption" }
+        {
+          "id": "a",
+          "text": "File-level encryption"
+        },
+        {
+          "id": "b",
+          "text": "Full disk encryption"
+        },
+        {
+          "id": "c",
+          "text": "Volume encryption"
+        },
+        {
+          "id": "d",
+          "text": "Database encryption"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "File-level encryption travels with the file, so a copy on a USB drive is still ciphertext. Full disk and volume encryption cover a whole device or volume and do not follow the copy, and database encryption protects rows inside the database.",
-    "acronyms": ["USB"],
+    "acronyms": [
+      "USB"
+    ],
     "searchTerm": "file level encryption portable copy",
     "status": "approved"
   },
@@ -312,18 +573,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 3,
     "stem": "A health system must give each patient record its own key, so one exposed key affects only that record. Which encryption level does this describe?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Volume-level encryption" },
-        { "id": "b", "text": "File-level encryption" },
-        { "id": "c", "text": "Database-level encryption" },
-        { "id": "d", "text": "Record-level encryption" }
+        {
+          "id": "a",
+          "text": "Volume-level encryption"
+        },
+        {
+          "id": "b",
+          "text": "File-level encryption"
+        },
+        {
+          "id": "c",
+          "text": "Database-level encryption"
+        },
+        {
+          "id": "d",
+          "text": "Record-level encryption"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Record-level encryption uses a separate key for each record, which limits the damage when one key leaks. Volume and file encryption work at the storage layer, and database-level encryption normally covers the whole store under one arrangement.",
     "acronyms": [],
     "searchTerm": "record level encryption per record key",
@@ -334,18 +613,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "Backup tapes are shipped to an offsite vault, where they sit for a year. Which protection do they need while they are stored there?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A signature on each tape label" },
-        { "id": "b", "text": "Encryption at rest with a key kept separately" },
-        { "id": "c", "text": "A hash of the tape contents printed on the box" },
-        { "id": "d", "text": "Compression of each tape before it leaves" }
+        {
+          "id": "a",
+          "text": "A signature on each tape label"
+        },
+        {
+          "id": "b",
+          "text": "Encryption at rest with a key kept separately"
+        },
+        {
+          "id": "c",
+          "text": "A hash of the tape contents printed on the box"
+        },
+        {
+          "id": "d",
+          "text": "Compression of each tape before it leaves"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Data sitting in a vault needs encryption at rest, and keeping the key apart means a stolen tape is useless on its own. A signature and a hash detect change but leave the data readable, and compression is not protection.",
     "acronyms": [],
     "searchTerm": "offsite backup encryption at rest",
@@ -356,18 +653,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 3,
     "stem": "A signing tool signs a fingerprint of a large installer, not the whole file. Why?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A hash proves who built the installer" },
-        { "id": "b", "text": "A signature over the whole file would be unreadable" },
-        { "id": "c", "text": "The hash is small and changes with the file" },
-        { "id": "d", "text": "A hash can be reversed to check the file's contents" }
+        {
+          "id": "a",
+          "text": "A hash proves who built the installer"
+        },
+        {
+          "id": "b",
+          "text": "A signature over the whole file would be unreadable"
+        },
+        {
+          "id": "c",
+          "text": "The hash is small and changes with the file"
+        },
+        {
+          "id": "d",
+          "text": "A hash can be reversed to check the file's contents"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Signing a hash is fast, and the hash changes completely if any byte of the file changes, so the signature still covers the whole file. A hash says nothing about who built the file, a larger signature would still be readable, and a hash cannot be reversed.",
     "acronyms": [],
     "searchTerm": "sign a hash of the file",
@@ -378,18 +693,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "A team wants to make a brute-force attack on a symmetric key as expensive as possible. Which change does that?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Splitting the key in two and storing both halves on one server" },
-        { "id": "b", "text": "Adding a salt to each encrypted block" },
-        { "id": "c", "text": "Compressing the plaintext before encryption" },
-        { "id": "d", "text": "Increasing the key length" }
+        {
+          "id": "a",
+          "text": "Splitting the key in two and storing both halves on one server"
+        },
+        {
+          "id": "b",
+          "text": "Adding a salt to each encrypted block"
+        },
+        {
+          "id": "c",
+          "text": "Compressing the plaintext before encryption"
+        },
+        {
+          "id": "d",
+          "text": "Increasing the key length"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Each extra bit doubles the number of keys an attacker must try, so key length is the direct cost of a brute-force search. Splitting a key on one server adds no strength, a salt belongs in password hashing, and compression does not change the key space.",
     "acronyms": [],
     "searchTerm": "key length brute force cost",
@@ -400,18 +733,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "A server's private key is copied from a stolen laptop. What should the team do first?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Revoke the certificate, then issue a new key pair" },
-        { "id": "b", "text": "Wait for the certificate to expire on its own" },
-        { "id": "c", "text": "Publish the certificate in the trust store" },
-        { "id": "d", "text": "Request a longer validity period for the certificate" }
+        {
+          "id": "a",
+          "text": "Revoke the certificate, then issue a new key pair"
+        },
+        {
+          "id": "b",
+          "text": "Wait for the certificate to expire on its own"
+        },
+        {
+          "id": "c",
+          "text": "Publish the certificate in the trust store"
+        },
+        {
+          "id": "d",
+          "text": "Request a longer validity period for the certificate"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Revocation tells clients to stop trusting the certificate, and a fresh key pair removes the copy the attacker holds. Waiting leaves the thief able to impersonate the server, adding it to a trust store spreads the risk, and a longer validity period keeps the exposed certificate alive longer.",
     "acronyms": [],
     "searchTerm": "revoke certificate after key theft",
@@ -422,18 +773,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 3,
     "stem": "A team minifies a script and renames its variables to hide an embedded value. Why is this not protection for that value?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Minifying a script removes the value completely" },
-        { "id": "b", "text": "Renaming variables encrypts the value with a public key" },
-        { "id": "c", "text": "Minifying a script adds a digital signature to the value" },
-        { "id": "d", "text": "Obfuscation hides meaning, not the value" }
+        {
+          "id": "a",
+          "text": "Minifying a script removes the value completely"
+        },
+        {
+          "id": "b",
+          "text": "Renaming variables encrypts the value with a public key"
+        },
+        {
+          "id": "c",
+          "text": "Minifying a script adds a digital signature to the value"
+        },
+        {
+          "id": "d",
+          "text": "Obfuscation hides meaning, not the value"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Obfuscation makes code harder to read, but the value is still present and can be found with effort. Minifying does not delete it, renaming does not encrypt anything, and minifying adds no signature.",
     "acronyms": [],
     "searchTerm": "obfuscation is not encryption",
@@ -444,18 +813,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 1,
     "stem": "A download page publishes a short value so users can confirm the file arrived unchanged. Which mechanism produces that value?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A self-signed certificate" },
-        { "id": "b", "text": "A symmetric session key" },
-        { "id": "c", "text": "A cryptographic hash of the file" },
-        { "id": "d", "text": "A key escrow record" }
+        {
+          "id": "a",
+          "text": "A self-signed certificate"
+        },
+        {
+          "id": "b",
+          "text": "A symmetric session key"
+        },
+        {
+          "id": "c",
+          "text": "A cryptographic hash of the file"
+        },
+        {
+          "id": "d",
+          "text": "A key escrow record"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A hash of the file lets each user work out the same value and compare, so any change shows. A certificate proves a server identity, a session key protects traffic, and an escrow record is a stored key copy.",
     "acronyms": [],
     "searchTerm": "hash value verify download integrity",
@@ -466,18 +853,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "An analyst wants to send a file that only the named recipient can read. Which key encrypts the file?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The sender's private key" },
-        { "id": "b", "text": "The recipient's public key" },
-        { "id": "c", "text": "The recipient's private key" },
-        { "id": "d", "text": "The sender's public key" }
+        {
+          "id": "a",
+          "text": "The sender's private key"
+        },
+        {
+          "id": "b",
+          "text": "The recipient's public key"
+        },
+        {
+          "id": "c",
+          "text": "The recipient's private key"
+        },
+        {
+          "id": "d",
+          "text": "The sender's public key"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Only the recipient's private key matches the recipient's public key, so encrypting with that public key keeps everyone else out. The sender's keys belong to the sender, and the recipient's private key is not something the sender holds.",
     "acronyms": [],
     "searchTerm": "encrypt with recipient public key",
@@ -488,19 +893,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "Which TWO actions use asymmetric cryptography?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Encrypting a file for one recipient with their public key" },
-        { "id": "b", "text": "Encrypting a backup with one shared key" },
-        { "id": "c", "text": "Signing a document with the sender's private key" },
-        { "id": "d", "text": "Hashing a download so users can check it" },
-        { "id": "e", "text": "Salting a password before it is stored" }
+        {
+          "id": "a",
+          "text": "Encrypting a file for one recipient with their public key"
+        },
+        {
+          "id": "b",
+          "text": "Encrypting a backup with one shared key"
+        },
+        {
+          "id": "c",
+          "text": "Signing a document with the sender's private key"
+        },
+        {
+          "id": "d",
+          "text": "Hashing a download so users can check it"
+        },
+        {
+          "id": "e",
+          "text": "Salting a password before it is stored"
+        }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
     "explanation": "Asymmetric cryptography uses a key pair, as when a public key encrypts for its owner or a private key signs. One shared key is symmetric encryption, and hashing and salting are one-way operations with no key pair.",
     "acronyms": [],
     "searchTerm": "asymmetric cryptography key pair uses",
@@ -511,20 +938,45 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "Which TWO effects does a unique salt have on stored passwords?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It makes the stored hash reversible for support staff" },
-        { "id": "b", "text": "The same password produces different stored values" },
-        { "id": "c", "text": "It removes the need for a long password" },
-        { "id": "d", "text": "Precomputed tables must be rebuilt for each salt" },
-        { "id": "e", "text": "It encrypts the password so staff can read it back" },
-        { "id": "f", "text": "It shortens the hash so it fits in the database" }
+        {
+          "id": "a",
+          "text": "It makes the stored hash reversible for support staff"
+        },
+        {
+          "id": "b",
+          "text": "The same password produces different stored values"
+        },
+        {
+          "id": "c",
+          "text": "It removes the need for a long password"
+        },
+        {
+          "id": "d",
+          "text": "Precomputed tables must be rebuilt for each salt"
+        },
+        {
+          "id": "e",
+          "text": "It encrypts the password so staff can read it back"
+        },
+        {
+          "id": "f",
+          "text": "It shortens the hash so it fits in the database"
+        }
       ]
     },
-    "answer": { "correct": ["b", "d"] },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
     "explanation": "A unique salt changes the input for each account, so equal passwords give different hashes and a precomputed table no longer pays off. A salt does not reverse a hash, does not replace password length, and does not encrypt or shorten anything.",
     "acronyms": [],
     "searchTerm": "salt stops precomputed tables",
@@ -535,20 +987,46 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 3,
     "stem": "Which THREE belong in a sound key management policy?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Rotate keys on a schedule" },
-        { "id": "b", "text": "Share one key across every system to simplify tracking" },
-        { "id": "c", "text": "Restrict key access to the roles that need it" },
-        { "id": "d", "text": "Keep a recovery copy that a quorum can reach" },
-        { "id": "e", "text": "Store keys beside the backups they protect" },
-        { "id": "f", "text": "Email keys to new staff when they ask" }
+        {
+          "id": "a",
+          "text": "Rotate keys on a schedule"
+        },
+        {
+          "id": "b",
+          "text": "Share one key across every system to simplify tracking"
+        },
+        {
+          "id": "c",
+          "text": "Restrict key access to the roles that need it"
+        },
+        {
+          "id": "d",
+          "text": "Keep a recovery copy that a quorum can reach"
+        },
+        {
+          "id": "e",
+          "text": "Store keys beside the backups they protect"
+        },
+        {
+          "id": "f",
+          "text": "Email keys to new staff when they ask"
+        }
       ]
     },
-    "answer": { "correct": ["a", "c", "d"] },
+    "answer": {
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
     "explanation": "Scheduled rotation limits the life of a leaked key, least privilege limits who can use it, and a quorum-held recovery copy keeps data recoverable without one person holding all power. One shared key widens every breach, storing keys with the data defeats encryption, and email is not a safe path for a key.",
     "acronyms": [],
     "searchTerm": "key management rotation and escrow",
@@ -559,19 +1037,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "Which TWO statements about certificates are true?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A certificate binds a public key to an identity" },
-        { "id": "b", "text": "A certificate contains the private key of its owner" },
-        { "id": "c", "text": "A certificate can be revoked before it expires" },
-        { "id": "d", "text": "A self-signed certificate is trusted by every browser" },
-        { "id": "e", "text": "An expired certificate is deleted from the server automatically" }
+        {
+          "id": "a",
+          "text": "A certificate binds a public key to an identity"
+        },
+        {
+          "id": "b",
+          "text": "A certificate contains the private key of its owner"
+        },
+        {
+          "id": "c",
+          "text": "A certificate can be revoked before it expires"
+        },
+        {
+          "id": "d",
+          "text": "A self-signed certificate is trusted by every browser"
+        },
+        {
+          "id": "e",
+          "text": "An expired certificate is deleted from the server automatically"
+        }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
     "explanation": "A certificate ties a public key to a checked identity, and an issuer can revoke one at any time, for example after a key is stolen. The private key never goes in the certificate, a self-signed certificate is not trusted by default, and expiry stops trust without deleting the file.",
     "acronyms": [],
     "searchTerm": "certificate binding and revocation",
@@ -582,27 +1082,67 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-match",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "pbqWeight": 5,
     "stem": "Match each part of a public key infrastructure to the job it does.",
     "payload": {
       "prompts": [
-        { "id": "p1", "text": "Certificate authority" },
-        { "id": "p2", "text": "Certificate revocation list" },
-        { "id": "p3", "text": "Online certificate status protocol" },
-        { "id": "p4", "text": "Key escrow" },
-        { "id": "p5", "text": "Certificate signing request" }
+        {
+          "id": "p1",
+          "text": "Certificate authority"
+        },
+        {
+          "id": "p2",
+          "text": "Certificate revocation list"
+        },
+        {
+          "id": "p3",
+          "text": "Online certificate status protocol"
+        },
+        {
+          "id": "p4",
+          "text": "Key escrow"
+        },
+        {
+          "id": "p5",
+          "text": "Certificate signing request"
+        }
       ],
       "choices": [
-        { "id": "c1", "text": "A recovery copy of a key held by a trusted third party" },
-        { "id": "c2", "text": "A message that carries a public key and identity details for signing" },
-        { "id": "c3", "text": "A published list of certificates the issuer has withdrawn" },
-        { "id": "c4", "text": "A service that answers whether one certificate is still valid" },
-        { "id": "c5", "text": "A trusted party that checks identity and signs certificates" }
+        {
+          "id": "c1",
+          "text": "A recovery copy of a key held by a trusted third party"
+        },
+        {
+          "id": "c2",
+          "text": "A message that carries a public key and identity details for signing"
+        },
+        {
+          "id": "c3",
+          "text": "A published list of certificates the issuer has withdrawn"
+        },
+        {
+          "id": "c4",
+          "text": "A service that answers whether one certificate is still valid"
+        },
+        {
+          "id": "c5",
+          "text": "A trusted party that checks identity and signs certificates"
+        }
       ]
     },
-    "answer": { "pairs": { "p1": "c5", "p2": "c3", "p3": "c4", "p4": "c1", "p5": "c2" } },
+    "answer": {
+      "pairs": {
+        "p1": "c5",
+        "p2": "c3",
+        "p3": "c4",
+        "p4": "c1",
+        "p5": "c2"
+      }
+    },
     "explanation": "The authority issues the certificate, the list and the status service report revocation in different ways, escrow keeps a recoverable copy, and the request is what an applicant sends in.",
     "partExplanations": {
       "p1": "The authority checks identity and signs the certificate.",
@@ -620,22 +1160,48 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-buckets",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 1,
     "pbqWeight": 6,
     "stem": "Sort each control by what it protects.",
     "payload": {
       "buckets": [
-        { "id": "rest", "text": "Data at rest" },
-        { "id": "transit", "text": "Data in transit" }
+        {
+          "id": "rest",
+          "text": "Data at rest"
+        },
+        {
+          "id": "transit",
+          "text": "Data in transit"
+        }
       ],
       "items": [
-        { "id": "i1", "text": "Full disk encryption on a field laptop" },
-        { "id": "i2", "text": "TLS between a browser and a web server" },
-        { "id": "i3", "text": "An IPSec tunnel between two offices" },
-        { "id": "i4", "text": "Encryption of a database file on disk" },
-        { "id": "i5", "text": "Encryption of a report before it is uploaded" },
-        { "id": "i6", "text": "A VPN link from a home worker to head office" }
+        {
+          "id": "i1",
+          "text": "Full disk encryption on a field laptop"
+        },
+        {
+          "id": "i2",
+          "text": "TLS between a browser and a web server"
+        },
+        {
+          "id": "i3",
+          "text": "An IPSec tunnel between two offices"
+        },
+        {
+          "id": "i4",
+          "text": "Encryption of a database file on disk"
+        },
+        {
+          "id": "i5",
+          "text": "Encryption of a report before it is uploaded"
+        },
+        {
+          "id": "i6",
+          "text": "A VPN link from a home worker to head office"
+        }
       ]
     },
     "answer": {
@@ -657,7 +1223,11 @@
       "i5": "Encrypting before upload protects the stored copy.",
       "i6": "The link carries the packets, so the data is in transit."
     },
-    "acronyms": ["TLS", "IPSec", "VPN"],
+    "acronyms": [
+      "TLS",
+      "IPSec",
+      "VPN"
+    ],
     "searchTerm": "data at rest versus in transit",
     "status": "approved"
   },
@@ -666,20 +1236,45 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-order",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "pbqWeight": 5,
     "stem": "Put the steps for getting a public certificate for a web server in the order they run.",
     "payload": {
       "steps": [
-        { "id": "s3", "text": "The authority checks the identity and signs the request" },
-        { "id": "s1", "text": "The server generates a key pair" },
-        { "id": "s4", "text": "The signed certificate is returned to the team" },
-        { "id": "s2", "text": "The team creates a certificate signing request" },
-        { "id": "s5", "text": "The certificate and its chain are installed on the server" }
+        {
+          "id": "s3",
+          "text": "The authority checks the identity and signs the request"
+        },
+        {
+          "id": "s1",
+          "text": "The server generates a key pair"
+        },
+        {
+          "id": "s4",
+          "text": "The signed certificate is returned to the team"
+        },
+        {
+          "id": "s2",
+          "text": "The team creates a certificate signing request"
+        },
+        {
+          "id": "s5",
+          "text": "The certificate and its chain are installed on the server"
+        }
       ]
     },
-    "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
     "explanation": "The key pair comes first, the request carries the public key to the authority, the authority signs after checking identity, the certificate comes back, and only then is it installed.",
     "partExplanations": {
       "0": "The private and public keys must exist before the request can be made.",
@@ -697,7 +1292,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-terminal",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "pbqWeight": 3,
     "stem": "A web server certificate was reported as expired. Review the inspection output, then complete each step.",
@@ -718,20 +1315,44 @@
           "id": "action",
           "label": "Choose the best next action",
           "options": [
-            { "id": "edit", "text": "Edit the end date in the certificate file to a later date" },
-            { "id": "renew", "text": "Renew the certificate and install it before the old one is removed" },
-            { "id": "off", "text": "Turn off the expiry check in the browsers" },
-            { "id": "wait", "text": "Keep the certificate until a user reports a warning" }
+            {
+              "id": "edit",
+              "text": "Edit the end date in the certificate file to a later date"
+            },
+            {
+              "id": "renew",
+              "text": "Renew the certificate and install it before the old one is removed"
+            },
+            {
+              "id": "off",
+              "text": "Turn off the expiry check in the browsers"
+            },
+            {
+              "id": "wait",
+              "text": "Keep the certificate until a user reports a warning"
+            }
           ]
         },
         {
           "id": "trust",
           "label": "Choose how to make the replacement trusted by staff browsers",
           "options": [
-            { "id": "click", "text": "Ask staff to click through the warning each day" },
-            { "id": "self", "text": "Replace it with a certificate the server signs itself" },
-            { "id": "mail", "text": "Email the server private key to staff" },
-            { "id": "root", "text": "Install the issuing root certificate in the device trust stores" }
+            {
+              "id": "click",
+              "text": "Ask staff to click through the warning each day"
+            },
+            {
+              "id": "self",
+              "text": "Replace it with a certificate the server signs itself"
+            },
+            {
+              "id": "mail",
+              "text": "Email the server private key to staff"
+            },
+            {
+              "id": "root",
+              "text": "Install the issuing root certificate in the device trust stores"
+            }
           ]
         }
       ]
@@ -744,8 +1365,12 @@
           "openssl x509 -in ./web01.crt -noout -dates",
           "openssl x509 -noout -dates -in ./web01.crt"
         ],
-        "action": ["renew"],
-        "trust": ["root"]
+        "action": [
+          "renew"
+        ],
+        "trust": [
+          "root"
+        ]
       }
     },
     "explanation": "The dates show the certificate stopped being valid, so the team renews it before users are cut off, and the replacement is trusted when the issuing root sits in the device trust stores. Editing the file does not produce a valid signature, and turning off the check or signing it locally teaches staff to ignore warnings.",
@@ -763,18 +1388,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "stem": "A recipient receives a signed contract file and must confirm that the signature came from the named sender. Which key does the recipient use?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The sender's private key" },
-        { "id": "b", "text": "The recipient's private key" },
-        { "id": "c", "text": "The recipient's public key" },
-        { "id": "d", "text": "The sender's public key" }
+        {
+          "id": "a",
+          "text": "The sender's private key"
+        },
+        {
+          "id": "b",
+          "text": "The recipient's private key"
+        },
+        {
+          "id": "c",
+          "text": "The recipient's public key"
+        },
+        {
+          "id": "d",
+          "text": "The sender's public key"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "A signature is checked with the public key that matches the private key used to make it, so the recipient uses the sender's public key. The sender's private key must stay secret and is never shared, the recipient's private key proves the recipient's own identity, and the recipient's public key is what the sender would use to encrypt a reply.",
     "acronyms": [],
     "searchTerm": "verify digital signature public key",
@@ -785,7 +1428,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-config",
-    "objectiveIds": ["1.3"],
+    "objectiveIds": [
+      "1.3"
+    ],
     "difficulty": 2,
     "pbqWeight": 4,
     "stem": "A hospital is choosing where to apply encryption. Pick the encryption level that meets each requirement.",
@@ -795,45 +1440,100 @@
           "id": "laptop",
           "label": "A stolen laptop must keep the operating system and every stored file unreadable",
           "options": [
-            { "id": "disk", "text": "Full disk" },
-            { "id": "file", "text": "File" },
-            { "id": "db", "text": "Database" },
-            { "id": "record", "text": "Record" }
+            {
+              "id": "disk",
+              "text": "Full disk"
+            },
+            {
+              "id": "file",
+              "text": "File"
+            },
+            {
+              "id": "db",
+              "text": "Database"
+            },
+            {
+              "id": "record",
+              "text": "Record"
+            }
           ]
         },
         {
           "id": "export",
           "label": "One exported report must stay encrypted wherever the file is copied",
           "options": [
-            { "id": "disk", "text": "Full disk" },
-            { "id": "file", "text": "File" },
-            { "id": "db", "text": "Database" },
-            { "id": "record", "text": "Record" }
+            {
+              "id": "disk",
+              "text": "Full disk"
+            },
+            {
+              "id": "file",
+              "text": "File"
+            },
+            {
+              "id": "db",
+              "text": "Database"
+            },
+            {
+              "id": "record",
+              "text": "Record"
+            }
           ]
         },
         {
           "id": "tables",
           "label": "Every table in the patient database must be encrypted at rest under one key",
           "options": [
-            { "id": "disk", "text": "Full disk" },
-            { "id": "file", "text": "File" },
-            { "id": "db", "text": "Database" },
-            { "id": "record", "text": "Record" }
+            {
+              "id": "disk",
+              "text": "Full disk"
+            },
+            {
+              "id": "file",
+              "text": "File"
+            },
+            {
+              "id": "db",
+              "text": "Database"
+            },
+            {
+              "id": "record",
+              "text": "Record"
+            }
           ]
         },
         {
           "id": "row",
           "label": "Each patient record must have its own key, so one exposed key unlocks one record",
           "options": [
-            { "id": "disk", "text": "Full disk" },
-            { "id": "file", "text": "File" },
-            { "id": "db", "text": "Database" },
-            { "id": "record", "text": "Record" }
+            {
+              "id": "disk",
+              "text": "Full disk"
+            },
+            {
+              "id": "file",
+              "text": "File"
+            },
+            {
+              "id": "db",
+              "text": "Database"
+            },
+            {
+              "id": "record",
+              "text": "Record"
+            }
           ]
         }
       ]
     },
-    "answer": { "values": { "laptop": "disk", "export": "file", "tables": "db", "row": "record" } },
+    "answer": {
+      "values": {
+        "laptop": "disk",
+        "export": "file",
+        "tables": "db",
+        "row": "record"
+      }
+    },
     "explanation": "The level follows the scope of what must stay unreadable: the whole device for a stolen laptop, a single file for an export, the whole database for every table, and one record when each record needs its own key.",
     "partExplanations": {
       "laptop": "Full disk encryption covers the operating system and every file on the device.",

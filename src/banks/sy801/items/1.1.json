@@ -4,20 +4,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 1,
     "stem": "A hospital keeps its patient record system running through a disk failure because a second server takes over at once. Which part of the CIA triad does the second server protect?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Integrity" },
-        { "id": "b", "text": "Availability" },
-        { "id": "c", "text": "Confidentiality" },
-        { "id": "d", "text": "Non-repudiation" }
+        {
+          "id": "a",
+          "text": "Integrity"
+        },
+        {
+          "id": "b",
+          "text": "Availability"
+        },
+        {
+          "id": "c",
+          "text": "Confidentiality"
+        },
+        {
+          "id": "d",
+          "text": "Non-repudiation"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Availability means that authorized users can reach the data when they need it, and the second server keeps the records reachable during a failure. Integrity means the data is not changed, confidentiality means it is not disclosed, and non-repudiation is proof that an action happened, not a promise of uptime.",
-    "acronyms": ["CIA"],
+    "acronyms": [
+      "CIA"
+    ],
     "searchTerm": "CIA availability second server",
     "status": "approved"
   },
@@ -26,18 +46,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 3,
     "stem": "An attacker in the payment path changes the amount of a transfer from 400 dollars to 4,000 dollars, and the altered message still reaches the bank. Which property of the transfer is broken?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Availability" },
-        { "id": "b", "text": "Accounting" },
-        { "id": "c", "text": "Integrity" },
-        { "id": "d", "text": "Authentication" }
+        {
+          "id": "a",
+          "text": "Availability"
+        },
+        {
+          "id": "b",
+          "text": "Accounting"
+        },
+        {
+          "id": "c",
+          "text": "Integrity"
+        },
+        {
+          "id": "d",
+          "text": "Authentication"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Integrity is broken when data is changed without detection, and the amount arrived altered. Availability concerns access, not values; accounting records what happened but does not prevent the change; authentication proves who sent the message, and the message itself was still tampered with.",
     "acronyms": [],
     "searchTerm": "integrity altered transfer amount",
@@ -48,20 +86,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "A directory service writes a log entry each time a user opens a file, with the user name and the time. Which part of AAA does this log support?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Accounting" },
-        { "id": "b", "text": "Authentication" },
-        { "id": "c", "text": "Authorization" },
-        { "id": "d", "text": "Non-repudiation" }
+        {
+          "id": "a",
+          "text": "Accounting"
+        },
+        {
+          "id": "b",
+          "text": "Authentication"
+        },
+        {
+          "id": "c",
+          "text": "Authorization"
+        },
+        {
+          "id": "d",
+          "text": "Non-repudiation"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Accounting records who did what and when, which is exactly what the log entry holds. Authentication proves identity at sign-in, authorization decides which files the user may open, and non-repudiation needs a signature or another proof that ties an action to one person.",
-    "acronyms": ["AAA"],
+    "acronyms": [
+      "AAA"
+    ],
     "searchTerm": "AAA accounting file access log",
     "status": "approved"
   },
@@ -70,18 +128,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 1,
     "stem": "A user types a password and a code from an authenticator app, and the system then checks a group membership before it opens a folder. Which step is the authorization?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Typing the account password at the sign-in screen" },
-        { "id": "b", "text": "Entering the code from the authenticator app" },
-        { "id": "c", "text": "Keeping the session open after sign-in" },
-        { "id": "d", "text": "The group membership check" }
+        {
+          "id": "a",
+          "text": "Typing the account password at the sign-in screen"
+        },
+        {
+          "id": "b",
+          "text": "Entering the code from the authenticator app"
+        },
+        {
+          "id": "c",
+          "text": "Keeping the session open after sign-in"
+        },
+        {
+          "id": "d",
+          "text": "The group membership check"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Authorization decides what an authenticated identity may do, and the group membership decides access to the folder. The password and the app code both prove identity, so they are authentication, and an open session is only a state that follows sign-in.",
     "acronyms": [],
     "searchTerm": "authorization group membership check",
@@ -92,18 +168,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "A supplier signs a release note with a key that only the supplier holds, and the buyer can check the signature with a public copy. What does this give the buyer that a plain checksum cannot?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Proof of who signed, which the supplier cannot deny" },
-        { "id": "b", "text": "A smaller file to download" },
-        { "id": "c", "text": "Faster delivery of the release" },
-        { "id": "d", "text": "Encryption of the whole document" }
+        {
+          "id": "a",
+          "text": "Proof of who signed, which the supplier cannot deny"
+        },
+        {
+          "id": "b",
+          "text": "A smaller file to download"
+        },
+        {
+          "id": "c",
+          "text": "Faster delivery of the release"
+        },
+        {
+          "id": "d",
+          "text": "Encryption of the whole document"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A signature made with a private key can be checked by anyone with the public key, so it proves who signed and the signer cannot deny it. A checksum only proves the file did not change in transit, and it gives no identity. The signature does not shrink the file, speed delivery or encrypt the content.",
     "acronyms": [],
     "searchTerm": "digital signature non-repudiation supplier",
@@ -114,18 +208,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 1,
     "stem": "A zero trust design applies one short rule to every request. Which rule is it?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Trust anything that comes from inside the office network" },
-        { "id": "b", "text": "Verify the device once, when the user signs in for the day" },
-        { "id": "c", "text": "Never trust by default; verify every request" },
-        { "id": "d", "text": "Trust users who passed a background check at hiring" }
+        {
+          "id": "a",
+          "text": "Trust anything that comes from inside the office network"
+        },
+        {
+          "id": "b",
+          "text": "Verify the device once, when the user signs in for the day"
+        },
+        {
+          "id": "c",
+          "text": "Never trust by default; verify every request"
+        },
+        {
+          "id": "d",
+          "text": "Trust users who passed a background check at hiring"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Zero trust treats the network location as no proof of trust and checks the identity and the context of each request. Trusting internal traffic, a single check at sign-in or a hiring check all rely on a one-time or location-based assumption, which is what zero trust removes.",
     "acronyms": [],
     "searchTerm": "zero trust verify every request",
@@ -136,18 +248,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "A data center puts its payment servers into a small network segment that only the payment application can reach. Which zero trust goal does this design support?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Faster nightly backups" },
-        { "id": "b", "text": "Limiting how far an attacker can move after a breach" },
-        { "id": "c", "text": "Removing the need to log access" },
-        { "id": "d", "text": "Lower hardware costs" }
+        {
+          "id": "a",
+          "text": "Faster nightly backups"
+        },
+        {
+          "id": "b",
+          "text": "Limiting how far an attacker can move after a breach"
+        },
+        {
+          "id": "c",
+          "text": "Removing the need to log access"
+        },
+        {
+          "id": "d",
+          "text": "Lower hardware costs"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Microsegmentation gives an attacker who lands on one host very few places to go next, which limits lateral movement. It does not make backups faster, lower hardware costs or remove logging; zero trust needs more logging, because every request is checked.",
     "acronyms": [],
     "searchTerm": "zero trust microsegmentation lateral movement",
@@ -158,18 +288,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "An engineer needs administrator rights for a 30-minute task once a month. Which approach best follows least privilege?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Give the engineer permanent administrator rights, so the task is never blocked" },
-        { "id": "b", "text": "Share one administrator password with the whole team" },
-        { "id": "c", "text": "Give every engineer on the floor administrator rights" },
-        { "id": "d", "text": "Grant the rights for the task, then remove them" }
+        {
+          "id": "a",
+          "text": "Give the engineer permanent administrator rights, so the task is never blocked"
+        },
+        {
+          "id": "b",
+          "text": "Share one administrator password with the whole team"
+        },
+        {
+          "id": "c",
+          "text": "Give every engineer on the floor administrator rights"
+        },
+        {
+          "id": "d",
+          "text": "Grant the rights for the task, then remove them"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Least privilege gives the rights the task needs for as long as it needs them, so a temporary grant fits. Permanent rights, a shared password and rights for the whole floor all give more access than the task needs, and a shared account also destroys accountability.",
     "acronyms": [],
     "searchTerm": "least privilege temporary administrator rights",
@@ -180,18 +328,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "A data center requires a badge and a fingerprint before the server room door opens. Which control category applies?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Physical and environmental" },
-        { "id": "b", "text": "Technical and logical" },
-        { "id": "c", "text": "Managerial and administrative" },
-        { "id": "d", "text": "Operational" }
+        {
+          "id": "a",
+          "text": "Physical and environmental"
+        },
+        {
+          "id": "b",
+          "text": "Technical and logical"
+        },
+        {
+          "id": "c",
+          "text": "Managerial and administrative"
+        },
+        {
+          "id": "d",
+          "text": "Operational"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A door, a badge reader and a fingerprint sensor act on a place and a person at that place, so the control is physical and environmental. Technical controls act through systems and permissions, managerial controls are policies and risk decisions, and operational controls are the day-to-day procedures people follow.",
     "acronyms": [],
     "searchTerm": "physical control badge fingerprint door",
@@ -202,18 +368,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 1,
     "stem": "Which control category does a yearly security awareness course belong to?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Technical and logical" },
-        { "id": "b", "text": "Managerial and administrative" },
-        { "id": "c", "text": "Physical and environmental" },
-        { "id": "d", "text": "Operational" }
+        {
+          "id": "a",
+          "text": "Technical and logical"
+        },
+        {
+          "id": "b",
+          "text": "Managerial and administrative"
+        },
+        {
+          "id": "c",
+          "text": "Physical and environmental"
+        },
+        {
+          "id": "d",
+          "text": "Operational"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Awareness training is a management decision that sets how people should behave, so it is managerial and administrative. It does not act through a system, a physical barrier or a routine procedure carried out at a console.",
     "acronyms": [],
     "searchTerm": "managerial control awareness training",
@@ -224,18 +408,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 3,
     "stem": "The night shift follows a written checklist each shift: confirm that the backups finished, check the tape rotation and record the result in the log. Which control category is the checklist?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Technical and logical" },
-        { "id": "b", "text": "Physical and environmental" },
-        { "id": "c", "text": "Operational" },
-        { "id": "d", "text": "Managerial and administrative" }
+        {
+          "id": "a",
+          "text": "Technical and logical"
+        },
+        {
+          "id": "b",
+          "text": "Physical and environmental"
+        },
+        {
+          "id": "c",
+          "text": "Operational"
+        },
+        {
+          "id": "d",
+          "text": "Managerial and administrative"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Operational controls are the routine, day-to-day tasks that people carry out to keep protections working, and a shift checklist is exactly that. A technical control is enforced by a system, a physical control acts on a place, and a managerial control sets policy or risk direction rather than the steps of a shift.",
     "acronyms": [],
     "searchTerm": "operational control shift checklist backups",
@@ -246,18 +448,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 1,
     "stem": "A server rack door is locked, and only two engineers hold the key. Which control type is the lock?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Detective" },
-        { "id": "b", "text": "Corrective" },
-        { "id": "c", "text": "Directive" },
-        { "id": "d", "text": "Preventive" }
+        {
+          "id": "a",
+          "text": "Detective"
+        },
+        {
+          "id": "b",
+          "text": "Corrective"
+        },
+        {
+          "id": "c",
+          "text": "Directive"
+        },
+        {
+          "id": "d",
+          "text": "Preventive"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "The lock stops the action before it happens, so it is preventive. A detective control finds activity after it starts, a corrective control repairs the result of an event, and a directive control states what people must do.",
     "acronyms": [],
     "searchTerm": "preventive control locked server rack",
@@ -268,18 +488,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "Each week a reviewer compares every administrator action with the approved change list and reports any action that has no matching change. Which control type is this review?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Detective" },
-        { "id": "b", "text": "Preventive" },
-        { "id": "c", "text": "Corrective" },
-        { "id": "d", "text": "Compensating" }
+        {
+          "id": "a",
+          "text": "Detective"
+        },
+        {
+          "id": "b",
+          "text": "Preventive"
+        },
+        {
+          "id": "c",
+          "text": "Corrective"
+        },
+        {
+          "id": "d",
+          "text": "Compensating"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "The review finds out what happened after the fact, so it is detective. It does not stop an action, repair anything or stand in for another control, which are the jobs of preventive, corrective and compensating controls.",
     "acronyms": [],
     "searchTerm": "detective control review change list",
@@ -290,18 +528,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "After ransomware encrypts a file share, the team rebuilds the share from the previous night's backup and the files are usable again. Which role did the restore play?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Preventive control" },
-        { "id": "b", "text": "Corrective control" },
-        { "id": "c", "text": "Detective control" },
-        { "id": "d", "text": "Directive control" }
+        {
+          "id": "a",
+          "text": "Preventive control"
+        },
+        {
+          "id": "b",
+          "text": "Corrective control"
+        },
+        {
+          "id": "c",
+          "text": "Detective control"
+        },
+        {
+          "id": "d",
+          "text": "Directive control"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "The restore repaired the damage after the event, so it is corrective. It did not block the encryption, detect it, or tell people how to behave, which are the preventive, detective and directive roles.",
     "acronyms": [],
     "searchTerm": "corrective control restore backup ransomware",
@@ -312,20 +568,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "A legacy billing system cannot use multifactor authentication. The team moves it to a separate network segment and requires a 20-character password instead. Which control type is this arrangement?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Preventive" },
-        { "id": "b", "text": "Detective" },
-        { "id": "c", "text": "Compensating" },
-        { "id": "d", "text": "Deterrent" }
+        {
+          "id": "a",
+          "text": "Preventive"
+        },
+        {
+          "id": "b",
+          "text": "Detective"
+        },
+        {
+          "id": "c",
+          "text": "Compensating"
+        },
+        {
+          "id": "d",
+          "text": "Deterrent"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A compensating control stands in for a control that cannot be used, and the longer password plus the separate segment do that job for a system with no multifactor option. The arrangement also has preventive parts, but its purpose here is to replace a missing safeguard, not to detect, repair or discourage.",
-    "acronyms": ["MFA"],
+    "acronyms": [
+      "MFA"
+    ],
     "searchTerm": "compensating control legacy system MFA",
     "status": "approved"
   },
@@ -334,18 +610,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "A security policy states that every laptop must use full-disk encryption and that staff must report a lost device within one hour. Which control type is the policy?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Preventive" },
-        { "id": "b", "text": "Detective" },
-        { "id": "c", "text": "Corrective" },
-        { "id": "d", "text": "Directive" }
+        {
+          "id": "a",
+          "text": "Preventive"
+        },
+        {
+          "id": "b",
+          "text": "Detective"
+        },
+        {
+          "id": "c",
+          "text": "Corrective"
+        },
+        {
+          "id": "d",
+          "text": "Directive"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "A directive control tells people what they must do, and the policy does that in writing. A policy does not enforce anything by itself, which is why the encryption is the preventive part; the policy also does not detect events or repair them.",
     "acronyms": [],
     "searchTerm": "directive control security policy laptop",
@@ -356,18 +650,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 1,
     "stem": "A sign at the fence line says that trespassers will be prosecuted. Which control type is the sign?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Deterring" },
-        { "id": "b", "text": "Preventive" },
-        { "id": "c", "text": "Detective" },
-        { "id": "d", "text": "Corrective" }
+        {
+          "id": "a",
+          "text": "Deterring"
+        },
+        {
+          "id": "b",
+          "text": "Preventive"
+        },
+        {
+          "id": "c",
+          "text": "Detective"
+        },
+        {
+          "id": "d",
+          "text": "Corrective"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "The sign tries to make a person decide not to enter, so it deters. It does not stop a determined person, find anyone who enters or repair any damage, so it is not preventive, detective or corrective.",
     "acronyms": [],
     "searchTerm": "deterring control warning sign fence",
@@ -378,18 +690,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 3,
     "stem": "Five administrators share one signing key, and each of them signs release notes with it. What does this do to non-repudiation?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It strengthens it, because five people can confirm the release" },
-        { "id": "b", "text": "It weakens it, because the signature no longer names one person" },
-        { "id": "c", "text": "It has no effect, because the signature is still checked" },
-        { "id": "d", "text": "It removes the need to keep an audit log" }
+        {
+          "id": "a",
+          "text": "It strengthens it, because five people can confirm the release"
+        },
+        {
+          "id": "b",
+          "text": "It weakens it, because the signature no longer names one person"
+        },
+        {
+          "id": "c",
+          "text": "It has no effect, because the signature is still checked"
+        },
+        {
+          "id": "d",
+          "text": "It removes the need to keep an audit log"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Non-repudiation needs a signature that ties an action to one identity, and a shared key gives five people the same proof. The signature still verifies, but it cannot show which administrator signed, so the guarantee is lost rather than strengthened, and an audit log still helps.",
     "acronyms": [],
     "searchTerm": "shared signing key non-repudiation",
@@ -400,18 +730,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 3,
     "stem": "A database server sits inside the data center network. Under zero trust, what must happen before it may read customer records?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Nothing, because the traffic never leaves the internal network" },
-        { "id": "b", "text": "A check that the server is powered on and patched" },
-        { "id": "c", "text": "Each request is authenticated and authorized, whatever the network" },
-        { "id": "d", "text": "One check when the server was first installed" }
+        {
+          "id": "a",
+          "text": "Nothing, because the traffic never leaves the internal network"
+        },
+        {
+          "id": "b",
+          "text": "A check that the server is powered on and patched"
+        },
+        {
+          "id": "c",
+          "text": "Each request is authenticated and authorized, whatever the network"
+        },
+        {
+          "id": "d",
+          "text": "One check when the server was first installed"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Zero trust does not treat the internal network as a safe zone, so the identity and context of every request are checked. Relying on the internal location, a power or patch check, or a check made once at installation all assume trust that the model refuses to grant.",
     "acronyms": [],
     "searchTerm": "zero trust internal server request",
@@ -422,20 +770,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "An employee signs in once, and a directory group decides which of three applications open for that account. Which part of AAA does the group decide?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Accounting" },
-        { "id": "b", "text": "Authentication" },
-        { "id": "c", "text": "Non-repudiation" },
-        { "id": "d", "text": "Authorization" }
+        {
+          "id": "a",
+          "text": "Accounting"
+        },
+        {
+          "id": "b",
+          "text": "Authentication"
+        },
+        {
+          "id": "c",
+          "text": "Non-repudiation"
+        },
+        {
+          "id": "d",
+          "text": "Authorization"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Authorization decides what the signed-in identity may reach, and the group sets that. Authentication only proves who signed in, accounting records the activity, and non-repudiation proves that a specific person took an action.",
-    "acronyms": ["AAA"],
+    "acronyms": [
+      "AAA"
+    ],
     "searchTerm": "AAA authorization directory group apps",
     "status": "approved"
   },
@@ -444,18 +812,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 3,
     "stem": "A company already has a network firewall. Which addition gives real defense in depth for a laptop that is stolen from an office?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Endpoint protection on the laptop that can lock the disk and cut the host off the network" },
-        { "id": "b", "text": "A second firewall from the same vendor, placed in front of the first one" },
-        { "id": "c", "text": "A longer office Wi-Fi password, changed every month" },
-        { "id": "d", "text": "A weekly meeting to review the firewall rule list" }
+        {
+          "id": "a",
+          "text": "Endpoint protection on the laptop that can lock the disk and cut the host off the network"
+        },
+        {
+          "id": "b",
+          "text": "A second firewall from the same vendor, placed in front of the first one"
+        },
+        {
+          "id": "c",
+          "text": "A longer office Wi-Fi password, changed every month"
+        },
+        {
+          "id": "d",
+          "text": "A weekly meeting to review the firewall rule list"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Defense in depth adds a different kind of control at another layer, and endpoint protection covers a laptop that has left the network the firewall guards. A second firewall of the same kind, a Wi-Fi password and a review meeting do nothing for a device that is now off site.",
     "acronyms": [],
     "searchTerm": "defense in depth stolen laptop endpoint",
@@ -466,18 +852,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "A contractor needs to read one report for two weeks. Which grant follows least privilege?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Read access to the whole reporting database, removed at the end of the year" },
-        { "id": "b", "text": "Read access to that report, removed after two weeks" },
-        { "id": "c", "text": "Write access to the report, kept until the project ends" },
-        { "id": "d", "text": "A shared analyst account with read access to every report" }
+        {
+          "id": "a",
+          "text": "Read access to the whole reporting database, removed at the end of the year"
+        },
+        {
+          "id": "b",
+          "text": "Read access to that report, removed after two weeks"
+        },
+        {
+          "id": "c",
+          "text": "Write access to the report, kept until the project ends"
+        },
+        {
+          "id": "d",
+          "text": "A shared analyst account with read access to every report"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Least privilege gives only the access the task needs, for only as long as it needs it, so one report for two weeks fits. The wider database grant, the write access and the shared account all give more rights than the task requires, and the shared account hides who read the report.",
     "acronyms": [],
     "searchTerm": "least privilege contractor read report",
@@ -488,19 +892,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "A security team lists its controls. Which TWO act as detective controls?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A firewall rule that drops inbound traffic on port 23" },
-        { "id": "b", "text": "An alert when one account fails to sign in five times in a minute" },
-        { "id": "c", "text": "A locked door on the network closet" },
-        { "id": "d", "text": "A policy that bans removable media on servers" },
-        { "id": "e", "text": "A checksum check that reports a changed system file" }
+        {
+          "id": "a",
+          "text": "A firewall rule that drops inbound traffic on port 23"
+        },
+        {
+          "id": "b",
+          "text": "An alert when one account fails to sign in five times in a minute"
+        },
+        {
+          "id": "c",
+          "text": "A locked door on the network closet"
+        },
+        {
+          "id": "d",
+          "text": "A policy that bans removable media on servers"
+        },
+        {
+          "id": "e",
+          "text": "A checksum check that reports a changed system file"
+        }
       ]
     },
-    "answer": { "correct": ["b", "e"] },
+    "answer": {
+      "correct": [
+        "b",
+        "e"
+      ]
+    },
     "explanation": "Both the failed-sign-in alert and the checksum check find activity and report it after it starts, which is detection. The firewall rule and the locked door prevent access, and the removable-media policy directs behavior rather than watching for it.",
     "acronyms": [],
     "searchTerm": "detective controls alert checksum",
@@ -511,19 +937,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "Which TWO statements describe zero trust correctly?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A device inside the office network is trusted by default" },
-        { "id": "b", "text": "Every request is authenticated and authorized before it is allowed" },
-        { "id": "c", "text": "One strong sign-in at the start of the day covers every later request" },
-        { "id": "d", "text": "The design assumes an attacker may already be inside" },
-        { "id": "e", "text": "Microsegmentation removes the need to log requests" }
+        {
+          "id": "a",
+          "text": "A device inside the office network is trusted by default"
+        },
+        {
+          "id": "b",
+          "text": "Every request is authenticated and authorized before it is allowed"
+        },
+        {
+          "id": "c",
+          "text": "One strong sign-in at the start of the day covers every later request"
+        },
+        {
+          "id": "d",
+          "text": "The design assumes an attacker may already be inside"
+        },
+        {
+          "id": "e",
+          "text": "Microsegmentation removes the need to log requests"
+        }
       ]
     },
-    "answer": { "correct": ["b", "d"] },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
     "explanation": "Zero trust checks each request on its identity and context and plans for a breach that has already happened. Trusting internal devices, treating one sign-in as enough for the day and dropping logs are all assumptions the model rejects.",
     "acronyms": [],
     "searchTerm": "zero trust statements breach",
@@ -534,19 +982,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "Which TWO help prove who sent a message, so the sender cannot deny it later?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A digital signature made with the sender's private key" },
-        { "id": "b", "text": "An audit log kept in a store that cannot be edited" },
-        { "id": "c", "text": "A shared team account used by everyone in the group" },
-        { "id": "d", "text": "A checksum sent in the same email as the file" },
-        { "id": "e", "text": "Sign-in logging turned off, so no record can be altered" }
+        {
+          "id": "a",
+          "text": "A digital signature made with the sender's private key"
+        },
+        {
+          "id": "b",
+          "text": "An audit log kept in a store that cannot be edited"
+        },
+        {
+          "id": "c",
+          "text": "A shared team account used by everyone in the group"
+        },
+        {
+          "id": "d",
+          "text": "A checksum sent in the same email as the file"
+        },
+        {
+          "id": "e",
+          "text": "Sign-in logging turned off, so no record can be altered"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "A private-key signature ties the message to one key holder, and an uneditable audit log keeps a record that no one can rewrite. A shared account gives no identity, a checksum proves only that the file did not change, and turning logging off removes evidence instead of protecting it.",
     "acronyms": [],
     "searchTerm": "non-repudiation signature audit log",
@@ -557,19 +1027,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 3,
     "stem": "A bank wants least privilege for its reporting service account. Which TWO grants follow that principle?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A read-only role limited to the reporting views" },
-        { "id": "b", "text": "Rights granted for a scheduled task and removed when it ends" },
-        { "id": "c", "text": "A shared administrator account for the whole data team" },
-        { "id": "d", "text": "Permanent database owner rights for the service" },
-        { "id": "e", "text": "Full rights on every database, to avoid permission errors during month end" }
+        {
+          "id": "a",
+          "text": "A read-only role limited to the reporting views"
+        },
+        {
+          "id": "b",
+          "text": "Rights granted for a scheduled task and removed when it ends"
+        },
+        {
+          "id": "c",
+          "text": "A shared administrator account for the whole data team"
+        },
+        {
+          "id": "d",
+          "text": "Permanent database owner rights for the service"
+        },
+        {
+          "id": "e",
+          "text": "Full rights on every database, to avoid permission errors during month end"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "Least privilege scopes the rights to the job and the time needed, so a read-only role and a temporary grant fit. A shared account, permanent owner rights and full rights on every database all exceed what the reporting service needs and widen the damage if the account is abused.",
     "acronyms": [],
     "searchTerm": "least privilege service account reporting",
@@ -580,29 +1072,76 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-match",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Match each example control to the control type it shows.",
     "payload": {
       "prompts": [
-        { "id": "p1", "text": "A door that unlocks only for a valid badge" },
-        { "id": "p2", "text": "A weekly review of administrator actions against the approved change list" },
-        { "id": "p3", "text": "Rebuilding a file share from the previous night's backup" },
-        { "id": "p4", "text": "A separate network segment and a longer password for a system that cannot use MFA" },
-        { "id": "p5", "text": "A policy that requires every visitor to sign in at the front desk" },
-        { "id": "p6", "text": "A fence sign that says trespassers will be prosecuted" }
+        {
+          "id": "p1",
+          "text": "A door that unlocks only for a valid badge"
+        },
+        {
+          "id": "p2",
+          "text": "A weekly review of administrator actions against the approved change list"
+        },
+        {
+          "id": "p3",
+          "text": "Rebuilding a file share from the previous night's backup"
+        },
+        {
+          "id": "p4",
+          "text": "A separate network segment and a longer password for a system that cannot use MFA"
+        },
+        {
+          "id": "p5",
+          "text": "A policy that requires every visitor to sign in at the front desk"
+        },
+        {
+          "id": "p6",
+          "text": "A fence sign that says trespassers will be prosecuted"
+        }
       ],
       "choices": [
-        { "id": "c1", "text": "Preventive" },
-        { "id": "c2", "text": "Detective" },
-        { "id": "c3", "text": "Corrective" },
-        { "id": "c4", "text": "Compensating" },
-        { "id": "c5", "text": "Directive" },
-        { "id": "c6", "text": "Deterring" }
+        {
+          "id": "c1",
+          "text": "Preventive"
+        },
+        {
+          "id": "c2",
+          "text": "Detective"
+        },
+        {
+          "id": "c3",
+          "text": "Corrective"
+        },
+        {
+          "id": "c4",
+          "text": "Compensating"
+        },
+        {
+          "id": "c5",
+          "text": "Directive"
+        },
+        {
+          "id": "c6",
+          "text": "Deterring"
+        }
       ]
     },
-    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5", "p6": "c6" } },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5",
+        "p6": "c6"
+      }
+    },
     "explanation": "The badge door stops entry before it happens, the review finds actions after the fact, the restore repairs damage, and the substitute measures stand in for MFA. The policy tells people what they must do, and the sign discourages an attempt.",
     "partExplanations": {
       "p1": "The lock stops anyone without a valid badge, so it is preventive.",
@@ -612,7 +1151,9 @@
       "p5": "The policy states required behavior, which makes it directive.",
       "p6": "The sign tries to discourage an intruder, which makes it deterring."
     },
-    "acronyms": ["MFA"],
+    "acronyms": [
+      "MFA"
+    ],
     "searchTerm": "match control examples to types",
     "status": "approved"
   },
@@ -621,37 +1162,76 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-buckets",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 1,
     "pbqWeight": 6,
     "stem": "Sort each control into the category it belongs to.",
     "payload": {
       "buckets": [
-        { "id": "tech", "text": "Technical and logical" },
-        { "id": "mgmt", "text": "Managerial and administrative" },
-        { "id": "phys", "text": "Physical and environmental" },
-        { "id": "ops", "text": "Operational" }
+        {
+          "id": "tech",
+          "text": "Technical and logical"
+        },
+        {
+          "id": "mgmt",
+          "text": "Managerial and administrative"
+        },
+        {
+          "id": "phys",
+          "text": "Physical and environmental"
+        },
+        {
+          "id": "ops",
+          "text": "Operational"
+        }
       ],
       "items": [
-        { "id": "i1", "text": "A firewall rule that blocks inbound traffic on port 23" },
-        { "id": "i2", "text": "An acceptable use policy that every employee signs" },
-        { "id": "i3", "text": "A locked cabinet that holds the backup tapes" },
-        { "id": "i4", "text": "The nightly procedure for reviewing failed sign-ins" },
-        { "id": "i5", "text": "Full-disk encryption on every company laptop" },
-        { "id": "i6", "text": "A change ticket required before any firewall edit" }
+        {
+          "id": "i1",
+          "text": "A firewall rule that blocks inbound traffic on port 23"
+        },
+        {
+          "id": "i2",
+          "text": "An acceptable use policy that every employee signs"
+        },
+        {
+          "id": "i3",
+          "text": "A locked cabinet that holds the backup tapes"
+        },
+        {
+          "id": "i4",
+          "text": "The nightly procedure for reviewing failed sign-ins"
+        },
+        {
+          "id": "i5",
+          "text": "Full-disk encryption on every company laptop"
+        },
+        {
+          "id": "i6",
+          "text": "A signed job-rotation schedule for the backup operators"
+        }
       ]
     },
     "answer": {
-      "placements": { "i1": "tech", "i2": "mgmt", "i3": "phys", "i4": "ops", "i5": "tech", "i6": "ops" }
+      "placements": {
+        "i1": "tech",
+        "i2": "mgmt",
+        "i3": "phys",
+        "i4": "ops",
+        "i5": "tech",
+        "i6": "ops"
+      }
     },
-    "explanation": "Firewall rules and encryption are enforced by systems, so they are technical. The signed policy is a management decision, the cabinet acts on a place, and the nightly review and the change ticket are routine tasks that people carry out.",
+    "explanation": "Firewall rules and encryption are enforced by systems, so they are technical. The signed policy is a management decision, the cabinet acts on a place, and the failed sign-in review and the job-rotation schedule are routine tasks that people carry out.",
     "partExplanations": {
       "i1": "A firewall rule is enforced by the network, so it is technical.",
       "i2": "A signed acceptable use policy is a management decision, so it is managerial.",
       "i3": "A locked cabinet protects a place and the tapes in it, so it is physical.",
       "i4": "The failed sign-in review is a routine task, so it is operational.",
       "i5": "Full-disk encryption is enforced by software, so it is technical.",
-      "i6": "The change ticket is a routine step in daily work, so it is operational."
+      "i6": "Job rotation is a routine operational control that limits how long one person holds a sensitive duty."
     },
     "acronyms": [],
     "searchTerm": "sort controls by category",
@@ -662,21 +1242,50 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-order",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Put the steps of a least-privilege access grant in the order they run. The access is for one task with a fixed end date.",
     "payload": {
       "steps": [
-        { "id": "s3", "text": "The resource owner approves the request for the stated period" },
-        { "id": "s6", "text": "Remove the rights when the task or role ends" },
-        { "id": "s1", "text": "Define the role and list the exact resources the task needs" },
-        { "id": "s4", "text": "Grant only the minimum rights the task requires" },
-        { "id": "s2", "text": "Submit the request with a business reason and an end date" },
-        { "id": "s5", "text": "Review the access at the scheduled interval" }
+        {
+          "id": "s3",
+          "text": "The resource owner approves the request for the stated period"
+        },
+        {
+          "id": "s6",
+          "text": "Remove the rights when the task or role ends"
+        },
+        {
+          "id": "s1",
+          "text": "Define the role and list the exact resources the task needs"
+        },
+        {
+          "id": "s4",
+          "text": "Grant only the minimum rights the task requires"
+        },
+        {
+          "id": "s2",
+          "text": "Submit the request with a business reason and an end date"
+        },
+        {
+          "id": "s5",
+          "text": "Review the access at the scheduled interval"
+        }
       ]
     },
-    "answer": { "order": ["s1", "s2", "s3", "s4", "s5", "s6"] },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
     "explanation": "The team first works out what the task truly needs, then asks for it with a reason and an end date. The owner approves, the minimum rights are granted, the access is reviewed while it lasts, and it is removed at the end.",
     "partExplanations": {
       "0": "The need comes first, because the request must name the resources.",
@@ -695,7 +1304,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-terminal",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "pbqWeight": 3,
     "stem": "A report account on a Linux server is being checked for least privilege. Review the session, then complete each step.",
@@ -709,23 +1320,46 @@
         "-rw-r----- 1 svc-report reports 5120 Jun  2 09:12 summary.txt"
       ],
       "steps": [
-        { "id": "groups", "label": "Type the command that lists the groups the account svc-report belongs to" },
-        { "id": "perms", "label": "Type the command that shows the permissions on each file in /srv/reports" },
+        {
+          "id": "groups",
+          "label": "Type the command that lists the groups the account svc-report belongs to"
+        },
+        {
+          "id": "perms",
+          "label": "Type the command that shows the permissions on each file in /srv/reports"
+        },
         {
           "id": "fix",
           "label": "Choose the best next action for q3.csv",
           "options": [
-            { "id": "leave", "text": "Leave the file as it is, because the report team owns it" },
-            { "id": "tighten", "text": "Remove write permission for other users on the file" },
-            { "id": "delete", "text": "Delete the file and ask for a new export next quarter" },
-            { "id": "open", "text": "Give the reports group full control of the whole directory" }
+            {
+              "id": "leave",
+              "text": "Leave the file as it is, because the report team owns it"
+            },
+            {
+              "id": "tighten",
+              "text": "Remove write permission for other users on the file"
+            },
+            {
+              "id": "delete",
+              "text": "Delete the file and ask for a new export next quarter"
+            },
+            {
+              "id": "open",
+              "text": "Give the reports group full control of the whole directory"
+            }
           ]
         }
       ]
     },
     "answer": {
       "accept": {
-        "groups": ["id svc-report", "groups svc-report", "id -Gn svc-report", "id -nG svc-report"],
+        "groups": [
+          "id svc-report",
+          "groups svc-report",
+          "id -Gn svc-report",
+          "id -nG svc-report"
+        ],
         "perms": [
           "ls -l /srv/reports",
           "ls -la /srv/reports",
@@ -735,7 +1369,9 @@
           "ls -l \"/srv/reports\"",
           "ls -l '/srv/reports'"
         ],
-        "fix": ["tighten"]
+        "fix": [
+          "tighten"
+        ]
       }
     },
     "explanation": "The account is in the reports group and the audit group, and that second membership is worth reviewing, because the report task may not need it. The permission listing shows q3.csv is writable by every user, which breaks least privilege for a report file, so other users lose write access. The account itself is not the problem, and deleting the file or widening access makes it worse.",
@@ -753,18 +1389,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "stem": "A zero trust design refuses a laptop with a valid user sign-in because its disk encryption is switched off. Which zero trust principle does this refusal show?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Least privilege on the user's file shares" },
-        { "id": "b", "text": "Non-repudiation of the user's actions" },
-        { "id": "c", "text": "Device health counts in the access decision" },
-        { "id": "d", "text": "Defense in depth through a second network firewall" }
+        {
+          "id": "a",
+          "text": "Least privilege on the user's file shares"
+        },
+        {
+          "id": "b",
+          "text": "Non-repudiation of the user's actions"
+        },
+        {
+          "id": "c",
+          "text": "Device health counts in the access decision"
+        },
+        {
+          "id": "d",
+          "text": "Defense in depth through a second network firewall"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Zero trust weighs the state of the device as well as the identity of the user, so a laptop that fails its health check is refused even with valid credentials. Least privilege limits what an approved identity may reach, non-repudiation proves who acted, and defense in depth adds layers of control; none of them explains a refusal based on the device's own condition.",
     "acronyms": [],
     "searchTerm": "zero trust device health check",
@@ -775,65 +1429,150 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-data",
-    "objectiveIds": ["1.1"],
+    "objectiveIds": [
+      "1.1"
+    ],
     "difficulty": 2,
     "pbqWeight": 4,
     "stem": "A review records six controls in one table. Use the table to answer each part.",
     "payload": {
       "caption": "Controls recorded in the review",
-      "columns": ["Control", "Category", "Type"],
+      "columns": [
+        "Control",
+        "Category",
+        "Type"
+      ],
       "rows": [
-        ["Badge reader on the server room door", "Physical and environmental", "Preventive"],
-        ["Weekly review of administrator actions", "Operational", "Detective"],
-        ["Restore of a file share from backup", "Operational", "Corrective"],
-        ["Signed acceptable use policy", "Managerial and administrative", "Directive"],
-        ["Firewall rule that blocks inbound port 23", "Technical and logical", "Preventive"],
-        ["Fence sign that warns trespassers", "Physical and environmental", "Deterring"]
+        [
+          "Badge reader on the server room door",
+          "Physical and environmental",
+          "Preventive"
+        ],
+        [
+          "Weekly review of administrator actions",
+          "Operational",
+          "Detective"
+        ],
+        [
+          "Restore of a file share from backup",
+          "Operational",
+          "Corrective"
+        ],
+        [
+          "Signed acceptable use policy",
+          "Managerial and administrative",
+          "Directive"
+        ],
+        [
+          "Firewall rule that blocks inbound port 23",
+          "Technical and logical",
+          "Preventive"
+        ],
+        [
+          "Fence sign that warns trespassers",
+          "Physical and environmental",
+          "Deterring"
+        ]
       ],
       "fields": [
         {
           "id": "preventive",
           "label": "Number of preventive controls in the table",
           "options": [
-            { "id": "one", "text": "1" },
-            { "id": "two", "text": "2" },
-            { "id": "three", "text": "3" },
-            { "id": "four", "text": "4" }
+            {
+              "id": "one",
+              "text": "1"
+            },
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            },
+            {
+              "id": "four",
+              "text": "4"
+            }
           ]
         },
         {
           "id": "missing",
           "label": "Control type that has no example in the table",
           "options": [
-            { "id": "comp", "text": "Compensating" },
-            { "id": "det", "text": "Detective" },
-            { "id": "dir", "text": "Directive" },
-            { "id": "deter", "text": "Deterring" }
+            {
+              "id": "comp",
+              "text": "Compensating"
+            },
+            {
+              "id": "det",
+              "text": "Detective"
+            },
+            {
+              "id": "dir",
+              "text": "Directive"
+            },
+            {
+              "id": "deter",
+              "text": "Deterring"
+            }
           ]
         },
         {
           "id": "restore",
           "label": "Category of the control that rebuilds the share from backup",
           "options": [
-            { "id": "tech", "text": "Technical and logical" },
-            { "id": "mgmt", "text": "Managerial and administrative" },
-            { "id": "phys", "text": "Physical and environmental" },
-            { "id": "ops", "text": "Operational" }
+            {
+              "id": "tech",
+              "text": "Technical and logical"
+            },
+            {
+              "id": "mgmt",
+              "text": "Managerial and administrative"
+            },
+            {
+              "id": "phys",
+              "text": "Physical and environmental"
+            },
+            {
+              "id": "ops",
+              "text": "Operational"
+            }
           ]
         },
         {
           "id": "directive",
           "label": "Control that states the behavior people must follow",
           "options": [
-            { "id": "badge", "text": "Badge reader on the door" },
-            { "id": "aup", "text": "Signed acceptable use policy" },
-            { "id": "sign", "text": "Fence sign that warns trespassers" },
-            { "id": "fw", "text": "Firewall rule on port 23" }
+            {
+              "id": "badge",
+              "text": "Badge reader on the door"
+            },
+            {
+              "id": "aup",
+              "text": "Signed acceptable use policy"
+            },
+            {
+              "id": "sign",
+              "text": "Fence sign that warns trespassers"
+            },
+            {
+              "id": "fw",
+              "text": "Firewall rule on port 23"
+            }
           ]
         }
       ]
     },
-    "answer": { "values": { "preventive": "two", "missing": "comp", "restore": "ops", "directive": "aup" } },
+    "answer": {
+      "values": {
+        "preventive": "two",
+        "missing": "comp",
+        "restore": "ops",
+        "directive": "aup"
+      }
+    },
     "explanation": "Two rows are preventive: the badge reader and the firewall rule. The table has detective, corrective, directive, deterring and preventive examples, but no compensating control. The restore is a routine task carried out by the team, so it is operational, and the signed policy is the control that states required behavior.",
     "partExplanations": {
       "preventive": "The badge reader and the firewall rule stop an action before it happens, so 2 of the 6 controls are preventive.",

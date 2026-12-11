@@ -1,4 +1,4 @@
-# NEXT (2026-12-11): SY0-801 bank drafted, not reviewed or deployed. START HERE
+# NEXT (2026-12-11): SY0-801 bank drafted and blind-reviewed; lessons and deploy left. START HERE
 
 **Done this session:** CompTIA Security+ V8 (SY0-801) is registered as the sixth exam, with all 816 items drafted.
 - `src/banks/sy801/` holds `meta.ts` (5 domains 16/24/19/27/14, 27 objectives, 106 printed acronyms plus SLA, SLO,
@@ -20,10 +20,29 @@
 - `BOUNDS_EXAM=SY0-801 npm run check-bounds`: 8 passed (2.2 min), including every SY0-801 item and its review at
   360 px and 1280 px. No item splits a word or runs past its box.
 
+**Blind review done (2026-12-11).** Seven reviewers answered all 816 items from answer-free copies
+(`content-drafts/review/sy801/blind/`, made by `make-blind.cjs`); `compare.cjs` compared 1107 answered parts and found
+8 mismatches. Fixed:
+- **One wrong key:** `sy8-4-5-data-001` counted two approver accounts, but the table has three (a.reyes, t.okafor,
+  j.park); the key now says three.
+- Ambiguous stems, now sharpened: `sy8-4-5-mcq-015` (job title pulled toward role-based while the policy wording
+  pulled toward rule-based; it now tests a fixed network-location rule and keeps key b), `sy8-4-8-order-001` (the
+  filter step now says it runs on the normalized entries), `sy8-5-4-order-001` (the hold check now names the records
+  already found), `sy8-1-1-buckets-001` (the change ticket read as managerial; it is now a job-rotation schedule).
+- Accept lists widened: `sy8-2-4-terminal-001` (the `telnet.socket` unit and `sudo` forms) and
+  `sy8-3-2-terminal-001` (the two-word `login failed` pattern).
+- Clarity: `sy8-2-1-hotspot-001` now labels the host as the payment database.
+- The remaining reviewer notes are wording or preference, not key errors; they are in
+  `content-drafts/review/sy801/flags-part*.md` (git-ignored).
+
+**Acronym lists widened (2026-12-11).** The owner asked for every common acronym to be listed, whether the text
+spells it out or uses the letters. A sweep over all six banks found terms that were spelled out but missing; each list
+now carries the everyday terms for its field as `community` entries: Data+ 12, SecAI+ 22, AutoOps+ 12, CySA+ 49,
+DataSys+ 14, Security+ 78. The sweep now reports nothing missing. Rule recorded in `docs/acronyms.md`.
+
 **Left to do next session, in order:**
-1. Task 4: blind review. Make answer-free copies, six reviewers across the domains, compare the keys as for DS0-002.
-3. Task 5: 81 lessons (three per objective), CySA+ shape, then add the lesson block to `sy801/bank.test.ts`.
-4. Task 6: `npm run check`, commit, `npm run deploy -- --yes`, then confirm the live card and the Learn screen.
+1. Task 5: 81 lessons (three per objective), CySA+ shape, then add the lesson block to `sy801/bank.test.ts`.
+2. Task 6: `npm run check`, commit, `npm run deploy -- --yes`, then confirm the live card and the Learn screen.
 
 # (history) DS0-002 bank in the repo, not yet reviewed or deployed
 

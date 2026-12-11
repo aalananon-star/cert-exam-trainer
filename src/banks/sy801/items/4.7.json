@@ -4,18 +4,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 1,
     "stem": "A security team meets in a conference room and talks through a ransomware scenario, deciding who would call whom, without touching any system. What is this exercise called?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A tabletop exercise" },
-        { "id": "b", "text": "A failover test" },
-        { "id": "c", "text": "A vulnerability scan" },
-        { "id": "d", "text": "A backup restore" }
+        {
+          "id": "a",
+          "text": "A tabletop exercise"
+        },
+        {
+          "id": "b",
+          "text": "A failover test"
+        },
+        {
+          "id": "c",
+          "text": "A vulnerability scan"
+        },
+        {
+          "id": "d",
+          "text": "A backup restore"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A tabletop exercise walks the team through decisions and contacts on paper, so gaps in the plan show before a real event. A failover test moves live traffic to a standby system, a vulnerability scan looks for weaknesses in software, and a backup restore brings data back from a copy; none of them rehearses the decisions.",
     "acronyms": [],
     "searchTerm": "tabletop exercise incident scenario",
@@ -26,18 +44,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 1,
     "stem": "What does an incident response playbook give the team?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A list of every asset on the network, with its owner and location" },
-        { "id": "b", "text": "The agreed steps for handling one kind of incident" },
-        { "id": "c", "text": "The schedule for nightly backups" },
-        { "id": "d", "text": "The rules for choosing passwords" }
+        {
+          "id": "a",
+          "text": "A list of every asset on the network, with its owner and location"
+        },
+        {
+          "id": "b",
+          "text": "The agreed steps for handling one kind of incident"
+        },
+        {
+          "id": "c",
+          "text": "The schedule for nightly backups"
+        },
+        {
+          "id": "d",
+          "text": "The rules for choosing passwords"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A playbook holds the agreed steps, roles and contacts for a known incident type, so the team acts the same way each time. An asset list, a backup schedule and a password policy are useful documents, but none of them tells the team what to do during an incident.",
     "acronyms": [],
     "searchTerm": "incident response playbook steps",
@@ -48,18 +84,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "An analyst searches endpoint and identity logs for quiet activity that no alert has flagged. Which activity is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Alert tuning" },
-        { "id": "b", "text": "Vulnerability scanning" },
-        { "id": "c", "text": "Threat hunting" },
-        { "id": "d", "text": "Log archiving" }
+        {
+          "id": "a",
+          "text": "Alert tuning"
+        },
+        {
+          "id": "b",
+          "text": "Vulnerability scanning"
+        },
+        {
+          "id": "c",
+          "text": "Threat hunting"
+        },
+        {
+          "id": "d",
+          "text": "Log archiving"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Threat hunting is a proactive search for activity that the alerts missed, driven by a hypothesis rather than a ticket. Alert tuning changes which events raise alerts, a vulnerability scan checks systems for known weaknesses, and log archiving stores old logs for later use.",
     "acronyms": [],
     "searchTerm": "threat hunting proactive search",
@@ -70,18 +124,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "Investigators must show who held a hard drive, when, and where, from seizure to analysis. Which practice provides this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A backup retention schedule" },
-        { "id": "b", "text": "A hash of the drive" },
-        { "id": "c", "text": "A list of responder roles" },
-        { "id": "d", "text": "A chain of custody" }
+        {
+          "id": "a",
+          "text": "A backup retention schedule"
+        },
+        {
+          "id": "b",
+          "text": "A hash of the drive"
+        },
+        {
+          "id": "c",
+          "text": "A list of responder roles"
+        },
+        {
+          "id": "d",
+          "text": "A chain of custody"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "A chain of custody is the written record of every person who handled the evidence and when, which lets a court trust it. A retention schedule sets how long copies are kept, a hash proves the content did not change but not who held it, and a role list names the team without tracking the item.",
     "acronyms": [],
     "searchTerm": "chain of custody evidence record",
@@ -92,18 +164,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "A compromised laptop is still running when the forensics team arrives. Which evidence should they capture first?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The contents of memory" },
-        { "id": "b", "text": "The full disk image" },
-        { "id": "c", "text": "A photograph of the screen" },
-        { "id": "d", "text": "The list of installed programs" }
+        {
+          "id": "a",
+          "text": "The contents of memory"
+        },
+        {
+          "id": "b",
+          "text": "The full disk image"
+        },
+        {
+          "id": "c",
+          "text": "A photograph of the screen"
+        },
+        {
+          "id": "d",
+          "text": "The list of installed programs"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Memory holds running processes, network connections and keys that vanish at power-off, so it is the most volatile evidence and goes first. A disk image, a screen photo and a program list can all be taken later, because they survive a shutdown.",
     "acronyms": [],
     "searchTerm": "order of volatility memory capture",
@@ -114,18 +204,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "During a lawsuit, the legal team must find and hand over every email about a product. Which process is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A vulnerability scan" },
-        { "id": "b", "text": "Electronic discovery" },
-        { "id": "c", "text": "A backup restore" },
-        { "id": "d", "text": "A penetration test" }
+        {
+          "id": "a",
+          "text": "A vulnerability scan"
+        },
+        {
+          "id": "b",
+          "text": "Electronic discovery"
+        },
+        {
+          "id": "c",
+          "text": "A backup restore"
+        },
+        {
+          "id": "d",
+          "text": "A penetration test"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Electronic discovery, or e-discovery, is the legal process of finding, preserving and producing electronic records for a case. A vulnerability scan and a penetration test look for security weaknesses, and a backup restore returns data to a system; none of them answers a legal request.",
     "acronyms": [],
     "searchTerm": "electronic discovery legal records",
@@ -136,18 +244,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "Which step keeps a seized disk image usable as evidence?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Open the files on the original disk to check them" },
-        { "id": "b", "text": "Reinstall the operating system on the host" },
-        { "id": "c", "text": "Hash the image and work only on the copy" },
-        { "id": "d", "text": "Copy the files by hand to a new folder" }
+        {
+          "id": "a",
+          "text": "Open the files on the original disk to check them"
+        },
+        {
+          "id": "b",
+          "text": "Reinstall the operating system on the host"
+        },
+        {
+          "id": "c",
+          "text": "Hash the image and work only on the copy"
+        },
+        {
+          "id": "d",
+          "text": "Copy the files by hand to a new folder"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Hashing the image and analysing only the copy proves the evidence never changed. Opening files on the original disk, reinstalling the system and copying files by hand all alter timestamps or content, which weakens the evidence.",
     "acronyms": [],
     "searchTerm": "preserve disk image evidence",
@@ -158,18 +284,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "Malware on a workstation is spreading to file shares, and the team also needs its memory. What is the best first containment step?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Shut the workstation down at once" },
-        { "id": "b", "text": "Reimage the workstation" },
-        { "id": "c", "text": "Leave it connected and watch the traffic" },
-        { "id": "d", "text": "Isolate it from the network but keep it powered" }
+        {
+          "id": "a",
+          "text": "Shut the workstation down at once"
+        },
+        {
+          "id": "b",
+          "text": "Reimage the workstation"
+        },
+        {
+          "id": "c",
+          "text": "Leave it connected and watch the traffic"
+        },
+        {
+          "id": "d",
+          "text": "Isolate it from the network but keep it powered"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Isolating the host stops the spread while keeping memory available for capture. Shutting it down destroys that memory, reimaging destroys the evidence, and leaving it connected lets the spread continue.",
     "acronyms": [],
     "searchTerm": "isolate host keep powered",
@@ -180,18 +324,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "A ransomware note demands payment. What should the response team do first?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Involve legal, leadership and the insurer before any contact" },
-        { "id": "b", "text": "Pay quickly to get the key" },
-        { "id": "c", "text": "Reply to the attacker alone to buy time and learn their terms" },
-        { "id": "d", "text": "Ignore the note and close the ticket" }
+        {
+          "id": "a",
+          "text": "Involve legal, leadership and the insurer before any contact"
+        },
+        {
+          "id": "b",
+          "text": "Pay quickly to get the key"
+        },
+        {
+          "id": "c",
+          "text": "Reply to the attacker alone to buy time and learn their terms"
+        },
+        {
+          "id": "d",
+          "text": "Ignore the note and close the ticket"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Payment and contact are decisions for legal and leadership, with the insurer and any reporting duties in view. Paying funds crime without a guarantee, replying alone gives away information and skips approvals, and ignoring the note leaves the incident unmanaged.",
     "acronyms": [],
     "searchTerm": "ransomware negotiation legal approval",
@@ -202,18 +364,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "After containment, the team removes the malware and then restores service from clean backups. Which pair of phases is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Identification, then investigation" },
-        { "id": "b", "text": "Eradication, then recovery" },
-        { "id": "c", "text": "Preparation, then notification" },
-        { "id": "d", "text": "Containment, then negotiation" }
+        {
+          "id": "a",
+          "text": "Identification, then investigation"
+        },
+        {
+          "id": "b",
+          "text": "Eradication, then recovery"
+        },
+        {
+          "id": "c",
+          "text": "Preparation, then notification"
+        },
+        {
+          "id": "d",
+          "text": "Containment, then negotiation"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Eradication removes the cause, and recovery brings normal service back. Identification and investigation come before containment, preparation comes first of all, and negotiation is a separate decision, not a phase that restores service.",
     "acronyms": [],
     "searchTerm": "eradication recovery incident phases",
@@ -224,18 +404,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "A breach may trigger legal reporting duties. Who decides which external notifications are required?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The first responder on the ticket" },
-        { "id": "b", "text": "The service desk team" },
-        { "id": "c", "text": "Legal and compliance staff" },
-        { "id": "d", "text": "The vendor that sold the firewall" }
+        {
+          "id": "a",
+          "text": "The first responder on the ticket"
+        },
+        {
+          "id": "b",
+          "text": "The service desk team"
+        },
+        {
+          "id": "c",
+          "text": "Legal and compliance staff"
+        },
+        {
+          "id": "d",
+          "text": "The vendor that sold the firewall"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Legal and compliance staff know the obligations that apply to the organisation, the data and the location. A responder, the service desk and a vendor can supply facts, but none of them decides what the law requires.",
     "acronyms": [],
     "searchTerm": "mandatory breach notification decision",
@@ -246,18 +444,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "In a post-incident review, what does root cause analysis look for?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The person who clicked the link" },
-        { "id": "b", "text": "The number of alerts raised" },
-        { "id": "c", "text": "The length of the outage" },
-        { "id": "d", "text": "The weakness that let the incident happen" }
+        {
+          "id": "a",
+          "text": "The person who clicked the link"
+        },
+        {
+          "id": "b",
+          "text": "The number of alerts raised"
+        },
+        {
+          "id": "c",
+          "text": "The length of the outage"
+        },
+        {
+          "id": "d",
+          "text": "The weakness that let the incident happen"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Root cause analysis finds the underlying weakness, such as a missing control or a process gap, so it can be fixed. Naming a person, counting alerts and measuring downtime describe the event but do not explain why it succeeded.",
     "acronyms": [],
     "searchTerm": "root cause analysis incident review",
@@ -268,18 +484,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "Which content belongs in a post-incident report for senior leadership?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A timeline, the impact, the root cause and the actions agreed" },
-        { "id": "b", "text": "The raw packet capture from the firewall, in full, for every host" },
-        { "id": "c", "text": "A full memory image of each host" },
-        { "id": "d", "text": "The home addresses of the response team" }
+        {
+          "id": "a",
+          "text": "A timeline, the impact, the root cause and the actions agreed"
+        },
+        {
+          "id": "b",
+          "text": "The raw packet capture from the firewall, in full, for every host"
+        },
+        {
+          "id": "c",
+          "text": "A full memory image of each host"
+        },
+        {
+          "id": "d",
+          "text": "The home addresses of the response team"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Leaders need the story, the cost, the cause and the fixes with owners. A packet capture and a memory image are technical evidence for investigators, and personal addresses of staff have no place in the report.",
     "acronyms": [],
     "searchTerm": "post incident report leadership",
@@ -290,18 +524,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "A phishing campaign is hitting staff mailboxes now. Which action warns the whole organisation?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Notify a regulator" },
-        { "id": "b", "text": "Send an internal advisory" },
-        { "id": "c", "text": "Publish a customer notice" },
-        { "id": "d", "text": "File a police report" }
+        {
+          "id": "a",
+          "text": "Notify a regulator"
+        },
+        {
+          "id": "b",
+          "text": "Send an internal advisory"
+        },
+        {
+          "id": "c",
+          "text": "Publish a customer notice"
+        },
+        {
+          "id": "d",
+          "text": "File a police report"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "An internal advisory tells staff what to look for and what to do with the message. A regulator, customers and the police are external parties, and none of them warns the staff who are receiving the mail.",
     "acronyms": [],
     "searchTerm": "internal advisory phishing campaign",
@@ -312,18 +564,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "A software vendor publishes a bulletin about a flaw in a product the company uses. What kind of source is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "An internal advisory" },
-        { "id": "b", "text": "A customer newsletter" },
-        { "id": "c", "text": "An external advisory" },
-        { "id": "d", "text": "An incident ticket" }
+        {
+          "id": "a",
+          "text": "An internal advisory"
+        },
+        {
+          "id": "b",
+          "text": "A customer newsletter"
+        },
+        {
+          "id": "c",
+          "text": "An external advisory"
+        },
+        {
+          "id": "d",
+          "text": "An incident ticket"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "An external advisory comes from outside the organisation, such as a vendor or an industry body, and describes a threat or a fix. An internal advisory is written by the company for its own staff, a newsletter is marketing, and a ticket records one case.",
     "acronyms": [],
     "searchTerm": "external advisory vendor bulletin",
@@ -334,18 +604,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "During a major incident, who coordinates the response and sets the order of work?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The analyst who wrote the forensic report" },
-        { "id": "b", "text": "The firewall administrator" },
-        { "id": "c", "text": "The finance manager" },
-        { "id": "d", "text": "The incident commander" }
+        {
+          "id": "a",
+          "text": "The analyst who wrote the forensic report"
+        },
+        {
+          "id": "b",
+          "text": "The firewall administrator"
+        },
+        {
+          "id": "c",
+          "text": "The finance manager"
+        },
+        {
+          "id": "d",
+          "text": "The incident commander"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "The incident commander runs the response, assigns tasks and sets priorities. The forensic analyst, the firewall administrator and the finance manager each own a part of the work but do not direct the whole response.",
     "acronyms": [],
     "searchTerm": "incident commander response role",
@@ -356,18 +644,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "How does a simulation differ from a tabletop exercise?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A simulation runs the tools and steps in a safe environment" },
-        { "id": "b", "text": "A simulation is a written quiz for new staff, marked by a lead" },
-        { "id": "c", "text": "A tabletop exercise uses production systems" },
-        { "id": "d", "text": "They are two names for the same event" }
+        {
+          "id": "a",
+          "text": "A simulation runs the tools and steps in a safe environment"
+        },
+        {
+          "id": "b",
+          "text": "A simulation is a written quiz for new staff, marked by a lead"
+        },
+        {
+          "id": "c",
+          "text": "A tabletop exercise uses production systems"
+        },
+        {
+          "id": "d",
+          "text": "They are two names for the same event"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A simulation practises the technical steps, such as isolating a host or restoring a service, in a safe setting. A tabletop exercise talks through decisions without touching systems, so it is not a quiz, not a production test, and not the same event.",
     "acronyms": [],
     "searchTerm": "simulation versus tabletop exercise",
@@ -378,18 +684,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "Why does an investigator hash a disk image when it is collected and again before analysis?",
     "payload": {
       "options": [
-        { "id": "a", "text": "To compress the image for storage" },
-        { "id": "b", "text": "To prove the image did not change in between" },
-        { "id": "c", "text": "To find malware in the image" },
-        { "id": "d", "text": "To make the image open faster" }
+        {
+          "id": "a",
+          "text": "To compress the image for storage"
+        },
+        {
+          "id": "b",
+          "text": "To prove the image did not change in between"
+        },
+        {
+          "id": "c",
+          "text": "To find malware in the image"
+        },
+        {
+          "id": "d",
+          "text": "To make the image open faster"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Matching hashes at both points show that the copy is unchanged, which supports its use as evidence. A hash does not compress, scan for malware or speed up opening the image.",
     "acronyms": [],
     "searchTerm": "hash image evidence integrity",
@@ -400,18 +724,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "A lawsuit is likely, and old chat records may be relevant. What does a legal hold require?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Delete the records after 30 days" },
-        { "id": "b", "text": "Move the records to a personal drive" },
-        { "id": "c", "text": "Suspend deletion and preserve the records" },
-        { "id": "d", "text": "Keep only printed copies" }
+        {
+          "id": "a",
+          "text": "Delete the records after 30 days"
+        },
+        {
+          "id": "b",
+          "text": "Move the records to a personal drive"
+        },
+        {
+          "id": "c",
+          "text": "Suspend deletion and preserve the records"
+        },
+        {
+          "id": "d",
+          "text": "Keep only printed copies"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A legal hold suspends normal deletion so the records survive for the case. Deleting them, moving them to a personal drive or keeping only printouts risks loss, tampering and a claim of destroyed evidence.",
     "acronyms": [],
     "searchTerm": "legal hold preserve records",
@@ -422,18 +764,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 3,
     "stem": "A single workstation is infected in a busy office. Why should the team contain the smallest set of systems that stops the spread?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Because full isolation is never useful, even for a single host" },
-        { "id": "b", "text": "Because analysis can wait" },
-        { "id": "c", "text": "Because the attacker expects it" },
-        { "id": "d", "text": "Because wide containment causes avoidable business harm" }
+        {
+          "id": "a",
+          "text": "Because full isolation is never useful, even for a single host"
+        },
+        {
+          "id": "b",
+          "text": "Because analysis can wait"
+        },
+        {
+          "id": "c",
+          "text": "Because the attacker expects it"
+        },
+        {
+          "id": "d",
+          "text": "Because wide containment causes avoidable business harm"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Containment should stop the spread without taking down services that are not affected. Full isolation is sometimes needed, analysis should not wait, and what the attacker expects does not decide the scope.",
     "acronyms": [],
     "searchTerm": "containment scope business impact",
@@ -444,18 +804,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "When should the lessons-learned review take place, and how should it run?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Soon after recovery, with a focus on causes and fixes, not blame" },
-        { "id": "b", "text": "During containment, with a focus on who erred and who approved it" },
-        { "id": "c", "text": "Only if the incident became public" },
-        { "id": "d", "text": "A year later, with the annual audit" }
+        {
+          "id": "a",
+          "text": "Soon after recovery, with a focus on causes and fixes, not blame"
+        },
+        {
+          "id": "b",
+          "text": "During containment, with a focus on who erred and who approved it"
+        },
+        {
+          "id": "c",
+          "text": "Only if the incident became public"
+        },
+        {
+          "id": "d",
+          "text": "A year later, with the annual audit"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A prompt, blameless review gets honest detail while memories are fresh and turns it into actions. Holding it during containment distracts the team, blame hides facts, and waiting a year loses detail.",
     "acronyms": [],
     "searchTerm": "lessons learned blameless review",
@@ -466,18 +844,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 3,
     "stem": "An endpoint tool raises one alert about a suspicious process. What makes the finding stronger?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Trusting the first alert without more checks" },
-        { "id": "b", "text": "Correlating it with identity and network logs" },
-        { "id": "c", "text": "Ignoring reports from users" },
-        { "id": "d", "text": "Turning off the noisiest alerts" }
+        {
+          "id": "a",
+          "text": "Trusting the first alert without more checks"
+        },
+        {
+          "id": "b",
+          "text": "Correlating it with identity and network logs"
+        },
+        {
+          "id": "c",
+          "text": "Ignoring reports from users"
+        },
+        {
+          "id": "d",
+          "text": "Turning off the noisiest alerts"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A second, independent source that shows the same activity turns a weak signal into a strong finding. Trusting one alert, ignoring user reports and silencing alerts all reduce the evidence.",
     "acronyms": [],
     "searchTerm": "correlate alerts detection sources",
@@ -488,19 +884,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 1,
     "stem": "Which TWO activities belong to the preparation phase of incident response?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Run a tabletop exercise with the response team" },
-        { "id": "b", "text": "Isolate an infected host" },
-        { "id": "c", "text": "Notify a regulator" },
-        { "id": "d", "text": "Restore service from a backup" },
-        { "id": "e", "text": "Keep the incident playbooks current" }
+        {
+          "id": "a",
+          "text": "Run a tabletop exercise with the response team"
+        },
+        {
+          "id": "b",
+          "text": "Isolate an infected host"
+        },
+        {
+          "id": "c",
+          "text": "Notify a regulator"
+        },
+        {
+          "id": "d",
+          "text": "Restore service from a backup"
+        },
+        {
+          "id": "e",
+          "text": "Keep the incident playbooks current"
+        }
       ]
     },
-    "answer": { "correct": ["a", "e"] },
+    "answer": {
+      "correct": [
+        "a",
+        "e"
+      ]
+    },
     "explanation": "Preparation covers training, exercises and the playbooks that guide the team. Isolation is containment, notification comes later, and restoring service is recovery.",
     "acronyms": [],
     "searchTerm": "preparation phase incident response",
@@ -511,19 +929,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "Which TWO steps help keep digital evidence intact?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Image the disk with a write blocker" },
-        { "id": "b", "text": "Boot the original disk to look around" },
-        { "id": "c", "text": "Hash the image when it is collected" },
-        { "id": "d", "text": "Delete the oldest log files" },
-        { "id": "e", "text": "Rename the evidence files to match the case" }
+        {
+          "id": "a",
+          "text": "Image the disk with a write blocker"
+        },
+        {
+          "id": "b",
+          "text": "Boot the original disk to look around"
+        },
+        {
+          "id": "c",
+          "text": "Hash the image when it is collected"
+        },
+        {
+          "id": "d",
+          "text": "Delete the oldest log files"
+        },
+        {
+          "id": "e",
+          "text": "Rename the evidence files to match the case"
+        }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
     "explanation": "A write blocker stops changes to the source, and a hash taken at collection proves the copy is unchanged. Booting the original disk writes to it, deleting logs destroys evidence, and renaming files breaks the record.",
     "acronyms": [],
     "searchTerm": "evidence integrity write blocker",
@@ -534,19 +974,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "stem": "Which TWO are external notifications during an incident?",
     "payload": {
       "options": [
-        { "id": "a", "text": "An advisory sent to all staff" },
-        { "id": "b", "text": "A report to a regulator when the law requires it" },
-        { "id": "c", "text": "A lessons-learned meeting" },
-        { "id": "d", "text": "A call to law enforcement when a crime is suspected" },
-        { "id": "e", "text": "An update to the response playbook" }
+        {
+          "id": "a",
+          "text": "An advisory sent to all staff"
+        },
+        {
+          "id": "b",
+          "text": "A report to a regulator when the law requires it"
+        },
+        {
+          "id": "c",
+          "text": "A lessons-learned meeting"
+        },
+        {
+          "id": "d",
+          "text": "A call to law enforcement when a crime is suspected"
+        },
+        {
+          "id": "e",
+          "text": "An update to the response playbook"
+        }
       ]
     },
-    "answer": { "correct": ["b", "d"] },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
     "explanation": "A regulator and law enforcement are outside the organisation and receive reports when duties or suspicions apply. Staff advisories are internal, and the review and the playbook update come after the incident.",
     "acronyms": [],
     "searchTerm": "external notification regulator police",
@@ -557,20 +1019,46 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 3,
     "stem": "Which THREE items belong in a post-incident report?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A timeline of what happened" },
-        { "id": "b", "text": "The root cause" },
-        { "id": "c", "text": "A raw packet capture of the whole incident" },
-        { "id": "d", "text": "Actions with owners and dates" },
-        { "id": "e", "text": "A full memory image from each host" },
-        { "id": "f", "text": "The home addresses of the response team" }
+        {
+          "id": "a",
+          "text": "A timeline of what happened"
+        },
+        {
+          "id": "b",
+          "text": "The root cause"
+        },
+        {
+          "id": "c",
+          "text": "A raw packet capture of the whole incident"
+        },
+        {
+          "id": "d",
+          "text": "Actions with owners and dates"
+        },
+        {
+          "id": "e",
+          "text": "A full memory image from each host"
+        },
+        {
+          "id": "f",
+          "text": "The home addresses of the response team"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b", "d"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
     "explanation": "A report tells the story, the cause and the fixes that follow. Packet captures and memory images are evidence for investigators, and personal addresses of staff do not belong in it.",
     "acronyms": [],
     "searchTerm": "post incident report contents",
@@ -581,61 +1069,143 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-data",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "pbqWeight": 4,
     "stem": "Four incidents were handled last quarter. Use the table to answer each question. Times are minutes after the first alert.",
     "payload": {
       "caption": "Incident times in minutes after the first alert",
-      "columns": ["Incident", "Detected", "Contained", "Eradicated", "Recovered"],
-      "rows": [
-        ["I-1", "12", "57", "132", "212"],
-        ["I-2", "8", "38", "98", "158"],
-        ["I-3", "20", "95", "170", "320"],
-        ["I-4", "5", "15", "65", "105"]
+      "columns": [
+        "Incident",
+        "Detected",
+        "Contained",
+        "Eradicated",
+        "Recovered"
       ],
-      "chart": { "kind": "bar", "labelColumn": 0, "valueColumn": 2 },
+      "rows": [
+        [
+          "I-1",
+          "12",
+          "57",
+          "132",
+          "212"
+        ],
+        [
+          "I-2",
+          "8",
+          "38",
+          "98",
+          "158"
+        ],
+        [
+          "I-3",
+          "20",
+          "95",
+          "170",
+          "320"
+        ],
+        [
+          "I-4",
+          "5",
+          "15",
+          "65",
+          "105"
+        ]
+      ],
+      "chart": {
+        "kind": "bar",
+        "labelColumn": 0,
+        "valueColumn": 2
+      },
       "fields": [
         {
           "id": "f1",
           "label": "Minutes from detection to containment for I-2",
           "options": [
-            { "id": "38", "text": "38" },
-            { "id": "30", "text": "30" },
-            { "id": "46", "text": "46" }
+            {
+              "id": "38",
+              "text": "38"
+            },
+            {
+              "id": "30",
+              "text": "30"
+            },
+            {
+              "id": "46",
+              "text": "46"
+            }
           ]
         },
         {
           "id": "f2",
           "label": "Minutes from detection to recovery for I-1",
           "options": [
-            { "id": "212", "text": "212" },
-            { "id": "224", "text": "224" },
-            { "id": "200", "text": "200" }
+            {
+              "id": "212",
+              "text": "212"
+            },
+            {
+              "id": "224",
+              "text": "224"
+            },
+            {
+              "id": "200",
+              "text": "200"
+            }
           ]
         },
         {
           "id": "f3",
           "label": "Incident with the longest time from detection to containment",
           "options": [
-            { "id": "I-1", "text": "I-1" },
-            { "id": "I-2", "text": "I-2" },
-            { "id": "I-3", "text": "I-3" },
-            { "id": "I-4", "text": "I-4" }
+            {
+              "id": "I-1",
+              "text": "I-1"
+            },
+            {
+              "id": "I-2",
+              "text": "I-2"
+            },
+            {
+              "id": "I-3",
+              "text": "I-3"
+            },
+            {
+              "id": "I-4",
+              "text": "I-4"
+            }
           ]
         },
         {
           "id": "f4",
           "label": "Mean time from detection to containment across the four incidents",
           "options": [
-            { "id": "40", "text": "40" },
-            { "id": "42", "text": "42" },
-            { "id": "45", "text": "45" }
+            {
+              "id": "40",
+              "text": "40"
+            },
+            {
+              "id": "42",
+              "text": "42"
+            },
+            {
+              "id": "45",
+              "text": "45"
+            }
           ]
         }
       ]
     },
-    "answer": { "values": { "f1": "30", "f2": "200", "f3": "I-3", "f4": "40" } },
+    "answer": {
+      "values": {
+        "f1": "30",
+        "f2": "200",
+        "f3": "I-3",
+        "f4": "40"
+      }
+    },
     "explanation": "Each answer subtracts the detection time from the later time, or averages the four containment times. The table holds every number needed, so no estimate is required.",
     "partExplanations": {
       "f1": "I-2 was contained at 38 minutes and detected at 8, so 38 − 8 = 30 minutes.",
@@ -652,7 +1222,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-diagram",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Place each activity at the incident response stage where it belongs.",
@@ -660,35 +1232,140 @@
       "width": 600,
       "height": 240,
       "nodes": [
-        { "id": "n1", "x": 10, "y": 20, "w": 90, "h": 50, "text": "1" },
-        { "id": "n2", "x": 110, "y": 20, "w": 90, "h": 50, "text": "2" },
-        { "id": "n3", "x": 210, "y": 20, "w": 90, "h": 50, "text": "3" },
-        { "id": "n4", "x": 310, "y": 20, "w": 90, "h": 50, "text": "4" },
-        { "id": "n5", "x": 410, "y": 20, "w": 90, "h": 50, "text": "5" },
-        { "id": "n6", "x": 510, "y": 20, "w": 90, "h": 50, "text": "6" }
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 20,
+          "w": 90,
+          "h": 50,
+          "text": "1"
+        },
+        {
+          "id": "n2",
+          "x": 110,
+          "y": 20,
+          "w": 90,
+          "h": 50,
+          "text": "2"
+        },
+        {
+          "id": "n3",
+          "x": 210,
+          "y": 20,
+          "w": 90,
+          "h": 50,
+          "text": "3"
+        },
+        {
+          "id": "n4",
+          "x": 310,
+          "y": 20,
+          "w": 90,
+          "h": 50,
+          "text": "4"
+        },
+        {
+          "id": "n5",
+          "x": 410,
+          "y": 20,
+          "w": 90,
+          "h": 50,
+          "text": "5"
+        },
+        {
+          "id": "n6",
+          "x": 510,
+          "y": 20,
+          "w": 90,
+          "h": 50,
+          "text": "6"
+        }
       ],
       "edges": [
-        { "from": "n1", "to": "n2" },
-        { "from": "n2", "to": "n3" },
-        { "from": "n3", "to": "n4" },
-        { "from": "n4", "to": "n5" },
-        { "from": "n5", "to": "n6" }
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "from": "n5",
+          "to": "n6"
+        }
       ],
       "zones": [
-        { "id": "z1", "x": 10, "y": 90, "name": "Stage 1: preparation" },
-        { "id": "z2", "x": 110, "y": 90, "name": "Stage 2: identification" },
-        { "id": "z3", "x": 210, "y": 90, "name": "Stage 3: investigation" },
-        { "id": "z4", "x": 310, "y": 90, "name": "Stage 4: containment" },
-        { "id": "z5", "x": 410, "y": 90, "name": "Stage 5: eradication and recovery" },
-        { "id": "z6", "x": 510, "y": 90, "name": "Stage 6: post-incident" }
+        {
+          "id": "z1",
+          "x": 10,
+          "y": 90,
+          "name": "Stage 1: preparation"
+        },
+        {
+          "id": "z2",
+          "x": 110,
+          "y": 90,
+          "name": "Stage 2: identification"
+        },
+        {
+          "id": "z3",
+          "x": 210,
+          "y": 90,
+          "name": "Stage 3: investigation"
+        },
+        {
+          "id": "z4",
+          "x": 310,
+          "y": 90,
+          "name": "Stage 4: containment"
+        },
+        {
+          "id": "z5",
+          "x": 410,
+          "y": 90,
+          "name": "Stage 5: eradication and recovery"
+        },
+        {
+          "id": "z6",
+          "x": 510,
+          "y": 90,
+          "name": "Stage 6: post-incident"
+        }
       ],
       "labels": [
-        { "id": "l1", "text": "Write playbooks and run tabletop exercises" },
-        { "id": "l2", "text": "Detect the event and raise an alert" },
-        { "id": "l3", "text": "Collect evidence and keep the chain of custody" },
-        { "id": "l4", "text": "Isolate the affected hosts from the network" },
-        { "id": "l5", "text": "Remove the cause and restore service" },
-        { "id": "l6", "text": "Hold the lessons-learned review" }
+        {
+          "id": "l1",
+          "text": "Write playbooks and run tabletop exercises"
+        },
+        {
+          "id": "l2",
+          "text": "Detect the event and raise an alert"
+        },
+        {
+          "id": "l3",
+          "text": "Collect evidence and keep the chain of custody"
+        },
+        {
+          "id": "l4",
+          "text": "Isolate the affected hosts from the network"
+        },
+        {
+          "id": "l5",
+          "text": "Remove the cause and restore service"
+        },
+        {
+          "id": "l6",
+          "text": "Hold the lessons-learned review"
+        }
       ]
     },
     "answer": {
@@ -719,7 +1396,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-config",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "pbqWeight": 5,
     "stem": "Choose the best first action for each situation.",
@@ -729,45 +1408,90 @@
           "id": "c1",
           "label": "A running laptop is infected and the team needs its memory",
           "options": [
-            { "id": "shutdown", "text": "Shut it down at once" },
-            { "id": "isolate", "text": "Isolate it from the network and keep it powered" },
-            { "id": "reimage", "text": "Reimage it from the standard build" }
+            {
+              "id": "shutdown",
+              "text": "Shut it down at once"
+            },
+            {
+              "id": "isolate",
+              "text": "Isolate it from the network and keep it powered"
+            },
+            {
+              "id": "reimage",
+              "text": "Reimage it from the standard build"
+            }
           ]
         },
         {
           "id": "c2",
           "label": "A phishing message reached 40 staff this morning",
           "options": [
-            { "id": "wait", "text": "Wait for staff to report the message" },
-            { "id": "delete", "text": "Delete the mailbox of each recipient" },
-            { "id": "advisory", "text": "Send an internal advisory to staff" }
+            {
+              "id": "wait",
+              "text": "Wait for staff to report the message"
+            },
+            {
+              "id": "delete",
+              "text": "Delete the mailbox of each recipient"
+            },
+            {
+              "id": "advisory",
+              "text": "Send an internal advisory to staff"
+            }
           ]
         },
         {
           "id": "c3",
           "label": "Legal asks for every record about a customer dispute",
           "options": [
-            { "id": "purge", "text": "Delete old mail to reduce the volume" },
-            { "id": "hold", "text": "Place a legal hold and preserve the records" },
-            { "id": "print", "text": "Keep printed copies only" }
+            {
+              "id": "purge",
+              "text": "Delete old mail to reduce the volume"
+            },
+            {
+              "id": "hold",
+              "text": "Place a legal hold and preserve the records"
+            },
+            {
+              "id": "print",
+              "text": "Keep printed copies only"
+            }
           ]
         },
         {
           "id": "c4",
           "label": "A ransomware note demands payment",
           "options": [
-            { "id": "pay", "text": "Pay at once to get the key" },
-            { "id": "reply", "text": "Reply to the attacker to negotiate alone" },
-            { "id": "legal", "text": "Involve legal and leadership before any contact" }
+            {
+              "id": "pay",
+              "text": "Pay at once to get the key"
+            },
+            {
+              "id": "reply",
+              "text": "Reply to the attacker to negotiate alone"
+            },
+            {
+              "id": "legal",
+              "text": "Involve legal and leadership before any contact"
+            }
           ]
         },
         {
           "id": "c5",
           "label": "The incident is contained and service is restored",
           "options": [
-            { "id": "review", "text": "Hold a lessons-learned review" },
-            { "id": "close", "text": "Close the ticket and move on" },
-            { "id": "logs", "text": "Delete the logs to free space" }
+            {
+              "id": "review",
+              "text": "Hold a lessons-learned review"
+            },
+            {
+              "id": "close",
+              "text": "Close the ticket and move on"
+            },
+            {
+              "id": "logs",
+              "text": "Delete the logs to free space"
+            }
           ]
         }
       ]
@@ -798,7 +1522,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-hotspot",
-    "objectiveIds": ["4.7"],
+    "objectiveIds": [
+      "4.7"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "A laptop was seized from a suspect workstation. Select every item the team must collect as evidence.",
@@ -806,23 +1532,114 @@
       "width": 480,
       "height": 220,
       "nodes": [
-        { "id": "n1", "x": 10, "y": 10, "w": 220, "h": 40, "text": "Laptop memory image" },
-        { "id": "n2", "x": 250, "y": 10, "w": 220, "h": 40, "text": "Firewall logs" },
-        { "id": "n3", "x": 10, "y": 90, "w": 220, "h": 40, "text": "Printer toner level" },
-        { "id": "n4", "x": 250, "y": 90, "w": 220, "h": 40, "text": "Disk image of the host" },
-        { "id": "n5", "x": 10, "y": 170, "w": 220, "h": 40, "text": "Software licence count" },
-        { "id": "n6", "x": 250, "y": 170, "w": 220, "h": 40, "text": "Email gateway logs" }
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Laptop memory image"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Firewall logs"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "text": "Printer toner level"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "text": "Disk image of the host"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "text": "Software licence count"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "text": "Email gateway logs"
+        }
       ],
       "spots": [
-        { "id": "s1", "x": 10, "y": 10, "w": 220, "h": 40, "name": "Laptop memory image" },
-        { "id": "s2", "x": 250, "y": 10, "w": 220, "h": 40, "name": "Firewall logs" },
-        { "id": "s3", "x": 10, "y": 90, "w": 220, "h": 40, "name": "Printer toner level" },
-        { "id": "s4", "x": 250, "y": 90, "w": 220, "h": 40, "name": "Disk image of the host" },
-        { "id": "s5", "x": 10, "y": 170, "w": 220, "h": 40, "name": "Software licence count" },
-        { "id": "s6", "x": 250, "y": 170, "w": 220, "h": 40, "name": "Email gateway logs" }
+        {
+          "id": "s1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Laptop memory image"
+        },
+        {
+          "id": "s2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Firewall logs"
+        },
+        {
+          "id": "s3",
+          "x": 10,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "name": "Printer toner level"
+        },
+        {
+          "id": "s4",
+          "x": 250,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "name": "Disk image of the host"
+        },
+        {
+          "id": "s5",
+          "x": 10,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "name": "Software licence count"
+        },
+        {
+          "id": "s6",
+          "x": 250,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "name": "Email gateway logs"
+        }
       ]
     },
-    "answer": { "selected": ["s1", "s2", "s4", "s6"] },
+    "answer": {
+      "selected": [
+        "s1",
+        "s2",
+        "s4",
+        "s6"
+      ]
+    },
     "explanation": "Memory, the disk image, the firewall logs and the mail gateway logs all record what happened on or around the host. Toner level and licence count are asset records and say nothing about the incident.",
     "partExplanations": {
       "s1": "Memory holds running processes and connections that vanish at power-off.",

@@ -56,8 +56,10 @@ describe('Security+ metadata', () => {
     for (const t of ['AAA', 'CAPTCHA', 'CVSS', 'DMARC', 'IaC', 'IPFIX', 'SELinux', 'SOAR', 'TOC', 'XDR']) expect(terms).toContain(t);
   });
 
-  it('adds the community terms the objectives use', () => {
-    expect(meta.acronyms.filter((a) => a.source === 'community').map((a) => a.term).sort()).toEqual(['IPAM', 'IoT', 'SLA', 'SLO']);
+  it('adds the community terms the objectives and questions use', () => {
+    const community = meta.acronyms.filter((a) => a.source === 'community').map((a) => a.term);
+    expect(community).toEqual(expect.arrayContaining(['IPAM', 'IoT', 'SLA', 'SLO', 'AES', 'DES', 'SHA', 'RSA', 'RBAC']));
     expect(meta.acronyms.find((a) => a.term === 'IPAM')?.expansion).toBe('Internet Protocol Address Management');
+    expect(meta.acronyms.find((a) => a.term === 'AES')?.expansion).toBe('Advanced Encryption Standard');
   });
 });

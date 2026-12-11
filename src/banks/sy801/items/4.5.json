@@ -426,13 +426,29 @@
     "stem": "A staff member loses their phone, which held the authenticator app for the company portal. Which control should the help desk have ready so the staff member can still sign in that day?",
     "payload": {
       "options": [
-                { "id": "a", "text": "A shared team password" },
-        { "id": "b", "text": "A longer session timeout" },
-        { "id": "c", "text": "A second password" },
-        { "id": "d", "text": "A backup code" }
+        {
+          "id": "a",
+          "text": "A shared team password"
+        },
+        {
+          "id": "b",
+          "text": "A longer session timeout"
+        },
+        {
+          "id": "c",
+          "text": "A second password"
+        },
+        {
+          "id": "d",
+          "text": "A backup code"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "A backup code is a single-use code issued in advance, so it restores access when the usual second factor is gone. A shared password removes accountability, a longer session timeout does not help a new sign-in, and a second password is still only the knowledge factor.",
     "acronyms": [],
     "searchTerm": "backup code lost authenticator",
@@ -487,7 +503,7 @@
       "4.5"
     ],
     "difficulty": 1,
-    "stem": "A hospital grants access only to staff whose job title is on an approved list, and the rule is written as a policy that applies to everyone. Which access control model is this?",
+    "stem": "A hospital lets staff sign in to the scheduling system from devices on the wired clinical network, and blocks every other network. The same rule applies to all staff, whatever their job title. Which access control model is this?",
     "payload": {
       "options": [
         {
@@ -513,7 +529,7 @@
         "b"
       ]
     },
-    "explanation": "Rule-based access control applies a written rule, such as an approved list of job titles, to every request. Discretionary control lets an owner decide, role-based control grants access through a role assignment, and just-in-time access opens a role for a short window.",
+    "explanation": "Access follows a fixed technical rule, set by administrators and applied to every user alike, which is rule-based control. Role-based control would key on the job title, discretionary control would let each data owner decide per person, and just-in-time access would grant a role only for a short window.",
     "acronyms": [],
     "searchTerm": "rule-based access control policy",
     "status": "approved"
@@ -1193,7 +1209,7 @@
     "answer": {
       "values": {
         "stale": "two",
-        "approvers": "two",
+        "approvers": "three",
         "action": "disable",
         "service": "service"
       }
@@ -1201,7 +1217,7 @@
     "explanation": "Two human accounts, t.okafor and j.park, have gone more than 90 days without a sign-in. Of the three approver accounts, a.reyes signed in 10 days ago and t.okafor 192 days ago, so two are active; j.park is the third and is stale. A stale approver account should be disabled after the owner confirms, and svc-report is a service account whose sign-in pattern follows the job, not a person.",
     "partExplanations": {
       "stale": "t.okafor at 192 days and j.park at 272 days are both over 90; svc-report is a service account, so it is not counted.",
-      "approvers": "a.reyes and t.okafor hold the approver role and are enabled, so two are active.",
+      "approvers": "a.reyes, t.okafor and j.park all hold the approver role, so three accounts carry it.",
       "action": "A stale privileged account is disabled, and the owner confirms before the role is removed.",
       "service": "A service account signs in when its job runs, so its date shows the job, not a person."
     },

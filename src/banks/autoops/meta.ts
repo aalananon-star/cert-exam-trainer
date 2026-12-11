@@ -120,5 +120,18 @@ export const autoOpsMeta: ExamMeta = {
     // Command primer: terms its topics use that any topic can show (Show all topics).
     { term: 'ICMP', expansion: 'Internet Control Message Protocol', source: 'community' },
     { term: 'CSV', expansion: 'Comma-Separated Values', source: 'community' },
+    // community: everyday automation and operations terms, so a learner meets them here and in the questions.
+    { term: 'AES', expansion: 'Advanced Encryption Standard', source: 'community' },
+    { term: 'DMZ', expansion: 'Demilitarized Zone', source: 'community' },
+    { term: 'HMAC', expansion: 'Hash-based Message Authentication Code', source: 'community' },
+    { term: 'HSM', expansion: 'Hardware Security Module', source: 'community' },
+    { term: 'JWT', expansion: 'JSON Web Token', source: 'community' },
+    { term: 'KMS', expansion: 'Key Management Service', source: 'community' },
+    { term: 'NAT', expansion: 'Network Address Translation', source: 'community' },
+    { term: 'OIDC', expansion: 'OpenID Connect', source: 'community' },
+    { term: 'RSA', expansion: 'Rivest-Shamir-Adleman', source: 'community' },
+    { term: 'SSL', expansion: 'undefined', source: 'community' },
+    { term: 'TPM', expansion: 'Trusted Platform Module', source: 'community' },
+    { term: 'VLAN', expansion: 'Virtual Local Area Network', source: 'community' },
   ],
 };

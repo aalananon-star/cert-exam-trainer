@@ -4,18 +4,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 1,
     "stem": "A company places its public web servers in a separate subnet that the internet can reach, and it allows that subnet to open only one connection, to a database proxy. What does this placement mainly achieve?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It encrypts every packet that leaves the web servers on its way out" },
-        { "id": "b", "text": "It removes the need to patch the web servers" },
-        { "id": "c", "text": "It limits what an attacker can reach from a compromised server" },
-        { "id": "d", "text": "It gives the web servers more bandwidth in busy periods" }
+        {
+          "id": "a",
+          "text": "It encrypts every packet that leaves the web servers on its way out"
+        },
+        {
+          "id": "b",
+          "text": "It removes the need to patch the web servers"
+        },
+        {
+          "id": "c",
+          "text": "It limits what an attacker can reach from a compromised server"
+        },
+        {
+          "id": "d",
+          "text": "It gives the web servers more bandwidth in busy periods"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Device placement puts the servers in their own zone and allows only one narrow path inward, so a compromised server has little to reach. Encryption is a setting on the traffic, not a result of placement; patching is still required; and bandwidth depends on links and load, not on where the servers sit.",
     "acronyms": [],
     "searchTerm": "web server placement separate subnet",
@@ -26,18 +44,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "A firewall between the finance and engineering networks allows only the file-sharing port that finance needs. Which design does this describe?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Logical segmentation" },
-        { "id": "b", "text": "Physical segmentation" },
-        { "id": "c", "text": "An air-gapped network" },
-        { "id": "d", "text": "A flat network" }
+        {
+          "id": "a",
+          "text": "Logical segmentation"
+        },
+        {
+          "id": "b",
+          "text": "Physical segmentation"
+        },
+        {
+          "id": "c",
+          "text": "An air-gapped network"
+        },
+        {
+          "id": "d",
+          "text": "A flat network"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A firewall rule separates the two groups of hosts without separate cabling, which is logical segmentation. Physical segmentation needs its own switches and links, an air gap means no connection at all, and a flat network has no internal boundaries.",
     "acronyms": [],
     "searchTerm": "logical segmentation firewall between zones",
@@ -48,18 +84,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 1,
     "stem": "Before a new server goes live, the team turns off the print service, the file-sharing service and two unused management ports. Which goal does this work serve?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It increases the processing power of the server" },
-        { "id": "b", "text": "It reduces the attack surface of the server" },
-        { "id": "c", "text": "It makes the server easier to back up" },
-        { "id": "d", "text": "It lowers the cost of the server licence" }
+        {
+          "id": "a",
+          "text": "It increases the processing power of the server"
+        },
+        {
+          "id": "b",
+          "text": "It reduces the attack surface of the server"
+        },
+        {
+          "id": "c",
+          "text": "It makes the server easier to back up"
+        },
+        {
+          "id": "d",
+          "text": "It lowers the cost of the server licence"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Every running service and open port is a way in, so removing the unused ones shrinks the attack surface. Processor speed, backup effort and licence cost are not changed by turning off services.",
     "acronyms": [],
     "searchTerm": "reduce attack surface unused services",
@@ -70,18 +124,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 3,
     "stem": "A payment platform runs its web tier on two operating systems and two different web server products. Which risk does this diversity reduce?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The risk that the team needs training on two products" },
-        { "id": "b", "text": "The risk that the web tier costs more to license" },
-        { "id": "c", "text": "The risk that traffic is spread unevenly across hosts" },
-        { "id": "d", "text": "The risk that one flaw takes down or compromises every host" }
+        {
+          "id": "a",
+          "text": "The risk that the team needs training on two products"
+        },
+        {
+          "id": "b",
+          "text": "The risk that the web tier costs more to license"
+        },
+        {
+          "id": "c",
+          "text": "The risk that traffic is spread unevenly across hosts"
+        },
+        {
+          "id": "d",
+          "text": "The risk that one flaw takes down or compromises every host"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Diversity means a flaw in one product does not affect the other, so a single defect cannot take the whole tier. Training and licensing are costs that diversity adds, not risks it removes, and uneven traffic is a load-balancing concern.",
     "acronyms": [],
     "searchTerm": "platform diversity single flaw",
@@ -92,18 +164,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "A gateway asks a user for a fresh sign-in and a one-time code for each new application session, even when the user is in the office. Which zero trust idea does this show?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Trusting the office network more than the internet" },
-        { "id": "b", "text": "Verifying every request, not trusting the network" },
-        { "id": "c", "text": "Encrypting every session with a shared key" },
-        { "id": "d", "text": "Giving each user one long-lived session token" }
+        {
+          "id": "a",
+          "text": "Trusting the office network more than the internet"
+        },
+        {
+          "id": "b",
+          "text": "Verifying every request, not trusting the network"
+        },
+        {
+          "id": "c",
+          "text": "Encrypting every session with a shared key"
+        },
+        {
+          "id": "d",
+          "text": "Giving each user one long-lived session token"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Zero trust verifies each request on its own merits, so being inside the office is not a reason to skip the check. Trusting the office network is the model zero trust replaces; encryption and long-lived tokens do not verify who is asking.",
     "acronyms": [],
     "searchTerm": "zero trust verify every request",
@@ -114,18 +204,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "Before a laptop may open the payroll application, the gateway checks that its disk is encrypted, its patches are current and its security agent is running. What is this check called?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A vulnerability scan of the payroll application" },
-        { "id": "b", "text": "A password policy check at sign-in" },
-        { "id": "c", "text": "A device posture check" },
-        { "id": "d", "text": "A network address translation rule" }
+        {
+          "id": "a",
+          "text": "A vulnerability scan of the payroll application"
+        },
+        {
+          "id": "b",
+          "text": "A password policy check at sign-in"
+        },
+        {
+          "id": "c",
+          "text": "A device posture check"
+        },
+        {
+          "id": "d",
+          "text": "A network address translation rule"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A posture check reads the state of the device, such as encryption, patch level and agent health, before it grants access. A scan looks for flaws in an application, a password policy judges credentials, and address translation rewrites addresses for routing.",
     "acronyms": [],
     "searchTerm": "device posture check before access",
@@ -136,18 +244,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "A switch refuses to connect a laptop whose hardware address is not in the asset inventory, even when the user signs in correctly. Which zero trust device control is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Allowing only known, inventoried devices" },
-        { "id": "b", "text": "Requiring a longer password for the user" },
-        { "id": "c", "text": "Encrypting traffic between the laptop and the switch" },
-        { "id": "d", "text": "Backing up the laptop before it connects" }
+        {
+          "id": "a",
+          "text": "Allowing only known, inventoried devices"
+        },
+        {
+          "id": "b",
+          "text": "Requiring a longer password for the user"
+        },
+        {
+          "id": "c",
+          "text": "Encrypting traffic between the laptop and the switch"
+        },
+        {
+          "id": "d",
+          "text": "Backing up the laptop before it connects"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "The switch checks the device against the inventory, so only devices the organization knows may join. A password rule covers the user, encryption protects traffic without deciding access, and a backup has no bearing on admission.",
     "acronyms": [],
     "searchTerm": "device inventory before network access",
@@ -158,18 +284,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 3,
     "stem": "Instead of letting any office laptop reach any internal server, a company publishes each application through a proxy that grants access per user and per application. What is the main gain?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Every user can reach every server faster" },
-        { "id": "b", "text": "The office network no longer needs a firewall" },
-        { "id": "c", "text": "The applications no longer need authentication" },
-        { "id": "d", "text": "A stolen laptop cannot roam the whole internal network" }
+        {
+          "id": "a",
+          "text": "Every user can reach every server faster"
+        },
+        {
+          "id": "b",
+          "text": "The office network no longer needs a firewall"
+        },
+        {
+          "id": "c",
+          "text": "The applications no longer need authentication"
+        },
+        {
+          "id": "d",
+          "text": "A stolen laptop cannot roam the whole internal network"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Per-application access means a device reaches only the apps its user was granted, so a stolen laptop cannot wander the internal network. Speed is not the aim, the firewall still protects the network, and each application still authenticates its users.",
     "acronyms": [],
     "searchTerm": "per application access proxy",
@@ -180,20 +324,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 1,
     "stem": "A remote worker must reach the internal file server from a hotel network. Which control gives an encrypted path into the office network?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A virtual private network" },
-        { "id": "b", "text": "A web content filter" },
-        { "id": "c", "text": "A load balancer" },
-        { "id": "d", "text": "A data loss prevention rule" }
+        {
+          "id": "a",
+          "text": "A virtual private network"
+        },
+        {
+          "id": "b",
+          "text": "A web content filter"
+        },
+        {
+          "id": "c",
+          "text": "A load balancer"
+        },
+        {
+          "id": "d",
+          "text": "A data loss prevention rule"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A virtual private network builds an encrypted tunnel from the remote device to the office network. A content filter blocks sites, a load balancer spreads requests across servers, and a data loss prevention rule watches for data leaving, so none of them creates the path.",
-    "acronyms": ["VPN"],
+    "acronyms": [
+      "VPN"
+    ],
     "searchTerm": "VPN encrypted remote access",
     "status": "approved"
   },
@@ -202,18 +366,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "Administrators reach production servers only through one hardened host that logs every session, and the servers accept admin logins from no other source. What is this host?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A honeypot" },
-        { "id": "b", "text": "A reverse proxy" },
-        { "id": "c", "text": "A jump host" },
-        { "id": "d", "text": "A domain controller" }
+        {
+          "id": "a",
+          "text": "A honeypot"
+        },
+        {
+          "id": "b",
+          "text": "A reverse proxy"
+        },
+        {
+          "id": "c",
+          "text": "A jump host"
+        },
+        {
+          "id": "d",
+          "text": "A domain controller"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A jump host is the single controlled entry point for administration, and its logging records every session. A honeypot is a decoy, a reverse proxy fronts web applications, and a domain controller runs directory services rather than admin sessions.",
     "acronyms": [],
     "searchTerm": "jump host admin access",
@@ -224,18 +406,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 1,
     "stem": "One protocol carries another protocol's packets inside its payload between two gateways. What is this called?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Load balancing" },
-        { "id": "b", "text": "Tunneling" },
-        { "id": "c", "text": "Caching" },
-        { "id": "d", "text": "Network address translation" }
+        {
+          "id": "a",
+          "text": "Load balancing"
+        },
+        {
+          "id": "b",
+          "text": "Tunneling"
+        },
+        {
+          "id": "c",
+          "text": "Caching"
+        },
+        {
+          "id": "d",
+          "text": "Network address translation"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Tunneling encapsulates one protocol inside another so it can cross a network that would not carry it directly. Load balancing spreads work, caching keeps copies closer to users, and address translation rewrites addresses without carrying packets inside another protocol.",
     "acronyms": [],
     "searchTerm": "tunneling encapsulation between gateways",
@@ -246,18 +446,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 1,
     "stem": "An employee leaves the company, and their account still works three weeks later. Which process failed?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Onboarding" },
-        { "id": "b", "text": "Asset tagging" },
-        { "id": "c", "text": "Password hashing" },
-        { "id": "d", "text": "Deprovisioning" }
+        {
+          "id": "a",
+          "text": "Onboarding"
+        },
+        {
+          "id": "b",
+          "text": "Asset tagging"
+        },
+        {
+          "id": "c",
+          "text": "Password hashing"
+        },
+        {
+          "id": "d",
+          "text": "Deprovisioning"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Deprovisioning removes accounts and access when someone leaves, and it did not happen here. Onboarding adds access at the start, asset tagging tracks hardware, and hashing protects stored passwords.",
     "acronyms": [],
     "searchTerm": "deprovisioning leaver account",
@@ -268,18 +486,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "An administrator uses an ordinary mailbox account for daily work and a separate account only for administrative tasks. What does the split limit?",
     "payload": {
       "options": [
-        { "id": "a", "text": "What a phishing email that reaches the mailbox can do" },
-        { "id": "b", "text": "How often the administrator must change the admin password" },
-        { "id": "c", "text": "How many servers the administrator can back up" },
-        { "id": "d", "text": "How much disk space the mailbox uses" }
+        {
+          "id": "a",
+          "text": "What a phishing email that reaches the mailbox can do"
+        },
+        {
+          "id": "b",
+          "text": "How often the administrator must change the admin password"
+        },
+        {
+          "id": "c",
+          "text": "How many servers the administrator can back up"
+        },
+        {
+          "id": "d",
+          "text": "How much disk space the mailbox uses"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "The mailbox account holds no admin rights, so a phishing message that takes it over cannot change servers. Password rotation rules, backup scope and mailbox size are separate settings that the split does not change.",
     "acronyms": [],
     "searchTerm": "separate admin account least privilege",
@@ -290,18 +526,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 1,
     "stem": "An analyst moved from billing to audit two years ago and still holds billing edit rights on top of audit rights. What is this called?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Least privilege" },
-        { "id": "b", "text": "Privilege creep" },
-        { "id": "c", "text": "Separation of duties" },
-        { "id": "d", "text": "Role-based access control" }
+        {
+          "id": "a",
+          "text": "Least privilege"
+        },
+        {
+          "id": "b",
+          "text": "Privilege creep"
+        },
+        {
+          "id": "c",
+          "text": "Separation of duties"
+        },
+        {
+          "id": "d",
+          "text": "Role-based access control"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Privilege creep is access that piles up as a person changes roles, which is exactly what the old billing rights show. Least privilege is the rule that prevents it, separation of duties splits conflicting tasks, and role-based access grants rights by current role.",
     "acronyms": [],
     "searchTerm": "privilege creep role change",
@@ -312,18 +566,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "A team needs messages that only the two endpoints can read, so even the messaging service cannot read them. Which property is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Message archiving" },
-        { "id": "b", "text": "Message filtering" },
-        { "id": "c", "text": "End-to-end encryption" },
-        { "id": "d", "text": "Message compression" }
+        {
+          "id": "a",
+          "text": "Message archiving"
+        },
+        {
+          "id": "b",
+          "text": "Message filtering"
+        },
+        {
+          "id": "c",
+          "text": "End-to-end encryption"
+        },
+        {
+          "id": "d",
+          "text": "Message compression"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "End-to-end encryption keeps the keys at the two endpoints, so the service in the middle cannot read the content. Archiving stores copies, filtering inspects content, and compression only makes messages smaller.",
     "acronyms": [],
     "searchTerm": "end to end encrypted messaging",
@@ -334,18 +606,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 3,
     "stem": "Routers are managed only through a separate management network and a console server, never through the production network. Why is this design used?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It makes the routing tables smaller" },
-        { "id": "b", "text": "It removes the need to authenticate administrators" },
-        { "id": "c", "text": "It speeds up normal user traffic" },
-        { "id": "d", "text": "It keeps management reachable when production traffic fails or is attacked" }
+        {
+          "id": "a",
+          "text": "It makes the routing tables smaller"
+        },
+        {
+          "id": "b",
+          "text": "It removes the need to authenticate administrators"
+        },
+        {
+          "id": "c",
+          "text": "It speeds up normal user traffic"
+        },
+        {
+          "id": "d",
+          "text": "It keeps management reachable when production traffic fails or is attacked"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Out-of-band management runs on its own path, so administrators can still reach a device when the production network is down or under attack. Routing table size, user speed and authentication are unaffected by which path carries management traffic.",
     "acronyms": [],
     "searchTerm": "out of band management network",
@@ -356,18 +646,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "A partner must send large files daily. Email is not allowed, and every transfer must be logged and scanned before it reaches the internal file server. Which solution fits?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A managed file transfer service" },
-        { "id": "b", "text": "A shared mailbox with a large quota" },
-        { "id": "c", "text": "A public object storage bucket with open read access" },
-        { "id": "d", "text": "A chat application with file sharing" }
+        {
+          "id": "a",
+          "text": "A managed file transfer service"
+        },
+        {
+          "id": "b",
+          "text": "A shared mailbox with a large quota"
+        },
+        {
+          "id": "c",
+          "text": "A public object storage bucket with open read access"
+        },
+        {
+          "id": "d",
+          "text": "A chat application with file sharing"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A managed file transfer service is built for large, logged transfers and can scan files before delivery. A mailbox is not meant for large files, an open bucket exposes the data to anyone, and a chat app gives no controlled, scanned hand-off to the file server.",
     "acronyms": [],
     "searchTerm": "managed file transfer partner",
@@ -378,20 +686,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "A cloud-delivered service applies web filtering, data-loss rules and per-application access for staff wherever they work. Which category is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A unified threat management appliance" },
-        { "id": "b", "text": "Security Service Edge" },
-        { "id": "c", "text": "A wireless intrusion prevention system" },
-        { "id": "d", "text": "A disk encryption appliance" }
+        {
+          "id": "a",
+          "text": "A unified threat management appliance"
+        },
+        {
+          "id": "b",
+          "text": "Security Service Edge"
+        },
+        {
+          "id": "c",
+          "text": "A wireless intrusion prevention system"
+        },
+        {
+          "id": "d",
+          "text": "A disk encryption appliance"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Security Service Edge bundles cloud-delivered filtering, data-loss controls and per-application access for users anywhere. A unified threat management appliance is an on-site box, a wireless intrusion prevention system watches radio traffic, and disk encryption protects stored data.",
-    "acronyms": ["SSE"],
+    "acronyms": [
+      "SSE"
+    ],
     "searchTerm": "security service edge cloud delivered",
     "status": "approved"
   },
@@ -400,20 +728,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "A service runs on three servers and needs a directory account whose password rotates automatically, with no administrator knowing it. Which account type fits?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A shared administrator account" },
-        { "id": "b", "text": "A personal service account with a fixed password" },
-        { "id": "c", "text": "A group managed service account" },
-        { "id": "d", "text": "A guest account with a long password" }
+        {
+          "id": "a",
+          "text": "A shared administrator account"
+        },
+        {
+          "id": "b",
+          "text": "A personal service account with a fixed password"
+        },
+        {
+          "id": "c",
+          "text": "A group managed service account"
+        },
+        {
+          "id": "d",
+          "text": "A guest account with a long password"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A group managed service account has its password managed and rotated by the directory, and no person needs to know it. A shared admin account spreads the secret, a fixed password is the problem to remove, and a guest account is not meant for a service.",
-    "acronyms": ["gMSA"],
+    "acronyms": [
+      "gMSA"
+    ],
     "searchTerm": "group managed service account password rotation",
     "status": "approved"
   },
@@ -422,18 +770,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 3,
     "stem": "A firewall loses power and starts passing all traffic. Which failure mode is this, and why is it dangerous?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Fail-closed, so users lose access during an outage" },
-        { "id": "b", "text": "Fail-safe, so the network keeps working as designed" },
-        { "id": "c", "text": "Fail-over, so a spare firewall takes the load" },
-        { "id": "d", "text": "Fail-open, so an outage removes the control" }
+        {
+          "id": "a",
+          "text": "Fail-closed, so users lose access during an outage"
+        },
+        {
+          "id": "b",
+          "text": "Fail-safe, so the network keeps working as designed"
+        },
+        {
+          "id": "c",
+          "text": "Fail-over, so a spare firewall takes the load"
+        },
+        {
+          "id": "d",
+          "text": "Fail-open, so an outage removes the control"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Fail-open means the device passes traffic when it fails, so the protection disappears exactly when no one is watching. Fail-closed blocks traffic instead, fail-over moves work to a spare, and fail-safe is not the name for passing everything.",
     "acronyms": [],
     "searchTerm": "fail open firewall failure mode",
@@ -444,18 +810,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 3,
     "stem": "A badge reader unlocks every door when it cannot reach the access server. Which design should replace it?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Fail closed, with a documented manual release for emergencies" },
-        { "id": "b", "text": "Fail open, with a camera pointed at each door" },
-        { "id": "c", "text": "A longer badge number for every employee" },
-        { "id": "d", "text": "A second badge reader on the same network" }
+        {
+          "id": "a",
+          "text": "Fail closed, with a documented manual release for emergencies"
+        },
+        {
+          "id": "b",
+          "text": "Fail open, with a camera pointed at each door"
+        },
+        {
+          "id": "c",
+          "text": "A longer badge number for every employee"
+        },
+        {
+          "id": "d",
+          "text": "A second badge reader on the same network"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A door control should fail closed so a network fault cannot open the building, and a documented manual release covers a real emergency. Failing open is the current flaw, a camera records but does not lock, and a longer badge number or a second reader on the same path does not change the failure mode.",
     "acronyms": [],
     "searchTerm": "fail closed door access",
@@ -466,18 +850,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 1,
     "stem": "All office traffic passes through one appliance, and there is no spare. What weakness is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Too much redundancy" },
-        { "id": "b", "text": "A single point of failure" },
-        { "id": "c", "text": "A flat network" },
-        { "id": "d", "text": "Privilege creep" }
+        {
+          "id": "a",
+          "text": "Too much redundancy"
+        },
+        {
+          "id": "b",
+          "text": "A single point of failure"
+        },
+        {
+          "id": "c",
+          "text": "A flat network"
+        },
+        {
+          "id": "d",
+          "text": "Privilege creep"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "One component with no spare stops all traffic if it fails, which is a single point of failure. Redundancy is the opposite of this design, a flat network is about missing internal boundaries, and privilege creep is about access that accumulates.",
     "acronyms": [],
     "searchTerm": "single point of failure appliance",
@@ -488,19 +890,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "Which TWO controls check device trust before a zero trust policy allows access?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A health report that confirms the disk is encrypted and patched" },
-        { "id": "b", "text": "A match against the asset inventory of known devices" },
-        { "id": "c", "text": "A longer minimum password length for every user" },
-        { "id": "d", "text": "A desktop wallpaper set by the service desk" },
-        { "id": "e", "text": "A weekly full backup of the device" }
+        {
+          "id": "a",
+          "text": "A health report that confirms the disk is encrypted and patched"
+        },
+        {
+          "id": "b",
+          "text": "A match against the asset inventory of known devices"
+        },
+        {
+          "id": "c",
+          "text": "A longer minimum password length for every user"
+        },
+        {
+          "id": "d",
+          "text": "A desktop wallpaper set by the service desk"
+        },
+        {
+          "id": "e",
+          "text": "A weekly full backup of the device"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "A health report and an inventory match both describe the device itself, which is what device trust needs. Password length is a user credential rule, a wallpaper is cosmetic, and a backup protects data but says nothing about the device's current state.",
     "acronyms": [],
     "searchTerm": "device trust health inventory",
@@ -511,19 +935,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 1,
     "stem": "Which TWO changes reduce the attack surface of an internet-facing server?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Removing an unused file-sharing service" },
-        { "id": "b", "text": "Closing an unused management port" },
-        { "id": "c", "text": "Adding a second network cable" },
-        { "id": "d", "text": "Renaming the administrator account" },
-        { "id": "e", "text": "Installing a second web browser" }
+        {
+          "id": "a",
+          "text": "Removing an unused file-sharing service"
+        },
+        {
+          "id": "b",
+          "text": "Closing an unused management port"
+        },
+        {
+          "id": "c",
+          "text": "Adding a second network cable"
+        },
+        {
+          "id": "d",
+          "text": "Renaming the administrator account"
+        },
+        {
+          "id": "e",
+          "text": "Installing a second web browser"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "A service and a port are each a way in, so removing the unused ones shrinks the surface. A second cable adds redundancy, renaming an account does not remove a way in, and a second browser adds software rather than removing it.",
     "acronyms": [],
     "searchTerm": "attack surface unused port service",
@@ -534,19 +980,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 3,
     "stem": "Which TWO are sound reasons to manage network devices out of band?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Management stays reachable when production routing fails" },
-        { "id": "b", "text": "Management traffic stays off the production network" },
-        { "id": "c", "text": "Administrators no longer need to sign in" },
-        { "id": "d", "text": "Device logs no longer need to be kept" },
-        { "id": "e", "text": "The firewall can then allow management from the internet" }
+        {
+          "id": "a",
+          "text": "Management stays reachable when production routing fails"
+        },
+        {
+          "id": "b",
+          "text": "Management traffic stays off the production network"
+        },
+        {
+          "id": "c",
+          "text": "Administrators no longer need to sign in"
+        },
+        {
+          "id": "d",
+          "text": "Device logs no longer need to be kept"
+        },
+        {
+          "id": "e",
+          "text": "The firewall can then allow management from the internet"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "A separate path keeps management usable during a production fault and keeps that traffic away from user data. Administrators still sign in, logs are still needed, and exposing management to the internet is the opposite of the goal.",
     "acronyms": [],
     "searchTerm": "out of band management reasons",
@@ -557,19 +1025,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "stem": "Which TWO findings from an access review show privilege creep?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A user still holds rights from a role they left two years ago" },
-        { "id": "b", "text": "A user has more access than their current role needs" },
-        { "id": "c", "text": "A user changed their password last week" },
-        { "id": "d", "text": "A user works from a laptop on some days" },
-        { "id": "e", "text": "A user has one directory account" }
+        {
+          "id": "a",
+          "text": "A user still holds rights from a role they left two years ago"
+        },
+        {
+          "id": "b",
+          "text": "A user has more access than their current role needs"
+        },
+        {
+          "id": "c",
+          "text": "A user changed their password last week"
+        },
+        {
+          "id": "d",
+          "text": "A user works from a laptop on some days"
+        },
+        {
+          "id": "e",
+          "text": "A user has one directory account"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "Old rights that were never removed and access beyond the current role are both accumulated privilege. A password change, a laptop and a single account are normal and say nothing about extra rights.",
     "acronyms": [],
     "searchTerm": "access review privilege creep",
@@ -580,27 +1070,67 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-match",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "pbqWeight": 5,
     "stem": "Match each design element to the security purpose it serves.",
     "payload": {
       "prompts": [
-        { "id": "p1", "text": "Public web servers sit in their own subnet, reachable from the internet" },
-        { "id": "p2", "text": "An internal firewall allows only one port between the user and server zones" },
-        { "id": "p3", "text": "Routers are managed through a separate management network" },
-        { "id": "p4", "text": "Each application is published through a proxy that checks user and app" },
-        { "id": "p5", "text": "The same network role is filled by devices from two vendors" }
+        {
+          "id": "p1",
+          "text": "Public web servers sit in their own subnet, reachable from the internet"
+        },
+        {
+          "id": "p2",
+          "text": "An internal firewall allows only one port between the user and server zones"
+        },
+        {
+          "id": "p3",
+          "text": "Routers are managed through a separate management network"
+        },
+        {
+          "id": "p4",
+          "text": "Each application is published through a proxy that checks user and app"
+        },
+        {
+          "id": "p5",
+          "text": "The same network role is filled by devices from two vendors"
+        }
       ],
       "choices": [
-        { "id": "c1", "text": "Device placement" },
-        { "id": "c2", "text": "Security zones" },
-        { "id": "c3", "text": "Out-of-band management" },
-        { "id": "c4", "text": "Application access control" },
-        { "id": "c5", "text": "Diversity" }
+        {
+          "id": "c1",
+          "text": "Device placement"
+        },
+        {
+          "id": "c2",
+          "text": "Security zones"
+        },
+        {
+          "id": "c3",
+          "text": "Out-of-band management"
+        },
+        {
+          "id": "c4",
+          "text": "Application access control"
+        },
+        {
+          "id": "c5",
+          "text": "Diversity"
+        }
       ]
     },
-    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5" } },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5"
+      }
+    },
     "explanation": "Placement decides where a host sits and what can reach it, a firewall rule draws a zone boundary, a separate management network is out-of-band access, a per-app proxy controls application access, and two vendors supply diversity.",
     "partExplanations": {
       "p1": "Putting the servers in their own reachable subnet is a placement decision.",
@@ -618,26 +1148,64 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-buckets",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Sort each control into the zero trust area it belongs to.",
     "payload": {
       "buckets": [
-        { "id": "b1", "text": "User authentication" },
-        { "id": "b2", "text": "Device management" },
-        { "id": "b3", "text": "Application access control" }
+        {
+          "id": "b1",
+          "text": "User authentication"
+        },
+        {
+          "id": "b2",
+          "text": "Device management"
+        },
+        {
+          "id": "b3",
+          "text": "Application access control"
+        }
       ],
       "items": [
-        { "id": "i1", "text": "A sign-in that asks for a passkey and a one-time code" },
-        { "id": "i2", "text": "A patch-level report checked before the device may connect" },
-        { "id": "i3", "text": "An inventory record required before a device joins the network" },
-        { "id": "i4", "text": "A group permission that opens one application only" },
-        { "id": "i5", "text": "A fresh sign-in when a session moves to another device" },
-        { "id": "i6", "text": "A proxy that refuses an application not published for the user" }
+        {
+          "id": "i1",
+          "text": "A sign-in that asks for a passkey and a one-time code"
+        },
+        {
+          "id": "i2",
+          "text": "A patch-level report checked before the device may connect"
+        },
+        {
+          "id": "i3",
+          "text": "An inventory record required before a device joins the network"
+        },
+        {
+          "id": "i4",
+          "text": "A group permission that opens one application only"
+        },
+        {
+          "id": "i5",
+          "text": "A fresh sign-in when a session moves to another device"
+        },
+        {
+          "id": "i6",
+          "text": "A proxy that refuses an application not published for the user"
+        }
       ]
     },
-    "answer": { "placements": { "i1": "b1", "i2": "b2", "i3": "b2", "i4": "b3", "i5": "b1", "i6": "b3" } },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b2",
+        "i4": "b3",
+        "i5": "b1",
+        "i6": "b3"
+      }
+    },
     "explanation": "Sign-in factors and re-authentication belong to user authentication, health and inventory records describe the device, and per-app permissions and the publishing proxy decide which applications a user may open.",
     "partExplanations": {
       "i1": "A passkey and a one-time code prove who the user is.",
@@ -656,21 +1224,50 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-order",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Put the steps of a zero trust access decision in the order they run.",
     "payload": {
       "steps": [
-        { "id": "s1", "text": "The session is logged and watched for a change in behavior" },
-        { "id": "s2", "text": "The user signs in and proves identity with a second factor" },
-        { "id": "s3", "text": "Least-privilege access is granted for that one application" },
-        { "id": "s4", "text": "The device posture is checked against policy" },
-        { "id": "s5", "text": "Access is revoked when the device falls out of policy" },
-        { "id": "s6", "text": "Policy weighs the user, the device, the application and the context" }
+        {
+          "id": "s1",
+          "text": "The session is logged and watched for a change in behavior"
+        },
+        {
+          "id": "s2",
+          "text": "The user signs in and proves identity with a second factor"
+        },
+        {
+          "id": "s3",
+          "text": "Least-privilege access is granted for that one application"
+        },
+        {
+          "id": "s4",
+          "text": "The device posture is checked against policy"
+        },
+        {
+          "id": "s5",
+          "text": "Access is revoked when the device falls out of policy"
+        },
+        {
+          "id": "s6",
+          "text": "Policy weighs the user, the device, the application and the context"
+        }
       ]
     },
-    "answer": { "order": ["s2", "s4", "s6", "s3", "s1", "s5"] },
+    "answer": {
+      "order": [
+        "s2",
+        "s4",
+        "s6",
+        "s3",
+        "s1",
+        "s5"
+      ]
+    },
     "explanation": "The user is identified first, then the device is checked, then policy weighs both against the application and context. Only then is access granted, the session is watched, and access is revoked if the device later falls out of policy.",
     "partExplanations": {
       "0": "Identity comes first, because policy needs to know who is asking.",
@@ -689,7 +1286,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-terminal",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "difficulty": 2,
     "pbqWeight": 3,
     "stem": "A remote-access gateway log shows repeated sign-in failures. Review the log, then complete each step.",
@@ -704,25 +1303,52 @@
         "09:12:31 session opened user=svc-backup tunnel=split"
       ],
       "steps": [
-        { "id": "find", "label": "Type a command that shows every failed login line in gateway.log" },
+        {
+          "id": "find",
+          "label": "Type a command that shows every failed login line in gateway.log"
+        },
         {
           "id": "act",
           "label": "Choose the best next action",
           "options": [
-            { "id": "ignore", "text": "Ignore the failures because the gateway encrypts every session" },
-            { "id": "contain", "text": "Lock the affected accounts, block the source and investigate the service sign-in" },
-            { "id": "quiet", "text": "Turn off logging so the noise stops" },
-            { "id": "share", "text": "Email the log to every user in the company" }
+            {
+              "id": "ignore",
+              "text": "Ignore the failures because the gateway encrypts every session"
+            },
+            {
+              "id": "contain",
+              "text": "Lock the affected accounts, block the source and investigate the service sign-in"
+            },
+            {
+              "id": "quiet",
+              "text": "Turn off logging so the noise stops"
+            },
+            {
+              "id": "share",
+              "text": "Email the log to every user in the company"
+            }
           ]
         },
         {
           "id": "rotate",
           "label": "Which credential should be rotated first?",
           "options": [
-            { "id": "svc", "text": "The service account, because it signed in from the same external address" },
-            { "id": "first", "text": "The first user, because the first failure was for that name" },
-            { "id": "short", "text": "The user with the shortest name" },
-            { "id": "last", "text": "The last user, because the last failure was for that name" }
+            {
+              "id": "svc",
+              "text": "The service account, because it signed in from the same external address"
+            },
+            {
+              "id": "first",
+              "text": "The first user, because the first failure was for that name"
+            },
+            {
+              "id": "short",
+              "text": "The user with the shortest name"
+            },
+            {
+              "id": "last",
+              "text": "The last user, because the last failure was for that name"
+            }
           ]
         }
       ]
@@ -736,10 +1362,20 @@
           "grep failed ./gateway.log",
           "grep -i failed gateway.log",
           "grep -n failed gateway.log",
-          "cat gateway.log | grep failed"
+          "cat gateway.log | grep failed",
+          "grep \"login failed\" gateway.log",
+          "grep 'login failed' gateway.log",
+          "grep -i \"login failed\" gateway.log",
+          "grep -n \"login failed\" gateway.log",
+          "cat gateway.log | grep \"login failed\"",
+          "grep \"login failed\" ./gateway.log"
         ],
-        "act": ["contain"],
-        "rotate": ["svc"]
+        "act": [
+          "contain"
+        ],
+        "rotate": [
+          "svc"
+        ]
       }
     },
     "explanation": "The failures come from one external address and end with a successful service sign-in, which points to a password attack that reached a service account. The right move is to lock the accounts, block the source and investigate, then rotate the service credential; ignoring the log, turning off logging or sharing it does nothing to stop the attack.",

@@ -4,18 +4,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 1,
     "stem": "A payroll system stores one row for each employee, with fixed columns for name, department, and salary. How is this data described?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Structured data" },
-        { "id": "b", "text": "Unstructured data" },
-        { "id": "c", "text": "Encrypted data" },
-        { "id": "d", "text": "Masked data" }
+        {
+          "id": "a",
+          "text": "Structured data"
+        },
+        {
+          "id": "b",
+          "text": "Unstructured data"
+        },
+        {
+          "id": "c",
+          "text": "Encrypted data"
+        },
+        {
+          "id": "d",
+          "text": "Masked data"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Rows with a fixed set of typed columns fit neatly into tables, which is structured data. Unstructured data has no fixed fields, such as images or call recordings. Encrypted and masked data are protected forms of data, not a way of describing its shape.",
     "acronyms": [],
     "searchTerm": "structured data fixed columns",
@@ -26,18 +44,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 1,
     "stem": "An insurance team stores recorded phone calls, scanned claim forms, and photos of damaged cars. Which term best describes this collection?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Structured data" },
-        { "id": "b", "text": "Unstructured data" },
-        { "id": "c", "text": "Tokenized data" },
-        { "id": "d", "text": "Transposed data" }
+        {
+          "id": "a",
+          "text": "Structured data"
+        },
+        {
+          "id": "b",
+          "text": "Unstructured data"
+        },
+        {
+          "id": "c",
+          "text": "Tokenized data"
+        },
+        {
+          "id": "d",
+          "text": "Transposed data"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Audio, scans, and photographs have no fixed fields, so they are unstructured data. Structured data fits rows and columns. Tokenized data has had sensitive values replaced, and transposed data has been rearranged; neither term describes the original shape of these files.",
     "acronyms": [],
     "searchTerm": "unstructured data recordings scans",
@@ -48,18 +84,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 1,
     "stem": "A laptop is powered off in a locker, and its disk is protected by full-disk encryption. In which state is the data on that disk?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Data in use" },
-        { "id": "b", "text": "Data in transit" },
-        { "id": "c", "text": "Data at rest" },
-        { "id": "d", "text": "Data in distribution" }
+        {
+          "id": "a",
+          "text": "Data in use"
+        },
+        {
+          "id": "b",
+          "text": "Data in transit"
+        },
+        {
+          "id": "c",
+          "text": "Data at rest"
+        },
+        {
+          "id": "d",
+          "text": "Data in distribution"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Data stored on a disk and not moving is at rest, which is why full-disk encryption protects it. Data in use is being processed in memory, data in transit is crossing a network, and distribution is a life-cycle stage that covers sending data out, not storage on a powered-off device.",
     "acronyms": [],
     "searchTerm": "data at rest powered off laptop",
@@ -70,18 +124,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "While a reporting job groups and totals customer records, the values sit in the server memory. Which data state is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Data at rest" },
-        { "id": "b", "text": "Data in transit" },
-        { "id": "c", "text": "Data at creation" },
-        { "id": "d", "text": "Data in use" }
+        {
+          "id": "a",
+          "text": "Data at rest"
+        },
+        {
+          "id": "b",
+          "text": "Data in transit"
+        },
+        {
+          "id": "c",
+          "text": "Data at creation"
+        },
+        {
+          "id": "d",
+          "text": "Data in use"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Data being read and processed in memory is in use, and the risk is that other work on the host could reach it. At rest is stored data, in transit is data on a network, and creation is the first life-cycle stage, not a processing state.",
     "acronyms": [],
     "searchTerm": "data in use server memory",
@@ -92,20 +164,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "A branch office sends daily sales totals to the head office over a link protected by TLS. Which data state does the link protect?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Data in transit" },
-        { "id": "b", "text": "Data at rest" },
-        { "id": "c", "text": "Data in use" },
-        { "id": "d", "text": "Data in retention" }
+        {
+          "id": "a",
+          "text": "Data in transit"
+        },
+        {
+          "id": "b",
+          "text": "Data at rest"
+        },
+        {
+          "id": "c",
+          "text": "Data in use"
+        },
+        {
+          "id": "d",
+          "text": "Data in retention"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "TLS protects data while it crosses the network, which is the in-transit state. Data at rest is stored, data in use is being processed, and retention is the life-cycle stage where data is kept for a required period, so none of them is about a network link.",
-    "acronyms": ["TLS"],
+    "acronyms": [
+      "TLS"
+    ],
     "searchTerm": "data in transit TLS link",
     "status": "approved"
   },
@@ -114,18 +206,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 1,
     "stem": "A defense contractor labels a design file top secret. Which handling rule follows from that label?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Any employee may open it from any device" },
-        { "id": "b", "text": "Only people with the clearance and the need to know may open it" },
-        { "id": "c", "text": "It may be posted to the public project site" },
-        { "id": "d", "text": "It must be stored only on the backup server" }
+        {
+          "id": "a",
+          "text": "Any employee may open it from any device"
+        },
+        {
+          "id": "b",
+          "text": "Only people with the clearance and the need to know may open it"
+        },
+        {
+          "id": "c",
+          "text": "It may be posted to the public project site"
+        },
+        {
+          "id": "d",
+          "text": "It must be stored only on the backup server"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "The highest label limits access to cleared people who also need the file for their work. Open access and public posting would break the label, and a rule about one storage server says nothing about who may read the file.",
     "acronyms": [],
     "searchTerm": "top secret label need to know",
@@ -136,18 +246,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 1,
     "stem": "A company posts its price list and holiday schedule on its public web page for anyone to read. Which classification fits these files?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Confidential" },
-        { "id": "b", "text": "Restricted" },
-        { "id": "c", "text": "Public" },
-        { "id": "d", "text": "Top secret" }
+        {
+          "id": "a",
+          "text": "Confidential"
+        },
+        {
+          "id": "b",
+          "text": "Restricted"
+        },
+        {
+          "id": "c",
+          "text": "Public"
+        },
+        {
+          "id": "d",
+          "text": "Top secret"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Public data is meant to be seen by anyone, so posting it is correct. Confidential, restricted, and top secret each require limits on who may read the data, which would rule out an open web page.",
     "acronyms": [],
     "searchTerm": "public data classification web page",
@@ -158,18 +286,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "A support screen shows a customer card number as 4111 1111 1111 1234 in one view and as **** **** **** 1234 in a wider view. Which method produced the second view?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Hashing" },
-        { "id": "b", "text": "Tokenization" },
-        { "id": "c", "text": "Transposition" },
-        { "id": "d", "text": "Masking" }
+        {
+          "id": "a",
+          "text": "Hashing"
+        },
+        {
+          "id": "b",
+          "text": "Tokenization"
+        },
+        {
+          "id": "c",
+          "text": "Transposition"
+        },
+        {
+          "id": "d",
+          "text": "Masking"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Masking hides most of a value while keeping part of it visible for recognition. Hashing would turn the whole number into a fixed-length digest, tokenization would replace it with an unrelated token, and transposition would rearrange the same digits rather than hide them.",
     "acronyms": [],
     "searchTerm": "masking card number display",
@@ -180,18 +326,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "A team stores a hash of each archive so it can tell later whether the archive changed. Which property of a hash makes it right for this job?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It is one-way, and any change gives a different value" },
-        { "id": "b", "text": "It can be reversed with the right key" },
-        { "id": "c", "text": "It keeps the original file size" },
-        { "id": "d", "text": "It hides the file behind a token" }
+        {
+          "id": "a",
+          "text": "It is one-way, and any change gives a different value"
+        },
+        {
+          "id": "b",
+          "text": "It can be reversed with the right key"
+        },
+        {
+          "id": "c",
+          "text": "It keeps the original file size"
+        },
+        {
+          "id": "d",
+          "text": "It hides the file behind a token"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A hash is a one-way digest, and a changed file gives a different digest, so a mismatch proves tampering. A hash cannot be reversed at all, its length is fixed rather than equal to the file, and replacing a value with a token is tokenization.",
     "acronyms": [],
     "searchTerm": "hash integrity archive check",
@@ -202,18 +366,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "An online shop replaces each saved card number with a random value and keeps the real number in a separate vault. The shop can swap the value back when a refund runs. Which method is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Hashing" },
-        { "id": "b", "text": "Tokenization" },
-        { "id": "c", "text": "Obfuscation" },
-        { "id": "d", "text": "Deidentification" }
+        {
+          "id": "a",
+          "text": "Hashing"
+        },
+        {
+          "id": "b",
+          "text": "Tokenization"
+        },
+        {
+          "id": "c",
+          "text": "Obfuscation"
+        },
+        {
+          "id": "d",
+          "text": "Deidentification"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Tokenization replaces a sensitive value with a token and keeps the mapping in a vault, so a system with access can map it back. A hash cannot be reversed, obfuscation only makes a value hard to read, and deidentification aims to remove a person's identity rather than to restore a value on demand.",
     "acronyms": [],
     "searchTerm": "tokenization payment vault",
@@ -224,18 +406,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 3,
     "stem": "A developer needs a value unreadable to a casual viewer but the same length as the original, and no key is involved. Which method fits?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Hashing" },
-        { "id": "b", "text": "Tokenization" },
-        { "id": "c", "text": "Data transposition" },
-        { "id": "d", "text": "Encryption" }
+        {
+          "id": "a",
+          "text": "Hashing"
+        },
+        {
+          "id": "b",
+          "text": "Tokenization"
+        },
+        {
+          "id": "c",
+          "text": "Data transposition"
+        },
+        {
+          "id": "d",
+          "text": "Encryption"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Transposition rearranges characters inside a value, so the length stays the same and no key is used. A hash changes the length and cannot be undone, a token is a different value altogether, and encryption needs a key.",
     "acronyms": [],
     "searchTerm": "data transposition same length",
@@ -246,18 +446,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "A research team removes names, replaces birth dates with age ranges, and drops street addresses from a patient dataset before sharing it. Which method have they used?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Tokenization" },
-        { "id": "b", "text": "Hashing" },
-        { "id": "c", "text": "Masking" },
-        { "id": "d", "text": "Deidentification" }
+        {
+          "id": "a",
+          "text": "Tokenization"
+        },
+        {
+          "id": "b",
+          "text": "Hashing"
+        },
+        {
+          "id": "c",
+          "text": "Masking"
+        },
+        {
+          "id": "d",
+          "text": "Deidentification"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Deidentification removes or generalizes the details that point to a person, so the data can be shared with a much lower risk. Tokenization keeps a reversible mapping for one value, hashing produces a digest, and masking hides part of a value in place rather than changing the dataset.",
     "acronyms": [],
     "searchTerm": "deidentification patient dataset share",
@@ -268,18 +486,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "A vendor ships a script with renamed variables and a scrambled control flow so that casual readers cannot follow it, though a determined analyst still could. Which method is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Obfuscation" },
-        { "id": "b", "text": "Encryption" },
-        { "id": "c", "text": "Hashing" },
-        { "id": "d", "text": "Data masking" }
+        {
+          "id": "a",
+          "text": "Obfuscation"
+        },
+        {
+          "id": "b",
+          "text": "Encryption"
+        },
+        {
+          "id": "c",
+          "text": "Hashing"
+        },
+        {
+          "id": "d",
+          "text": "Data masking"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Obfuscation makes code or data hard to read without promising real secrecy. Encryption would need a key and would make the file unusable until decrypted, hashing is one-way and destroys the content, and masking hides fields in a record rather than the logic of a program.",
     "acronyms": [],
     "searchTerm": "obfuscation script readable",
@@ -290,18 +526,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "A department sets the classification of a new customer dataset and approves who may request access to it. Which protection role is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Data custodian" },
-        { "id": "b", "text": "Data owner" },
-        { "id": "c", "text": "Data operator" },
-        { "id": "d", "text": "Data subprocessor" }
+        {
+          "id": "a",
+          "text": "Data custodian"
+        },
+        {
+          "id": "b",
+          "text": "Data owner"
+        },
+        {
+          "id": "c",
+          "text": "Data operator"
+        },
+        {
+          "id": "d",
+          "text": "Data subprocessor"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "The owner decides how sensitive the data is and who may use it. A custodian applies the owner's rules day to day, an operator runs the systems that hold the data without setting policy, and a subprocessor is an outside firm engaged by a processor.",
     "acronyms": [],
     "searchTerm": "data owner classification approve access",
@@ -312,18 +566,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "An administrator runs the nightly backups, applies the access changes that were approved, and keeps the storage encryption keys safe. Which role does this work belong to?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Data controller" },
-        { "id": "b", "text": "Data steward" },
-        { "id": "c", "text": "Data custodian" },
-        { "id": "d", "text": "Data owner" }
+        {
+          "id": "a",
+          "text": "Data controller"
+        },
+        {
+          "id": "b",
+          "text": "Data steward"
+        },
+        {
+          "id": "c",
+          "text": "Data custodian"
+        },
+        {
+          "id": "d",
+          "text": "Data owner"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "The custodian carries out the technical and operational duties that protect the data. The controller decides why data is processed, the steward looks after its meaning and quality, and the owner sets the rules the custodian then applies.",
     "acronyms": [],
     "searchTerm": "data custodian backups keys",
@@ -334,18 +606,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 3,
     "stem": "A team keeps clear definitions for every data field and resolves cases where two systems use the same field name for different things. Which role is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Data processor" },
-        { "id": "b", "text": "Data operator" },
-        { "id": "c", "text": "Data owner" },
-        { "id": "d", "text": "Data steward" }
+        {
+          "id": "a",
+          "text": "Data processor"
+        },
+        {
+          "id": "b",
+          "text": "Data operator"
+        },
+        {
+          "id": "c",
+          "text": "Data owner"
+        },
+        {
+          "id": "d",
+          "text": "Data steward"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "The steward owns definitions, quality, and consistent meaning across systems. A processor handles data on another organization's behalf, an operator runs the platforms, and the owner decides classification and access rather than day-to-day definitions.",
     "acronyms": [],
     "searchTerm": "data steward field definitions",
@@ -356,18 +646,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "A retailer decides why it collects loyalty data and which marketing uses are allowed, and it sets the retention period. Which role does the retailer hold?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Data controller" },
-        { "id": "b", "text": "Data processor" },
-        { "id": "c", "text": "Data custodian" },
-        { "id": "d", "text": "Data steward" }
+        {
+          "id": "a",
+          "text": "Data controller"
+        },
+        {
+          "id": "b",
+          "text": "Data processor"
+        },
+        {
+          "id": "c",
+          "text": "Data custodian"
+        },
+        {
+          "id": "d",
+          "text": "Data steward"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "The controller sets the purpose, the permitted uses, and how long the data is kept. A processor only follows the controller's instructions, a custodian protects the data technically, and a steward looks after its definitions and quality.",
     "acronyms": [],
     "searchTerm": "data controller purpose retention",
@@ -378,18 +686,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 3,
     "stem": "A payroll provider handles salary data for many clients and hires a printing firm to post paper payslips. Which role does the printing firm hold?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Data owner" },
-        { "id": "b", "text": "Data subprocessor" },
-        { "id": "c", "text": "Data controller" },
-        { "id": "d", "text": "Data operator" }
+        {
+          "id": "a",
+          "text": "Data owner"
+        },
+        {
+          "id": "b",
+          "text": "Data subprocessor"
+        },
+        {
+          "id": "c",
+          "text": "Data controller"
+        },
+        {
+          "id": "d",
+          "text": "Data operator"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A subprocessor is engaged by a processor to carry out part of the processing, which is what the printing firm does. The owner and controller sit with the client and the payroll provider's role is the processor, while operator is an internal job function rather than this contract position.",
     "acronyms": [],
     "searchTerm": "subprocessor printing firm payroll",
@@ -400,18 +726,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 1,
     "stem": "Every exported report carries a header that names its classification and the handling rule for it. Which practice is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Tokenization" },
-        { "id": "b", "text": "Geofencing" },
-        { "id": "c", "text": "Marking and labeling" },
-        { "id": "d", "text": "Retention" }
+        {
+          "id": "a",
+          "text": "Tokenization"
+        },
+        {
+          "id": "b",
+          "text": "Geofencing"
+        },
+        {
+          "id": "c",
+          "text": "Marking and labeling"
+        },
+        {
+          "id": "d",
+          "text": "Retention"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Marking and labeling shows the classification on the data itself, so handlers know the rule that applies. Tokenization replaces values, geofencing limits where data may be processed, and retention sets how long it is kept.",
     "acronyms": [],
     "searchTerm": "marking labeling classification header",
@@ -422,18 +766,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "A company must keep customer data inside its home country, so it blocks processing in every other region. Which control is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Data masking" },
-        { "id": "b", "text": "Data transposition" },
-        { "id": "c", "text": "Hashing" },
-        { "id": "d", "text": "Geofencing" }
+        {
+          "id": "a",
+          "text": "Data masking"
+        },
+        {
+          "id": "b",
+          "text": "Data transposition"
+        },
+        {
+          "id": "c",
+          "text": "Hashing"
+        },
+        {
+          "id": "d",
+          "text": "Geofencing"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Geofencing keeps data within a set geographic area, which matches the residency rule. Masking hides fields, transposition rearranges characters, and hashing proves integrity; none of them limits where the data is processed.",
     "acronyms": [],
     "searchTerm": "geofencing data location country",
@@ -444,18 +806,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "A policy says that closed support tickets must be destroyed after 24 months. Which life-cycle stage does the destruction fulfil?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Disposal" },
-        { "id": "b", "text": "Retention" },
-        { "id": "c", "text": "Creation" },
-        { "id": "d", "text": "Distribution" }
+        {
+          "id": "a",
+          "text": "Disposal"
+        },
+        {
+          "id": "b",
+          "text": "Retention"
+        },
+        {
+          "id": "c",
+          "text": "Creation"
+        },
+        {
+          "id": "d",
+          "text": "Distribution"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Disposal is the stage where data is destroyed once its retention period ends. Retention is the period of keeping it, creation is when it first enters the system, and distribution is sending copies to others.",
     "acronyms": [],
     "searchTerm": "disposal end retention period",
@@ -466,18 +846,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "A clinic shares treatment records with a research partner. Which data category requires the strictest handling rules in this case?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Public directory data" },
-        { "id": "b", "text": "Health data" },
-        { "id": "c", "text": "Product inventory counts" },
-        { "id": "d", "text": "Office supply orders" }
+        {
+          "id": "a",
+          "text": "Public directory data"
+        },
+        {
+          "id": "b",
+          "text": "Health data"
+        },
+        {
+          "id": "c",
+          "text": "Product inventory counts"
+        },
+        {
+          "id": "d",
+          "text": "Office supply orders"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Health data carries special legal and ethical duties, so it needs the strongest controls when shared. Public directory data is meant to be open, and inventory counts and supply orders are business records with no personal health detail.",
     "acronyms": [],
     "searchTerm": "health data strict handling",
@@ -488,19 +886,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 1,
     "stem": "Which TWO are data states rather than life-cycle stages?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Data at rest" },
-        { "id": "b", "text": "Data in creation" },
-        { "id": "c", "text": "Data in transit" },
-        { "id": "d", "text": "Data in disposal" },
-        { "id": "e", "text": "Data in retention" }
+        {
+          "id": "a",
+          "text": "Data at rest"
+        },
+        {
+          "id": "b",
+          "text": "Data in creation"
+        },
+        {
+          "id": "c",
+          "text": "Data in transit"
+        },
+        {
+          "id": "d",
+          "text": "Data in disposal"
+        },
+        {
+          "id": "e",
+          "text": "Data in retention"
+        }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
     "explanation": "The three states are at rest, in use, and in transit, because they describe where the data is right now. Creation, retention, and disposal are stages of the data management life cycle, which describe how long the data has been in the organization.",
     "acronyms": [],
     "searchTerm": "data states at rest transit",
@@ -511,19 +931,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "An authorized system must be able to recover the original value later. Which TWO methods allow that?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Hashing with a strong algorithm" },
-        { "id": "b", "text": "Encryption with a managed key" },
-        { "id": "c", "text": "Tokenization with a protected vault" },
-        { "id": "d", "text": "Salting before storage" },
-        { "id": "e", "text": "Deidentification of the dataset" }
+        {
+          "id": "a",
+          "text": "Hashing with a strong algorithm"
+        },
+        {
+          "id": "b",
+          "text": "Encryption with a managed key"
+        },
+        {
+          "id": "c",
+          "text": "Tokenization with a protected vault"
+        },
+        {
+          "id": "d",
+          "text": "Salting before storage"
+        },
+        {
+          "id": "e",
+          "text": "Deidentification of the dataset"
+        }
       ]
     },
-    "answer": { "correct": ["b", "c"] },
+    "answer": {
+      "correct": [
+        "b",
+        "c"
+      ]
+    },
     "explanation": "Encryption is reversed with the key, and tokenization is reversed with the vault mapping, so both allow recovery. A hash is one-way, a salt only changes the input to a hash, and deidentification is meant to remove the link back to a person, so none of those three can give the original value back.",
     "acronyms": [],
     "searchTerm": "reversible data protection methods",
@@ -534,19 +976,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "stem": "Which TWO duties belong to the data owner?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Running the nightly backup job" },
-        { "id": "b", "text": "Setting the classification of the dataset" },
-        { "id": "c", "text": "Approving requests for access" },
-        { "id": "d", "text": "Applying storage encryption settings" },
-        { "id": "e", "text": "Resolving duplicate records in the source system" }
+        {
+          "id": "a",
+          "text": "Running the nightly backup job"
+        },
+        {
+          "id": "b",
+          "text": "Setting the classification of the dataset"
+        },
+        {
+          "id": "c",
+          "text": "Approving requests for access"
+        },
+        {
+          "id": "d",
+          "text": "Applying storage encryption settings"
+        },
+        {
+          "id": "e",
+          "text": "Resolving duplicate records in the source system"
+        }
       ]
     },
-    "answer": { "correct": ["b", "c"] },
+    "answer": {
+      "correct": [
+        "b",
+        "c"
+      ]
+    },
     "explanation": "The owner decides how sensitive the data is and who may use it. Backups and encryption settings are custodian work, and clearing duplicates is a stewardship and data-quality task.",
     "acronyms": [],
     "searchTerm": "data owner duties classification access",
@@ -557,21 +1021,45 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 3,
     "stem": "A team must reduce the chance that sensitive records leave a managed laptop. Which TWO controls help?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Blocking writes to removable media" },
-        { "id": "b", "text": "Increasing the screen resolution" },
-        { "id": "c", "text": "Deploying a data loss prevention agent" },
-        { "id": "d", "text": "Renaming the local data folder" },
-        { "id": "e", "text": "Extending the screen-lock timeout" }
+        {
+          "id": "a",
+          "text": "Blocking writes to removable media"
+        },
+        {
+          "id": "b",
+          "text": "Increasing the screen resolution"
+        },
+        {
+          "id": "c",
+          "text": "Deploying a data loss prevention agent"
+        },
+        {
+          "id": "d",
+          "text": "Renaming the local data folder"
+        },
+        {
+          "id": "e",
+          "text": "Extending the screen-lock timeout"
+        }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
     "explanation": "Blocking removable media stops one common copy path, and a data loss prevention agent watches for sensitive content leaving the device. Screen resolution and a folder name change nothing about copying, and a longer screen-lock timeout makes exposure to a passer-by more likely, not less.",
-    "acronyms": ["DLP"],
+    "acronyms": [
+      "DLP"
+    ],
     "searchTerm": "endpoint data loss prevention removable media",
     "status": "approved"
   },
@@ -580,60 +1068,129 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-data",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "pbqWeight": 4,
     "stem": "Use the records table to answer each question about retention and classification.",
     "payload": {
       "caption": "Records held, by classification",
-      "columns": ["Classification", "Records", "Retention months"],
-      "rows": [
-        ["Public", "4000", "12"],
-        ["Sensitive", "1500", "24"],
-        ["Confidential", "900", "36"],
-        ["Restricted", "600", "60"]
+      "columns": [
+        "Classification",
+        "Records",
+        "Retention months"
       ],
-      "chart": { "kind": "bar", "labelColumn": 0, "valueColumn": 1 },
+      "rows": [
+        [
+          "Public",
+          "4000",
+          "12"
+        ],
+        [
+          "Sensitive",
+          "1500",
+          "24"
+        ],
+        [
+          "Confidential",
+          "900",
+          "36"
+        ],
+        [
+          "Restricted",
+          "600",
+          "60"
+        ]
+      ],
+      "chart": {
+        "kind": "bar",
+        "labelColumn": 0,
+        "valueColumn": 1
+      },
       "fields": [
         {
           "id": "restricted",
           "label": "Number of records in the restricted set",
           "options": [
-            { "id": "600", "text": "600" },
-            { "id": "900", "text": "900" },
-            { "id": "1500", "text": "1,500" }
+            {
+              "id": "600",
+              "text": "600"
+            },
+            {
+              "id": "900",
+              "text": "900"
+            },
+            {
+              "id": "1500",
+              "text": "1,500"
+            }
           ]
         },
         {
           "id": "share",
           "label": "Share of all records that are public, as a percent",
           "options": [
-            { "id": "40", "text": "40%" },
-            { "id": "57", "text": "57%" },
-            { "id": "70", "text": "70%" }
+            {
+              "id": "40",
+              "text": "40%"
+            },
+            {
+              "id": "57",
+              "text": "57%"
+            },
+            {
+              "id": "70",
+              "text": "70%"
+            }
           ]
         },
         {
           "id": "longest",
           "label": "Set that must be kept longest",
           "options": [
-            { "id": "sensitive", "text": "Sensitive" },
-            { "id": "confidential", "text": "Confidential" },
-            { "id": "restricted", "text": "Restricted" }
+            {
+              "id": "sensitive",
+              "text": "Sensitive"
+            },
+            {
+              "id": "confidential",
+              "text": "Confidential"
+            },
+            {
+              "id": "restricted",
+              "text": "Restricted"
+            }
           ]
         },
         {
           "id": "left",
           "label": "Months left before the public set reaches disposal, if 5 months have passed",
           "options": [
-            { "id": "7", "text": "7" },
-            { "id": "12", "text": "12" },
-            { "id": "17", "text": "17" }
+            {
+              "id": "7",
+              "text": "7"
+            },
+            {
+              "id": "12",
+              "text": "12"
+            },
+            {
+              "id": "17",
+              "text": "17"
+            }
           ]
         }
       ]
     },
-    "answer": { "values": { "restricted": "600", "share": "57", "longest": "restricted", "left": "7" } },
+    "answer": {
+      "values": {
+        "restricted": "600",
+        "share": "57",
+        "longest": "restricted",
+        "left": "7"
+      }
+    },
     "explanation": "The table lists 600 restricted records. All four sets hold 4000 + 1500 + 900 + 600 = 7000 records, and 4000 / 7000 is about 57 percent. Restricted has the longest retention at 60 months, and the public set's 12 months leave 7 months after 5 months.",
     "partExplanations": {
       "restricted": "The restricted row shows 600 records.",
@@ -650,7 +1207,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-diagram",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "pbqWeight": 5,
     "stem": "Label the five stages of the data management life cycle.",
@@ -658,34 +1217,129 @@
       "width": 620,
       "height": 240,
       "nodes": [
-        { "id": "n1", "x": 20, "y": 40, "w": 100, "h": 60, "text": "1" },
-        { "id": "n2", "x": 140, "y": 40, "w": 100, "h": 60, "text": "2" },
-        { "id": "n3", "x": 260, "y": 40, "w": 100, "h": 60, "text": "3" },
-        { "id": "n4", "x": 380, "y": 40, "w": 100, "h": 60, "text": "4" },
-        { "id": "n5", "x": 500, "y": 40, "w": 100, "h": 60, "text": "5" }
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 40,
+          "w": 100,
+          "h": 60,
+          "text": "1"
+        },
+        {
+          "id": "n2",
+          "x": 140,
+          "y": 40,
+          "w": 100,
+          "h": 60,
+          "text": "2"
+        },
+        {
+          "id": "n3",
+          "x": 260,
+          "y": 40,
+          "w": 100,
+          "h": 60,
+          "text": "3"
+        },
+        {
+          "id": "n4",
+          "x": 380,
+          "y": 40,
+          "w": 100,
+          "h": 60,
+          "text": "4"
+        },
+        {
+          "id": "n5",
+          "x": 500,
+          "y": 40,
+          "w": 100,
+          "h": 60,
+          "text": "5"
+        }
       ],
       "edges": [
-        { "from": "n1", "to": "n2" },
-        { "from": "n2", "to": "n3" },
-        { "from": "n3", "to": "n4" },
-        { "from": "n4", "to": "n5" }
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
       ],
       "zones": [
-        { "id": "z1", "x": 20, "y": 120, "name": "Stage 1" },
-        { "id": "z2", "x": 140, "y": 120, "name": "Stage 2" },
-        { "id": "z3", "x": 260, "y": 120, "name": "Stage 3" },
-        { "id": "z4", "x": 380, "y": 120, "name": "Stage 4" },
-        { "id": "z5", "x": 500, "y": 120, "name": "Stage 5" }
+        {
+          "id": "z1",
+          "x": 20,
+          "y": 120,
+          "name": "Stage 1"
+        },
+        {
+          "id": "z2",
+          "x": 140,
+          "y": 120,
+          "name": "Stage 2"
+        },
+        {
+          "id": "z3",
+          "x": 260,
+          "y": 120,
+          "name": "Stage 3"
+        },
+        {
+          "id": "z4",
+          "x": 380,
+          "y": 120,
+          "name": "Stage 4"
+        },
+        {
+          "id": "z5",
+          "x": 500,
+          "y": 120,
+          "name": "Stage 5"
+        }
       ],
       "labels": [
-        { "id": "l1", "text": "Creation: the record enters the system" },
-        { "id": "l2", "text": "Management: controls and changes are tracked" },
-        { "id": "l3", "text": "Distribution: copies go to approved users" },
-        { "id": "l4", "text": "Retention: the record is kept for its set period" },
-        { "id": "l5", "text": "Disposal: the record is destroyed at the end" }
+        {
+          "id": "l1",
+          "text": "Creation: the record enters the system"
+        },
+        {
+          "id": "l2",
+          "text": "Management: controls and changes are tracked"
+        },
+        {
+          "id": "l3",
+          "text": "Distribution: copies go to approved users"
+        },
+        {
+          "id": "l4",
+          "text": "Retention: the record is kept for its set period"
+        },
+        {
+          "id": "l5",
+          "text": "Disposal: the record is destroyed at the end"
+        }
       ]
     },
-    "answer": { "placements": { "z1": "l1", "z2": "l2", "z3": "l3", "z4": "l4", "z5": "l5" } },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3",
+        "z4": "l4",
+        "z5": "l5"
+      }
+    },
     "explanation": "The life cycle runs from creation, through management and distribution, into retention, and ends with disposal. Each stage moves the record one step closer to leaving the organization.",
     "partExplanations": {
       "z1": "Creation is when the record first enters the system.",
@@ -703,7 +1357,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-config",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "pbqWeight": 5,
     "stem": "Assign each data protection duty to the role that holds it.",
@@ -713,50 +1369,103 @@
           "id": "purpose",
           "label": "Decides why the data is collected and which uses are allowed",
           "options": [
-            { "id": "controller", "text": "Data controller" },
-            { "id": "custodian", "text": "Data custodian" },
-            { "id": "steward", "text": "Data steward" }
+            {
+              "id": "controller",
+              "text": "Data controller"
+            },
+            {
+              "id": "custodian",
+              "text": "Data custodian"
+            },
+            {
+              "id": "steward",
+              "text": "Data steward"
+            }
           ]
         },
         {
           "id": "apply",
           "label": "Applies the approved access changes and runs the backups",
           "options": [
-            { "id": "operator", "text": "Data operator" },
-            { "id": "custodian", "text": "Data custodian" },
-            { "id": "owner", "text": "Data owner" }
+            {
+              "id": "operator",
+              "text": "Data operator"
+            },
+            {
+              "id": "custodian",
+              "text": "Data custodian"
+            },
+            {
+              "id": "owner",
+              "text": "Data owner"
+            }
           ]
         },
         {
           "id": "definitions",
           "label": "Maintains field definitions and the quality of the values",
           "options": [
-            { "id": "steward", "text": "Data steward" },
-            { "id": "subprocessor", "text": "Data subprocessor" },
-            { "id": "controller", "text": "Data controller" }
+            {
+              "id": "steward",
+              "text": "Data steward"
+            },
+            {
+              "id": "subprocessor",
+              "text": "Data subprocessor"
+            },
+            {
+              "id": "controller",
+              "text": "Data controller"
+            }
           ]
         },
         {
           "id": "outside",
           "label": "Carries out processing on another organization's behalf",
           "options": [
-            { "id": "owner", "text": "Data owner" },
-            { "id": "operator", "text": "Data operator" },
-            { "id": "processor", "text": "Data processor" }
+            {
+              "id": "owner",
+              "text": "Data owner"
+            },
+            {
+              "id": "operator",
+              "text": "Data operator"
+            },
+            {
+              "id": "processor",
+              "text": "Data processor"
+            }
           ]
         },
         {
           "id": "outsourced",
           "label": "Engaged by a processor to perform part of the work",
           "options": [
-            { "id": "subprocessor", "text": "Data subprocessor" },
-            { "id": "steward", "text": "Data steward" },
-            { "id": "owner", "text": "Data owner" }
+            {
+              "id": "subprocessor",
+              "text": "Data subprocessor"
+            },
+            {
+              "id": "steward",
+              "text": "Data steward"
+            },
+            {
+              "id": "owner",
+              "text": "Data owner"
+            }
           ]
         }
       ]
     },
-    "answer": { "values": { "purpose": "controller", "apply": "custodian", "definitions": "steward", "outside": "processor", "outsourced": "subprocessor" } },
+    "answer": {
+      "values": {
+        "purpose": "controller",
+        "apply": "custodian",
+        "definitions": "steward",
+        "outside": "processor",
+        "outsourced": "subprocessor"
+      }
+    },
     "explanation": "The controller sets the purpose and permitted uses. The custodian carries out the technical duties, the steward owns definitions and quality, the processor works for another organization under its instructions, and a subprocessor is engaged by that processor.",
     "partExplanations": {
       "purpose": "The controller decides why data is processed.",
@@ -774,7 +1483,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-hotspot",
-    "objectiveIds": ["3.3"],
+    "objectiveIds": [
+      "3.3"
+    ],
     "difficulty": 2,
     "pbqWeight": 3,
     "stem": "A support agent sees the fields below from a customer record. Select every field that must be masked in that view.",
@@ -782,23 +1493,113 @@
       "width": 480,
       "height": 260,
       "nodes": [
-        { "id": "n1", "x": 10, "y": 10, "w": 220, "h": 40, "text": "Card number" },
-        { "id": "n2", "x": 250, "y": 10, "w": 220, "h": 40, "text": "Ticket number" },
-        { "id": "n3", "x": 10, "y": 70, "w": 220, "h": 40, "text": "National identity number" },
-        { "id": "n4", "x": 250, "y": 70, "w": 220, "h": 40, "text": "Product category" },
-        { "id": "n5", "x": 10, "y": 130, "w": 220, "h": 40, "text": "Home address" },
-        { "id": "n6", "x": 250, "y": 130, "w": 220, "h": 40, "text": "Region code" }
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Card number"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Ticket number"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "National identity number"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Product category"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Home address"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Region code"
+        }
       ],
       "spots": [
-        { "id": "card", "x": 10, "y": 10, "w": 220, "h": 40, "name": "Card number" },
-        { "id": "ticket", "x": 250, "y": 10, "w": 220, "h": 40, "name": "Ticket number" },
-        { "id": "national", "x": 10, "y": 70, "w": 220, "h": 40, "name": "National identity number" },
-        { "id": "category", "x": 250, "y": 70, "w": 220, "h": 40, "name": "Product category" },
-        { "id": "address", "x": 10, "y": 130, "w": 220, "h": 40, "name": "Home address" },
-        { "id": "region", "x": 250, "y": 130, "w": 220, "h": 40, "name": "Region code" }
+        {
+          "id": "card",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Card number"
+        },
+        {
+          "id": "ticket",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Ticket number"
+        },
+        {
+          "id": "national",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "National identity number"
+        },
+        {
+          "id": "category",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Product category"
+        },
+        {
+          "id": "address",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Home address"
+        },
+        {
+          "id": "region",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Region code"
+        }
       ]
     },
-    "answer": { "selected": ["card", "national", "address"] },
+    "answer": {
+      "selected": [
+        "card",
+        "national",
+        "address"
+      ]
+    },
     "explanation": "A card number, a national identity number, and a home address each identify or expose a person, so a support view masks them. A ticket number, a product category, and a region code do not identify the customer on their own.",
     "partExplanations": {
       "card": "A card number is payment data and must be masked.",

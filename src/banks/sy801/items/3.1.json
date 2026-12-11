@@ -4,18 +4,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 1,
     "stem": "A team deploys a serverless function that reads a customer database. Which security duty stays with the team?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Patching the host operating system that runs the function" },
-        { "id": "b", "text": "Writing the function code and its access permissions" },
-        { "id": "c", "text": "Maintaining the physical servers in the data center" },
-        { "id": "d", "text": "Updating the firmware of the underlying hardware" }
+        {
+          "id": "a",
+          "text": "Patching the host operating system that runs the function"
+        },
+        {
+          "id": "b",
+          "text": "Writing the function code and its access permissions"
+        },
+        {
+          "id": "c",
+          "text": "Maintaining the physical servers in the data center"
+        },
+        {
+          "id": "d",
+          "text": "Updating the firmware of the underlying hardware"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "In a serverless model the provider runs the hosts and the runtime, while the customer still owns the code, its configuration and the permissions it uses. Patching the host, keeping the servers and updating firmware all belong to the provider, so they are not the team's duty.",
     "acronyms": [],
     "searchTerm": "serverless shared responsibility code",
@@ -26,18 +44,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "A company runs workloads in two public clouds. Which risk grows most compared with using one cloud?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Loss of the provider's physical security controls in both sites" },
-        { "id": "b", "text": "Inconsistent identity and policy settings across providers" },
-        { "id": "c", "text": "Inability to encrypt data at rest in either cloud" },
-        { "id": "d", "text": "Removal of the shared responsibility model" }
+        {
+          "id": "a",
+          "text": "Loss of the provider's physical security controls in both sites"
+        },
+        {
+          "id": "b",
+          "text": "Inconsistent identity and policy settings across providers"
+        },
+        {
+          "id": "c",
+          "text": "Inability to encrypt data at rest in either cloud"
+        },
+        {
+          "id": "d",
+          "text": "Removal of the shared responsibility model"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Two providers mean two sets of identities, roles and policy languages, and small differences between them are where mistakes and gaps appear. Each provider still secures its own buildings, encryption remains available in both, and the shared responsibility model still applies to each account.",
     "acronyms": [],
     "searchTerm": "multicloud identity policy consistency",
@@ -48,18 +84,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "Which statement best describes the security boundary in a hybrid deployment?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The provider secures every system, including the on-premises hosts" },
-        { "id": "b", "text": "The on-premises network is trusted, so cloud controls do not apply to it" },
-        { "id": "c", "text": "Controls must cover both environments and the links between them" },
-        { "id": "d", "text": "One firewall at the cloud edge covers both sides of the design" }
+        {
+          "id": "a",
+          "text": "The provider secures every system, including the on-premises hosts"
+        },
+        {
+          "id": "b",
+          "text": "The on-premises network is trusted, so cloud controls do not apply to it"
+        },
+        {
+          "id": "c",
+          "text": "Controls must cover both environments and the links between them"
+        },
+        {
+          "id": "d",
+          "text": "One firewall at the cloud edge covers both sides of the design"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A hybrid design has two control domains joined by network links, so identity, logging and policy must work across both and on the connections. The provider never secures the customer's own hosts, no side is trusted by default, and a single edge firewall cannot see traffic inside either environment.",
     "acronyms": [],
     "searchTerm": "hybrid cloud security boundary",
@@ -70,18 +124,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "A hospital runs its own private cloud. Which trade-off does this model bring?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Less control over the hardware, in exchange for lower cost" },
-        { "id": "b", "text": "No need for an internal security team" },
-        { "id": "c", "text": "Automatic replication of data to other countries" },
-        { "id": "d", "text": "More control over the platform, with more maintenance work" }
+        {
+          "id": "a",
+          "text": "Less control over the hardware, in exchange for lower cost"
+        },
+        {
+          "id": "b",
+          "text": "No need for an internal security team"
+        },
+        {
+          "id": "c",
+          "text": "Automatic replication of data to other countries"
+        },
+        {
+          "id": "d",
+          "text": "More control over the platform, with more maintenance work"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "A private cloud keeps the hardware and platform under the organization's own control, and that control brings patching, capacity and maintenance work. The model costs more rather than less, still needs a security team, and does not move data abroad by itself.",
     "acronyms": [],
     "searchTerm": "private cloud control maintenance trade-off",
@@ -92,18 +164,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "Several banks share a community cloud built to one industry standard. What is the main security benefit?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Common controls meet the shared requirements once for all members" },
-        { "id": "b", "text": "Each bank receives its own separate physical data center and staff" },
-        { "id": "c", "text": "The cloud becomes exempt from independent audits" },
-        { "id": "d", "text": "Members no longer need their own identity controls" }
+        {
+          "id": "a",
+          "text": "Common controls meet the shared requirements once for all members"
+        },
+        {
+          "id": "b",
+          "text": "Each bank receives its own separate physical data center and staff"
+        },
+        {
+          "id": "c",
+          "text": "The cloud becomes exempt from independent audits"
+        },
+        {
+          "id": "d",
+          "text": "Members no longer need their own identity controls"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A community cloud is built for a group with the same needs, so one set of controls and assessments can serve every member. Members still share infrastructure rather than owning separate sites, audits still apply, and each bank still manages its own users and access.",
     "acronyms": [],
     "searchTerm": "community cloud shared controls",
@@ -114,18 +204,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 1,
     "stem": "What does multi-tenancy mean for a public cloud customer?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The customer owns the whole physical host and its storage" },
-        { "id": "b", "text": "Other customers share the same physical hardware" },
-        { "id": "c", "text": "Each customer gets a separate power feed" },
-        { "id": "d", "text": "Data is stored without encryption" }
+        {
+          "id": "a",
+          "text": "The customer owns the whole physical host and its storage"
+        },
+        {
+          "id": "b",
+          "text": "Other customers share the same physical hardware"
+        },
+        {
+          "id": "c",
+          "text": "Each customer gets a separate power feed"
+        },
+        {
+          "id": "d",
+          "text": "Data is stored without encryption"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "In a public cloud, several customers run on the same physical hosts, and the provider isolates them in software. The customer does not own the host, power feeds are not dedicated per customer, and encryption is a choice the customer still makes.",
     "acronyms": [],
     "searchTerm": "multi-tenancy public cloud isolation",
@@ -136,20 +244,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "A team keeps its Infrastructure as Code templates in a shared repository. Which control matters most?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Blocking all review of the templates to speed up changes" },
-        { "id": "b", "text": "Storing credentials in the template so builds run faster" },
-        { "id": "c", "text": "Scanning the templates for secrets before they merge" },
-        { "id": "d", "text": "Turning off version history to save storage" }
+        {
+          "id": "a",
+          "text": "Blocking all review of the templates to speed up changes"
+        },
+        {
+          "id": "b",
+          "text": "Storing credentials in the template so builds run faster"
+        },
+        {
+          "id": "c",
+          "text": "Scanning the templates for secrets before they merge"
+        },
+        {
+          "id": "d",
+          "text": "Turning off version history to save storage"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Templates often carry keys, passwords and connection strings by accident, so a secret scan before merge keeps them out of the shared history. Blocking review removes a check, storing credentials in the template spreads them further, and dropping version history hides who changed what.",
-    "acronyms": ["IaC"],
+    "acronyms": [
+      "IaC"
+    ],
     "searchTerm": "infrastructure as code secret scanning",
     "status": "approved"
   },
@@ -158,20 +286,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "Why do OT networks often stay separate from the business network?",
     "payload": {
       "options": [
-        { "id": "a", "text": "OT devices cannot use encryption, so they must stay on a separate physical network" },
-        { "id": "b", "text": "OT networks never need monitoring" },
-        { "id": "c", "text": "Business staff must not use email" },
-        { "id": "d", "text": "Outages and patches are costly, so availability and safety come first" }
+        {
+          "id": "a",
+          "text": "OT devices cannot use encryption, so they must stay on a separate physical network"
+        },
+        {
+          "id": "b",
+          "text": "OT networks never need monitoring"
+        },
+        {
+          "id": "c",
+          "text": "Business staff must not use email"
+        },
+        {
+          "id": "d",
+          "text": "Outages and patches are costly, so availability and safety come first"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Industrial equipment often cannot be patched or restarted on a normal schedule, and a stop can damage equipment or endanger people, so the network is isolated to keep business traffic and malware away. OT devices can use encryption, they still need monitoring, and email use by staff is unrelated.",
-    "acronyms": ["OT"],
+    "acronyms": [
+      "OT"
+    ],
     "searchTerm": "OT network separation availability",
     "status": "approved"
   },
@@ -180,18 +328,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "An air-gapped network still needs updates. Which risk does this create?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Malware can travel in on removable media used to move files" },
-        { "id": "b", "text": "The network becomes reachable from the internet through the update link" },
-        { "id": "c", "text": "Updates arrive faster than they can be tested" },
-        { "id": "d", "text": "Encryption stops working without a network link" }
+        {
+          "id": "a",
+          "text": "Malware can travel in on removable media used to move files"
+        },
+        {
+          "id": "b",
+          "text": "The network becomes reachable from the internet through the update link"
+        },
+        {
+          "id": "c",
+          "text": "Updates arrive faster than they can be tested"
+        },
+        {
+          "id": "d",
+          "text": "Encryption stops working without a network link"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "With no network path, files and updates arrive on drives or disks, and that media is the main way malware reaches an isolated network. An air gap keeps the network off the internet, updates arrive more slowly rather than faster, and encryption works without a link.",
     "acronyms": [],
     "searchTerm": "air gap removable media risk",
@@ -202,18 +368,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "Which security change comes with splitting a monolith into microservices?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Fewer network connections between components, so less to protect" },
-        { "id": "b", "text": "More service-to-service calls that each need authentication" },
-        { "id": "c", "text": "One shared database account for every service" },
-        { "id": "d", "text": "A smaller number of entry points to protect" }
+        {
+          "id": "a",
+          "text": "Fewer network connections between components, so less to protect"
+        },
+        {
+          "id": "b",
+          "text": "More service-to-service calls that each need authentication"
+        },
+        {
+          "id": "c",
+          "text": "One shared database account for every service"
+        },
+        {
+          "id": "d",
+          "text": "A smaller number of entry points to protect"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Each microservice calls others over the network, so every call needs its own identity and authorization check. Splitting a monolith adds connections and entry points rather than removing them, and one shared database account would widen the damage from any single service.",
     "acronyms": [],
     "searchTerm": "microservices service authentication",
@@ -224,18 +408,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "Which control gives logical segmentation between two departments that share one physical network?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Separate cabling and switches for each department across the building" },
-        { "id": "b", "text": "A longer password for each user" },
-        { "id": "c", "text": "A firewall rule that allows only the approved traffic" },
-        { "id": "d", "text": "A second internet connection" }
+        {
+          "id": "a",
+          "text": "Separate cabling and switches for each department across the building"
+        },
+        {
+          "id": "b",
+          "text": "A longer password for each user"
+        },
+        {
+          "id": "c",
+          "text": "A firewall rule that allows only the approved traffic"
+        },
+        {
+          "id": "d",
+          "text": "A second internet connection"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Logical segmentation keeps one physical network but controls which traffic may cross, and a firewall rule does that. Separate cabling and switches are physical segmentation, a longer password does not separate traffic, and a second internet link adds a path rather than a boundary.",
     "acronyms": [],
     "searchTerm": "logical segmentation firewall rule",
@@ -246,18 +448,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 3,
     "stem": "When is physical segmentation the better choice than logical segmentation?",
     "payload": {
       "options": [
-        { "id": "a", "text": "When the two groups must share one broadcast domain for discovery" },
-        { "id": "b", "text": "When cost is the only concern" },
-        { "id": "c", "text": "When the traffic is already encrypted" },
-        { "id": "d", "text": "When a compromise must not cross between the two networks" }
+        {
+          "id": "a",
+          "text": "When the two groups must share one broadcast domain for discovery"
+        },
+        {
+          "id": "b",
+          "text": "When cost is the only concern"
+        },
+        {
+          "id": "c",
+          "text": "When the traffic is already encrypted"
+        },
+        {
+          "id": "d",
+          "text": "When a compromise must not cross between the two networks"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Separate equipment removes the shared path, so a failure or compromise on one side cannot reach the other through a misconfigured rule. Sharing a broadcast domain is the opposite of separation, physical separation costs more, and encryption protects data but does not stop an attacker who reaches the other network.",
     "acronyms": [],
     "searchTerm": "physical segmentation stronger boundary",
@@ -268,18 +488,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "A service must keep running when one data center fails. Which design choice supports this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A second site that can take over the workload" },
-        { "id": "b", "text": "A single site with faster disks" },
-        { "id": "c", "text": "A longer backup retention period" },
-        { "id": "d", "text": "A larger database server" }
+        {
+          "id": "a",
+          "text": "A second site that can take over the workload"
+        },
+        {
+          "id": "b",
+          "text": "A single site with faster disks"
+        },
+        {
+          "id": "c",
+          "text": "A longer backup retention period"
+        },
+        {
+          "id": "d",
+          "text": "A larger database server"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Availability across a site failure needs a second location that can run the service. Faster disks, a longer retention period and a larger server all improve one site, which is the site that fails.",
     "acronyms": [],
     "searchTerm": "site failure availability second site",
@@ -290,18 +528,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "What does resilience add beyond simple redundancy?",
     "payload": {
       "options": [
-        { "id": "a", "text": "More copies of the same failing component" },
-        { "id": "b", "text": "The ability to keep working, or recover quickly, after a fault" },
-        { "id": "c", "text": "A longer password policy for administrators" },
-        { "id": "d", "text": "A larger set of firewall rules" }
+        {
+          "id": "a",
+          "text": "More copies of the same failing component"
+        },
+        {
+          "id": "b",
+          "text": "The ability to keep working, or recover quickly, after a fault"
+        },
+        {
+          "id": "c",
+          "text": "A longer password policy for administrators"
+        },
+        {
+          "id": "d",
+          "text": "A larger set of firewall rules"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Redundancy supplies spare parts, while resilience is the property that the service keeps running or returns quickly when something fails. Extra copies of a component that fails the same way do not add resilience, and password or firewall changes do not address recovery.",
     "acronyms": [],
     "searchTerm": "resilience versus redundancy",
@@ -312,18 +568,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "A company uses an open-source component in its product. What must the team plan for?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The vendor will patch it for them" },
-        { "id": "b", "text": "It cannot be reviewed by anyone" },
-        { "id": "c", "text": "The team tracks and applies fixes itself" },
-        { "id": "d", "text": "It needs no license review" }
+        {
+          "id": "a",
+          "text": "The vendor will patch it for them"
+        },
+        {
+          "id": "b",
+          "text": "It cannot be reviewed by anyone"
+        },
+        {
+          "id": "c",
+          "text": "The team tracks and applies fixes itself"
+        },
+        {
+          "id": "d",
+          "text": "It needs no license review"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "With open source there is no vendor contract that pushes fixes to the product, so the team watches for advisories and applies them. The code can be reviewed, and the license still needs a review before it ships.",
     "acronyms": [],
     "searchTerm": "open source patching responsibility",
@@ -334,18 +608,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 3,
     "stem": "Staff bypass a new approval step because it takes too long. What does this show?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The control is too weak to matter" },
-        { "id": "b", "text": "The staff need more training only" },
-        { "id": "c", "text": "The risk has gone away" },
-        { "id": "d", "text": "A control that blocks work will be worked around" }
+        {
+          "id": "a",
+          "text": "The control is too weak to matter"
+        },
+        {
+          "id": "b",
+          "text": "The staff need more training only"
+        },
+        {
+          "id": "c",
+          "text": "The risk has gone away"
+        },
+        {
+          "id": "d",
+          "text": "A control that blocks work will be worked around"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Usability is part of a control's design: when a step costs too much time, people find a way around it and the control stops working. The control may be strong on paper, training alone will not fix a slow process, and the risk is still there.",
     "acronyms": [],
     "searchTerm": "usability control workaround",
@@ -356,18 +648,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 1,
     "stem": "In a public cloud, who patches the guest operating system of a virtual machine?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The customer" },
-        { "id": "b", "text": "The provider, in every case" },
-        { "id": "c", "text": "The hardware vendor" },
-        { "id": "d", "text": "No one, because the machine is virtual" }
+        {
+          "id": "a",
+          "text": "The customer"
+        },
+        {
+          "id": "b",
+          "text": "The provider, in every case"
+        },
+        {
+          "id": "c",
+          "text": "The hardware vendor"
+        },
+        {
+          "id": "d",
+          "text": "No one, because the machine is virtual"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "The provider runs the physical hosts and the hypervisor, and the customer owns everything inside the virtual machine, including its operating system patches. The provider does not patch a guest it does not control, the hardware vendor has no access, and a virtual machine still needs patches.",
     "acronyms": [],
     "searchTerm": "guest operating system patching cloud",
@@ -378,18 +688,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "A workload needs a dedicated physical host for regulatory reasons. Which cloud option fits?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Shared tenancy on the standard pool" },
-        { "id": "b", "text": "A single-tenant host offering" },
-        { "id": "c", "text": "A serverless function" },
-        { "id": "d", "text": "A community cloud account" }
+        {
+          "id": "a",
+          "text": "Shared tenancy on the standard pool"
+        },
+        {
+          "id": "b",
+          "text": "A single-tenant host offering"
+        },
+        {
+          "id": "c",
+          "text": "A serverless function"
+        },
+        {
+          "id": "d",
+          "text": "A community cloud account"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A single-tenant host gives one customer the whole physical machine, which is what the rule asks for. Shared tenancy puts other customers on the host, serverless hides the hardware entirely, and a community cloud still shares infrastructure among its members.",
     "acronyms": [],
     "searchTerm": "single tenant host dedicated hardware",
@@ -400,18 +728,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 1,
     "stem": "A data center adds a generator and a redundant power supply. Which property does this improve?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Confidentiality" },
-        { "id": "b", "text": "Data sovereignty" },
-        { "id": "c", "text": "Availability" },
-        { "id": "d", "text": "Non-repudiation" }
+        {
+          "id": "a",
+          "text": "Confidentiality"
+        },
+        {
+          "id": "b",
+          "text": "Data sovereignty"
+        },
+        {
+          "id": "c",
+          "text": "Availability"
+        },
+        {
+          "id": "d",
+          "text": "Non-repudiation"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Backup power keeps systems running through an outage, which is availability. Confidentiality and non-repudiation concern who can read data and who can deny an action, and data sovereignty concerns where data is stored.",
     "acronyms": [],
     "searchTerm": "power redundancy availability",
@@ -422,18 +768,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 3,
     "stem": "Which design makes recovery from a bad deployment fastest?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Manual rebuild of each server after a failure" },
-        { "id": "b", "text": "A single copy of the previous image on one disk" },
-        { "id": "c", "text": "Longer change windows for each release" },
-        { "id": "d", "text": "Immutable images that can be redeployed quickly" }
+        {
+          "id": "a",
+          "text": "Manual rebuild of each server after a failure"
+        },
+        {
+          "id": "b",
+          "text": "A single copy of the previous image on one disk"
+        },
+        {
+          "id": "c",
+          "text": "Longer change windows for each release"
+        },
+        {
+          "id": "d",
+          "text": "Immutable images that can be redeployed quickly"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Immutable images let the team replace a bad release with a known-good one in minutes. A manual rebuild is slow, one copy on one disk is a single point of failure, and a longer change window does not speed recovery.",
     "acronyms": [],
     "searchTerm": "immutable images fast recovery",
@@ -444,18 +808,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "A company must keep customer records inside one country. Which requirement does this set?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Data residency in that country" },
-        { "id": "b", "text": "Encryption of the records only" },
-        { "id": "c", "text": "A backup copy in another region" },
-        { "id": "d", "text": "A shorter retention period" }
+        {
+          "id": "a",
+          "text": "Data residency in that country"
+        },
+        {
+          "id": "b",
+          "text": "Encryption of the records only"
+        },
+        {
+          "id": "c",
+          "text": "A backup copy in another region"
+        },
+        {
+          "id": "d",
+          "text": "A shorter retention period"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Data sovereignty rules say where data may be stored, so the design must pin storage and processing to that country. Encryption alone does not control location, a copy in another region breaks the rule, and retention length is a separate decision.",
     "acronyms": [],
     "searchTerm": "data sovereignty residency requirement",
@@ -466,18 +848,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 3,
     "stem": "Why does the choice of architecture depend on data classification?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Classified data cannot be encrypted" },
-        { "id": "b", "text": "Higher classes need stronger isolation and handling controls" },
-        { "id": "c", "text": "Public data needs the most protection" },
-        { "id": "d", "text": "Classification only affects storage cost" }
+        {
+          "id": "a",
+          "text": "Classified data cannot be encrypted"
+        },
+        {
+          "id": "b",
+          "text": "Higher classes need stronger isolation and handling controls"
+        },
+        {
+          "id": "c",
+          "text": "Public data needs the most protection"
+        },
+        {
+          "id": "d",
+          "text": "Classification only affects storage cost"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "The more sensitive the data, the more isolation, access control and handling it needs, and that shapes where it can run. Classified data can be encrypted, public data needs the least protection, and classification affects far more than cost.",
     "acronyms": [],
     "searchTerm": "data classification architecture isolation",
@@ -488,19 +888,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "Which TWO security considerations favor an on-premises design for a factory control network?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The line must keep running when the internet link fails" },
-        { "id": "b", "text": "A wish to avoid all capital spending" },
-        { "id": "c", "text": "A requirement that patches pass a long safety test" },
-        { "id": "d", "text": "A plan to give every visitor direct access" },
-        { "id": "e", "text": "A need for the lowest latency to a public web site" }
+        {
+          "id": "a",
+          "text": "The line must keep running when the internet link fails"
+        },
+        {
+          "id": "b",
+          "text": "A wish to avoid all capital spending"
+        },
+        {
+          "id": "c",
+          "text": "A requirement that patches pass a long safety test"
+        },
+        {
+          "id": "d",
+          "text": "A plan to give every visitor direct access"
+        },
+        {
+          "id": "e",
+          "text": "A need for the lowest latency to a public web site"
+        }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
     "explanation": "Local control keeps the line running without an internet link, and a slow, tightly tested patch cycle fits equipment that cannot restart at will. On-premises usually costs more up front, visitor access is a risk rather than a reason, and latency to a public site favors a cloud location.",
     "acronyms": [],
     "searchTerm": "on-premises OT availability patching",
@@ -511,19 +933,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "Which TWO security consequences follow from moving a workload to a public cloud?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The provider now owns the customer's data" },
-        { "id": "b", "text": "The customer keeps responsibility for identity and data" },
-        { "id": "c", "text": "Physical security of the host moves to the provider" },
-        { "id": "d", "text": "All compliance duties pass to the provider" },
-        { "id": "e", "text": "Encryption is no longer needed" }
+        {
+          "id": "a",
+          "text": "The provider now owns the customer's data"
+        },
+        {
+          "id": "b",
+          "text": "The customer keeps responsibility for identity and data"
+        },
+        {
+          "id": "c",
+          "text": "Physical security of the host moves to the provider"
+        },
+        {
+          "id": "d",
+          "text": "All compliance duties pass to the provider"
+        },
+        {
+          "id": "e",
+          "text": "Encryption is no longer needed"
+        }
       ]
     },
-    "answer": { "correct": ["b", "c"] },
+    "answer": {
+      "correct": [
+        "b",
+        "c"
+      ]
+    },
     "explanation": "The provider takes over the building, the hardware and the hypervisor, while the customer still owns its identities, data and configuration. The customer never hands over data ownership or its compliance duties, and encryption still matters.",
     "acronyms": [],
     "searchTerm": "public cloud responsibility split",
@@ -534,20 +978,46 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 3,
     "stem": "Which THREE are technical considerations when comparing architecture models?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Availability" },
-        { "id": "b", "text": "Data sovereignty" },
-        { "id": "c", "text": "Ease of recovery" },
-        { "id": "d", "text": "Power requirements" },
-        { "id": "e", "text": "Cost" },
-        { "id": "f", "text": "Ownership" }
+        {
+          "id": "a",
+          "text": "Availability"
+        },
+        {
+          "id": "b",
+          "text": "Data sovereignty"
+        },
+        {
+          "id": "c",
+          "text": "Ease of recovery"
+        },
+        {
+          "id": "d",
+          "text": "Power requirements"
+        },
+        {
+          "id": "e",
+          "text": "Cost"
+        },
+        {
+          "id": "f",
+          "text": "Ownership"
+        }
       ]
     },
-    "answer": { "correct": ["a", "c", "d"] },
+    "answer": {
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
     "explanation": "Availability, ease of recovery and power requirements describe how the system is built and run. Data sovereignty, cost and ownership are business considerations that shape the choice but are not technical properties of the design.",
     "acronyms": [],
     "searchTerm": "technical versus business considerations",
@@ -558,19 +1028,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "stem": "Which TWO statements about an air-gapped network are true?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It has no network connection to other networks" },
-        { "id": "b", "text": "It cannot be attacked at all" },
-        { "id": "c", "text": "Removable media is a main way for malware to enter" },
-        { "id": "d", "text": "It needs no security patches" },
-        { "id": "e", "text": "It is always faster than a connected network" }
+        {
+          "id": "a",
+          "text": "It has no network connection to other networks"
+        },
+        {
+          "id": "b",
+          "text": "It cannot be attacked at all"
+        },
+        {
+          "id": "c",
+          "text": "Removable media is a main way for malware to enter"
+        },
+        {
+          "id": "d",
+          "text": "It needs no security patches"
+        },
+        {
+          "id": "e",
+          "text": "It is always faster than a connected network"
+        }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
     "explanation": "An air gap removes the network path, so files and updates arrive on removable media, which is also the main way malware gets in. The network can still be attacked through people and media, it still needs patches, and speed is unrelated to the gap.",
     "acronyms": [],
     "searchTerm": "air gap facts removable media",
@@ -581,50 +1073,105 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-data",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "pbqWeight": 3,
     "stem": "Use the cost table to compare the four deployment models, then answer each question.",
     "payload": {
       "caption": "Monthly platform cost and support load by model",
-      "columns": ["Model", "Monthly platform cost", "Support hours per month"],
+      "columns": [
+        "Model",
+        "Monthly platform cost",
+        "Support hours per month"
+      ],
       "rows": [
-        ["Public cloud", "4200", "36"],
-        ["Private cloud", "8000", "120"],
-        ["Hybrid", "7600", "84"],
-        ["Community", "3100", "40"]
+        [
+          "Public cloud",
+          "4200",
+          "36"
+        ],
+        [
+          "Private cloud",
+          "8000",
+          "120"
+        ],
+        [
+          "Hybrid",
+          "7600",
+          "84"
+        ],
+        [
+          "Community",
+          "3100",
+          "40"
+        ]
       ],
       "fields": [
         {
           "id": "lowest",
           "label": "Model with the lowest monthly platform cost",
           "options": [
-            { "id": "hybrid", "text": "Hybrid" },
-            { "id": "community", "text": "Community" },
-            { "id": "private", "text": "Private cloud" }
+            {
+              "id": "hybrid",
+              "text": "Hybrid"
+            },
+            {
+              "id": "community",
+              "text": "Community"
+            },
+            {
+              "id": "private",
+              "text": "Private cloud"
+            }
           ]
         },
         {
           "id": "per1000",
           "label": "Support hours per 1,000 of monthly cost for the private cloud",
           "options": [
-            { "id": "15", "text": "15" },
-            { "id": "12", "text": "12" },
-            { "id": "20", "text": "20" }
+            {
+              "id": "15",
+              "text": "15"
+            },
+            {
+              "id": "12",
+              "text": "12"
+            },
+            {
+              "id": "20",
+              "text": "20"
+            }
           ]
         },
         {
           "id": "combined",
           "label": "Combined monthly platform cost of the public and community clouds",
           "options": [
-            { "id": "6400", "text": "6,400" },
-            { "id": "11200", "text": "11,200" },
-            { "id": "7300", "text": "7,300" }
+            {
+              "id": "6400",
+              "text": "6,400"
+            },
+            {
+              "id": "11200",
+              "text": "11,200"
+            },
+            {
+              "id": "7300",
+              "text": "7,300"
+            }
           ]
         }
       ]
     },
-    "answer": { "values": { "lowest": "community", "per1000": "15", "combined": "7300" } },
+    "answer": {
+      "values": {
+        "lowest": "community",
+        "per1000": "15",
+        "combined": "7300"
+      }
+    },
     "explanation": "The community cloud costs 3,100, the least of the four. The private cloud spends 120 hours for 8,000, which is 120 divided by 8 = 15 hours per 1,000. The public cloud at 4,200 plus the community cloud at 3,100 gives 7,300.",
     "partExplanations": {
       "lowest": "3,100 is lower than 4,200, 7,600 and 8,000.",
@@ -640,7 +1187,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-diagram",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "pbqWeight": 3,
     "stem": "Label the three unlabelled boxes in this hybrid design. The OT network stays isolated.",
@@ -648,39 +1197,125 @@
       "width": 600,
       "height": 300,
       "nodes": [
-        { "id": "n1", "x": 20, "y": 20, "w": 160, "h": 60, "text": "Public cloud tenant" },
-        { "id": "n2", "x": 220, "y": 20, "w": 160, "h": 60 },
-        { "id": "n3", "x": 420, "y": 20, "w": 160, "h": 60, "text": "On-premises core" },
-        { "id": "n4", "x": 20, "y": 150, "w": 160, "h": 60, "text": "OT network" },
-        { "id": "n5", "x": 220, "y": 150, "w": 160, "h": 60 },
-        { "id": "n6", "x": 420, "y": 150, "w": 160, "h": 60 }
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 20,
+          "w": 160,
+          "h": 60,
+          "text": "Public cloud tenant"
+        },
+        {
+          "id": "n2",
+          "x": 220,
+          "y": 20,
+          "w": 160,
+          "h": 60
+        },
+        {
+          "id": "n3",
+          "x": 420,
+          "y": 20,
+          "w": 160,
+          "h": 60,
+          "text": "On-premises core"
+        },
+        {
+          "id": "n4",
+          "x": 20,
+          "y": 150,
+          "w": 160,
+          "h": 60,
+          "text": "OT network"
+        },
+        {
+          "id": "n5",
+          "x": 220,
+          "y": 150,
+          "w": 160,
+          "h": 60
+        },
+        {
+          "id": "n6",
+          "x": 420,
+          "y": 150,
+          "w": 160,
+          "h": 60
+        }
       ],
       "edges": [
-        { "from": "n1", "to": "n2" },
-        { "from": "n2", "to": "n3" },
-        { "from": "n5", "to": "n2" },
-        { "from": "n6", "to": "n3" }
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n5",
+          "to": "n2"
+        },
+        {
+          "from": "n6",
+          "to": "n3"
+        }
       ],
       "zones": [
-        { "id": "z1", "x": 230, "y": 30, "name": "Upper middle box" },
-        { "id": "z2", "x": 230, "y": 160, "name": "Lower middle box" },
-        { "id": "z3", "x": 430, "y": 160, "name": "Lower right box" }
+        {
+          "id": "z1",
+          "x": 230,
+          "y": 30,
+          "name": "Upper middle box"
+        },
+        {
+          "id": "z2",
+          "x": 230,
+          "y": 160,
+          "name": "Lower middle box"
+        },
+        {
+          "id": "z3",
+          "x": 430,
+          "y": 160,
+          "name": "Lower right box"
+        }
       ],
       "labels": [
-        { "id": "identity", "text": "Shared identity provider" },
-        { "id": "services", "text": "Microservices cluster" },
-        { "id": "vault", "text": "Immutable backup vault" },
-        { "id": "ot", "text": "Air-gapped OT network" }
+        {
+          "id": "identity",
+          "text": "Shared identity provider"
+        },
+        {
+          "id": "services",
+          "text": "Microservices cluster"
+        },
+        {
+          "id": "vault",
+          "text": "Immutable backup vault"
+        },
+        {
+          "id": "ot",
+          "text": "Air-gapped OT network"
+        }
       ]
     },
-    "answer": { "placements": { "z1": "identity", "z2": "services", "z3": "vault" } },
+    "answer": {
+      "placements": {
+        "z1": "identity",
+        "z2": "services",
+        "z3": "vault"
+      }
+    },
     "explanation": "The box between the cloud tenant and the on-premises core is the shared identity provider that both sides trust. The lower middle box feeds the identity provider and sits apart from the isolated OT network, so it is the microservices cluster. The lower right box connects to the on-premises core and holds copies, which fits an immutable backup vault.",
     "partExplanations": {
       "z1": "Both the cloud tenant and the core connect to this box, which is where shared sign-in belongs.",
       "z2": "This box talks to the identity provider and is not part of the isolated OT network.",
       "z3": "A box wired to the core and kept for copies is the backup vault."
     },
-    "acronyms": ["OT"],
+    "acronyms": [
+      "OT"
+    ],
     "searchTerm": "hybrid architecture diagram labels",
     "status": "approved"
   },
@@ -689,7 +1324,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-config",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "pbqWeight": 5,
     "stem": "A company is designing a hybrid platform with microservices and an isolated OT network. Choose the right control for each item.",
@@ -699,50 +1336,103 @@
           "id": "identity",
           "label": "Sign-in control for users who work in both clouds",
           "options": [
-            { "id": "central", "text": "One central identity provider" },
-            { "id": "local", "text": "A separate local account in each cloud" },
-            { "id": "shared", "text": "One shared administrator account" }
+            {
+              "id": "central",
+              "text": "One central identity provider"
+            },
+            {
+              "id": "local",
+              "text": "A separate local account in each cloud"
+            },
+            {
+              "id": "shared",
+              "text": "One shared administrator account"
+            }
           ]
         },
         {
           "id": "service",
           "label": "Control for calls between microservices",
           "options": [
-            { "id": "flat", "text": "A flat network with no checks" },
-            { "id": "mutual", "text": "Mutual authentication for each service" },
-            { "id": "onekey", "text": "One key shared by every service" }
+            {
+              "id": "flat",
+              "text": "A flat network with no checks"
+            },
+            {
+              "id": "mutual",
+              "text": "Mutual authentication for each service"
+            },
+            {
+              "id": "onekey",
+              "text": "One key shared by every service"
+            }
           ]
         },
         {
           "id": "secret",
           "label": "Where a serverless function keeps its database password",
           "options": [
-            { "id": "code", "text": "Hardcoded in the function" },
-            { "id": "env", "text": "A plain value in the deployment template" },
-            { "id": "store", "text": "A managed secret store" }
+            {
+              "id": "code",
+              "text": "Hardcoded in the function"
+            },
+            {
+              "id": "env",
+              "text": "A plain value in the deployment template"
+            },
+            {
+              "id": "store",
+              "text": "A managed secret store"
+            }
           ]
         },
         {
           "id": "residency",
           "label": "Control that keeps each data class in its approved country",
           "options": [
-            { "id": "global", "text": "One global storage bucket" },
-            { "id": "none", "text": "No location restriction" },
-            { "id": "pin", "text": "Region pinning per data class" }
+            {
+              "id": "global",
+              "text": "One global storage bucket"
+            },
+            {
+              "id": "none",
+              "text": "No location restriction"
+            },
+            {
+              "id": "pin",
+              "text": "Region pinning per data class"
+            }
           ]
         },
         {
           "id": "ot",
           "label": "Segmentation for the OT network",
           "options": [
-            { "id": "sharednet", "text": "A shared flat network with the office" },
-            { "id": "separate", "text": "A separate physical network with no route" },
-            { "id": "allowall", "text": "A firewall rule that allows all traffic" }
+            {
+              "id": "sharednet",
+              "text": "A shared flat network with the office"
+            },
+            {
+              "id": "separate",
+              "text": "A separate physical network with no route"
+            },
+            {
+              "id": "allowall",
+              "text": "A firewall rule that allows all traffic"
+            }
           ]
         }
       ]
     },
-    "answer": { "values": { "identity": "central", "service": "mutual", "secret": "store", "residency": "pin", "ot": "separate" } },
+    "answer": {
+      "values": {
+        "identity": "central",
+        "service": "mutual",
+        "secret": "store",
+        "residency": "pin",
+        "ot": "separate"
+      }
+    },
     "explanation": "One central identity provider keeps accounts and policy consistent across both clouds. Each service should prove its own identity to the next, rather than trusting a flat network or a shared key. A managed secret store keeps the password out of code and templates. Region pinning enforces where each data class may live. The OT network needs a separate physical path, because a shared network or an allow-all rule removes the boundary.",
     "partExplanations": {
       "identity": "One identity provider avoids duplicate accounts and drift between clouds.",
@@ -751,7 +1441,9 @@
       "residency": "Region pinning holds each data class inside its approved country.",
       "ot": "A separate physical network with no route keeps the OT side isolated."
     },
-    "acronyms": ["OT"],
+    "acronyms": [
+      "OT"
+    ],
     "searchTerm": "hybrid platform control choices",
     "status": "approved"
   },
@@ -760,7 +1452,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-hotspot",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "difficulty": 2,
     "pbqWeight": 3,
     "stem": "Select every workload that belongs in the air-gapped OT segment.",
@@ -768,30 +1462,122 @@
       "width": 480,
       "height": 220,
       "nodes": [
-        { "id": "n1", "x": 10, "y": 10, "w": 220, "h": 40, "text": "Historian server" },
-        { "id": "n2", "x": 250, "y": 10, "w": 220, "h": 40, "text": "Public web front end" },
-        { "id": "n3", "x": 10, "y": 90, "w": 220, "h": 40, "text": "Engineering workstation" },
-        { "id": "n4", "x": 250, "y": 90, "w": 220, "h": 40, "text": "Build runner" },
-        { "id": "n5", "x": 10, "y": 170, "w": 220, "h": 40, "text": "Safety controller" },
-        { "id": "n6", "x": 250, "y": 170, "w": 220, "h": 40, "text": "Office print server" }
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Historian server"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Public web front end"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "text": "Engineering workstation"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "text": "Build runner"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "text": "Safety controller"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "text": "Office print server"
+        }
       ],
       "spots": [
-        { "id": "historian", "x": 10, "y": 10, "w": 220, "h": 40, "name": "Historian server" },
-        { "id": "web", "x": 250, "y": 10, "w": 220, "h": 40, "name": "Public web front end" },
-        { "id": "workstation", "x": 10, "y": 90, "w": 220, "h": 40, "name": "Engineering workstation" },
-        { "id": "build", "x": 250, "y": 90, "w": 220, "h": 40, "name": "Build runner" },
-        { "id": "controller", "x": 10, "y": 170, "w": 220, "h": 40, "name": "Safety controller" },
-        { "id": "printer", "x": 250, "y": 170, "w": 220, "h": 40, "name": "Office print server" }
+        {
+          "id": "historian",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Historian server"
+        },
+        {
+          "id": "web",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Public web front end"
+        },
+        {
+          "id": "workstation",
+          "x": 10,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "name": "Engineering workstation"
+        },
+        {
+          "id": "build",
+          "x": 250,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "name": "Build runner"
+        },
+        {
+          "id": "controller",
+          "x": 10,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "name": "Safety controller"
+        },
+        {
+          "id": "printer",
+          "x": 250,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "name": "Office print server"
+        }
       ]
     },
-    "answer": { "selected": ["historian", "workstation", "controller"] },
+    "answer": {
+      "selected": [
+        "historian",
+        "workstation",
+        "controller"
+      ]
+    },
     "explanation": "The historian, the engineering workstation and the safety controller all take part in running the plant, so they belong on the isolated OT segment. The public web front end, the build runner and the office print server serve the business side and would give an attacker a path into the plant if they shared that segment.",
     "partExplanations": {
       "historian": "It records plant data and must stay with the equipment it serves.",
       "workstation": "It is used to configure and monitor the plant equipment.",
       "controller": "It runs the physical process, so it belongs on the isolated segment."
     },
-    "acronyms": ["OT"],
+    "acronyms": [
+      "OT"
+    ],
     "searchTerm": "OT segment workload selection",
     "status": "approved"
   }

@@ -7,6 +7,12 @@ Each exam's acronym list lives in its metadata (`src/banks/<exam>/meta.ts`, fiel
 
 A term may appear only once per exam; the schema rejects repeats.
 
+## Common terms in every list (owner rule, 2026-12-11)
+
+A term the bank uses, or spells out in full, must be in that exam's list with its expansion. Do not leave a common acronym out because the text only writes the words, and do not leave it out because the text only writes the letters.
+
+Each exam also carries the everyday acronyms for its own field as `community` entries, even before an item uses them: for example AES, DES, SHA, RSA, HMAC, TCP, UDP, HTTPS, URL, API, RBAC and ACL on the security exams, and RAID, NAS, SAN, SMB and iSCSI on the database exams. A sweep over every bank's items and lessons (`content-drafts/acronyms/sweep.cjs`, git-ignored) reports any spelled-out or used term that the list does not carry; it reports none as of 2026-12-11.
+
 ## Alternate meanings
 
 An entry may also carry `alternates`: other expansions of the same letters that mean the same idea in that exam (owner rule, 2026-11-01). Example: MTTR is listed as "Mean Time to Recovery", with "Mean Time to Repair" and "Mean Time to Restore" as alternates.

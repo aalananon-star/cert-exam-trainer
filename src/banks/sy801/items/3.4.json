@@ -4,18 +4,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 1,
     "stem": "A company pays for a recovery site that is fully equipped, holds a current copy of the data, and can take over within an hour. What kind of site is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A warm site" },
-        { "id": "b", "text": "A hot site" },
-        { "id": "c", "text": "A cold site" },
-        { "id": "d", "text": "A backup vault" }
+        {
+          "id": "a",
+          "text": "A warm site"
+        },
+        {
+          "id": "b",
+          "text": "A hot site"
+        },
+        {
+          "id": "c",
+          "text": "A cold site"
+        },
+        {
+          "id": "d",
+          "text": "A backup vault"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A hot site is ready to run at once: hardware, software and current data are in place. A warm site has equipment but needs a data restore, a cold site has only space and services, and a backup vault stores copies rather than running the workload.",
     "acronyms": [],
     "searchTerm": "hot site current data",
@@ -26,18 +44,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 1,
     "stem": "A recovery site holds only floor space, power and network connections. Staff must bring servers, install software and restore the data. What kind of site is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A hot site" },
-        { "id": "b", "text": "A warm site" },
-        { "id": "c", "text": "A vendor-hosted site" },
-        { "id": "d", "text": "A cold site" }
+        {
+          "id": "a",
+          "text": "A hot site"
+        },
+        {
+          "id": "b",
+          "text": "A warm site"
+        },
+        {
+          "id": "c",
+          "text": "A vendor-hosted site"
+        },
+        {
+          "id": "d",
+          "text": "A cold site"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "A cold site supplies the shell and the utilities, and everything else arrives with the recovery team. A hot site already runs, a warm site has hardware waiting, and a vendor-hosted site is a description of who owns it, not of how ready it is.",
     "acronyms": [],
     "searchTerm": "cold site empty floor space",
@@ -48,18 +84,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "A recovery site has servers and networking installed, but no current data. Staff must restore backups before it can run the workload. What kind of site is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A warm site" },
-        { "id": "b", "text": "A hot site" },
-        { "id": "c", "text": "A cold site" },
-        { "id": "d", "text": "A mirrored site" }
+        {
+          "id": "a",
+          "text": "A warm site"
+        },
+        {
+          "id": "b",
+          "text": "A hot site"
+        },
+        {
+          "id": "c",
+          "text": "A cold site"
+        },
+        {
+          "id": "d",
+          "text": "A mirrored site"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A warm site sits between the other two: the equipment is ready but the data is not, so a restore comes first. A hot site keeps current data, a cold site has no equipment, and mirroring describes identical copies of storage rather than a site.",
     "acronyms": [],
     "searchTerm": "warm site needs restore",
@@ -70,18 +124,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "A web tier runs on four servers, and one device spreads each new request across them so no server takes the whole load. Which technique is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Clustering" },
-        { "id": "b", "text": "Autoscaling" },
-        { "id": "c", "text": "Load balancing" },
-        { "id": "d", "text": "Failover" }
+        {
+          "id": "a",
+          "text": "Clustering"
+        },
+        {
+          "id": "b",
+          "text": "Autoscaling"
+        },
+        {
+          "id": "c",
+          "text": "Load balancing"
+        },
+        {
+          "id": "d",
+          "text": "Failover"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Load balancing shares incoming requests across several servers that are already running. Clustering is software that shares one service across nodes, autoscaling changes the number of servers, and failover moves work to a standby after a failure.",
     "acronyms": [],
     "searchTerm": "load balancing spread requests",
@@ -92,18 +164,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "An online store adds two application servers when its queue passes a set length and removes them when traffic falls. What is this behaviour called?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Load balancing" },
-        { "id": "b", "text": "Autoscaling" },
-        { "id": "c", "text": "Clustering" },
-        { "id": "d", "text": "Capacity planning" }
+        {
+          "id": "a",
+          "text": "Load balancing"
+        },
+        {
+          "id": "b",
+          "text": "Autoscaling"
+        },
+        {
+          "id": "c",
+          "text": "Clustering"
+        },
+        {
+          "id": "d",
+          "text": "Capacity planning"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Autoscaling adds and removes capacity from rules and current demand. Load balancing only shares traffic across the servers that exist, clustering keeps a service running across nodes, and capacity planning is the longer forecast that decides what is bought.",
     "acronyms": [],
     "searchTerm": "autoscaling queue threshold",
@@ -114,20 +204,40 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "The mains power fails for 40 seconds. A battery unit keeps the servers running until the generator starts. What is this unit called?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A surge protector" },
-        { "id": "b", "text": "A redundant power supply" },
-        { "id": "c", "text": "A power distribution unit" },
-        { "id": "d", "text": "An uninterruptible power supply" }
+        {
+          "id": "a",
+          "text": "A surge protector"
+        },
+        {
+          "id": "b",
+          "text": "A redundant power supply"
+        },
+        {
+          "id": "c",
+          "text": "A power distribution unit"
+        },
+        {
+          "id": "d",
+          "text": "An uninterruptible power supply"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "An uninterruptible power supply carries the load on batteries until another source takes over. A surge protector only clips voltage spikes, a redundant power supply needs a working source to switch to, and a distribution unit spreads power to many outlets without storing any.",
-    "acronyms": ["UPS"],
+    "acronyms": [
+      "UPS"
+    ],
     "searchTerm": "uninterruptible power supply bridge outage",
     "status": "approved"
   },
@@ -136,18 +246,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "A recovery site sits in a river valley that has flooded twice in ten years. Which part of site planning does this concern?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Environmental risk" },
-        { "id": "b", "text": "Data classification" },
-        { "id": "c", "text": "Platform diversity" },
-        { "id": "d", "text": "Backup retention" }
+        {
+          "id": "a",
+          "text": "Environmental risk"
+        },
+        {
+          "id": "b",
+          "text": "Data classification"
+        },
+        {
+          "id": "c",
+          "text": "Platform diversity"
+        },
+        {
+          "id": "d",
+          "text": "Backup retention"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Environmental risk weighs floods, fire, heat and similar hazards when a site is chosen. Data classification labels the data, platform diversity spreads the technology stack, and retention sets how long copies are kept.",
     "acronyms": [],
     "searchTerm": "site environmental risk flood",
@@ -158,18 +286,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "A server has two power cords, each on a different power source, so one supply failure does not stop it. What is this arrangement called?",
     "payload": {
       "options": [
-        { "id": "a", "text": "An uninterruptible power supply" },
-        { "id": "b", "text": "A surge protector" },
-        { "id": "c", "text": "A redundant power supply" },
-        { "id": "d", "text": "An autoscaling rule" }
+        {
+          "id": "a",
+          "text": "An uninterruptible power supply"
+        },
+        {
+          "id": "b",
+          "text": "A surge protector"
+        },
+        {
+          "id": "c",
+          "text": "A redundant power supply"
+        },
+        {
+          "id": "d",
+          "text": "An autoscaling rule"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A redundant power supply gives the server a second path to power, so one source can fail. An uninterruptible supply stores energy, a surge protector clips spikes, and an autoscaling rule changes capacity rather than power.",
     "acronyms": [],
     "searchTerm": "redundant power supply two cords",
@@ -180,18 +326,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 1,
     "stem": "A voltage spike travels along the power line and would damage the equipment behind it. Which device clips the spike?",
     "payload": {
       "options": [
-        { "id": "a", "text": "An uninterruptible power supply" },
-        { "id": "b", "text": "A surge protector" },
-        { "id": "c", "text": "A power generator" },
-        { "id": "d", "text": "A redundant power supply" }
+        {
+          "id": "a",
+          "text": "An uninterruptible power supply"
+        },
+        {
+          "id": "b",
+          "text": "A surge protector"
+        },
+        {
+          "id": "c",
+          "text": "A power generator"
+        },
+        {
+          "id": "d",
+          "text": "A redundant power supply"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A surge protector diverts or clips excess voltage before it reaches the equipment. A battery supply carries power through an outage, a generator makes power during an outage, and a redundant supply gives a second feed after a failure.",
     "acronyms": [],
     "searchTerm": "surge protector voltage spike",
@@ -202,18 +366,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "Two disks hold identical copies of the data, and the server keeps running after one disk fails. Which storage practice is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Backup rotation" },
-        { "id": "b", "text": "Archiving" },
-        { "id": "c", "text": "Snapshotting" },
-        { "id": "d", "text": "Disk mirroring" }
+        {
+          "id": "a",
+          "text": "Backup rotation"
+        },
+        {
+          "id": "b",
+          "text": "Archiving"
+        },
+        {
+          "id": "c",
+          "text": "Snapshotting"
+        },
+        {
+          "id": "d",
+          "text": "Disk mirroring"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Mirroring writes every change to two disks, so the remaining disk serves the data after a failure. Backup rotation and archiving make separate copies for recovery over time, and a snapshot records a point in time on the same storage.",
     "acronyms": [],
     "searchTerm": "disk mirroring identical copies",
@@ -224,18 +406,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "A ransomware attack encrypts the files on a file server, but the backup copies cannot be changed or deleted before their set date. Which backup property saved the data?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Immutability" },
-        { "id": "b", "text": "Scope" },
-        { "id": "c", "text": "Restoration testing" },
-        { "id": "d", "text": "Retention" }
+        {
+          "id": "a",
+          "text": "Immutability"
+        },
+        {
+          "id": "b",
+          "text": "Scope"
+        },
+        {
+          "id": "c",
+          "text": "Restoration testing"
+        },
+        {
+          "id": "d",
+          "text": "Retention"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Immutability makes a copy read-only for its set period, so an attacker cannot overwrite it. Scope decides what is copied, restoration testing proves a copy can be read back, and retention only sets how long a copy is kept.",
     "acronyms": [],
     "searchTerm": "immutable backup ransomware",
@@ -246,18 +446,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "A policy says daily backups are kept for 30 days, weekly backups for a year and monthly backups for seven years. What does this policy set?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Backup scope" },
-        { "id": "b", "text": "The backup window" },
-        { "id": "c", "text": "Retention" },
-        { "id": "d", "text": "Restoration testing" }
+        {
+          "id": "a",
+          "text": "Backup scope"
+        },
+        {
+          "id": "b",
+          "text": "The backup window"
+        },
+        {
+          "id": "c",
+          "text": "Retention"
+        },
+        {
+          "id": "d",
+          "text": "Restoration testing"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Retention says how long each copy is kept before it is replaced or removed. Scope says what is copied, the window says when the copy runs, and restoration testing checks that a copy can be restored.",
     "acronyms": [],
     "searchTerm": "backup retention schedule",
@@ -268,18 +486,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "Every month the team restores three files at random from last night's backup and compares them with the originals. What are they checking?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The backup scope" },
-        { "id": "b", "text": "That the backup restores correctly" },
-        { "id": "c", "text": "The retention schedule" },
-        { "id": "d", "text": "That the recovery site is hot" }
+        {
+          "id": "a",
+          "text": "The backup scope"
+        },
+        {
+          "id": "b",
+          "text": "That the backup restores correctly"
+        },
+        {
+          "id": "c",
+          "text": "The retention schedule"
+        },
+        {
+          "id": "d",
+          "text": "That the recovery site is hot"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A restore test proves the copies can actually be read back and that the data matches. Scope, retention and site warmth are separate choices, and a job that reports success still needs this check.",
     "acronyms": [],
     "searchTerm": "restore test random files",
@@ -290,18 +526,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "During a planned test, traffic moves from the primary data center to the standby one and then back, with no data loss. What kind of test is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A simulation" },
-        { "id": "b", "text": "Parallel processing" },
-        { "id": "c", "text": "A restoration test" },
-        { "id": "d", "text": "A failover test" }
+        {
+          "id": "a",
+          "text": "A simulation"
+        },
+        {
+          "id": "b",
+          "text": "Parallel processing"
+        },
+        {
+          "id": "c",
+          "text": "A restoration test"
+        },
+        {
+          "id": "d",
+          "text": "A failover test"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "A failover test moves live work to the standby site and proves it can run there. A simulation is a discussion exercise, parallel processing runs both sites at once, and a restoration test only reads backup copies back.",
     "acronyms": [],
     "searchTerm": "failover test standby traffic",
@@ -312,18 +566,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 3,
     "stem": "Managers talk through a ransomware scenario and decide who calls whom next, without touching a single system. What kind of exercise is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A simulation" },
-        { "id": "b", "text": "A failover test" },
-        { "id": "c", "text": "A restoration test" },
-        { "id": "d", "text": "Parallel processing" }
+        {
+          "id": "a",
+          "text": "A simulation"
+        },
+        {
+          "id": "b",
+          "text": "A failover test"
+        },
+        {
+          "id": "c",
+          "text": "A restoration test"
+        },
+        {
+          "id": "d",
+          "text": "Parallel processing"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A simulation, often called a tabletop exercise, walks the team through decisions and contacts with no live system. A failover test moves real traffic, a restoration test reads backups, and parallel processing runs both sites together.",
     "acronyms": [],
     "searchTerm": "simulation tabletop exercise",
@@ -334,18 +606,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 3,
     "stem": "For one week the standby site runs the same live workload as the primary site, so the two can be compared. What kind of test is this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A failover test" },
-        { "id": "b", "text": "A simulation" },
-        { "id": "c", "text": "Parallel processing" },
-        { "id": "d", "text": "A restoration test" }
+        {
+          "id": "a",
+          "text": "A failover test"
+        },
+        {
+          "id": "b",
+          "text": "A simulation"
+        },
+        {
+          "id": "c",
+          "text": "Parallel processing"
+        },
+        {
+          "id": "d",
+          "text": "A restoration test"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Parallel processing runs the standby alongside production, which shows whether it can carry the load without moving users. A failover test switches users over, a simulation involves no systems, and a restoration test only checks backups.",
     "acronyms": [],
     "searchTerm": "parallel processing standby workload",
@@ -356,20 +646,43 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 1,
     "stem": "A service agreement says the order system must be running again within four hours of an outage. Which metric is the four hours?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The recovery point objective" },
-        { "id": "b", "text": "The recovery time objective" },
-        { "id": "c", "text": "The mean time between failures" },
-        { "id": "d", "text": "The mean time to repair" }
+        {
+          "id": "a",
+          "text": "The recovery point objective"
+        },
+        {
+          "id": "b",
+          "text": "The recovery time objective"
+        },
+        {
+          "id": "c",
+          "text": "The mean time between failures"
+        },
+        {
+          "id": "d",
+          "text": "The mean time to repair"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "The recovery time objective sets the allowed downtime before service returns. The recovery point objective sets the allowed data loss, and the two mean-time figures describe measured averages rather than a target.",
-    "acronyms": ["RTO", "RPO", "MTBF", "MTTR"],
+    "acronyms": [
+      "RTO",
+      "RPO",
+      "MTBF",
+      "MTTR"
+    ],
     "searchTerm": "recovery time objective allowed downtime",
     "status": "approved"
   },
@@ -378,20 +691,43 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 1,
     "stem": "The business accepts losing at most 15 minutes of transactions if the database fails. Which metric is the 15 minutes?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The recovery time objective" },
-        { "id": "b", "text": "The mean time to repair" },
-        { "id": "c", "text": "The mean time between failures" },
-        { "id": "d", "text": "The recovery point objective" }
+        {
+          "id": "a",
+          "text": "The recovery time objective"
+        },
+        {
+          "id": "b",
+          "text": "The mean time to repair"
+        },
+        {
+          "id": "c",
+          "text": "The mean time between failures"
+        },
+        {
+          "id": "d",
+          "text": "The recovery point objective"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "The recovery point objective sets how much data the business can afford to lose, which is the 15 minutes of transactions. The recovery time objective is about time to restore service, and the mean-time figures are measured averages.",
-    "acronyms": ["RPO", "RTO", "MTTR", "MTBF"],
+    "acronyms": [
+      "RPO",
+      "RTO",
+      "MTTR",
+      "MTBF"
+    ],
     "searchTerm": "recovery point objective allowed data loss",
     "status": "approved"
   },
@@ -400,20 +736,43 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "A vendor report gives the average time from a server failure to the server working again. Which metric is that?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The mean time to repair" },
-        { "id": "b", "text": "The mean time between failures" },
-        { "id": "c", "text": "The recovery time objective" },
-        { "id": "d", "text": "The recovery point objective" }
+        {
+          "id": "a",
+          "text": "The mean time to repair"
+        },
+        {
+          "id": "b",
+          "text": "The mean time between failures"
+        },
+        {
+          "id": "c",
+          "text": "The recovery time objective"
+        },
+        {
+          "id": "d",
+          "text": "The recovery point objective"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "The mean time to repair measures how long recovery takes on average. The mean time between failures measures how long a component lasts, and the recovery objectives are targets set by the business.",
-    "acronyms": ["MTTR", "MTBF", "RTO", "RPO"],
+    "acronyms": [
+      "MTTR",
+      "MTBF",
+      "RTO",
+      "RPO"
+    ],
     "searchTerm": "mean time to repair average",
     "status": "approved"
   },
@@ -422,20 +781,43 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "Logs show a disk array fails, on average, once every 40,000 hours of use. Which metric is that?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The mean time to repair" },
-        { "id": "b", "text": "The recovery time objective" },
-        { "id": "c", "text": "The mean time between failures" },
-        { "id": "d", "text": "The recovery point objective" }
+        {
+          "id": "a",
+          "text": "The mean time to repair"
+        },
+        {
+          "id": "b",
+          "text": "The recovery time objective"
+        },
+        {
+          "id": "c",
+          "text": "The mean time between failures"
+        },
+        {
+          "id": "d",
+          "text": "The recovery point objective"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "The mean time between failures measures how long a component runs before it breaks. The mean time to repair measures fixing time, and the recovery objectives are business targets rather than observed averages.",
-    "acronyms": ["MTBF", "MTTR", "RTO", "RPO"],
+    "acronyms": [
+      "MTBF",
+      "MTTR",
+      "RTO",
+      "RPO"
+    ],
     "searchTerm": "mean time between failures average",
     "status": "approved"
   },
@@ -444,18 +826,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "A team forecasts next year's storage and compute needs from growth trends so capacity is bought before it runs out. What is this work called?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Autoscaling" },
-        { "id": "b", "text": "Capacity planning" },
-        { "id": "c", "text": "Load balancing" },
-        { "id": "d", "text": "Clustering" }
+        {
+          "id": "a",
+          "text": "Autoscaling"
+        },
+        {
+          "id": "b",
+          "text": "Capacity planning"
+        },
+        {
+          "id": "c",
+          "text": "Load balancing"
+        },
+        {
+          "id": "d",
+          "text": "Clustering"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Capacity planning looks ahead at demand and buys or reserves resources in time. Autoscaling reacts to demand at run time, load balancing shares requests, and clustering keeps a service running across nodes.",
     "acronyms": [],
     "searchTerm": "capacity planning growth forecast",
@@ -466,18 +866,36 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 3,
     "stem": "A design uses two hypervisor makers and two hardware makers so that one flaw cannot take down every host. Which principle does this follow?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Least privilege" },
-        { "id": "b", "text": "Data sovereignty" },
-        { "id": "c", "text": "Defense in depth" },
-        { "id": "d", "text": "Platform diversity" }
+        {
+          "id": "a",
+          "text": "Least privilege"
+        },
+        {
+          "id": "b",
+          "text": "Data sovereignty"
+        },
+        {
+          "id": "c",
+          "text": "Defense in depth"
+        },
+        {
+          "id": "d",
+          "text": "Platform diversity"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Platform diversity mixes vendors and technologies so a single flaw or supply problem cannot remove every option at once. Least privilege limits rights, data sovereignty decides where data may live, and defense in depth layers controls on the same platform.",
     "acronyms": [],
     "searchTerm": "platform diversity two vendors",
@@ -488,19 +906,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 3,
     "stem": "Which TWO are valid reasons to test a restore, rather than only check that a backup job finished?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A job can finish while the copied files are unreadable" },
-        { "id": "b", "text": "The restore time shows whether the target can be met" },
-        { "id": "c", "text": "A finished job proves the copies are encrypted" },
-        { "id": "d", "text": "The job log replaces the need for a retention rule" },
-        { "id": "e", "text": "A restore removes the need for a standby site" }
+        {
+          "id": "a",
+          "text": "A job can finish while the copied files are unreadable"
+        },
+        {
+          "id": "b",
+          "text": "The restore time shows whether the target can be met"
+        },
+        {
+          "id": "c",
+          "text": "A finished job proves the copies are encrypted"
+        },
+        {
+          "id": "d",
+          "text": "The job log replaces the need for a retention rule"
+        },
+        {
+          "id": "e",
+          "text": "A restore removes the need for a standby site"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "A job status says the copy was written, not that it can be read back, and a restore measures the real time to recovery. Encryption and retention are separate settings, and a standby site still covers a lost data center.",
     "acronyms": [],
     "searchTerm": "restore test reasons backup job",
@@ -511,19 +951,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "Which TWO raise resilience without changing the application code?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Placing a load balancer across two servers" },
-        { "id": "b", "text": "Running the service in a second region" },
-        { "id": "c", "text": "Rewriting the payment module for speed" },
-        { "id": "d", "text": "Lengthening the administrator password" },
-        { "id": "e", "text": "Deleting old log files every night" }
+        {
+          "id": "a",
+          "text": "Placing a load balancer across two servers"
+        },
+        {
+          "id": "b",
+          "text": "Running the service in a second region"
+        },
+        {
+          "id": "c",
+          "text": "Rewriting the payment module for speed"
+        },
+        {
+          "id": "d",
+          "text": "Lengthening the administrator password"
+        },
+        {
+          "id": "e",
+          "text": "Deleting old log files every night"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "A load balancer and a second region both keep the service reachable when one server or site fails, and neither needs a code change. A rewrite is work on the code, a longer password changes access control, and deleting logs has no effect on uptime.",
     "acronyms": [],
     "searchTerm": "resilience without code change",
@@ -534,21 +996,47 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "stem": "Which THREE belong in a disaster recovery plan?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The order in which services come back" },
-        { "id": "b", "text": "The recovery time and recovery point targets" },
-        { "id": "c", "text": "The current marketing budget" },
-        { "id": "d", "text": "Who declares a disaster and who is called" },
-        { "id": "e", "text": "A list of staff birthdays" }
+        {
+          "id": "a",
+          "text": "The order in which services come back"
+        },
+        {
+          "id": "b",
+          "text": "The recovery time and recovery point targets"
+        },
+        {
+          "id": "c",
+          "text": "The current marketing budget"
+        },
+        {
+          "id": "d",
+          "text": "Who declares a disaster and who is called"
+        },
+        {
+          "id": "e",
+          "text": "A list of staff birthdays"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b", "d"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
     "explanation": "A recovery plan sets the restore order, the time and data targets, and the people who declare and respond. A marketing budget and staff birthdays do not help anyone recover a system.",
-    "acronyms": ["RTO", "RPO"],
+    "acronyms": [
+      "RTO",
+      "RPO"
+    ],
     "searchTerm": "disaster recovery plan contents",
     "status": "approved"
   },
@@ -557,19 +1045,41 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 3,
     "stem": "A service must keep running if one cloud provider has a regional outage. Which TWO measures support that goal?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Run the service with a second provider" },
-        { "id": "b", "text": "Test moving to the second provider each quarter" },
-        { "id": "c", "text": "Keep every server in one zone for low latency" },
-        { "id": "d", "text": "Keep one provider but a single region" },
-        { "id": "e", "text": "Take a monthly backup and stop there" }
+        {
+          "id": "a",
+          "text": "Run the service with a second provider"
+        },
+        {
+          "id": "b",
+          "text": "Test moving to the second provider each quarter"
+        },
+        {
+          "id": "c",
+          "text": "Keep every server in one zone for low latency"
+        },
+        {
+          "id": "d",
+          "text": "Keep one provider but a single region"
+        },
+        {
+          "id": "e",
+          "text": "Take a monthly backup and stop there"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "A second provider removes the shared failure, and a regular test proves the switch works. One zone, one region and a backup alone all leave the service dependent on the provider that fails.",
     "acronyms": [],
     "searchTerm": "second cloud provider regional outage",
@@ -580,27 +1090,67 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-match",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "pbqWeight": 5,
     "stem": "Match each requirement to the recovery metric it sets.",
     "payload": {
       "prompts": [
-        { "id": "p1", "text": "A payment service must be running again within two hours of an outage" },
-        { "id": "p2", "text": "No more than 15 minutes of transactions may be lost" },
-        { "id": "p3", "text": "The team tracks the average time to repair a failed server" },
-        { "id": "p4", "text": "The team tracks the average time between disk failures" },
-        { "id": "p5", "text": "A contract promises 99.9 percent uptime, with credits when it is missed" }
+        {
+          "id": "p1",
+          "text": "A payment service must be running again within two hours of an outage"
+        },
+        {
+          "id": "p2",
+          "text": "No more than 15 minutes of transactions may be lost"
+        },
+        {
+          "id": "p3",
+          "text": "The team tracks the average time to repair a failed server"
+        },
+        {
+          "id": "p4",
+          "text": "The team tracks the average time between disk failures"
+        },
+        {
+          "id": "p5",
+          "text": "A contract promises 99.9 percent uptime, with credits when it is missed"
+        }
       ],
       "choices": [
-        { "id": "c1", "text": "Recovery time objective" },
-        { "id": "c2", "text": "Recovery point objective" },
-        { "id": "c3", "text": "Mean time to repair" },
-        { "id": "c4", "text": "Mean time between failures" },
-        { "id": "c5", "text": "Service-level agreement" }
+        {
+          "id": "c1",
+          "text": "Recovery time objective"
+        },
+        {
+          "id": "c2",
+          "text": "Recovery point objective"
+        },
+        {
+          "id": "c3",
+          "text": "Mean time to repair"
+        },
+        {
+          "id": "c4",
+          "text": "Mean time between failures"
+        },
+        {
+          "id": "c5",
+          "text": "Service-level agreement"
+        }
       ]
     },
-    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5" } },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5"
+      }
+    },
     "explanation": "The two-hour target is time to restore, and the 15 minutes is the data the business can lose. The two averages are measured figures, not targets, and a contract promise with credits is a service-level agreement.",
     "partExplanations": {
       "p1": "Time to restore service is the recovery time objective.",
@@ -609,7 +1159,13 @@
       "p4": "Average life before failure is the mean time between failures.",
       "p5": "A promise with credits for a miss is a service-level agreement."
     },
-    "acronyms": ["RTO", "RPO", "MTTR", "MTBF", "SLA"],
+    "acronyms": [
+      "RTO",
+      "RPO",
+      "MTTR",
+      "MTBF",
+      "SLA"
+    ],
     "searchTerm": "match requirements to recovery metrics",
     "status": "approved"
   },
@@ -618,27 +1174,63 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-buckets",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Sort each resilience task into the phase of the work it belongs to.",
     "payload": {
       "buckets": [
-        { "id": "design", "text": "Design" },
-        { "id": "test", "text": "Test" },
-        { "id": "operate", "text": "Operate" }
+        {
+          "id": "design",
+          "text": "Design"
+        },
+        {
+          "id": "test",
+          "text": "Test"
+        },
+        {
+          "id": "operate",
+          "text": "Operate"
+        }
       ],
       "items": [
-        { "id": "i1", "text": "Choose a second provider in a different region" },
-        { "id": "i2", "text": "Run the standby site with live traffic for a day" },
-        { "id": "i3", "text": "Hold an immutable backup copy for 90 days" },
-        { "id": "i4", "text": "Set autoscaling limits for the peak season" },
-        { "id": "i5", "text": "Fail the database over during a maintenance window" },
-        { "id": "i6", "text": "Review the restore times every quarter" }
+        {
+          "id": "i1",
+          "text": "Choose a second provider in a different region"
+        },
+        {
+          "id": "i2",
+          "text": "Run the standby site with live traffic for a day"
+        },
+        {
+          "id": "i3",
+          "text": "Hold an immutable backup copy for 90 days"
+        },
+        {
+          "id": "i4",
+          "text": "Set autoscaling limits for the peak season"
+        },
+        {
+          "id": "i5",
+          "text": "Fail the database over during a maintenance window"
+        },
+        {
+          "id": "i6",
+          "text": "Review the restore times every quarter"
+        }
       ]
     },
     "answer": {
-      "placements": { "i1": "design", "i2": "test", "i3": "operate", "i4": "design", "i5": "test", "i6": "operate" }
+      "placements": {
+        "i1": "design",
+        "i2": "test",
+        "i3": "operate",
+        "i4": "design",
+        "i5": "test",
+        "i6": "operate"
+      }
     },
     "explanation": "Choosing a provider and setting limits are planning decisions made before an outage. Running the standby site and failing the database over are exercises that prove the plan, and keeping immutable copies and reviewing restore times are routine operations.",
     "partExplanations": {
@@ -658,21 +1250,50 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-order",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Put the steps of a disaster recovery test in the order they run.",
     "payload": {
       "steps": [
-        { "id": "s2", "text": "Tell the stakeholders and freeze changes that would conflict" },
-        { "id": "s5", "text": "Return traffic and data to the primary site" },
-        { "id": "s1", "text": "Agree the scope, the test window and the success criteria" },
-        { "id": "s4", "text": "Check the restored services and data against the targets" },
-        { "id": "s6", "text": "Record the timings and update the recovery plan" },
-        { "id": "s3", "text": "Switch traffic and data to the standby site" }
+        {
+          "id": "s2",
+          "text": "Tell the stakeholders and freeze changes that would conflict"
+        },
+        {
+          "id": "s5",
+          "text": "Return traffic and data to the primary site"
+        },
+        {
+          "id": "s1",
+          "text": "Agree the scope, the test window and the success criteria"
+        },
+        {
+          "id": "s4",
+          "text": "Check the restored services and data against the targets"
+        },
+        {
+          "id": "s6",
+          "text": "Record the timings and update the recovery plan"
+        },
+        {
+          "id": "s3",
+          "text": "Switch traffic and data to the standby site"
+        }
       ]
     },
-    "answer": { "order": ["s1", "s2", "s3", "s4", "s5", "s6"] },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
     "explanation": "A test starts with agreed scope and success criteria, and the people involved and the change freeze are set before anything moves. Traffic then moves to the standby, the results are checked against the targets, the primary is restored, and the timings feed back into the plan.",
     "partExplanations": {
       "0": "Scope and success criteria come first, so everyone agrees what a pass means.",
@@ -691,7 +1312,9 @@
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-terminal",
-    "objectiveIds": ["3.4"],
+    "objectiveIds": [
+      "3.4"
+    ],
     "difficulty": 2,
     "pbqWeight": 3,
     "stem": "The nightly backup of a file server reported a problem. Review the job log, then complete each step.",
@@ -705,16 +1328,34 @@
         "02:14:24 INFO  job finished with warnings"
       ],
       "steps": [
-        { "id": "find", "label": "Type the command that prints every line of nightly-backup.log that contains the word ERROR" },
-        { "id": "count", "label": "Type the command that prints how many lines of nightly-backup.log contain the word WARN" },
+        {
+          "id": "find",
+          "label": "Type the command that prints every line of nightly-backup.log that contains the word ERROR"
+        },
+        {
+          "id": "count",
+          "label": "Type the command that prints how many lines of nightly-backup.log contain the word WARN"
+        },
         {
           "id": "fix",
           "label": "The verify step reported a checksum mismatch on two files. Choose the best next action.",
           "options": [
-            { "id": "older", "text": "Restore the two files from an older immutable copy, then verify again" },
-            { "id": "delete", "text": "Delete the vault and start a new backup chain" },
-            { "id": "off", "text": "Turn off checksum verification so the job reports success" },
-            { "id": "primary", "text": "Restore the file server from the failed backup" }
+            {
+              "id": "older",
+              "text": "Restore the two files from an older immutable copy, then verify again"
+            },
+            {
+              "id": "delete",
+              "text": "Delete the vault and start a new backup chain"
+            },
+            {
+              "id": "off",
+              "text": "Turn off checksum verification so the job reports success"
+            },
+            {
+              "id": "primary",
+              "text": "Restore the file server from the failed backup"
+            }
           ]
         }
       ]
@@ -738,7 +1379,9 @@
           "cat nightly-backup.log | grep -c WARN",
           "grep WARN nightly-backup.log | wc -l"
         ],
-        "fix": ["older"]
+        "fix": [
+          "older"
+        ]
       }
     },
     "explanation": "grep prints only the lines that match, and its count option prints how many matched. A checksum mismatch means the copies read back differently from what was written, so the safe step is to restore those two files from an older immutable copy and verify them, not to delete the chain or stop checking.",
