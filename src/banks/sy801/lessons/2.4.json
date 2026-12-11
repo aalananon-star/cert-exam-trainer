@@ -1,0 +1,128 @@
+[
+  {
+    "id": "sy8-2-obsolete-and-unpatched",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Obsolete systems and missing updates",
+    "objectiveIds": ["2.4"],
+    "meaning": [
+      "A system that no longer receives fixes, or that has missed the fixes it needs, keeps flaws that other systems have already repaired. An attacker needs only one of them.",
+      "An analyst tracks three things for each system: whether the vendor still supports it, whether the published fixes are applied, and what limits the damage while a fix is missing."
+    ],
+    "rule": [
+      "End of support is the date a vendor stops issuing security fixes for a product. After that date a newly found flaw stays open, because no one will repair it. The licence, the hardware and the daily use of the product do not change this.",
+      "A missing update is different. The vendor has published the fix, and the system has not taken it. Test the update on a small group first, apply it in a planned window, and then check that it installed. A restart alone does not apply code.",
+      "Some old systems cannot move. A plant console may run software that refuses a newer operating system. Keep such a system, but reduce what it can reach: put it on its own network segment, allow only the traffic the task needs, and log that traffic.",
+      "A compensating control lowers the risk while the real fix waits. A blocking rule on the firewall or the web application firewall can stop the known way in. It does not repair the code, and it does not cover a different way in.",
+      "The inventory decides whether this work is possible. A system that no record lists has no owner, no support date and no patch history, so no one can see that it is behind."
+    ],
+    "example": {
+      "intro": "A quarterly review lists three systems with three different gaps.",
+      "table": {
+        "caption": "Support and patch state of three systems",
+        "head": ["System", "State", "Gap"],
+        "rows": [
+          ["Payroll application", "Vendor support ended last year", "No fix will come"],
+          ["File server", "Three months of updates not applied", "Fixes exist but are missing"],
+          ["Plant console", "Old operating system, isolated segment", "Cannot be replaced this year"]
+        ]
+      },
+      "steps": [
+        "The payroll application will get no fix, so the team plans a replacement and adds a temporary blocking rule for the known way in.",
+        "The file server can be repaired now, so the team tests the three months of updates and applies them in the next window.",
+        "The plant console stays, on its own segment, with only the traffic it needs. Its owner records the risk and sets a replacement date.",
+        "Each gap has an action. None of the three is to wait and see."
+      ]
+    },
+    "trap": {
+      "wrong": "The system still does its job, so it is not a risk.",
+      "why": "Working as designed says nothing about flaws found after the code was written. Support status and patch level decide whether those flaws get repaired. A system in daily use with no fixes is a larger risk, not a smaller one."
+    },
+    "checkIds": ["sy8-2-4-mcq-001", "sy8-2-4-mcq-002", "sy8-2-4-mcq-003", "sy8-2-4-mcq-012"]
+  },
+  {
+    "id": "sy8-2-unknown-devices-and-exposure",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Unknown devices and unnecessary exposure",
+    "objectiveIds": ["2.4"],
+    "meaning": [
+      "The attack surface is every way into a system: each device, each open service, each account and each place data is stored. Anything the team cannot see still counts.",
+      "An analyst looks first for devices and services that no one manages, because no one patches them and no one watches them."
+    ],
+    "rule": [
+      "An unmanaged device has no asset record and no management agent. The team cannot say who owns it, which version it runs or whether it is patched. Admit only known devices at each switch port, then find the rest and enrol them in the asset system.",
+      "An unapproved cloud service is the same problem in another form. A team buys a file-sharing service with a company card and stores campaign material there. That data now sits outside the approved access rules, backups and logging, even though the service itself is reputable.",
+      "A service the application does not use is an open door with no purpose. Close the port and remove the service. Moving it to another port, logging its traffic or adding another firewall leaves the same service reachable.",
+      "A public storage setting is a configuration gap, not a naming problem. Block public access on the bucket. A random bucket name, versioning and a second copy do not close an anonymous read.",
+      "Rogue hardware adds a path that bypasses the network design. An unauthorised wireless access point on a wall port lets nearby laptops join a network no one watches. Port security that admits only known devices stops it.",
+      "A device that has lost its guarantees, such as a rooted phone, should not receive company data. A compliance check that blocks non-compliant devices does more than a longer passcode or a bigger screen pattern."
+    ],
+    "example": {
+      "intro": "A network review finds four things that no owner had reported.",
+      "table": {
+        "caption": "Findings and the action for each",
+        "head": ["Finding", "Why it matters", "Action"],
+        "rows": [
+          ["Laptop with no asset record", "Unknown patch level and owner", "Find the owner and enrol it"],
+          ["Open file-sharing port", "Unused service anyone can reach", "Close the port"],
+          ["Public storage bucket", "Anyone may read the objects", "Block public access"],
+          ["Unapproved file-sharing site", "Data outside approved controls", "Move the work to an approved service"]
+        ]
+      },
+      "steps": [
+        "The laptop is admitted by port security only after the team records its owner and adds it to the management system.",
+        "The file-sharing service on the web server is not needed, so the team removes it and closes the port.",
+        "The bucket holds internal reports, so the team blocks public access and checks the other buckets for the same setting.",
+        "The marketing team moves its campaign files to the approved service, and the proxy log is kept as evidence of the change."
+      ]
+    },
+    "trap": {
+      "wrong": "If a device is not in the inventory, it is not part of the attack surface.",
+      "why": "The network does not ask for an inventory record before it carries traffic. An unknown device has the same path as a known one, and it is worse because no one patches it, owns it or watches it."
+    },
+    "checkIds": ["sy8-2-4-mcq-004", "sy8-2-4-mcq-005", "sy8-2-4-mcq-015", "sy8-2-4-mcq-021", "sy8-2-4-mcq-026"]
+  },
+  {
+    "id": "sy8-2-code-and-design-flaws",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Flaws in code and design",
+    "objectiveIds": ["2.4"],
+    "meaning": [
+      "Many vulnerabilities come from how software was built, not from how it was installed. The flaw is in the logic, and it stays until the code changes.",
+      "An analyst reads the evidence of the flaw and names it, because the name points to the control that removes it."
+    ],
+    "rule": [
+      "A time-of-check to time-of-use race happens when a program checks something and then uses it later. An attacker changes the object between the two steps, so the program acts on something it never checked. Hold the object, or use a handle that cannot be swapped.",
+      "An error path can fail open. If the code catches an error and then continues as if the check had passed, the control is gone exactly when something went wrong. Log the error and stop the action instead.",
+      "Secrets belong in a managed store, not in source code. A password in a shared repository is readable by everyone with access, and the history keeps it even after a delete. Move it, then rotate it, because the old value may already be copied.",
+      "Passwords need a slow, salted hash. A fast hash lets an attacker test billions of guesses, and one precomputed table covers every user. A slow hash makes each guess cost time, and the salt makes the table useless.",
+      "Some flaws sit under the application. A kernel flaw turns a normal login into full control of the host. A virtual machine that escapes its guest reaches the hypervisor and the other guests on that host. Keep hosts patched and limit what each guest may do.",
+      "Code that trusts content is another design flaw. An assistant that follows instructions found in an uploaded document can be steered by whoever wrote the document. Treat content as data, not as orders, and ask a person before an action changes data."
+    ],
+    "example": {
+      "intro": "A code review finds three weaknesses in one payment service.",
+      "table": {
+        "caption": "Findings from the review",
+        "head": ["Finding", "Weakness", "Fix"],
+        "rows": [
+          ["File swapped between check and open", "Race condition", "Open once and keep the handle"],
+          ["Failed payment marked as paid", "Fails open", "Stop the order and log the error"],
+          ["Password in a shared repository", "Exposed secret", "Move to a managed store and rotate it"]
+        ]
+      },
+      "steps": [
+        "The file is opened once and the program keeps that handle, so a swap between the check and the use has no effect.",
+        "The payment error path now stops the order and writes a log line, so a failure can no longer look like a success.",
+        "The password moves to the managed store and is rotated, because the repository history may already have been copied.",
+        "The team adds a test for each case, so a later change cannot quietly bring the flaw back."
+      ]
+    },
+    "trap": {
+      "wrong": "If the code passes its tests, it has no security flaw.",
+      "why": "Tests check the behaviour the team intended. They rarely send hostile input, swap a file at the wrong moment or read the source for secrets. A passing test suite and a secure design are different claims."
+    },
+    "checkIds": ["sy8-2-4-mcq-006", "sy8-2-4-mcq-008", "sy8-2-4-mcq-009", "sy8-2-4-mcq-011", "sy8-2-4-mcq-013"]
+  }
+]

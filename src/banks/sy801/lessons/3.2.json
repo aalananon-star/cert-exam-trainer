@@ -1,0 +1,128 @@
+[
+  {
+    "id": "sy8-3-zones-dmz",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Zones and screened subnets",
+    "objectiveIds": ["3.2"],
+    "meaning": [
+      "A screened subnet, also called a demilitarized zone (DMZ), holds the servers that the internet must reach. It sits between the internet and the internal network, so a breach there does not open the inside.",
+      "Zones turn trust into topology. Each zone holds systems of similar exposure, and the rules between zones say what may cross."
+    ],
+    "rule": [
+      "Place a system by exposure and by the data it holds. Public web servers go in the screened subnet. Databases and directory servers stay in the internal zone, and the web tier reaches them through one narrow rule.",
+      "Every rule names a source, a destination and a port, and it is logged. Deny by default, and remove a rule when the task it served is gone. A rule that allows a whole subnet hides the real flow.",
+      "Publish an application through a gateway or proxy instead of routing users to the server. The gateway authenticates the user and forwards only the allowed requests, so the server is never directly reachable.",
+      "A flat network lets one stolen laptop reach every server. An internal firewall between departments, or between user and server groups, limits that movement even after a host is lost."
+    ],
+    "example": {
+      "intro": "A review reads four firewall rules for a shop.",
+      "table": {
+        "caption": "Firewall rules under review",
+        "head": ["Rule", "Source", "Destination", "Verdict"],
+        "rows": [
+          ["1", "Internet", "Web server, port 443", "Keep"],
+          ["2", "Web server", "Database, port 5432", "Keep, one host only"],
+          ["3", "Internet", "Database, port 5432", "Remove"],
+          ["4", "Any internal host", "Any internal host, any port", "Remove"]
+        ]
+      },
+      "steps": [
+        "Rule 3 exposes the database to the internet, so it goes at once.",
+        "Rule 2 is needed, but it must name the single database host and the one port.",
+        "Rule 4 makes the inside flat, so it goes, and narrow rules replace it.",
+        "Rule 1 stays, and the web server is patched and logged because it is reachable."
+      ]
+    },
+    "trap": {
+      "wrong": "The screened subnet is separate, so its servers need no hardening.",
+      "why": "The screened subnet is the part attackers reach first. A server there should hold the least data, run the fewest services and log the most. The separation limits where a breach spreads; it does not stop the breach."
+    },
+    "checkIds": ["sy8-3-2-mcq-001", "sy8-3-2-mcq-002", "sy8-3-2-mcq-008"]
+  },
+  {
+    "id": "sy8-3-hardening-surface",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Hardening and attack surface",
+    "objectiveIds": ["3.2"],
+    "meaning": [
+      "The attack surface is every service, port, account and feature that an attacker can reach. Hardening removes what is not needed and keeps what remains at a known, patched state.",
+      "A smaller surface is easier to watch, patch and explain."
+    ],
+    "rule": [
+      "Turn off the services and ports that the role does not need. A file server does not need a print service, and a web server does not need a file-sharing port.",
+      "Remove default and sample accounts, change default passwords, and give each service its own low-privilege account. A shared administrator login hides who did what.",
+      "Build from a documented baseline, then check for drift. A host that no longer matches the baseline is a finding even when it still works.",
+      "Patch the operating system, the runtime and every library the service loads. Remove software that is no longer used, because unused code still gets flaws.",
+      "Diversity can help and hurt. Two products for one role lower the chance that one flaw takes down both, but they double the patch work and the skills needed. Choose it on purpose."
+    ],
+    "example": {
+      "intro": "A new web server is built for a shop and checked before it goes live.",
+      "table": {
+        "caption": "Checks on the new web server",
+        "head": ["Check", "Result", "Action"],
+        "rows": [
+          ["Listening ports", "22, 80, 443, 8080", "Close 8080"],
+          ["Local accounts", "admin, guest, deploy", "Remove admin and guest"],
+          ["Patch level", "Four updates missing", "Patch before go-live"],
+          ["Installed software", "Web server, print tools", "Remove print tools"]
+        ]
+      },
+      "steps": [
+        "Port 8080 is a test service, so it is closed.",
+        "The default admin and guest accounts are removed, and the deploy account keeps only the rights it needs.",
+        "The four missing updates are applied, and the host is checked against the baseline.",
+        "Print tools are removed, so their next flaw is not this host's problem."
+      ]
+    },
+    "trap": {
+      "wrong": "If the server still serves the site, it is hardened enough.",
+      "why": "Working and hardened are different tests. An open test port, a default account or a missing patch does not stop the site from loading. Check the host against a baseline, not against whether users notice a problem."
+    },
+    "checkIds": ["sy8-3-2-mcq-003", "sy8-3-2-mcq-004", "sy8-3-2-mcq-024"]
+  },
+  {
+    "id": "sy8-3-remote-access",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Reach systems without widening access",
+    "objectiveIds": ["3.2"],
+    "meaning": [
+      "Staff and vendors need to reach internal systems from outside. Each path that opens for them is also a path an attacker can use, so the design must give the least access that the task needs.",
+      "The way in, the check before entry and the way out when a control fails all belong to the same plan."
+    ],
+    "rule": [
+      "A virtual private network (VPN) encrypts the path between the user and the network. It does not decide what the user may do once connected. Pair it with per-application rules, not full network membership.",
+      "A zero trust gateway checks the device and the user for each request. It can require an encrypted disk, a current patch level and endpoint detection and response (EDR) before it allows the application.",
+      "A jump host is one hardened, logged host that administrators use to reach servers. Sessions are recorded, accounts are named, and the servers accept connections only from it.",
+      "Network access control (NAC) checks a device before the switch or the wireless network lets it join. A device that fails the check goes to a limited network, not the production one.",
+      "Manage routers, switches and controllers from a separate management network and a console server. Never expose their administration pages to the internet.",
+      "Decide what a control does when it fails. A firewall that loses power and passes all traffic, or a badge reader that unlocks every door when it cannot reach its server, fails open. Replace that with a design that fails closed and keeps a logged manual override."
+    ],
+    "example": {
+      "intro": "A company lists four access needs and the control it chose for each.",
+      "table": {
+        "caption": "Access needs and controls",
+        "head": ["Need", "Control", "Why"],
+        "rows": [
+          ["Office staff use one internal app", "Per-app gateway", "No full network path"],
+          ["Admins patch servers", "Jump host", "Recorded, named sessions"],
+          ["Unknown laptop at a desk", "NAC check", "Limited network until it passes"],
+          ["Vendor supports a controller", "Timed window, jump host", "Narrow and logged"]
+        ]
+      },
+      "steps": [
+        "The app is published through the gateway, so staff never join the server network.",
+        "Admins reach servers only through the jump host, and each session is recorded.",
+        "The unknown laptop goes to a limited network until it meets the check.",
+        "The vendor gets a timed window and a named account, and the session is reviewed."
+      ]
+    },
+    "trap": {
+      "wrong": "Once a user is on the VPN, the user can be trusted with the internal network.",
+      "why": "A VPN proves that a path is encrypted and that someone signed in. It does not prove that the device is healthy or that the user needs every server. A stolen VPN account would otherwise be inside the network. Check each request and grant each application on its own."
+    },
+    "checkIds": ["sy8-3-2-mcq-006", "sy8-3-2-mcq-007", "sy8-3-2-mcq-009", "sy8-3-2-mcq-010", "sy8-3-2-mcq-020"]
+  }
+]

@@ -1,0 +1,129 @@
+[
+  {
+    "id": "sy8-5-6-training-types",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Four kinds of security training",
+    "objectiveIds": ["5.6"],
+    "meaning": [
+      "An awareness programme uses several kinds of training. Each one answers a different need: a new starter, a yearly refresh, a new duty, or a real mistake.",
+      "An analyst cares because the wrong kind wastes time, and because the record of who took which training is what an auditor asks for."
+    ],
+    "rule": [
+      "Initial or onboarding training happens at the start. It covers the acceptable use policy (AUP), how to report a suspected incident, and safe handling of customer data.",
+      "Ongoing training repeats at a set interval, often yearly, with short messages between. It keeps the rules present after the first week.",
+      "Targeted training prepares a person for a new task or role before access is granted, for example a move to the payroll team and its salary data.",
+      "Corrective training follows a real mistake, such as a click on a real phishing link that entered a password, or a laptop with customer data left in a car. It is short, aimed at the gap, and often paired with a private follow-up talk.",
+      "A learning management system (LMS) assigns, tracks and records completion in one place. Self-service modules let staff choose a short refresher at a time that suits them, and one-to-one coaching suits a single skill.",
+      "Delivery must fit the workforce. For staff on shifts with no shared meeting time, use self-service modules or short modules at the shift handover, not one live session."
+    ],
+    "example": {
+      "intro": "A hospital plans training for four staff events.",
+      "table": {
+        "caption": "Four events, four training types",
+        "head": ["Event", "Training type", "Delivery"],
+        "rows": [
+          ["New help desk agent starts Monday", "Initial", "Onboarding module and a coach"],
+          ["Annual refresher for all staff", "Ongoing", "LMS module"],
+          ["Clerk moves to billing", "Targeted", "Billing privacy module before access"],
+          ["Nurse emailed a real patient list", "Corrective", "Short privacy module and a private talk"]
+        ]
+      },
+      "steps": [
+        "The new agent needs the rules before the first ticket, so onboarding comes first.",
+        "The yearly refresh keeps the whole staff current, and the LMS records each completion.",
+        "The billing move needs the payment and salary rules before the account changes, so targeted training comes before access.",
+        "The real mistake gets corrective training aimed at that gap, with a record of the follow-up."
+      ]
+    },
+    "trap": {
+      "wrong": "One yearly course covers onboarding, new duties and mistakes, so the company can run a single session.",
+      "why": "A yearly course cannot land before a new starter's first ticket or before a role change grants access. Corrective training must answer a specific mistake. Each kind has its own timing."
+    },
+    "checkIds": ["sy8-5-6-mcq-001", "sy8-5-6-mcq-002", "sy8-5-6-mcq-003", "sy8-5-6-mcq-004", "sy8-5-6-mcq-006"]
+  },
+  {
+    "id": "sy8-5-6-training-topics",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "What awareness training must cover",
+    "objectiveIds": ["5.6"],
+    "meaning": [
+      "Awareness training teaches staff what an attack looks like and what to do. The topic list follows the threats the organization actually faces.",
+      "An analyst cares because most incidents start with a person: a click, a call, a found drive or a badge left in view."
+    ],
+    "rule": [
+      "Social engineering training teaches staff to question urgency and to check a request through a second channel. Business email compromise (BEC) is the case where a message appears to come from a supplier or a manager and asks for a payment or a bank change.",
+      "Password and credential training teaches a unique long passphrase per account and a password manager, and it teaches staff never to share a one-time code.",
+      "Remote and mobile work brings its own topics: safe use of public networks, awareness of who can see the screen, the rules for a personal phone used for work under a bring your own device (BYOD) programme, and how to report a lost device.",
+      "Physical and portable risks matter too: never plug in a found drive or an unknown charging cable, and report a stranger who follows someone through a door.",
+      "Operational security training asks staff not to post photos of badges, screens or floor plans. Public details give an attacker material for impersonation and a targeted message.",
+      "Every programme repeats the reporting path: how to report a suspicious message, a lost device or a strange event, and what happens after the report."
+    ],
+    "example": {
+      "intro": "A logistics company reviews its topic list against recent incidents.",
+      "table": {
+        "caption": "Three incidents and the topic that covers each",
+        "head": ["Incident", "Topic that covers it", "Change to the course"],
+        "rows": [
+          ["Fake supplier invoice asks for a new bank account", "BEC and social engineering", "Add a second-channel check"],
+          ["Found drive plugged into a desk computer", "Removable media", "Add a report step"],
+          ["Badge photo posted online", "Operational security", "Add to the monthly message"]
+        ]
+      },
+      "steps": [
+        "Each incident maps to one topic, so the list covers what actually happened.",
+        "The supplier invoice case needs a rule, not only a warning: confirm a bank change by a known phone number.",
+        "The found drive case needs a safe action: hand it to security and never plug it in.",
+        "The badge photo case needs a simple message about what not to post."
+      ]
+    },
+    "trap": {
+      "wrong": "Awareness training is mainly about malware, so a course on viruses and worms covers the need.",
+      "why": "Most of the topics here are about people and messages: a payment request, a password, a lost phone, a badge. Malware is one part. A course that only names malware types leaves staff without the action to take."
+    },
+    "checkIds": ["sy8-5-6-mcq-015", "sy8-5-6-mcq-017", "sy8-5-6-mcq-019", "sy8-5-6-mcq-021", "sy8-5-6-mcq-022"]
+  },
+  {
+    "id": "sy8-5-6-measuring-awareness",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Measuring whether awareness works",
+    "objectiveIds": ["5.6"],
+    "meaning": [
+      "A completion rate shows that people opened a course. It does not show that they act differently. A programme needs measures of behavior as well as attendance.",
+      "An analyst cares because a report that shows only completion hides the risk, and because the measures decide where the next training goes."
+    ],
+    "rule": [
+      "Measure behavior with simulated phishing: the click rate and the report rate over time. A falling click rate and a rising report rate show improvement. One campaign alone shows a moment, not a trend.",
+      "A personnel behavior risk score sums repeat mistakes per person or per department, such as clicks on test links and credential sharing. Use it to aim training, not to shame a person in public.",
+      "Compare the measure with a baseline and with the previous period. A number without a baseline cannot show change.",
+      "Report to management with trends and actions: what changed, which group needs help, and what the next step is. A single completion figure invites the question \"so what?\".",
+      "Use the results to choose delivery. A group that misses live sessions may need self-service modules or a short module at the shift handover.",
+      "Keep the records: who took which module, when, and what followed a real mistake. The record supports an audit and shows that corrective training happened."
+    ],
+    "example": {
+      "intro": "A company runs simulated phishing every month for six months.",
+      "table": {
+        "caption": "Click and report rates over six months",
+        "head": ["Month", "Click rate", "Report rate"],
+        "rows": [
+          ["Month 1", "18 percent", "9 percent"],
+          ["Month 3", "11 percent", "21 percent"],
+          ["Month 6", "6 percent", "38 percent"]
+        ]
+      },
+      "steps": [
+        "The click rate falls and the report rate rises over six months, so behavior is improving.",
+        "The month 6 figures are compared with the month 1 baseline, which makes the change visible.",
+        "The night shift still clicks more than the day shift, so that group gets a short module at handover.",
+        "The trend and the action go into the management report, with the next review date."
+      ]
+    },
+    "trap": {
+      "wrong": "Ninety-eight percent of staff finished the course, so the programme works.",
+      "why": "Completion measures attendance. It does not show that anyone spots a phishing message or reports it. Pair it with a behavior measure, such as the click and report rates from simulations, to show that the training changed what staff do."
+    },
+    "checkIds": ["sy8-5-6-mcq-010", "sy8-5-6-mcq-011", "sy8-5-6-mcq-013", "sy8-5-6-mcq-014", "sy8-5-6-mcq-023"]
+  }
+]

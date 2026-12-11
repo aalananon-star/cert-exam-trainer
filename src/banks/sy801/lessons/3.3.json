@@ -1,0 +1,128 @@
+[
+  {
+    "id": "sy8-3-classify-label",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Classify and label data",
+    "objectiveIds": ["3.3"],
+    "meaning": [
+      "Classification puts data into a small set of levels that say how much harm a leak would cause. The label then carries the handling rules with the data, wherever it goes.",
+      "Roles decide who sets the level, who applies the controls and who answers for the data."
+    ],
+    "rule": [
+      "Use a few levels with clear definitions, such as public, internal, confidential and restricted. The test is the harm from disclosure, not the file type or the system that stores it.",
+      "The data owner sets the level and approves access. The custodian runs the storage, backups and access changes. The data steward defines what each field means. A processor handles data for a controller under a contract.",
+      "The label travels with the data: a header on an export, a tag on a bucket, a marking on a printed report. Handling rules follow the level, for who may read it, where it may be stored, whether it is encrypted and how long it is kept.",
+      "Residency is a separate limit. A law or a contract can fix the countries where data may be stored or processed, whatever its level. Check both before choosing a region.",
+      "Review labels on a schedule and when the use of the data changes. A wrong label either leaks data or wastes controls on public files."
+    ],
+    "example": {
+      "intro": "A team labels four records before a move to a new store.",
+      "table": {
+        "caption": "Labels and handling rules",
+        "head": ["Record", "Label", "Handling rule"],
+        "rows": [
+          ["Public price list", "Public", "No limit"],
+          ["Staff phone list", "Internal", "Staff sign-in only"],
+          ["Patient treatment notes", "Restricted", "Encrypted, local region, logged access"],
+          ["Supplier contract", "Confidential", "Signed-in staff, encrypted"]
+        ]
+      },
+      "steps": [
+        "The price list is public, so it needs no access control.",
+        "The phone list is internal, so it stays behind the staff sign-in.",
+        "The treatment notes are restricted, so they stay in the local region and every access is logged.",
+        "The contract is confidential, so it is encrypted and limited to signed-in staff."
+      ]
+    },
+    "trap": {
+      "wrong": "The technology team decides the label, because it runs the storage.",
+      "why": "The owner knows what the data means and what harm a leak would cause. The technology team is the custodian: it applies the controls that the label requires. When the custodian sets the level, labels drift toward what is easy to store."
+    },
+    "checkIds": ["sy8-3-3-mcq-006", "sy8-3-3-mcq-007", "sy8-3-3-mcq-014", "sy8-3-3-mcq-019", "sy8-3-3-mcq-025"]
+  },
+  {
+    "id": "sy8-3-data-states",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Data at rest, in transit and in use",
+    "objectiveIds": ["3.3"],
+    "meaning": [
+      "The same data is in one of three states: stored, moving or being processed. A control that protects one state does nothing for the other two.",
+      "A data flow map shows where each state occurs, so each one gets the right control."
+    ],
+    "rule": [
+      "At rest means stored on a disk, a tape, a backup or an object store. Encryption at rest makes a stolen disk or a copied backup unreadable without the key, and the key must be stored separately.",
+      "In transit means moving on a wire or through the air. Transport Layer Security (TLS), a virtual private network (VPN) or an encrypted protocol protects that hop. A protected link protects only itself, so data that is decrypted and sent on is unprotected again.",
+      "In use means being read or changed in memory or in the processor. It is the hardest state to protect. Use least privilege, memory isolation, locked screens and controls on copying or screenshots.",
+      "Full-disk encryption protects data at rest while the machine is off. Once the user signs in and opens the file, the data is in use, and the disk encryption no longer helps.",
+      "Tokenization and masking can shrink where a sensitive value exists at all, which lowers the work for every state."
+    ],
+    "example": {
+      "intro": "A clinic traces one record through a working day.",
+      "table": {
+        "caption": "One record in three states",
+        "head": ["Moment", "State", "Control"],
+        "rows": [
+          ["Record stored on the server disk", "At rest", "Disk encryption, separate key store"],
+          ["Record sent to a lab", "In transit", "TLS, certificate check"],
+          ["Record open on a nurse screen", "In use", "Locked screen, least privilege"],
+          ["Backup tape in a vault", "At rest", "Encrypted tape, logged access"]
+        ]
+      },
+      "steps": [
+        "The stored record is protected by encryption at rest, and the key sits in a separate store.",
+        "The transfer to the lab uses TLS, so the hop is protected.",
+        "On the screen the record is in use, so the controls are the lock, the role and the room.",
+        "The tape is at rest again, so it needs encryption and a logged vault."
+      ]
+    },
+    "trap": {
+      "wrong": "Full-disk encryption protects the record while the nurse has it open.",
+      "why": "While the file is open, the data is in use. Disk encryption protects the stored copy when the machine is off or the disk is removed. The open record needs screen, role and session controls."
+    },
+    "checkIds": ["sy8-3-3-mcq-003", "sy8-3-3-mcq-004", "sy8-3-3-mcq-005", "sy8-3-3-mcq-023"]
+  },
+  {
+    "id": "sy8-3-mask-tokenize",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Mask, tokenize and anonymize",
+    "objectiveIds": ["3.3"],
+    "meaning": [
+      "Teams often do not need the real value to do the work. Replacing or hiding it lowers the harm of a leak and can take whole systems out of scope for a strict rule.",
+      "Each method makes a different promise: some can be reversed, and some cannot."
+    ],
+    "rule": [
+      "Masking shows only part of a value, such as the last four digits of a card. It suits screens and reports. When the full value never leaves the source, there is nothing to recover from the view.",
+      "Tokenization replaces a value with a random token and keeps the real value in a separate vault. An authorized system can swap the token back, so the application never stores the card number.",
+      "Hashing is one-way. The same input always gives the same output, which makes it good for integrity checks and, with a unique salt, for stored passwords. It cannot restore the original.",
+      "Anonymization removes or generalizes identifiers so that no person can be singled out, for example by replacing a birth date with an age range. Check whether other fields, combined, can still identify someone.",
+      "Obfuscation renames variables or minifies code so that reading it is harder. It slows a person down; it does not protect a secret. A data loss prevention (DLP) tool finds sensitive content as it moves and can block or log it, and it works best when the data carries a label."
+    ],
+    "example": {
+      "intro": "A shop must show order history without exposing card numbers.",
+      "table": {
+        "caption": "Four ways to hide a value",
+        "head": ["Method", "What the app stores", "Can the real value be recovered"],
+        "rows": [
+          ["Masking", "The last four digits", "No, from the masked value"],
+          ["Tokenization", "A random token", "Yes, through the vault"],
+          ["Hashing", "A hash and a salt", "No"],
+          ["Anonymization", "Age range and region", "No, for the person"]
+        ]
+      },
+      "steps": [
+        "The order screen uses masking, so staff see the last four digits only.",
+        "The payment service stores a token, so the card number never enters the order database.",
+        "The audit log stores a hash, which proves that the file did not change and reveals no card data.",
+        "The analytics set uses age ranges and regions, so no customer can be picked out."
+      ]
+    },
+    "trap": {
+      "wrong": "Hashing a customer number anonymizes it, so the data is safe to share.",
+      "why": "A hash is repeatable. The same customer number always gives the same hash, so two data sets can be joined on it and the person can be picked out again. Hashing protects integrity and passwords; anonymization needs generalization or removal of the identifiers."
+    },
+    "checkIds": ["sy8-3-3-mcq-008", "sy8-3-3-mcq-010", "sy8-3-3-mcq-011", "sy8-3-3-mcq-012", "sy8-3-3-mcq-024"]
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "sy8-4-automation-use-cases",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "What to automate, and why",
+    "objectiveIds": ["4.6"],
+    "meaning": [
+      "Automation gives a defined job to a tool, so the same steps run the same way every time. Orchestration ties several tools together into one workflow, so a single event can start a chain of actions.",
+      "An analyst cares because the use case decides the design. A job that creates accounts needs identity checks. A job that reapplies settings needs a trusted baseline. A job that opens cases needs the right data attached."
+    ],
+    "rule": [
+      "User provisioning creates an account, adds the standard groups and sends the welcome message on the start date, without a ticket. It removes the wait on day one, and it must follow the same identity proofing and least access rules as a manual account.",
+      "Resource provisioning creates what a job needs for one run, such as a network, storage and virtual machines for a test build, then removes it when the run ends. The gain is a clean environment on demand; the risk is a resource left running and forgotten.",
+      "Desired state management checks a system against the approved build and reapplies the settings when it finds a difference. It is drift correction, not a one-time hardening pass. Every check needs a trusted definition of the approved state, or it will enforce the wrong thing.",
+      "Ticket management automates the paperwork around an alert. The workflow opens a case, adds the asset owner, the last scan result and the matching playbook link, then routes the case to the on-call analyst. The analyst still makes the decision.",
+      "Name the intended outcome before you build. Automation aims at efficiency and time saved, enforced baselines, reduced downtime, increased proactivity (finding the problem before a user reports it) and continuous improvement. Measure with numbers that show the outcome, such as cases handled per analyst, the mean time to contain a host, or the count of unapproved changes.",
+      "Not every task suits a tool. Good candidates are repeatable, have defined steps and a clear pass or fail. Tasks that need judgement stay with people: whether to notify law enforcement, whether a contract is acceptable, whether a payment above the usual limit is genuine. Automate the steps around that decision, not the decision."
+    ],
+    "example": {
+      "intro": "A security team lists four jobs it wants to automate.",
+      "table": {
+        "caption": "Use case and intended outcome",
+        "head": ["Job", "Use case", "Outcome"],
+        "rows": [
+          ["Create the standard account on a start date", "User provisioning", "Efficiency"],
+          ["Reapply the approved build to a drifted server", "Desired state management", "Enforced baseline"],
+          ["Add the asset owner and scan result to a new case", "Ticket management", "Time saved"],
+          ["Restart a stopped service and check its health", "Response automation", "Reduced downtime"]
+        ]
+      },
+      "steps": [
+        "The start-date account is the same set of steps for every hire, so user provisioning fits and the outcome is time saved.",
+        "The drifted server needs the approved build, so desired state management fits and the outcome is an enforced baseline.",
+        "The case enrichment gathers facts that already exist, so ticket management fits and saves analyst time.",
+        "The restart follows a known check, so response automation fits and reduces downtime before a user reports the fault."
+      ]
+    },
+    "trap": {
+      "wrong": "Every task that a person repeats should be automated, because a tool is always cheaper.",
+      "why": "Some repeated tasks carry a judgement that a tool cannot make, such as notifying a regulator or approving a large payment. Others cost more to automate than they save. Choose by the steps, the risk and the measured outcome, not by repetition alone."
+    },
+    "checkIds": ["sy8-4-6-mcq-001", "sy8-4-6-mcq-002", "sy8-4-6-mcq-003", "sy8-4-6-mcq-005", "sy8-4-6-mcq-018"]
+  },
+  {
+    "id": "sy8-4-ai-operations-capabilities",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "AI capabilities in operations",
+    "objectiveIds": ["4.6"],
+    "meaning": [
+      "AI adds four useful abilities to security operations: it can answer questions, take a goal and act, estimate what will happen next, and learn what normal looks like. Each ability has a different risk, and they are easy to confuse.",
+      "An analyst needs to name the capability from what the tool does. The name decides which control applies. A tool that only answers needs no action control, while a tool that acts needs limits."
+    ],
+    "rule": [
+      "A chatbot answers a question in plain words. An analyst asks how to reset a locked service account and receives the steps. It reads and replies; it does not change anything. The risk is a wrong answer that an analyst trusts.",
+      "Agentic behavior means the tool receives a goal, such as contain this host, and chooses and runs the steps itself within set limits. It is powerful because it acts without a person at each step. It needs guardrails, because a wrong goal or a wrong step has a real effect.",
+      "Predictive analysis reads history and estimates what comes next. A tool reads three years of patch records and estimates which servers are likely to miss the next patch window. The estimate is only as good as the history, and it is not a fact about the future.",
+      "An AI-augmented baseline learns the normal range for each entity, such as the sign-in volume for each user or each hour of the week, then alerts when the volume falls outside that range. A separate expected range for each user is more accurate than one fixed threshold for everyone, because a quiet account and a busy one have different normal values.",
+      "The capabilities combine in one platform, so read the action, not the label. A monitoring tool that flags a branch office signing in far more accounts than usual at 3 a.m. is using a baseline. A tool that estimates next quarter is predicting. A tool that resets an account after a rule fires is acting.",
+      "Keep the human decision where accountability sits. A baseline can propose an alert, an agent can propose a containment step, and a person or an approval rule should still own the action that cannot be undone."
+    ],
+    "example": {
+      "intro": "A vendor describes four features of its security platform.",
+      "table": {
+        "caption": "Feature and capability",
+        "head": ["Feature", "Capability", "What it does"],
+        "rows": [
+          ["Answers a question about a locked account", "Chatbot", "Gives steps, changes nothing"],
+          ["Contains a host after a goal is set", "Agentic behavior", "Chooses and runs steps"],
+          ["Estimates which servers will miss a patch window", "Predictive analysis", "Forecasts from history"],
+          ["Learns each user's normal sign-in volume", "AI baseline", "Alerts on deviation"]
+        ]
+      },
+      "steps": [
+        "The answer feature only reads and replies, so it is a chatbot.",
+        "The containment feature acts on its own within limits, so it is agentic and needs guardrails.",
+        "The patch estimate comes from past records, so it is predictive analysis.",
+        "The sign-in feature compares each user with that user's own history, so it is an AI baseline."
+      ]
+    },
+    "trap": {
+      "wrong": "An assistant that suggests the next response step can also carry it out, so the two features are the same.",
+      "why": "A chatbot only produces text, while an agentic tool takes actions. Read what the tool changes. Only the acting tool needs limits on scope, approvals and the number of targets it can touch."
+    },
+    "checkIds": ["sy8-4-6-mcq-004", "sy8-4-6-mcq-013", "sy8-4-6-mcq-014", "sy8-4-6-mcq-015", "sy8-4-6-mcq-016"]
+  },
+  {
+    "id": "sy8-4-automation-guardrails",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Guardrails and safe rollout",
+    "objectiveIds": ["4.6"],
+    "meaning": [
+      "An automated response can isolate a host, disable an account or close an alert. A guardrail is a limit that keeps that action inside safe bounds, so a mistake stays small and can be seen.",
+      "An analyst cares because most automation harm is not a crash. It is a workflow that did exactly what it was told, on the wrong condition, at scale."
+    ],
+    "rule": [
+      "A guardrail limits the action, not the intent. Common guardrails are a required analyst approval before an irreversible step, a cap on how many hosts one run can isolate, a scope limited to named groups, and a log of every action with the reason. A kill switch and a dry-run mode belong in the same design.",
+      "Automation logic can be too broad. A script that closes every alert mentioning a known scanner name also closes the real intrusions that came from that scanner. Write the condition as narrowly as the job allows, and test it against past alerts before it runs live.",
+      "Redesign the process before you automate it. When three groups approve every request, the first fix is often one approval with a clear owner, not a faster chain of three. Automating a wasteful process makes the waste faster and harder to see.",
+      "Complexity is a risk. A response that calls nine tools in a chain is hard to trace when one call fails, and nobody can tell which step broke the case. Keep the chain short, log each step, and make each step safe to repeat.",
+      "Process risk covers the workflow account and the condition. An account that can change every mailbox when the job only reads one shared mailbox is a large opening. A wrong condition can close real alerts with no error at all. Give the workflow its own least-privilege account, review its permissions, and watch what it does.",
+      "Weigh the financial cost against the gain: platform cost, build time and upkeep against the analyst hours saved. Then deploy in stages. Run the workflow for one pilot group, compare the results with the manual process, fix what fails, and expand only when the numbers hold. Security checks in the build pipeline, such as a scan of infrastructure code for public storage and open ports, catch a bad change before it deploys."
+    ],
+    "example": {
+      "intro": "A team prepares a workflow that can isolate a host.",
+      "table": {
+        "caption": "Risk and guardrail",
+        "head": ["Risk", "Guardrail"],
+        "rows": [
+          ["A wrong host is isolated", "Analyst approval before isolation"],
+          ["One run isolates the whole site", "Cap on hosts per run"],
+          ["The workflow account can change every mailbox", "Least-privilege workflow account"],
+          ["Nobody can tell which step failed", "A log entry for each step"],
+          ["A broad condition closes real alerts", "Narrow condition, tested on past alerts"]
+        ]
+      },
+      "steps": [
+        "The approval step keeps an irreversible action under a person, so a wrong target stops before it is isolated.",
+        "The cap limits the blast radius, so one bad run cannot take out the whole site.",
+        "The least-privilege account reduces what a stolen or misused workflow can reach.",
+        "Step logging and a narrow, tested condition make a wrong action visible and rare. The team runs all of it for one pilot group first."
+      ]
+    },
+    "trap": {
+      "wrong": "The workflow finished without an error, so it did the right thing.",
+      "why": "A wrong condition can close real alerts or isolate the wrong host with no error message. Check the actions against the intent, read the step log, and compare a pilot run with the manual result."
+    },
+    "checkIds": ["sy8-4-6-mcq-006", "sy8-4-6-mcq-007", "sy8-4-6-mcq-011", "sy8-4-6-mcq-012", "sy8-4-6-mcq-023"]
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "sy8-5-3-choosing-a-supplier",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Choosing a supplier",
+    "objectiveIds": ["5.3"],
+    "meaning": [
+      "Third-party risk starts before a contract. The company must learn what each vendor can do, compare offers on the same basis, and check the vendor's record.",
+      "An analyst cares because a supplier that fails becomes the company's incident. The checks done at selection decide how much risk the company takes on."
+    ],
+    "rule": [
+      "A request for information (RFI) asks vendors to describe their capabilities and references before any price is discussed. It builds a shortlist.",
+      "A request for quote (RFQ) asks each vendor to price a fixed list of items, so the answers can be compared side by side. A request for proposal (RFP) asks vendors to set out how they would meet a need, which suits a service that each vendor would design differently.",
+      "An expression of interest (EOI) is a public notice that invites suppliers to signal that they want to take part before a formal tender. Public bodies often use it.",
+      "Due diligence is the investigation done before the company commits: finances, breach history, subcontractors, insurance and the ability to keep operating.",
+      "A personal stake in one bidder is a conflict of interest. The company records it and removes that person from the scoring panel, because a biased score defeats the comparison.",
+      "Keep the answers, the scores and the reason for the choice. A selection that cannot be explained is hard to defend in an audit."
+    ],
+    "example": {
+      "intro": "A company replaces its payment provider and runs the selection in four stages.",
+      "table": {
+        "caption": "Selection stages and their documents",
+        "head": ["Stage", "Document or activity", "Output"],
+        "rows": [
+          ["Build a shortlist", "Request for information", "Five vendors with references"],
+          ["Fix the requirement", "Request for proposal", "Plans and prices to compare"],
+          ["Check the leaders", "Due diligence", "Finances, breaches, subcontractors"],
+          ["Choose", "Scoring panel", "One vendor and a written reason"]
+        ]
+      },
+      "steps": [
+        "The request for information keeps the first round short, because prices are not part of it.",
+        "The request for proposal asks each shortlisted vendor to explain how it would meet the need, so the answers can be scored.",
+        "Due diligence on the top two finds one vendor with two recent breaches and no tested recovery plan.",
+        "The panel records the conflict of one member, removes that member, and documents the final choice."
+      ]
+    },
+    "trap": {
+      "wrong": "A request for quote is the best first step, because price is what matters.",
+      "why": "A quote prices a fixed list that the buyer already understands. Before that list exists, the company needs capability and reference detail, which a request for information gathers. Price without a clear scope cannot be compared."
+    },
+    "checkIds": [
+      "sy8-5-3-mcq-001",
+      "sy8-5-3-mcq-002",
+      "sy8-5-3-mcq-003",
+      "sy8-5-3-mcq-004",
+      "sy8-5-3-mcq-005"
+    ]
+  },
+  {
+    "id": "sy8-5-3-agreements",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Agreements and service levels",
+    "objectiveIds": ["5.3"],
+    "meaning": [
+      "A vendor relationship runs on several documents, each with a different job. One holds the general terms, one defines a project, one sets the service promise, and others protect information or record intent.",
+      "An analyst cares because a finding often depends on which document promises what. A four-hour answer time means one thing in a contract and another in an internal target."
+    ],
+    "rule": [
+      "A master service agreement (MSA) holds the general terms that apply to every order from a vendor. Each project then adds its own scope, so the same terms do not have to be negotiated again.",
+      "A statement of work (SOW) defines one engagement: deliverables, milestones, acceptance criteria and who does what.",
+      "A service-level agreement (SLA) is the promise made to the customer, with measurable levels such as uptime or ticket response time. A service-level objective (SLO) is the internal target a team aims for, and it is often stricter than the promise.",
+      "A non-disclosure agreement (NDA) binds the parties to keep shared information confidential. It fits before a vendor sees diagrams, data or code.",
+      "A memorandum of understanding (MOU) records that the parties intend to work together, without binding commitments. A memorandum of agreement (MOA) records the specific commitments they mean to carry out.",
+      "Rules of engagement set what a tester may touch, when, and within which limits. A right to audit lets the customer check the vendor's controls and records for itself. Both belong in the contract before work starts."
+    ],
+    "example": {
+      "intro": "A company signs with a new support vendor and uses five documents.",
+      "table": {
+        "caption": "Five documents, five jobs",
+        "head": ["Document", "What it settles"],
+        "rows": [
+          ["Master service agreement", "General terms for every order"],
+          ["Statement of work", "Deliverables and acceptance for this project"],
+          ["Service-level agreement", "Four-hour response for priority tickets"],
+          ["Non-disclosure agreement", "Confidentiality of shared diagrams"],
+          ["Rules of engagement", "Targets and limits for the test"]
+        ]
+      },
+      "steps": [
+        "The master agreement is signed once, and later projects only add a statement of work.",
+        "The service-level agreement carries the promise to customers; the team sets a stricter internal target as its service-level objective.",
+        "The non-disclosure agreement is signed before the vendor sees the network diagrams.",
+        "The rules of engagement are agreed before the vendor's testers touch any system."
+      ]
+    },
+    "trap": {
+      "wrong": "The service-level objective is the promise the customer can enforce.",
+      "why": "The objective is an internal target, often stricter than the promise. The agreement is the enforceable commitment. Confusing the two either overpromises to customers or hides a weak internal target."
+    },
+    "checkIds": [
+      "sy8-5-3-mcq-006",
+      "sy8-5-3-mcq-007",
+      "sy8-5-3-mcq-008",
+      "sy8-5-3-mcq-011",
+      "sy8-5-3-mcq-012"
+    ]
+  },
+  {
+    "id": "sy8-5-3-monitor-and-limits",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Watching a supplier, and the limits",
+    "objectiveIds": ["5.3"],
+    "meaning": [
+      "A contract does not end the work. The company must watch what the vendor delivers, check its controls, and keep a record of every supplier.",
+      "The programme also has limits. Too few staff, a law about where data may sit, or a supplier that is hard to leave all shape what the company can do."
+    ],
+    "rule": [
+      "A vendor registry lists every supplier with an owner and a risk rating, so the company can see its whole third-party estate and rank the reviews.",
+      "Service-level monitoring compares what the vendor delivers with the agreement, using reports such as uptime and ticket response times.",
+      "An assessment measures the supplier's controls against the company's requirements. A questionnaire is one method; a compliance attestation is an independent auditor's report that the controls meet a recognized standard.",
+      "A right to audit gives the company its own check. Reviews run on a schedule that follows the risk: a critical supplier is reviewed every year, a low-risk one less often.",
+      "Vendor lock-in is the difficulty of leaving a supplier, for example custom integrations that only that vendor understands. Record it as a risk and plan an exit.",
+      "Constraints limit the programme: staffing, legal and regulatory factors, and geography or jurisdiction, which decides where data may be held and which law applies. Weigh the cost of an assessment against the loss a failure could cause."
+    ],
+    "example": {
+      "intro": "A company reviews its supplier list and finds four issues.",
+      "table": {
+        "caption": "Supplier findings and actions",
+        "head": ["Supplier", "Finding", "Action"],
+        "rows": [
+          ["Payment provider", "Uptime below the agreed level in one month", "Service-level review with the vendor"],
+          ["Data host", "Stores data in a country with a local-copy rule", "Check jurisdiction, then move or renegotiate"],
+          ["Support desk", "No independent attestation", "Request an audit or another report"],
+          ["Legacy tool", "Only one vendor can maintain it", "Record lock-in and plan an exit"]
+        ]
+      },
+      "steps": [
+        "The service-level review starts from the monthly report and the agreed figures.",
+        "The data host issue is legal, so it goes to the team that handles privacy and contracts before any technical fix.",
+        "The support desk supplies no attestation, so the company uses its right to audit or asks for another form of assurance.",
+        "The legacy tool joins the register as a lock-in risk, with an exit plan and a review date."
+      ]
+    },
+    "trap": {
+      "wrong": "Once a vendor signs the contract, the company can stop assessing it.",
+      "why": "Controls drift, and a supplier can change hands or change its own suppliers. Monitoring, service-level reports, audits and scheduled reassessment show whether the vendor still meets the agreement. A supplier reviewed only at selection is an unknown risk after the first year."
+    },
+    "checkIds": [
+      "sy8-5-3-mcq-014",
+      "sy8-5-3-mcq-015",
+      "sy8-5-3-mcq-017",
+      "sy8-5-3-mcq-021",
+      "sy8-5-3-mcq-024"
+    ]
+  }
+]

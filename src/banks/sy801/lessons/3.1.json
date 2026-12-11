@@ -1,0 +1,124 @@
+[
+  {
+    "id": "sy8-3-cloud-models",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Cloud models and shared duties",
+    "objectiveIds": ["3.1"],
+    "meaning": [
+      "A cloud service runs on hardware that another organization owns and operates. The customer still owns the accounts, the data and the configuration, so the security duties are split between the two.",
+      "The split depends on the service model and on who else shares the platform. A gap in that split is a gap that neither side watches."
+    ],
+    "rule": [
+      "In an infrastructure service, the provider runs the building, the network and the physical servers, and the customer patches the guest operating system (OS), hardens the software and controls access. In a platform service, the provider also runs the OS and the runtime, and the customer controls the code, the data and the identities. In a software service, the provider runs the whole application, and the customer manages its own users, data and sharing settings.",
+      "A public cloud shares hardware between many customers through multi-tenancy. The provider isolates the tenants, but a customer key or a public storage setting can still expose that customer's data. Isolation is the provider's duty; configuration is the customer's.",
+      "A private cloud serves one organization, on its own hardware or on dedicated cloud hardware. It gives the most control and the highest cost. A community cloud is shared by organizations with the same rules, such as banks under one industry standard, so they can share controls and cost. A hybrid cloud mixes models, and the boundary between them, plus the identity link, becomes the main risk.",
+      "Ask three questions of any design: who patches the guest OS, who holds the encryption keys, and who can read the data. The answers name the owner of each risk."
+    ],
+    "example": {
+      "intro": "A retailer moves three workloads to a provider and lists who does what.",
+      "table": {
+        "caption": "Duties for three cloud workloads",
+        "head": ["Workload", "Who patches the OS", "Who manages accounts and data"],
+        "rows": [
+          ["Rented virtual servers", "The retailer", "The retailer"],
+          ["Managed application platform", "The provider", "The retailer"],
+          ["Email service", "The provider", "The retailer, for its own users"]
+        ]
+      },
+      "steps": [
+        "On the rented servers the retailer still patches the OS, so a missed patch is the retailer's finding.",
+        "On the managed platform the provider patches the OS, but the retailer still decides who may sign in and what data the code may read.",
+        "On the email service the provider runs the software, yet a wrong sharing rule still exposes the retailer's mailboxes.",
+        "The retailer writes these duties into the contract and its own checklists, so no duty is left to chance."
+      ]
+    },
+    "trap": {
+      "wrong": "The provider secures the cloud, so our data is secure once we move it.",
+      "why": "The provider secures the facility, the hardware and, in higher service models, the platform. The customer keeps the accounts, the keys, the data and the settings. Most cloud breaches come from a customer setting such as a public bucket or a key in a public repository, not from a broken provider."
+    },
+    "checkIds": ["sy8-3-1-mcq-001", "sy8-3-1-mcq-005", "sy8-3-1-mcq-006", "sy8-3-1-mcq-017"]
+  },
+  {
+    "id": "sy8-3-segmentation",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Segmentation and separate networks",
+    "objectiveIds": ["3.1"],
+    "meaning": [
+      "Segmentation puts systems into groups and limits which groups may talk to each other. It turns one large network into several smaller ones, so a single lost host cannot reach everything.",
+      "The choice between physical and logical separation, and the decision to keep a control network apart, changes how far an attacker can move."
+    ],
+    "rule": [
+      "Logical segmentation uses a virtual local area network (VLAN), firewall rules or virtual networks on shared hardware. It is cheap and fast to change, but every rule is a configuration that can drift.",
+      "Physical segmentation uses separate switches, cables and paths. It costs more and is slower to change, and it suits high-assurance systems and old equipment that cannot be protected in place.",
+      "An operational technology (OT) network runs plant, sensors and controllers. Availability and safety matter more than confidentiality there, and many devices cannot be patched. Keep OT off the business network, and allow only the narrow, one-way flows that a process needs.",
+      "An air-gapped network has no network path to other networks. Updates and reports must cross on removable media, so that media becomes the attack path. Scan it on a separate host, control who carries it, and log each transfer.",
+      "A segment is only as strong as its rules. Deny by default, name the source, the destination and the port, and review the rule set on a schedule."
+    ],
+    "example": {
+      "intro": "A plant connects its controllers to the office network through one flat switch.",
+      "table": {
+        "caption": "Flows after the plant is segmented",
+        "head": ["Flow", "Allowed", "Reason"],
+        "rows": [
+          ["Office laptop to a controller console", "No", "No daily task needs it"],
+          ["History server to a controller", "Yes, on one port", "Collects readings"],
+          ["Vendor laptop to a controller", "Only in a set window", "Reached through a jump host"]
+        ]
+      },
+      "steps": [
+        "The flat switch let any office host reach a controller, so one infected laptop could stop a line.",
+        "The team puts the controllers on their own segment and denies all traffic by default.",
+        "It allows one port from the history server and a timed vendor window through a jump host.",
+        "It also moves updates onto scanned media for the air-gapped cells, and it logs each transfer."
+      ]
+    },
+    "trap": {
+      "wrong": "An air-gapped network cannot be attacked, so its devices need no patching.",
+      "why": "The gap removes the network path, not every path. Removable media, a shared laptop and an insider can all carry code across. The devices also keep their old flaws. Control the media, limit who touches the devices, and keep a patch plan for what can be updated."
+    },
+    "checkIds": ["sy8-3-1-mcq-008", "sy8-3-1-mcq-009", "sy8-3-1-mcq-011", "sy8-3-1-mcq-012", "sy8-3-1-mcq-026"]
+  },
+  {
+    "id": "sy8-3-design-trade-offs",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Design trade-offs",
+    "objectiveIds": ["3.1"],
+    "meaning": [
+      "Every architecture choice trades one risk for another. A control that slows work invites people to go around it, and a design that ignores the data it holds will fail an audit or a law.",
+      "Good design starts from the data, the threats and the recovery goal, then picks the model that fits."
+    ],
+    "rule": [
+      "Security and usability pull against each other. If an approval step takes days, staff find a faster path, such as a personal file-sharing account. Make the safe path the easy one, and measure how long it takes.",
+      "Data drives the model. A classification label, a residency law or a contract clause can rule out a region or a provider. The architecture follows those limits, not the other way round.",
+      "Redundancy duplicates a part. Resilience is the wider ability to keep serving and to recover, through health checks, failover and a rebuild path. Copies that share one flaw, one rack or one patch level fail together.",
+      "Third-party and open-source components carry their own flaws. Give each one an owner, a patch path and a list of the versions in use, so a new flaw in a library becomes a known task.",
+      "Splitting a monolith into microservices shrinks each unit, but it multiplies network calls, identities and versions. Secure the traffic between services and keep the interface list small."
+    ],
+    "example": {
+      "intro": "A team compares three requirements with the design it chose.",
+      "table": {
+        "caption": "Requirements and their design costs",
+        "head": ["Requirement", "Design choice", "Trade-off"],
+        "rows": [
+          ["Records must stay in one country", "Single region", "Higher cost, one region to protect"],
+          ["The line must run during an update", "Two controllers, one at a time", "Double hardware, more patching"],
+          ["Recovery within one hour", "Warm standby site", "Cost of idle equipment"]
+        ]
+      },
+      "steps": [
+        "The residency rule removed the cheaper multi-region option before cost was discussed.",
+        "The plant chose duplicate controllers so that one can be updated while the line runs.",
+        "The one-hour recovery goal set the site type, because a cold site cannot meet it.",
+        "Each choice has a named cost, so the owner can accept it in writing."
+      ]
+    },
+    "trap": {
+      "wrong": "More redundancy always gives more resilience.",
+      "why": "Resilience needs detection, failover and a tested recovery path. Two copies of the same flawed build, in the same room, fail together. A standby that has never been started may not start at all."
+    },
+    "checkIds": ["sy8-3-1-mcq-010", "sy8-3-1-mcq-015", "sy8-3-1-mcq-016", "sy8-3-1-mcq-019", "sy8-3-1-mcq-021"]
+  }
+]

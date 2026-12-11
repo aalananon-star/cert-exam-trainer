@@ -1,0 +1,134 @@
+[
+  {
+    "id": "sy8-4-3-find-weaknesses",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Finding weaknesses across the estate",
+    "objectiveIds": ["4.3"],
+    "meaning": [
+      "Vulnerability management starts with coverage: which hosts, services and code were checked, and which were missed.",
+      "A vulnerability is the weakness. An exploit is a way to use it. The team must find the weakness and the path an attacker would take to it."
+    ],
+    "rule": [
+      "A credentialed scan signs in and reads installed packages and settings from inside the host. An uncredentialed scan sees only what the network exposes. Use a purpose-made read-only scan account.",
+      "An agent covers laptops that are often away from the office, because it reports when the device next connects. A network scan alone will miss them.",
+      "Scope comes from address management, which shows every address in use, and from the asset register. A team that cannot say how many devices it has cannot claim coverage.",
+      "A scan of a busy system can slow it. Run it in a maintenance window, limit the request rate, and test the profile on a copy first.",
+      "Some devices cannot take a scan. An old plant controller may crash under probing, so exclude it from the active scan and check it another way, for example with a passive sensor or a vendor check.",
+      "Not every weakness shows in a network scan. A cloud security posture management (CSPM) tool compares cloud settings with a baseline. Source code review finds a hardcoded password that no scanner can see.",
+      "A penetration test shows a working attack and the data it reached. Use it as proof, and raise the priority where that proof applies."
+    ],
+    "example": {
+      "intro": "A coverage review checks one scan report against the address range and the agent console.",
+      "table": {
+        "caption": "What each method can see",
+        "head": ["Method", "Finds", "Blind to"],
+        "rows": [
+          ["Network scan", "Open ports and exposed flaws", "Local patches and settings"],
+          ["Credentialed scan", "Installed software and settings", "Code and cloud configuration"],
+          ["CSPM", "Public buckets and weak cloud settings", "Hosts outside the cloud"],
+          ["Code review", "Hardcoded secrets and unsafe input", "Running services"]
+        ]
+      },
+      "steps": [
+        "The team scans the server range with a read-only domain account and finds 40 findings.",
+        "Laptops in the same report show as silent. The agent console shows 60 laptops that report weekly.",
+        "Address management lists 12 addresses that no scan reached. They belong to a lab network that the scan path does not cover.",
+        "The coverage report now names each gap and the method that closes it."
+      ]
+    },
+    "trap": {
+      "wrong": "The scan found nothing on that host, so the host has no weaknesses.",
+      "why": "A scan finds only what it can reach and read. No credentials, a blocked path or a fragile device can all produce an empty result. Check coverage before you read an empty report as clean."
+    },
+    "checkIds": ["sy8-4-3-mcq-001", "sy8-4-3-mcq-003", "sy8-4-3-mcq-004", "sy8-4-3-mcq-019"]
+  },
+  {
+    "id": "sy8-4-3-score-and-prioritize",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Scoring and prioritizing findings",
+    "objectiveIds": ["4.3"],
+    "meaning": [
+      "A score ranks a flaw in general. Priority ranks this flaw on this system, today. The two are not the same, and a team that fixes by score alone can work on the wrong thing.",
+      "Priority weighs the flaw, the asset, the exposure and what is happening in the wild."
+    ],
+    "rule": [
+      "The base score of a published severity rating describes the flaw itself, before local factors. It does not know where the affected service sits or what data it holds.",
+      "The environmental score adjusts the base score for local controls and assets. A 9.8 flaw behind a blocking rule and with no data is less urgent than a 9.8 flaw on an internet-facing server with customer records.",
+      "Threat context changes urgency. Attacks that use the flaw and are seen in the wild raise priority. So does proof from a penetration test.",
+      "A severity-based fix time sets a deadline for each band. When there are more findings than time, work the most severe first and keep inside the agreed time.",
+      "A finding with no vendor patch needs a compensating control. A vendor rule at the web application firewall (WAF) that blocks the known attack buys time, and the team records it as temporary.",
+      "A risk acceptance is a decision, not a silence. Record the owner, the reason and an expiry date, so the finding returns to review.",
+      "A false positive is closed with evidence. Reproduce the finding by hand first. If the host does not run the service, record that and close it."
+    ],
+    "example": {
+      "intro": "Four findings compete for one maintenance window on a Friday night.",
+      "table": {
+        "caption": "Four findings, one maintenance window",
+        "head": ["Finding", "Score", "Context", "Order"],
+        "rows": [
+          ["Flaw on an exposed server, under active attack", "Medium", "Customer records, attacks in the wild", "1"],
+          ["Flaw on an internal test host", "High", "No data, no path from outside", "4"],
+          ["Flaw with a vendor block in place", "High", "Temporary control, no patch yet", "3"],
+          ["Finding on a service the host does not run", "High", "Cannot be reproduced", "Close"]
+        ]
+      },
+      "steps": [
+        "The team lists the four findings with score, exposure and threat context.",
+        "The exposed server goes first, because the score is medium but the asset and the attacks raise the risk.",
+        "The blocked flaw comes next, with the vendor rule kept in place and a review date for the temporary control.",
+        "The test host waits for the next window, and the false positive is closed with the reproduction note."
+      ]
+    },
+    "trap": {
+      "wrong": "Fix the highest score first, whatever the asset.",
+      "why": "The base score does not know the asset or the exposure. A high score on a test host with no data can wait behind a medium score on an exposed server with customer records. Weigh the asset and the threat context."
+    },
+    "checkIds": ["sy8-4-3-mcq-006", "sy8-4-3-mcq-007", "sy8-4-3-mcq-009", "sy8-4-3-mcq-013"]
+  },
+  {
+    "id": "sy8-4-3-fix-verify-report",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Fixing, verifying and reporting",
+    "objectiveIds": ["4.3"],
+    "meaning": [
+      "A fix is not done when the patch is installed. It is done when a check shows the finding is gone.",
+      "The same cycle feeds the report that management and auditors read: what is open, how severe, and how long it took to close."
+    ],
+    "rule": [
+      "Verify a patch by rescanning the host and confirming the finding no longer appears. Where the team can, run the known attack against the patched host and watch it fail.",
+      "An administrator's report that a patch is installed is a claim. The scan result is the evidence.",
+      "An old system that the vendor no longer supports and that cannot be patched is best removed from service, with its data retired.",
+      "A bug bounty program pays outside researchers for valid flaws under set rules. A responsible disclosure policy tells a researcher how to report a flaw and when it may be published.",
+      "A public reporting program needs a scope that names the systems in bounds, a stated response time and safe harbor for researchers who follow the rules.",
+      "A monthly report for a security manager shows open findings by severity and the time taken to fix them. It is a management view, not a list of every host.",
+      "Scan on a set schedule, and again after a major change. A new service that goes live between scans is unassessed until the next one."
+    ],
+    "example": {
+      "intro": "The vulnerability team closes one finding by fix and one by decision, and reports both.",
+      "table": {
+        "caption": "Finding lifecycle",
+        "head": ["Stage", "Evidence"],
+        "rows": [
+          ["Fix applied", "Change record and patch version"],
+          ["Fix verified", "Rescan shows the finding gone"],
+          ["Risk accepted", "Owner, reason and expiry date"],
+          ["Reported", "Open count by severity and fix time"]
+        ]
+      },
+      "steps": [
+        "A high finding on the order server is patched on Tuesday.",
+        "The Thursday rescan no longer lists it, and the known attack returns an error instead of data.",
+        "One medium finding stays open by decision. The record names the owner, the reason and a review date in 60 days.",
+        "The monthly report shows the closed high finding, the accepted medium one and the average fix time."
+      ]
+    },
+    "trap": {
+      "wrong": "The ticket is closed, so the finding is fixed.",
+      "why": "A closed ticket records that someone did work. It does not show the result. Rescan the host, or try the attack again, before the finding is closed."
+    },
+    "checkIds": ["sy8-4-3-mcq-011", "sy8-4-3-mcq-015", "sy8-4-3-mcq-016", "sy8-4-3-mcq-017"]
+  }
+]

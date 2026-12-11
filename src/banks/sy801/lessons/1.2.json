@@ -1,0 +1,136 @@
+[
+  {
+    "id": "sy8-1-change-request-approval",
+    "exam": "SY0-801",
+    "area": "1",
+    "title": "Change requests, owners and approval",
+    "objectiveIds": ["1.2"],
+    "meaning": [
+      "Change management is a controlled way to alter a live system. The change request records what will change, who owns it, what it affects, how it was tested and how to undo it.",
+      "The process exists because many outages start with a change. A short review catches the change that would break a dependent service."
+    ],
+    "rule": [
+      "The change request names the change owner, the person who answers for the result. It also names the stakeholders whose work the service supports.",
+      "An impact analysis lists the services that depend on the system. A domain record can carry mail, sign-in and the web site, so all three go in the review.",
+      "A change to log collection that cuts retention from 90 days to 7 days looks small, but the impact analysis shows the records that investigations will lose.",
+      "The request carries evidence from a test on a staging copy. A change that was never tested has no proof that it works.",
+      "The change advisory board (CAB) reviews the request and approves or refuses it. The board includes representatives of the groups that use the service, so each need is heard.",
+      "An emergency change can be approved by phone at 2 a.m. The team still records it afterward and reviews it, so the trail stays complete.",
+      "A change freeze blocks routine changes, for example at the end of a quarter. A routine change waits until the freeze ends, and only an approved emergency is allowed."
+    ],
+    "example": {
+      "intro": "A request moves the mail gateway to a new subnet.",
+      "table": {
+        "caption": "The request at review time",
+        "head": ["Field", "Entry"],
+        "rows": [
+          ["Owner", "Mail service owner"],
+          ["Affected services", "Mail flow, sign-in, partner relays"],
+          ["Test evidence", "Staging run with 50 test messages"],
+          ["Backout plan", "Restore the old address and restart the gateway"],
+          ["Window", "Saturday 02:00 to 04:00"],
+          ["Approval", "CAB, with representatives from mail and identity"]
+        ]
+      },
+      "steps": [
+        "The impact analysis names sign-in as a dependent service, so the identity team joins the review.",
+        "The staging run gives the board evidence that mail flows after the move.",
+        "The backout plan says how to restore the old address if the move fails.",
+        "The board approves the change for the window, and the owner records the decision."
+      ]
+    },
+    "trap": {
+      "wrong": "A change approved by phone in an emergency needs no record, because the approval already happened.",
+      "why": "The record is what shows that the right person approved the change and why. Without it, the team cannot review the change or show an auditor that the change was controlled. Record the emergency change and review it at the next meeting."
+    },
+    "checkIds": ["sy8-1-2-mcq-001", "sy8-1-2-mcq-002", "sy8-1-2-mcq-003", "sy8-1-2-mcq-006", "sy8-1-2-mcq-020"]
+  },
+  {
+    "id": "sy8-1-change-window-backout",
+    "exam": "SY0-801",
+    "area": "1",
+    "title": "Windows, backout plans and verification",
+    "objectiveIds": ["1.2"],
+    "meaning": [
+      "A change plan sets when the work runs, how to keep the service up, how to check the result and how to go back.",
+      "The plan is only as good as its backout. A change that cannot be undone needs more care before it starts."
+    ],
+    "rule": [
+      "A maintenance window limits the effect on users. The plan still tells users about the downtime, so they can prepare.",
+      "A rolling restart restarts one server at a time, so the site stays up. Restarting all three at once stops the service.",
+      "Some changes need a service restart to take effect. A renewed certificate sits on disk, but the running application keeps the old one until the process restarts.",
+      "Verification checks the real service, not just the files. The team opens the site and reads its logs before it closes the change.",
+      "A backout plan restores the earlier state. A fail forward applies a second small change in the same window instead of undoing the first, and it is a choice, not a default.",
+      "The plan names a stop time. At that time the team stops work and restores the earlier state, so the service is ready before users return.",
+      "A standard operating procedure (SOP) holds the steps, so the same change runs the same way each time."
+    ],
+    "example": {
+      "intro": "A team plans a certificate change on three web servers in a two-hour window.",
+      "table": {
+        "caption": "The plan and its checks",
+        "head": ["Time", "Action", "Check"],
+        "rows": [
+          ["02:00", "Restart web-01 with the new certificate", "Health check passes, then the next server"],
+          ["02:20", "Restart web-02 and web-03 one at a time", "Site serves the new certificate"],
+          ["02:50", "Open the site and read the logs", "No certificate errors, traffic normal"],
+          ["03:30", "Stop time if checks still fail", "Restore the old certificate and restart"]
+        ]
+      },
+      "steps": [
+        "One server restarts at a time, so the other two keep serving.",
+        "The process restart makes the new certificate active. The file alone would not.",
+        "The site check and the log review show that the change works in production.",
+        "If the checks fail at the stop time, the team restores the old certificate and the service returns before users arrive."
+      ]
+    },
+    "trap": {
+      "wrong": "The change is finished when the new files are in place.",
+      "why": "Files on disk do not prove that the running service uses them. The application may hold the old certificate or an old setting in memory. Check the live service and its logs before you close the change."
+    },
+    "checkIds": ["sy8-1-2-mcq-004", "sy8-1-2-mcq-005", "sy8-1-2-mcq-010", "sy8-1-2-mcq-022", "sy8-1-2-mcq-031"]
+  },
+  {
+    "id": "sy8-1-change-records-docs",
+    "exam": "SY0-801",
+    "area": "1",
+    "title": "Records, documents and legacy systems",
+    "objectiveIds": ["1.2"],
+    "meaning": [
+      "A controlled change leaves a trail: the approval, the test result and the updated document. The next engineer relies on that trail.",
+      "Some systems cannot be patched or fully restored, so the plan must reduce risk in other ways."
+    ],
+    "rule": [
+      "A completed change leaves the approval decision with its date, the test results and the updated document. A reviewer can then rebuild the story.",
+      "A firewall rule change changes the network diagram. A new approval step changes the change procedure. A change to a server changes its asset record.",
+      "Version control keeps configuration files such as firewall rules. It shows who changed what and lets the team undo a bad change.",
+      "An end-of-life system that the vendor no longer patches cannot be fixed. The team isolates it on its own segment, limits what it can reach and monitors it closely.",
+      "A change that cannot be fully undone needs a staging test, a manual rebuild plan and a maintenance window. Skipping the impact analysis or hiding the change from users raises the risk.",
+      "A deny list change blocks the programs the list names and allows the rest. A needed tool can stop until someone takes it off the list, so test the list first."
+    ],
+    "example": {
+      "intro": "A team closes a firewall change after the window.",
+      "table": {
+        "caption": "What the change leaves behind",
+        "head": ["Record", "Content"],
+        "rows": [
+          ["Approval", "CAB decision and date"],
+          ["Test", "Staging results for the new rule set"],
+          ["Diagram", "Updated network diagram"],
+          ["Config history", "Commit with the rule change and its author"],
+          ["Review", "Notes from the post-change check"]
+        ]
+      },
+      "steps": [
+        "The approval and the test result show that the change was authorized and checked.",
+        "The diagram now matches the live rule set, so the next engineer sees the truth.",
+        "Version control shows the exact rule that changed and can restore the old set.",
+        "The review notes record what worked and what to do differently next time."
+      ]
+    },
+    "trap": {
+      "wrong": "When the change works, the ticket can close with no notes.",
+      "why": "The ticket is the only record of what changed and why. Without it, the next engineer cannot tell the old state from the new, and an auditor cannot confirm that the change was approved. Write the record while the details are fresh."
+    },
+    "checkIds": ["sy8-1-2-mcq-017", "sy8-1-2-mcq-018", "sy8-1-2-mcq-019", "sy8-1-2-mcq-024", "sy8-1-2-mcq-026"]
+  }
+]

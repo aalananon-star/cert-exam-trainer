@@ -1,0 +1,130 @@
+[
+  {
+    "id": "sy8-2-threat-vulnerability-risk",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Threats, vulnerabilities and risk",
+    "objectiveIds": ["2.1"],
+    "meaning": [
+      "A threat is something that can cause harm. A vulnerability is a weakness that a threat can use. Risk is the chance that the two meet, weighed against the harm that would follow.",
+      "An analyst keeps the three apart because each one calls for a different answer. A threat is watched, a vulnerability is fixed or blocked, and a risk is accepted, reduced or shared."
+    ],
+    "rule": [
+      "A weakness can be a wrong setting, missing software updates, a weak sign-in method, a design fault or an unknown flaw. A storage bucket that lets anyone read its files is a misconfiguration, because the software works as designed and the setting is wrong.",
+      "A zero-day is a flaw that attackers use before the vendor has a fix. Defenders can block the path to it or watch for its use, but they cannot patch it yet. Once a fix exists, an unpatched host is a known weakness, not a zero-day.",
+      "Likelihood is how probable an event is. Impact is how much harm it would do. The two values point in different directions: a flaw that is easy to reach has high likelihood, and a flaw on a system that holds customer records has high impact.",
+      "Impact follows the three security goals: confidentiality (only the right people read the data), integrity (the data stays correct) and availability (the service keeps working). A flaw that lets an attacker read customer records harms confidentiality first.",
+      "Priority combines the facts. A high score, internet exposure, a valuable asset and evidence of active exploitation all raise it. A temporary block lowers the chance of use but does not close the weakness, so the finding stays open until a real fix lands."
+    ],
+    "example": {
+      "intro": "A register holds two entries for the same week: a phishing campaign aimed at the finance team, and a mail server that has missed its updates.",
+      "table": {
+        "caption": "One week of the risk register",
+        "head": ["Entry", "What it is", "Why it matters"],
+        "rows": [
+          ["Phishing campaign", "Threat", "It tries to reach staff and steal sign-in details"],
+          ["Mail server misses updates", "Vulnerability", "A known flaw stays open on an exposed host"],
+          ["Both together", "Risk", "A stolen sign-in could be used against the server"]
+        ]
+      },
+      "steps": [
+        "The campaign is the threat, because it is the active attempt to cause harm.",
+        "The missed updates are the vulnerability, because they leave a weakness that an attacker can use.",
+        "The risk is the pair: if the campaign steals a sign-in, the open flaw makes the damage worse.",
+        "The team patches the server and trains the finance staff, because the two entries need different answers."
+      ]
+    },
+    "trap": {
+      "wrong": "The register lists an unpatched mail server, so the mail server is the threat.",
+      "why": "The server is not an actor. It holds a weakness that a threat, such as an attacker or a malicious message, can use. Naming a host as the threat hides the real question: who or what could use this weakness, and what would that cost?"
+    },
+    "checkIds": ["sy8-2-1-mcq-003", "sy8-2-1-mcq-004", "sy8-2-1-mcq-008", "sy8-2-1-mcq-012", "sy8-2-1-mcq-014"]
+  },
+  {
+    "id": "sy8-2-cve-cvss-scoring",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "CVE identifiers and CVSS scores",
+    "objectiveIds": ["2.1"],
+    "meaning": [
+      "Two public tools help a team talk about a flaw: a shared name and a severity number. The name is the Common Vulnerabilities and Exposures (CVE) identifier. The number comes from the Common Vulnerability Scoring System (CVSS).",
+      "The name lets a scanner, an advisory and a ticket point at the same flaw. The number helps a team compare flaws, but it does not decide the local priority by itself."
+    ],
+    "rule": [
+      "A CVE entry gives one shared identifier and a short description, with references that lead to more detail. It does not carry a fix, a score for your network or proof that attacks are happening.",
+      "The National Vulnerability Database (NVD) is a public source that adds severity scores and fix references to published CVE entries. It helps with triage, but it still describes the flaw in general, not your exposure.",
+      "A CVSS score runs from 0.0 to 10.0. A score of 0.0 is the bottom of the scale and means the chosen measures find no measurable impact. It is not an error and not a missing value.",
+      "The base group describes the flaw itself: how it is reached, what it allows and what an attacker needs. The environmental group carries local context, such as how much a system matters and which mitigations are already in place. The temporal group covers facts that change with time, such as whether exploit code is public.",
+      "A score is one input. Exposure, asset value and evidence of active exploitation decide which flaw to fix first, and two flaws with the same score can have very different priorities."
+    ],
+    "example": {
+      "intro": "A file service on a payment server reports base score 9.8. The team records what each value means before it sets a date for the fix.",
+      "table": {
+        "caption": "What each value describes",
+        "head": ["Value", "What it describes", "Changes with this network?"],
+        "rows": [
+          ["CVE identifier", "A shared name for the flaw", "No"],
+          ["Base score", "The flaw's own traits", "No"],
+          ["Environmental score", "The local asset and mitigations", "Yes"],
+          ["Known exploitation", "Whether attacks are already using it", "Yes, over time"]
+        ]
+      },
+      "steps": [
+        "The CVE identifier goes in the ticket, so the vendor advisory and the scanner finding match.",
+        "The base score of 9.8 says the flaw is severe on its own terms, not that this server is the most exposed host.",
+        "The team raises the environmental value because the host takes payments, and lowers it where a network block already limits the path.",
+        "The team sets the fix date from the score, the exposure and the reports of active use, not from the score alone."
+      ]
+    },
+    "trap": {
+      "wrong": "A CVSS score of 9.8 means this host must be fixed before anything with a score of 7.0.",
+      "why": "The base score measures the flaw, not the local risk. A 7.0 flaw on an internet-facing payment server with public exploit code can matter more than a 9.8 flaw on an isolated test host. Add exposure, asset value and active exploitation before you rank the work."
+    },
+    "checkIds": ["sy8-2-1-mcq-001", "sy8-2-1-mcq-002", "sy8-2-1-mcq-010", "sy8-2-1-mcq-011", "sy8-2-1-mcq-017"]
+  },
+  {
+    "id": "sy8-2-threat-intel-cycle",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "The threat intelligence life cycle",
+    "objectiveIds": ["2.1"],
+    "meaning": [
+      "Threat intelligence turns outside information about attackers into answers a team can use. It runs as a cycle, so each round improves the next one.",
+      "A feed of addresses or domains is raw material. It becomes useful only after the team cleans it, reads it against its own systems and passes the result to the people who act."
+    ],
+    "rule": [
+      "Direction sets the questions and the scope. A team that starts with a clear question, such as which attackers target its industry, collects less useless data.",
+      "Collection gathers the raw data from feeds, public reports and the organization's own records. Processing cleans it: removes duplicates, fixes formats and drops entries that cannot be trusted.",
+      "Analysis turns the clean data into conclusions. It links an address to a campaign, or a report to a system the team runs. Dissemination shares the finished findings with the people who can block, patch or watch.",
+      "Feedback checks the result against the original question. It asks whether the answer helped and what the next round should ask. A cycle with no feedback repeats the same work.",
+      "A feed goes stale. Addresses are reassigned over time, so an old blocklist can name hosts that now belong to ordinary customers. A block from a stale list can break real traffic while it misses the new attacker addresses.",
+      "The organization's own incident records give the most reliable view of what has already reached it. Public news and vendor pages show the wider picture, but they cannot say what happened here."
+    ],
+    "example": {
+      "intro": "A retail security team starts a new round after a phishing campaign against its staff.",
+      "table": {
+        "caption": "One round of the cycle",
+        "head": ["Stage", "Question it answers"],
+        "rows": [
+          ["Direction", "Which campaign could target our staff next?"],
+          ["Collection", "Which reports, feeds and tickets describe it?"],
+          ["Processing", "Which entries are current and usable?"],
+          ["Analysis", "What does it mean for our mail and hosts?"],
+          ["Dissemination", "Who must block, patch or watch?"],
+          ["Feedback", "Did the answer help, and what comes next?"]
+        ]
+      },
+      "steps": [
+        "The team writes the question before it opens any feed, so collection has a target.",
+        "It gathers vendor reports, a public feed and its own mail logs, then removes duplicates and entries older than the campaign.",
+        "Analysis finds that the sender domains match three blocked messages, so the mail team gets the domain list and the ticket references.",
+        "Feedback shows that the block stopped the campaign at the gateway, and the next round asks about a different delivery path."
+      ]
+    },
+    "trap": {
+      "wrong": "An address feed that is three weeks old is still safe to block, because it only holds addresses that attacked someone.",
+      "why": "Addresses change owners. An address that hosted an attacker three weeks ago can belong to a customer today, so the block can stop real traffic. Refresh the feed and check an entry before you block it for a long period."
+    },
+    "checkIds": ["sy8-2-1-mcq-006", "sy8-2-1-mcq-007", "sy8-2-1-mcq-019", "sy8-2-1-mcq-022", "sy8-2-1-mcq-024"]
+  }
+]

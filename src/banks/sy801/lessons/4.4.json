@@ -1,0 +1,133 @@
+[
+  {
+    "id": "sy8-4-4-logs-flows-packets",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Logs, flows and packets",
+    "objectiveIds": ["4.4"],
+    "meaning": [
+      "Monitoring starts with evidence. A log line, a flow record and a packet capture each answer a different question about the same traffic.",
+      "The team must know what each source keeps, because a source that was never collected cannot be searched later."
+    ],
+    "rule": [
+      "A host sends its event messages to a central collector over the network with syslog. Log aggregation puts every source in one store in one common format, so a single query can search them all.",
+      "Archiving moves older events to cheap storage that is rarely queried. Keep them for the retention period, so an investigation can go back to them.",
+      "Port mirroring copies the traffic from one switch port or uplink to a monitoring port. A packet analyzer on that port reads the full session, including headers and payload.",
+      "Flow records describe source and destination addresses, ports, byte counts and timestamps, but not the content. Routers and switches export them, and Internet Protocol Flow Information Export (IPFIX) is the standard export format.",
+      "Simple Network Management Protocol (SNMP) lets a monitoring server poll a switch for interface error counts, uptime and processor load. It reports device state, not sessions.",
+      "Agentless monitoring reads a host through remote management interfaces with stored credentials, so nothing is installed on the host. An agent runs on the host and reports outward.",
+      "The Security Content Automation Protocol (SCAP) carries automated, standardized checks of host settings against a published baseline. A benchmark is that vetted secure configuration for a product."
+    ],
+    "example": {
+      "intro": "An alert names a host that sent an unusual volume of traffic at 02:00.",
+      "table": {
+        "caption": "Which source answers which question",
+        "head": ["Question", "Source"],
+        "rows": [
+          ["Who talked to whom, and how much?", "Flow records"],
+          ["What exactly was sent?", "Packet capture"],
+          ["What did the host log?", "syslog events"],
+          ["Is the switch healthy?", "SNMP polls"]
+        ]
+      },
+      "steps": [
+        "The flow records show the destination and the byte count, which confirms a large outbound transfer.",
+        "The team already mirrored that uplink, so the packet capture shows the session contents.",
+        "The host log names the process that opened the connection.",
+        "The three sources agree on the timeline, so the analyst can state what happened."
+      ]
+    },
+    "trap": {
+      "wrong": "Flow records hold the contents of the session, so a packet capture is redundant.",
+      "why": "A flow record lists addresses, ports, counts and times, not the payload. Only a packet capture or the host log can show what was sent. Keep both sources."
+    },
+    "checkIds": ["sy8-4-4-mcq-002", "sy8-4-4-mcq-004", "sy8-4-4-mcq-005", "sy8-4-4-mcq-007"]
+  },
+  {
+    "id": "sy8-4-4-detect-and-alert",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Detection tools and alert rules",
+    "objectiveIds": ["4.4"],
+    "meaning": [
+      "Collection is useless without a rule that turns events into an alert. The rule decides what the team sees, and how much noise it reads.",
+      "A good rule fires on a pattern that matters and stays quiet for activity that is known and allowed."
+    ],
+    "rule": [
+      "A security information and event management (SIEM) system collects events, correlates them and raises an alert when a pattern matches. Correlation joins events from different sources into one incident.",
+      "An automated alert needs no human action. The rule sends a message to the on-call analyst when it matches.",
+      "Alert tuning changes a rule so it fires on what matters. Raise the threshold so it fires after more events, or suppress it for a known scheduled job such as a backup account.",
+      "Noise is a security problem. When analysts start ignoring the console, tune the rules and cut the low-value alerts first.",
+      "A dashboard shows current alert counts, top blocked sources and service health on one screen. A network management system polls devices and graphs uptime and errors over time.",
+      "Other tools add evidence. A vulnerability scanner lists missing patches and weak settings. A data loss prevention (DLP) tool inspects outbound mail for account numbers. Antivirus compares files with signatures of known malicious code.",
+      "A nightly scan finds hosts and services that were not in the inventory. It is a monitoring activity, not a vulnerability scan."
+    ],
+    "example": {
+      "intro": "A backup account rule fires 300 times a day, and the analysts have stopped reading it.",
+      "table": {
+        "caption": "Rule changes and their effect",
+        "head": ["Change", "Effect"],
+        "rows": [
+          ["Raise the threshold", "Fewer alerts, later in the pattern"],
+          ["Suppress a scheduled job", "No alerts for known activity"],
+          ["Add correlation across sources", "One incident instead of many alerts"],
+          ["Leave the rule noisy", "Analysts ignore the console"]
+        ]
+      },
+      "steps": [
+        "The team suppresses the backup rule during the backup window and keeps it live outside that window.",
+        "A second rule fires on five failed sign-ins from one account in a minute. It stays, because it catches a real pattern.",
+        "The daily alert count falls, and the analysts read every alert that remains.",
+        "The team reviews the rules every month, so the tuning stays current."
+      ]
+    },
+    "trap": {
+      "wrong": "Suppressing an alert hides an attack, so a noisy rule should stay as it is.",
+      "why": "A rule that everyone ignores protects nothing. Suppress only the known and allowed activity, for example a scheduled job in its window, and keep the rule live for the rest of the day."
+    },
+    "checkIds": ["sy8-4-4-mcq-001", "sy8-4-4-mcq-003", "sy8-4-4-mcq-018", "sy8-4-4-mcq-020"]
+  },
+  {
+    "id": "sy8-4-4-respond-and-report",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "From alert to action, and the report",
+    "objectiveIds": ["4.4"],
+    "meaning": [
+      "An alert starts work. The team gathers context, decides, acts and records what it did.",
+      "The record feeds the report that shows whether monitoring works, and where it costs too much time."
+    ],
+    "rule": [
+      "Orchestration runs a workflow across tools from one place. On an alert it can open a ticket, gather host details and ask the endpoint tool to isolate the host.",
+      "Automation removes the repeated manual steps, but the decision to isolate a host still has an owner.",
+      "Reporting turns the record into a management view: alert volume, mean time to respond and the top recurring issues.",
+      "A benchmark and Security Content Automation Protocol (SCAP) checks give the team a baseline to compare hosts against. A host that fails a setting check is a finding, not a patch gap.",
+      "Retention decides what an investigation can still see. An archived event from a year ago may be the only evidence of how an intrusion started.",
+      "Review the whole path on a schedule. A rule with no owner, a source that stopped sending and a dashboard no one reads are all gaps."
+    ],
+    "example": {
+      "intro": "A rule fires on a process that changed a protected file on a workstation.",
+      "table": {
+        "caption": "Alert to report",
+        "head": ["Step", "Output"],
+        "rows": [
+          ["Alert fires", "Ticket with host and rule"],
+          ["Context gathered", "Process, user and network path"],
+          ["Action taken", "Host isolated, account reset"],
+          ["Report written", "Counts, response time, repeat issues"]
+        ]
+      },
+      "steps": [
+        "The workflow opens a ticket, pulls the host details and isolates the machine.",
+        "The analyst confirms the process and resets the user's session.",
+        "The monthly report counts the alert, the response time and the repeat issue.",
+        "The team tunes the rule and records the change, so the next report shows the effect."
+      ]
+    },
+    "trap": {
+      "wrong": "Automation handled the alert, so no one needs to review it.",
+      "why": "A workflow follows the steps it was given. It cannot judge a new case or a false positive. Keep an owner for the decision, and review what the automation did."
+    },
+    "checkIds": ["sy8-4-4-mcq-014", "sy8-4-4-mcq-019", "sy8-4-4-mcq-021", "sy8-4-4-mcq-022"]
+  }
+]

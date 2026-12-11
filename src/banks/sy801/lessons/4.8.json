@@ -1,0 +1,135 @@
+[
+  {
+    "id": "sy8-4-investigation-logs",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Logs and the questions they answer",
+    "objectiveIds": ["4.8"],
+    "meaning": [
+      "An investigation starts with a question, such as who entered the room, which host contacted an address, or who changed a rule. No single log answers every question, so the first skill is picking the source.",
+      "An analyst cares because the wrong source produces a confident answer to a different question. The right source produces a short, defensible answer that a reviewer can check."
+    ],
+    "rule": [
+      "Start from the question and work back to the source. Ask what records the event at all: a door, a sign-in, a process, a request, a configuration change or a conversation between hosts.",
+      "A physical access log records each badge entry and exit with a name and a time. It answers who entered the data center at 02:10, and it does not show what the person did inside. Pair it with surveillance footage or a witness when identity matters, because a badge can be shared.",
+      "An authentication log records sign-ins, failures and lockouts. It shows a service account with 400 failed sign-ins in ten minutes from many addresses, which is the shape of a password-guessing attack. It does not show what the account did after it signed in.",
+      "The audit log of a management console records configuration changes and the account that made them. It answers who changed a firewall rule at 03:00. A firewall's traffic log answers what the new rule allowed, which is a different question.",
+      "An endpoint log from the detection agent records process creation, including the child process a document viewer started. An application log records what the application did, such as payments or errors. A web server access log records each request, so many requests with quote characters in a search field point to an injection attempt.",
+      "Flow records show which hosts talked, when and how many bytes moved, without the contents. They answer which internal hosts contacted a suspicious external address last week, and they cannot show the text of the request.",
+      "Compare clocks before you combine sources. Servers, firewalls and endpoints drift apart, and an entry from one region may sit two hours away from the same event in another. Convert every timestamp to one time zone before you build a timeline."
+    ],
+    "example": {
+      "intro": "An investigator has four questions about one night.",
+      "table": {
+        "caption": "Question and source",
+        "head": ["Question", "Source", "What it shows"],
+        "rows": [
+          ["Who entered the server room at 02:10?", "Physical access log", "Badge name and time"],
+          ["Which host contacted a suspicious address?", "Flow records", "Hosts, times and byte counts"],
+          ["Who changed the firewall rule?", "Management console audit log", "Account and change time"],
+          ["What process did the viewer start?", "Endpoint detection log", "Parent and child process"]
+        ]
+      },
+      "steps": [
+        "The badge log gives a name and a time, so the team checks the corridor footage before it treats the name as the person.",
+        "The flow records name the internal hosts that reached the address, which gives the scope of the contact.",
+        "The console audit log names the account behind the firewall change and the minute it happened.",
+        "The endpoint log shows the viewer starting a command shell, which turns a document alert into a process alert."
+      ]
+    },
+    "trap": {
+      "wrong": "The badge log shows a valid entry at 02:10, so the badge holder was at the door.",
+      "why": "A badge can be lent, copied or used by someone else. The log proves that the credential was accepted, not who stood there. Confirm the person with footage, a witness or a second system."
+    },
+    "checkIds": ["sy8-4-8-mcq-001", "sy8-4-8-mcq-009", "sy8-4-8-mcq-010", "sy8-4-8-mcq-011", "sy8-4-8-mcq-012"]
+  },
+  {
+    "id": "sy8-4-investigation-artifacts",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Disk, memory, packets and flows",
+    "objectiveIds": ["4.8"],
+    "meaning": [
+      "An artifact is a thing that holds evidence: a disk, a memory image, a packet capture, a flow record or a message header. Each one keeps some facts and misses others.",
+      "An analyst cares because the choice of artifact sets the limit of the answer. A file copy cannot show a deleted file, and a flow record cannot show the text that was sent."
+    ],
+    "rule": [
+      "A bit-level copy of a disk captures every sector, including deleted files, the slack space around them and the history of changes. A file copy made with the operating system's copy command takes only the live files, so it misses exactly the evidence that a deletion case needs.",
+      "A virtual machine snapshot records the current state of the machine so it can be returned to that point. It is not a forensic image: it does not hold every sector or the history of what was changed before the snapshot. Call it a snapshot, and take a bit-level copy when the evidence needs one.",
+      "A memory dump holds the running process list, network connections, keys and malware that never wrote a file. Malware that runs only in memory leaves no disk artifact, so the dump is the only place its code appears.",
+      "A packet capture records the bytes that crossed the wire, including the exact text of a request. It answers what was sent in an attack, and it is large and short-lived, so capture it at the time or lose it.",
+      "Flow records are summaries exported by routers and switches, often in the IPFIX format, which a collector can parse. They show who talked to whom, when and how much, and they hold no payload. They are the right source for contact with an address across a week, not for the text of the request.",
+      "Message metadata in the headers gives the sending server and the time a message left it, without reading the body. It answers where a message came from and when, which the body cannot prove."
+    ],
+    "example": {
+      "intro": "A team plans collection for three questions about one host.",
+      "table": {
+        "caption": "Artifact and what it holds",
+        "head": ["Artifact", "Holds", "Misses"],
+        "rows": [
+          ["Bit-level disk image", "Deleted files, slack space, history", "Live memory"],
+          ["Memory dump", "Processes, connections, in-memory code", "Files already deleted"],
+          ["Packet capture", "Exact request text", "Activity outside the capture window"],
+          ["Flow records", "Hosts, times, byte counts", "Payload and content"],
+          ["Virtual machine snapshot", "Current state for a rollback", "Every sector and past changes"]
+        ]
+      },
+      "steps": [
+        "The deleted-file question needs the bit-level image, because a file copy would drop the deleted data.",
+        "The in-memory malware question needs the memory dump, taken before the host is powered off.",
+        "The request-text question needs a packet capture from the time of the attack.",
+        "The week-long contact question needs flow records, and the snapshot is kept only for the rollback, not as evidence."
+      ]
+    },
+    "trap": {
+      "wrong": "A virtual machine snapshot taken after the incident is a forensic image of the host.",
+      "why": "A snapshot records the current state so the machine can be rolled back. It does not hold every sector or the history of changes before the snapshot. Take a bit-level copy when the evidence needs the full disk."
+    },
+    "checkIds": ["sy8-4-8-mcq-002", "sy8-4-8-mcq-003", "sy8-4-8-mcq-004", "sy8-4-8-mcq-006", "sy8-4-8-mcq-016"]
+  },
+  {
+    "id": "sy8-4-investigation-integrity",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Collect, protect and read the evidence",
+    "objectiveIds": ["4.8"],
+    "meaning": [
+      "Evidence must survive the investigation and the review that follows it. That means proving the copy is unchanged, recording who handled it, and reading it without altering it.",
+      "An analyst cares because a correct conclusion from a changed copy is worth nothing in a legal or disciplinary process. The handling rules are part of the evidence, not paperwork around it."
+    ],
+    "rule": [
+      "Hash the source when it is collected, then hash the copy before analysis. A match proves that the copy is identical to the original. It does not prove that the log was complete or that the clock was right.",
+      "Record a chain of custody: each transfer of an item, with the person, the time, the place and the reason. An unbroken record answers the question of what happened to the evidence between seizure and analysis.",
+      "Ask for approval before you search an employee's laptop or mailbox. Human resources and legal staff decide, because the search touches employment rules and privacy duties as well as security. The service desk and the network team do not grant that authority.",
+      "Forward logs to a central store as they are written. An attacker with administrator rights can clear the local event log, and the central copy is then the only record. A nightly disk backup is not a substitute, because it can be overwritten and it holds the cleared state.",
+      "Normalize timestamps to one time zone before you correlate sources. A server in one region and a firewall in another can be two hours apart, and an unadjusted timeline will put cause after effect.",
+      "Filter a large log on the field you need instead of reading it from the top. Use raw logs for the exact entries in one hour and a dashboard for the trend across a month. A scheduled automated report gives the same summary every week without anyone building it.",
+      "Legal staff decide what may be released when law enforcement or another outside party asks for logs that may hold customer data. Record the queries you used, so another analyst can repeat the search and reach the same result."
+    ],
+    "example": {
+      "intro": "An analyst prepares a log for a case that may reach a court.",
+      "table": {
+        "caption": "Need and control",
+        "head": ["Need", "Control"],
+        "rows": [
+          ["Prove the copy is unchanged", "Hash at collection and before analysis"],
+          ["Show every handover", "Chain of custody record"],
+          ["Search an employee laptop", "Approval from human resources and legal"],
+          ["Survive a cleared local log", "Central log forwarding"],
+          ["Line up two regions", "One time zone for every timestamp"]
+        ]
+      },
+      "steps": [
+        "The analyst hashes the log on the server, copies it, and hashes the copy before opening it.",
+        "Each person who receives the copy signs the custody record with a time and a reason.",
+        "Human resources and legal staff approve the laptop search in writing before it starts.",
+        "The analyst converts every timestamp to one zone, filters on the account, and records the query."
+      ]
+    },
+    "trap": {
+      "wrong": "The hash of the log matches, so the log is complete for that day.",
+      "why": "A matching hash proves that the copy equals the original file. It says nothing about entries that were never written, were cleared before collection, or carry a wrong clock. Completeness needs a second source, such as a central log store."
+    },
+    "checkIds": ["sy8-4-8-mcq-005", "sy8-4-8-mcq-007", "sy8-4-8-mcq-017", "sy8-4-8-mcq-018", "sy8-4-8-mcq-022"]
+  }
+]

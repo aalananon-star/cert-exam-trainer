@@ -1,0 +1,129 @@
+[
+  {
+    "id": "sy8-5-4-privacy-roles",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Controllers, processors and privacy rights",
+    "objectiveIds": ["5.4"],
+    "meaning": [
+      "Personal data is any fact that can point to one person, such as a name, an address, a date of birth or a customer number. A privacy law gives that person rights over the data, and it gives the organization duties.",
+      "An analyst cares because the answer to \"who decides\" and \"who acts\" decides who must answer a request, and because a request that looks simple can reach several systems and suppliers."
+    ],
+    "rule": [
+      "The controller decides why personal data is collected and how it is used. The controller sets the purpose, the retention period and the lawful basis for the processing.",
+      "The processor handles personal data only on the controller's instructions. A cloud host, a payroll bureau or a mail service is often a processor. A processor that uses the data for its own purpose becomes a controller for that use.",
+      "The right to be forgotten, also called erasure, lets a person ask for their data to be deleted when no law requires the organization to keep it. The right to correction lets them fix wrong data. The right to restriction of processing lets them keep the data but stop its use, for example for research.",
+      "Consent models differ. Under an opt-in model the organization may use the data only after the person agrees. Under an opt-out model it may use the data until the person refuses. Opt-in is the safer default for marketing and for sensitive data.",
+      "Ownership does not move when data is stored elsewhere. A company that collects customer records still owns them when a provider stores them in a cloud service. The provider holds the data, and the collecting company answers for it.",
+      "A request from a customer goes to the controller, and the controller passes the work to each processor. Record where the copies live, or the deletion is incomplete."
+    ],
+    "example": {
+      "intro": "A retailer runs an online store. It uses a mail provider for receipts and a research firm for surveys.",
+      "table": {
+        "caption": "Roles in one retail data flow",
+        "head": ["Role", "Party", "What it decides"],
+        "rows": [
+          ["Controller", "Retailer", "Purpose, retention and lawful basis"],
+          ["Processor", "Mail provider", "Sends receipts on instruction"],
+          ["Processor", "Survey firm", "Runs surveys on instruction"],
+          ["Data subject", "Customer", "Asks for correction or erasure"]
+        ]
+      },
+      "steps": [
+        "The customer asks the retailer to delete the account data. The retailer is the controller, so it owns the answer.",
+        "No law requires the retailer to keep the shopping history, so the right to be forgotten applies.",
+        "The retailer deletes its own copy and tells both processors to delete theirs.",
+        "The retailer logs the request and the date each copy went. The log is the evidence that the request was met."
+      ]
+    },
+    "trap": {
+      "wrong": "The cloud provider stores the records, so the provider must answer the deletion request.",
+      "why": "Storage is not ownership. The collecting company is the controller and answers the request. It then instructs each processor to delete its copy. A reply that names only the provider leaves the customer without an answer."
+    },
+    "checkIds": ["sy8-5-4-mcq-009", "sy8-5-4-mcq-010", "sy8-5-4-mcq-005", "sy8-5-4-mcq-007", "sy8-5-4-mcq-008"]
+  },
+  {
+    "id": "sy8-5-4-retention-holds",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Retention schedules, legal holds and disposal",
+    "objectiveIds": ["5.4"],
+    "meaning": [
+      "A retention schedule names each class of record, how long to keep it and what to do at the end. A legal hold is a notice that suspends deletion for a matter such as a lawsuit, an investigation or an audit.",
+      "An analyst cares because a deletion job that runs during a hold destroys evidence. The mistake is hard to undo, and it can lead to a penalty."
+    ],
+    "rule": [
+      "Set the retention period from a law, a contract or a business need, and record the reason. Transaction records, health records and employment records each follow their own rule.",
+      "At the end of the period the record goes through controlled disposal: a documented and approved deletion or destruction. A deletion with no record cannot show that it happened.",
+      "A legal hold overrides the schedule. When a hold arrives, stop every deletion path for the named records and the named people, including backups and supplier copies. Keep the notice and a log that shows deletion stopped.",
+      "A court order to produce records is not a request to delete. Preserve the records, keep them unchanged, and produce them as ordered.",
+      "A customer request can collide with a hold. If the person asks for a correction while the record is held, keep the record as it is and log the request for later. Deleting or changing held data breaks the hold.",
+      "When the hold ends, the schedule applies again. Resume deletion for the records that are now past their period, and record the release."
+    ],
+    "example": {
+      "intro": "A bank keeps transaction records for seven years. A dispute about a transfer from 2021 arrives in 2026.",
+      "table": {
+        "caption": "Three record classes during one dispute",
+        "head": ["Record", "Schedule", "Hold state"],
+        "rows": [
+          ["Transfer log, 2021", "Keep 7 years", "Held: dispute"],
+          ["Marketing list, 2024", "Delete after 2 years", "No hold"],
+          ["Email archive", "Keep 3 years", "Held: dispute"]
+        ]
+      },
+      "steps": [
+        "The transfer log is inside its seven years anyway, so it stays.",
+        "The legal hold also covers the email archive, so the nightly deletion job skips every message about the dispute.",
+        "The marketing list is past two years and is not held, so it goes through controlled disposal with a signed record.",
+        "When the dispute closes, the team records the release and returns the held records to the normal schedule."
+      ]
+    },
+    "trap": {
+      "wrong": "The retention job runs on a schedule, so it can delete the held records and the team can restore them later.",
+      "why": "A backup may not hold every version, and a deletion during a hold is itself a failure. The hold requires deletion to stop for the named records. A restored copy does not undo the gap in the record or the breach of the hold."
+    },
+    "checkIds": ["sy8-5-4-mcq-011", "sy8-5-4-mcq-012", "sy8-5-4-mcq-013", "sy8-5-4-mcq-014", "sy8-5-4-mcq-022"]
+  },
+  {
+    "id": "sy8-5-4-evidence-consequences",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Compliance evidence, monitoring and consequences",
+    "objectiveIds": ["5.4"],
+    "meaning": [
+      "Compliance is not a claim that controls exist. It is evidence that they work: records, attestations, acknowledgements and monitoring results that an auditor or a regulator can check.",
+      "An analyst cares because the evidence decides the outcome of an audit, and because the consequences of a gap reach money, licence and reputation."
+    ],
+    "rule": [
+      "An attestation is a formal signed statement, often from a supplier, that its controls meet an agreed standard. It is evidence, and it still needs a check.",
+      "Training completion needs a record per person: a dated acknowledgement that the person read and understood the policy. A slide deck with no names proves nothing.",
+      "Compliance monitoring is routine work: collect an attestation each year, track who signed the policy, sample access reviews, and compare the results with the requirement. It finds drift before an auditor does.",
+      "Consequences of non-compliance take several forms. A regulator can impose a financial penalty or suspend a licence. A contract can set a penalty payment. Customers can leave, and the public loss of trust damages reputation.",
+      "Training topics follow the risk. Anti-money laundering and counter-terrorism financing training teaches staff to spot transfers that may fund crime. Anti-bribery training tells staff how to answer a gift or a favour from a supplier.",
+      "Measure the programme, not the paperwork: the share of staff who finished on time, the share of suppliers with a current attestation, and the number of open findings."
+    ],
+    "example": {
+      "intro": "A payments company prepares for a regulatory examination.",
+      "table": {
+        "caption": "Evidence before the examination",
+        "head": ["Requirement", "Evidence held", "Status"],
+        "rows": [
+          ["Annual anti-bribery training", "Signed acknowledgements, 412 of 430 staff", "Gap: 18 staff"],
+          ["Supplier attestations", "38 of 40 current", "Gap: 2 suppliers"],
+          ["Access review", "Quarterly samples, 4 of 4", "Met"]
+        ]
+      },
+      "steps": [
+        "The acknowledgement records answer the training question, because each one carries a name and a date.",
+        "Two supplier attestations are out of date, so the team requests them before the examination starts.",
+        "The access review samples are complete and current, so they support the control.",
+        "The team records each gap with an owner and a date. The report can then show a plan, not just a failure."
+      ]
+    },
+    "trap": {
+      "wrong": "The company finished the training course, so it can show compliance with the training rule.",
+      "why": "A finished course shows that the course ran. The rule asks for evidence per person, such as a dated acknowledgement. A completion report with no names or dates leaves the regulator unable to test the claim."
+    },
+    "checkIds": ["sy8-5-4-mcq-002", "sy8-5-4-mcq-015", "sy8-5-4-mcq-021", "sy8-5-4-mcq-023", "sy8-5-4-mcq-024"]
+  }
+]

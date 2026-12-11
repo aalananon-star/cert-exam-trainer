@@ -1,0 +1,133 @@
+[
+  {
+    "id": "sy8-4-account-lifecycle",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Accounts from hire to exit",
+    "objectiveIds": ["4.5"],
+    "meaning": [
+      "An account has a life. Someone proves who they are, the account is created, it is used and changed, and finally it is closed. Each stage has its own control, and a gap at any stage leaves an opening.",
+      "An analyst cares because most access incidents come from a stage that was skipped, not from a clever attack. The usual causes are an account created for the wrong person, rights that stayed after a job move, and an account still active after the worker left."
+    ],
+    "rule": [
+      "Identity proofing confirms that the person is who they claim to be before any account exists. The check uses documents or records the organization trusts, such as a passport and a signed contract, and a staff member compares them. A new hire who never proves identity should not get an account.",
+      "Provisioning creates the account, adds the roles and groups the job needs, and issues the equipment. It often happens before the first sign-in, so the worker can start on day one. Give the new account the least access the job needs, and add more only when a task requires it.",
+      "Deprovisioning runs when a person leaves or a contract ends. Disable the account, revoke its active sessions, remove its roles and recover the equipment. Disabling alone is not enough. An open session or a token can keep working until it expires, and a role left in place can be given to the next person by mistake.",
+      "A move inside the company needs both halves: add the new role and remove the old one. When the old role stays, the account collects rights it no longer needs. That slow growth is privilege creep, and it turns an ordinary account into a powerful one over time.",
+      "An access review asks the owner of each system to confirm that every account still needs its access. Reviews find orphaned accounts, rights left after a move, and accounts nobody can explain. Run reviews on a schedule and after a big change, and record who approved each decision.",
+      "Not every account belongs to a person. A service account runs a job and should hold only the rights that job needs. Rotate its credential on a schedule and stop staff from signing in with it, because a shared service account hides who did what. A privileged account gives administration rights and should cover one system where possible, not the whole directory. An emergency access account stays sealed for the day normal sign-in fails, so protect its credential, limit who can open it, and test it before you need it."
+    ],
+    "example": {
+      "intro": "An access review looks at four accounts on the finance application.",
+      "table": {
+        "caption": "Access review extract",
+        "head": ["Account", "Stage", "Last sign-in", "Action"],
+        "rows": [
+          ["n.ibrahim", "Provisioned Monday", "Never", "Keep, with only the finance role"],
+          ["t.okafor", "Moved from warehouse", "Today", "Remove the warehouse role"],
+          ["contractor-17", "Contract ended Friday", "12 days ago", "Disable, revoke sessions, remove roles"],
+          ["svc-report", "Service account", "Nightly job", "Keep, rotate the credential"]
+        ]
+      },
+      "steps": [
+        "The new analyst has the finance role only, so the account matches the job on day one.",
+        "t.okafor can still open the warehouse folder after the move. The review removes that role, and the account drops back to the payroll rights it needs.",
+        "The contractor account still signs in after the contract ended. The team disables it, revokes its sessions and removes its roles, instead of only changing the password.",
+        "The service account has one job and one set of rights, so it stays. The team rotates its credential and confirms that no person signs in with it."
+      ]
+    },
+    "trap": {
+      "wrong": "The worker left on Friday and the account was disabled, so the account is closed.",
+      "why": "Disabling stops new sign-ins, but an open session or a token can continue, and the roles and mailbox may stay in place. Revoke the sessions, remove the roles and ask the owner to confirm that no job still runs under the account."
+    },
+    "checkIds": ["sy8-4-5-mcq-001", "sy8-4-5-mcq-002", "sy8-4-5-mcq-003", "sy8-4-5-mcq-027"]
+  },
+  {
+    "id": "sy8-4-access-control-models",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Access control models",
+    "objectiveIds": ["4.5"],
+    "meaning": [
+      "An access control model answers one question: what decides whether this request is allowed? The models differ in who makes the decision and what evidence they use.",
+      "An analyst reads the clue in the scenario and names the model. The clue is rarely the word in the answer. It is the person or the rule that makes the decision."
+    ],
+    "rule": [
+      "In discretionary access control, the owner of the resource decides. The owner of a folder can share it with two colleagues and remove them later without an administrator. It is flexible, and it depends on each owner making good choices.",
+      "In mandatory access control, the system decides from labels. Each object carries a classification, each user carries a clearance, and the system compares them. The user cannot pass the label on to someone else, and the owner cannot override the comparison.",
+      "In role-based access control, the job decides. Permissions are attached to a role, and people get the role, so every member of the help desk gets the same set of rights. A job move means a change of role, which is easy to review.",
+      "In rule-based access control, one fixed rule applies to every user, whatever the job. A network location, a device state or another fixed condition can drive it. Administrators set the rule, and the owner of the resource does not.",
+      "Time-based access control adds a clock. The night shift may open the dispatch folder only between 22:00 and 06:00, and the same person is refused at noon. Just-in-time access grants rights for a short window, such as a 40-minute migration, then removes them and records the grant.",
+      "Read the scenario in order. Ask who decides: the owner (discretionary), the label and clearance (mandatory), the role or group (role-based), or one rule for all users (rule-based). If a clock or a short window sets the limit, the answer is time-based or just-in-time."
+    ],
+    "example": {
+      "intro": "Four requests reach the same file server on one morning.",
+      "table": {
+        "caption": "Who decides, request by request",
+        "head": ["Request", "Model", "What decides"],
+        "rows": [
+          ["A project lead shares a folder with two colleagues", "Discretionary", "The owner of the folder"],
+          ["A document marked secret is refused to a user without clearance", "Mandatory", "The label and the clearance"],
+          ["Every help desk member gets the same rights", "Role-based", "The help desk role"],
+          ["The night shift may open a folder only after 22:00", "Time-based", "The clock"]
+        ]
+      },
+      "steps": [
+        "The project lead acts as the owner, so the model is discretionary. No administrator is needed.",
+        "The secret label and the missing clearance decide the second request, so the model is mandatory.",
+        "The help desk group carries the rights, so every member gets the same set. That is role-based control.",
+        "The clock decides the last request. The same user is allowed at night and refused in the day, which is time-based control."
+      ]
+    },
+    "trap": {
+      "wrong": "Rule-based and role-based control are the same, because both check a rule.",
+      "why": "Role-based control checks the role or group a person holds, so two people with different jobs can get different access. Rule-based control applies one condition to every user, whatever the job. Ask whether the job title changes the answer."
+    },
+    "checkIds": ["sy8-4-5-mcq-015", "sy8-4-5-mcq-016", "sy8-4-5-mcq-017", "sy8-4-5-mcq-018", "sy8-4-5-mcq-019"]
+  },
+  {
+    "id": "sy8-4-federation-authentication",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Federation, factors and passwords",
+    "objectiveIds": ["4.5"],
+    "meaning": [
+      "A sign-in now crosses systems. A person may sign in once, open a partner application, and use a token or a key instead of a password. The protocols behind that are easy to mix up, and each one carries a different risk.",
+      "An analyst needs to know which protocol does which job, what counts as a second factor, and what current password guidance says. These choices decide how much a stolen password or a stolen session is worth."
+    ],
+    "rule": [
+      "Single sign-on lets a person sign in once and then open many applications without a second sign-in. The gain is fewer passwords and one place to disable access. The risk is that the one session reaches every connected application, so a stolen session is worth more. Disabling the central account must end access everywhere.",
+      "Federation extends that trust between organizations. The user signs in at their own identity provider, and the partner application accepts the result. The partner does not store the user's password. It trusts an assertion, which is a signed statement about the user.",
+      "SAML carries that sign-in assertion between systems for web applications. OAuth lets an application ask an authorization server for a token, so the application receives limited access instead of the password. LDAP is a directory lookup. It reads accounts and group memberships, and it does not by itself sign a user in to a web application.",
+      "Multifactor authentication combines factors from different categories: something you know (a password), something you have (a token, a phone, a passkey) and something you are (a fingerprint). Two passwords are not two factors. A hard token is a separate device, a soft token is an app on a phone, and a backup code keeps a user working when the phone is lost, so plan for that case.",
+      "A passkey is a device-bound key, unlocked by a fingerprint or a screen lock, with no password to type. It resists phishing because the key is tied to the site. It is passwordless sign-in, not a password with a second code.",
+      "Password guidance has changed. Length matters more than forced complexity, so a minimum of 16 characters is stronger than a rule about symbols. Do not force a change every 30 days; change on evidence of compromise. Screen new passwords against lists from known breaches and block a match. Keep evidence that the rules are set on every system, such as a policy report from the identity system, because one screenshot of one account proves very little."
+    ],
+    "example": {
+      "intro": "A company plans sign-in for a new portal and a partner expense tool.",
+      "table": {
+        "caption": "Need and the fitting control",
+        "head": ["Need", "Control"],
+        "rows": [
+          ["Partner accepts our sign-in without a new password", "Federation with a SAML assertion"],
+          ["Portal reads calendar access without the password", "An OAuth token"],
+          ["Application checks group membership", "An LDAP lookup"],
+          ["Staff member loses the phone with the authenticator app", "A backup code"],
+          ["Sign-in with a fingerprint and no password", "A passkey"]
+        ]
+      },
+      "steps": [
+        "The partner trusts our identity provider, so the password stays with us and the partner accepts an assertion.",
+        "The calendar tool needs limited access, not the password, so it receives an OAuth token for that scope.",
+        "The application reads groups from the directory through LDAP. That lookup does not replace the sign-in itself.",
+        "The lost phone breaks the soft token, so the backup code gets the user through the day and the old token is removed.",
+        "The fingerprint unlocks a device-bound key, so the user never types a password. That is a passkey."
+      ]
+    },
+    "trap": {
+      "wrong": "OAuth gives the application the user's password, so the application can sign in for the user.",
+      "why": "OAuth issues a token with a limited scope. The password stays with the user and the authorization server. An application that asks for the password is not using OAuth as designed."
+    },
+    "checkIds": ["sy8-4-5-mcq-004", "sy8-4-5-mcq-005", "sy8-4-5-mcq-006", "sy8-4-5-mcq-013", "sy8-4-5-mcq-028"]
+  }
+]

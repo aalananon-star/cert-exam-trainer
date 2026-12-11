@@ -1,0 +1,132 @@
+[
+  {
+    "id": "sy8-4-incident-preparation",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Preparation, playbooks and exercises",
+    "objectiveIds": ["4.7"],
+    "meaning": [
+      "Incident response runs through phases: preparation, detection and analysis, containment, eradication, recovery, and the review after the event. Preparation is the phase that decides how well the others go.",
+      "An analyst cares because a team that has never practised loses time on roles, contacts and first actions while the attacker keeps moving. Practice turns a plan on paper into steps people can follow under pressure."
+    ],
+    "rule": [
+      "A playbook gives the agreed steps for one kind of incident, such as ransomware, a stolen laptop or a phishing campaign. It names the first actions, the people to call, the evidence to keep and the point where leadership takes over. Keep it short enough to use during the incident, and update it after every real event and exercise.",
+      "A tabletop exercise gathers the team in a room to talk through a scenario, with no systems touched. It tests decisions, roles and communication: who calls whom, who speaks to the customer, who authorises a shutdown. It is cheap and safe, and it finds gaps in the plan before they cost time.",
+      "A simulation runs the tools and steps in a safe environment. It tests whether the procedures and the technology work together, for example whether a containment command reaches the host and whether the backup really restores. It costs more to arrange, and it proves more about the mechanics.",
+      "Threat hunting is a search for quiet activity that no alert has flagged. The analyst starts from a hypothesis, such as a stolen account used only at night, then searches endpoint and identity logs for the pattern. A confirmed find becomes a new detection rule, so the hunt improves the alerting.",
+      "Preparation also covers the plain items: current contact lists, access to the tools, tested backups, a named incident commander, a communication template, and a working relationship with legal staff and the insurer. Test the emergency contact route, not only the main one.",
+      "During an incident, the incident commander coordinates the response and sets the order of work. Technical leads do the hands-on steps and report back. One person speaks for the response, so the team does not give two different accounts."
+    ],
+    "example": {
+      "intro": "A team plans its first year of incident exercises.",
+      "table": {
+        "caption": "Exercise and what it proves",
+        "head": ["Exercise", "How it runs", "What it tests"],
+        "rows": [
+          ["Tabletop", "Talk through ransomware in a room", "Roles, decisions, contacts"],
+          ["Simulation", "Run the steps in a test environment", "Tools and procedures"],
+          ["Backup restore test", "Restore one system from a copy", "That the backup works"],
+          ["Threat hunt", "Search logs for a hypothesis", "Detection coverage"]
+        ]
+      },
+      "steps": [
+        "The tabletop shows that nobody had the insurer's out-of-hours number, so the team fixes the contact list.",
+        "The simulation shows that the containment command works, and that one host ignores it, so the team fixes the tool.",
+        "The restore test shows that the backup needs a newer agent, so the team updates it before an incident.",
+        "The hunt finds a quiet account, and the team turns the pattern into a detection rule."
+      ]
+    },
+    "trap": {
+      "wrong": "A tabletop exercise proves that the tools and the backups work.",
+      "why": "A tabletop touches no systems. It tests people, decisions and communication. Use a simulation or a restore test when you need to prove that a tool, a command or a backup actually works."
+    },
+    "checkIds": ["sy8-4-7-mcq-001", "sy8-4-7-mcq-002", "sy8-4-7-mcq-003", "sy8-4-7-mcq-017", "sy8-4-7-mcq-023"]
+  },
+  {
+    "id": "sy8-4-containment-recovery",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Contain, eradicate, recover",
+    "objectiveIds": ["4.7"],
+    "meaning": [
+      "Once an incident is confirmed, the team must stop the spread, remove the cause and bring service back. These three phases decide how much damage the incident does and how long it lasts.",
+      "An analyst cares because the first action is often wrong in a tempting way. A quick shutdown feels safe, yet it can destroy the evidence that shows how far the attacker reached."
+    ],
+    "rule": [
+      "Containment stops the spread with the smallest set of systems that works. Isolating a whole site for one infected laptop causes business harm that the attacker did not. Isolating too little lets the malware reach the file shares. Choose the boundary from the evidence, then widen it if the evidence shows more spread.",
+      "How you contain matters when memory holds evidence. Disconnect the host from the network but keep it powered, so the memory and the running processes stay available for capture. A shutdown clears memory, and a restart can trigger destructive code that was waiting.",
+      "Collect in order of volatility: memory first, then the disk image, then remote logs. Memory holds the process list, keys and malware that never touched the disk. The longer a host runs, the more that evidence changes, so capture it before anything else.",
+      "Eradication removes the cause, not only the symptom. Remove the malware and its persistence, disable the accounts the attacker used, close the vulnerability that let them in, and then verify that the host is clean. A reboot that hides the symptom leaves the way in open.",
+      "Recovery restores service from clean backups, applies the missing patches, validates the restored data, and watches the systems closely after the return. Bring services back in stages, because a fast full return can hide a repeat infection.",
+      "A ransom note needs a calm first step. Involve legal staff, leadership and the insurer before anyone contacts the attacker, and do not reply alone to learn the terms. Preserve the note and the evidence, check whether clean backups exist, and let the people with authority decide on payment and negotiation. External notification duties belong to legal and compliance staff, not to the first responder."
+    ],
+    "example": {
+      "intro": "Malware spreads from a workstation to file shares, and the team also needs its memory.",
+      "table": {
+        "caption": "Situation and first action",
+        "head": ["Situation", "First action", "Reason"],
+        "rows": [
+          ["Malware spreading, memory needed", "Isolate from the network, keep it powered", "Preserves memory and stops the spread"],
+          ["Ransom note on a server", "Call legal, leadership and the insurer", "Authority and duties sit with them"],
+          ["Host cleaned of malware", "Close the entry point and verify", "Eradication removes the cause"],
+          ["Service ready to return", "Restore from a clean backup, then watch", "Recovery needs clean data"]
+        ]
+      },
+      "steps": [
+        "The team isolates the workstation at the switch, so the shares stop receiving traffic while the memory stays intact.",
+        "The analyst captures memory first, then images the disk, then pulls the remote logs.",
+        "Eradication removes the malware, disables the stolen account and patches the flaw that let it in.",
+        "Recovery restores from a backup taken before the infection, checks the data, and watches the shares for a repeat."
+      ]
+    },
+    "trap": {
+      "wrong": "Shut the infected host down at once, because a powered-off host cannot spread malware.",
+      "why": "A shutdown clears the memory, which may hold the only copy of the malware and its process list, and a restart can trigger destructive code. Isolate the host from the network and keep it powered when memory matters."
+    },
+    "checkIds": ["sy8-4-7-mcq-005", "sy8-4-7-mcq-008", "sy8-4-7-mcq-009", "sy8-4-7-mcq-010", "sy8-4-7-mcq-016"]
+  },
+  {
+    "id": "sy8-4-evidence-notifications",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Evidence, notifications and lessons learned",
+    "objectiveIds": ["4.7"],
+    "meaning": [
+      "An incident ends with three duties: keep the evidence usable, tell the right people, and learn what to fix. Each duty has a rule that is easy to break under time pressure.",
+      "An analyst cares because a strong technical response can still fail in court, in a regulator's letter or in the next incident if the evidence, the notice or the review is handled badly."
+    ],
+    "rule": [
+      "A chain of custody records who held an item, when, where and why, from seizure to analysis and storage. The record must be unbroken, and each transfer needs a signature. Without it, a disk image or a laptop can be challenged as altered.",
+      "Hash the image when it is collected and again before analysis. A matching hash proves that the copy is identical to the original. Use a write blocker so nothing writes to the source, and work only on the copy. Opening files on the original disk changes it.",
+      "A legal hold suspends deletion when a lawsuit is likely, even before a formal claim. It covers chat records, mail and files that the retention schedule would otherwise remove. Electronic discovery is the process that finds and hands over those records to the legal team.",
+      "Notifications fall into two groups. An internal advisory warns staff about an active campaign, such as a phishing wave, and needs no outside approval. External notices go to a regulator, to law enforcement or to customers. Legal and compliance staff decide which are required and when, because the duty comes from law and contract, not from the technical team.",
+      "The post-incident report for leadership holds a timeline, the impact, the root cause and the actions agreed, each with an owner and a date. Raw packet captures and full memory images are evidence for the investigation, not material for a leadership summary.",
+      "Hold the lessons-learned review soon after recovery, while memories are fresh. Focus on causes and fixes, not on blame. Root cause analysis looks for the weakness that let the incident happen: a missing control, a slow detection, a process nobody owned. The person who clicked the link is a symptom, and naming them fixes nothing."
+    ],
+    "example": {
+      "intro": "A phishing incident is closed and the team works through the follow-up duties.",
+      "table": {
+        "caption": "Duty and evidence",
+        "head": ["Duty", "Record", "Owner"],
+        "rows": [
+          ["Keep the evidence usable", "Chain of custody form", "First responder"],
+          ["Prove the copy is unchanged", "Hash at collection and before analysis", "Forensics analyst"],
+          ["Warn staff about the campaign", "Internal advisory", "Security team"],
+          ["Report to a regulator", "External notice", "Legal and compliance"],
+          ["Fix the cause", "Actions with owners and dates", "Incident commander"]
+        ]
+      },
+      "steps": [
+        "The responder logs each transfer of the laptop and images its disk through a write blocker.",
+        "The analyst compares the two hashes before opening the copy, and records the result.",
+        "The security team sends an internal advisory while legal staff decide whether the regulator must be told.",
+        "The review finds that the mail filter missed the attachment type, so the fix targets the filter and the training, not the user."
+      ]
+    },
+    "trap": {
+      "wrong": "The root cause is the employee who clicked the link, so the fix is to discipline that employee.",
+      "why": "One click is not a cause that a control can fix. The weakness is why the message arrived, why the attachment ran and why nobody noticed sooner. Fix the filter, the endpoint control and the detection, and the same click does less harm."
+    },
+    "checkIds": ["sy8-4-7-mcq-013", "sy8-4-7-mcq-018", "sy8-4-7-mcq-019", "sy8-4-7-mcq-021", "sy8-4-7-mcq-025"]
+  }
+]

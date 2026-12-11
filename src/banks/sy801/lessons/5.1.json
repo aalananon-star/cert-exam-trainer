@@ -1,0 +1,150 @@
+[
+  {
+    "id": "sy8-5-1-document-hierarchy",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Policy, standard, procedure and runbook",
+    "objectiveIds": ["5.1"],
+    "meaning": [
+      "Security documents sit in layers. At the top, a policy states what the organization intends and who has the authority to decide. Under it, standards, procedures and runbooks turn that intent into rules and steps that people can follow.",
+      "An analyst cares because the layer tells you what a document can settle. Ask for the policy when the question is who may approve access, and for the procedure when the question is the next step to take."
+    ],
+    "rule": [
+      "A policy is short and states intent, responsibility and authority. It does not give settings or steps. The information security policy is the top policy, and every other security document must fit under it.",
+      "A standard is one measurable rule that can be checked, such as an approved algorithm, a minimum key length or a password length. A standard turns policy into something an auditor can test.",
+      "A procedure gives the ordered steps for one task, such as restoring a mailbox. A standard operating procedure (SOP) covers a routine activity that repeats, for example the nightly backup.",
+      "A runbook is narrower than a procedure. It gives the steps for one alert or one system, so an operator on call can follow it without reading the wider procedure.",
+      "A guideline is advice that helps a team meet a standard, but it is not itself a requirement. A benchmark is a published list of secure settings to compare a build against. A reference architecture is a model design to copy and adapt.",
+      "An advisory is an outside warning about a flaw, with the affected versions and the fixed release. It is not an internal rule."
+    ],
+    "example": {
+      "intro": "A team writes four documents for laptop encryption.",
+      "table": {
+        "caption": "Four documents for one control",
+        "head": ["Document", "What it says", "Can an auditor test it?"],
+        "rows": [
+          ["Information security policy", "Data on company laptops must stay confidential", "No, it states intent"],
+          ["Encryption standard", "Approved algorithm, with a key of at least 256 bits", "Yes, one measurable rule"],
+          ["Encryption procedure", "Steps to turn encryption on for a laptop", "Partly, by following the steps"],
+          ["Laptop encryption runbook", "Steps for the alert that reports a laptop with no encryption", "Yes, for that one alert"]
+        ]
+      },
+      "steps": [
+        "The policy says why encryption matters and who must comply. It leaves the choice of algorithm to the standard.",
+        "The standard gives the setting that a check can measure, so an auditor compares each laptop with one rule.",
+        "The procedure lists the order of work for a technician, and the runbook narrows it to the one alert an operator sees at night.",
+        "If someone asks which algorithm to use, the standard answers. If someone asks who approved the rule, the policy and its owner answer."
+      ]
+    },
+    "trap": {
+      "wrong": "The policy names the approved algorithm, so the team can skip the standard.",
+      "why": "A policy states intent and authority; it does not carry settings. The algorithm and key length belong in a standard, which is measurable. Keeping them in the policy makes the rule hard to test and hard to update."
+    },
+    "checkIds": [
+      "sy8-5-1-mcq-003",
+      "sy8-5-1-mcq-004",
+      "sy8-5-1-mcq-006",
+      "sy8-5-1-mcq-007",
+      "sy8-5-1-mcq-018"
+    ]
+  },
+  {
+    "id": "sy8-5-1-named-policies",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "The policies a company keeps",
+    "objectiveIds": ["5.1"],
+    "meaning": [
+      "Beyond the top policy, a company keeps a set of named policies for the parts of work that carry the most risk. Each one states rules of behavior for a group of people, and each must fit under the information security policy.",
+      "An analyst meets these policies in reviews. A finding often says which policy was broken, and the fix is a change to that policy or to the training that explains it."
+    ],
+    "rule": [
+      "An acceptable use policy (AUP) states what staff may and may not do with company systems, accounts and data. It covers personal use, email, internet access and the handling of company information.",
+      "A clean desk policy keeps sensitive papers and devices out of sight when a desk is left. It is a physical rule, so it names what must be put away and locked.",
+      "A bring your own device (BYOD) policy sets the conditions for personal phones and laptops that hold company data. Typical conditions are enrollment in management, a screen lock, and a remote wipe of work data when the device is lost.",
+      "A data classification and retention policy gives each class of data a label, and states how long that class is kept before disposal. A disposal policy then names the approved method for each medium, such as shredding paper and crypto-erasing or destroying disks.",
+      "A vulnerability disclosure policy gives an outside researcher a route to report a flaw and states what the company promises in return, such as a response time and no legal action for a good-faith report.",
+      "A privacy policy states what personal data is collected, why, and how long it is kept. An access control policy states who may approve access and how often access is reviewed.",
+      "An incident response policy states who may declare an incident and who must be told. The incident response plan holds the detailed steps and contacts."
+    ],
+    "example": {
+      "intro": "A review of a customer portal finds four gaps. Each gap points at a different policy.",
+      "table": {
+        "caption": "Gaps and the policy that covers each",
+        "head": ["Gap", "Policy that should cover it", "Rule the policy needs"],
+        "rows": [
+          ["Staff share portal passwords in chat", "Acceptable use policy", "Passwords are personal and must not be shared"],
+          ["Personal phones hold portal data", "Bring your own device policy", "Devices are enrolled and can be wiped"],
+          ["Old exports sit on a share for years", "Retention policy", "Exports are deleted after 90 days"],
+          ["A researcher cannot find a reporting route", "Vulnerability disclosure policy", "Reports go to one address and get an answer in 5 days"]
+        ]
+      },
+      "steps": [
+        "Each gap is a behavior or a duty, so a policy is the right document to change.",
+        "The acceptable use policy and the BYOD policy cover what people do and which devices they use.",
+        "The retention policy sets the age at which an export must go, and the disclosure policy gives outsiders one reporting route.",
+        "The team updates the four policies, then tells staff and researchers where to find them."
+      ]
+    },
+    "trap": {
+      "wrong": "The incident response plan is the document that says who may declare an incident.",
+      "why": "Authority to declare belongs to the incident response policy. The plan holds the detailed steps, roles and contacts. When the two are confused, the plan grows into a policy and people cannot tell which document gives permission."
+    },
+    "checkIds": [
+      "sy8-5-1-mcq-009",
+      "sy8-5-1-mcq-010",
+      "sy8-5-1-mcq-012",
+      "sy8-5-1-mcq-013",
+      "sy8-5-1-mcq-015"
+    ]
+  },
+  {
+    "id": "sy8-5-1-data-roles-references",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Data roles and reference documents",
+    "objectiveIds": ["5.1"],
+    "meaning": [
+      "Every policy needs people who carry it out. For data, two roles matter most in reviews: the owner and the custodian.",
+      "Documents also point outside the company. A standard may cite a published technical specification, and an advisory warns about a flaw. Reading both correctly keeps a review factual."
+    ],
+    "rule": [
+      "The data owner is accountable for a data set. The owner decides how sensitive the data is (its classification) and who may access it. This is a business decision, made by the manager who answers for the data.",
+      "The data custodian keeps the data safe in day-to-day work. The custodian runs backups, replaces disks, applies the access the owner approved, and keeps the hardware running. The custodian does not decide who may see the data.",
+      "A data steward helps with quality and meaning, and a data processor handles data on behalf of another organization under a contract. Use the role names the organization defines, and say which one a task belongs to.",
+      "The access control policy states who approves access and how often each grant is reviewed. It does not list every file or every person, because those details change.",
+      "A request for comments (RFC) document is a published technical specification that defines how a protocol behaves. A standard cites it when exact behavior matters, so the rule does not drift from the specification.",
+      "An advisory is an outside notice about a flaw, with the affected versions and the fix. An internal policy can require a response time for advisories, but the advisory itself is not a company rule."
+    ],
+    "example": {
+      "intro": "An access review of a finance data set produces four tasks.",
+      "table": {
+        "caption": "Tasks and the role that decides",
+        "head": ["Task", "Role that decides", "Why"],
+        "rows": [
+          ["Set the classification of the data set", "Data owner", "Sensitivity is a business decision"],
+          ["Approve a new analyst for read access", "Data owner", "The owner approves access"],
+          ["Replace a failed disk in the database server", "Data custodian", "Hardware upkeep is operational"],
+          ["Confirm the backup job ran last night", "Data custodian", "Backups run in daily operations"]
+        ]
+      },
+      "steps": [
+        "Classification and access belong to the owner, who answers for the data and can judge its value.",
+        "The disk and the backup belong to the custodian, who keeps the service running.",
+        "The reviewer records the owner's approval before the custodian grants access.",
+        "The network standard cites an RFC for the protocol, so the team checks the published behavior rather than a vendor summary."
+      ]
+    },
+    "trap": {
+      "wrong": "The data custodian decides who may read the data, because the custodian administers the file share.",
+      "why": "Administering access is not the same as approving it. The owner decides who may see the data, and the custodian applies that decision. When one person does both, the business decision and the technical power sit together and the review loses its check."
+    },
+    "checkIds": [
+      "sy8-5-1-mcq-001",
+      "sy8-5-1-mcq-002",
+      "sy8-5-1-mcq-016",
+      "sy8-5-1-mcq-019",
+      "sy8-5-1-mcq-026"
+    ]
+  }
+]

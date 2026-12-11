@@ -1,0 +1,127 @@
+[
+  {
+    "id": "sy8-3-redundancy-availability",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Redundancy and availability",
+    "objectiveIds": ["3.4"],
+    "meaning": [
+      "Redundancy means a spare part that can take over. Availability means the service keeps answering while a part fails, which needs detection and a working failover as well as the spare.",
+      "Power, storage, network and compute each need their own plan, and each plan needs a test."
+    ],
+    "rule": [
+      "A load balancer spreads requests across servers and stops sending to one that fails its health check. Autoscaling adds servers when demand rises and removes them when it falls.",
+      "Power uses an uninterruptible power supply (UPS) to bridge the short gap until a generator starts. A surge protector clips a voltage spike. Two power supplies on separate feeds keep a server up when one feed fails.",
+      "A redundant array of independent disks (RAID) keeps a server running after a disk fails. It is not a backup: it copies the live data, including a deletion, a corruption or a ransomware encryption.",
+      "Spread copies across zones or sites so that one failure cannot take all of them. Copies in one rack or on one patch level share a common mode of failure.",
+      "Test the failover. Pull a power feed, fail a disk and stop a server in a planned window, then watch what the service does."
+    ],
+    "example": {
+      "intro": "A team lists four failures and what keeps the shop running.",
+      "table": {
+        "caption": "Failures and the parts that cover them",
+        "head": ["Failure", "What keeps the service up"],
+        "rows": [
+          ["One web server stops", "The load balancer sends traffic to the others"],
+          ["Mains power fails", "The UPS bridges, then the generator runs"],
+          ["One disk fails", "RAID rebuilds on the spare disk"],
+          ["One zone loses power", "Traffic moves to the other zone"]
+        ]
+      },
+      "steps": [
+        "The health check removes the stopped server before many users see errors.",
+        "The UPS covers the seconds before the generator takes the load.",
+        "The RAID rebuild keeps the data available, and the team still checks the backup.",
+        "The second zone carries the service while the first is down."
+      ]
+    },
+    "trap": {
+      "wrong": "RAID means the team does not need backups.",
+      "why": "RAID protects against one disk failure, not against a bad change, a deletion, ransomware or a fire. It copies the live data, so every mistake is copied too. Backups keep a separate copy that can be restored to an earlier point."
+    },
+    "checkIds": ["sy8-3-4-mcq-004", "sy8-3-4-mcq-005", "sy8-3-4-mcq-008", "sy8-3-4-mcq-009", "sy8-3-4-mcq-010"]
+  },
+  {
+    "id": "sy8-3-backup-restore",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Backups you can restore",
+    "objectiveIds": ["3.4"],
+    "meaning": [
+      "A backup is only useful when the team can restore it, in time, to the right point. A job result proves that data was copied, not that it can come back.",
+      "Copies, media, location and tests decide whether a bad day stays small."
+    ],
+    "rule": [
+      "A full backup copies everything. An incremental copies changes since the last backup of any kind. A differential copies changes since the last full. A restore may need the full plus a chain of later copies, so the chain must be complete.",
+      "Keep three copies, on two kinds of media, with one offsite or offline. An offline or immutable copy cannot be encrypted or deleted by ransomware that reaches the network.",
+      "Set retention by need and by duty. Keep daily copies for weeks, weekly for months and monthly for years if a rule requires it. A legal hold stops deletion for the named data.",
+      "Encrypt backups and keep the keys separate from the backups. A copy that cannot be decrypted is not a copy.",
+      "Test a restore on a schedule: pick files, restore them, compare them with the originals and record how long it took. That time is the real restore time, not the time the job took to copy."
+    ],
+    "example": {
+      "intro": "A team reviews its backup plan before a compliance check.",
+      "table": {
+        "caption": "Backup copies and their tests",
+        "head": ["Copy", "Where", "Retention", "Tested"],
+        "rows": [
+          ["Nightly full", "Local array", "30 days", "Three files each month"],
+          ["Weekly full", "Offsite vault", "One year", "Restore each quarter"],
+          ["Monthly archive", "Offsite, immutable", "Seven years", "Restore each year"]
+        ]
+      },
+      "steps": [
+        "The nightly copy covers the last month, and the monthly file test shows that it restores.",
+        "The weekly copy covers a longer loss, and the quarterly test proves the chain.",
+        "The monthly archive cannot be changed, so ransomware cannot encrypt it.",
+        "Each test records a restore time, which the team compares with the recovery goal."
+      ]
+    },
+    "trap": {
+      "wrong": "The backup job reported success, so the data is recoverable.",
+      "why": "A successful job shows that files were copied. It does not show that the media is readable, that the key is available or that the chain is complete. Only a restore proves recovery, and only a timed restore proves that it fits the goal."
+    },
+    "checkIds": ["sy8-3-4-mcq-011", "sy8-3-4-mcq-012", "sy8-3-4-mcq-013", "sy8-3-4-mcq-023"]
+  },
+  {
+    "id": "sy8-3-recovery-sites",
+    "exam": "SY0-801",
+    "area": "3",
+    "title": "Recovery sites, metrics and drills",
+    "objectiveIds": ["3.4"],
+    "meaning": [
+      "A recovery site is a prepared place to run the service after a loss. Its type sets how fast it can take over, and the recovery metrics say what fast must mean.",
+      "A plan that has never been exercised is a document, not a capability."
+    ],
+    "rule": [
+      "A hot site is equipped, holds current data and can take over in minutes. A warm site is equipped but needs a data restore, so it takes hours. A cold site has space, power and network only, so staff must bring hardware, which takes days.",
+      "A tabletop exercise talks through a scenario with no systems touched. A failover test moves traffic to the standby site and back. A parallel run keeps both sites live so results can be compared. A full interruption test stops the primary site, which is the riskiest and the most convincing.",
+      "The recovery time objective (RTO) is the longest outage that the service may have. The recovery point objective (RPO) is the most data, measured in time, that the service may lose. Mean time to repair (MTTR) is the average time to fix a failure. Mean time between failures (MTBF) is the average time between failures.",
+      "A disaster recovery plan names the roles, the call tree, the restore order, the dependencies, the messages to staff and customers, and the test schedule.",
+      "For a provider outage, run in more than one region or with more than one provider, and check that the standby capacity matches the load."
+    ],
+    "example": {
+      "intro": "A team records four metrics and one drill result for the order service.",
+      "table": {
+        "caption": "Recovery figures for the order service",
+        "head": ["Measure", "Value", "Meaning"],
+        "rows": [
+          ["RTO", "Four hours", "Longest allowed outage"],
+          ["RPO", "15 minutes", "Most data loss allowed"],
+          ["MTTR", "Two hours", "Average repair time so far"],
+          ["MTBF", "40,000 hours", "Average time between failures"]
+        ]
+      },
+      "steps": [
+        "The four-hour RTO rules out a cold site, because a cold site takes days.",
+        "The 15-minute RPO sets the copy and backup frequency.",
+        "The two-hour MTTR is an average of past repairs, so one long outage can still break the RTO.",
+        "The failover drill shows what really happens, and the plan is updated with what it finds."
+      ]
+    },
+    "trap": {
+      "wrong": "Our average repair time is under the target, so we meet the recovery goal.",
+      "why": "An average hides the long outages. The recovery goal applies to each outage, and one bad case can exceed it. Test the worst case, and compare the result with the objective, not with the average."
+    },
+    "checkIds": ["sy8-3-4-mcq-001", "sy8-3-4-mcq-002", "sy8-3-4-mcq-003", "sy8-3-4-mcq-017", "sy8-3-4-mcq-018"]
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "sy8-1-cia-aaa",
+    "exam": "SY0-801",
+    "area": "1",
+    "title": "The CIA triad, AAA and non-repudiation",
+    "objectiveIds": ["1.1"],
+    "meaning": [
+      "Confidentiality, Integrity, and Availability (CIA) name the three things a security control protects. Confidentiality keeps data from people who should not read it. Integrity keeps data correct and complete. Availability keeps the service ready for the people who need it.",
+      "Authentication, authorization, and accounting (AAA) describe how a system handles each person and each request. A control usually protects one CIA property, and the sign-in process applies all three AAA steps."
+    ],
+    "rule": [
+      "Confidentiality fails when data is read by the wrong person. Encryption hides the data, and access control decides who may open it.",
+      "Integrity fails when data changes without permission. A hash, a digital signature or a version check shows that a file still matches what the sender sent.",
+      "Availability fails when a service stops or slows for the people who need it. Redundancy, backups and a plan for a denial-of-service attack keep it running.",
+      "Authentication proves who the person is. A password, a code from an app, a token or a fingerprint are authentication factors.",
+      "Authorization decides what that person may do. Group membership and permissions are authorization. A signed-in user with no permission still cannot open the folder.",
+      "Accounting records what happened. A log entry with the user name, the time and the action supports a later review.",
+      "Non-repudiation means the sender cannot deny an action later. A digital signature made with a key that only that person holds gives this proof. A key shared by five people weakens it, because the signature no longer names one person."
+    ],
+    "example": {
+      "intro": "A staff member signs in to a patient record system and opens one folder. The table shows four events from the session.",
+      "table": {
+        "caption": "One session, four events",
+        "head": ["Event", "Part", "Why"],
+        "rows": [
+          ["Password and app code accepted", "Authentication", "The pair proves the account belongs to that person"],
+          ["Group membership checked", "Authorization", "The group decides which folders open"],
+          ["Folder opened and logged", "Accounting", "The log records who did what and when"],
+          ["Record checked against its hash", "Integrity", "The hash shows that the record did not change"]
+        ]
+      },
+      "steps": [
+        "The password and the app code answer the authentication question: is this the right person?",
+        "The group check answers the authorization question: may this account open this folder?",
+        "The log entry answers the accounting question: what did the account do, and when?",
+        "The hash check answers the integrity question: does the record still match the approved value?"
+      ]
+    },
+    "trap": {
+      "wrong": "A user who signed in successfully can open any file the company holds.",
+      "why": "A sign-in proves identity, not permission. Authorization decides what the account may do, and it can refuse a signed-in user. Least privilege keeps those permissions small."
+    },
+    "checkIds": ["sy8-1-1-mcq-001", "sy8-1-1-mcq-002", "sy8-1-1-mcq-003", "sy8-1-1-mcq-004", "sy8-1-1-mcq-018"]
+  },
+  {
+    "id": "sy8-1-zero-trust-least-privilege",
+    "exam": "SY0-801",
+    "area": "1",
+    "title": "Zero trust and least privilege",
+    "objectiveIds": ["1.1"],
+    "meaning": [
+      "Zero trust is a design rule: no request is trusted because it comes from inside the office network. Every request is authenticated and authorized, and the design assumes an attacker may already be inside.",
+      "Least privilege is the matching rule for permissions: each account gets only the rights it needs, for only as long as it needs them."
+    ],
+    "rule": [
+      "Under zero trust, a request from a server in the data center gets the same checks as a request from the internet.",
+      "The access decision uses the identity of the user, the health of the device and the sensitivity of the resource. A laptop with a valid sign-in but no disk encryption can be refused.",
+      "Microsegmentation puts each group of servers in a small segment that only the services it needs can reach. An attacker who takes one host cannot move freely to the rest.",
+      "Least privilege grants the smallest right that does the job. A contractor who reads one report for two weeks gets read access to that report, removed after two weeks.",
+      "Time-bound and task-bound grants beat permanent rights. An engineer who needs administrator rights for a short task gets them for the task, and they are removed at the end.",
+      "Defense in depth places more than one control on the same risk. A firewall at the edge does not protect a stolen laptop, so the laptop also carries endpoint protection.",
+      "Logging supports both ideas. Each request and each privileged action leaves a record that a reviewer can check."
+    ],
+    "example": {
+      "intro": "A company reviews three access requests under zero trust and least privilege.",
+      "table": {
+        "caption": "Three access decisions",
+        "head": ["Request", "Decision", "Reason"],
+        "rows": [
+          ["Laptop with a valid sign-in and disk encryption off, asks for the finance share", "Refused until the device is healthy", "Device health is part of the access decision"],
+          ["Contractor asks to read one report for two weeks", "Read access to that report for two weeks", "Least privilege: smallest right, shortest time"],
+          ["Payment server asks the customer database for records", "Checked and allowed for the query only", "Internal traffic is not trusted by default"]
+        ]
+      },
+      "steps": [
+        "The first request fails on device health, although the user signed in correctly. Zero trust checks more than the password.",
+        "The contractor receives the narrow grant, because it matches the task and ends with it.",
+        "The internal server is checked like any other caller, because its network position gives it no trust.",
+        "Each decision and each action is logged, so a reviewer can confirm that the rules were followed."
+      ]
+    },
+    "trap": {
+      "wrong": "Traffic that stays inside the data center does not need authentication, because an attacker cannot reach it.",
+      "why": "An attacker who takes one internal host can send traffic from inside. Zero trust checks every request, whatever the network, and microsegmentation limits how far that attacker can move."
+    },
+    "checkIds": ["sy8-1-1-mcq-006", "sy8-1-1-mcq-008", "sy8-1-1-mcq-019", "sy8-1-1-mcq-022", "sy8-1-1-mcq-031"]
+  },
+  {
+    "id": "sy8-1-control-categories-types",
+    "exam": "SY0-801",
+    "area": "1",
+    "title": "Control categories and control types",
+    "objectiveIds": ["1.1"],
+    "meaning": [
+      "Every control answers two questions. The category says what kind of thing the control is. The type says what the control does.",
+      "The category and the type are separate labels, so one control gets one of each. A locked rack door is a physical control and a preventive control."
+    ],
+    "rule": [
+      "Technical and logical controls work through systems: a firewall rule, an access control list, encryption or an alert rule.",
+      "Managerial and administrative controls are decisions and rules: policy, risk assessment, security awareness training and background checks.",
+      "Physical and environmental controls act on places and conditions: locks, guards, badge readers, cameras, cooling and power.",
+      "Operational controls are the routine tasks people do each day: checklists, job rotation, backup checks and log review.",
+      "Preventive controls stop an event: a lock, a firewall rule or a permission check.",
+      "Detective controls find an event: an alert on failed sign-ins, a weekly review of administrator actions or a file integrity check.",
+      "Corrective controls restore after an event: a restore from backup or a rebuilt server. A compensating control stands in for a control that cannot be used, such as a separate segment and a long password for a system that cannot use multifactor authentication.",
+      "Directive controls tell people what to do, such as a policy that requires full disk encryption. Deterring controls discourage an attempt, such as a sign that trespassers will be prosecuted."
+    ],
+    "example": {
+      "intro": "A review labels four controls by category and by type.",
+      "table": {
+        "caption": "Four controls, two labels each",
+        "head": ["Control", "Category", "Type"],
+        "rows": [
+          ["Policy that requires full disk encryption", "Managerial and administrative", "Directive"],
+          ["Rack door locked, with the key held by two engineers", "Physical and environmental", "Preventive"],
+          ["Alert when one account fails to sign in five times in a minute", "Technical and logical", "Detective"],
+          ["File share rebuilt from last night's backup", "Technical and logical", "Corrective"]
+        ]
+      },
+      "steps": [
+        "Each row names the kind of control first, then what the control does.",
+        "The policy does not stop a person by itself. It directs staff, and disk encryption enforces the rule.",
+        "The lock stops entry before it happens. The alert reports an event after it happens.",
+        "The rebuild does not prevent or detect the ransomware. It restores service after the event."
+      ]
+    },
+    "trap": {
+      "wrong": "A security policy is a preventive control, because it stops staff from doing the wrong thing.",
+      "why": "A policy carries no enforcement. It directs people and states the rule. The technical control that follows it, such as full disk encryption or a permission check, is what prevents. Label the policy directive and the enforcement preventive."
+    },
+    "checkIds": ["sy8-1-1-mcq-009", "sy8-1-1-mcq-012", "sy8-1-1-mcq-013", "sy8-1-1-mcq-016", "sy8-1-1-mcq-023"]
+  }
+]

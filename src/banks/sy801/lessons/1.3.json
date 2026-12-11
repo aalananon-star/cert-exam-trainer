@@ -1,0 +1,138 @@
+[
+  {
+    "id": "sy8-1-symmetric-asymmetric-hashing",
+    "exam": "SY0-801",
+    "area": "1",
+    "title": "Symmetric, asymmetric and hashing",
+    "objectiveIds": ["1.3"],
+    "meaning": [
+      "Cryptography gives three separate tools. Symmetric encryption uses one shared key. Asymmetric encryption uses a key pair. A hash makes a short fingerprint of data.",
+      "Each tool answers a different question, so the choice follows from the job: hide bulk data, prove who sent it, or show that data did not change."
+    ],
+    "rule": [
+      "Symmetric encryption uses one key for both directions. The Advanced Encryption Standard (AES) is the common choice. It is fast, so it carries the bulk of a session or a backup.",
+      "The shared key must reach both sides safely. Asymmetric encryption solves that problem, because the public key can be given away.",
+      "A key pair has a public key and a private key. Encrypt with the recipient's public key, and only the recipient's private key can decrypt. Sign with your private key, and anyone with your public key can verify.",
+      "Transport Layer Security (TLS) uses both kinds. Asymmetric operations agree on a session key, and symmetric encryption then carries the traffic.",
+      "A hash is a one-way transform to a fixed length. The same input gives the same value, and a small change gives a very different value. A hash cannot be reversed.",
+      "A digital signature signs a hash of the file, not the whole file. The hash is small, and the signature proves both the sender and the unchanged content.",
+      "A download page can publish a hash, so users check that the file arrived unchanged. A checksum sent in the same email as the file proves nothing, because an attacker can replace both.",
+      "Passwords are stored with a slow hash and a unique salt per password. Two people with the same password then get different stored values, and precomputed tables must be rebuilt for each salt.",
+      "Obfuscation hides meaning, not the value. Minifying a script and renaming its variables does not protect an embedded key.",
+      "A longer key raises the cost of a brute-force attack. Key length matters only when the algorithm and the key handling are sound."
+    ],
+    "example": {
+      "intro": "A team protects a payroll file in three ways.",
+      "table": {
+        "caption": "Three jobs, three tools",
+        "head": ["Task", "Tool", "Key"],
+        "rows": [
+          ["Hide the file in transit", "Symmetric encryption with a session key", "One shared session key"],
+          ["Give the key to the server safely", "Asymmetric encryption", "Server public key"],
+          ["Prove the file came from payroll unchanged", "Digital signature over a hash", "Payroll private key"]
+        ]
+      },
+      "steps": [
+        "The session key carries the bulk data, because symmetric encryption is fast.",
+        "The server's public key protects the session key on its way, and only the server can open it.",
+        "The signature over the hash proves the sender and the unchanged content.",
+        "The recipient verifies the signature with the sender's public key and checks the hash."
+      ]
+    },
+    "trap": {
+      "wrong": "To keep a file secret, encrypt it with your own private key.",
+      "why": "A private key is for signing. Anything encrypted with it opens with the matching public key, which anyone can have, so it hides nothing. To keep a file secret for one person, encrypt with that person's public key."
+    },
+    "checkIds": ["sy8-1-3-mcq-001", "sy8-1-3-mcq-002", "sy8-1-3-mcq-003", "sy8-1-3-mcq-011", "sy8-1-3-mcq-017"]
+  },
+  {
+    "id": "sy8-1-certificates-pki",
+    "exam": "SY0-801",
+    "area": "1",
+    "title": "Certificates, PKI and revocation",
+    "objectiveIds": ["1.3"],
+    "meaning": [
+      "A certificate binds a public key to an identity. A certificate authority (CA) checks the identity and signs the certificate, so others can trust the key.",
+      "A public key infrastructure (PKI) is the set of roles, certificates and checks that make that trust work."
+    ],
+    "rule": [
+      "A certificate holds the identity, the public key, the issuer and a validity period. It never holds the private key.",
+      "A certificate signing request (CSR) carries the public key and the identity details. The server keeps its private key and never sends it to the CA.",
+      "The CA confirms the identity and signs the certificate. A browser trusts the certificate through a chain to a root certificate in its trust store.",
+      "A self-signed certificate has no trusted issuer, so a browser warns that it cannot trust the site.",
+      "A wildcard certificate for *.shop.example.com covers one label: orders.shop.example.com works, and shop.example.com and eu.orders.shop.example.com do not.",
+      "A certificate expires. Renew it before the date, and restart the service so the running process picks up the new certificate.",
+      "A revoked certificate must stop working. The certificate revocation list (CRL) is a signed list that the client downloads. The Online Certificate Status Protocol (OCSP) asks the issuer about one certificate and returns a short answer.",
+      "When a private key is exposed, revoke the certificate first, then issue a new key pair. Waiting for expiry leaves the stolen key valid."
+    ],
+    "example": {
+      "intro": "A web team checks four certificate problems.",
+      "table": {
+        "caption": "Four problems and their fix",
+        "head": ["Problem", "Action"],
+        "rows": [
+          ["Lab server uses a self-signed certificate", "Install a certificate from a trusted CA"],
+          ["New certificate is on disk, but the site shows the old one", "Restart the application"],
+          ["Name must cover orders.shop.example.com", "Use a wildcard for *.shop.example.com"],
+          ["Private key was copied from a stolen laptop", "Revoke the certificate and issue a new key pair"]
+        ]
+      },
+      "steps": [
+        "The self-signed certificate fails because no trusted issuer signs it.",
+        "The renewed file needs a process restart before the site serves it.",
+        "The wildcard covers one label at that level, which fits the order site.",
+        "The exposed key makes revocation the first step, and a new key pair replaces it."
+      ]
+    },
+    "trap": {
+      "wrong": "A wildcard certificate for *.shop.example.com covers every name under shop.example.com.",
+      "why": "A wildcard covers one label at the level where it appears. It matches orders.shop.example.com but not eu.orders.shop.example.com, and it does not match shop.example.com itself. List the extra names in the certificate when you need them."
+    },
+    "checkIds": ["sy8-1-3-mcq-006", "sy8-1-3-mcq-007", "sy8-1-3-mcq-009", "sy8-1-3-mcq-010", "sy8-1-3-mcq-019"]
+  },
+  {
+    "id": "sy8-1-encryption-at-rest-keys",
+    "exam": "SY0-801",
+    "area": "1",
+    "title": "Encryption at rest and key management",
+    "objectiveIds": ["1.3"],
+    "meaning": [
+      "Encryption at rest protects stored data: a disk, a folder, a database or a single record. The right level depends on what must stay unreadable and who must still read the rest.",
+      "The key decides whether the encryption holds. A strong cipher with a poorly kept key protects nothing."
+    ],
+    "rule": [
+      "Full disk encryption protects the whole drive, so a stolen laptop keeps its files unreadable. It needs the passphrase or key at boot.",
+      "File-level encryption protects chosen files wherever they go, including a copy on a Universal Serial Bus (USB) drive. The rest of the laptop stays readable.",
+      "Volume encryption protects one volume or partition. It suits a data volume that holds one class of data.",
+      "Database and record-level encryption protect selected columns or rows. A record-level key limits the damage when one key is exposed.",
+      "Backups and tapes that leave the building need encryption at rest, with the key kept separately from the media.",
+      "Key management covers generation, storage, rotation, access and recovery. Restrict key access to the roles that need it, rotate on a schedule and keep a recovery copy that a quorum can reach.",
+      "Key escrow holds a copy with a trusted recovery service, so records stay recoverable when the only administrator leaves.",
+      "Never store the key beside the data it protects, and never email a key. A stolen backup and its key together are plain data."
+    ],
+    "example": {
+      "intro": "A hospital chooses an encryption level for each requirement.",
+      "table": {
+        "caption": "Requirements and levels",
+        "head": ["Requirement", "Level"],
+        "rows": [
+          ["Stolen laptop must keep every file unreadable", "Full disk encryption"],
+          ["One report must stay encrypted on a USB drive", "File-level encryption"],
+          ["Each patient record needs its own key", "Record-level encryption"],
+          ["Tapes sit in an offsite vault for a year", "Encryption at rest with a separate key"]
+        ]
+      },
+      "steps": [
+        "Whole-drive protection covers every file on the stolen laptop.",
+        "The single file needs its own protection when it leaves the laptop.",
+        "Per-record keys limit what one exposed key reveals.",
+        "The vault tapes need a key that is not stored with them."
+      ]
+    },
+    "trap": {
+      "wrong": "Encrypting the backup tapes is enough, even when the key sits in the same vault.",
+      "why": "An attacker who takes the tape and the key takes readable data. Keep the key in a separate place with separate access, and test that recovery works without the original administrator."
+    },
+    "checkIds": ["sy8-1-3-mcq-005", "sy8-1-3-mcq-013", "sy8-1-3-mcq-014", "sy8-1-3-mcq-015", "sy8-1-3-mcq-025"]
+  }
+]

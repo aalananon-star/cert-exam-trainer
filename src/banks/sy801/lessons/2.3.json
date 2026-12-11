@@ -1,0 +1,133 @@
+[
+  {
+    "id": "sy8-2-message-and-human-vectors",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Messages, people and images",
+    "objectiveIds": ["2.3"],
+    "meaning": [
+      "Most attacks start with a message that asks a person to do something: open a file, follow a link, read a code aloud or hold a door. The message is the vector, and the person is the path into the organization.",
+      "The channel changes the name, not the method. Email, a short text message, a phone call, a chat add-on and a printed square code all borrow trust and add pressure."
+    ],
+    "rule": [
+      "Email phishing sends a lure that looks like a normal notice, invoice or sign-in request. A display name proves nothing, because anyone can set one, so the reply address and the link target matter more than the name shown.",
+      "A short text message to a phone is the Short Message Service (SMS) vector. When it carries a lure, such as a held parcel with a link, it is often called smishing. A voice call in which someone claims to be from the service desk and asks for a one-time code is vishing.",
+      "A Quick Response (QR) code is an image that hides a link, so it is the image-based vector. A sticker placed over a real code, such as a parking meter or a poster, sends the phone to a page that the attacker controls.",
+      "A chat workspace add-on reaches every channel it can read. When a team grants it permission to read messages and post as a member, the add-on becomes a collaboration tool vector and can spread a lure inside a trusted space.",
+      "People are a vector of their own. A false contractor, a borrowed visitor pass or a copied fingerprint all use a person or a person's identity. Tailgating, where someone follows an employee through a door, uses the door control without breaking it.",
+      "A trusted site that a group visits often is a watering hole. Attackers change the site so it serves code to its visitors, and the group's own habit does the rest."
+    ],
+    "example": {
+      "intro": "Four staff reports arrive on one morning. The team names the vector for each before it blocks anything.",
+      "table": {
+        "caption": "Report and vector",
+        "head": ["Report", "Vector", "Clue"],
+        "rows": [
+          ["A text about a held parcel with a link", "SMS (smishing)", "A short message to a phone"],
+          ["A caller asking for a code just received", "Voice (vishing)", "A trusted helper on the phone"],
+          ["A sticker over the code on a poster", "Image-based (QR)", "A printed code that hides a link"],
+          ["A person following staff through a door", "Human-based", "No badge was used"]
+        ]
+      },
+      "steps": [
+        "The parcel text asks for a tap on a link, which is a message lure on a phone.",
+        "The caller claims to be a helper and asks for a one-time code, which is a voice lure.",
+        "The sticker replaces a real code, so the phone follows a link that the venue did not print.",
+        "The follower used the open door and no badge, so the control was bypassed, not broken."
+      ]
+    },
+    "trap": {
+      "wrong": "The message came from a name I recognize, so the sender is genuine.",
+      "why": "A display name is text that the sender chooses, and it can copy any brand. Check the reply address, the link target and the request itself. A real supplier will not ask for a one-time code or a password by message."
+    },
+    "checkIds": ["sy8-2-3-mcq-001", "sy8-2-3-mcq-002", "sy8-2-3-mcq-003", "sy8-2-3-mcq-020", "sy8-2-3-mcq-025"]
+  },
+  {
+    "id": "sy8-2-file-and-browser-vectors",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Files, links and browser add-ons",
+    "objectiveIds": ["2.3"],
+    "meaning": [
+      "A document or a browser can carry an attack without a separate program. The content is opened by software that the user already trusts, so the harmful part arrives inside a normal file or page.",
+      "The defense starts with what the file or page is allowed to do. A document that runs a script, a link that leaves the real site and an add-on that reads every page all widen the path."
+    ],
+    "rule": [
+      "A document with an embedded macro runs a script when it opens. The macro is the attachment-based vector. Block macros that come from the internet, and open unknown documents in a protected view.",
+      "A Rich Text Format (RTF) document is an older format that a word processor parses without the protections of a newer one. The file needs no macro to be dangerous, because the parser itself can be the target.",
+      "A Portable Document Format (PDF) file is not a program, but it can hold a button or a link. The button hands the user to a page that copies a sign-in form, so the attack runs in the browser rather than in the reader.",
+      "A browser extension that can read and change data on every site is a browser-based vector. It sees pages, forms and cookies on each visit, so a free add-on from an unknown vendor is a large risk for a small gain.",
+      "A session cookie holds proof that a person is signed in. Copied from a shared laptop, it lets an attacker resume the open session without the password. Short session lifetimes and a sign-out on shared devices limit the damage.",
+      "A page that offers to install a helper so a document will display is asking for a browser change. Treat the offer as a vector, not as a fix."
+    ],
+    "example": {
+      "intro": "A finance team receives three files and one browser prompt in a single day.",
+      "table": {
+        "caption": "Content and path",
+        "head": ["Content", "Vector", "Why it works"],
+        "rows": [
+          ["Invoice with a macro", "Attachment-based", "The script runs when the file opens"],
+          ["RTF statement", "Attachment-based", "An older parser handles the content"],
+          ["PDF with a sign-in button", "Browser-based", "The button opens a copied form"],
+          ["Add-on that reads all sites", "Browser-based", "It sees pages, forms and cookies"]
+        ]
+      },
+      "steps": [
+        "The invoice macro is blocked at the mail gateway, and the finance team opens the file in a protected view.",
+        "The RTF file is converted on a separate host, because the parser, not a macro, is the risk.",
+        "The PDF button points at a domain that does not belong to the supplier, so the link is blocked and the supplier is called.",
+        "The add-on asks for access to every site, so the request is refused and the user is shown the approved list."
+      ]
+    },
+    "trap": {
+      "wrong": "A PDF cannot carry an attack, because it is only a document.",
+      "why": "A PDF can hold a link or a button that sends the user to a hostile page, and a reader can have flaws of its own. Judge the content and the target of every link, not only the file type."
+    },
+    "checkIds": ["sy8-2-3-mcq-005", "sy8-2-3-mcq-006", "sy8-2-3-mcq-007", "sy8-2-3-mcq-008", "sy8-2-3-mcq-009"]
+  },
+  {
+    "id": "sy8-2-device-service-supplier-vectors",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Devices, services and suppliers",
+    "objectiveIds": ["2.3"],
+    "meaning": [
+      "Many paths into a network never touch a message or a document. A device with a factory password, a remote service open to the internet or a supplier with broad access can each carry an attacker inside.",
+      "These paths are easy to miss because they are part of normal operations. The defense is an inventory, a known configuration and the smallest access that the job needs."
+    ],
+    "rule": [
+      "Network infrastructure is a vector when a router or switch keeps a default password and answers requests from the internet. An attacker who reaches the admin page can change the settings for every host behind it.",
+      "Remote access is a vector when a remote desktop service answers from the internet, when a screen-sharing service needs no password, or when staff share one Virtual Private Network (VPN) account. A shared account cannot be tied to one person, so one leak opens the network.",
+      "A virtual machine started on a compromised host is a virtualized device vector. It sits beside the production servers on the same virtual network, so it can reach them without crossing a physical boundary.",
+      "An Internet of Things (IoT) device, such as a camera, often keeps a factory password. An Operational Technology (OT) device, such as a factory controller, is a vector when a flat office network can reach it. Separate the two networks, and change every default password.",
+      "A supplier is a supply chain vector when it holds remote access to many customers, or when it ships devices with software already installed. One breach at the supplier reaches every customer it serves.",
+      "External media is a vector when a found Universal Serial Bus (USB) drive runs a program on the host. A signal-based vector uses radio at short range, such as an unsecured Bluetooth keyboard that pairs with anything. A scripting tool that already exists on the host leaves no new file for a scanner to find."
+    ],
+    "example": {
+      "intro": "A review of a small factory finds five paths that no message filter can close.",
+      "table": {
+        "caption": "Path and first check",
+        "head": ["Path", "Example", "First check"],
+        "rows": [
+          ["Network infrastructure", "Router with a label password", "Is the admin page on the internet?"],
+          ["Remote access", "Shared VPN account", "Can one login be tied to one person?"],
+          ["IoT and OT", "Camera with a factory password", "Is the device on its own network?"],
+          ["Supply chain", "Supplier tool in every customer site", "What access does the supplier hold?"],
+          ["External media", "Found USB drive", "Are ports blocked and drives scanned?"]
+        ]
+      },
+      "steps": [
+        "The router admin page answers from the internet, so the team blocks it and changes the password.",
+        "The shared VPN account cannot name a person, so each worker gets a separate account.",
+        "The camera keeps its factory password, so it moves to a separate network and gets a new one.",
+        "The supplier holds broad access, so the contract and the tool are reviewed and the access is narrowed.",
+        "The USB drive is handed to the security team, and unused ports stay blocked."
+      ]
+    },
+    "trap": {
+      "wrong": "The factory controller has no internet access, so the flat office network is safe.",
+      "why": "An attacker does not need the internet to reach the controller. One compromised office workstation on the same flat network can reach it directly. Separation into zones limits how far one host can move."
+    },
+    "checkIds": ["sy8-2-3-mcq-010", "sy8-2-3-mcq-012", "sy8-2-3-mcq-016", "sy8-2-3-mcq-017", "sy8-2-3-mcq-022"]
+  }
+]

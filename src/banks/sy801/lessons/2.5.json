@@ -1,0 +1,132 @@
+[
+  {
+    "id": "sy8-2-malware-traces",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Malware types and the traces they leave",
+    "objectiveIds": ["2.5"],
+    "meaning": [
+      "Malware is software written to act against the owner's wishes. Each family acts in a different way, so each leaves a different trace on the host or the network.",
+      "An analyst names the family from the evidence, because the name decides what to contain, what to erase and where to look next."
+    ],
+    "rule": [
+      "Ransomware encrypts or renames files and leaves a demand for payment. The damage is the encryption, so the recovery plan depends on a copy the malware could not reach, such as an offline or immutable backup.",
+      "A worm copies itself from host to host with no user action. Hosts fall one after another even when no one opened an attachment. Missing patches and flat networks let it travel, so patching and network segments limit it.",
+      "A trojan looks useful and hides a second function. It runs because a user trusts the file, so a look-alike download site or a free tool is a common carrier. Check the signer and the source before the file runs.",
+      "A rootkit hides its processes, drivers and files from the operating system and from many security tools. A clean scan on a running host does not prove the host is clean. Boot from trusted media, or rebuild the host.",
+      "A logic bomb waits for a condition, such as a date, a name still on a list, or a record that is missing. It often comes from someone with inside access, so code review and change control are the controls.",
+      "Fileless malware runs in memory and uses a trusted tool, such as a command shell, instead of a file on disk. A disk scan finds nothing new. Script logging, memory capture and alerts on unusual parent processes are the traces to collect."
+    ],
+    "example": {
+      "intro": "A responder collects four findings from one incident.",
+      "table": {
+        "caption": "Evidence and the malware type it points to",
+        "head": ["Evidence", "Type"],
+        "rows": [
+          ["Shared files renamed, note demands payment", "Ransomware"],
+          ["Same program on every host, no attachment opened", "Worm"],
+          ["Converter works but opens a back door", "Trojan"],
+          ["Service hidden from the process list", "Rootkit"]
+        ]
+      },
+      "steps": [
+        "The renamed files and the note point to ransomware, so the team isolates the file server and checks the offline copies first.",
+        "The same program on many hosts with no user action points to a worm, so the team looks for the patch that the spread used.",
+        "The working converter with a back door is a trojan, so the team finds where the file came from and blocks that source.",
+        "The hidden service points to a rootkit, so the host is rebuilt from trusted media rather than cleaned in place."
+      ]
+    },
+    "trap": {
+      "wrong": "A scan that finds nothing means the host is clean.",
+      "why": "A rootkit hides from the tools that run on the infected host, and fileless malware never writes a file to scan. A negative result from a host you no longer trust is not evidence of good health."
+    },
+    "checkIds": ["sy8-2-5-mcq-001", "sy8-2-5-mcq-002", "sy8-2-5-mcq-003", "sy8-2-5-mcq-004", "sy8-2-5-mcq-005"]
+  },
+  {
+    "id": "sy8-2-social-and-physical",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Social engineering and physical intrusion",
+    "objectiveIds": ["2.5"],
+    "meaning": [
+      "Social engineering attacks the person, not the machine. The attacker builds a reason to act now and a story that fits what the target expects.",
+      "An analyst reads the channel and the request. The channel names the attack, and the pressure to act is the sign that a check is missing."
+    ],
+    "rule": [
+      "Phishing arrives by email. A message written for one named person is spear phishing, and one aimed at a very senior person is whaling. Both ask for a click, a file or a payment.",
+      "The same trick uses other channels. A text message is smishing, from short message service (SMS). A phone call is vishing. A quick response (QR) code on a poster or a letter is quishing.",
+      "A deepfake uses generated voice or video to copy a real person. The request is urgent and often secret. Verify on a number or in person that you already know, never on the channel that brought the request.",
+      "Tailgating follows an authorised person through a door before it closes. No force is used, so a camera may show nothing unusual. One badge for one person, a mantrap and staff who challenge strangers reduce it.",
+      "Shoulder surfing reads a screen or a keypad by looking over the person. A privacy filter, a screen that locks quickly and a desk that faces away from visitors reduce it.",
+      "Skimming puts a fake reader or an overlay on a payment terminal to copy card data. Check the reader for looseness or extra parts, and prefer a terminal you can see and trust."
+    ],
+    "example": {
+      "intro": "Four reports reach the service desk on the same day.",
+      "table": {
+        "caption": "Report and the attack it shows",
+        "head": ["Report", "Attack"],
+        "rows": [
+          ["Text about a held parcel, link asks for card details", "Smishing"],
+          ["Caller claims to be from the bank fraud team and asks for a code", "Vishing"],
+          ["Poster QR code leads to a page that asks for a password", "Quishing"],
+          ["Visitor follows a member of staff through a secure door", "Tailgating"]
+        ]
+      },
+      "steps": [
+        "The parcel text is smishing, because it arrives by message and pushes a link.",
+        "The bank call is vishing. The bank never asks for a one-time code, so the code is not read out.",
+        "The poster QR code is quishing. Staff report the poster and the page is blocked.",
+        "The visitor at the door is tailgating. The door is closed, the visitor is escorted to reception, and the team reviews the camera record."
+      ]
+    },
+    "trap": {
+      "wrong": "Phishing only arrives by email.",
+      "why": "The trick works on any channel a person trusts. A text message, a phone call, a QR code or a generated video all deliver the same request. The channel changes the name, not the defence: check the request through a route you already trust."
+    },
+    "checkIds": ["sy8-2-5-mcq-007", "sy8-2-5-mcq-009", "sy8-2-5-mcq-014", "sy8-2-5-mcq-016", "sy8-2-5-mcq-018"]
+  },
+  {
+    "id": "sy8-2-network-and-credential-signals",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Network, credential and application indicators",
+    "objectiveIds": ["2.5"],
+    "meaning": [
+      "Network attacks leave signs in traffic and in name records. Credential attacks leave signs in sign-in logs. Application attacks leave signs in what the application returns.",
+      "An analyst matches the sign to the attack before choosing a response, because the same symptom can come from a fault or from an attack."
+    ],
+    "rule": [
+      "An on-path attacker sits between two parties and relays their traffic, so both sides talk through the attacker. A certificate warning, a changed gateway address or an unexpected delay can be the sign. Encryption limits what the attacker reads, but not the relaying.",
+      "A protocol downgrade pushes two parties onto an older, weaker version although both support a newer one. Turn off the old version at both ends and check what the connection actually negotiated.",
+      "Domain name cache poisoning plants a false address in a resolver, so every user who asks for that name reaches the attacker's address. Signed name records and trusted resolvers reduce it.",
+      "A distributed denial-of-service (DDoS) attack sends traffic from many hosts at once, often a botnet of home routers. The service fails from volume, not from a flaw. Rate limits, filtering and a scrubbing service absorb it.",
+      "Password spraying tries a few common passwords across many accounts, so no single account reaches its lockout threshold. Brute force tries many passwords against one account. Multifactor authentication (MFA) and a sensible lockout policy reduce both.",
+      "Impossible travel is two successful sign-ins from places too far apart for the time between them. Check travel records, virtual private network (VPN) use and whether the session was shared before calling it an attack.",
+      "Application attacks abuse input. A buffer overflow sends a value longer than the space reserved for it, and the process crashes or runs attacker code. Directory traversal uses parent-folder segments to read files outside the web root. Injection puts commands into a query."
+    ],
+    "example": {
+      "intro": "A monitoring shift reviews four alerts.",
+      "table": {
+        "caption": "Alert and the indicator it shows",
+        "head": ["Alert", "Indicator"],
+        "rows": [
+          ["Both hosts support a newer version but the session used an old one", "Downgrade"],
+          ["A bank name resolves to an address the bank does not own", "Cache poisoning"],
+          ["Three passwords tried on 400 accounts, once each", "Spraying"],
+          ["A request for parent folders returns a system file", "Directory traversal"]
+        ]
+      },
+      "steps": [
+        "The old version was negotiated, so the team disables it on both ends and checks the next session.",
+        "The false address comes from a poisoned resolver record, so the team flushes the record and checks the resolver configuration.",
+        "One attempt per account across hundreds of accounts is spraying, so the team blocks the source and turns on MFA where it is missing.",
+        "The returned system file shows directory traversal, so the application is patched and the web root is reviewed."
+      ]
+    },
+    "trap": {
+      "wrong": "Many failed sign-ins on one account means password spraying.",
+      "why": "Spraying spreads a few passwords across many accounts to stay under each lockout threshold. Many guesses against one account is brute force. The number of accounts touched, not the number of failures, tells the two apart."
+    },
+    "checkIds": ["sy8-2-5-mcq-010", "sy8-2-5-mcq-013", "sy8-2-5-mcq-019", "sy8-2-5-mcq-021", "sy8-2-5-mcq-022"]
+  }
+]

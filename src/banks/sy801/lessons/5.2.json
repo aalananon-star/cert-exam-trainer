@@ -1,0 +1,151 @@
+[
+  {
+    "id": "sy8-5-2-risk-treatments",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Four ways to treat a risk",
+    "objectiveIds": ["5.2"],
+    "meaning": [
+      "Once a risk is scored, the organization chooses what to do with it. There are four choices: mitigate, transfer, avoid and accept.",
+      "The choice is a business decision, not a technical one. The risk owner makes it, records it, and stays accountable for the result."
+    ],
+    "rule": [
+      "Mitigation lowers the chance of the event or the size of the loss. A control does the work, for example multifactor authentication (MFA) on an admin console or a patch that closes a flaw. The activity continues.",
+      "Transfer moves the financial consequence to another party. Cyber insurance and a contract that makes a vendor liable are transfers. Transfer does not remove the risk; it moves who pays.",
+      "Avoidance removes the activity that carries the risk. A company that stops offering online checkout avoids the risk of a payment page it cannot secure. The risk goes away with the activity, and so does the benefit.",
+      "Acceptance keeps the risk and records the decision. It fits when the cost of a control is higher than the likely loss, or when the risk is inside the appetite. The owner signs it.",
+      "A control already in place counts when the risk is scored, and what remains after it is residual risk. The owner accepts the residual risk, not the original level.",
+      "Record the treatment, the owner and the review date in the risk register. A treatment that is not recorded cannot be reviewed or defended."
+    ],
+    "example": {
+      "intro": "A retailer reviews four risks and chooses one treatment for each.",
+      "table": {
+        "caption": "Four risks and their treatments",
+        "head": ["Risk", "Treatment", "Why"],
+        "rows": [
+          ["Payment page has no second factor", "Mitigate", "Add MFA to the admin login"],
+          ["Breach recovery cost", "Transfer", "Buy cyber insurance"],
+          ["Old checkout cannot be secured", "Avoid", "Stop offering checkout"],
+          ["Printer flaw, low loss", "Accept", "The fix costs more than the loss"]
+        ]
+      },
+      "steps": [
+        "Each choice matches the definition. Adding MFA lowers the chance, so it is mitigation.",
+        "Insurance moves the loss to the insurer, so it is transfer. Stopping checkout removes the activity, so it is avoidance.",
+        "The printer risk stays, with a named owner and a review date, so it is acceptance.",
+        "The team records all four decisions in the register, with the owner and the next review date."
+      ]
+    },
+    "trap": {
+      "wrong": "Buying insurance removes the risk.",
+      "why": "Insurance moves the financial loss to another party; the incident can still happen and still harm customers and reputation. The risk stays on the register as residual risk, and the owner still answers for it."
+    },
+    "checkIds": [
+      "sy8-5-2-mcq-001",
+      "sy8-5-2-mcq-002",
+      "sy8-5-2-mcq-003",
+      "sy8-5-2-mcq-004",
+      "sy8-5-2-mcq-022"
+    ]
+  },
+  {
+    "id": "sy8-5-2-risk-math",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Measuring risk in money",
+    "objectiveIds": ["5.2"],
+    "meaning": [
+      "Quantitative risk analysis puts money and frequency on a risk, so risks can be compared and a control can be justified. Three figures do most of the work: the loss from one event, the share of the asset that is lost, and how often the event happens.",
+      "An analyst cares because a control costs money. The yearly loss estimate is the number a budget decision can use."
+    ],
+    "rule": [
+      "Asset value is what the asset is worth. The exposure factor is the share of that value lost in one event, written as a percentage or a decimal.",
+      "Single loss expectancy (SLE) is the loss from one event: asset value multiplied by the exposure factor. A 50,000 dollar warehouse with a 40 percent loss gives a single loss expectancy of 20,000 dollars.",
+      "The annualized rate of occurrence (ARO) is the expected number of events in a year. Once every two years is 0.5, twice a year is 2, and once in ten years is 0.1.",
+      "Annualized loss expectancy (ALE) is the expected loss in a year: single loss expectancy multiplied by the annualized rate of occurrence. With a single loss of 20,000 dollars and a rate of 0.5, the yearly figure is 10,000 dollars.",
+      "Compare the yearly loss with the cost of a control. A control that costs more each year than the loss it prevents needs another reason, such as a legal duty or safety.",
+      "Qualitative analysis uses labels such as high, medium and low instead of money. It is faster and works when numbers are weak, but its labels cannot be added up the way money can."
+    ],
+    "example": {
+      "intro": "A team estimates the risk of a fire in one warehouse.",
+      "table": {
+        "caption": "From asset value to yearly loss",
+        "head": ["Figure", "Value"],
+        "rows": [
+          ["Asset value", "50,000 dollars"],
+          ["Exposure factor", "0.40"],
+          ["Single loss expectancy", "20,000 dollars"],
+          ["Annualized rate of occurrence", "0.5"],
+          ["Annualized loss expectancy", "10,000 dollars"]
+        ]
+      },
+      "steps": [
+        "The single loss is 50,000 times 0.40, which is 20,000 dollars.",
+        "The rate of 0.5 means one fire every two years.",
+        "The yearly loss is 20,000 times 0.5, which is 10,000 dollars.",
+        "A sprinkler system that costs 3,000 dollars a year is cheaper than the expected loss, so the team can justify it."
+      ]
+    },
+    "trap": {
+      "wrong": "A rate of 0.5 means the event happens every five years.",
+      "why": "The annualized rate of occurrence is events per year, so 0.5 means half an event a year, or one event every two years. A rate of 0.2 would mean one event every five years."
+    },
+    "checkIds": [
+      "sy8-5-2-mcq-005",
+      "sy8-5-2-mcq-006",
+      "sy8-5-2-mcq-007",
+      "sy8-5-2-mcq-010",
+      "sy8-5-2-mcq-024"
+    ]
+  },
+  {
+    "id": "sy8-5-2-register-process",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "The risk register and the process around it",
+    "objectiveIds": ["5.2"],
+    "meaning": [
+      "A risk register is the running record of the risks an organization knows about. Each entry carries the risk, its owner, its score, the chosen treatment and the review date.",
+      "The register is only useful if the process around it works: find the risks, measure them the same way, give each one an owner, and review on schedule."
+    ],
+    "rule": [
+      "Risk identification starts with the assets and data at stake, because a risk needs something to harm. For a new service, list what it will hold before you look for threats.",
+      "Analysis gives each risk a score. A common method multiplies likelihood by impact. A shared scale with written definitions keeps two analysts from scoring the same risk very differently.",
+      "Each risk gets one owner: the manager accountable for the process that carries the risk. The owner chooses the treatment and answers for the result. The analyst records; the owner decides.",
+      "A score above the level the board set goes to management for a decision. Escalation is a rule, not a judgment call made by the analyst.",
+      "A business impact analysis (BIA) finds the critical processes and how long each can stop. That outage limit sets recovery priorities and feeds the risk work for outages.",
+      "Risk appetite is how much risk the organization is willing to carry. Risks inside the appetite can be accepted; risks outside it need a treatment or a decision by management. Review the register on a fixed schedule and after a big change."
+    ],
+    "example": {
+      "intro": "A new cloud service joins the register. The team works the first pass.",
+      "table": {
+        "caption": "One pass through the register",
+        "head": ["Step", "Output"],
+        "rows": [
+          ["Identify", "Assets and data the service will hold"],
+          ["Analyze", "Score from likelihood and impact"],
+          ["Assign", "One owner, the manager of the process"],
+          ["Treat", "Control chosen and recorded"],
+          ["Review", "Date set, and a check after big changes"]
+        ]
+      },
+      "steps": [
+        "The team lists the data the service will hold, then the threats to it.",
+        "It scores each risk on the agreed scale, so the scores can be compared with the rest of the register.",
+        "The manager of the process becomes the owner and chooses a treatment.",
+        "The owner accepts the residual risk, and the entry gets a review date."
+      ]
+    },
+    "trap": {
+      "wrong": "The security analyst owns the risk, because the analyst found it.",
+      "why": "Finding a risk does not carry its business consequence. The owner is the manager accountable for the affected process, who can fund a control or accept the loss. The analyst keeps the register and advises."
+    },
+    "checkIds": [
+      "sy8-5-2-mcq-011",
+      "sy8-5-2-mcq-012",
+      "sy8-5-2-mcq-013",
+      "sy8-5-2-mcq-018",
+      "sy8-5-2-mcq-019"
+    ]
+  }
+]

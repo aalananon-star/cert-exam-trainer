@@ -1,0 +1,128 @@
+[
+  {
+    "id": "sy8-5-5-audit-programme",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "The audit programme and who runs it",
+    "objectiveIds": ["5.5"],
+    "meaning": [
+      "An audit checks evidence against a standard and reports the result. An assessment is broader: it can compare controls with a target, test them, or measure them against peers.",
+      "An analyst cares because independence and scope decide whether anyone accepts the result. An audit run by the team that built the control proves little."
+    ],
+    "rule": [
+      "An audit charter gives the audit team its authority, scope and responsibilities. It comes from senior management or the board, and it lets the team ask for records.",
+      "An audit committee gives independent oversight. It approves the plan, reviews findings with management, and follows up on actions.",
+      "Frequency follows risk. A control with a high risk rating, a recent major change or a past finding is audited more often than a stable low-risk control.",
+      "Engagement types differ. A self-assessment is the department checking its own controls. An independent third-party audit comes from a firm with no other relationship with the organization. A regulatory examination comes from a government body with legal power.",
+      "Benchmarking compares metrics with similar organizations. It shows position, not proof of compliance.",
+      "Frameworks fall into categories such as industry-based standards, region-specific standards and internal policies. Pick the one the contract, the law or the customer requires, and record the version."
+    ],
+    "example": {
+      "intro": "An audit plan lists three controls for the coming year.",
+      "table": {
+        "caption": "Draft audit plan",
+        "head": ["Control", "Risk", "Last audit", "Planned"],
+        "rows": [
+          ["Payment gateway change control", "High", "18 months ago", "This quarter"],
+          ["Password policy", "Low", "6 months ago", "Next year"],
+          ["Supplier onboarding", "High, major change", "None", "This quarter"]
+        ]
+      },
+      "steps": [
+        "The gateway control is high risk and overdue, so it goes first.",
+        "The password policy is low risk and recent, so it waits.",
+        "Supplier onboarding changed and has never been audited, so its risk rating puts it in this quarter.",
+        "The committee approves the plan and records who owns each action."
+      ]
+    },
+    "trap": {
+      "wrong": "The team that runs the control can audit it, because they know it best.",
+      "why": "Knowledge is not independence. A self-assessment is useful preparation, but an audit that supports a claim to a regulator or a customer needs a reviewer with no stake in the result. The charter names who may audit what."
+    },
+    "checkIds": ["sy8-5-5-mcq-007", "sy8-5-5-mcq-011", "sy8-5-5-mcq-012", "sy8-5-5-mcq-013", "sy8-5-5-mcq-026"]
+  },
+  {
+    "id": "sy8-5-5-evidence",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Evidence, assertions and sampling",
+    "objectiveIds": ["5.5"],
+    "meaning": [
+      "An auditor collects evidence to test a claim. The claim is an assertion, and evidence is what makes the assertion testable: a record, a log, a screenshot, an interview or a sample.",
+      "An analyst cares because weak evidence produces a confident report with no support, and because sampling decides what the auditor can say about the whole population."
+    ],
+    "rule": [
+      "An assertion is a statement by management, such as \"the access list is complete and accurate\". The auditor tests it rather than accepting it.",
+      "Sampling tests a representative subset of a population and draws a conclusion about the whole. The sample must be large enough and chosen without bias, and the report must say how it was chosen.",
+      "Interviews and questionnaires gather evidence about how a control works in daily practice. They show intent and habit. They do not replace a record that shows the control ran.",
+      "A gap analysis compares the current state with a target standard and lists what is missing. A self-assessment does the same check inside the department before an external audit.",
+      "Usable evidence is relevant to the control, complete for the period, and unchanged since it was collected. A screenshot with no date or system name is weak. A log exported from the source system and hashed is strong.",
+      "Functional testing confirms that a feature works as its requirements say. It answers a different question from a penetration test, which asks whether someone can break it."
+    ],
+    "example": {
+      "intro": "An auditor tests the leaver control for one quarter.",
+      "table": {
+        "caption": "Evidence for one leaver control",
+        "head": ["Evidence", "What it shows", "Strength"],
+        "rows": [
+          ["Interview with the personnel manager", "The process as described", "Context only"],
+          ["Ticket export for 240 leavers", "Each account disabled within a day", "Strong"],
+          ["Two undated screenshots", "A setting once looked right", "Weak"]
+        ]
+      },
+      "steps": [
+        "The interview explains the process, but it does not prove that any leaver was handled.",
+        "The ticket export covers the whole quarter and comes from the system of record, so the auditor samples 30 tickets from it.",
+        "Every sampled ticket shows the disable time, so the auditor can state a result for the quarter.",
+        "The undated screenshots are set aside, because they cannot show when or where they were taken."
+      ]
+    },
+    "trap": {
+      "wrong": "The manager signed an assertion, so the control is proven.",
+      "why": "An assertion is the claim under test, not the evidence. The auditor still samples the records and checks the dates. A signed statement with no supporting records gives the auditor nothing to test."
+    },
+    "checkIds": ["sy8-5-5-mcq-001", "sy8-5-5-mcq-002", "sy8-5-5-mcq-003", "sy8-5-5-mcq-009", "sy8-5-5-mcq-024"]
+  },
+  {
+    "id": "sy8-5-5-attack-models-tests",
+    "exam": "SY0-801",
+    "area": "5",
+    "title": "Attack models and penetration tests",
+    "objectiveIds": ["5.5"],
+    "meaning": [
+      "An assessment can also test how an attacker would act. Attack models give a shared map of adversary behavior, and penetration tests exercise it against the organization with permission.",
+      "An analyst cares because the model chosen shapes the findings, and because the test type decides whether the report measures prevention, detection or response."
+    ],
+    "rule": [
+      "The MITRE knowledge base groups adversary behavior into tactics, the goal, and techniques, the way the goal is reached. It helps a team compare what it saw with what others report.",
+      "The Cyber Kill Chain lists stages in order: reconnaissance, weaponization, delivery, exploitation, installation, command and control, and actions on objective. Installation comes directly after exploitation.",
+      "The Diamond Model of Intrusion Analysis has four elements: adversary, capability, infrastructure and victim. It links one event to the wider campaign.",
+      "A known-environment test gives testers the diagrams and valid credentials. A partially known test gives credentials only. An unknown-environment test gives neither, so it also measures how well the defenders detect and respond.",
+      "Other kinds test other things. A physical test tries to enter a building, for example by following an employee through a door. A defensive test checks whether the team notices and responds. An integrated test has the offensive and defensive teams work together during the same exercise.",
+      "Reconnaissance is passive when the tester reads public sources without touching the target, and active when the tester sends traffic to it. Get written authorization and rules of engagement before any active step."
+    ],
+    "example": {
+      "intro": "A retailer plans three tests for the year.",
+      "table": {
+        "caption": "Three tests and what each measures",
+        "head": ["Test", "What testers receive", "What it measures"],
+        "rows": [
+          ["Known environment", "Diagrams and credentials", "Coverage of known flaws"],
+          ["Unknown environment", "Nothing", "Detection and response"],
+          ["Physical", "Address and staff photos", "Entry control"]
+        ]
+      },
+      "steps": [
+        "The known-environment test finds flaws fast, but it says little about detection.",
+        "The unknown-environment test shows whether the security team notices a quiet intrusion.",
+        "The physical test checks the door and badge process, not the network.",
+        "The report separates what was prevented from what was detected, so each team gets an action."
+      ]
+    },
+    "trap": {
+      "wrong": "An unknown-environment test is unfair, because the testers start with nothing.",
+      "why": "Starting with nothing is the point. An attacker also starts with nothing. The test measures how the organization detects and responds to an intrusion it did not announce. A known-environment test measures something else."
+    },
+    "checkIds": ["sy8-5-5-mcq-004", "sy8-5-5-mcq-005", "sy8-5-5-mcq-006", "sy8-5-5-mcq-016", "sy8-5-5-mcq-021"]
+  }
+]

@@ -38,11 +38,19 @@
 **Acronym lists widened (2026-12-11).** The owner asked for every common acronym to be listed, whether the text
 spells it out or uses the letters. A sweep over all six banks found terms that were spelled out but missing; each list
 now carries the everyday terms for its field as `community` entries: Data+ 12, SecAI+ 22, AutoOps+ 12, CySA+ 49,
-DataSys+ 14, Security+ 78. The sweep now reports nothing missing. Rule recorded in `docs/acronyms.md`.
+DataSys+ 14, Security+ 87 (193 listed). The lessons added CN, GMT, ID, PID and UTC to the Security+ list. The sweep,
+which now reads the lesson text too, reports nothing missing for any of the six exams. Rule recorded in
+`docs/acronyms.md`.
+
+**Lessons done (2026-12-11).** 81 lessons, three per objective, in `src/banks/sy801/lessons/` (27 files, one per
+objective). CySA+ shape: `meaning`, `rule`, `example` with a table and steps, `trap`, and 3 to 5 approved MCQ
+`checkIds` from the same objective. No `formula`, no `diagram`; ids are `sy8-<domain>-<slug>`. `sy801/bank.test.ts`
+now carries the lesson block: 81 lessons, three per objective, real objectives, area matches the first objective,
+MCQ checks, unique ids. `npx vitest run src/banks/sy801`: 29/29. A reviewer script
+(`content-drafts/lessons/sy801/check.cjs`, git-ignored) mirrors the schema and passed all 27 files.
 
 **Left to do next session, in order:**
-1. Task 5: 81 lessons (three per objective), CySA+ shape, then add the lesson block to `sy801/bank.test.ts`.
-2. Task 6: `npm run check`, commit, `npm run deploy -- --yes`, then confirm the live card and the Learn screen.
+1. Task 6: `npm run check`, `npm run build:single`, `BOUNDS_EXAM=SY0-801 npm run check-bounds`, then deploy and confirm the live card and the Learn screen.
 
 # (history) DS0-002 bank in the repo, not yet reviewed or deployed
 

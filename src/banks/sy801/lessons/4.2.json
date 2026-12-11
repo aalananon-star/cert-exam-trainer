@@ -1,0 +1,134 @@
+[
+  {
+    "id": "sy8-4-2-register-and-owners",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "The asset register and its owners",
+    "objectiveIds": ["4.2"],
+    "meaning": [
+      "An asset register lists every device, program and data store that the company must protect. Each entry names an owner, a location and a status.",
+      "The register is the base for patching, scanning and access review. A device that is not in it gets no patch, no scan and no owner."
+    ],
+    "rule": [
+      "Define the asset types in scope before you buy or track anything: servers, workstations, network devices, phones, cloud services, software and data stores.",
+      "Every asset needs an owner, a named person or team that answers for it. An asset with no owner has no one to patch it or to approve its use.",
+      "A register entry for a laptop holds the asset tag, the serial number, the assigned user, the location, the status and the date of the last change. A barcode tag ties the physical unit to the record for an audit.",
+      "Record the loan of an asset. A contractor's laptop entry shows the borrower and the return date, so the company knows where it is and when it is due back.",
+      "Reconcile the register with the network and the software inventory on a schedule. A scan that finds an unregistered printer means the register is incomplete. An entry for a device that no longer exists means the register has drifted.",
+      "When a laptop comes back from a leaver, wipe the disk, remove the account and update the record before it is issued again.",
+      "A device that is seized for an investigation gets a chain of custody. Each handler signs when the device moves, so the team can show who held it at every step."
+    ],
+    "example": {
+      "intro": "A quarterly reconciliation compares the asset register with a network scan and the software inventory.",
+      "table": {
+        "caption": "Register entries and the gap each one closes",
+        "head": ["Field or check", "Question it answers"],
+        "rows": [
+          ["Owner", "Who answers for this asset?"],
+          ["Asset tag and serial number", "Is this the unit in the record?"],
+          ["Assigned user and location", "Where is it, and who has it?"],
+          ["Reconciliation with scans", "What is missing from the register?"]
+        ]
+      },
+      "steps": [
+        "The scan finds a printer on the office network. The register has no entry for it.",
+        "The team identifies the device, finds the department that bought it and adds the entry with an owner.",
+        "The same review finds 12 entries for devices that were scrapped last year. The team marks them retired.",
+        "The register now matches the network, so the next scan report is trusted."
+      ]
+    },
+    "trap": {
+      "wrong": "If a device is not in the asset register, it needs no protection.",
+      "why": "The register describes what the company knows, not what exists. An unregistered device still holds data and still has flaws. It is a gap in coverage: identify it, add it, then patch and scan it."
+    },
+    "checkIds": ["sy8-4-2-mcq-001", "sy8-4-2-mcq-006", "sy8-4-2-mcq-016", "sy8-4-2-mcq-019"]
+  },
+  {
+    "id": "sy8-4-2-procurement-and-support",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Procurement, support and unapproved technology",
+    "objectiveIds": ["4.2"],
+    "meaning": [
+      "An asset is a security risk from the day it is chosen to the day it is retired. Most of that risk comes from support: who supplies fixes, and for how long.",
+      "A purchase that skips the security review can put a device in the network that no one can patch."
+    ],
+    "rule": [
+      "Review a purchase before the order. Ask for the vendor's patch history and its end-of-support date, so the device does not lose fixes while it is still in service.",
+      "A device that loses vendor support gets no new firmware. If it must stay in use, isolate it on its own segment and plan a replacement.",
+      "Unsupported software carries the same problem. A tool that the vendor stopped updating two years ago will not receive fixes for new flaws.",
+      "Buy from the vendor or an approved reseller. A broker's half-price switch with no warranty may be counterfeit, and a counterfeit device gets no vendor patches.",
+      "Watch subscription dates. If an endpoint agent's subscription lapses, the agent stops receiving updates and signatures even though it still runs.",
+      "Unapproved technology bypasses all of this. A department that buys 40 tablets on a corporate card, or installs a file-sharing tool on 30 hosts, creates devices and software with no owner, no patch path and no licence count.",
+      "Compare the software inventory with what is installed. A tool that no team requested is unapproved software. More installs than licences is a compliance risk as well."
+    ],
+    "example": {
+      "intro": "A branch asks to buy a network video recorder, and the security review checks its support position.",
+      "table": {
+        "caption": "Support signals in a purchase review",
+        "head": ["Signal", "Risk if ignored"],
+        "rows": [
+          ["Patch history is thin", "Known flaws stay open"],
+          ["End of support is near", "No firmware or software fixes"],
+          ["No vendor warranty", "Counterfeit or unpatched hardware"],
+          ["Agent subscription expires", "Signatures stop updating"]
+        ]
+      },
+      "steps": [
+        "The review finds that the chosen recorder stops receiving firmware in eight months.",
+        "The team picks another model with a longer support window, so the device is not stranded in its first year.",
+        "A later audit finds 540 installs of a design suite with 500 licences. The team removes the extra installs.",
+        "The register and the licence count now agree, and every device in the plan has a support date."
+      ]
+    },
+    "trap": {
+      "wrong": "A device still works, so it is still supported.",
+      "why": "Working and supported are different. Support decides whether the vendor still writes fixes. A working device past its support date keeps every new flaw it gets, so isolate it and plan the replacement."
+    },
+    "checkIds": ["sy8-4-2-mcq-002", "sy8-4-2-mcq-014", "sy8-4-2-mcq-017", "sy8-4-2-mcq-022"]
+  },
+  {
+    "id": "sy8-4-2-retire-and-dispose",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Retiring assets and the data they hold",
+    "objectiveIds": ["4.2"],
+    "meaning": [
+      "An asset at the end of its life still holds data. A disk, a copier drive or a phone can give up payroll records or customer details after the device leaves the building.",
+      "Retirement is a process with evidence: sanitize or destroy the media, record the result, update the register and respect any legal hold."
+    ],
+    "rule": [
+      "Sanitizing removes the data from the media so that it cannot be recovered. Destroying the media does the same by physical means. Choose one, then record the method and the result.",
+      "A record with the method and the result is the evidence. A team that must prove a solid-state drive holds no recoverable data needs that record, not a verbal assurance.",
+      "A leased copier goes back to the lessor with its internal drive. Sanitize the drive first, and record the step.",
+      "A legal hold overrides disposal. A laptop named in a hold stays, with its data, until the hold is lifted.",
+      "Decommissioning a server has its own steps: sanitize or destroy the storage, remove the host from the asset register, and revoke its accounts and certificates.",
+      "Data labels tell the handler what to do. A file that holds customer bank details carries its classification and the handling rules for that class.",
+      "A barcode tag ties the physical unit to the record during an audit, and the chain of custody form shows who held the unit at each step."
+    ],
+    "example": {
+      "intro": "A payroll laptop reaches the end of its lease and is prepared for return.",
+      "table": {
+        "caption": "Disposal record for one laptop",
+        "head": ["Step", "Evidence"],
+        "rows": [
+          ["Data removed", "Sanitisation record with method and result"],
+          ["Register updated", "Status retired, owner cleared, disposal date"],
+          ["Accounts removed", "Access review shows no live account"],
+          ["Legal hold checked", "Hold register shows no open hold"]
+        ]
+      },
+      "steps": [
+        "The team checks the hold register first, and no hold applies to the laptop.",
+        "The drive is sanitized, and the tool writes a record with the method and the result.",
+        "The register entry is marked retired with the disposal date, and the user's account is removed.",
+        "The evidence pack holds the sanitisation record, the register change and the account removal, so an auditor can follow every step."
+      ]
+    },
+    "trap": {
+      "wrong": "Formatting the drive removes the data before the laptop is resold.",
+      "why": "A format removes the file table, not the data. Common recovery tools can read the old files. Use a sanitisation method or destroy the media, then record the result."
+    },
+    "checkIds": ["sy8-4-2-mcq-009", "sy8-4-2-mcq-011", "sy8-4-2-mcq-020", "sy8-4-2-mcq-021"]
+  }
+]

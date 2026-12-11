@@ -1,0 +1,132 @@
+[
+  {
+    "id": "sy8-2-threat-actor-types",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Threat actor types",
+    "objectiveIds": ["2.2"],
+    "meaning": [
+      "A threat actor is the person or group behind an attack. The type of actor tells a defender what to expect: the skill, the patience, the tools and the goal all differ.",
+      "The same symptom can come from several actor types, so the type is read from a pattern, not from one clue. Skill, funding, duration and target all point to a small set of likely actors."
+    ],
+    "rule": [
+      "An unskilled attacker, often called a script kiddie, runs tools that other people wrote and rarely understands how they work. The reach is small, the tools are public and the attacks are often noisy. A downloaded kit pointed at a small retailer is this pattern.",
+      "A hacktivist group acts on a belief or a political cause. It often wants the public to see the act, so it defaces sites, posts a manifesto or leaks data to make a point. It usually has modest funding and a short attention span for one target.",
+      "Organized crime works for profit. It encrypts records and demands payment, copies payment data and sells it, or takes a fee to steal a client list. The work is planned, quiet where it must be, and repeated across many victims.",
+      "A state-sponsored group is funded from public money. It holds access for months, builds private tools when public ones are too loud, and copies intelligence or designs while it leaves systems working. Its goal is information or influence, not a quick payment.",
+      "A competitor wants business advantage. It takes designs, cost sheets, client lists or recipes that shorten its own path to market. The theft is often small and specific, which keeps it hard to notice.",
+      "An insider already holds valid access. The act can be malicious, such as a dismissed contractor deleting backups, or accidental, such as an administrator who mistypes a firewall rule. The access makes both kinds an insider case, but only one has intent."
+    ],
+    "example": {
+      "intro": "Four incidents land in one week. The team reads each pattern before it names the actor.",
+      "table": {
+        "caption": "Pattern and likely actor",
+        "head": ["Pattern", "Likely actor", "Main clue"],
+        "rows": [
+          ["A public kit run against a small shop", "Unskilled attacker", "Public tool, little skill"],
+          ["Designs copied over a year, systems left working", "State-sponsored group", "Long quiet access"],
+          ["Payment records sold on a private forum", "Organized crime", "Profit from stolen data"],
+          ["A cost sheet taken before a move to a rival", "Competitor or insider", "Specific business file"]
+        ]
+      },
+      "steps": [
+        "The kit and the small target fit an actor who depends on tools written by others.",
+        "A year of quiet access to designs fits a funded group with patience and skill.",
+        "Records sold for money fit a criminal business, not a cause or a government.",
+        "The copied cost sheet fits someone who gains from the company's loss, and the account details decide whether that person was inside."
+      ]
+    },
+    "trap": {
+      "wrong": "The attacker used a company account, so this is a malicious insider.",
+      "why": "A valid account proves access, not intent or location. The account may be stolen, or an employee may have made a mistake with no wish to harm. Read the timing, the target and the damage before you call an insider malicious."
+    },
+    "checkIds": ["sy8-2-2-mcq-001", "sy8-2-2-mcq-002", "sy8-2-2-mcq-011", "sy8-2-2-mcq-017", "sy8-2-2-mcq-019"]
+  },
+  {
+    "id": "sy8-2-actor-motivations",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "What motivates an attacker",
+    "objectiveIds": ["2.2"],
+    "meaning": [
+      "Motivation is the reason behind an attack. It shapes the target, the timing and the evidence left behind, so it helps a defender predict the next step.",
+      "A demand for payment, a manifesto, a silent copy of designs and a public claim are four different signatures. The signature is stronger evidence than the actor's skill."
+    ],
+    "rule": [
+      "Financial gain covers extortion, data sale, fraud and paid theft. The signs are a payment demand, a deadline, stolen records offered for sale or a fee paid to someone with access.",
+      "Espionage gathers information for another party. The signs are a narrow target, a long quiet stay, copied plans or designs, and no demand and no public claim.",
+      "An ideological or political motive serves a cause. The signs are a stated aim, a public message, a protest or a leak meant to embarrass. Hacktivists and some state groups both work this way, so the target and the funding separate them.",
+      "Revenge answers a personal grievance. The signs are a recent dispute, a dismissal or a failed review, followed by damage to the employer. The act is often destructive rather than profitable.",
+      "Notoriety seeks attention and admiration. The signs are a public claim that names the attacker or the tools, with no cause and no demand. Curiosity seeks understanding with no gain, no damage and no audience.",
+      "Fear or chaos aims to make people feel unsafe. Attacks on public services, transport or power, with no payment and no clear cause, fit this motive."
+    ],
+    "example": {
+      "intro": "Five short reports arrive with no names attached. The team matches each report to the motive that best explains it.",
+      "table": {
+        "caption": "Report and motive",
+        "head": ["Report", "Motive", "Evidence"],
+        "rows": [
+          ["Records encrypted, payment due in 48 hours", "Financial", "A demand and a deadline"],
+          ["Trade plans copied, nothing changed", "Espionage", "A narrow, quiet theft"],
+          ["Government sites defaced with a manifesto", "Ideological", "A public political aim"],
+          ["Backups deleted three days after a dismissal", "Revenge", "A recent dispute"],
+          ["A break-in video that names the tools", "Notoriety", "A public claim"]
+        ]
+      },
+      "steps": [
+        "The demand and the deadline show that money is the goal.",
+        "The quiet copy of plans, with no demand, fits a party that wants information.",
+        "The manifesto states a cause, so the act is meant to be seen and understood.",
+        "The timing after the dismissal points to a personal grievance.",
+        "The video claims credit without a cause, which fits a wish to be known."
+      ]
+    },
+    "trap": {
+      "wrong": "The group posted a public claim, so its motive is notoriety.",
+      "why": "A claim can serve a cause. A hacktivist posts a manifesto to spread a political aim, while an actor who seeks notoriety posts to be admired. Read the message: a stated cause points to ideology, and a personal boast points to notoriety."
+    },
+    "checkIds": ["sy8-2-2-mcq-003", "sy8-2-2-mcq-006", "sy8-2-2-mcq-007", "sy8-2-2-mcq-009", "sy8-2-2-mcq-012"]
+  },
+  {
+    "id": "sy8-2-insider-and-attributes",
+    "exam": "SY0-801",
+    "area": "2",
+    "title": "Insider access and actor attributes",
+    "objectiveIds": ["2.2"],
+    "meaning": [
+      "An insider is defined by access, not by location. Anyone who already holds a valid account and the permissions that go with it can act as an insider, whether they sit in the office or work remotely.",
+      "Insider acts are hard to see because they look like normal work. The same account, the same hours and the same tools are already trusted, so a failed sign-in or a strange device may never appear."
+    ],
+    "rule": [
+      "A malicious insider acts on purpose. The signs are copied files just before a move, access to folders outside the job, or damage timed after a dispute.",
+      "An accidental insider causes harm with good intent. A mistyped firewall rule, an over-wide shared folder or customer records pasted into a public tool are all mistakes, not attacks. The fix is training and safer defaults, not discipline.",
+      "Actor attributes describe how an actor works. Resources are money, staff and time. Sophistication is skill and private tools. Access is the position the actor already holds, which decides whether the actor counts as an insider. Persistence is how long the actor can stay.",
+      "A funded group with skill reaches deeper and stays longer than a volunteer group. That difference comes from resources and sophistication, not from the cause it claims.",
+      "Attribution is an estimate. A clue such as a language string, a tool or an address suggests an actor type, but skilled actors can plant false clues. Use attribution to guide defence, never as proof for a public claim."
+    ],
+    "example": {
+      "intro": "A review of one month of activity finds four events that each need a reading before the team responds.",
+      "table": {
+        "caption": "Event and reading",
+        "head": ["Event", "Reading", "Attribute shown"],
+        "rows": [
+          ["Files copied the week before a resignation", "Malicious insider", "Valid access"],
+          ["A firewall rule with one wrong address", "Accidental insider", "Valid access, no intent"],
+          ["Private tools used for months", "Funded, skilled actor", "Resources and sophistication"],
+          ["A tool string in the logs", "Possible actor clue", "Attribution is uncertain"]
+        ]
+      },
+      "steps": [
+        "The timing and the copied files point to a person with access who planned to leave.",
+        "The wrong address in a rule is a mistake that cut off a branch office, so the intent is absent.",
+        "Months of private tools take money and skill, which separates this actor from an unskilled one.",
+        "The tool string suggests a group but does not prove it, because a skilled actor can copy another group's tools."
+      ]
+    },
+    "trap": {
+      "wrong": "There were no failed sign-ins, so no insider was involved.",
+      "why": "An insider signs in with a valid account, so there is nothing to fail. The signs sit in behavior instead: files read outside the job, copies before a move, or work at unusual hours. Look at what the account did, not only at whether it got in."
+    },
+    "checkIds": ["sy8-2-2-mcq-005", "sy8-2-2-mcq-013", "sy8-2-2-mcq-014", "sy8-2-2-mcq-018", "sy8-2-2-mcq-022"]
+  }
+]

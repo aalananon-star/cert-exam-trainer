@@ -1,0 +1,134 @@
+[
+  {
+    "id": "sy8-4-1-network-controls-limit-reach",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Network controls that limit reach",
+    "objectiveIds": ["4.1"],
+    "meaning": [
+      "A network control decides where traffic may go and what it may do. It cannot stop every attack. It limits how far one stolen workstation or one weak service can take an attacker.",
+      "A security team layers these controls, because each one covers a gap the others leave. The aim is to slow the attacker and keep the most valuable systems out of reach."
+    ],
+    "rule": [
+      "Segmentation splits a flat network into smaller zones, for example user devices, servers and payment systems. Traffic between zones passes a filter, so a worm on a user device cannot reach a database in minutes.",
+      "Network access control (NAC) checks a device before it joins. The switch asks about patch level and antivirus state, then puts a device that fails the checks on a limited network. A visitor laptop gets a path to the internet and nothing else.",
+      "A web application firewall (WAF) reads requests to a web site and blocks the ones that look like injection or script attacks. Rate limiting on the same path slows a flood of password guesses without blocking honest users.",
+      "A unified threat management (UTM) appliance puts a firewall, intrusion prevention, antivirus scanning and content filtering in one box. It suits a small branch that cannot run five separate products.",
+      "An intrusion detection system (IDS) copies and inspects traffic and raises an alert. An intrusion prevention system (IPS) sits in the path and can drop the traffic. A sensor that only watches cannot block, so do not expect it to.",
+      "Least privilege on service accounts limits the reach of a stolen credential. A service that can read one folder cannot be used to rewrite the payroll database."
+    ],
+    "example": {
+      "intro": "A workstation in the user zone is infected with a worm that tries to reach the payment servers.",
+      "table": {
+        "caption": "Layers that limit one incident",
+        "head": ["Control", "What it stops", "What it cannot stop"],
+        "rows": [
+          ["Segmentation", "Movement between zones", "An attack inside the same zone"],
+          ["NAC posture check", "An unpatched or unknown device", "A device that passes, then turns bad"],
+          ["WAF and rate limiting", "Injection requests and password floods", "A flaw in the application code"],
+          ["Least privilege", "A stolen account doing more than its job", "The theft of the account"]
+        ]
+      },
+      "steps": [
+        "The worm tries to reach the payment servers from the user zone.",
+        "The segmentation rule drops that traffic, so the worm spreads only inside the user zone.",
+        "The team isolates the workstation and resets the user's session.",
+        "The review keeps the zone rule and the least-privilege service accounts, because each one removed a path the other did not."
+      ]
+    },
+    "trap": {
+      "wrong": "The intrusion detection system stopped the attack, because it saw the traffic.",
+      "why": "A detection system only watches a copy of the traffic and raises an alert. It does not sit in the path, so it cannot drop a packet. Only a prevention system, or a filter such as a firewall rule, can block."
+    },
+    "checkIds": ["sy8-4-1-mcq-001", "sy8-4-1-mcq-012", "sy8-4-1-mcq-013", "sy8-4-1-mcq-017", "sy8-4-1-mcq-023"]
+  },
+  {
+    "id": "sy8-4-1-deception-and-endpoint",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Deception and endpoint controls",
+    "objectiveIds": ["4.1"],
+    "meaning": [
+      "A deception control puts something attractive where an attacker should not be, and alerts when it is touched. It catches activity that a filter cannot see, because no honest user has a reason to go there.",
+      "Endpoint controls work on the device itself. They see the process that a network sensor never sees, and they can stop it."
+    ],
+    "rule": [
+      "A honeypot is a decoy system. It looks like a real service, holds no real data, and records every connection. A connection is a signal, because no normal user should reach it.",
+      "A honeyfile is a decoy file, for example a bonus plan that no employee needs. The file system or the endpoint agent raises an alert the moment someone opens it.",
+      "A canary account is a decoy identity with no useful permissions. Any sign-in is an alert, because no person or service should use it.",
+      "A host-based intrusion detection system (HIDS) watches processes, files and settings on one host and reports. A host-based intrusion prevention system (HIPS) also stops the process, for example when it tries to change a protected system file.",
+      "A wireless intrusion prevention system (WIPS) watches the radio space for a rogue access point that copies the office network name, then blocks the access point or the clients that join it.",
+      "A sandbox runs a suspicious file in a sealed copy of a system. The analyst sees what the file does without risking the real workstation.",
+      "A mobile device management (MDM) system can remove company data from a lost phone and leave the owner's personal photos in place. That is a selective wipe.",
+      "Extended detection and response (XDR) joins endpoint, email, network and cloud signals in one console, so the analyst sees the whole path of an intrusion instead of one alert."
+    ],
+    "example": {
+      "intro": "A finance department keeps three decoys and a sandbox for unknown attachments.",
+      "table": {
+        "caption": "Decoys in a finance department",
+        "head": ["Decoy", "Looks like", "Alert when"],
+        "rows": [
+          ["Honeypot", "A payroll server on a separate network", "Any connection arrives"],
+          ["Honeyfile", "A bonus plan in a finance share", "The file is opened"],
+          ["Canary account", "A service identity with no duties", "The identity signs in"],
+          ["Sandbox", "A disposable copy of a workstation", "The file tries to change the system"]
+        ]
+      },
+      "steps": [
+        "A user opens the bonus plan. The endpoint agent reports the file name and the process that opened it.",
+        "No employee needed the file, so the team treats the open as hostile and isolates the host.",
+        "In the same hour, the canary account signs in from a server in the user zone.",
+        "Two decoys caught activity that the firewall allowed. The team keeps both, because each covered a different path."
+      ]
+    },
+    "trap": {
+      "wrong": "Deception controls block the attacker, so they replace a firewall.",
+      "why": "A honeypot, honeyfile or canary account reports activity. It does not filter traffic and it holds no real data to protect. It adds detection and delay next to the controls that block."
+    },
+    "checkIds": ["sy8-4-1-mcq-003", "sy8-4-1-mcq-004", "sy8-4-1-mcq-005", "sy8-4-1-mcq-006", "sy8-4-1-mcq-010"]
+  },
+  {
+    "id": "sy8-4-1-harden-apps-and-email",
+    "exam": "SY0-801",
+    "area": "4",
+    "title": "Hardening applications and email",
+    "objectiveIds": ["4.1"],
+    "meaning": [
+      "Hardening removes the parts of a system that no one needs and forces the rest to behave. Most attacks use a default account, an unused service or an input field that trusts the user.",
+      "The same idea covers email. A domain that proves which servers may send its mail makes forgery much harder."
+    ],
+    "rule": [
+      "Start with the vendor defaults. Remove sample services, default accounts and unused features before the host carries data. An unused service is an open door with no owner.",
+      "An application allow list permits only approved programs to run. A hospital can allow its clinical programs and block everything else.",
+      "Input validation checks what a form receives. Parameterized queries keep user text out of the database command, so an injected string is treated as data and not as code.",
+      "Secrets scanning looks for live keys and passwords in a code commit, before the commit leaves the developer's machine. A key that reaches a public repository must be revoked, not just deleted.",
+      "Code signing lets a customer check that an installer came from the vendor and was not altered. The signature covers the file, and the certificate proves the publisher.",
+      "Sender Policy Framework (SPF) lists the servers that may send mail for a domain. DomainKeys Identified Mail (DKIM) signs the message. Domain-based Message Authentication, Reporting, and Conformance (DMARC) tells the receiver what to do when a message fails those checks, for example quarantine it.",
+      "A data loss prevention (DLP) rule on the mail gateway blocks messages that hold payment card numbers. Group Policy sets the same screen lock and update rules on every domain-joined workstation."
+    ],
+    "example": {
+      "intro": "A new file server is built from the vendor image, which includes a sample web service and two default accounts.",
+      "table": {
+        "caption": "Default weaknesses and the fix",
+        "head": ["Weakness", "Control"],
+        "rows": [
+          ["Vendor sample service with a default login", "Remove the service and the account"],
+          ["Search box passed into a database query", "Input validation with parameterized queries"],
+          ["Live cloud key committed to a public repository", "Secrets scanning in the pipeline"],
+          ["Forged sender on the company domain", "SPF, DKIM and a DMARC quarantine policy"]
+        ]
+      },
+      "steps": [
+        "The administrator removes the sample service and both accounts before the server joins the domain.",
+        "The build pipeline runs secrets scanning and code signing. A commit with a live key fails the pipeline.",
+        "The mail team publishes SPF, DKIM and a DMARC policy.",
+        "The team reads the DMARC reports each week and checks which messages failed."
+      ]
+    },
+    "trap": {
+      "wrong": "Deleting the committed key from the repository removes the risk.",
+      "why": "The key still works after the file is deleted, and the commit history keeps a copy. The team must revoke the key and issue a new one. Secrets scanning stops the next commit before it leaves the machine."
+    },
+    "checkIds": ["sy8-4-1-mcq-002", "sy8-4-1-mcq-008", "sy8-4-1-mcq-019", "sy8-4-1-mcq-020", "sy8-4-1-mcq-021"]
+  }
+]
