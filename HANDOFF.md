@@ -64,9 +64,16 @@ the diagram already labels the six stages), `sy8-2-2-mcq-022` (why a shared tool
 `sy8-4-8-mcq-025` (chain-of-custody record, not the HR and legal sign-off again). What remains is shared phrasing only:
 the order PBQs say "Put the steps ... in the order", and 3.3 and 5.1 both start "Which TWO duties belong to the data
 ..." while testing the owner and the processor. Tooling: `content-drafts/dupes/{sy801-dupes,key-overlap}.ts`.
-Bank tests 29/29, bounds 8 passed. This change is not deployed yet.
+`sy8-2-1-mcq-024` was then written a second time: its threat-hunting version fit objective 2.1 but not its only
+lesson (`sy8-2-threat-intel-cycle`, which teaches the six stages), so it now asks which TWO tasks belong to the
+processing stage. Bank tests 29/29, bounds 8 passed.
 
-**Left to do:** deploy this sweep with the next release. The card says 816, because the quota section raised the total from 810.
+**Deployed (2026-12-11).** Release `95bb33b8e57b`, gh-pages `4a8730f`: five questions changed
+(`sy8-2-1-mcq-024`, `sy8-2-2-mcq-022`, `sy8-2-4-buckets-001`, `sy8-4-8-mcq-025`, `sy8-5-1-mcq-026`). Live check
+fetched the served bundle: all five new stems are present and the five old ones are gone; the card still says 816
+and the Learn screen still lists 81 lessons.
+
+**Left to do:** nothing on this plan. The card says 816, because the quota section raised the total from 810.
 
 # (history) DS0-002 bank in the repo, not yet reviewed or deployed
 
