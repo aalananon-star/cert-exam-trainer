@@ -9,6 +9,8 @@ import { cysaMeta } from './cysa/meta';
 import { cysaQuestions } from './cysa/questions';
 import { dataSysMeta } from './datasys/meta';
 import { dataSysQuestions } from './datasys/questions';
+import { sy801Meta } from './sy801/meta';
+import { sy801Questions } from './sy801/questions';
 
 const registry = createRegistry();
 registry.registerExam(dataPlusMeta, dataPlusQuestions);
@@ -16,5 +18,6 @@ registry.registerExam(secAiMeta, secAiQuestions);
 registry.registerExam(autoOpsMeta, autoOpsQuestions);
 registry.registerExam(cysaMeta, cysaQuestions);
 registry.registerExam(dataSysMeta, dataSysQuestions);
+registry.registerExam(sy801Meta, sy801Questions);
 
 export const { registerExam, listExams, getBundledQuestions } = registry;

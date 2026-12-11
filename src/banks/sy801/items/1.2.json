@@ -1,0 +1,1568 @@
+[
+  {
+    "id": "sy8-1-2-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "A hospital must apply an urgent security patch to its patient portal tonight. Which group approves the change before it can be applied?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The help desk team"
+        },
+        {
+          "id": "b",
+          "text": "The change advisory board"
+        },
+        {
+          "id": "c",
+          "text": "The vendor that wrote it"
+        },
+        {
+          "id": "d",
+          "text": "The staff who use it"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A change advisory board (CAB) reviews the risk of a change and approves it before work starts. The help desk handles user tickets, the vendor may know the patch but does not approve changes inside the hospital, and users do not decide what is deployed.",
+    "acronyms": [
+      "CAB"
+    ],
+    "searchTerm": "change advisory board approval",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "An engineer plans to move the mail gateway to a new subnet. Which step first shows how the move could affect sign-in and mail flow?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Booking a longer maintenance window"
+        },
+        {
+          "id": "b",
+          "text": "Copying the current settings to a backup file"
+        },
+        {
+          "id": "c",
+          "text": "An impact analysis of dependent services"
+        },
+        {
+          "id": "d",
+          "text": "Asking the mail team to watch cutover"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An impact analysis names the services that rely on the gateway, so the team knows what to test and whom to warn. A longer window only sets the time, copying settings is a backup step, and watching the cutover happens after the plan exists.",
+    "acronyms": [],
+    "searchTerm": "impact analysis dependent services",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "A team has a working change in a staging copy. What must the change request carry to show the change does what it should?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Test results from the staging run"
+        },
+        {
+          "id": "b",
+          "text": "The engineers on call"
+        },
+        {
+          "id": "c",
+          "text": "The price of the new server"
+        },
+        {
+          "id": "d",
+          "text": "The users who asked"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Test results are the evidence that the change worked and did not break its neighbours. The on-call list, the price and the list of users say nothing about how the change behaves.",
+    "acronyms": [],
+    "searchTerm": "test results before approval",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A firewall rule change breaks the payment service. Which part of the approved change plan tells the team how to restore the earlier state?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The stakeholder list"
+        },
+        {
+          "id": "b",
+          "text": "The maintenance window"
+        },
+        {
+          "id": "c",
+          "text": "The version control commit message"
+        },
+        {
+          "id": "d",
+          "text": "The backout plan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The backout plan holds the steps that undo the change and return the service to its earlier state. A stakeholder list names people, a window names a time, and a commit message describes a change but does not restore it.",
+    "acronyms": [],
+    "searchTerm": "backout plan restore state",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A deployment fails partway and the service is still down. The team applies a second small change in the same window instead of undoing the first. What is this approach called?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A rollback to the earlier version"
+        },
+        {
+          "id": "b",
+          "text": "Fail forward"
+        },
+        {
+          "id": "c",
+          "text": "A failover"
+        },
+        {
+          "id": "d",
+          "text": "A backout"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Fail forward means fixing the problem with a further change so the service ends in the intended state. A rollback or a backout returns to the old state, and a failover moves the work to a standby system.",
+    "acronyms": [],
+    "searchTerm": "fail forward versus rollback",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "Each change to the payroll database needs one person who signs off that it is ready and answers for the result. What does that person have?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Ownership of the change"
+        },
+        {
+          "id": "b",
+          "text": "A copy of the full test plan and its results"
+        },
+        {
+          "id": "c",
+          "text": "A seat on the help desk"
+        },
+        {
+          "id": "d",
+          "text": "A vendor contract"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An owner is accountable for the change being ready and for what happens after it. A test plan copy, a help desk seat and a contract give no accountability for this change.",
+    "acronyms": [],
+    "searchTerm": "change ownership accountability",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A change to the time clock system affects payroll, facilities and staff. Who should join the review so each group's needs are heard?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the engineer who makes the change and runs the test"
+        },
+        {
+          "id": "b",
+          "text": "Only the payroll manager"
+        },
+        {
+          "id": "c",
+          "text": "Representatives of the groups that use it"
+        },
+        {
+          "id": "d",
+          "text": "The software vendor's sales team"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The stakeholders are the groups that use or are touched by the system, so each sends a representative to the review. One engineer misses business needs, the payroll manager speaks for one group only, and a sales team does not run the system.",
+    "acronyms": [],
+    "searchTerm": "stakeholders in change review",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "A company wants the same change steps run the same way every time. Which document holds those steps?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The network diagram"
+        },
+        {
+          "id": "b",
+          "text": "The asset register"
+        },
+        {
+          "id": "c",
+          "text": "The test log from the staging environment"
+        },
+        {
+          "id": "d",
+          "text": "A standard operating procedure"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A standard operating procedure (SOP) lists the steps for a task so every run follows the same path. A diagram shows layout, an asset register lists equipment, and a test log records one run.",
+    "acronyms": [
+      "SOP"
+    ],
+    "searchTerm": "standard operating procedure change steps",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "Why do most teams schedule planned changes for a maintenance window?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To limit the effect on users and work"
+        },
+        {
+          "id": "b",
+          "text": "To avoid writing a change request and a test plan"
+        },
+        {
+          "id": "c",
+          "text": "To skip the test step"
+        },
+        {
+          "id": "d",
+          "text": "To make the change permanent"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A maintenance window is a time of low use, so a restart or an outage hurts less. It does not replace a request or a test, and it says nothing about how long the change lasts.",
+    "acronyms": [],
+    "searchTerm": "maintenance window low use",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A change to the web servers is now live. Which step shows that it worked in production?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Asking users to report problems later"
+        },
+        {
+          "id": "b",
+          "text": "A check of the site and its logs"
+        },
+        {
+          "id": "c",
+          "text": "Closing the change ticket at once"
+        },
+        {
+          "id": "d",
+          "text": "Booking the next maintenance window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A quick check of the service and its logs confirms the result before the change is closed. Waiting for user reports is slow, closing at once skips the check, and a later window does not verify this change.",
+    "acronyms": [],
+    "searchTerm": "verify change after deployment",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "A change freeze starts on the last day of the quarter. What does this mean for a routine change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It can go ahead if the owner agrees"
+        },
+        {
+          "id": "b",
+          "text": "It needs only a verbal approval"
+        },
+        {
+          "id": "c",
+          "text": "It waits until the freeze ends"
+        },
+        {
+          "id": "d",
+          "text": "It must run without a backout plan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A freeze blocks routine changes for a set period, and only urgent work continues with approval. An owner's wish does not lift a freeze, verbal approval does not change it, and skipping the backout plan adds risk.",
+    "acronyms": [],
+    "searchTerm": "change freeze routine work",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "A change stops the order service for 20 minutes. What must the plan include so users are ready?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A new allow list entry for the order service"
+        },
+        {
+          "id": "b",
+          "text": "A second copy of the test data"
+        },
+        {
+          "id": "c",
+          "text": "A larger maintenance budget"
+        },
+        {
+          "id": "d",
+          "text": "A notice of the planned downtime"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Users need to know when the service will be unavailable so they can plan around it. A list entry, a test copy and a budget do not tell anyone about the outage.",
+    "acronyms": [],
+    "searchTerm": "planned downtime notice",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "A change updates the sign-in service that every department uses, and the service must restart. What is the main effect during the restart?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "No one can sign in until it returns"
+        },
+        {
+          "id": "b",
+          "text": "Every user password must be reset at once"
+        },
+        {
+          "id": "c",
+          "text": "The audit log is erased"
+        },
+        {
+          "id": "d",
+          "text": "The server certificate expires"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "While the shared sign-in service is down, no one can start a new session anywhere. A restart does not reset passwords, erase the audit log or shorten a certificate's life.",
+    "acronyms": [],
+    "searchTerm": "service restart sign-in outage",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A change installs a renewed certificate on a web server, but the application process is not restarted. What happens?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The certificate file is deleted from the disk at once"
+        },
+        {
+          "id": "b",
+          "text": "The app keeps the old certificate until restart"
+        },
+        {
+          "id": "c",
+          "text": "The host loses its network address"
+        },
+        {
+          "id": "d",
+          "text": "The nightly backup fails"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Many applications read their certificate at start-up, so a new file on disk is not used until the process restarts. The file is not deleted, the address is not affected, and a backup does not depend on the certificate.",
+    "acronyms": [],
+    "searchTerm": "application restart certificate reload",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "A business still runs a reporting tool that the vendor no longer patches. A change would place it on the same segment as the finance database. Which approach is best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply the vendor's oldest updates to the tool"
+        },
+        {
+          "id": "b",
+          "text": "Turn the tool off for good"
+        },
+        {
+          "id": "c",
+          "text": "Isolate the tool and monitor it closely"
+        },
+        {
+          "id": "d",
+          "text": "Move the finance database to the tool's host"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An unpatched tool stays a risk, so isolation limits what it can reach and monitoring shows misuse. Old updates no longer cover new flaws, removing the tool may break reporting, and moving the database closer raises the damage.",
+    "acronyms": [],
+    "searchTerm": "legacy application isolation risk",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "A domain record change can break mail, sign-in and the web site. What must the review map before approval?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The office seating plan"
+        },
+        {
+          "id": "b",
+          "text": "The rotation schedule for the backup tapes"
+        },
+        {
+          "id": "c",
+          "text": "The printer queue settings"
+        },
+        {
+          "id": "d",
+          "text": "The services that depend on the record"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The dependent services are what make this change risky, so the review must name and test each one. Seating, tape rotation and printer queues do not rely on this record.",
+    "acronyms": [],
+    "searchTerm": "dependencies of DNS change",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "After a firewall rule change, which document must be redrawn so the next engineer sees the real layout?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The network diagram"
+        },
+        {
+          "id": "b",
+          "text": "Staff holiday plan"
+        },
+        {
+          "id": "c",
+          "text": "Purchase order"
+        },
+        {
+          "id": "d",
+          "text": "Training calendar"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A network diagram shows how traffic is allowed to flow, so a rule change makes it out of date. The other documents record time off, purchases and training, not the network.",
+    "acronyms": [],
+    "searchTerm": "update network diagram after change",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "A new approval step is added to the change process. Which document must change so staff follow the new step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The network diagram"
+        },
+        {
+          "id": "b",
+          "text": "The change procedure"
+        },
+        {
+          "id": "c",
+          "text": "The asset register for each server"
+        },
+        {
+          "id": "d",
+          "text": "The test data set"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The change procedure is the written process, so a new step belongs there first. A diagram, an asset list and test data do not describe who approves a change.",
+    "acronyms": [],
+    "searchTerm": "update change procedure approval",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "Why keep firewall rule files in version control?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To make the firewall handle more traffic"
+        },
+        {
+          "id": "b",
+          "text": "To remove the need for approval"
+        },
+        {
+          "id": "c",
+          "text": "To see who changed what and undo it"
+        },
+        {
+          "id": "d",
+          "text": "To encrypt the rules on the disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Version control keeps each revision with its author, so a bad edit can be traced and undone. It does not raise throughput, replace the approval step, or encrypt anything.",
+    "acronyms": [],
+    "searchTerm": "version control firewall rules",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "A critical fix is approved by phone at 2 a.m. and applied at once. What must the team do afterward?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reverse the fix as soon as the day starts"
+        },
+        {
+          "id": "b",
+          "text": "Delete the phone record"
+        },
+        {
+          "id": "c",
+          "text": "Hold the fix for the next window"
+        },
+        {
+          "id": "d",
+          "text": "Record the change and review it later"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "An emergency change still needs a record and a later review so the risk stays visible. Undoing a working fix, deleting the record, or repeating the work all waste the fix or hide it.",
+    "acronyms": [],
+    "searchTerm": "emergency change record review",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "A change to log collection lowers retention from 90 days to 7. Why does the impact analysis matter here?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It shows the loss of records investigations need"
+        },
+        {
+          "id": "b",
+          "text": "It shows the disk will fill sooner than the plan allows"
+        },
+        {
+          "id": "c",
+          "text": "It shows the network will slow down"
+        },
+        {
+          "id": "d",
+          "text": "It shows the change will cost more"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Shorter retention means fewer records for an investigation or an audit, which is a security effect. Full disks, slow links and higher cost are operational or financial effects, not the loss of evidence.",
+    "acronyms": [],
+    "searchTerm": "log retention impact analysis",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A change must restart three web servers. Why does the plan restart them one at a time?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To make the change take longer than needed"
+        },
+        {
+          "id": "b",
+          "text": "To keep the site up during the change"
+        },
+        {
+          "id": "c",
+          "text": "To avoid updating the diagram"
+        },
+        {
+          "id": "d",
+          "text": "To skip the backout plan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "One server down at a time leaves the others to carry traffic, so users see no outage. A slower change is a cost, not a goal, and the restart says nothing about the diagram or the backout plan.",
+    "acronyms": [],
+    "searchTerm": "rolling restart web servers",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO people must a change request name so the right people take part?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The change owner"
+        },
+        {
+          "id": "b",
+          "text": "The stakeholders who use the service"
+        },
+        {
+          "id": "c",
+          "text": "A backup operator for an unrelated system"
+        },
+        {
+          "id": "d",
+          "text": "A new starter who has not started yet"
+        },
+        {
+          "id": "e",
+          "text": "The receptionist at the front desk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The owner is accountable and the stakeholders speak for the users, so both belong on the request. A backup operator for another system, a new starter and a receptionist have no role in this service unless they are named as stakeholders.",
+    "acronyms": [],
+    "searchTerm": "change owner and stakeholders",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "A change to a legacy reporting tool cannot be fully undone. Which THREE steps reduce the risk before it runs?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Test a copy in a staging environment"
+        },
+        {
+          "id": "b",
+          "text": "Plan a manual rebuild in case the change fails"
+        },
+        {
+          "id": "c",
+          "text": "Schedule the change in a maintenance window"
+        },
+        {
+          "id": "d",
+          "text": "Skip the impact analysis to save time"
+        },
+        {
+          "id": "e",
+          "text": "Tell no users so the change stays quiet"
+        },
+        {
+          "id": "f",
+          "text": "Remove the tool from the allow list first"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "explanation": "Testing, a manual rebuild plan and a low-use window all cut the chance and the cost of failure. Skipping the impact analysis, hiding the change and blocking the tool all add risk.",
+    "acronyms": [],
+    "searchTerm": "legacy change risk reduction",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about a deny list change are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It blocks the programs the list names"
+        },
+        {
+          "id": "b",
+          "text": "It allows only the programs the list names"
+        },
+        {
+          "id": "c",
+          "text": "A needed tool may stop until it is taken off the list"
+        },
+        {
+          "id": "d",
+          "text": "It removes the need to test the change"
+        },
+        {
+          "id": "e",
+          "text": "It applies only to servers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A deny list stops the named programs from starting, which can take out a tool someone depends on. Allowing only named programs describes an allow list, and a list change still needs a test and applies to any host.",
+    "acronyms": [],
+    "searchTerm": "deny list change effects",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which THREE records should a completed change leave behind?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The approval decision with its date"
+        },
+        {
+          "id": "b",
+          "text": "The test results"
+        },
+        {
+          "id": "c",
+          "text": "The updated diagram or procedure"
+        },
+        {
+          "id": "d",
+          "text": "The office cleaning schedule"
+        },
+        {
+          "id": "e",
+          "text": "The vendor's sales brochure"
+        },
+        {
+          "id": "f",
+          "text": "The staff holiday list"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "explanation": "Approval, test results and updated documents show what was decided, what was checked and what is now true. The cleaning schedule, a brochure and a holiday list say nothing about the change.",
+    "acronyms": [],
+    "searchTerm": "change records audit trail",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-data-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Use the change schedule for Saturday to answer each question.",
+    "payload": {
+      "caption": "Planned changes for Saturday",
+      "columns": [
+        "Change",
+        "Service",
+        "Downtime (minutes)",
+        "Test status",
+        "Backout ready"
+      ],
+      "rows": [
+        [
+          "101",
+          "Mail gateway",
+          "15",
+          "Passed",
+          "Yes"
+        ],
+        [
+          "102",
+          "Sign-in service",
+          "20",
+          "Passed",
+          "No"
+        ],
+        [
+          "103",
+          "Payroll database",
+          "45",
+          "Failed",
+          "Yes"
+        ],
+        [
+          "104",
+          "Web servers",
+          "10",
+          "Passed",
+          "Yes"
+        ]
+      ],
+      "chart": {
+        "kind": "bar",
+        "labelColumn": 0,
+        "valueColumn": 2
+      },
+      "fields": [
+        {
+          "id": "total",
+          "label": "Total planned downtime, in minutes",
+          "options": [
+            {
+              "id": "80",
+              "text": "80"
+            },
+            {
+              "id": "90",
+              "text": "90"
+            },
+            {
+              "id": "100",
+              "text": "100"
+            }
+          ]
+        },
+        {
+          "id": "nobackout",
+          "label": "Change that must not run until a backout plan exists",
+          "options": [
+            {
+              "id": "101",
+              "text": "101"
+            },
+            {
+              "id": "104",
+              "text": "104"
+            },
+            {
+              "id": "102",
+              "text": "102"
+            }
+          ]
+        },
+        {
+          "id": "retest",
+          "label": "Change that must be tested again before approval",
+          "options": [
+            {
+              "id": "103",
+              "text": "103"
+            },
+            {
+              "id": "101",
+              "text": "101"
+            },
+            {
+              "id": "104",
+              "text": "104"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "total": "90",
+        "nobackout": "102",
+        "retest": "103"
+      }
+    },
+    "explanation": "The downtime adds up to 90 minutes. Change 102 has no backout plan, and change 103 failed its test, so neither is ready as it stands.",
+    "partExplanations": {
+      "total": "15 + 20 + 45 + 10 = 90 minutes.",
+      "nobackout": "Change 102 shows No in the backout column.",
+      "retest": "Change 103 shows Failed in the test column."
+    },
+    "acronyms": [],
+    "searchTerm": "change schedule downtime readiness",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-diagram-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Label the five stages of a change request, from the first request to the final check.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 40,
+          "w": 90,
+          "h": 60,
+          "text": "1"
+        },
+        {
+          "id": "n2",
+          "x": 140,
+          "y": 40,
+          "w": 90,
+          "h": 60,
+          "text": "2"
+        },
+        {
+          "id": "n3",
+          "x": 260,
+          "y": 40,
+          "w": 90,
+          "h": 60,
+          "text": "3"
+        },
+        {
+          "id": "n4",
+          "x": 380,
+          "y": 40,
+          "w": 90,
+          "h": 60,
+          "text": "4"
+        },
+        {
+          "id": "n5",
+          "x": 500,
+          "y": 40,
+          "w": 90,
+          "h": 60,
+          "text": "5"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 20,
+          "y": 140,
+          "name": "Stage 1"
+        },
+        {
+          "id": "z2",
+          "x": 140,
+          "y": 140,
+          "name": "Stage 2"
+        },
+        {
+          "id": "z3",
+          "x": 260,
+          "y": 140,
+          "name": "Stage 3"
+        },
+        {
+          "id": "z4",
+          "x": 380,
+          "y": 140,
+          "name": "Stage 4"
+        },
+        {
+          "id": "z5",
+          "x": 500,
+          "y": 140,
+          "name": "Stage 5"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Request and impact analysis"
+        },
+        {
+          "id": "l2",
+          "text": "Review and approval"
+        },
+        {
+          "id": "l3",
+          "text": "Test the change"
+        },
+        {
+          "id": "l4",
+          "text": "Deploy in the window"
+        },
+        {
+          "id": "l5",
+          "text": "Check and record"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3",
+        "z4": "l4",
+        "z5": "l5"
+      }
+    },
+    "explanation": "A change starts as a request with an impact analysis, goes to review and approval, is tested, is deployed in the agreed window, and ends with a check that is recorded.",
+    "partExplanations": {
+      "z1": "The request and its impact analysis start the process.",
+      "z2": "Review and approval come before any work on the system.",
+      "z3": "The change is tested before it reaches production.",
+      "z4": "Deployment happens in the agreed maintenance window.",
+      "z5": "The last stage checks the result and records it."
+    },
+    "acronyms": [],
+    "searchTerm": "change request stages order",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-config-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "An engineer prepares a change to the support workstations. Choose the right answer for each item.",
+    "payload": {
+      "fields": [
+        {
+          "id": "allow",
+          "label": "Where the new support tool must appear so staff can run it",
+          "options": [
+            {
+              "id": "deny",
+              "text": "Deny list"
+            },
+            {
+              "id": "neither",
+              "text": "No list change"
+            },
+            {
+              "id": "allow",
+              "text": "Allow list"
+            }
+          ]
+        },
+        {
+          "id": "deny",
+          "label": "Where a banned screen-sharing program must appear so it cannot start",
+          "options": [
+            {
+              "id": "allow",
+              "text": "Allow list"
+            },
+            {
+              "id": "deny",
+              "text": "Deny list"
+            },
+            {
+              "id": "neither",
+              "text": "No list change"
+            }
+          ]
+        },
+        {
+          "id": "restricted",
+          "label": "Reason the database change must wait until 7 p.m.",
+          "options": [
+            {
+              "id": "owner",
+              "text": "It has no owner"
+            },
+            {
+              "id": "diagram",
+              "text": "It has no diagram"
+            },
+            {
+              "id": "restricted",
+              "text": "It touches a restricted activity"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "allow": "allow",
+        "deny": "deny",
+        "restricted": "restricted"
+      }
+    },
+    "explanation": "An allow list names the programs that may run, a deny list names the programs that may not, and a restricted activity is work the policy permits only at set times.",
+    "partExplanations": {
+      "allow": "Only programs on the allow list can run, so the new tool must be added.",
+      "deny": "The deny list blocks the programs it names, so the banned tool goes there.",
+      "restricted": "The policy limits when this activity may run, which is why it waits for 7 p.m."
+    },
+    "acronyms": [],
+    "searchTerm": "allow list deny list change",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-hotspot-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A change request is ready for review. Select every item that must be attached before the change advisory board approves it.",
+    "payload": {
+      "width": 480,
+      "height": 220,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Impact analysis"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Requester phone"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "text": "Test results"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "text": "Meeting room"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "text": "Backout plan"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "text": "Catering order"
+        }
+      ],
+      "spots": [
+        {
+          "id": "impact",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Impact analysis"
+        },
+        {
+          "id": "phone",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Requester phone"
+        },
+        {
+          "id": "tests",
+          "x": 10,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "name": "Test results"
+        },
+        {
+          "id": "room",
+          "x": 250,
+          "y": 90,
+          "w": 220,
+          "h": 40,
+          "name": "Meeting room"
+        },
+        {
+          "id": "backout",
+          "x": 10,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "name": "Backout plan"
+        },
+        {
+          "id": "catering",
+          "x": 250,
+          "y": 170,
+          "w": 220,
+          "h": 40,
+          "name": "Catering order"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "impact",
+        "tests",
+        "backout"
+      ]
+    },
+    "explanation": "The board needs the impact analysis, the test results and the backout plan to judge the risk. A requester phone number, a meeting room and a catering order do not show what the change would do or how to undo it.",
+    "acronyms": [],
+    "searchTerm": "change approval attachments",
+    "status": "approved"
+  }
+]

@@ -754,4 +754,34 @@ export const TIPS: readonly Tip[] = [
     exam: 'CS0-004',
     text: 'You have {minutes} minutes for up to {maxQuestions} questions, and you need a scaled score of at least {passingScore} to pass. It is a long sitting, so keep a steady pace and do not let one log-heavy question eat your time.',
   },
+  {
+    id: 'sy-cia-triad',
+    group: 'study',
+    exam: 'SY0-801',
+    text: 'For each control in a question, name which part of the CIA triad it protects: confidentiality, integrity or availability. Many questions turn on that one word.',
+  },
+  {
+    id: 'sy-change-control',
+    group: 'study',
+    exam: 'SY0-801',
+    text: 'Learn the change management steps in order: request, review, approve at the change advisory board, test, then roll out with a rollback plan. Questions often ask what happens before a change goes live.',
+  },
+  {
+    id: 'sy-scan-versus-exploit',
+    group: 'study',
+    exam: 'SY0-801',
+    text: 'Tell a scan from an exploit. A scan finds and reports a weakness; an exploit uses it. Pick the tool that matches the job the question describes, not the loudest one.',
+  },
+  {
+    id: 'sy-log-clues',
+    group: 'test-room',
+    exam: 'SY0-801',
+    text: 'On an indicator question, read the log for the odd detail: an unusual parent process, a strange port, a login at an hour with no staff. That detail names the attack.',
+  },
+  {
+    id: 'sy-pace-security-plus',
+    group: 'test-room',
+    exam: 'SY0-801',
+    text: 'You have {minutes} minutes for up to {maxQuestions} questions, and you need a scaled score of at least {passingScore} to pass. Give each question about a minute and bank the rest for the hands-on tasks.',
+  },
 ];
