@@ -1,0 +1,1467 @@
+[
+  {
+    "id": "ds2-6-1-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A nightly job must clean and reduce records before they reach a small reporting server. Which pattern fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`ELT`, so the target converts the raw rows"
+        },
+        {
+          "id": "b",
+          "text": "`ETL`, so the transform runs before the load"
+        },
+        {
+          "id": "c",
+          "text": "`CDC`, so only changed rows move"
+        },
+        {
+          "id": "d",
+          "text": "`MFT`, so each transfer is audited"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`ETL` transforms the records before they are loaded, so the small reporting server only receives finished rows. `ELT` loads raw data and transforms it in the target, which this server cannot afford. `CDC` moves changed rows between systems and says nothing about where cleaning happens, and `MFT` is an audited transfer service rather than a transform pattern.",
+    "acronyms": [
+      "CDC",
+      "ELT",
+      "ETL",
+      "MFT"
+    ],
+    "searchTerm": "ETL versus ELT transform order",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A warehouse has spare compute, and the source team will hand over raw copies without changes. Which pattern fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`ELT`"
+        },
+        {
+          "id": "b",
+          "text": "`ETL`"
+        },
+        {
+          "id": "c",
+          "text": "`CDC` from the source log"
+        },
+        {
+          "id": "d",
+          "text": "A manual export each week"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`ELT` loads the raw copy and transforms it inside the warehouse, which has the compute for the work. `ETL` would need a separate server to transform the rows first. `CDC` moves only changed rows and does not decide where the transform runs, and a weekly manual export adds delay and handling risk.",
+    "acronyms": [
+      "CDC",
+      "ELT",
+      "ETL"
+    ],
+    "searchTerm": "ELT warehouse transform compute",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 1,
+    "stem": "A data catalog labels each source as public, internal, confidential or restricted. Which label fits a table of payment card numbers?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Public"
+        },
+        {
+          "id": "b",
+          "text": "Internal"
+        },
+        {
+          "id": "c",
+          "text": "Restricted"
+        },
+        {
+          "id": "d",
+          "text": "Archived"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Card numbers are regulated data that only a small set of roles may handle, so the catalog marks the table restricted. Public and internal labels allow far wider access. Archived describes how long the data is kept, not who may see it.",
+    "acronyms": [],
+    "searchTerm": "data classification sensitivity labels",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A load host on Linux must read nightly export files from a directory that another Linux server shares on the local network. Which protocol fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`SFTP`"
+        },
+        {
+          "id": "b",
+          "text": "`SMB`"
+        },
+        {
+          "id": "c",
+          "text": "`SOAP`"
+        },
+        {
+          "id": "d",
+          "text": "`NFS`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "`NFS` shares a directory between Linux hosts, so the load host mounts it and reads the files in place. `SFTP` copies files through an encrypted session but adds a transfer step. `SMB` is the file-sharing protocol common on Windows networks, and `SOAP` carries structured messages rather than a shared directory.",
+    "acronyms": [
+      "NFS",
+      "SFTP",
+      "SMB",
+      "SOAP"
+    ],
+    "searchTerm": "NFS shared directory Linux",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 1,
+    "stem": "A reporting service on a Windows server must read files from a folder that another Windows server shares. Which protocol provides that share?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`NFS`"
+        },
+        {
+          "id": "b",
+          "text": "`SMB`"
+        },
+        {
+          "id": "c",
+          "text": "`ODBC`"
+        },
+        {
+          "id": "d",
+          "text": "`FTP`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`SMB` is the native file-sharing protocol on Windows servers, so the service maps the folder and reads it directly. `NFS` is the usual choice on Linux hosts. `ODBC` is a database driver interface, and `FTP` copies files through a separate session rather than sharing a folder.",
+    "acronyms": [
+      "FTP",
+      "NFS",
+      "ODBC",
+      "SMB"
+    ],
+    "searchTerm": "SMB Windows file share",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A Java application must run queries against a relational database. Which driver interface fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`JDBC`"
+        },
+        {
+          "id": "b",
+          "text": "`ODBC`"
+        },
+        {
+          "id": "c",
+          "text": "`RPC`"
+        },
+        {
+          "id": "d",
+          "text": "`SOAP`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`JDBC` is the driver interface that Java applications use to open a database session and run queries. `ODBC` serves other runtimes and can be reached from Java only through a bridge. `RPC` and `SOAP` are remote-call protocols, not database drivers.",
+    "acronyms": [
+      "JDBC",
+      "ODBC",
+      "RPC",
+      "SOAP"
+    ],
+    "searchTerm": "JDBC Java database driver",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A .NET service reaches several database engines through one driver interface that all of them support. Which interface does the service use?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`JDBC`"
+        },
+        {
+          "id": "b",
+          "text": "`SOAP`"
+        },
+        {
+          "id": "c",
+          "text": "`ODBC`"
+        },
+        {
+          "id": "d",
+          "text": "`NFS`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`ODBC` is the vendor-neutral driver interface that many engines and runtimes support. `JDBC` is the Java equivalent, so a .NET service would use it only through a bridge. `SOAP` is a message protocol and `NFS` is a file-sharing protocol, so neither opens a database session.",
+    "acronyms": [
+      "JDBC",
+      "NFS",
+      "ODBC",
+      "SOAP"
+    ],
+    "searchTerm": "ODBC neutral database driver",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A hosted CRM offers a documented secure endpoint that returns records in JSON. Which acquisition method fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A nightly `CSV` export sent by email"
+        },
+        {
+          "id": "b",
+          "text": "A shared `NFS` mount"
+        },
+        {
+          "id": "c",
+          "text": "A `SOAP` contract"
+        },
+        {
+          "id": "d",
+          "text": "An `API` call to the endpoint"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A documented `API` endpoint is the supported way to request those records, and its contract stays stable across releases. An emailed export depends on a person and arrives late. An `NFS` mount does not apply to a hosted service, and a `SOAP` contract is a different interface from the one the vendor describes.",
+    "acronyms": [
+      "API",
+      "CRM",
+      "CSV",
+      "JSON",
+      "NFS",
+      "SOAP"
+    ],
+    "searchTerm": "API endpoint JSON records",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 1,
+    "stem": "A partner exposes a service where every message is wrapped in an XML envelope and the operations are fixed by a contract. Which interface is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`SOAP`"
+        },
+        {
+          "id": "b",
+          "text": "`REST`"
+        },
+        {
+          "id": "c",
+          "text": "`SFTP`"
+        },
+        {
+          "id": "d",
+          "text": "`ODBC`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`SOAP` wraps each message in an XML envelope and defines the operations in a contract. `REST` addresses resources and relies on common HTTP methods instead of an envelope. `SFTP` transfers files, and `ODBC` is a database driver interface.",
+    "acronyms": [
+      "HTTP",
+      "ODBC",
+      "REST",
+      "SFTP",
+      "SOAP",
+      "XML"
+    ],
+    "searchTerm": "SOAP XML envelope contract",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A fraud check must score each card transaction while it is being authorized, before the response returns. Which source pattern fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A nightly batch extract"
+        },
+        {
+          "id": "b",
+          "text": "A weekly archive"
+        },
+        {
+          "id": "c",
+          "text": "A streaming feed"
+        },
+        {
+          "id": "d",
+          "text": "A monthly report"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A streaming feed delivers each event as it happens, so the score is ready inside the authorization window. Batch, weekly and monthly extracts all arrive after the event, so none of them can stop a payment in time.",
+    "acronyms": [],
+    "searchTerm": "streaming versus batch source",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A public site publishes its price list only as web pages, and its terms allow automated reading. Which method fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Request an `SFTP` account"
+        },
+        {
+          "id": "b",
+          "text": "Scrape the published pages"
+        },
+        {
+          "id": "c",
+          "text": "Read the `JSON` `API`"
+        },
+        {
+          "id": "d",
+          "text": "Copy the pages into `XML`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Scraping reads the published pages and parses the prices out of them, which matches the only channel the site offers and its terms. There is no `SFTP` account or `JSON` `API` to use, and copying the pages into `XML` adds a step without removing the limit.",
+    "acronyms": [
+      "API",
+      "JSON",
+      "SFTP",
+      "XML"
+    ],
+    "searchTerm": "web scraping as data source",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A feed holds orders that each carry a variable number of line items. Which format keeps one whole order in one record without repeating the order header?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A fixed-width flat file"
+        },
+        {
+          "id": "b",
+          "text": "A `CSV` file with one row per order"
+        },
+        {
+          "id": "c",
+          "text": "A single `CSV` column holding free text"
+        },
+        {
+          "id": "d",
+          "text": "A `JSON` document with one object per order"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A `JSON` object can hold an array of line items inside the order, so the header appears once. A fixed-width file and a `CSV` row model a fixed set of columns, so nested items must be flattened or repeated. Free text in one column moves the parsing work to the loader and gives it no structure to check.",
+    "acronyms": [
+      "CSV",
+      "JSON"
+    ],
+    "searchTerm": "JSON nested line items",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 1,
+    "stem": "A partner sends documents that mix text content with attributes on each element and repeat elements in a defined order. Which format is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A `CSV` extract"
+        },
+        {
+          "id": "b",
+          "text": "A `JSON` array"
+        },
+        {
+          "id": "c",
+          "text": "An `XML` document"
+        },
+        {
+          "id": "d",
+          "text": "A fixed-width file"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`XML` elements carry attributes, mixed text and an ordered set of child elements, which matches what the partner sends. A `CSV` extract and a fixed-width file are flat and have no attributes. A `JSON` array holds values and objects but does not put attributes on each element.",
+    "acronyms": [
+      "CSV",
+      "JSON",
+      "XML"
+    ],
+    "searchTerm": "XML elements attributes nested",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 1,
+    "stem": "A nightly feed holds one record per line, with fixed positions for each field and no nesting. Which format is it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A flat file"
+        },
+        {
+          "id": "b",
+          "text": "An `XML` document"
+        },
+        {
+          "id": "c",
+          "text": "A `JSON` array"
+        },
+        {
+          "id": "d",
+          "text": "A `SOAP` message"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A flat file gives one record per line with no hierarchy, and fixed positions describe each field. `XML`, a `JSON` array and a `SOAP` message all carry nested structure and named elements instead of fixed positions.",
+    "acronyms": [
+      "JSON",
+      "SOAP",
+      "XML"
+    ],
+    "searchTerm": "flat file fixed width",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A source system can expose its transaction log, and only changed rows must reach the warehouse each night. Which method fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A full export every night"
+        },
+        {
+          "id": "b",
+          "text": "A weekly full copy"
+        },
+        {
+          "id": "c",
+          "text": "Scraping the source screens"
+        },
+        {
+          "id": "d",
+          "text": "`CDC` from the log"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "`CDC` reads the change records that the log already holds, so only changed rows move and nothing is inferred. A full export copies every row and must filter them afterwards, a weekly copy is too late for a nightly need, and scraping screens ignores the log the source offers.",
+    "acronyms": [
+      "CDC"
+    ],
+    "searchTerm": "change data capture transaction log",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A company must exchange files with partners on a schedule and keep an audited record of every transfer. Which service fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A public download page"
+        },
+        {
+          "id": "b",
+          "text": "A managed file transfer service"
+        },
+        {
+          "id": "c",
+          "text": "A shared `NFS` mount"
+        },
+        {
+          "id": "d",
+          "text": "An email attachment"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A managed file transfer service schedules each exchange, encrypts it and keeps an audit trail that names who sent what and when. A download page, an `NFS` mount and an email attachment each move the file without that scheduled, audited record.",
+    "acronyms": [
+      "NFS"
+    ],
+    "searchTerm": "managed file transfer audit trail",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "An application calls a named procedure that runs on a remote database host and returns a result to the caller. Which mechanism is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`RPC`"
+        },
+        {
+          "id": "b",
+          "text": "`FTP`"
+        },
+        {
+          "id": "c",
+          "text": "`NFS`"
+        },
+        {
+          "id": "d",
+          "text": "A `CSV` export"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`RPC` invokes a procedure on another host and returns the result to the caller, which is what the application does. `FTP` and `NFS` move files instead of calling code, and a `CSV` export produces a file rather than a result.",
+    "acronyms": [
+      "CSV",
+      "FTP",
+      "NFS",
+      "RPC"
+    ],
+    "searchTerm": "remote procedure call database",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A team replaces plain file transfer over the public internet, and the replacement must encrypt the session. Which protocol fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`FTP`"
+        },
+        {
+          "id": "b",
+          "text": "`SMB`"
+        },
+        {
+          "id": "c",
+          "text": "`SFTP`"
+        },
+        {
+          "id": "d",
+          "text": "`NFS`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`SFTP` runs over an encrypted `SSH` session, so the sign-in and the data stay protected. `FTP` sends both in clear text. `SMB` and `NFS` share directories on a local network rather than offering a partner-facing transfer service.",
+    "acronyms": [
+      "FTP",
+      "NFS",
+      "SFTP",
+      "SMB",
+      "SSH"
+    ],
+    "searchTerm": "SFTP encrypted file transfer",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A dashboard needs daily totals, and the source allows only one short query window each night. Which acquisition pattern fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A streaming feed"
+        },
+        {
+          "id": "b",
+          "text": "Scraping the source screens"
+        },
+        {
+          "id": "c",
+          "text": "A manual upload each morning"
+        },
+        {
+          "id": "d",
+          "text": "A scheduled batch extract"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A scheduled batch extract uses the one window the source allows and has the totals ready for the dashboard. A streaming feed needs a continuous connection that this source does not offer. Scraping the screens adds a fragile step, and a manual upload depends on a person being at a desk.",
+    "acronyms": [],
+    "searchTerm": "scheduled batch extract window",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO checks belong in a load job before the rows are written?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare the file hash with the manifest"
+        },
+        {
+          "id": "b",
+          "text": "Load the rows, then look for errors"
+        },
+        {
+          "id": "c",
+          "text": "Confirm the columns match the staging table"
+        },
+        {
+          "id": "d",
+          "text": "Drop the source table after the copy"
+        },
+        {
+          "id": "e",
+          "text": "Rename the target table every night"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A hash check proves the file arrived intact, and a column check proves the feed still fits the staging table, so both stop bad data before it is written. Loading first and checking later puts the bad rows in the table. Dropping the source removes data that the next run needs, and renaming the target every night breaks every report that points at it.",
+    "acronyms": [],
+    "searchTerm": "load job validation checks",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A team must send several gigabytes of files to a partner over the internet each night and keep an audit trail. Which TWO methods fit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Anonymous `FTP`"
+        },
+        {
+          "id": "b",
+          "text": "`SFTP`"
+        },
+        {
+          "id": "c",
+          "text": "A shared `NFS` mount over the internet"
+        },
+        {
+          "id": "d",
+          "text": "A public download `URL`"
+        },
+        {
+          "id": "e",
+          "text": "A managed file transfer service"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "e"
+      ]
+    },
+    "explanation": "`SFTP` encrypts the session and its transfers can be logged, and a managed file transfer service adds scheduling and an audit record on top. Anonymous `FTP` sends the data in clear text. An `NFS` mount exposed to the internet shares a directory with the network, and a public `URL` gives no control over who downloads the files.",
+    "acronyms": [
+      "FTP",
+      "NFS",
+      "SFTP",
+      "URL"
+    ],
+    "searchTerm": "partner file transfer audit",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about scraping as a data source are correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A page layout change can break the parser"
+        },
+        {
+          "id": "b",
+          "text": "It gives the same stable contract as an `API`"
+        },
+        {
+          "id": "c",
+          "text": "It removes the need to follow the site's terms"
+        },
+        {
+          "id": "d",
+          "text": "It needs a parser for the page structure"
+        },
+        {
+          "id": "e",
+          "text": "It always delivers a nested format"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "A scraper reads the page structure, so it needs a parser and can break when the layout changes. It has no published contract of the kind an `API` gives, so it is the more fragile option. It never overrides the site's terms, and the result can be flat or nested depending on the page.",
+    "acronyms": [
+      "API"
+    ],
+    "searchTerm": "scraping parser fragility",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 1,
+    "stem": "A Java service and a .NET service must reach the same database. Which TWO driver interfaces fit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`FTP`"
+        },
+        {
+          "id": "b",
+          "text": "`JDBC`"
+        },
+        {
+          "id": "c",
+          "text": "`NFS`"
+        },
+        {
+          "id": "d",
+          "text": "`ODBC`"
+        },
+        {
+          "id": "e",
+          "text": "`SOAP`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "`JDBC` is the driver interface for Java, and `ODBC` is the vendor-neutral interface that a .NET service commonly uses, so each service has a supported route. `FTP` and `NFS` move files, and `SOAP` carries messages, so none of those opens a database session.",
+    "acronyms": [
+      "FTP",
+      "JDBC",
+      "NFS",
+      "ODBC",
+      "SOAP"
+    ],
+    "searchTerm": "JDBC and ODBC drivers",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-hotspot-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A mapping file sends a nightly order feed into the warehouse. Select the TWO mappings that will store a value in the wrong column.",
+    "payload": {
+      "width": 520,
+      "height": 300,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 20,
+          "w": 460,
+          "h": 36,
+          "text": "amount  ->  customer_name"
+        },
+        {
+          "id": "n2",
+          "x": 20,
+          "y": 72,
+          "w": 460,
+          "h": 36,
+          "text": "customer_name  ->  amount"
+        },
+        {
+          "id": "n3",
+          "x": 20,
+          "y": 124,
+          "w": 460,
+          "h": 36,
+          "text": "order_ref  ->  order_ref"
+        },
+        {
+          "id": "n4",
+          "x": 20,
+          "y": 176,
+          "w": 460,
+          "h": 36,
+          "text": "load_mode  ->  load_mode"
+        },
+        {
+          "id": "n5",
+          "x": 20,
+          "y": 228,
+          "w": 460,
+          "h": 36,
+          "text": "check  ->  check"
+        }
+      ],
+      "spots": [
+        {
+          "id": "sp1",
+          "x": 20,
+          "y": 20,
+          "w": 460,
+          "h": 36,
+          "name": "Mapping 1"
+        },
+        {
+          "id": "sp2",
+          "x": 20,
+          "y": 72,
+          "w": 460,
+          "h": 36,
+          "name": "Mapping 2"
+        },
+        {
+          "id": "sp3",
+          "x": 20,
+          "y": 124,
+          "w": 460,
+          "h": 36,
+          "name": "Mapping 3"
+        },
+        {
+          "id": "sp4",
+          "x": 20,
+          "y": 176,
+          "w": 460,
+          "h": 36,
+          "name": "Mapping 4"
+        },
+        {
+          "id": "sp5",
+          "x": 20,
+          "y": 228,
+          "w": 460,
+          "h": 36,
+          "name": "Mapping 5"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "sp1",
+        "sp2"
+      ]
+    },
+    "explanation": "Two of the five mappings send a source field to a target column that means something else, so the load succeeds and the values land in the wrong place.",
+    "partExplanations": {
+      "sp1": "The amount goes into the customer name column, so every order loses its value and gains a number in its name field.",
+      "sp2": "The customer name goes into the amount column, so totals and any check on the amount will be wrong.",
+      "sp3": "Order reference maps to order reference, which is correct.",
+      "sp4": "The load mode maps to itself, which is correct.",
+      "sp5": "The check field maps to itself, which is correct."
+    },
+    "acronyms": [],
+    "searchTerm": "field mapping wrong column",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-diagram-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Place each description in the zone of the pipeline where that work happens.",
+    "payload": {
+      "width": 660,
+      "height": 240,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 25,
+          "y": 90,
+          "w": 180,
+          "h": 50,
+          "text": "CSV export"
+        },
+        {
+          "id": "n2",
+          "x": 245,
+          "y": 90,
+          "w": 180,
+          "h": 50,
+          "text": "staging table"
+        },
+        {
+          "id": "n3",
+          "x": 465,
+          "y": 90,
+          "w": 160,
+          "h": 50,
+          "text": "star schema"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 20,
+          "y": 40,
+          "name": "Zone A"
+        },
+        {
+          "id": "z2",
+          "x": 240,
+          "y": 40,
+          "name": "Zone B"
+        },
+        {
+          "id": "z3",
+          "x": 460,
+          "y": 40,
+          "name": "Zone C"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "A comma-separated file on a shared folder"
+        },
+        {
+          "id": "l2",
+          "text": "A checked copy that keeps the raw rows"
+        },
+        {
+          "id": "l3",
+          "text": "Modelled tables that reports query"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3"
+      }
+    },
+    "explanation": "The feed is acquired from a file share, held and checked in a staging area, and then modelled for reporting.",
+    "partExplanations": {
+      "z1": "Zone A holds the source: a comma-separated export on a shared folder.",
+      "z2": "Zone B holds the landing copy, where the raw rows are kept and checked before use.",
+      "z3": "Zone C holds the modelled tables that the reporting layer queries."
+    },
+    "acronyms": [
+      "CSV"
+    ],
+    "searchTerm": "ETL pipeline staging zones",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-terminal-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Collect the nightly order export on the load host and check that the whole file arrived. Type the commands you would use.",
+    "payload": {
+      "output": [
+        "deploy@load01:~$ ",
+        "orders.csv                    100% 4821     1.2MB/s   00:03",
+        "deploy@load01:~$ 4821 orders.csv"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Open a secure session to the load host."
+        },
+        {
+          "id": "s2",
+          "label": "Copy the export from the file server into the current directory."
+        },
+        {
+          "id": "s3",
+          "label": "Count the lines in the copied file."
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "s1": [
+          "ssh load01.example.internal",
+          "ssh *@load01.example.internal"
+        ],
+        "s2": [
+          "scp *@files.example.internal:/export/orders.csv .",
+          "scp *:/export/orders.csv ."
+        ],
+        "s3": [
+          "wc -l orders.csv"
+        ]
+      }
+    },
+    "explanation": "The operator signs in with `ssh`, copies the file with `scp`, and checks the line count with `wc -l` against the manifest.",
+    "partExplanations": {
+      "s1": "`ssh` opens the encrypted session to the load host.",
+      "s2": "`scp` copies the remote file to the current directory, and it runs over the same secure channel.",
+      "s3": "`wc -l` counts the lines, so 4821 matches the manifest."
+    },
+    "acronyms": [],
+    "searchTerm": "scp copy file count lines",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-terminal-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 2,
+    "stem": "A JSON feed named orders.json has arrived. Use `jq` to inspect it.",
+    "payload": {
+      "output": [
+        "4821",
+        "A-1001"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Count the records in the feed."
+        },
+        {
+          "id": "s2",
+          "label": "Print the order reference of the first record."
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "s1": [
+          "jq length orders.json",
+          "jq '. | length' orders.json"
+        ],
+        "s2": [
+          "jq '.[0].order_ref' orders.json",
+          "jq -r '.[0].order_ref' orders.json"
+        ]
+      }
+    },
+    "explanation": "`jq length` counts the top-level array, and the first element is reached with `.[0]`, then its `order_ref` field.",
+    "partExplanations": {
+      "s1": "`jq length orders.json` prints 4821, the number of records in the array.",
+      "s2": "`.[0].order_ref` selects the first record and prints its reference, A-1001."
+    },
+    "acronyms": [
+      "JSON"
+    ],
+    "searchTerm": "jq count array records",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-1-config-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Set the load options for a nightly file that holds a full snapshot of the orders table. The file is comma separated and its first row names each column.",
+    "payload": {
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Field delimiter",
+          "options": [
+            {
+              "id": "c1",
+              "text": "Comma"
+            },
+            {
+              "id": "c2",
+              "text": "Semicolon"
+            },
+            {
+              "id": "c3",
+              "text": "Tab"
+            },
+            {
+              "id": "c4",
+              "text": "Pipe"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "label": "First row of the file",
+          "options": [
+            {
+              "id": "h1",
+              "text": "Column names"
+            },
+            {
+              "id": "h2",
+              "text": "Order data"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "label": "An empty field means",
+          "options": [
+            {
+              "id": "m1",
+              "text": "A missing value"
+            },
+            {
+              "id": "m2",
+              "text": "Zero"
+            },
+            {
+              "id": "m3",
+              "text": "A marker text"
+            },
+            {
+              "id": "m4",
+              "text": "Skip the row"
+            }
+          ]
+        },
+        {
+          "id": "f4",
+          "label": "Target table before the load",
+          "options": [
+            {
+              "id": "r1",
+              "text": "Replace its contents"
+            },
+            {
+              "id": "r2",
+              "text": "Append to its contents"
+            },
+            {
+              "id": "r3",
+              "text": "Merge with its contents"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "f1": "c1",
+        "f2": "h1",
+        "f3": "m1",
+        "f4": "r1"
+      }
+    },
+    "explanation": "The file is comma separated, starts with a header, marks missing values with an empty field, and carries the whole snapshot, so the target is replaced.",
+    "partExplanations": {
+      "f1": "The file uses commas, so the delimiter is a comma.",
+      "f2": "The first row names the columns, so it is a header and not data.",
+      "f3": "An empty field is a missing value here; zero would invent a data point.",
+      "f4": "A full snapshot replaces the table, so rows that were deleted at the source do not survive."
+    },
+    "acronyms": [],
+    "searchTerm": "full snapshot load options",
+    "status": "approved"
+  }
+]

@@ -1,0 +1,1738 @@
+[
+  {
+    "id": "ds2-2-1-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 1,
+    "stem": "During requirements gathering for a reporting database, a team lists the features the current platform lacks and the features the target specification needs. Which activity is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Resource projection"
+        },
+        {
+          "id": "b",
+          "text": "Gap analysis"
+        },
+        {
+          "id": "c",
+          "text": "Stress testing"
+        },
+        {
+          "id": "d",
+          "text": "Schema validation"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A gap analysis compares what the current platform provides with what the target specification requires, so the team can see what must change. Resource projection sizes hardware and storage, stress testing measures behaviour under load, and schema validation checks a schema against its definition.",
+    "acronyms": [],
+    "searchTerm": "gap analysis requirements gathering",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A retailer expects 40 million new order rows a year and must size the primary data volume for three years. Which input matters most to that projection?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of indexed columns and their fill factor"
+        },
+        {
+          "id": "b",
+          "text": "The query timeout setting"
+        },
+        {
+          "id": "c",
+          "text": "Expected row growth and average row size"
+        },
+        {
+          "id": "d",
+          "text": "The backup retention window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Expected row growth multiplied by average row size gives the data volume for the planning horizon. Indexed columns change the index footprint rather than the table itself, and the query timeout and backup window do not change how much primary data is stored.",
+    "acronyms": [],
+    "searchTerm": "storage size projection rows",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A team must choose storage for a single database server that needs low-latency random reads and no shared file access from other hosts. Which storage type fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Network-attached storage"
+        },
+        {
+          "id": "b",
+          "text": "Storage area network"
+        },
+        {
+          "id": "c",
+          "text": "Object storage"
+        },
+        {
+          "id": "d",
+          "text": "Local solid-state drive"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A local solid-state drive gives low-latency random reads on one server and needs no network path. Network-attached storage and a storage area network add a shared network hop, and object storage is built for whole-object access rather than random page reads.",
+    "acronyms": [],
+    "searchTerm": "local ssd versus shared storage",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A hospital must keep patient records inside its own building but wants extra capacity in the cloud for month-end reports. Which hosting model matches?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Hybrid"
+        },
+        {
+          "id": "b",
+          "text": "On-premises only"
+        },
+        {
+          "id": "c",
+          "text": "Public cloud only"
+        },
+        {
+          "id": "d",
+          "text": "A hosted database service alone"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Hybrid keeps the records on premises and adds cloud capacity for the peak load. On-premises only gives no burst capacity, public cloud only moves the records off site, and a hosted database service alone does not say where the data lives.",
+    "acronyms": [],
+    "searchTerm": "hybrid cloud on premises",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "An application will have 800 concurrent users, and each session holds a database connection while it waits for input. Which specification item sets the connection limit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The storage type"
+        },
+        {
+          "id": "b",
+          "text": "The expected number of concurrent users"
+        },
+        {
+          "id": "c",
+          "text": "The backup window"
+        },
+        {
+          "id": "d",
+          "text": "The import file format for the historical load"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Each idle session keeps a connection open, so the number of concurrent users drives the connection limit and the memory reserved for those sessions. Storage type affects speed, the backup window affects maintenance time, and the import format affects only the loading step.",
+    "acronyms": [],
+    "searchTerm": "concurrent connections sizing",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which document states the uptime target for a database service, the response time for each support level and the consequence of missing them?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The data dictionary"
+        },
+        {
+          "id": "b",
+          "text": "The entity relationship diagram"
+        },
+        {
+          "id": "c",
+          "text": "The service-level agreement"
+        },
+        {
+          "id": "d",
+          "text": "The standard operating procedure"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A service-level agreement records the uptime target, the support response times and what happens when they are missed. A data dictionary describes tables and columns, an entity relationship diagram shows how tables relate, and a standard operating procedure gives the steps for a task.",
+    "acronyms": [],
+    "searchTerm": "service level agreement uptime",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A support team records the percentage of database incidents that were resolved within four hours. What is this measure?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A gap analysis"
+        },
+        {
+          "id": "b",
+          "text": "A regression test after the change window"
+        },
+        {
+          "id": "c",
+          "text": "A schema check"
+        },
+        {
+          "id": "d",
+          "text": "A key performance indicator"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A resolution percentage against a target is a key performance indicator: a measure that shows whether the service meets its commitment. A gap analysis compares requirements with the current state, a regression test checks that old behaviour still works, and a schema check compares a schema with its definition.",
+    "acronyms": [],
+    "searchTerm": "key performance indicator service",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A production database is down and the on-call engineer has 20 minutes left on the response clock. What should the support agreement tell the engineer to do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Escalate to the next support tier"
+        },
+        {
+          "id": "b",
+          "text": "Restart the server at once"
+        },
+        {
+          "id": "c",
+          "text": "Close the ticket as resolved"
+        },
+        {
+          "id": "d",
+          "text": "Wait for the monthly vendor report"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The escalation procedure names the next tier to contact when the response clock runs low, so the engineer hands the incident on. A blind restart is not a documented step, closing the ticket hides the outage, and a monthly report arrives far too late.",
+    "acronyms": [],
+    "searchTerm": "escalation procedure response time",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 1,
+    "stem": "A database team must show each month whether it met its service targets. Which content belongs in that report?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The application source code"
+        },
+        {
+          "id": "b",
+          "text": "Uptime and incident counts"
+        },
+        {
+          "id": "c",
+          "text": "Staff leave schedules"
+        },
+        {
+          "id": "d",
+          "text": "Unused test scripts"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A service report shows uptime and incident counts against the agreed targets, so the reader can judge performance. Source code, leave schedules and test scripts are not measures of the running service.",
+    "acronyms": [],
+    "searchTerm": "service report uptime metrics",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "Before installing a database engine on a new server, an administrator checks free disk space, memory and the supported operating system version. Which deployment step is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Provisioning"
+        },
+        {
+          "id": "b",
+          "text": "Importing"
+        },
+        {
+          "id": "c",
+          "text": "Confirming prerequisites"
+        },
+        {
+          "id": "d",
+          "text": "Regression testing"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Checking space, memory and the supported operating system version is the prerequisites step that comes before an install. Provisioning creates the instance and its storage, importing loads data, and regression testing compares behaviour after a change.",
+    "acronyms": [],
+    "searchTerm": "installation prerequisites check",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 1,
+    "stem": "A team creates a new database instance on a cloud platform and assigns its storage size and network settings. Which deployment phase is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Upgrading"
+        },
+        {
+          "id": "b",
+          "text": "Importing the export files"
+        },
+        {
+          "id": "c",
+          "text": "Validating"
+        },
+        {
+          "id": "d",
+          "text": "Provisioning"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Provisioning creates the instance and gives it storage and network settings. Upgrading moves an instance to a new release, importing loads rows, and validating checks the data that was loaded.",
+    "acronyms": [],
+    "searchTerm": "provisioning new instance",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A new engine release adds a feature the team needs, so they move the existing instance to that release. Which phase is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Upgrading"
+        },
+        {
+          "id": "b",
+          "text": "Provisioning"
+        },
+        {
+          "id": "c",
+          "text": "Importing"
+        },
+        {
+          "id": "d",
+          "text": "Archiving"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Moving an existing instance to a newer release is an upgrade. Provisioning creates a new instance, importing loads rows, and archiving moves older data aside.",
+    "acronyms": [],
+    "searchTerm": "database upgrade release",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A team loads 200 million rows from a flat file into newly created tables. Which deployment phase is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Stress testing"
+        },
+        {
+          "id": "b",
+          "text": "Importing"
+        },
+        {
+          "id": "c",
+          "text": "Normalizing"
+        },
+        {
+          "id": "d",
+          "text": "Partitioning"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Loading rows from a file into the new tables is the import step of installation and configuration. Stress testing measures behaviour under load, normalizing changes table design, and partitioning splits a large table into parts.",
+    "acronyms": [],
+    "searchTerm": "import data flat file",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A company wants a database service where the provider patches the engine and takes backups, while the company manages only its own schemas and queries. Which service model fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "IaaS"
+        },
+        {
+          "id": "b",
+          "text": "PaaS"
+        },
+        {
+          "id": "c",
+          "text": "DBaaS"
+        },
+        {
+          "id": "d",
+          "text": "SaaS"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Database as a service is the model where the provider runs the engine, patches it and takes backups, while the customer owns schemas and queries. IaaS leaves engine installation to the customer, PaaS targets the application runtime more than the engine, and SaaS hides the database behind a finished application.",
+    "acronyms": [
+      "IaaS",
+      "PaaS",
+      "DBaaS",
+      "SaaS"
+    ],
+    "searchTerm": "database as a service model",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A database runs on infrastructure as a service. Which task stays with the customer?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Patching the hypervisor and the host firmware"
+        },
+        {
+          "id": "b",
+          "text": "Replacing failed physical disks"
+        },
+        {
+          "id": "c",
+          "text": "Maintaining the data center power"
+        },
+        {
+          "id": "d",
+          "text": "Installing and patching the database engine"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "In infrastructure as a service the provider keeps the physical layer, so the hypervisor, the disks and the power stay with the provider. Installing and patching the database engine stays with the customer.",
+    "acronyms": [],
+    "searchTerm": "infrastructure as a service responsibility",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 3,
+    "stem": "A cloud database keeps its stored data and its in-memory state when the compute instance is stopped and later started. Which property does this describe?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Computational persistence"
+        },
+        {
+          "id": "b",
+          "text": "Elastic throughput"
+        },
+        {
+          "id": "c",
+          "text": "Read replication"
+        },
+        {
+          "id": "d",
+          "text": "Schema portability"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Computational persistence means the data and the instance state survive a stop and start of the compute resource. Elastic throughput describes capacity on demand, read replication copies data for read traffic, and schema portability concerns moving definitions between platforms.",
+    "acronyms": [],
+    "searchTerm": "computational persistence stop start",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A team uses a vendor-hosted application to manage invoices. The team can export its data but cannot change the schema or tune the vendor's queries. Which limitation follows?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The team must patch the engine each month"
+        },
+        {
+          "id": "b",
+          "text": "The team controls only its exported data"
+        },
+        {
+          "id": "c",
+          "text": "The team must supply the physical servers"
+        },
+        {
+          "id": "d",
+          "text": "The team may choose any storage engine"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "With a vendor-hosted application the customer controls its own exported data but not the schema, the tuning or the engine. Patching, supplying servers and choosing an engine are options only when the platform is self-managed.",
+    "acronyms": [],
+    "searchTerm": "saas data export limits",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "Before importing production data, an administrator counts rows and checks null values in each column of the source extract. Which testing activity is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Stress testing"
+        },
+        {
+          "id": "b",
+          "text": "Regression testing"
+        },
+        {
+          "id": "c",
+          "text": "A database quality check"
+        },
+        {
+          "id": "d",
+          "text": "Schema compatibility testing"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Counting rows and checking nulls in each column is a quality check of the extracted columns and tables. Stress testing applies load, regression testing compares behaviour across releases, and schema compatibility testing checks that structures still match.",
+    "acronyms": [],
+    "searchTerm": "data quality check columns",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A new release renames two columns and changes one data type. Which test shows whether the existing application still writes correctly?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A quality check of the source rows"
+        },
+        {
+          "id": "b",
+          "text": "A storage benchmark"
+        },
+        {
+          "id": "c",
+          "text": "A backup restore"
+        },
+        {
+          "id": "d",
+          "text": "A schema compatibility test"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A schema compatibility test confirms that the application still works after names and types change. A quality check looks at source rows, a benchmark measures storage speed, and a restore proves the backup rather than the interface.",
+    "acronyms": [],
+    "searchTerm": "schema compatibility test release",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 3,
+    "stem": "During a stress test the database shows low processor use while response times climb steadily. Where should the team look next?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The application tier and its connection pool"
+        },
+        {
+          "id": "b",
+          "text": "The backup schedule"
+        },
+        {
+          "id": "c",
+          "text": "The data dictionary"
+        },
+        {
+          "id": "d",
+          "text": "The disaster recovery plan and its test results"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Low processor use on the database with rising response times points to a wait outside the engine, often in the application tier or a connection pool that is too small. The backup schedule, data dictionary and recovery plan do not sit on the request path.",
+    "acronyms": [],
+    "searchTerm": "stress test bottleneck connection pool",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "After changing an index, a team reruns the full set of report queries and compares the output with the previous release. Which test is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Stress testing"
+        },
+        {
+          "id": "b",
+          "text": "Regression testing"
+        },
+        {
+          "id": "c",
+          "text": "A gap analysis"
+        },
+        {
+          "id": "d",
+          "text": "An index rebuild"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Rerunning a fixed set of queries and comparing results with the previous release is regression testing. Stress testing raises load, a gap analysis compares requirements, and rebuilding an index is a maintenance action rather than a check.",
+    "acronyms": [],
+    "searchTerm": "regression test query output",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "Queries on the `orders` table filter by `status`, but the query plan shows a full table scan. Which validation step explains the cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Data mapping"
+        },
+        {
+          "id": "b",
+          "text": "A referential integrity check"
+        },
+        {
+          "id": "c",
+          "text": "Index analysis"
+        },
+        {
+          "id": "d",
+          "text": "A row count comparison"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Index analysis compares the query plan with the available indexes and explains why the filter cannot use one. Data mapping and referential integrity concern values and relationships, and row counts say nothing about access paths.",
+    "acronyms": [],
+    "searchTerm": "index analysis full scan",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A migration moves `cust_id` from an old table into `customer_key` in the new table. Which validation confirms that the move was correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A stress test"
+        },
+        {
+          "id": "b",
+          "text": "A storage check"
+        },
+        {
+          "id": "c",
+          "text": "An index rebuild"
+        },
+        {
+          "id": "d",
+          "text": "A data mapping review"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A data mapping review checks that each source field arrives in the intended target field with its meaning intact. A stress test applies load, a storage check measures capacity, and an index rebuild changes physical access paths.",
+    "acronyms": [],
+    "searchTerm": "data mapping source target",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "After an import, dates appear as text and invoice totals are 100 times too large. Which validation catches both problems?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Comparing data values with the source"
+        },
+        {
+          "id": "b",
+          "text": "Checking index fragmentation"
+        },
+        {
+          "id": "c",
+          "text": "Reviewing the escalation list"
+        },
+        {
+          "id": "d",
+          "text": "Testing the length of the backup window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Comparing values with the source catches type changes such as dates held as text and scale errors such as totals that are 100 times too large. Index checks, escalation lists and backup windows do not inspect imported values.",
+    "acronyms": [],
+    "searchTerm": "data values validation import",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "An import leaves 40 order rows whose `customer_id` matches no customer row. Which validation has failed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Index analysis"
+        },
+        {
+          "id": "b",
+          "text": "Referential integrity"
+        },
+        {
+          "id": "c",
+          "text": "Schema compatibility"
+        },
+        {
+          "id": "d",
+          "text": "Stress testing"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Referential integrity requires every child key to match a parent key, so an order with no customer breaks it. Index analysis concerns access paths, schema compatibility concerns structures, and stress testing concerns load.",
+    "acronyms": [],
+    "searchTerm": "referential integrity orphan rows",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-026",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 3,
+    "stem": "Which pair correctly separates testing from validation in a deployment plan?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Testing checks the indexes on each table, while validation runs the whole report workload end to end"
+        },
+        {
+          "id": "b",
+          "text": "Testing imports data, while validation installs the engine"
+        },
+        {
+          "id": "c",
+          "text": "Testing exercises the system under load, while validation confirms the data is correct"
+        },
+        {
+          "id": "d",
+          "text": "Testing signs the contract, while validation provisions storage"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Testing puts the system under controlled load, for example stress and regression runs, while validation confirms that structures, mappings and values are correct. The other pairs mix the two activities or name contract and provisioning work.",
+    "acronyms": [],
+    "searchTerm": "testing versus validation deployment",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-027",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A database administrator gathers requirements for a new sales database. Which TWO inputs belong in that step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Expected growth in rows and storage"
+        },
+        {
+          "id": "b",
+          "text": "The final backup checksum"
+        },
+        {
+          "id": "c",
+          "text": "The number and type of users"
+        },
+        {
+          "id": "d",
+          "text": "The step-by-step restore log"
+        },
+        {
+          "id": "e",
+          "text": "Next year's index rebuild schedule"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Resource projection needs expected growth, and capacity needs the number and type of users, so both are requirement inputs. A backup checksum and a restore log come from operations after the build, and an index rebuild schedule follows from the design rather than leading it.",
+    "acronyms": [],
+    "searchTerm": "requirements inputs sales database",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-028",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which THREE items belong in a database service-level agreement?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The team's leave calendar"
+        },
+        {
+          "id": "b",
+          "text": "The uptime target for the service"
+        },
+        {
+          "id": "c",
+          "text": "The application source code"
+        },
+        {
+          "id": "d",
+          "text": "The response time for each incident severity"
+        },
+        {
+          "id": "e",
+          "text": "The reporting cadence for service measures"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d",
+        "e"
+      ]
+    },
+    "explanation": "An agreement states what the service must deliver and how that is proven: the uptime target, the response time per severity and how often the service measures are reported. A leave calendar and the application source code are internal details, not service commitments.",
+    "acronyms": [],
+    "searchTerm": "service level agreement contents",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-029",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "A company moves a database to a database-as-a-service offering. Which TWO tasks move to the provider?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Applying engine patches"
+        },
+        {
+          "id": "b",
+          "text": "Writing the application queries"
+        },
+        {
+          "id": "c",
+          "text": "Designing the table schemas"
+        },
+        {
+          "id": "d",
+          "text": "Scheduling and storing backups"
+        },
+        {
+          "id": "e",
+          "text": "Choosing the report layout"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "The provider takes over the running of the engine, which includes patching it and running the scheduled backups. Queries, schemas and report layouts stay with the customer, because they describe the customer's own data and use.",
+    "acronyms": [],
+    "searchTerm": "database as a service provider tasks",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-mcq-030",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which THREE activities count as database validation before a release?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Running a load test with 200 simulated users"
+        },
+        {
+          "id": "b",
+          "text": "Checking that every foreign key has a parent row"
+        },
+        {
+          "id": "c",
+          "text": "Comparing imported values with the source"
+        },
+        {
+          "id": "d",
+          "text": "Increasing the memory of the server"
+        },
+        {
+          "id": "e",
+          "text": "Confirming that each source column reached its target field"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "c",
+        "e"
+      ]
+    },
+    "explanation": "Validation confirms that the data and structures are right: referential integrity holds, imported values match the source and every source column maps to a target field. A load test is testing rather than validation, and adding memory is a capacity change.",
+    "acronyms": [],
+    "searchTerm": "database validation activities release",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-diagram-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A team plans where each database role runs in a hybrid deployment. Place one label in each location.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 25,
+          "y": 90,
+          "w": 150,
+          "h": 50,
+          "text": "Core network"
+        },
+        {
+          "id": "n2",
+          "x": 225,
+          "y": 90,
+          "w": 150,
+          "h": 50,
+          "text": "Region A"
+        },
+        {
+          "id": "n3",
+          "x": 425,
+          "y": 90,
+          "w": 150,
+          "h": 50,
+          "text": "Region B"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 25,
+          "y": 30,
+          "name": "On-premises data center"
+        },
+        {
+          "id": "z2",
+          "x": 225,
+          "y": 30,
+          "name": "Primary cloud region"
+        },
+        {
+          "id": "z3",
+          "x": 425,
+          "y": 30,
+          "name": "Second cloud region"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Write-primary database"
+        },
+        {
+          "id": "l2",
+          "text": "Read replica"
+        },
+        {
+          "id": "l3",
+          "text": "Off-site backup copy"
+        },
+        {
+          "id": "l4",
+          "text": "Developer workstation"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3"
+      }
+    },
+    "explanation": "The primary database stays in the data center the hospital controls, a read replica in the primary cloud region takes report reads, and a second region holds the off-site backup copy. A developer workstation is never a deployment location for a database role.",
+    "partExplanations": {
+      "z1": "The write-primary database stays where the records must be kept.",
+      "z2": "The read replica serves the extra month-end report load.",
+      "z3": "The second region holds the off-site backup copy."
+    },
+    "acronyms": [],
+    "searchTerm": "hybrid database role placement",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-diagram-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 3,
+    "stem": "A storage plan has three volumes. Match each volume to the factor that drives its size.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 25,
+          "y": 90,
+          "w": 150,
+          "h": 50,
+          "text": "800 gigabytes"
+        },
+        {
+          "id": "n2",
+          "x": 225,
+          "y": 90,
+          "w": 150,
+          "h": 50,
+          "text": "120 gigabytes"
+        },
+        {
+          "id": "n3",
+          "x": 425,
+          "y": 90,
+          "w": 150,
+          "h": 50,
+          "text": "4 terabytes"
+        }
+      ],
+      "edges": [],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 25,
+          "y": 30,
+          "name": "Data volume"
+        },
+        {
+          "id": "z2",
+          "x": 225,
+          "y": 30,
+          "name": "Log volume"
+        },
+        {
+          "id": "z3",
+          "x": 425,
+          "y": 30,
+          "name": "Backup volume"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Row growth and row size"
+        },
+        {
+          "id": "l2",
+          "text": "Write rate and retention of changes"
+        },
+        {
+          "id": "l3",
+          "text": "Retention window and full-copy size"
+        },
+        {
+          "id": "l4",
+          "text": "Number of report users"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3"
+      }
+    },
+    "explanation": "The data volume grows with the number of rows and the size of each row. The log volume grows with the write rate and how long changes are kept for recovery, and the backup volume grows with the retention window and the size of each full copy. Report users affect load, not stored volume.",
+    "partExplanations": {
+      "z1": "Data size follows row growth and average row size.",
+      "z2": "Log size follows the write rate and how long changes are retained.",
+      "z3": "Backup size follows the retention window and the full-copy size."
+    },
+    "acronyms": [],
+    "searchTerm": "storage volume sizing factors",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-config-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A team plans a reporting database. Set each field to the choice that meets the stated requirement.",
+    "payload": {
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Hosting model: the provider runs the servers and the team keeps no hardware",
+          "options": [
+            {
+              "id": "onprem",
+              "text": "On-premises"
+            },
+            {
+              "id": "cloud",
+              "text": "Cloud"
+            },
+            {
+              "id": "hybrid",
+              "text": "Hybrid"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "label": "Service model: the provider patches the engine and runs backups, while the team owns schemas and queries",
+          "options": [
+            {
+              "id": "iaas",
+              "text": "IaaS"
+            },
+            {
+              "id": "paas",
+              "text": "PaaS"
+            },
+            {
+              "id": "dbaas",
+              "text": "DBaaS"
+            },
+            {
+              "id": "saas",
+              "text": "SaaS"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "label": "Storage class for random reads of the current month of data",
+          "options": [
+            {
+              "id": "ssd",
+              "text": "Solid-state drive"
+            },
+            {
+              "id": "tape",
+              "text": "Tape archive"
+            },
+            {
+              "id": "optical",
+              "text": "Optical disc"
+            }
+          ]
+        },
+        {
+          "id": "f4",
+          "label": "Pre-release test that reruns last quarter's reports and compares the results",
+          "options": [
+            {
+              "id": "regression",
+              "text": "Regression test"
+            },
+            {
+              "id": "stress",
+              "text": "Stress test"
+            },
+            {
+              "id": "quality",
+              "text": "Quality check"
+            }
+          ]
+        },
+        {
+          "id": "f5",
+          "label": "Validation that each order row has a matching customer row",
+          "options": [
+            {
+              "id": "ri",
+              "text": "Referential integrity"
+            },
+            {
+              "id": "mapping",
+              "text": "Data mapping"
+            },
+            {
+              "id": "index",
+              "text": "Index analysis"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "f1": "cloud",
+        "f2": "dbaas",
+        "f3": "ssd",
+        "f4": "regression",
+        "f5": "ri"
+      }
+    },
+    "explanation": "No hardware means cloud hosting, and provider-run patching and backups with customer schemas means database as a service. Random reads of current data need a solid-state drive, rerunning earlier reports is a regression test, and a child row with no parent breaks referential integrity.",
+    "partExplanations": {
+      "f1": "The provider runs the servers, so the database is in the cloud.",
+      "f2": "The provider patches and backs up, the team owns schemas and queries, which is database as a service.",
+      "f3": "Random reads of current data need the lowest-latency class, a solid-state drive.",
+      "f4": "Rerunning known reports and comparing output is a regression test.",
+      "f5": "A child key with no parent key is a referential integrity failure."
+    },
+    "acronyms": [
+      "IaaS",
+      "PaaS",
+      "DBaaS",
+      "SaaS"
+    ],
+    "searchTerm": "deployment plan settings reporting",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-order-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Place the steps of a new database deployment in the order they must run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Import the source extract into the new tables"
+        },
+        {
+          "id": "s2",
+          "text": "Confirm memory, disk and engine version prerequisites"
+        },
+        {
+          "id": "s3",
+          "text": "Run a stress test at the expected peak load"
+        },
+        {
+          "id": "s4",
+          "text": "Provision the instance and configure its storage"
+        },
+        {
+          "id": "s5",
+          "text": "Validate referential integrity and data values"
+        },
+        {
+          "id": "s6",
+          "text": "Install the engine and apply its settings"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s2",
+        "s4",
+        "s6",
+        "s1",
+        "s5",
+        "s3"
+      ]
+    },
+    "explanation": "Check the prerequisites before creating anything, provision the instance and its storage, then install and configure the engine. Load the data next, validate the loaded values, and run the stress test last, because it must measure the finished system.",
+    "partExplanations": {
+      "0": "Prerequisites come before any provisioning work.",
+      "1": "The instance and its storage are created before the engine is installed.",
+      "2": "The engine is installed and configured on the prepared instance.",
+      "3": "Data is imported only after the engine accepts connections.",
+      "4": "Validation checks the data that the import produced.",
+      "5": "The stress test runs last, against the finished system."
+    },
+    "acronyms": [],
+    "searchTerm": "deployment phase order database",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-1-data-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A team plans capacity for a new orders database. Use the growth table to answer each part.",
+    "payload": {
+      "caption": "Projected rows added and row size for the first three months",
+      "columns": [
+        "Month",
+        "Rows added (millions)",
+        "Bytes per row"
+      ],
+      "rows": [
+        [
+          "1",
+          "2",
+          "600"
+        ],
+        [
+          "2",
+          "3",
+          "600"
+        ],
+        [
+          "3",
+          "5",
+          "600"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Total rows after three months (millions)",
+          "options": [
+            {
+              "id": "a",
+              "text": "8"
+            },
+            {
+              "id": "b",
+              "text": "10"
+            },
+            {
+              "id": "c",
+              "text": "12"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "label": "Raw data after three months (gigabytes, decimal units)",
+          "options": [
+            {
+              "id": "a",
+              "text": "4"
+            },
+            {
+              "id": "b",
+              "text": "6"
+            },
+            {
+              "id": "c",
+              "text": "10"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "label": "Data added in month 3 alone (gigabytes, decimal units)",
+          "options": [
+            {
+              "id": "a",
+              "text": "2"
+            },
+            {
+              "id": "b",
+              "text": "3"
+            },
+            {
+              "id": "c",
+              "text": "5"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "f1": "b",
+        "f2": "b",
+        "f3": "b"
+      }
+    },
+    "explanation": "Add the monthly rows, then multiply by the row size. Keep the units straight: 10,000,000 rows of 600 bytes is 6,000,000,000 bytes, which is 6 gigabytes in decimal units, not 6 gibibytes.",
+    "partExplanations": {
+      "f1": "2 + 3 + 5 = 10 million rows.",
+      "f2": "10,000,000 rows times 600 bytes is 6,000,000,000 bytes, or 6 gigabytes in decimal units.",
+      "f3": "5,000,000 rows times 600 bytes is 3,000,000,000 bytes, or 3 gigabytes."
+    },
+    "acronyms": [],
+    "searchTerm": "database storage capacity planning",
+    "status": "approved"
+  }
+]

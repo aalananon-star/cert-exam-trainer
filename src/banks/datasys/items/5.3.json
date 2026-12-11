@@ -1,0 +1,1361 @@
+[
+  {
+    "id": "ds2-5-3-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 1,
+    "stem": "What does high availability aim to reduce?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Downtime from the failure of one component"
+        },
+        {
+          "id": "b",
+          "text": "The size of the nightly backup and its storage cost"
+        },
+        {
+          "id": "c",
+          "text": "The number of tables in the schema"
+        },
+        {
+          "id": "d",
+          "text": "The cost of the licence"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "High availability keeps service up when a single part fails, usually with a second copy that takes over quickly. Backup size, schema size, and licence cost are not what availability measures.",
+    "acronyms": [
+      "HA"
+    ],
+    "searchTerm": "high availability single failure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A database runs on one server with its storage on that server's own disks. Which risk does this design carry?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Too many copies of the data to track"
+        },
+        {
+          "id": "b",
+          "text": "A single point of failure for the whole service"
+        },
+        {
+          "id": "c",
+          "text": "A recovery point that is impossible to meet with one server"
+        },
+        {
+          "id": "d",
+          "text": "A licence that cannot be renewed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "One server holding both the engine and the data means its loss stops the service, which is the definition of a single point of failure. Extra copies are the remedy rather than the problem, recovery points come from backup design, and licensing is unrelated.",
+    "acronyms": [
+      "DB"
+    ],
+    "searchTerm": "single point of failure database",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 1,
+    "stem": "A workload needs no data loss when the primary fails. Which replication mode fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Log shipping to an archive"
+        },
+        {
+          "id": "b",
+          "text": "Asynchronous replication"
+        },
+        {
+          "id": "c",
+          "text": "Synchronous replication"
+        },
+        {
+          "id": "d",
+          "text": "A nightly full backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Synchronous replication confirms each write on the second copy before the client is told it succeeded, so a failover keeps every committed change. Asynchronous replication, log shipping to an archive, and nightly backups all leave a window in which recent work can be lost.",
+    "acronyms": [],
+    "searchTerm": "synchronous replication no data loss",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A team adds a second server that mirrors the first with synchronous writes. Which cost does the change bring?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The client driver must be replaced"
+        },
+        {
+          "id": "b",
+          "text": "The backups stop running"
+        },
+        {
+          "id": "c",
+          "text": "The schema must be split in two"
+        },
+        {
+          "id": "d",
+          "text": "Each write waits for both servers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A synchronous commit finishes only after the second copy confirms, so latency includes both servers and any network delay between them. Backups, schema layout, and the client driver are unaffected by the replica.",
+    "acronyms": [],
+    "searchTerm": "synchronous commit latency cost",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A reporting server receives changes a few seconds after the primary. What kind of copy is it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An asynchronous replica"
+        },
+        {
+          "id": "b",
+          "text": "A synchronous mirror that waits for each commit"
+        },
+        {
+          "id": "c",
+          "text": "A cold standby"
+        },
+        {
+          "id": "d",
+          "text": "A backup archive"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The delay shows the copy acknowledges writes after they commit on the primary, which is asynchronous replication. A synchronous mirror would hold each commit until the copy confirmed, a cold standby is not running, and an archive is not a live copy.",
+    "acronyms": [],
+    "searchTerm": "asynchronous replica reporting delay",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "What is the main purpose of transaction logging in a fault tolerant design?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compressing the table data on disk to save space"
+        },
+        {
+          "id": "b",
+          "text": "Replaying committed work after a failure"
+        },
+        {
+          "id": "c",
+          "text": "Hiding the schema from clients"
+        },
+        {
+          "id": "d",
+          "text": "Reducing the number of indexes"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The transaction log records each committed change in order, so a restarted or promoted copy can replay it and hold all the work that was accepted. It does not compress tables, hide the schema, or change index count.",
+    "acronyms": [],
+    "searchTerm": "transaction log replay recovery",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A cloud design places the primary in one zone and the standby in a second zone of the same region. What does the second zone protect against?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A bad schema change"
+        },
+        {
+          "id": "b",
+          "text": "The loss of the whole region"
+        },
+        {
+          "id": "c",
+          "text": "The failure of one zone"
+        },
+        {
+          "id": "d",
+          "text": "A stolen encryption key"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A multizone region puts copies in separate fault domains, so one zone can fail while the other serves. It does not cover the loss of every zone in the region, a logical mistake in a deployment, or a key that was taken.",
+    "acronyms": [
+      "MZR"
+    ],
+    "searchTerm": "multizone region zone failure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "stem": "A company wants the database to survive the loss of a whole region. Which design meets that goal?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A daily incremental backup"
+        },
+        {
+          "id": "b",
+          "text": "A second zone in the same region, with its own copy"
+        },
+        {
+          "id": "c",
+          "text": "A faster disk on the primary"
+        },
+        {
+          "id": "d",
+          "text": "Geo-replication to a second region"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Only a copy in another region is outside the failure domain of the first, so geo-replication is needed. A second zone fails with the region, faster storage adds no redundancy, and a local incremental backup is lost with the site.",
+    "acronyms": [
+      "DB"
+    ],
+    "searchTerm": "geo replication second region",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A load balancer sends read traffic to two replicas. One replica falls behind by an hour. What does that cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Some users see stale results"
+        },
+        {
+          "id": "b",
+          "text": "The primary stops accepting writes"
+        },
+        {
+          "id": "c",
+          "text": "The schema changes on its own"
+        },
+        {
+          "id": "d",
+          "text": "The backups are deleted"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A replica that is an hour behind answers with hour-old data, so whichever users land on it get stale results while the others see current ones. Writes still go to the primary, and schema and backup files are untouched.",
+    "acronyms": [],
+    "searchTerm": "replica lag stale reads",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A cluster requires a majority of nodes to agree before it accepts a write. Why?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To make each write faster"
+        },
+        {
+          "id": "b",
+          "text": "To stop two halves from both accepting writes"
+        },
+        {
+          "id": "c",
+          "text": "To reduce the size of the transaction log on each node"
+        },
+        {
+          "id": "d",
+          "text": "To avoid the need for backups"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A majority rule means only one side of a network split can gather enough votes, so the other side refuses writes and the copies cannot diverge. It adds a round of messages rather than speeding writes, and it changes neither log size nor backup needs.",
+    "acronyms": [],
+    "searchTerm": "quorum majority split brain",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "What does database mirroring keep in step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the table definitions"
+        },
+        {
+          "id": "b",
+          "text": "Every database and its indexes on the server"
+        },
+        {
+          "id": "c",
+          "text": "A second copy of one database"
+        },
+        {
+          "id": "d",
+          "text": "Only the archive files"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Mirroring pairs a principal database with a mirror of the same database, and the pair moves together. It is not a server-wide copy, it carries the data rather than the definitions alone, and archives are a separate store.",
+    "acronyms": [
+      "DB"
+    ],
+    "searchTerm": "database mirroring second copy",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "stem": "A team adds one spare server to a group of four identical web servers, so any one can fail. What is this called?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A cold standby site"
+        },
+        {
+          "id": "b",
+          "text": "Sharding the data across hosts"
+        },
+        {
+          "id": "c",
+          "text": "Asynchronous replication"
+        },
+        {
+          "id": "d",
+          "text": "Redundancy that removes a single point of failure"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A spare capacity unit means one failed server can be replaced by the spare, so the service keeps running. Sharding splits data, replication copies writes, and a cold standby is a site that is not running.",
+    "acronyms": [],
+    "searchTerm": "redundancy spare capacity",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A health check marks a database node as failed while it is still running and serving. What is the likely result?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Traffic moves away and the node is rebuilt needlessly"
+        },
+        {
+          "id": "b",
+          "text": "The node receives twice the traffic"
+        },
+        {
+          "id": "c",
+          "text": "The backup job starts early"
+        },
+        {
+          "id": "d",
+          "text": "The schema is rolled back"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A false failure removes a working node from the pool, which can overload the rest and trigger a rebuild that costs time and data churn. Traffic is taken away rather than doubled, and backups and schema are not driven by health checks.",
+    "acronyms": [
+      "DB"
+    ],
+    "searchTerm": "health check false positive",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 1,
+    "stem": "Which measure describes the share of time a service is expected to be usable?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Throughput of the busiest hour"
+        },
+        {
+          "id": "b",
+          "text": "Availability"
+        },
+        {
+          "id": "c",
+          "text": "Latency"
+        },
+        {
+          "id": "d",
+          "text": "Durability"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Availability is the proportion of time the service answers, often written as a percentage of uptime. Throughput counts work per unit of time, latency measures delay, and durability is about keeping accepted data.",
+    "acronyms": [],
+    "searchTerm": "availability uptime percentage",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A read replica is promoted during an outage. What must the application do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Switch to the archive copy"
+        },
+        {
+          "id": "b",
+          "text": "Keep sending writes to the old one"
+        },
+        {
+          "id": "c",
+          "text": "Send writes to the new primary"
+        },
+        {
+          "id": "d",
+          "text": "Recreate every index first"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "After promotion the former replica is the primary, so the connection string or endpoint must point writes at it. The old primary is gone, the archive is not writable, and indexes travel with the copy.",
+    "acronyms": [],
+    "searchTerm": "promoted replica application writes",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "stem": "A design has two database servers that share one storage array. The array fails. What does the design show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The pair needs no health checks"
+        },
+        {
+          "id": "b",
+          "text": "The servers provide full redundancy"
+        },
+        {
+          "id": "c",
+          "text": "The storage is replicated across sites"
+        },
+        {
+          "id": "d",
+          "text": "The shared array is still a single point of failure"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Two servers over one array do not survive the array's loss, so the shared storage remains the single failure that stops both. Nothing in the design replicates storage to another site, and health checks cannot restore a dead array.",
+    "acronyms": [
+      "DB"
+    ],
+    "searchTerm": "shared storage single point failure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A team must show that a failover keeps all committed orders. Which pair of facts proves it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The last order number before and after the switch"
+        },
+        {
+          "id": "b",
+          "text": "The disk model and the memory size"
+        },
+        {
+          "id": "c",
+          "text": "The number of tables and the schema version of each copy"
+        },
+        {
+          "id": "d",
+          "text": "The licence type and the support tier"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Comparing the highest committed order on each side shows whether any accepted work was lost at the switch. Hardware, schema details, and contract terms do not measure the data that survived.",
+    "acronyms": [],
+    "searchTerm": "failover committed data check",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 1,
+    "stem": "Where should the second copy of a database sit to survive a power loss in the building?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "On another rack in the same room"
+        },
+        {
+          "id": "b",
+          "text": "In another building or region"
+        },
+        {
+          "id": "c",
+          "text": "On the same server, on another disk"
+        },
+        {
+          "id": "d",
+          "text": "On a backup tape in the same safe"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Power loss affects everything in the building, so the copy must be outside it. Another rack, another disk, and a safe in the same room all share the same failure.",
+    "acronyms": [
+      "DB"
+    ],
+    "searchTerm": "offsite copy power failure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A mirroring pair loses its network link, and both sides keep running. What is the danger?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The schema is deleted on both sides"
+        },
+        {
+          "id": "b",
+          "text": "The transaction log on both sides becomes read-only"
+        },
+        {
+          "id": "c",
+          "text": "Both sides accept changes, so the copies diverge"
+        },
+        {
+          "id": "d",
+          "text": "The backups start to overlap"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "If neither side stops, each collects its own changes and the pair no longer matches, which is why a witness or quorum is used. The log and schema are not rewritten by the split, and backup timing is unrelated.",
+    "acronyms": [],
+    "searchTerm": "mirroring split brain diverge",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "stem": "A team compares two designs. One mirrors writes to a second node in the same room; the other replicates to a region 500 kilometres away. What is the trade-off?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The room design also survives a region loss"
+        },
+        {
+          "id": "b",
+          "text": "Distance removes delay and lowers cost"
+        },
+        {
+          "id": "c",
+          "text": "Both designs cover exactly the same set of failures"
+        },
+        {
+          "id": "d",
+          "text": "Distance adds delay but covers a wider failure"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Each round trip to a distant region takes longer, which raises commit latency, but it survives a failure that takes the whole local site. Distance does not reduce delay or cost, and the two designs do not cover the same failures.",
+    "acronyms": [],
+    "searchTerm": "replication distance latency tradeoff",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which test most directly checks that a high availability pair takes over cleanly?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop the primary during a maintenance window and time the switch"
+        },
+        {
+          "id": "b",
+          "text": "Read the vendor's availability figures"
+        },
+        {
+          "id": "c",
+          "text": "Add an index to the primary"
+        },
+        {
+          "id": "d",
+          "text": "Increase the size of the transaction log"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A controlled stop of the primary shows how long the pair takes to move service and whether clients reconnect. Vendor figures describe a product in general, and index or log changes do not exercise the takeover.",
+    "acronyms": [
+      "HA"
+    ],
+    "searchTerm": "high availability failover test",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO designs remove a single point of failure for a database service?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A standby node on separate storage in another zone"
+        },
+        {
+          "id": "b",
+          "text": "Two application servers behind a load balancer"
+        },
+        {
+          "id": "c",
+          "text": "One larger server with more memory"
+        },
+        {
+          "id": "d",
+          "text": "A nightly full backup to the same array"
+        },
+        {
+          "id": "e",
+          "text": "A second database on the same disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A standby with its own storage and a load-balanced pair each survive the loss of one part. A bigger server, a backup on the failing array, and a second database on the same disk all share the same failure.",
+    "acronyms": [
+      "DB"
+    ],
+    "searchTerm": "remove single point of failure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO are drawbacks of synchronous replication across a long distance?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Higher commit latency for every write"
+        },
+        {
+          "id": "b",
+          "text": "Writes can stall when the link degrades"
+        },
+        {
+          "id": "c",
+          "text": "The local copy stops accepting reads"
+        },
+        {
+          "id": "d",
+          "text": "The transaction log stops growing"
+        },
+        {
+          "id": "e",
+          "text": "Indexes must be rebuilt after each commit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Each commit waits for the distant copy, so latency grows with the round trip, and a poor link holds commits open. Local reads continue, the log still grows, and indexes are maintained as usual.",
+    "acronyms": [],
+    "searchTerm": "synchronous replication drawbacks distance",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO facts should a team record about each replica?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Its current lag behind the primary"
+        },
+        {
+          "id": "b",
+          "text": "Whether it is synchronous or asynchronous"
+        },
+        {
+          "id": "c",
+          "text": "The brand of its network cable"
+        },
+        {
+          "id": "d",
+          "text": "The size of its operator's desk"
+        },
+        {
+          "id": "e",
+          "text": "The colour of its status light"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Lag shows how much data a promoted copy could lose, and the replication mode sets that expectation. Cable branding, office furniture, and light colour do not describe the copy's state.",
+    "acronyms": [],
+    "searchTerm": "replica monitoring lag mode",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A failover pair is in place. Which TWO checks belong in routine monitoring?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Replication delay between the nodes"
+        },
+        {
+          "id": "b",
+          "text": "Health of the link between the sites"
+        },
+        {
+          "id": "c",
+          "text": "The number of rows in the audit table"
+        },
+        {
+          "id": "d",
+          "text": "The version of the client spreadsheet"
+        },
+        {
+          "id": "e",
+          "text": "The colour of the login page"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Delay and link health decide whether a takeover would lose data or fail, so both belong in monitoring. Row counts, spreadsheet versions, and page styling say nothing about the pair's readiness.",
+    "acronyms": [],
+    "searchTerm": "failover pair monitoring checks",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-terminal-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "The primary node is unresponsive and the team will promote the standby. Using the database operations tool `dbops`, type the command for each step.",
+    "payload": {
+      "output": [
+        "$ dbops status",
+        "node      role      state    lag_s",
+        "db-a      primary   down     -",
+        "db-b      standby   ready    3",
+        "db-c      witness   ready    -"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Show the replication lag on the standby"
+        },
+        {
+          "id": "s2",
+          "label": "Promote the standby to primary"
+        },
+        {
+          "id": "s3",
+          "label": "Confirm that the new role is in place"
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "s1": [
+          "dbops lag db-b",
+          "dbops status db-b"
+        ],
+        "s2": [
+          "dbops promote db-b",
+          "dbops failover db-b"
+        ],
+        "s3": [
+          "dbops status",
+          "dbops status db-b"
+        ]
+      }
+    },
+    "explanation": "Read the lag first, so the team knows how much data a promotion would lose. Promote the standby only after that check, and then confirm the new role before clients are moved.",
+    "partExplanations": {
+      "s1": "The lag figure tells the team how far the standby trails the lost primary.",
+      "s2": "Promotion makes db-b accept writes, so it can replace the failed primary.",
+      "s3": "A status read proves the new primary holds the role before traffic moves."
+    },
+    "acronyms": [],
+    "searchTerm": "promote standby replication lag",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-terminal-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 3,
+    "stem": "A replica was promoted during an outage, and the old primary is repaired. Using `dbops`, type the command for each step of the return.",
+    "payload": {
+      "output": [
+        "$ dbops status",
+        "node      role      state    lag_s",
+        "db-a      standby   down     -",
+        "db-b      primary   ready    0",
+        "$ dbops check db-a",
+        "storage   ok",
+        "logs      missing since 14:02"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Pause writes on the current primary"
+        },
+        {
+          "id": "s2",
+          "label": "Rebuild the repaired node from the current primary"
+        },
+        {
+          "id": "s3",
+          "label": "Confirm that shipping has resumed to the repaired node"
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "s1": [
+          "dbops pause db-b",
+          "dbops read-only db-b"
+        ],
+        "s2": [
+          "dbops rebuild db-a from db-b",
+          "dbops rebuild db-a"
+        ],
+        "s3": [
+          "dbops lag db-a",
+          "dbops status"
+        ]
+      }
+    },
+    "explanation": "Pause writes so only one copy changes, rebuild the repaired node from the copy that served the outage, and check that logs flow again before the team calls the return complete.",
+    "partExplanations": {
+      "s1": "A pause makes the moment of the switch unambiguous, so no change lands on only one side.",
+      "s2": "The repaired node has no current data, so it is rebuilt from the primary that served.",
+      "s3": "A lag reading shows whether the repaired node is receiving and applying logs again."
+    },
+    "acronyms": [],
+    "searchTerm": "rebuild node after failback",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-buckets-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Sort each control by the failure it is meant to survive.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "zone",
+          "text": "Survives the loss of one zone"
+        },
+        {
+          "id": "region",
+          "text": "Survives the loss of one region"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "A standby node in a second zone of the same region"
+        },
+        {
+          "id": "i2",
+          "text": "A replica in a region on another continent"
+        },
+        {
+          "id": "i3",
+          "text": "A load balancer with nodes in three zones"
+        },
+        {
+          "id": "i4",
+          "text": "Backups copied to storage in a distant region"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "zone",
+        "i2": "region",
+        "i3": "zone",
+        "i4": "region"
+      }
+    },
+    "explanation": "A second zone and a load balancer spread across zones both survive the loss of one zone but not the region. A distant replica and off-site backups sit outside the region, so they survive its loss.",
+    "partExplanations": {
+      "i1": "The standby is in a separate zone, so one zone can fail without it.",
+      "i2": "Another continent is outside the region, so the region can be lost.",
+      "i3": "Three zones keep the service up when one zone fails, and no more.",
+      "i4": "Distant storage outlives the region that holds the primary."
+    },
+    "acronyms": [],
+    "searchTerm": "zone versus region failure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-3-data-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 3,
+    "stem": "The table shows a replica's position each minute during a burst of writes. Use it to answer the questions.",
+    "payload": {
+      "caption": "Replica position, one sample per minute",
+      "columns": [
+        "Minute",
+        "Primary commits",
+        "Replica commits",
+        "Lag in seconds"
+      ],
+      "rows": [
+        [
+          "12:00",
+          "1000",
+          "1000",
+          "0"
+        ],
+        [
+          "12:01",
+          "1400",
+          "1180",
+          "41"
+        ],
+        [
+          "12:02",
+          "1900",
+          "1600",
+          "75"
+        ],
+        [
+          "12:03",
+          "2100",
+          "1750",
+          "90"
+        ],
+        [
+          "12:04",
+          "2200",
+          "1900",
+          "40"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "f1",
+          "label": "At which minute is the replica furthest behind?",
+          "options": [
+            {
+              "id": "m1",
+              "text": "12:01"
+            },
+            {
+              "id": "m2",
+              "text": "12:02"
+            },
+            {
+              "id": "m3",
+              "text": "12:03"
+            },
+            {
+              "id": "m4",
+              "text": "12:04"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "label": "How many commits has the replica not yet applied at 12:03?",
+          "options": [
+            {
+              "id": "c350",
+              "text": "350"
+            },
+            {
+              "id": "c500",
+              "text": "500"
+            },
+            {
+              "id": "c2100",
+              "text": "2100"
+            },
+            {
+              "id": "c90",
+              "text": "90"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "label": "If the primary failed at 12:03, how much work could be lost?",
+          "options": [
+            {
+              "id": "none",
+              "text": "No work, because the pair is synchronous"
+            },
+            {
+              "id": "gap",
+              "text": "The commits not yet applied on the replica"
+            },
+            {
+              "id": "full",
+              "text": "All commits since the last full backup"
+            },
+            {
+              "id": "hour",
+              "text": "One hour of commits, at most"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "f1": "m3",
+        "f2": "c350",
+        "f3": "gap"
+      }
+    },
+    "explanation": "The largest lag is 90 seconds at 12:03. At that minute the primary has 2100 commits and the replica 1750, so 350 are still to be applied, and a failure then would lose that much work because the copy is asynchronous.",
+    "partExplanations": {
+      "f1": "The lag column peaks at 90 seconds, in the 12:03 row.",
+      "f2": "2100 minus 1750 leaves 350 commits that the replica has not applied.",
+      "f3": "A replica that trails by 350 commits can lose those commits if it is promoted at that moment."
+    },
+    "acronyms": [],
+    "searchTerm": "replica lag table reading",
+    "status": "approved"
+  }
+]

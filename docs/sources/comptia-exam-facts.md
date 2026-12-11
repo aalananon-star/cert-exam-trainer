@@ -17,7 +17,7 @@ Passing scores are on the 100 to 900 scale. "VERIFY" marks a figure with one sou
 | Linux+ | XK0-006 (V8) | 90 | 90 | 720 (VERIFY) | Current; launched 2025-07-15 |
 | Server+ | SK0-005 | 90 | 90 | 750 | Current; SK0-006 exists as a draft (copyright 2026) |
 | Cloud+ | CV0-004 | 90 | 90 | 750 | Current |
-| DataSys+ | DS0-001 | 90 | 90 | 700 | VERIFY: one source says DS0-002 launched 2026-10-13 and DS0-001 ends 2027-04-16 |
+| DataSys+ | DS0-002 (V2) | 90 | 90 | 700 | Current; launched 2026-10-13; DS0-001 retires 2027-04-16. Verified 2026-12-11: `docs/sources/DS0-002.md` |
 | CySA+ | CS0-004 (V4) | 85 | 165 | 750 | Current; launched 2026-06-23; CS0-003 retires 2026-12-22 |
 | PenTest+ | PT0-003 | 90 | 165 (VERIFY) | 750 | Current |
 | SecurityX (was CASP+) | CAS-005 | 90 | VERIFY | VERIFY (CASP+ was pass/fail) | Current |
@@ -39,6 +39,7 @@ Passing scores are on the 100 to 900 scale. "VERIFY" marks a figure with one sou
 - **CS0-004:** Security Operations 34, Vulnerability Management 26, Incident Response and Management 24, Reporting and Communication 16. (Matches the owner's draft objectives PDF; 34 confirmed on CompTIA's page.)
 - **CNX-001:** Network Architecture Design 31 (VERIFY), Network Security 28, Network Operations, Monitoring, and Performance 16, Network Troubleshooting 25.
 - **SOT-001 (draft):** six domains; OT Cybersecurity Architecture, Design, and Engineering 18, OT Threat Intelligence 14, OT Security Operations 22, OT Incident Management 15; two not found.
+- **DS0-002:** Database Fundamentals 19, Database Deployment 17, Database Management and Maintenance 18, Data and Database Security 19, Business Continuity 14, Data Integration 13. (Objectives v3.0, verified 2026-12-11.)
 - **DS0-001, PT0-003, PK0-005, FC0-U71, CAS-005, DY0-001:** sources conflict or give too little; take the weights from the objectives PDF.
 
 ## What a build needs

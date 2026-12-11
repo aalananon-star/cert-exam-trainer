@@ -713,6 +713,42 @@ export const TIPS: readonly Tip[] = [
     text: 'For reporting questions, name the audience first. Managers need risk, cost and deadlines in plain words; engineers need the affected systems and the exact fix.',
   },
   {
+    id: 'ds-domain-weights',
+    group: 'study',
+    exam: 'DS0-002',
+    text: 'Database Fundamentals and Data and Database Security are the two biggest domains at 19% each, and maintenance is close behind at 18%. Give those three the largest share of your study days.',
+  },
+  {
+    id: 'ds-client-or-server',
+    group: 'study',
+    exam: 'DS0-002',
+    text: 'Know where each script runs. A server-side script runs on the database host and a client-side script runs on the user machine, and many questions turn on that one fact.',
+  },
+  {
+    id: 'ds-backup-timeline',
+    group: 'study',
+    exam: 'DS0-002',
+    text: 'Draw one timeline with a full, a differential and an incremental backup on it, then write what each one copies. The restore steps become obvious once the picture is right.',
+  },
+  {
+    id: 'ds-rpo-before-rto',
+    group: 'study',
+    exam: 'DS0-002',
+    text: 'Say the two recovery targets as one sentence: how much data you can afford to lose, then how long you can be down. Swapping them is the classic trap on this exam.',
+  },
+  {
+    id: 'ds-sql-subtypes',
+    group: 'study',
+    exam: 'DS0-002',
+    text: 'Sort SQL statements by subtype until it is automatic: define objects with DDL, change rows with DML, query with DQL and control a transaction with TCL.',
+  },
+  {
+    id: 'ds-read-the-plan',
+    group: 'test-room',
+    exam: 'DS0-002',
+    text: 'On a slow-query question, find the filter column in the plan first, then ask whether an index on that column would remove the full scan. Name the fix before you read the options.',
+  },
+  {
     id: 'cs-pace-long-exam',
     group: 'test-room',
     exam: 'CS0-004',

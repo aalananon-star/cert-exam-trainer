@@ -1,0 +1,1451 @@
+[
+  {
+    "id": "ds2-4-3-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 1,
+    "stem": "Three administrators share one database login because it is convenient. Which change best follows least-privilege practice?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Rename the shared login to a hard-to-guess name and tell only the administrators"
+        },
+        {
+          "id": "b",
+          "text": "Give each administrator a named account with the roles that person needs"
+        },
+        {
+          "id": "c",
+          "text": "Keep the shared login and add a longer password"
+        },
+        {
+          "id": "d",
+          "text": "Turn on query logging and review the log each month"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Separate named accounts let the administrator grant each person only the roles the job needs, and every action is attributable. Renaming and a longer password still share one identity, so no one can tell who did what, and logging alone records the misuse without preventing it.",
+    "acronyms": [],
+    "searchTerm": "least privilege named accounts",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A hospital wants access decided from the nurse's department, the current shift and the compliance state of the device. Which access model fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Discretionary access control, where owners set grants"
+        },
+        {
+          "id": "b",
+          "text": "Mandatory access control, where labels set clearance"
+        },
+        {
+          "id": "c",
+          "text": "Role-based access control, where each job title carries a fixed set of rights and nothing else"
+        },
+        {
+          "id": "d",
+          "text": "Attribute-based access control, where a policy reads many attributes"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Attribute-based access control evaluates attributes of the user, the resource and the environment, which covers department, shift and device state in one policy. Roles alone cannot express the shift or the device, discretionary access control leaves the decision to each owner, and mandatory access control needs sensitivity labels rather than these attributes.",
+    "acronyms": [
+      "ABAC"
+    ],
+    "searchTerm": "attribute based access control policy",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "On a Kerberos network, a database service fails to start and the log reports that the target principal name is incorrect. What does the service principal name do in this setup?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It ties a service instance to the account whose key encrypts its tickets"
+        },
+        {
+          "id": "b",
+          "text": "It stores the password hash that the service uses at startup"
+        },
+        {
+          "id": "c",
+          "text": "It maps each login to the role that login may use"
+        },
+        {
+          "id": "d",
+          "text": "It encrypts every query that the client sends to the server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A service principal name is the unique name a client asks the key distribution center for, and the ticket it returns is encrypted with the key of the account registered for that name. If the name is wrong or missing, the client cannot get a usable ticket. The account holds the key rather than the name, role mapping is a separate authorization step, and query encryption comes from the session, not the name.",
+    "acronyms": [
+      "SPN"
+    ],
+    "searchTerm": "kerberos service principal name",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 1,
+    "stem": "A company signs in to twelve internal applications through one identity provider. Which risk grows the most from this design?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Users must remember twelve separate passwords"
+        },
+        {
+          "id": "b",
+          "text": "Each application needs its own certificate, so every renewal has to be repeated in every service"
+        },
+        {
+          "id": "c",
+          "text": "One stolen session can reach every application the user can open"
+        },
+        {
+          "id": "d",
+          "text": "Reports run more slowly on the database"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Single sign-on means one authenticated session opens every connected application, so a stolen session or a phished password has a wide reach. It removes the need to remember many passwords, application certificates are unrelated to this design, and query speed does not depend on how users sign in.",
+    "acronyms": [
+      "SSO"
+    ],
+    "searchTerm": "single sign on risk session",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A mobile app must read a customer's orders from an API on the customer's behalf, without ever seeing the customer's password. Which standard fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Kerberos, with a ticket for the API service"
+        },
+        {
+          "id": "b",
+          "text": "Open Authorization, which issues a limited access token"
+        },
+        {
+          "id": "c",
+          "text": "Lightweight Directory Access Protocol, with a service bind"
+        },
+        {
+          "id": "d",
+          "text": "A shared database login stored in the app package"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Open Authorization lets the user approve a scope, then gives the app an access token that reaches only that scope. Kerberos is built for a trusted domain with tickets rather than user consent, a directory bind checks credentials directly, and a login inside the app package exposes the password to anyone who unpacks the file.",
+    "acronyms": [
+      "API",
+      "LDAP"
+    ],
+    "searchTerm": "oauth delegated authorization token",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "An application already uses Open Authorization for access tokens but needs a signed statement of who the user is. Which addition covers that gap?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer access token lifetime"
+        },
+        {
+          "id": "b",
+          "text": "A second password prompt at each service, so every hop proves the user again before the call proceeds"
+        },
+        {
+          "id": "c",
+          "text": "A database role for each user"
+        },
+        {
+          "id": "d",
+          "text": "OpenID Connect, which adds an identity token to the flow"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Open Authorization grants access but says little about the person behind the token. OpenID Connect adds a signed identity token with claims such as the user identifier and issuer. A longer lifetime widens exposure, a second prompt is not a standard layer, and a database role decides data access rather than proving identity.",
+    "acronyms": [],
+    "searchTerm": "openid connect identity token",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "At 09:00 every client stops connecting to the database, and the server log shows certificate verification failures. The certificate expired at 08:59. What should the team add so this does not repeat?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An inventory of certificates with an alert well before each expiry date"
+        },
+        {
+          "id": "b",
+          "text": "A rule that turns off certificate checks during peak hours so clients keep working through the expiry"
+        },
+        {
+          "id": "c",
+          "text": "A second copy of the same certificate on each client"
+        },
+        {
+          "id": "d",
+          "text": "A shorter password for the database account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Expiry is a known date, so tracking every certificate and alerting ahead of it prevents the outage. Turning checks off removes the protection and invites interception, a copy of the same certificate expires at the same moment, and the account password has nothing to do with certificate validation.",
+    "acronyms": [
+      "TLS"
+    ],
+    "searchTerm": "certificate expiry monitoring",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A client connects to `db01.sales.example.com` and reports that the certificate name does not match the host. The certificate is current and the chain is complete. What is the cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The client clock is behind the server clock"
+        },
+        {
+          "id": "b",
+          "text": "The private key is too small for the cipher suite that the client and the server agreed to use"
+        },
+        {
+          "id": "c",
+          "text": "The name used by the client is not listed in the certificate"
+        },
+        {
+          "id": "d",
+          "text": "The certificate was issued by an intermediate authority"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A client checks that the name it dialed appears in the certificate's subject or subject alternative names, so a missing alias fails even when the file is valid. A clock difference causes a validity-period error, key size causes a negotiation error, and an intermediate issuer is normal as long as the client trusts the chain.",
+    "acronyms": [
+      "SSL"
+    ],
+    "searchTerm": "certificate hostname mismatch",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 1,
+    "stem": "After a password leak, a company requires a second factor that does not travel over the same channel as the password. Which factor meets that rule?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A secret question answered from memory"
+        },
+        {
+          "id": "b",
+          "text": "A code read from a hardware token in the user's pocket"
+        },
+        {
+          "id": "c",
+          "text": "A second password kept in the same password manager as the first one, behind one master password"
+        },
+        {
+          "id": "d",
+          "text": "A confirmation email sent to the same mailbox"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A hardware token is a possession factor on a separate channel, so a stolen password alone does not open the account. A secret question and a second password are both knowledge factors, and a confirmation email to the same mailbox fails when the attacker already controls that mailbox.",
+    "acronyms": [
+      "MFA"
+    ],
+    "searchTerm": "multifactor authentication possession factor",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A partner company needs to read one report in a supplier's data platform, and the partner already signs users in through its own directory. Which design fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A local account for each partner user, with a temporary password sent by email at the first sign-in"
+        },
+        {
+          "id": "b",
+          "text": "A shared partner account with the report open to all roles"
+        },
+        {
+          "id": "c",
+          "text": "A virtual private network tunnel for each partner laptop"
+        },
+        {
+          "id": "d",
+          "text": "Federated identity, trusting the partner directory and granting only the report"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Federation lets the supplier trust assertions from the partner's identity provider, so the partner keeps control of its users and the supplier grants only the report. Local accounts duplicate user management and add a password to mail, a shared account removes attribution, and a tunnel gives network access rather than scoped data access.",
+    "acronyms": [
+      "IAM",
+      "SSO"
+    ],
+    "searchTerm": "federated identity partner access",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A reporting service reads from four tables every night. Which grant set follows least privilege?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`SELECT` on the four tables and nothing else"
+        },
+        {
+          "id": "b",
+          "text": "`SELECT` on the four tables plus `DELETE` for clean-up"
+        },
+        {
+          "id": "c",
+          "text": "Full control on the reporting schema"
+        },
+        {
+          "id": "d",
+          "text": "The database owner role, so future tables work without changes"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Read access to exactly the tables in use is the smallest grant that lets the job run. Adding `DELETE` lets a fault destroy rows, schema control lets the service change objects, and the owner role also covers grants and schema changes that the job never needs.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "least privilege reporting grant",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 1,
+    "stem": "Which setting should a new service account have before an application uses it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A password that never expires, to avoid outages"
+        },
+        {
+          "id": "b",
+          "text": "Membership in the database owner role"
+        },
+        {
+          "id": "c",
+          "text": "Interactive sign-in disabled, with a managed secret that rotates"
+        },
+        {
+          "id": "d",
+          "text": "The same name and password as the developer's account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A service account exists for one program, so it needs no interactive sign-in and its secret should be stored and rotated by a manager. A password that never expires stays valid after a leak, the owner role is far wider than most jobs need, and reusing a person's account destroys attribution when the person leaves.",
+    "acronyms": [
+      "KMS"
+    ],
+    "searchTerm": "service account managed secret",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "An administrator leaves the company at noon. Besides disabling the directory account, which step closes the most immediate risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the database name to a value that only the operations team knows and can look up"
+        },
+        {
+          "id": "b",
+          "text": "Revoke active sessions and tokens, then check for local accounts"
+        },
+        {
+          "id": "c",
+          "text": "Raise the password length for all remaining users"
+        },
+        {
+          "id": "d",
+          "text": "Move the database to another server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A disabled account may still own live sessions and issued tokens, and local database logins survive a directory change. Revoking both and looking for local accounts closes those paths. Renaming the database, changing its server or lengthening other users' passwords does not touch the leaver's access.",
+    "acronyms": [
+      "IAM"
+    ],
+    "searchTerm": "offboarding revoke sessions",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "Attackers try a few common passwords against many accounts, staying under the lockout threshold for each account. Which control counters this pattern?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A rule that rejects the ten most common passwords"
+        },
+        {
+          "id": "b",
+          "text": "A shorter lockout window for each account"
+        },
+        {
+          "id": "c",
+          "text": "A longer minimum password length for every user in the directory, checked at each change"
+        },
+        {
+          "id": "d",
+          "text": "Rate limiting per source address, plus a second factor"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Password spraying keeps each account under the lockout count, so per-account thresholds miss it; a limit per source address and a second factor stop the pattern. A block list of ten passwords is a tiny fraction of what attackers try, a shorter window weakens the threshold, and length alone still allows a weak but long password.",
+    "acronyms": [
+      "MFA"
+    ],
+    "searchTerm": "password spraying rate limit",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "A team has created 240 roles, one for each small variation of read access, and no one can audit them. Which change fixes the design?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the roles and add a naming rule so their purpose is easier to read in an export"
+        },
+        {
+          "id": "b",
+          "text": "Grant each role to one person only"
+        },
+        {
+          "id": "c",
+          "text": "Replace the variants with a few roles plus attribute-based rules"
+        },
+        {
+          "id": "d",
+          "text": "Move every user to the owner role and rely on audits"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Role explosion happens when each small difference needs a new role; a small set of job roles plus attribute rules covers the variation without more objects. A naming rule leaves the count unchanged, one person per role makes review worse, and the owner role gives away far more access than anyone needs.",
+    "acronyms": [
+      "ABAC",
+      "RBAC"
+    ],
+    "searchTerm": "role explosion access review",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 1,
+    "stem": "Which events must reach the security log to show that authentication controls work?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Successful page views and report runs, which show that the system is in daily use"
+        },
+        {
+          "id": "b",
+          "text": "Failed sign-ins, lockouts and changes to grants"
+        },
+        {
+          "id": "c",
+          "text": "Row counts after each nightly load"
+        },
+        {
+          "id": "d",
+          "text": "Index rebuild times on each table"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Failed sign-ins and lockouts show attempts against accounts, and grant changes show privilege movement, which is what an access review needs. Page views and report runs are business activity, row counts show data volume, and rebuild times measure maintenance rather than access.",
+    "acronyms": [],
+    "searchTerm": "authentication audit log events",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A server presents its certificate, but clients cannot build a path to a trusted root because the issuer's own certificate is missing on the server. What must be installed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Every client's public key installed on the server, so each client can be identified at the door"
+        },
+        {
+          "id": "b",
+          "text": "The intermediate certificate that links the server certificate to the root"
+        },
+        {
+          "id": "c",
+          "text": "A second copy of the server certificate"
+        },
+        {
+          "id": "d",
+          "text": "A new private key for the root authority"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A client trusts an authority, not a lone server file, so the server must send the intermediate that joins its certificate to that trusted root. Client public keys are for mutual authentication, a duplicate server certificate carries the same gap, and the root key belongs to the authority and must never be replaced to fix a chain.",
+    "acronyms": [
+      "TLS",
+      "SSL"
+    ],
+    "searchTerm": "certificate chain intermediate",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "Kerberos sign-ins fail with a message about the ticket time, and the affected hosts are the only ones with a wrong clock. Why does the clock matter?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The ticket carries issue and expiry times, and a large skew makes it invalid"
+        },
+        {
+          "id": "b",
+          "text": "The clock seeds the random number that encrypts each ticket on the client side before it is sent"
+        },
+        {
+          "id": "c",
+          "text": "A wrong clock changes the user's password hash"
+        },
+        {
+          "id": "d",
+          "text": "The clock decides which roles the account receives"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Kerberos tickets are valid only inside a short window, so a host whose clock differs by more than the allowed skew rejects or produces tickets that others reject. The clock does not seed encryption keys, does not touch the stored password, and never decides role membership.",
+    "acronyms": [],
+    "searchTerm": "kerberos clock skew tickets",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "An access token for a reporting tool was requested with a read-only scope. Which statement describes the limit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The scope limits what the token may do, whatever the user's own rights are"
+        },
+        {
+          "id": "b",
+          "text": "The scope replaces the need for any role in the database, so all table grants can be dropped"
+        },
+        {
+          "id": "c",
+          "text": "The scope sets how long the user stays signed in"
+        },
+        {
+          "id": "d",
+          "text": "The scope encrypts the traffic between client and server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A scope narrows the token to named operations, so even a privileged user reaches only read operations through it. Roles still apply underneath, session length comes from the token lifetime and sign-in policy, and traffic encryption comes from the transport protocol.",
+    "acronyms": [
+      "API"
+    ],
+    "searchTerm": "token scope least privilege",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A database password for an application sits in a configuration file that developers copy to laptops. Which change removes the secret from the file?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Obfuscate the value with a fixed code"
+        },
+        {
+          "id": "b",
+          "text": "Store the file in the repository with read-only permissions for every developer account"
+        },
+        {
+          "id": "c",
+          "text": "Read the secret at run time from a secret manager with a short-lived credential"
+        },
+        {
+          "id": "d",
+          "text": "Rename the file so it looks unimportant"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A secret manager keeps the value out of every copy of the file and issues credentials that expire, so a leaked laptop is less useful. Fixed obfuscation is reversible, repository permissions still let every clone hold the value, and renaming a file hides nothing from anyone who opens the folder.",
+    "acronyms": [
+      "KMS"
+    ],
+    "searchTerm": "secret manager credentials rotation",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "A vendor needs temporary owner access to fix a fault. Which arrangement keeps that access under control?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A named account for each vendor engineer, open for the contract term"
+        },
+        {
+          "id": "b",
+          "text": "Just-in-time elevation after approval, with the session recorded and closed after the fix"
+        },
+        {
+          "id": "c",
+          "text": "A shared owner account whose password is sent by email"
+        },
+        {
+          "id": "d",
+          "text": "Owner rights on a login that the vendor keeps for future visits"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Just-in-time elevation gives the rights only for the approved window, records what happened and removes them when the work ends. Contract-length accounts and a login kept for later both leave standing owner access, and a shared password sent by email cannot show who used it.",
+    "acronyms": [
+      "MFA"
+    ],
+    "searchTerm": "just in time privileged access",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 1,
+    "stem": "Which TWO items are authentication factors rather than authorization decisions?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A one-time code from an authenticator app"
+        },
+        {
+          "id": "b",
+          "text": "A role grant on the orders table"
+        },
+        {
+          "id": "c",
+          "text": "A fingerprint scan"
+        },
+        {
+          "id": "d",
+          "text": "A row-level access policy"
+        },
+        {
+          "id": "e",
+          "text": "A view that hides the salary column"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A one-time code proves possession of a device and a fingerprint proves a physical trait, so both are authentication factors. A role grant, a row-level policy and a restricted view decide what an already identified user may see, which is authorization.",
+    "acronyms": [
+      "ABAC"
+    ],
+    "searchTerm": "authentication versus authorization",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "An application account is compromised. Which TWO controls limit the damage while the team responds?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The account holds only the grants its job needs"
+        },
+        {
+          "id": "b",
+          "text": "The account shares its password with the operations team"
+        },
+        {
+          "id": "c",
+          "text": "The account uses the database owner role for convenience"
+        },
+        {
+          "id": "d",
+          "text": "The account's secret rotates on a schedule and the session is revocable"
+        },
+        {
+          "id": "e",
+          "text": "The account signs in without a second factor to avoid prompts"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "Least privilege caps what the stolen account can touch, and a rotating secret that can be revoked cuts the attacker off. A shared password removes attribution, the owner role multiplies the damage, and skipping a second factor makes the credential easier to use.",
+    "acronyms": [
+      "MFA"
+    ],
+    "searchTerm": "compromised service account limits",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO values can an attribute-based policy read when it decides access?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The user's department in the directory"
+        },
+        {
+          "id": "b",
+          "text": "The number of rows in the table"
+        },
+        {
+          "id": "c",
+          "text": "The last backup time"
+        },
+        {
+          "id": "d",
+          "text": "The fill factor of an index"
+        },
+        {
+          "id": "e",
+          "text": "The compliance state of the requesting device"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "e"
+      ]
+    },
+    "explanation": "Attribute-based policies combine user attributes such as department with environment attributes such as device health. Row counts, backup times and index settings describe the database's state, not the request, so a policy engine does not use them as access attributes.",
+    "acronyms": [
+      "ABAC"
+    ],
+    "searchTerm": "attribute based policy inputs",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO practices keep transport certificates from failing without warning?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Disable certificate checks on internal clients"
+        },
+        {
+          "id": "b",
+          "text": "Keep an inventory of every certificate with its expiry date"
+        },
+        {
+          "id": "c",
+          "text": "Store the private key in the source repository"
+        },
+        {
+          "id": "d",
+          "text": "Alert the owning team well before the expiry date"
+        },
+        {
+          "id": "e",
+          "text": "Reuse one self-signed certificate for every service"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "An inventory shows what exists and when it expires, and an early alert gives time to renew. Turning checks off hides failures and allows interception, a private key in the repository is exposed to everyone with read access, and one self-signed certificate everywhere multiplies the impact of a single expiry.",
+    "acronyms": [
+      "TLS",
+      "SSL"
+    ],
+    "searchTerm": "certificate inventory renewal",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-config-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Set the account and sign-in options for a nightly reporting service.",
+    "payload": {
+      "fields": [
+        {
+          "id": "account",
+          "label": "Account type",
+          "options": [
+            {
+              "id": "service",
+              "text": "A dedicated service account"
+            },
+            {
+              "id": "personal",
+              "text": "The developer's personal account"
+            },
+            {
+              "id": "shared",
+              "text": "A shared operations account"
+            }
+          ]
+        },
+        {
+          "id": "signin",
+          "label": "Interactive sign-in",
+          "options": [
+            {
+              "id": "off",
+              "text": "Disabled"
+            },
+            {
+              "id": "on",
+              "text": "Enabled for convenience"
+            }
+          ]
+        },
+        {
+          "id": "grants",
+          "label": "Grants",
+          "options": [
+            {
+              "id": "read",
+              "text": "Read access to the reporting views only"
+            },
+            {
+              "id": "owner",
+              "text": "The database owner role"
+            },
+            {
+              "id": "write",
+              "text": "Read and delete on every table"
+            }
+          ]
+        },
+        {
+          "id": "secret",
+          "label": "Secret handling",
+          "options": [
+            {
+              "id": "vault",
+              "text": "A managed secret with scheduled rotation"
+            },
+            {
+              "id": "config",
+              "text": "A password in the job's configuration file"
+            },
+            {
+              "id": "never",
+              "text": "A password that never expires"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "account": "service",
+        "signin": "off",
+        "grants": "read",
+        "secret": "vault"
+      }
+    },
+    "explanation": "A service that runs unattended needs its own identity, no interactive sign-in, the smallest read grant and a managed secret that rotates. A personal or shared account destroys attribution, an enabled sign-in invites use of the account by a person, and the owner role or delete rights let a fault or an attacker cause far more damage.",
+    "partExplanations": {
+      "account": "A dedicated account keeps the job's activity separate from every person's.",
+      "signin": "No person signs in as the service, so interactive sign-in stays off.",
+      "grants": "The job only reads, so read access to the reporting views is enough.",
+      "secret": "A managed secret rotates on schedule and can be revoked."
+    },
+    "acronyms": [
+      "KMS"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-config-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "Configure the token request for a background job that reads order data from a partner's API with no user present.",
+    "payload": {
+      "fields": [
+        {
+          "id": "grant",
+          "label": "Grant type",
+          "options": [
+            {
+              "id": "client",
+              "text": "Client credentials"
+            },
+            {
+              "id": "implicit",
+              "text": "Implicit"
+            },
+            {
+              "id": "password",
+              "text": "Resource owner password"
+            }
+          ]
+        },
+        {
+          "id": "scope",
+          "label": "Scope",
+          "options": [
+            {
+              "id": "read",
+              "text": "`orders:read`"
+            },
+            {
+              "id": "admin",
+              "text": "`orders:admin`"
+            },
+            {
+              "id": "all",
+              "text": "`*`"
+            }
+          ]
+        },
+        {
+          "id": "lifetime",
+          "label": "Token lifetime",
+          "options": [
+            {
+              "id": "short",
+              "text": "15 minutes"
+            },
+            {
+              "id": "long",
+              "text": "30 days"
+            }
+          ]
+        },
+        {
+          "id": "storage",
+          "label": "Token storage",
+          "options": [
+            {
+              "id": "vault",
+              "text": "The job's secret store, read at run time"
+            },
+            {
+              "id": "file",
+              "text": "A plain file beside the job"
+            },
+            {
+              "id": "log",
+              "text": "The job log, for debugging"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "grant": "client",
+        "scope": "read",
+        "lifetime": "short",
+        "storage": "vault"
+      }
+    },
+    "explanation": "With no user present, client credentials let the job authenticate as itself. The read scope matches the task, a short lifetime limits a stolen token, and reading it from a secret store keeps it out of files and logs. Implicit and password grants are meant for other flows, admin or wildcard scope is far too wide, and a logged or loose token is exposed to anyone who reads the file or the log.",
+    "partExplanations": {
+      "grant": "No user is present, so the job signs in as itself with client credentials.",
+      "scope": "The job only reads orders, so the read scope is the right one.",
+      "lifetime": "A short lifetime limits how long a stolen token stays usable.",
+      "storage": "A secret store keeps the token out of files and logs."
+    },
+    "acronyms": [
+      "API"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-config-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the identity and delegation settings for a database service that uses Kerberos in a Windows domain.",
+    "payload": {
+      "fields": [
+        {
+          "id": "identity",
+          "label": "Service identity",
+          "options": [
+            {
+              "id": "svc",
+              "text": "A dedicated service account"
+            },
+            {
+              "id": "user",
+              "text": "The administrator's user account"
+            },
+            {
+              "id": "system",
+              "text": "The machine's local system account"
+            }
+          ]
+        },
+        {
+          "id": "spn",
+          "label": "Service principal name",
+          "options": [
+            {
+              "id": "registered",
+              "text": "Registered for the service and its host on the service account"
+            },
+            {
+              "id": "none",
+              "text": "Not registered, because the client finds the host by DNS"
+            },
+            {
+              "id": "dup",
+              "text": "Registered on two accounts at once"
+            }
+          ]
+        },
+        {
+          "id": "delegation",
+          "label": "Delegation",
+          "options": [
+            {
+              "id": "constrained",
+              "text": "Constrained to the one back-end service it calls"
+            },
+            {
+              "id": "unconstrained",
+              "text": "Unconstrained for every service in the domain"
+            },
+            {
+              "id": "none",
+              "text": "None, with the back-end call made under a service credential"
+            }
+          ]
+        },
+        {
+          "id": "rotation",
+          "label": "Credential rotation",
+          "options": [
+            {
+              "id": "scheduled",
+              "text": "Scheduled and recorded"
+            },
+            {
+              "id": "never",
+              "text": "Never, to avoid breaking the ticket cache"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "identity": "svc",
+        "spn": "registered",
+        "delegation": "constrained",
+        "rotation": "scheduled"
+      }
+    },
+    "explanation": "A dedicated service account with a registered principal name lets clients request the right ticket, and delegation limited to the one back-end service keeps a compromise narrow. A person's account or the machine account blurs attribution, an unregistered name leaves clients unable to request a ticket, unconstrained delegation can impersonate users anywhere, and a credential that never rotates stays usable after a leak.",
+    "partExplanations": {
+      "identity": "A dedicated account keeps the service's activity separate and auditable.",
+      "spn": "Clients request a ticket for the registered name; without it the request fails.",
+      "delegation": "Constrained delegation limits which back-end service may be reached.",
+      "rotation": "Regular rotation limits how long a leaked key stays useful."
+    },
+    "acronyms": [
+      "SPN",
+      "DNS"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-3-match-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Match each access concept to the job it does.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Role-based access control"
+        },
+        {
+          "id": "p2",
+          "text": "Single sign-on"
+        },
+        {
+          "id": "p3",
+          "text": "Multifactor authentication"
+        },
+        {
+          "id": "p4",
+          "text": "Federated identity"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Grants rights through the job a user holds"
+        },
+        {
+          "id": "c2",
+          "text": "Lets one sign-in open several applications"
+        },
+        {
+          "id": "c3",
+          "text": "Requires two independent kinds of proof to sign in"
+        },
+        {
+          "id": "c4",
+          "text": "Accepts another organization's identity assertions"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4"
+      }
+    },
+    "explanation": "Role-based access control maps rights to a job role, single sign-on reuses one session across applications, multifactor authentication asks for two different kinds of proof, and federated identity trusts assertions from a partner directory.",
+    "partExplanations": {
+      "p1": "Rights come from the role, not from the person.",
+      "p2": "One authenticated session serves many applications.",
+      "p3": "Two different factor types must both succeed.",
+      "p4": "The partner's identity provider vouches for the user."
+    },
+    "acronyms": [
+      "RBAC",
+      "SSO",
+      "MFA",
+      "IAM"
+    ],
+    "status": "approved"
+  }
+]

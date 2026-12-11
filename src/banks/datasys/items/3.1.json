@@ -1,0 +1,1807 @@
+[
+  {
+    "id": "ds2-3-1-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 1,
+    "stem": "A database administrator records CPU, memory and disk readings over a normal week, before any incident. What is this record called?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A baseline"
+        },
+        {
+          "id": "b",
+          "text": "An alert threshold"
+        },
+        {
+          "id": "c",
+          "text": "A capacity buffer"
+        },
+        {
+          "id": "d",
+          "text": "An archival copy"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A baseline is the normal reading for the server, and later measurements are compared with it to spot drift. An alert threshold is a limit that triggers a notification, a capacity buffer is spare room kept for growth, and an archival copy is stored data, not a measurement.",
+    "acronyms": [
+      "CPU"
+    ],
+    "searchTerm": "baseline configuration monitoring",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A storage alert fires every night at 02:00 when the load job writes 400 gigabytes, but the volume never falls below 40% free. What is the best change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a larger volume"
+        },
+        {
+          "id": "b",
+          "text": "Alert on free space below a set floor, not on the write burst"
+        },
+        {
+          "id": "c",
+          "text": "Stop the nightly load job"
+        },
+        {
+          "id": "d",
+          "text": "Disable storage alerts on this server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The volume has plenty of headroom, so the alert should track the level that matters: free space near its floor. A larger volume changes nothing about the false alarm, stopping the load breaks the business process, and turning alerts off would hide a real shortage later.",
+    "acronyms": [],
+    "searchTerm": "storage alert threshold tuning",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A backup job reports success, but the file it wrote is 0 bytes. Which control catches this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A job-completion alert"
+        },
+        {
+          "id": "b",
+          "text": "A CPU alert on the backup host"
+        },
+        {
+          "id": "c",
+          "text": "A hash and size check of the backup"
+        },
+        {
+          "id": "d",
+          "text": "An alert on the number of open sessions"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The job reported success, so only a check of the artefact itself proves that the file is usable. A completion alert fires on the same wrong status, CPU load says nothing about file content, and session counts are unrelated to the backup.",
+    "acronyms": [
+      "CPU"
+    ],
+    "searchTerm": "backup validation hash size",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which reading best shows whether the database is busier than at the same time last week?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The disk space used by the data files"
+        },
+        {
+          "id": "b",
+          "text": "Server uptime"
+        },
+        {
+          "id": "c",
+          "text": "The number of tables"
+        },
+        {
+          "id": "d",
+          "text": "Last week's load at the same hour"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Load for the same hour last week is a like-for-like comparison, so a rise means the server is busier. Disk space shows stored data, uptime shows only how long the server has run, and table counts change slowly and say nothing about traffic.",
+    "acronyms": [],
+    "searchTerm": "throughput baseline comparison",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 1,
+    "stem": "What does database throughput measure?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Work completed per unit of time"
+        },
+        {
+          "id": "b",
+          "text": "The size of the largest table"
+        },
+        {
+          "id": "c",
+          "text": "The number of licensed users"
+        },
+        {
+          "id": "d",
+          "text": "The age of the oldest full backup on disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Throughput counts completed work, such as transactions or rows, in a period. Table size, licence counts and backup age are useful facts but none of them measure the rate of work.",
+    "acronyms": [],
+    "searchTerm": "throughput definition database",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "An alert reports that the database has run at 98% CPU for 20 minutes. Which reading should the administrator check first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The backup catalogue"
+        },
+        {
+          "id": "b",
+          "text": "The top wait events and the longest running statements"
+        },
+        {
+          "id": "c",
+          "text": "The licence expiry date"
+        },
+        {
+          "id": "d",
+          "text": "The number of user accounts"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Wait events and long statements show what is consuming the processor, which is the next step after the alert. The catalogue, the licence date and account counts are unrelated to a live load spike.",
+    "acronyms": [
+      "CPU"
+    ],
+    "searchTerm": "cpu wait events diagnose",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 1,
+    "stem": "Why does a database plan a periodic review of its log files?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To prove that the licence is valid"
+        },
+        {
+          "id": "b",
+          "text": "To shrink the log files each day"
+        },
+        {
+          "id": "c",
+          "text": "To find repeated warnings early"
+        },
+        {
+          "id": "d",
+          "text": "To count how many users are employed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A review turns scattered warnings into a pattern that can be fixed early. Logs are not licence evidence, a review does not shrink them, and user headcount is not recorded there.",
+    "acronyms": [],
+    "searchTerm": "log review maintenance",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A dashboard shows the page-fault rate rising while the buffer cache hit ratio falls. Which resource is short?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Disk space"
+        },
+        {
+          "id": "b",
+          "text": "Network bandwidth"
+        },
+        {
+          "id": "c",
+          "text": "CPU time"
+        },
+        {
+          "id": "d",
+          "text": "Memory"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The cache is evicting pages it should keep, so the server needs more memory for its working set. Free disk space, network capacity and processor time each have their own symptoms and do not lower a cache hit ratio.",
+    "acronyms": [
+      "CPU"
+    ],
+    "searchTerm": "cache hit ratio memory pressure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 1,
+    "stem": "What does the disk IOPS figure report?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Operations per second on the disk"
+        },
+        {
+          "id": "b",
+          "text": "The total size of the volume"
+        },
+        {
+          "id": "c",
+          "text": "The number of files on the volume"
+        },
+        {
+          "id": "d",
+          "text": "The queue time for each statement"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "IOPS counts input and output operations per second, which shows whether the storage can keep up. Volume size and file counts are static facts, and statement queue time is a separate latency measure.",
+    "acronyms": [
+      "IOPS"
+    ],
+    "searchTerm": "disk iops meaning",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A table grows 2% each week and will fill its volume in nine weeks. Which action fits a monitoring process?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait until the volume is full"
+        },
+        {
+          "id": "b",
+          "text": "Raise a capacity alert and plan growth"
+        },
+        {
+          "id": "c",
+          "text": "Delete the table"
+        },
+        {
+          "id": "d",
+          "text": "Increase the statement timeout for reports"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A growth trend that reaches the limit within the planning horizon calls for an alert and a capacity plan. Waiting causes an outage, deleting the table destroys business data, and a longer timeout changes nothing about storage.",
+    "acronyms": [],
+    "searchTerm": "storage growth forecasting",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "What does data metering record for a hosted database?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The number of indexes on each table"
+        },
+        {
+          "id": "b",
+          "text": "The age of each user account"
+        },
+        {
+          "id": "c",
+          "text": "How much data enters and leaves"
+        },
+        {
+          "id": "d",
+          "text": "The number of approved changes"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Metering measures the data that crosses the service boundary, because many hosted plans charge for it. Index counts, account ages and change counts are inventory facts rather than usage that a provider bills.",
+    "acronyms": [],
+    "searchTerm": "data metering egress",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "Two sessions hold locks that each is waiting for. What does a database engine normally do to break this deadlock?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Restart the server"
+        },
+        {
+          "id": "b",
+          "text": "Give both sessions the locks they want"
+        },
+        {
+          "id": "c",
+          "text": "Ignore it until the sessions end"
+        },
+        {
+          "id": "d",
+          "text": "End one transaction with an error"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The engine chooses one session as the victim, rolls its transaction back and returns an error so the other can finish. Restarting the server is far too heavy, locks cannot be granted twice, and waiting would hang both sessions forever.",
+    "acronyms": [],
+    "searchTerm": "deadlock victim rollback",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "An application reports a too-many-connections error at peak hours. Which cause is most likely?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The pool is smaller than peak demand, or sessions are not released"
+        },
+        {
+          "id": "b",
+          "text": "The backup ran during the day"
+        },
+        {
+          "id": "c",
+          "text": "The tables have too many indexes"
+        },
+        {
+          "id": "d",
+          "text": "The server has too much memory"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The error means every allowed session is in use, which points to a small pool or sessions that are held open. A daytime backup slows work but does not consume connection slots, index count does not set the limit, and spare memory does not cause the refusal.",
+    "acronyms": [],
+    "searchTerm": "connection pool exhausted peak",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "Failed sign-in attempts rise from about five an hour to 4,000 an hour. What does this pattern suggest?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A slow query needs tuning"
+        },
+        {
+          "id": "b",
+          "text": "A password-guessing attack"
+        },
+        {
+          "id": "c",
+          "text": "A disk space shortage"
+        },
+        {
+          "id": "d",
+          "text": "A missing index on the login table"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A rapid rise in refused sign-ins is the signature of repeated guessed credentials. Slow queries, storage pressure and a missing index would slow the login process, not produce thousands of failures.",
+    "acronyms": [],
+    "searchTerm": "failed logins brute force",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "Every alert goes to one mailbox, and staff ignore most of them. Which change makes the alerts useful again?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Send each alert twice"
+        },
+        {
+          "id": "b",
+          "text": "Raise every threshold by 20%"
+        },
+        {
+          "id": "c",
+          "text": "Route by severity and drop the noise"
+        },
+        {
+          "id": "d",
+          "text": "Add a separate alert for every single metric"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Alert value comes from routing each event to the right person and dropping noise. Duplicating messages adds noise, a blanket rise in thresholds hides real problems, and more alerts make the mailbox worse.",
+    "acronyms": [],
+    "searchTerm": "alert fatigue routing severity",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "A fixed 90% CPU alert has never fired, yet users report slow responses on a server that sits at 85%. What is the better monitoring change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower the alert to 50%"
+        },
+        {
+          "id": "b",
+          "text": "Remove the CPU alert"
+        },
+        {
+          "id": "c",
+          "text": "Alert on the uptime of the server instead"
+        },
+        {
+          "id": "d",
+          "text": "Baseline thresholds plus a latency alert"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The server is slow before the fixed limit is reached, so the thresholds must come from its own normal range and include what users feel. An arbitrary lower value would flood the mailbox, removing the alert loses the signal, and uptime does not measure load.",
+    "acronyms": [
+      "CPU"
+    ],
+    "searchTerm": "threshold baseline latency alert",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which task is reporting rather than live monitoring?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A weekly capacity summary for managers"
+        },
+        {
+          "id": "b",
+          "text": "Raising an alert when a job fails"
+        },
+        {
+          "id": "c",
+          "text": "Watching session counts during a release"
+        },
+        {
+          "id": "d",
+          "text": "Paging the on-call engineer at once"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A summary produced on a schedule for an audience is a report. Alerts, live watching during a release and immediate paging are all part of monitoring, because they act on the current state.",
+    "acronyms": [],
+    "searchTerm": "monitoring versus reporting",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A nightly job must finish by 05:00 so that reports are ready. Which alert catches a late finish?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An alert on the size of the job log"
+        },
+        {
+          "id": "b",
+          "text": "An alert on job duration or a late finish"
+        },
+        {
+          "id": "c",
+          "text": "An alert on free disk space"
+        },
+        {
+          "id": "d",
+          "text": "An alert on the number of database users"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The promise is a finish time, so the alert must watch duration or the completion clock. Log size grows with output rather than with lateness, disk space is a different risk, and user counts do not change with a job run.",
+    "acronyms": [],
+    "searchTerm": "job completion time alert",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A volume reaches its hard size limit. What normally happens to the database?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It compresses older rows automatically"
+        },
+        {
+          "id": "b",
+          "text": "It moves data to another volume on its own"
+        },
+        {
+          "id": "c",
+          "text": "New writes fail and may go read-only"
+        },
+        {
+          "id": "d",
+          "text": "It slows down but keeps accepting writes"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "With no space left, new writes cannot be placed, so transactions fail and many engines switch to read-only. Automatic compression or data movement is not a default behaviour, and the service does not keep accepting writes it cannot store.",
+    "acronyms": [],
+    "searchTerm": "volume full read only",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "Which pair of readings shows operating system pressure rather than database work?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Transactions per second and lock waits"
+        },
+        {
+          "id": "b",
+          "text": "Cache hit ratio and parse count"
+        },
+        {
+          "id": "c",
+          "text": "Slow statements and deadlocks"
+        },
+        {
+          "id": "d",
+          "text": "Run queue length and disk queue depth"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The run queue and the disk queue belong to the host kernel, so they show pressure below the database. Transactions, cache, statements and deadlocks are all measured inside the database engine.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "operating system metrics queues",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "Why do many monitoring agents collect metrics on a fixed interval instead of continuously?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To limit the load that collection adds"
+        },
+        {
+          "id": "b",
+          "text": "Because timestamps are optional in metrics"
+        },
+        {
+          "id": "c",
+          "text": "Because counters cannot be read twice"
+        },
+        {
+          "id": "d",
+          "text": "To stop users from seeing the dashboard"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Every sample costs work, so a sensible interval balances detail against overhead. Timestamps are essential, counters can be read repeatedly, and dashboards are built for users rather than hidden from them.",
+    "acronyms": [],
+    "searchTerm": "metric collection interval overhead",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "An alert fires once and then stays silent while the problem continues for two hours. What is the likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The metric is collected too often"
+        },
+        {
+          "id": "b",
+          "text": "The alert has no repeat setting"
+        },
+        {
+          "id": "c",
+          "text": "The threshold is far too low"
+        },
+        {
+          "id": "d",
+          "text": "The mailbox blocks attachments"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The alert triggers on the change of state and never reminds anyone while the state lasts. Collection frequency affects detail rather than repeats, a low threshold would fire more often, and blocked attachments do not stop text alerts.",
+    "acronyms": [],
+    "searchTerm": "alert repeat reminder",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which readings together point to a lock-wait problem?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Rows inserted per minute and table count"
+        },
+        {
+          "id": "b",
+          "text": "Free disk space and backup duration"
+        },
+        {
+          "id": "c",
+          "text": "Average lock wait time and the number of blocked sessions"
+        },
+        {
+          "id": "d",
+          "text": "Uptime and licence usage"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Blocked sessions and long lock waits are the direct evidence that one transaction is holding another back. Row rates, storage, backup time, uptime and licence figures do not describe contention.",
+    "acronyms": [],
+    "searchTerm": "blocked sessions lock wait",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 1,
+    "stem": "Database log files keep filling the volume. Which control prevents this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A larger statement cache"
+        },
+        {
+          "id": "b",
+          "text": "More frequent full backups"
+        },
+        {
+          "id": "c",
+          "text": "A second index on the log table"
+        },
+        {
+          "id": "d",
+          "text": "Rotation with a retention limit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Rotation starts a new file at a set size or time and retention deletes the oldest, which caps the total space used. A statement cache, extra backups and another index each add load or space without limiting the logs.",
+    "acronyms": [],
+    "searchTerm": "log rotation retention limit",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A monitoring agent adds about 15% CPU load to a busy database host. What is the most appropriate response?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Collect less often, or from a replica"
+        },
+        {
+          "id": "b",
+          "text": "Remove all monitoring from the host entirely"
+        },
+        {
+          "id": "c",
+          "text": "Give the agent a second instance"
+        },
+        {
+          "id": "d",
+          "text": "Collect every metric every second"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The agent competes with the workload, so collect less often or move collection to a replica. Removing monitoring loses all visibility, a second instance doubles the cost, and collecting faster makes the problem worse.",
+    "acronyms": [
+      "CPU"
+    ],
+    "searchTerm": "monitoring agent overhead replica",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-026",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which report best supports a decision on next year's storage purchase?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A list of open sessions from this morning"
+        },
+        {
+          "id": "b",
+          "text": "Month-end size and the yearly trend"
+        },
+        {
+          "id": "c",
+          "text": "The slowest statement of the week"
+        },
+        {
+          "id": "d",
+          "text": "The count of failed sign-ins"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A purchase decision needs the size curve and its direction over time. One morning of sessions, a single slow statement and sign-in counts describe other problems and say nothing about capacity.",
+    "acronyms": [],
+    "searchTerm": "capacity report growth trend",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-027",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "A database shows 240 open sessions but low CPU and almost no disk activity. Which action is most likely correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add more processor cores"
+        },
+        {
+          "id": "b",
+          "text": "Replace the disks with much faster ones"
+        },
+        {
+          "id": "c",
+          "text": "Close the idle sessions the pool holds"
+        },
+        {
+          "id": "d",
+          "text": "Raise the lock timeout"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Many open sessions with little work means they sit idle while holding slots, so the pool or the application must release them. More cores or faster disks add capacity that is not being used, and a timeout does not close idle sessions.",
+    "acronyms": [
+      "CPU"
+    ],
+    "searchTerm": "idle sessions connection pool",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-028",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A database administrator must set alerts for a nightly load job. Which TWO alerts are most useful?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The job failed or did not start"
+        },
+        {
+          "id": "b",
+          "text": "The job ran past its finish window"
+        },
+        {
+          "id": "c",
+          "text": "A new user account was created last month"
+        },
+        {
+          "id": "d",
+          "text": "The server model changed"
+        },
+        {
+          "id": "e",
+          "text": "The licence text was updated"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Failure and lateness are the two outcomes that break the next morning's reports. Account creation, hardware model and licence text do not change when the job runs.",
+    "acronyms": [],
+    "searchTerm": "job alert failure duration",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-029",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO readings show storage growth that needs action now?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Free space is below the set floor"
+        },
+        {
+          "id": "b",
+          "text": "Size rises 1% a month with three years of headroom"
+        },
+        {
+          "id": "c",
+          "text": "The growth rate has doubled in each of the last three months"
+        },
+        {
+          "id": "d",
+          "text": "An archive table was deleted last year"
+        },
+        {
+          "id": "e",
+          "text": "Backups are stored on another volume"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A breach of the floor is urgent, and a growth rate that keeps doubling soon exhausts the volume. Slow growth with years of headroom is healthy, and the other two facts reduce pressure rather than add it.",
+    "acronyms": [],
+    "searchTerm": "storage growth rate alert",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-030",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO changes suggest that the server needs more memory?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The buffer cache hit ratio falls steadily"
+        },
+        {
+          "id": "b",
+          "text": "The number of tables has grown"
+        },
+        {
+          "id": "c",
+          "text": "The backup volume has grown"
+        },
+        {
+          "id": "d",
+          "text": "Page faults rise as the working set grows"
+        },
+        {
+          "id": "e",
+          "text": "The licence count has risen"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "A falling hit ratio and rising page faults both say that the data the server needs does not fit in memory. Table counts, backup size and licences describe inventory rather than residency.",
+    "acronyms": [],
+    "searchTerm": "memory pressure cache faults",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-mcq-031",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO choices keep a connection alert useful?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Alert on failed sign-in attempts per minute"
+        },
+        {
+          "id": "b",
+          "text": "Alert on every new session"
+        },
+        {
+          "id": "c",
+          "text": "Set the session limit from the observed peak plus headroom"
+        },
+        {
+          "id": "d",
+          "text": "Alert on the total sessions since the server started"
+        },
+        {
+          "id": "e",
+          "text": "Silence connection alerts at night"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Failures per minute reveal an attack or a broken client, and a limit based on the real peak warns before users are refused. Alerting on each new session is noise, a lifetime total only grows, and silencing at night hides real outages.",
+    "acronyms": [],
+    "searchTerm": "connection alert threshold",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-data-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Use the connection table from one day to answer each question about load and sign-in failures.",
+    "payload": {
+      "caption": "Connections and failed sign-ins by hour",
+      "columns": [
+        "Hour",
+        "Open sessions",
+        "Failed sign-ins"
+      ],
+      "rows": [
+        [
+          "09:00",
+          "120",
+          "4"
+        ],
+        [
+          "12:00",
+          "180",
+          "6"
+        ],
+        [
+          "15:00",
+          "210",
+          "9"
+        ],
+        [
+          "18:00",
+          "260",
+          "180"
+        ]
+      ],
+      "chart": {
+        "kind": "bar",
+        "labelColumn": 0,
+        "valueColumn": 1
+      },
+      "fields": [
+        {
+          "id": "peak",
+          "label": "Peak number of open sessions",
+          "options": [
+            {
+              "id": "210",
+              "text": "210"
+            },
+            {
+              "id": "260",
+              "text": "260"
+            },
+            {
+              "id": "770",
+              "text": "770"
+            }
+          ]
+        },
+        {
+          "id": "failed",
+          "label": "Failed sign-ins in the 18:00 hour",
+          "options": [
+            {
+              "id": "9",
+              "text": "9"
+            },
+            {
+              "id": "180",
+              "text": "180"
+            },
+            {
+              "id": "199",
+              "text": "199"
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Hour that needs a security review",
+          "options": [
+            {
+              "id": "h09",
+              "text": "09:00"
+            },
+            {
+              "id": "h15",
+              "text": "15:00"
+            },
+            {
+              "id": "h18",
+              "text": "18:00"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "peak": "260",
+        "failed": "180",
+        "review": "h18"
+      }
+    },
+    "explanation": "The largest session count in the table is 260 at 18:00, and that same hour holds 180 failed sign-ins against 19 in all earlier hours, so it is the hour to review. The sum of all sessions is 770, which is not a peak, and 199 would be the four hours added together.",
+    "partExplanations": {
+      "peak": "260 is the highest value in the Open sessions column.",
+      "failed": "The row for 18:00 shows 180 failed sign-ins.",
+      "review": "A jump from single figures to 180 failures in one hour points to guessing, so 18:00 needs review."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-data-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "The volume for the orders database holds 1,000 gigabytes and grows by a steady amount each week. Use the table to answer each question.",
+    "payload": {
+      "caption": "Volume size at the end of each week (gigabytes)",
+      "columns": [
+        "Week",
+        "Size"
+      ],
+      "rows": [
+        [
+          "Week 1",
+          "800"
+        ],
+        [
+          "Week 2",
+          "840"
+        ],
+        [
+          "Week 3",
+          "880"
+        ],
+        [
+          "Week 4",
+          "920"
+        ]
+      ],
+      "chart": {
+        "kind": "bar",
+        "labelColumn": 0,
+        "valueColumn": 1
+      },
+      "fields": [
+        {
+          "id": "rate",
+          "label": "Growth each week in gigabytes",
+          "options": [
+            {
+              "id": "20",
+              "text": "20"
+            },
+            {
+              "id": "40",
+              "text": "40"
+            },
+            {
+              "id": "80",
+              "text": "80"
+            }
+          ]
+        },
+        {
+          "id": "weeks",
+          "label": "Weeks until the volume is full at this rate",
+          "options": [
+            {
+              "id": "1",
+              "text": "1"
+            },
+            {
+              "id": "2",
+              "text": "2"
+            },
+            {
+              "id": "4",
+              "text": "4"
+            }
+          ]
+        },
+        {
+          "id": "total",
+          "label": "Total growth over the four weeks shown",
+          "options": [
+            {
+              "id": "40",
+              "text": "40"
+            },
+            {
+              "id": "120",
+              "text": "120"
+            },
+            {
+              "id": "920",
+              "text": "920"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "rate": "40",
+        "weeks": "2",
+        "total": "120"
+      }
+    },
+    "explanation": "Each week adds 40 gigabytes, so 80 gigabytes of headroom takes two more weeks. The four weeks add 120 gigabytes in total, and 920 is the current size rather than the growth.",
+    "partExplanations": {
+      "rate": "840 minus 800, and each later step, is 40 gigabytes.",
+      "weeks": "The volume has 80 gigabytes free, which is two weeks at 40 each.",
+      "total": "The size rose from 800 to 920, a growth of 120."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-hotspot-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 2,
+    "stem": "This dashboard was captured at 14:30. Select every panel that is in an alarm state.",
+    "payload": {
+      "width": 480,
+      "height": 200,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "CPU 97% (limit 90%)"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Disk free 12% (floor 15%)"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 80,
+          "w": 220,
+          "h": 40,
+          "text": "Sessions 140 (peak 260)"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 80,
+          "w": 220,
+          "h": 40,
+          "text": "Backup finished 04:12"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 150,
+          "w": 220,
+          "h": 40,
+          "text": "Deadlocks 0"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 150,
+          "w": 220,
+          "h": 40,
+          "text": "Cache hit ratio 99.2%"
+        }
+      ],
+      "spots": [
+        {
+          "id": "cpu",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "CPU panel"
+        },
+        {
+          "id": "disk",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Disk panel"
+        },
+        {
+          "id": "sessions",
+          "x": 10,
+          "y": 80,
+          "w": 220,
+          "h": 40,
+          "name": "Sessions panel"
+        },
+        {
+          "id": "backup",
+          "x": 250,
+          "y": 80,
+          "w": 220,
+          "h": 40,
+          "name": "Backup panel"
+        },
+        {
+          "id": "deadlocks",
+          "x": 10,
+          "y": 150,
+          "w": 220,
+          "h": 40,
+          "name": "Deadlock panel"
+        },
+        {
+          "id": "cache",
+          "x": 250,
+          "y": 150,
+          "w": 220,
+          "h": 40,
+          "name": "Cache panel"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "cpu",
+        "disk"
+      ]
+    },
+    "explanation": "CPU is above its 90% limit and free disk space is below the 15% floor, so both panels are in alarm. Sessions are well under the peak, the backup finished inside its window, and no deadlocks have been seen, while a 99.2% hit ratio is healthy.",
+    "partExplanations": {
+      "cpu": "97% is above the 90% limit, so this panel alarms.",
+      "disk": "12% free is below the 15% floor, so this panel alarms."
+    },
+    "acronyms": [
+      "CPU"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-hotspot-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 2,
+    "stem": "These lines come from the nightly job log. Select the two lines that show a job failure and its cause.",
+    "payload": {
+      "width": 520,
+      "height": 200,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 500,
+          "h": 26,
+          "text": "02:00:01 load_orders started"
+        },
+        {
+          "id": "n2",
+          "x": 10,
+          "y": 46,
+          "w": 500,
+          "h": 26,
+          "text": "02:04:12 load_orders finished, 18402 rows"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 82,
+          "w": 500,
+          "h": 26,
+          "text": "02:05:00 load_prices started"
+        },
+        {
+          "id": "n4",
+          "x": 10,
+          "y": 118,
+          "w": 500,
+          "h": 26,
+          "text": "02:05:02 source file missing: prices_incoming"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 154,
+          "w": 500,
+          "h": 26,
+          "text": "02:05:03 load_prices failed, 0 rows written"
+        }
+      ],
+      "spots": [
+        {
+          "id": "started",
+          "x": 10,
+          "y": 10,
+          "w": 500,
+          "h": 26,
+          "name": "Order load start"
+        },
+        {
+          "id": "orders",
+          "x": 10,
+          "y": 46,
+          "w": 500,
+          "h": 26,
+          "name": "Order load finish"
+        },
+        {
+          "id": "prices",
+          "x": 10,
+          "y": 82,
+          "w": 500,
+          "h": 26,
+          "name": "Price load start"
+        },
+        {
+          "id": "cause",
+          "x": 10,
+          "y": 118,
+          "w": 500,
+          "h": 26,
+          "name": "Missing file line"
+        },
+        {
+          "id": "failed",
+          "x": 10,
+          "y": 154,
+          "w": 500,
+          "h": 26,
+          "name": "Failed line"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "cause",
+        "failed"
+      ]
+    },
+    "explanation": "The failed line reports the outcome and the line above it names the missing source file as the reason. The order load finished with its row count, and a start line alone says nothing about a failure.",
+    "partExplanations": {
+      "cause": "The line names the missing source file, which is why the job could not read input.",
+      "failed": "The line states that the job failed and wrote no rows."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-1-order-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Put the steps of an alert response in the order an administrator should take them.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Check whether a deployment or scheduled job ran just before the alert"
+        },
+        {
+          "id": "s2",
+          "text": "Open an incident and tell the owner if the service level is at risk"
+        },
+        {
+          "id": "s3",
+          "text": "Confirm the alert and note which database it names"
+        },
+        {
+          "id": "s4",
+          "text": "Read CPU, memory, disk queue and connection counts for the interval"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s3",
+        "s1",
+        "s4",
+        "s2"
+      ]
+    },
+    "explanation": "Confirm the alert first, then look for a recent change as the likely cause, then read the resource figures for the interval, and only then raise an incident if the service level is at risk.",
+    "partExplanations": {
+      "0": "The alert must be confirmed and tied to one database before any diagnosis.",
+      "1": "A recent deployment or job is the most common cause, so rule it in or out early.",
+      "2": "The resource figures show whether the change caused pressure or the alert is a false one.",
+      "3": "An incident is raised only once the risk to the service level is known."
+    },
+    "acronyms": [
+      "CPU"
+    ],
+    "searchTerm": "database alert response steps",
+    "status": "approved"
+  }
+]

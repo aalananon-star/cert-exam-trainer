@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "ds2-1-3-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "A reporting page builds a query in the visitor's browser and sends it to the database. Where does that script run?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Inside the database engine, as a stored procedure"
+        },
+        {
+          "id": "b",
+          "text": "In the browser, which sends a request to the server"
+        },
+        {
+          "id": "c",
+          "text": "In a scheduled job on the database host"
+        },
+        {
+          "id": "d",
+          "text": "In the database client library on the server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A script that runs in the browser is client side: it runs on the visitor's machine and its work reaches the database only as a request. A stored procedure or a scheduled job runs on the database host, and the client library on the server runs server side even when it formats a query.",
+    "acronyms": [],
+    "searchTerm": "client side script browser",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A team wants one rule to apply to every application that writes to the orders table. Where should the code live?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "In a server-side stored procedure that each application calls"
+        },
+        {
+          "id": "b",
+          "text": "In each application's form, checked in the browser before it sends the request"
+        },
+        {
+          "id": "c",
+          "text": "In the report template that reads orders"
+        },
+        {
+          "id": "d",
+          "text": "In a browser script that loads with the page"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A stored procedure runs on the database server, so every caller gets the same rule and no application can skip it. Form checks run in each client and can be bypassed, the report template only reads, and a browser script is easy to replace.",
+    "acronyms": [],
+    "searchTerm": "stored procedure shared business rule",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "A job must run at 02:00 every night when nobody is signed in. Which script type fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A client-side script in a web page"
+        },
+        {
+          "id": "b",
+          "text": "A macro in a spreadsheet that a staff member opens and runs by hand"
+        },
+        {
+          "id": "c",
+          "text": "A server-side script started by the database job scheduler"
+        },
+        {
+          "id": "d",
+          "text": "A browser bookmark that runs script"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The database job scheduler starts a server-side script on its own timetable, so no person must be signed in. A page script and a bookmark need a browser session, and a spreadsheet macro needs someone to open and run it.",
+    "acronyms": [],
+    "searchTerm": "scheduled database job script",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A Unix host has only its base tools. A legacy script must rewrite millions of log lines with regular expressions. Which language is the traditional fit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`SQL` run through a client"
+        },
+        {
+          "id": "b",
+          "text": "PowerShell"
+        },
+        {
+          "id": "c",
+          "text": "Python with a package that is not installed"
+        },
+        {
+          "id": "d",
+          "text": "Perl"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Perl is part of a base Unix installation on many systems, and its regular expressions were built for heavy text rewriting. `SQL` works on rows in a database rather than a log file, PowerShell is most common on Windows hosts, and the Python option needs a package that the host does not have.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "perl regular expression log rewrite",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "In PowerShell, what flows through a pipeline from one command to the next?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Objects with named properties"
+        },
+        {
+          "id": "b",
+          "text": "Plain text lines only"
+        },
+        {
+          "id": "c",
+          "text": "Rows from a database table"
+        },
+        {
+          "id": "d",
+          "text": "Files on disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "PowerShell passes .NET objects, so the next command can read a property such as `Name` or `Status` by name. A classic Unix shell passes text, which is why this option differs from the usual shell model, and neither table rows nor files travel through the pipeline unless a command puts them into objects.",
+    "acronyms": [],
+    "searchTerm": "powershell pipeline objects",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A script file starts with `#!/usr/bin/env python3`. What does that line do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It downloads and installs the interpreter from the vendor before the script runs"
+        },
+        {
+          "id": "b",
+          "text": "It sets the folder the script runs in"
+        },
+        {
+          "id": "c",
+          "text": "It names the interpreter to use when the file runs as a program"
+        },
+        {
+          "id": "d",
+          "text": "It sends the script to a database job"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The first line, often called a shebang, tells the operating system which interpreter runs the file when it is executed directly. It does not install anything, does not set a working folder, and never hands the file to a database job.",
+    "acronyms": [],
+    "searchTerm": "shebang line interpreter",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "Why does a developer use an integrated development environment for a long database script?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The environment runs the script on the database server"
+        },
+        {
+          "id": "b",
+          "text": "It offers breakpoints, step-through and variable views"
+        },
+        {
+          "id": "c",
+          "text": "It removes the need for version control"
+        },
+        {
+          "id": "d",
+          "text": "It encrypts the script on disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An integrated development environment adds debugging aids such as breakpoints and variable views that a plain terminal does not show. It still runs the script where it is started, it does not replace version control, and it does not encrypt files.",
+    "acronyms": [
+      "IDE"
+    ],
+    "searchTerm": "ide debugging breakpoints",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A script works in the developer's terminal but fails under the nightly job. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The database engine restarted during the nightly maintenance window and lost its settings"
+        },
+        {
+          "id": "b",
+          "text": "The script file was renamed"
+        },
+        {
+          "id": "c",
+          "text": "The job runs in a different locale"
+        },
+        {
+          "id": "d",
+          "text": "The job runs with a different environment, such as a shorter search path"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A scheduled job often starts with a bare environment: it may lack the folders, variables or library paths that an interactive shell sets, so a command found by hand is not found. A restart, a rename or a different locale could matter in rare cases, but each is a narrower cause than the whole environment.",
+    "acronyms": [],
+    "searchTerm": "scheduled job environment path",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "A connection script contains a password written as plain text. What is the best change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the secret from an environment variable or a secret store"
+        },
+        {
+          "id": "b",
+          "text": "Move the line to the end of the file"
+        },
+        {
+          "id": "c",
+          "text": "Encode the password in base64 inside the file so it is not readable at a glance"
+        },
+        {
+          "id": "d",
+          "text": "Write the password with single quotes"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A secret taken from the environment or a secret store never sits in the file, so copies and version history stay clean. Moving or requoting the line leaves the text in place, and base64 is an encoding that anyone can reverse.",
+    "acronyms": [],
+    "searchTerm": "script credentials environment variable",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A job chain runs `load.sh` and then `report.sh`. `load.sh` ends with `exit 1`. What should the chain do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run `report.sh` and ignore the status"
+        },
+        {
+          "id": "b",
+          "text": "Retry `report.sh` twice"
+        },
+        {
+          "id": "c",
+          "text": "Stop before `report.sh` and report a failure"
+        },
+        {
+          "id": "d",
+          "text": "Write the status to the log and continue"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A non-zero exit status means the step failed, so the chain should stop rather than build a report on an incomplete load. Ignoring or logging the status lets bad data through, and retrying the next step does not repair the failed one.",
+    "acronyms": [],
+    "searchTerm": "shell exit status job chain",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A shell loop calls the SQL client once for each of 400 databases. Which change reduces connection overhead most?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add quiet mode to every call so the client prints nothing to the terminal"
+        },
+        {
+          "id": "b",
+          "text": "Run the statements in one session instead of 400 sessions"
+        },
+        {
+          "id": "c",
+          "text": "Print each statement before it runs"
+        },
+        {
+          "id": "d",
+          "text": "Sort the database list first"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Each call pays for a new sign-in, a new session and a new connection teardown, so one session for all the statements removes most of that cost. Quiet mode only hides output, printing adds work, and sorting changes the order but not the number of sessions.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "connection overhead script loop",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A server-side procedure must write an export file to a folder on the database host. Which permission does that need?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The browser's permission to save files, which the user grants on first use"
+        },
+        {
+          "id": "b",
+          "text": "The report reader's file permission"
+        },
+        {
+          "id": "c",
+          "text": "The backup operator's permission"
+        },
+        {
+          "id": "d",
+          "text": "The database service account's permission on the folder"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Server-side code acts as the account that runs the database service, so that account must be able to write to the folder. The browser is not involved, and neither the report reader nor the backup operator acts as the writer for that call.",
+    "acronyms": [],
+    "searchTerm": "service account file permission export",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A web form checks a value in the browser before it sends an insert. Why is that check not a security control?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A client can skip the script and send the request directly"
+        },
+        {
+          "id": "b",
+          "text": "Browsers cannot check numbers or dates before the form is sent to the server"
+        },
+        {
+          "id": "c",
+          "text": "The check runs after the commit"
+        },
+        {
+          "id": "d",
+          "text": "The database ignores inserts from browsers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Client-side code runs on a machine the user controls, so the user can change it or send the request without it; only a server-side rule can refuse bad data. Browsers do check numbers, the check runs before sending rather than after a commit, and the database does not filter callers by type.",
+    "acronyms": [],
+    "searchTerm": "client side validation bypass",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A PowerShell file will not start, and the console says a policy blocks it. What is blocked?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Every command typed in the console until the machine's policy is changed"
+        },
+        {
+          "id": "b",
+          "text": "Only unsigned database connections"
+        },
+        {
+          "id": "c",
+          "text": "The script file, under the machine's execution policy"
+        },
+        {
+          "id": "d",
+          "text": "The user's network sign-in"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An execution policy governs script files, so a file can be refused while single commands still run. It does not restrict database connections by signature, and it has nothing to do with the console's other commands or with the user's sign-in.",
+    "acronyms": [],
+    "searchTerm": "powershell execution policy script",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 3,
+    "stem": "A shell loop reads database names from an unquoted list, and a name with a space splits into two words. Which fix is correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add tracing to the script"
+        },
+        {
+          "id": "b",
+          "text": "Quote the variable where it is used"
+        },
+        {
+          "id": "c",
+          "text": "Move the list into the script"
+        },
+        {
+          "id": "d",
+          "text": "Change the loop to a `while` loop"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Without quotes, the shell splits the value at spaces before it passes it on; quoting the variable keeps one name as one word. Tracing only shows the split, moving the list does not change how it is read, and a `while` loop splits in the same way unless the value is quoted.",
+    "acronyms": [],
+    "searchTerm": "shell quoting word splitting",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "A script writes each run to `load.log` with `>>`. What happens on the tenth run?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The file is replaced with the new text"
+        },
+        {
+          "id": "b",
+          "text": "The run fails because the file exists"
+        },
+        {
+          "id": "c",
+          "text": "The file is rotated automatically"
+        },
+        {
+          "id": "d",
+          "text": "The new text is added after the earlier runs"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The double arrow appends, so each run adds its lines after the earlier ones. A single arrow would replace the file, an existing file does not stop the write, and nothing rotates the file unless a separate job does it.",
+    "acronyms": [],
+    "searchTerm": "shell redirect append output",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "A Python script imports a package installed only in its own project folder. What keeps it separate from other projects?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A virtual environment"
+        },
+        {
+          "id": "b",
+          "text": "A global package folder"
+        },
+        {
+          "id": "c",
+          "text": "A database schema"
+        },
+        {
+          "id": "d",
+          "text": "A browser profile"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A virtual environment holds one project's interpreter and packages, so versions do not clash with other projects. A global folder would share the packages, a schema belongs to the database rather than to Python, and a browser profile has nothing to do with imports.",
+    "acronyms": [],
+    "searchTerm": "python virtual environment packages",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "One script must run unchanged on hosts that provide both `python` and `python3`. What is the risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The file cannot be read on those hosts"
+        },
+        {
+          "id": "b",
+          "text": "The database refuses the connection because it cannot read the interpreter name"
+        },
+        {
+          "id": "c",
+          "text": "The two names can start different interpreter versions"
+        },
+        {
+          "id": "d",
+          "text": "The script loses its execute permission"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The name is not the version: `python` can point to an older release on one host and to a current one on another, so syntax and libraries can differ. The file is still readable, the database does not decide from the interpreter name, and running a file does not remove its permission.",
+    "acronyms": [],
+    "searchTerm": "python version interpreter name",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A stored procedure and a client script apply the same rule. Which benefit does the stored procedure give?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs while the database is offline"
+        },
+        {
+          "id": "b",
+          "text": "Every application gets one copy of the rule"
+        },
+        {
+          "id": "c",
+          "text": "It removes the need for permissions"
+        },
+        {
+          "id": "d",
+          "text": "It makes the browser work faster"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The rule lives in one server-side object, so a change reaches every caller at once. A procedure needs a running database, still runs with permissions and still needs grants, and its work does not make browser code faster.",
+    "acronyms": [],
+    "searchTerm": "server side rule one copy",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "A script must read one value from a query result and choose the next step from it. Which approach is simplest?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Export the whole result and read it by hand"
+        },
+        {
+          "id": "b",
+          "text": "Print the result and watch the screen"
+        },
+        {
+          "id": "c",
+          "text": "Send the result in an email"
+        },
+        {
+          "id": "d",
+          "text": "Fetch the value into a variable and test it"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Reading the value into a variable lets the script test it and branch without a person in the loop. A manual export, a screen check or an email each needs someone to act, which defeats the point of the script.",
+    "acronyms": [],
+    "searchTerm": "script branch query result",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A developer tests a script in an integrated development environment, but the scheduled job starts a different interpreter. What is the best guard?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Print the interpreter version and path at the start of each run"
+        },
+        {
+          "id": "b",
+          "text": "Add more comments to the script"
+        },
+        {
+          "id": "c",
+          "text": "Run the script only from the development environment where it was written"
+        },
+        {
+          "id": "d",
+          "text": "Rename the script file"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Printing the version and path shows at once which interpreter ran, so a difference is visible in the job log. Comments do not report runtime facts, running only from the development environment hides the problem the job will meet, and a rename changes nothing.",
+    "acronyms": [
+      "IDE"
+    ],
+    "searchTerm": "interpreter version job log",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO tasks are good fits for a Unix shell script built around a database client?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Copying an export file to an archive folder"
+        },
+        {
+          "id": "b",
+          "text": "Enforcing a foreign key rule on every insert"
+        },
+        {
+          "id": "c",
+          "text": "Checking a client's exit status and stopping the job"
+        },
+        {
+          "id": "d",
+          "text": "Rendering a page for a visitor"
+        },
+        {
+          "id": "e",
+          "text": "Choosing the best index for a query"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Shell scripts coordinate files, commands and exit statuses well, so an archive copy and a status check fit. A foreign key is enforced by the database, a page is rendered by a web server, and index choice comes from query plans rather than from shell logic.",
+    "acronyms": [],
+    "searchTerm": "shell script database client tasks",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO scripts run on the database server rather than on the client?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A stored procedure"
+        },
+        {
+          "id": "b",
+          "text": "A check in a report page"
+        },
+        {
+          "id": "c",
+          "text": "A script started by the database job scheduler"
+        },
+        {
+          "id": "d",
+          "text": "A form check in the browser"
+        },
+        {
+          "id": "e",
+          "text": "A desktop shortcut"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A stored procedure is kept and run inside the database, and the scheduler starts its work on the database host. A page check, a form check and a shortcut all run on the user's machine.",
+    "acronyms": [],
+    "searchTerm": "server side versus client side scripts",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 3,
+    "stem": "A loader script may be re-run after a failure. Which THREE practices make a re-run safe?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Check for an existing row before inserting"
+        },
+        {
+          "id": "b",
+          "text": "Type a fixed run date into the code"
+        },
+        {
+          "id": "c",
+          "text": "Wrap the work in a transaction"
+        },
+        {
+          "id": "d",
+          "text": "Log each run with an identifier"
+        },
+        {
+          "id": "e",
+          "text": "Ignore every error and continue"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    "explanation": "A check before insert avoids duplicates, a transaction keeps a partial run from being committed, and a run identifier makes each attempt easy to trace. A fixed date makes the rerun overwrite the wrong period, and ignoring errors hides the failure that the rerun is meant to fix.",
+    "acronyms": [],
+    "searchTerm": "idempotent loader rerun",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about client-side scripts are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The user can change or skip them"
+        },
+        {
+          "id": "b",
+          "text": "They run with the database service account's rights"
+        },
+        {
+          "id": "c",
+          "text": "They can check input early and save a round trip"
+        },
+        {
+          "id": "d",
+          "text": "They run inside the database engine"
+        },
+        {
+          "id": "e",
+          "text": "They replace server-side constraints"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Client code runs on a machine the user controls, so it can be altered, and a quick check there can avoid a needless request. It does not hold the service account's rights, does not run in the engine, and cannot replace a constraint that the server enforces.",
+    "acronyms": [],
+    "searchTerm": "client side script limits",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-order-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A nightly script exports the orders table to a flat file and then checks the result. Place the steps in the order they run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s2",
+          "text": "Open one session to the database"
+        },
+        {
+          "id": "s3",
+          "text": "Run the export query and write the file"
+        },
+        {
+          "id": "s4",
+          "text": "Compare the file row count with the table count"
+        },
+        {
+          "id": "s5",
+          "text": "Record the exit status in the job log"
+        },
+        {
+          "id": "s1",
+          "text": "Read the connection settings from the environment"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The script needs its settings before it can connect, the session must be open before the query, the check needs the file that the query writes, and the status is recorded last.",
+    "partExplanations": {
+      "0": "Settings come first so the connection can use them.",
+      "1": "One session then serves the whole export.",
+      "2": "The query runs and its output becomes the file.",
+      "3": "The count check needs the finished file.",
+      "4": "The exit status is recorded once the work is done."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-order-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A script works when a developer runs it but fails in the nightly job. Place the troubleshooting steps in a sensible order.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s2",
+          "text": "Read the error text and the exit status"
+        },
+        {
+          "id": "s3",
+          "text": "Compare the job's environment with the interactive shell"
+        },
+        {
+          "id": "s4",
+          "text": "Fix the difference in the job settings"
+        },
+        {
+          "id": "s5",
+          "text": "Rerun the job and confirm a zero exit status"
+        },
+        {
+          "id": "s1",
+          "text": "Reproduce the failure by running the job's exact command"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "Reproduce the fault the way the job meets it, read what it reported, then compare the two environments, because that is the usual difference. Fix the setting and prove the fix with a clean rerun.",
+    "partExplanations": {
+      "0": "The job's own command is the only faithful reproduction.",
+      "1": "The error text and status name the failure.",
+      "2": "A job often starts with a different environment from a shell.",
+      "3": "Correct the job setting rather than the script.",
+      "4": "A zero status from the job confirms the fix."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-terminal-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A loader script failed in the nightly run. Review the session, then complete each step.",
+    "payload": {
+      "output": [
+        "$ ./load_orders.sh",
+        "Connecting to db01.example.internal ...",
+        "ERROR: relation stg_orders does not exist",
+        "$ echo $?",
+        "1",
+        "$ grep -c ERROR etl.log",
+        "7"
+      ],
+      "steps": [
+        {
+          "id": "status",
+          "label": "Type the command that prints the exit status of the last command"
+        },
+        {
+          "id": "count",
+          "label": "Type the command that counts the lines containing ERROR in etl.log"
+        },
+        {
+          "id": "cause",
+          "label": "What does the error most likely show?",
+          "options": [
+            {
+              "id": "ro",
+              "text": "The database is read-only"
+            },
+            {
+              "id": "order",
+              "text": "The load ran before the staging table was created"
+            },
+            {
+              "id": "full",
+              "text": "The log file has filled the disk"
+            },
+            {
+              "id": "expired",
+              "text": "The account password has expired"
+            }
+          ]
+        },
+        {
+          "id": "fix",
+          "label": "Choose the best fix",
+          "options": [
+            {
+              "id": "text",
+              "text": "Change the error message in the script"
+            },
+            {
+              "id": "move",
+              "text": "Create the staging table before the load step"
+            },
+            {
+              "id": "drop",
+              "text": "Delete etl.log before the next run"
+            },
+            {
+              "id": "twice",
+              "text": "Run the load twice each night"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "status": [
+          "echo $?",
+          "echo \"$?\"",
+          "echo '$?'"
+        ],
+        "count": [
+          "grep -c ERROR etl.log",
+          "grep -c \"ERROR\" etl.log",
+          "grep -c 'ERROR' etl.log",
+          "grep -c ERROR ./etl.log",
+          "grep ERROR etl.log | wc -l",
+          "cat etl.log | grep -c ERROR"
+        ],
+        "cause": [
+          "order"
+        ],
+        "fix": [
+          "move"
+        ]
+      }
+    },
+    "explanation": "The session shows a missing staging table and a non-zero status, so the load depended on an object that did not exist yet. Creating the table first removes the dependency, while hiding the message, deleting the log or repeating the run leaves the fault in place.",
+    "partExplanations": {
+      "status": "The status of the last command is held in the shell variable that `echo` prints.",
+      "count": "`grep -c` prints the count of matching lines for the named file.",
+      "cause": "The message says the staging relation is absent, which fits a load that ran too early.",
+      "fix": "The setup step must create the table before the loader reads it."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-3-data-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A batch runs four scripts every night. Use the log summary to answer each question.",
+    "payload": {
+      "caption": "Last night's script runs",
+      "columns": [
+        "Script",
+        "Rows processed",
+        "Seconds",
+        "Error lines"
+      ],
+      "rows": [
+        [
+          "load_orders",
+          "480000",
+          "96",
+          "0"
+        ],
+        [
+          "calc_totals",
+          "480000",
+          "24",
+          "0"
+        ],
+        [
+          "refresh_report",
+          "12000",
+          "60",
+          "3"
+        ],
+        [
+          "archive_export",
+          "480000",
+          "12",
+          "0"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "slowest",
+          "label": "Script that took the longest",
+          "options": [
+            {
+              "id": "refresh",
+              "text": "refresh_report"
+            },
+            {
+              "id": "load",
+              "text": "load_orders"
+            },
+            {
+              "id": "calc",
+              "text": "calc_totals"
+            }
+          ]
+        },
+        {
+          "id": "rate",
+          "label": "Rows per second handled by load_orders",
+          "options": [
+            {
+              "id": "4800",
+              "text": "4800"
+            },
+            {
+              "id": "5000",
+              "text": "5000"
+            },
+            {
+              "id": "96",
+              "text": "96"
+            }
+          ]
+        },
+        {
+          "id": "errors",
+          "label": "Script that logged errors",
+          "options": [
+            {
+              "id": "archive",
+              "text": "archive_export"
+            },
+            {
+              "id": "refresh",
+              "text": "refresh_report"
+            },
+            {
+              "id": "calc",
+              "text": "calc_totals"
+            }
+          ]
+        },
+        {
+          "id": "tune",
+          "label": "Script to tune first for total batch time",
+          "options": [
+            {
+              "id": "calc",
+              "text": "calc_totals"
+            },
+            {
+              "id": "load",
+              "text": "load_orders"
+            },
+            {
+              "id": "archive",
+              "text": "archive_export"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "slowest": "load",
+        "rate": "5000",
+        "errors": "refresh",
+        "tune": "load"
+      }
+    },
+    "explanation": "load_orders took 96 seconds, more than 60, 24 or 12, and 480000 rows in 96 seconds is 5000 rows per second. refresh_report is the only script with error lines, and cutting the longest step saves the most total batch time.",
+    "partExplanations": {
+      "slowest": "96 seconds is the largest value in the Seconds column.",
+      "rate": "480000 divided by 96 is 5000.",
+      "errors": "Only refresh_report shows a non-zero Error lines value.",
+      "tune": "The longest step offers the largest saving to the whole batch."
+    },
+    "acronyms": [],
+    "status": "approved"
+  }
+]

@@ -1,0 +1,1458 @@
+[
+  {
+    "id": "ds2-1-4-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "A page loads 50 orders through an object-relational mapping layer, then runs one more query per order to read its customer. How many statements reach the database?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "2"
+        },
+        {
+          "id": "b",
+          "text": "51"
+        },
+        {
+          "id": "c",
+          "text": "50"
+        },
+        {
+          "id": "d",
+          "text": "100"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "One statement loads the orders and 50 more read the customers, so 51 arrive. Two would need the customer read inside the first statement, 50 leaves out the orders query, and 100 double counts both kinds.",
+    "acronyms": [],
+    "searchTerm": "one query per row count",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A report page sends one query per row to read a related record. What is the usual fix?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Fetch the related rows with a join or an eager fetch"
+        },
+        {
+          "id": "b",
+          "text": "Add an index to every column of both tables so no lookup can be slow"
+        },
+        {
+          "id": "c",
+          "text": "Turn off transactions for the page"
+        },
+        {
+          "id": "d",
+          "text": "Cache the whole database in the browser"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A join or an eager fetch returns the related rows in the same round trip, which removes the query per row. Indexing every column adds write cost without changing the number of statements, turning off transactions risks data, and a browser cannot hold the whole database.",
+    "acronyms": [],
+    "searchTerm": "eager fetch join related rows",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "How does a team see the exact SQL that the mapping layer generates for a page?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the library's documentation, which lists the statements it usually sends"
+        },
+        {
+          "id": "b",
+          "text": "Ask the database vendor for a report"
+        },
+        {
+          "id": "c",
+          "text": "Turn on statement logging in a test environment"
+        },
+        {
+          "id": "d",
+          "text": "Watch the network with no filter"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Statement logging records each statement the server receives, so the generated text and its timing are both visible. Documentation describes the general pattern, a vendor report does not exist for this purpose, and an unfiltered capture buries the statements in other traffic.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "statement logging generated sql",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A report maps 40 columns from a table but shows 4 of them. What is the effect on the database?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "No effect, because the extra columns are cheap"
+        },
+        {
+          "id": "b",
+          "text": "The index on the table is rebuilt"
+        },
+        {
+          "id": "c",
+          "text": "The transaction log shrinks"
+        },
+        {
+          "id": "d",
+          "text": "More data is read and sent than the page uses"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The server reads and returns every mapped column, so 36 unused columns cost input and network time on each row. Nothing rebuilds an index or shrinks a log, and the extra work is not free.",
+    "acronyms": [],
+    "searchTerm": "select all columns report cost",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A script updates 200000 rows one at a time in a loop. Which change cuts the work most?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Print a line for every row"
+        },
+        {
+          "id": "b",
+          "text": "Use one set-based `UPDATE` for all the rows"
+        },
+        {
+          "id": "c",
+          "text": "Run the loop twice"
+        },
+        {
+          "id": "d",
+          "text": "Commit after each row so a failure never loses more than one change"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "One statement lets the engine work in a set and removes 200000 round trips. Printing adds work, a second pass doubles it, and a commit per row adds a log flush for each row.",
+    "acronyms": [],
+    "searchTerm": "set based update row loop",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "A report fetches every row of a table and filters in the application. What should change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the filter into the query's `WHERE` clause"
+        },
+        {
+          "id": "b",
+          "text": "Add memory to the client machine"
+        },
+        {
+          "id": "c",
+          "text": "Sort the rows in the application before the filter runs on each page"
+        },
+        {
+          "id": "d",
+          "text": "Export the rows to a spreadsheet"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A `WHERE` clause lets the server discard rows before they cross the network, which can cut the result to a fraction. Client memory, client sorting and an export all still move the whole table.",
+    "acronyms": [],
+    "searchTerm": "filter in query versus application",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "The plan for a filtered lookup on a large table shows a full table scan. What is the first fix to try?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Increase the connection pool size"
+        },
+        {
+          "id": "b",
+          "text": "Shorten the column names"
+        },
+        {
+          "id": "c",
+          "text": "Add an index on the filtered column"
+        },
+        {
+          "id": "d",
+          "text": "Restart the database server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A scan means the engine had no path to the qualifying rows, and an index on the filtered column gives it one. A larger pool, shorter names and a restart change nothing about how the rows are found.",
+    "acronyms": [],
+    "searchTerm": "full table scan missing index",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 3,
+    "stem": "A query runs `WHERE UPPER(email) = 'ANA@EXAMPLE.COM'` and an index on `email` is not used. Why?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The index is corrupt, so the planner refuses to read it for this query"
+        },
+        {
+          "id": "b",
+          "text": "The column holds no data"
+        },
+        {
+          "id": "c",
+          "text": "The table is too small for any index"
+        },
+        {
+          "id": "d",
+          "text": "The function hides the column, so the index cannot be matched"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The index stores values of `email`, not of its uppercase form, so a predicate on `UPPER(email)` cannot seek through it. Corruption, empty data or a small table would show other signs, and none of them explains a mismatch with the function.",
+    "acronyms": [],
+    "searchTerm": "function on indexed column",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "Two identical requests arrive with different values bound to the same parameters. What is the benefit for the plan cache?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Each request gets a new plan"
+        },
+        {
+          "id": "b",
+          "text": "Both requests can reuse one prepared plan"
+        },
+        {
+          "id": "c",
+          "text": "The database skips permission checks"
+        },
+        {
+          "id": "d",
+          "text": "The query runs without a transaction"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The statement text is the same, so the server can keep one prepared plan and bind new values to it. Separate plans per request are what inlined values cause, permissions are still checked, and transaction behavior does not change.",
+    "acronyms": [],
+    "searchTerm": "parameterized query plan reuse",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "An application builds a new SQL string with the user's text inline for every call. What is the main performance cost?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Many one-off plans fill the plan cache"
+        },
+        {
+          "id": "b",
+          "text": "The table shrinks over time as old rows are removed from it"
+        },
+        {
+          "id": "c",
+          "text": "Backups take longer to start"
+        },
+        {
+          "id": "d",
+          "text": "The index becomes read-only"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Every distinct string needs its own plan, so the cache fills with single-use entries and useful plans are pushed out. Table size, backup start time and index write ability are not affected by the way the text is built.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "ad hoc query plan cache",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "An application opens a transaction and then waits for the user to finish typing. What is the risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The query returns stale rows until the user finishes typing the form"
+        },
+        {
+          "id": "b",
+          "text": "The transaction commits early"
+        },
+        {
+          "id": "c",
+          "text": "Locks stay open and block other sessions"
+        },
+        {
+          "id": "d",
+          "text": "The pool grows without limit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A transaction keeps its locks until it commits or rolls back, so other sessions that want the same rows wait for a person to type. The transaction does not commit on its own, and an idle session holds a pool slot rather than adding one.",
+    "acronyms": [],
+    "searchTerm": "long transaction locks blocking",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A page sends 200 small queries instead of one batch. What dominates the time?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Disk size"
+        },
+        {
+          "id": "b",
+          "text": "Round-trip latency between the client and the server"
+        },
+        {
+          "id": "c",
+          "text": "Index rebuilds that the engine starts in the background every night"
+        },
+        {
+          "id": "d",
+          "text": "Log file rotation"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Each small query pays the network delay in both directions, so 200 of them add up even when each query is quick. Disk size, index rebuilds and log rotation do not scale with the number of calls.",
+    "acronyms": [],
+    "searchTerm": "round trips latency batch",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A pool of 20 connections serves 300 active users, and requests wait for a free connection. Which measurement shows the problem?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Backup duration"
+        },
+        {
+          "id": "b",
+          "text": "Table growth per month, measured from the monitoring history"
+        },
+        {
+          "id": "c",
+          "text": "Index depth"
+        },
+        {
+          "id": "d",
+          "text": "Time spent waiting for a pool connection"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Wait time for a connection grows when the pool is smaller than the demand, and it shows up in the request's own timing. Backup length, table growth and index depth describe other resources and would not rise for this reason.",
+    "acronyms": [],
+    "searchTerm": "connection pool wait time",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A job inserts 100000 rows through the mapping layer one row at a time. Which setting helps most?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Batching the inserts into groups per round trip"
+        },
+        {
+          "id": "b",
+          "text": "Loading the whole table into memory first"
+        },
+        {
+          "id": "c",
+          "text": "Turning on lazy loading"
+        },
+        {
+          "id": "d",
+          "text": "Adding a unique index to every column"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Batch inserts send many rows in one call, which removes most of the per-row network and log overhead. Holding the table in memory adds cost, lazy loading affects reads, and unique indexes on every column slow the writes further.",
+    "acronyms": [],
+    "searchTerm": "batch insert orm",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A read-only report loads entities that the framework tracks for later changes. What does tracking cost?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It compresses the result set before the page loads it into the browser"
+        },
+        {
+          "id": "b",
+          "text": "It removes duplicate rows"
+        },
+        {
+          "id": "c",
+          "text": "Memory and time for change tracking the report does not need"
+        },
+        {
+          "id": "d",
+          "text": "It blocks the nightly backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Tracking keeps a copy of each entity and compares it before writing, which the report never does, so the memory and comparison time are wasted. It does not compress or deduplicate the rows, and it does not block a backup.",
+    "acronyms": [],
+    "searchTerm": "change tracking read only report",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "A dbt model is rebuilt every night. Where does its compiled SQL run?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "In the browser of the person who started it"
+        },
+        {
+          "id": "b",
+          "text": "In the data warehouse that the model targets"
+        },
+        {
+          "id": "c",
+          "text": "On the laptop of the person who wrote it"
+        },
+        {
+          "id": "d",
+          "text": "In the project folder on a file server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "dbt renders the model to SQL and sends it to the configured warehouse, so the warehouse does the work. The browser and the laptop only start the run, and a project folder holds files rather than running queries.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "dbt model warehouse run",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A team must prove which part of a slow page comes from the database. What is the right first step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a larger server with more memory, faster disks and more processors than the current one"
+        },
+        {
+          "id": "b",
+          "text": "Rewrite every query on the page"
+        },
+        {
+          "id": "c",
+          "text": "Ask the vendor for a patch"
+        },
+        {
+          "id": "d",
+          "text": "Capture a baseline of page and query timings with production-like data"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A baseline separates time spent in the database from time spent elsewhere, and production-like data keeps the plan realistic. Buying hardware or rewriting queries acts before the cause is known, and a patch cannot be aimed without evidence.",
+    "acronyms": [],
+    "searchTerm": "baseline query timing measurement",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "An upgrade changes the SQL that the mapping library generates. What test catches the effect before release?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare query timings and plans before and after on a copy of real data"
+        },
+        {
+          "id": "b",
+          "text": "Check that the build passes, including the unit tests, the type check and the linter"
+        },
+        {
+          "id": "c",
+          "text": "Run the unit tests on an empty database"
+        },
+        {
+          "id": "d",
+          "text": "Read the release notes only"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Timings and plans on a realistic copy show whether the new statements are slower, which the build and notes cannot. A unit test on an empty database has too few rows to choose a different plan, and release notes describe possible changes rather than this system's result.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "orm upgrade query regression",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 3,
+    "stem": "A report returns 40 rows but the mapping layer loads every related row for each one. What change fixes it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a cache in the browser so the same report is not fetched twice in a session"
+        },
+        {
+          "id": "b",
+          "text": "Increase the connection timeout"
+        },
+        {
+          "id": "c",
+          "text": "Filter the related rows in the same query or use a projection"
+        },
+        {
+          "id": "d",
+          "text": "Sort the result set"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A query that joins only the needed related rows, or a projection that selects the columns shown, keeps the extra work out of the database. A browser cache and a longer timeout hide the delay, and sorting changes order rather than volume.",
+    "acronyms": [],
+    "searchTerm": "projection related rows report",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A query filters on `status` and sorts by `created_at`. Which index serves it best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An index on `status` alone"
+        },
+        {
+          "id": "b",
+          "text": "A composite index on `(status, created_at)`"
+        },
+        {
+          "id": "c",
+          "text": "An index on `created_at` alone"
+        },
+        {
+          "id": "d",
+          "text": "No index, because the table is written often"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A composite index leads with the filtered column and carries the sort column, so the engine can seek and then read rows in order. An index on `status` alone still has to sort, one on `created_at` alone cannot seek, and no index means a scan and a sort.",
+    "acronyms": [],
+    "searchTerm": "composite index filter sort",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "A screen shows 3 of the 30 columns that the mapping layer reads. Which change reduces the work?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a trigger on the table"
+        },
+        {
+          "id": "b",
+          "text": "Enable change tracking"
+        },
+        {
+          "id": "c",
+          "text": "Fetch the whole table into memory"
+        },
+        {
+          "id": "d",
+          "text": "Select only the 3 columns shown"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Naming the 3 needed columns lets the server read and send less for every row. A trigger adds work on writes, tracking stores state the screen does not use, and fetching the table into memory moves more data, not less.",
+    "acronyms": [],
+    "searchTerm": "column projection reduce io",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO signs point to a mapping-layer problem rather than to one slow query?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Dozens of near-identical statements per page"
+        },
+        {
+          "id": "b",
+          "text": "One statement with a poor plan"
+        },
+        {
+          "id": "c",
+          "text": "A statement count that grows with the number of rows"
+        },
+        {
+          "id": "d",
+          "text": "A missing backup of the table"
+        },
+        {
+          "id": "e",
+          "text": "A disk that is nearly full"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Repeated look-alike statements and a count that rises with the row count are the query-per-row pattern that mapping layers create. A single poor plan is a statement-level problem, and a missing backup or a full disk is not about the query count.",
+    "acronyms": [],
+    "searchTerm": "orm slowdown signs",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A report built through a mapping layer is too slow. Which THREE changes reduce the work the database does?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Select only the columns the report shows"
+        },
+        {
+          "id": "b",
+          "text": "Load related rows with one join"
+        },
+        {
+          "id": "c",
+          "text": "Filter the rows in the query"
+        },
+        {
+          "id": "d",
+          "text": "Loop over the rows in the application"
+        },
+        {
+          "id": "e",
+          "text": "Fetch the whole table and page in memory"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "explanation": "A projection reads fewer columns, a join removes the extra round trips, and a query filter stops unneeded rows at the server. A row loop adds a statement per row, and fetching and paging in memory moves the whole table.",
+    "acronyms": [],
+    "searchTerm": "reduce orm report work",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO measurements show the effect of a code change on the database?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Query count and duration per page at production-like volume"
+        },
+        {
+          "id": "b",
+          "text": "The size of the source file"
+        },
+        {
+          "id": "c",
+          "text": "The number of round trips to the server"
+        },
+        {
+          "id": "d",
+          "text": "The number of code comments"
+        },
+        {
+          "id": "e",
+          "text": "The build time"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Counting statements and timing them at realistic volume shows the load the change creates, and round trips show the network cost. Source size, comment count and build time describe the code, not the database work.",
+    "acronyms": [],
+    "searchTerm": "measure query count duration",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO changes cut the number of round trips between the application and the database?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Batch several inserts into one call"
+        },
+        {
+          "id": "b",
+          "text": "Open a new connection for each statement"
+        },
+        {
+          "id": "c",
+          "text": "Replace a row loop with one statement"
+        },
+        {
+          "id": "d",
+          "text": "Print a line after each row"
+        },
+        {
+          "id": "e",
+          "text": "Commit after every row"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A batched insert and a single set-based statement each turn many calls into one. A new connection per statement adds handshakes, printing adds no calls but no savings, and a commit per row keeps the count as high as before.",
+    "acronyms": [],
+    "searchTerm": "batch reduce round trips",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-order-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A page became slow after a library upgrade. Place the steps that find and fix the cause in order.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s2",
+          "text": "Turn on statement logging in the test copy"
+        },
+        {
+          "id": "s3",
+          "text": "Reproduce the slow path"
+        },
+        {
+          "id": "s4",
+          "text": "Count the statements and read the generated SQL"
+        },
+        {
+          "id": "s5",
+          "text": "Add the index or eager fetch that the SQL needs"
+        },
+        {
+          "id": "s6",
+          "text": "Measure again and compare with the baseline"
+        },
+        {
+          "id": "s1",
+          "text": "Record a baseline of the slow page with production-like data"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "A baseline first gives a number to compare against, logging must be on before the reproduction so the statements are captured, and the fix follows from reading them. The last step proves the change.",
+    "partExplanations": {
+      "0": "The baseline is the reference for the later comparison.",
+      "1": "Logging has to be on before the slow path runs.",
+      "2": "Reproduce the path so the capture contains it.",
+      "3": "The statement count and text show the pattern.",
+      "4": "Fix what the statements show.",
+      "5": "Measure again against the baseline."
+    },
+    "acronyms": [
+      "SQL"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-terminal-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A page that lists orders takes almost a second. Review the generated statements, then complete each step.",
+    "payload": {
+      "output": [
+        "$ tail -n 4 app-sql.log",
+        "SELECT id, total FROM orders WHERE customer_ref = 8121",
+        "SELECT name FROM customers WHERE id = 4101",
+        "SELECT name FROM customers WHERE id = 4102",
+        "SELECT name FROM customers WHERE id = 4103"
+      ],
+      "steps": [
+        {
+          "id": "count",
+          "label": "Type the command that counts the log lines that read the customers table"
+        },
+        {
+          "id": "pattern",
+          "label": "Which pattern do the statements show?",
+          "options": [
+            {
+              "id": "index",
+              "text": "A missing index"
+            },
+            {
+              "id": "perrow",
+              "text": "One query per row"
+            },
+            {
+              "id": "lock",
+              "text": "A lock wait"
+            },
+            {
+              "id": "backup",
+              "text": "A backup in progress"
+            }
+          ]
+        },
+        {
+          "id": "fix",
+          "label": "Choose the best fix",
+          "options": [
+            {
+              "id": "pool",
+              "text": "Add a second connection pool"
+            },
+            {
+              "id": "join",
+              "text": "Read the customer name in the same query as the orders"
+            },
+            {
+              "id": "browser",
+              "text": "Cache the page in the browser"
+            },
+            {
+              "id": "twice",
+              "text": "Run each statement twice"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "count": [
+          "grep -c customers app-sql.log",
+          "grep -c \"customers\" app-sql.log",
+          "grep -c 'customers' app-sql.log",
+          "grep -c customers ./app-sql.log",
+          "grep customers app-sql.log | wc -l",
+          "cat app-sql.log | grep -c customers"
+        ],
+        "pattern": [
+          "perrow"
+        ],
+        "fix": [
+          "join"
+        ]
+      }
+    },
+    "explanation": "The log shows one orders query and a separate customers query for each order, which is the query-per-row pattern. A join returns both parts in one statement, while a second pool, a browser cache or a repeated run leaves the extra statements in place.",
+    "partExplanations": {
+      "count": "`grep -c` counts the lines that contain the table name.",
+      "pattern": "Three customers reads after one orders read grow with the number of orders.",
+      "fix": "One join replaces the separate reads."
+    },
+    "acronyms": [
+      "SQL"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-data-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A team changed two pages a mapping layer had built. Use the before and after numbers to answer each question.",
+    "payload": {
+      "caption": "Page timings before and after the change",
+      "columns": [
+        "Page",
+        "Statements",
+        "Time in ms"
+      ],
+      "rows": [
+        [
+          "Orders list before",
+          "51",
+          "940"
+        ],
+        [
+          "Orders list after join",
+          "2",
+          "120"
+        ],
+        [
+          "Report export before",
+          "240",
+          "3100"
+        ],
+        [
+          "Report export after projection",
+          "3",
+          "480"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "saved",
+          "label": "Statements removed from the orders list",
+          "options": [
+            {
+              "id": "51",
+              "text": "51"
+            },
+            {
+              "id": "49",
+              "text": "49"
+            },
+            {
+              "id": "2",
+              "text": "2"
+            }
+          ]
+        },
+        {
+          "id": "ms",
+          "label": "Time the export change saved, in ms",
+          "options": [
+            {
+              "id": "3100",
+              "text": "3100"
+            },
+            {
+              "id": "2620",
+              "text": "2620"
+            },
+            {
+              "id": "480",
+              "text": "480"
+            }
+          ]
+        },
+        {
+          "id": "slowest",
+          "label": "Page that is still the slowest",
+          "options": [
+            {
+              "id": "orders",
+              "text": "Orders list after join"
+            },
+            {
+              "id": "export",
+              "text": "Report export after projection"
+            },
+            {
+              "id": "same",
+              "text": "They are equal"
+            }
+          ]
+        },
+        {
+          "id": "helped",
+          "label": "Change that saved the most time",
+          "options": [
+            {
+              "id": "orders",
+              "text": "The join on the orders list"
+            },
+            {
+              "id": "export",
+              "text": "The projection on the export"
+            },
+            {
+              "id": "equal",
+              "text": "Both saved about the same"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "saved": "49",
+        "ms": "2620",
+        "slowest": "export",
+        "helped": "export"
+      }
+    },
+    "explanation": "The orders list went from 51 statements to 2, a drop of 49, and its time fell by 820 ms. The export fell from 3100 ms to 480 ms, a saving of 2620 ms, which is much larger, and 480 ms is still above the 120 ms of the orders list.",
+    "partExplanations": {
+      "saved": "51 minus 2 is 49.",
+      "ms": "3100 minus 480 is 2620.",
+      "slowest": "480 ms remains higher than 120 ms.",
+      "helped": "2620 ms saved on the export is more than 820 ms on the orders list."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-4-data-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A monitoring tool recorded statements and row counts for three endpoints over one hour. Use the table to answer each question.",
+    "payload": {
+      "caption": "Endpoint activity over one hour",
+      "columns": [
+        "Endpoint",
+        "Statements",
+        "Rows read",
+        "Rows used"
+      ],
+      "rows": [
+        [
+          "/orders",
+          "51",
+          "12750",
+          "250"
+        ],
+        [
+          "/customers",
+          "3",
+          "900",
+          "30"
+        ],
+        [
+          "/summary",
+          "1",
+          "50000",
+          "1"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "waste",
+          "label": "Endpoint that reads the most rows it does not use",
+          "options": [
+            {
+              "id": "orders",
+              "text": "/orders"
+            },
+            {
+              "id": "summary",
+              "text": "/summary"
+            },
+            {
+              "id": "customers",
+              "text": "/customers"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "label": "Statements sent by /orders",
+          "options": [
+            {
+              "id": "250",
+              "text": "250"
+            },
+            {
+              "id": "51",
+              "text": "51"
+            },
+            {
+              "id": "12750",
+              "text": "12750"
+            }
+          ]
+        },
+        {
+          "id": "ratio",
+          "label": "Rows read for each row used by /orders",
+          "options": [
+            {
+              "id": "51",
+              "text": "51"
+            },
+            {
+              "id": "5",
+              "text": "5"
+            },
+            {
+              "id": "250",
+              "text": "250"
+            }
+          ]
+        },
+        {
+          "id": "first",
+          "label": "Best first fix for /summary",
+          "options": [
+            {
+              "id": "aggregate",
+              "text": "Aggregate in the query and return one row"
+            },
+            {
+              "id": "pool",
+              "text": "Raise the connection-pool size"
+            },
+            {
+              "id": "index",
+              "text": "Add an index to every column"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "waste": "summary",
+        "count": "51",
+        "ratio": "51",
+        "first": "aggregate"
+      }
+    },
+    "explanation": "/summary reads 50000 rows to use one, which is far more waste than 12750 against 250 or 900 against 30. /orders sends 51 statements for 250 used rows, which is 51 rows read per used row, and the summary should count in the query rather than pull every row.",
+    "partExplanations": {
+      "waste": "49999 unused rows is the largest gap in the table.",
+      "count": "The Statements column gives 51.",
+      "ratio": "12750 divided by 250 is 51.",
+      "first": "The query should return the single summary row it needs."
+    },
+    "acronyms": [],
+    "status": "approved"
+  }
+]

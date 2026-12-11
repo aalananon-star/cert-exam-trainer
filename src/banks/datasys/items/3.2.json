@@ -1,0 +1,1782 @@
+[
+  {
+    "id": "ds2-3-2-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "A vendor releases a security patch for the database engine. What should the administrator do before the patch reaches production?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply it to a test copy, then record an approved change"
+        },
+        {
+          "id": "b",
+          "text": "Apply it to every server at once, outside any plan"
+        },
+        {
+          "id": "c",
+          "text": "Skip it while the system still works"
+        },
+        {
+          "id": "d",
+          "text": "Apply it to the standby only, and never to the primary"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A patch is proven on a copy of the workload and then applied under an approved change, which leaves a record and a plan. A blanket push risks the whole estate at once, skipping leaves a known fault open, and a standby-only patch leaves the primary exposed and the pair inconsistent.",
+    "acronyms": [],
+    "searchTerm": "patch testing before production",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "What does a database integrity check look for?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Unused indexes"
+        },
+        {
+          "id": "b",
+          "text": "Corruption in pages or files"
+        },
+        {
+          "id": "c",
+          "text": "Users with weak passwords"
+        },
+        {
+          "id": "d",
+          "text": "Queries that run slower than before"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An integrity check reads the stored structures and confirms that they are consistent, so damage is found before a query trips over it. Index usage, password strength and query speed are separate checks with their own tools.",
+    "acronyms": [],
+    "searchTerm": "integrity check corruption",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "An integrity check reports corruption on one index. What is the best first step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Drop the whole database and reload it"
+        },
+        {
+          "id": "b",
+          "text": "Ignore the finding until users complain"
+        },
+        {
+          "id": "c",
+          "text": "Identify the affected object, then rebuild or restore it and re-run the check"
+        },
+        {
+          "id": "d",
+          "text": "Delete the check output so the next run is clean"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The finding names one object, so repair that object from a rebuild or a known good copy and prove the repair with another check. Reloading everything is far more than needed, waiting lets the damage spread, and hiding the output leaves the fault in place.",
+    "acronyms": [],
+    "searchTerm": "corrupt index repair",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "Why does a maintenance plan include a periodic review of logs when nothing has failed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To reduce the size of every table"
+        },
+        {
+          "id": "b",
+          "text": "To test the backup media"
+        },
+        {
+          "id": "c",
+          "text": "To prove the licence is current"
+        },
+        {
+          "id": "d",
+          "text": "To catch repeated warnings early"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Patterns appear in the logs before an outage, so a regular read turns them into planned fixes. A review does not change table size, test media or prove licensing.",
+    "acronyms": [],
+    "searchTerm": "periodic log review",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "An index is heavily fragmented and range queries on it have slowed. Which maintenance task addresses this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Rebuild or reorganize the index"
+        },
+        {
+          "id": "b",
+          "text": "Delete the rows at the end of the table"
+        },
+        {
+          "id": "c",
+          "text": "Add a second identical index"
+        },
+        {
+          "id": "d",
+          "text": "Increase the statement timeout"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A rebuild or a reorganize packs the index pages and restores ordered reads. Deleting rows loses data and does not fix layout, a duplicate index doubles write cost, and a longer timeout only waits longer for the same slow reads.",
+    "acronyms": [],
+    "searchTerm": "index fragmentation rebuild",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "An index has had no reads for six months but every insert must maintain it. What should the administrator do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Rebuild it each night"
+        },
+        {
+          "id": "b",
+          "text": "Drop it once usage confirms it is idle"
+        },
+        {
+          "id": "c",
+          "text": "Add a hint to force the optimizer to use it"
+        },
+        {
+          "id": "d",
+          "text": "Move it to another file group"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An index that never serves a read only costs write work and space, so confirm the usage figures and remove it. Rebuilding keeps the cost, forcing its use makes queries worse, and moving it to another group changes nothing about maintenance.",
+    "acronyms": [],
+    "searchTerm": "unused index drop",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which output shows how the optimizer intends to run a statement?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The backup catalogue"
+        },
+        {
+          "id": "b",
+          "text": "The error log"
+        },
+        {
+          "id": "c",
+          "text": "The execution plan"
+        },
+        {
+          "id": "d",
+          "text": "The licence report"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The execution plan lists the operations, their order and their estimated cost. The catalogue, the error log and the licence report hold other facts and do not describe access paths.",
+    "acronyms": [],
+    "searchTerm": "execution plan tuning",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "The transaction log grows without limit after a maintenance change, and no space is ever reused. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The cache is too large"
+        },
+        {
+          "id": "b",
+          "text": "Too many indexes exist"
+        },
+        {
+          "id": "c",
+          "text": "The server has more memory than it needs"
+        },
+        {
+          "id": "d",
+          "text": "The log backup step has stopped"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Log space is freed only after the log is backed up or truncated, so a stopped step leaves it growing. Cache size, index count and spare memory affect performance but not log reuse.",
+    "acronyms": [],
+    "searchTerm": "transaction log growth backup chain",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "What is the main benefit of partitioning a very large order table by month?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Queries read only the partitions they need, and old months are easy to remove"
+        },
+        {
+          "id": "b",
+          "text": "The table no longer needs indexes"
+        },
+        {
+          "id": "c",
+          "text": "Rows are compressed automatically"
+        },
+        {
+          "id": "d",
+          "text": "Users can skip the sign-in step"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Partition pruning lets a query touch one month, and dropping an old partition removes its data quickly. Indexes are still needed, compression is a separate option, and partitioning has nothing to do with sign-in.",
+    "acronyms": [],
+    "searchTerm": "partition pruning archive",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "A table of orders must be split so that old months can be dropped. Which column suits the partition key?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The customer surname"
+        },
+        {
+          "id": "b",
+          "text": "The order date"
+        },
+        {
+          "id": "c",
+          "text": "The order total"
+        },
+        {
+          "id": "d",
+          "text": "The delivery note text"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The order date matches the way data ages out, so each month becomes a partition that can be dropped. A surname spreads rows across arbitrary buckets, totals cluster unevenly, and free text is a poor key for structure.",
+    "acronyms": [],
+    "searchTerm": "partition key date range",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which database change needs formal approval before it runs in production?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reading a row count from a test table"
+        },
+        {
+          "id": "b",
+          "text": "Listing the current sessions"
+        },
+        {
+          "id": "c",
+          "text": "Dropping a column a live report reads"
+        },
+        {
+          "id": "d",
+          "text": "Viewing the execution plan of a query"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A destructive change that affects a running report needs review, a plan and a rollback. Counting rows, listing sessions and reading a plan are read-only actions with no lasting effect.",
+    "acronyms": [],
+    "searchTerm": "change approval production",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "What is a maintenance window?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A period when every user has full read and write access"
+        },
+        {
+          "id": "b",
+          "text": "A report on last month's failures"
+        },
+        {
+          "id": "c",
+          "text": "A second copy of the database"
+        },
+        {
+          "id": "d",
+          "text": "A planned period when changes may run with less impact"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A window is agreed time set aside so that maintenance affects fewer users. It is not a period of open access, a report or a copy of the data.",
+    "acronyms": [],
+    "searchTerm": "maintenance window scheduling",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "A schema change must run while the application stays online. Which rule keeps it safe?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Small backward-compatible steps"
+        },
+        {
+          "id": "b",
+          "text": "Rename every column in one release"
+        },
+        {
+          "id": "c",
+          "text": "Take an exclusive lock for the whole day"
+        },
+        {
+          "id": "d",
+          "text": "Apply the change to production first, then to test"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Backward-compatible steps let the old and new versions of the application both work while the change rolls out. A mass rename breaks the running code, a day-long lock stops the service, and testing in production first inverts the safe order.",
+    "acronyms": [],
+    "searchTerm": "online schema change compatibility",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "Why keep every schema script in version control?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes each script run faster"
+        },
+        {
+          "id": "b",
+          "text": "It rebuilds and audits every change"
+        },
+        {
+          "id": "c",
+          "text": "It removes the need for backups"
+        },
+        {
+          "id": "d",
+          "text": "It hides the scripts from the team"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "History shows what changed, when and by whom, and the scripts can rebuild an environment from scratch. Version control does not affect speed, replace backups or hide work.",
+    "acronyms": [],
+    "searchTerm": "schema version control",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "A migration fails halfway through a release. What must exist before such a change starts?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A second maintenance window"
+        },
+        {
+          "id": "b",
+          "text": "A list of users online at the time"
+        },
+        {
+          "id": "c",
+          "text": "A tested rollback plan"
+        },
+        {
+          "id": "d",
+          "text": "A new index for every table"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A half-applied change needs a known way back or a known way forward, and both are tested beforehand. Another window, a user list or extra indexes do not recover the failed state.",
+    "acronyms": [],
+    "searchTerm": "migration rollback plan",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "What is a database refresh?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Restarting the server process cleanly"
+        },
+        {
+          "id": "b",
+          "text": "Rebuilding every index"
+        },
+        {
+          "id": "c",
+          "text": "Deleting old log files"
+        },
+        {
+          "id": "d",
+          "text": "Copying production data into test"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A refresh replaces a non-production copy with current production data so that tests meet realistic shapes and volumes. A restart, an index rebuild and log deletion are maintenance tasks, not refreshes.",
+    "acronyms": [],
+    "searchTerm": "database refresh test environment",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "A test database is refreshed from production each month. Which step must come with the refresh?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Mask personal data before testers see it"
+        },
+        {
+          "id": "b",
+          "text": "Give testers production accounts"
+        },
+        {
+          "id": "c",
+          "text": "Disable every test script"
+        },
+        {
+          "id": "d",
+          "text": "Copy the production backup tapes off site"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Live personal data must be masked or removed before it reaches a wider audience. Sharing production accounts spreads access, disabling tests defeats the purpose, and moving tapes is unrelated to the refresh.",
+    "acronyms": [
+      "PII"
+    ],
+    "searchTerm": "refresh masking personal data",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "An index rebuild locks the table for an hour, which blocks orders. Which approach reduces the impact?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the rebuild twice in a row"
+        },
+        {
+          "id": "b",
+          "text": "Use an online rebuild or schedule the work in a maintenance window"
+        },
+        {
+          "id": "c",
+          "text": "Drop the index and leave the table without one"
+        },
+        {
+          "id": "d",
+          "text": "Rebuild during the peak hour so users notice less"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An online rebuild lets reads and writes continue, and a window moves the lock to a quiet period. Running it twice repeats the block, dropping the index harms query performance, and peak hours maximise the damage.",
+    "acronyms": [],
+    "searchTerm": "online index rebuild lock",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "The optimizer chooses a poor index for several queries after a large load. Which maintenance task corrects this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Shrink the log file"
+        },
+        {
+          "id": "b",
+          "text": "Delete the query cache table"
+        },
+        {
+          "id": "c",
+          "text": "Update the statistics"
+        },
+        {
+          "id": "d",
+          "text": "Rename the table"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Plans are built from statistics about value distribution, so stale figures lead to bad choices. Log size, a cache table and a name have no bearing on how the optimizer estimates rows.",
+    "acronyms": [],
+    "searchTerm": "update statistics optimizer",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "Which finding shows that query tuning is needed rather than more hardware?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The server runs out of disk space"
+        },
+        {
+          "id": "b",
+          "text": "The backup window is too short"
+        },
+        {
+          "id": "c",
+          "text": "Too few client licences are installed"
+        },
+        {
+          "id": "d",
+          "text": "One query reads a million rows for ten"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Reading far more rows than the answer needs points to a missing filter or a bad access path, which tuning fixes. Disk space, window length and licences are capacity or licensing matters that a better query does not solve.",
+    "acronyms": [],
+    "searchTerm": "query tuning excessive rows",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "What must change management record after a release?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The result, its checks and follow-up work"
+        },
+        {
+          "id": "b",
+          "text": "Only the name of the person who approved it"
+        },
+        {
+          "id": "c",
+          "text": "Only the time the work started"
+        },
+        {
+          "id": "d",
+          "text": "Nothing, once the release succeeds"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The record closes the loop: what happened, how it was verified and what remains. One field alone is incomplete, and a successful release still needs its proof and its open items written down.",
+    "acronyms": [],
+    "searchTerm": "change record close out",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "A database patch breaks one reporting query. Which practice limits the damage next time?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Patch everything on a Friday evening"
+        },
+        {
+          "id": "b",
+          "text": "A staged rollout with a tested rollback"
+        },
+        {
+          "id": "c",
+          "text": "Stop taking backups during patching"
+        },
+        {
+          "id": "d",
+          "text": "Apply the patch to all servers in parallel"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A staged rollout exposes the patch to a small set first, and a tested rollback restores service if it misbehaves. A Friday push, skipped backups and an all-at-once push each widen the impact.",
+    "acronyms": [],
+    "searchTerm": "staged patch rollout",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "A pipeline ships schema migrations. Which step belongs before the migration reaches production?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Email the release note to all staff"
+        },
+        {
+          "id": "b",
+          "text": "Delete the previous migration files"
+        },
+        {
+          "id": "c",
+          "text": "Run the migration against a production-like copy and its tests"
+        },
+        {
+          "id": "d",
+          "text": "Disable change approval for speed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A production-like rehearsal catches errors and timing problems where they are cheap to fix. A note alone proves nothing, deleting history removes the audit trail, and dropping approval removes the control.",
+    "acronyms": [
+      "CI/CD"
+    ],
+    "searchTerm": "pipeline migration rehearsal",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "stem": "Why do maintenance jobs usually run in a low-traffic window?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The jobs produce better data at night"
+        },
+        {
+          "id": "b",
+          "text": "Indexes only work after dark"
+        },
+        {
+          "id": "c",
+          "text": "The licence is cheaper outside business hours"
+        },
+        {
+          "id": "d",
+          "text": "Their locks and I/O cost less then"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Maintenance takes locks and reads or writes a lot of data, so it costs less when few people are working. Results, index behaviour and licensing do not depend on the hour.",
+    "acronyms": [
+      "I/O"
+    ],
+    "searchTerm": "maintenance window low traffic",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "A large delete leaves a table with 40% free space that is never reused. Which task reclaims it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Rebuild the table"
+        },
+        {
+          "id": "b",
+          "text": "Add a new index"
+        },
+        {
+          "id": "c",
+          "text": "Raise the fill factor"
+        },
+        {
+          "id": "d",
+          "text": "Take a full backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A rebuild writes the table into compact new space, and a reorganize compacts it in place. An index is a separate structure, a fill factor changes future page use, and a backup copies the free space as it is.",
+    "acronyms": [],
+    "searchTerm": "reclaim table space after delete",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-026",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which maintenance failure should raise an alert at once, even at night?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A statistics update ran five minutes late"
+        },
+        {
+          "id": "b",
+          "text": "The nightly backup verification failed"
+        },
+        {
+          "id": "c",
+          "text": "The log review report is due tomorrow"
+        },
+        {
+          "id": "d",
+          "text": "A test table has no index"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A failed backup check means the recovery promise is at risk, so someone must act before the next day. A short delay, a report schedule and a test table can wait for the morning.",
+    "acronyms": [],
+    "searchTerm": "backup verification alert",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-027",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "What is the purpose of a change freeze?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To stop all monitoring during a release"
+        },
+        {
+          "id": "b",
+          "text": "To delete old change records"
+        },
+        {
+          "id": "c",
+          "text": "To block non-urgent changes"
+        },
+        {
+          "id": "d",
+          "text": "To make every change permanent"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A freeze protects a sensitive period, such as a holiday peak, by holding back changes that are not urgent. Monitoring, records and reversibility all continue through the freeze.",
+    "acronyms": [],
+    "searchTerm": "change freeze policy",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-028",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO items belong in the change record for a schema migration?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The script and its version"
+        },
+        {
+          "id": "b",
+          "text": "What the administrator ate for lunch"
+        },
+        {
+          "id": "c",
+          "text": "The rollback plan"
+        },
+        {
+          "id": "d",
+          "text": "The serial number of the office printer"
+        },
+        {
+          "id": "e",
+          "text": "The colour of the change ticket"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The script version identifies exactly what ran, and the rollback plan says how to undo it. The other three have no bearing on the change or its recovery.",
+    "acronyms": [],
+    "searchTerm": "change record rollback script",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-029",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO tasks reduce index bloat without losing rows?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Disable the transaction log"
+        },
+        {
+          "id": "b",
+          "text": "Rebuild the index"
+        },
+        {
+          "id": "c",
+          "text": "Delete half of the table"
+        },
+        {
+          "id": "d",
+          "text": "Reorganize the index"
+        },
+        {
+          "id": "e",
+          "text": "Drop the statistics"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "A rebuild writes the index into compact pages and a reorganize compacts it in place; both keep every row. Disabling the log risks recovery, deleting rows loses data, and dropping statistics harms planning.",
+    "acronyms": [],
+    "searchTerm": "index bloat rebuild reorganize",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-030",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 3,
+    "stem": "Before a refreshed copy is handed to testers, which TWO checks show that it is usable?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare row counts with the source"
+        },
+        {
+          "id": "b",
+          "text": "Check the brand of the server"
+        },
+        {
+          "id": "c",
+          "text": "Check the database licence count"
+        },
+        {
+          "id": "d",
+          "text": "Run an integrity check on the copy"
+        },
+        {
+          "id": "e",
+          "text": "Ping the office network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "Matching row counts prove the load completed, and an integrity check proves the files are sound. Hardware brand, licence count and network reachability do not test the copy itself.",
+    "acronyms": [],
+    "searchTerm": "refresh verification row counts",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-mcq-031",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO outcomes make partitioning a good choice for an event table?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The table needs fewer columns"
+        },
+        {
+          "id": "b",
+          "text": "The table no longer needs indexes"
+        },
+        {
+          "id": "c",
+          "text": "Range queries touch only the partitions they need"
+        },
+        {
+          "id": "d",
+          "text": "Backups of the whole database become smaller"
+        },
+        {
+          "id": "e",
+          "text": "Old periods can be removed by dropping a partition"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c",
+        "e"
+      ]
+    },
+    "explanation": "Pruning cuts the pages a query reads, and dropping a partition removes a period faster than a mass delete. Partitioning does not change column count, remove the need for indexes or shrink a whole-database backup.",
+    "acronyms": [],
+    "searchTerm": "partition pruning archival",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-data-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "This is the maintenance job table from last night. Use it to answer each question.",
+    "payload": {
+      "caption": "Maintenance jobs, 02:00 to 04:00",
+      "columns": [
+        "Job",
+        "Started",
+        "Finished",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Backup",
+          "01:00",
+          "02:10",
+          "completed"
+        ],
+        [
+          "Integrity check",
+          "02:15",
+          "02:20",
+          "completed"
+        ],
+        [
+          "Index rebuild",
+          "02:25",
+          "03:40",
+          "completed"
+        ],
+        [
+          "Statistics update",
+          "03:45",
+          "03:50",
+          "failed"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "backup",
+          "label": "Minutes the backup took",
+          "options": [
+            {
+              "id": "60",
+              "text": "60"
+            },
+            {
+              "id": "70",
+              "text": "70"
+            },
+            {
+              "id": "130",
+              "text": "130"
+            }
+          ]
+        },
+        {
+          "id": "longest",
+          "label": "Job that took the most time",
+          "options": [
+            {
+              "id": "backup",
+              "text": "Backup"
+            },
+            {
+              "id": "rebuild",
+              "text": "Index rebuild"
+            },
+            {
+              "id": "stats",
+              "text": "Statistics update"
+            }
+          ]
+        },
+        {
+          "id": "rerun",
+          "label": "Job that must run again",
+          "options": [
+            {
+              "id": "check",
+              "text": "Integrity check"
+            },
+            {
+              "id": "stats",
+              "text": "Statistics update"
+            },
+            {
+              "id": "backup",
+              "text": "Backup"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "backup": "70",
+        "longest": "rebuild",
+        "rerun": "stats"
+      }
+    },
+    "explanation": "The backup ran from 01:00 to 02:10, which is 70 minutes; 130 would be its finish clock time. The index rebuild lasted 75 minutes, longer than any other job, and only the statistics update reports a failed result, so it needs another run.",
+    "partExplanations": {
+      "backup": "02:10 minus 01:00 is 70 minutes.",
+      "longest": "The rebuild ran 75 minutes, more than the backup at 70 and the update at 5.",
+      "rerun": "It is the only job whose result is failed."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-data-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Transaction volume drives when the maintenance jobs must run. Use the monthly table to answer each question.",
+    "payload": {
+      "caption": "Transactions per month, in millions",
+      "columns": [
+        "Month",
+        "Transactions"
+      ],
+      "rows": [
+        [
+          "January",
+          "12"
+        ],
+        [
+          "February",
+          "15"
+        ],
+        [
+          "March",
+          "31"
+        ],
+        [
+          "April",
+          "18"
+        ]
+      ],
+      "chart": {
+        "kind": "bar",
+        "labelColumn": 0,
+        "valueColumn": 1
+      },
+      "fields": [
+        {
+          "id": "peak",
+          "label": "Month with the highest volume",
+          "options": [
+            {
+              "id": "feb",
+              "text": "February"
+            },
+            {
+              "id": "mar",
+              "text": "March"
+            },
+            {
+              "id": "apr",
+              "text": "April"
+            }
+          ]
+        },
+        {
+          "id": "rise",
+          "label": "Rise from February to March, in millions",
+          "options": [
+            {
+              "id": "16",
+              "text": "16"
+            },
+            {
+              "id": "31",
+              "text": "31"
+            },
+            {
+              "id": "46",
+              "text": "46"
+            }
+          ]
+        },
+        {
+          "id": "total",
+          "label": "Total for the four months, in millions",
+          "options": [
+            {
+              "id": "64",
+              "text": "64"
+            },
+            {
+              "id": "76",
+              "text": "76"
+            },
+            {
+              "id": "80",
+              "text": "80"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "peak": "mar",
+        "rise": "16",
+        "total": "76"
+      }
+    },
+    "explanation": "March is the highest month at 31 million. The step from 15 to 31 is 16 million, and the four months add to 76 million; 80 would come from rounding or a miscount.",
+    "partExplanations": {
+      "peak": "31 million is the largest monthly figure in the table.",
+      "rise": "31 minus 15 is 16 million.",
+      "total": "12 plus 15 plus 31 plus 18 is 76 million."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-config-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Configure the release settings for a schema migration that must not block orders during business hours.",
+    "payload": {
+      "fields": [
+        {
+          "id": "order",
+          "label": "Order of environments",
+          "options": [
+            {
+              "id": "stage",
+              "text": "Test copy first, then production"
+            },
+            {
+              "id": "prod",
+              "text": "Production first, then the test copy"
+            },
+            {
+              "id": "both",
+              "text": "Production and the test copy at the same time"
+            }
+          ]
+        },
+        {
+          "id": "lock",
+          "label": "Index build mode",
+          "options": [
+            {
+              "id": "online",
+              "text": "Online build, writes allowed"
+            },
+            {
+              "id": "exclusive",
+              "text": "Exclusive lock for the whole day"
+            },
+            {
+              "id": "none",
+              "text": "No lock at all"
+            }
+          ]
+        },
+        {
+          "id": "rollback",
+          "label": "Rollback path",
+          "options": [
+            {
+              "id": "tested",
+              "text": "A tested down script"
+            },
+            {
+              "id": "none",
+              "text": "No rollback needed"
+            },
+            {
+              "id": "restore",
+              "text": "Restore last year's backup"
+            }
+          ]
+        },
+        {
+          "id": "approval",
+          "label": "Approval before production",
+          "options": [
+            {
+              "id": "required",
+              "text": "Required change approval"
+            },
+            {
+              "id": "auto",
+              "text": "Automatic on merge"
+            },
+            {
+              "id": "after",
+              "text": "Approval after the change"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "order": "stage",
+        "lock": "online",
+        "rollback": "tested",
+        "approval": "required"
+      }
+    },
+    "explanation": "The rehearsal comes first, an online build keeps orders flowing, a tested down script is the only credible way back, and approval must come before the change rather than after it. Running both environments together or locking for a day would stop the business.",
+    "partExplanations": {
+      "order": "A test copy proves the migration before production sees it.",
+      "lock": "An online build lets reads and writes continue during the index work.",
+      "rollback": "A tested down script restores the old shape quickly.",
+      "approval": "The change is approved before it reaches production."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-terminal-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 2,
+    "stem": "The maintenance job left this log. Review it, then complete each step.",
+    "payload": {
+      "output": [
+        "$ tail -n 5 maintenance.log",
+        "01:00 backup completed, 812 gigabytes",
+        "02:15 integrity check started",
+        "02:20 integrity check reported corruption on index orders_customer_idx",
+        "02:20 check finished with 1 finding",
+        "03:45 statistics update failed: lock timeout"
+      ],
+      "steps": [
+        {
+          "id": "find",
+          "label": "Type a command that shows only the lines in maintenance.log that mention corruption"
+        },
+        {
+          "id": "fix",
+          "label": "Choose the best next action",
+          "options": [
+            {
+              "id": "rebuild",
+              "text": "Rebuild the affected index in the next maintenance window, then re-run the check"
+            },
+            {
+              "id": "ignore",
+              "text": "Ignore the finding because the check ran to completion"
+            },
+            {
+              "id": "drop",
+              "text": "Drop the table that owns the index"
+            },
+            {
+              "id": "again",
+              "text": "Re-run the same check immediately without any repair"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "find": [
+          "grep -i corrupt maintenance.log",
+          "grep corrupt maintenance.log",
+          "grep -i corruption maintenance.log",
+          "grep corruption maintenance.log",
+          "grep -i corrupt ./maintenance.log",
+          "cat maintenance.log | grep -i corrupt",
+          "grep -i corrupt maintenance.log*"
+        ],
+        "fix": [
+          "rebuild"
+        ]
+      }
+    },
+    "explanation": "Filtering the log on corrupt prints the finding and leaves the rest out. The check found real damage, so the index must be rebuilt and the check repeated; ignoring it, dropping the table or repeating the check unchanged does not repair anything.",
+    "partExplanations": {
+      "find": "grep on the word corrupt, ignoring case, prints the two lines that mention the finding.",
+      "fix": "Repair the damaged index and prove the repair with a second check."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-2-data-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "3.2"
+    ],
+    "difficulty": 1,
+    "pbqWeight": 3,
+    "stem": "A maintenance window allows 90 minutes. Use the job table to answer each part.",
+    "payload": {
+      "caption": "Nightly maintenance jobs and their expected run times",
+      "columns": [
+        "Job",
+        "Expected minutes"
+      ],
+      "rows": [
+        [
+          "Index rebuild",
+          "45"
+        ],
+        [
+          "Statistics update",
+          "20"
+        ],
+        [
+          "Transaction log backup",
+          "15"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Total minutes for the three jobs",
+          "options": [
+            {
+              "id": "a",
+              "text": "70"
+            },
+            {
+              "id": "b",
+              "text": "80"
+            },
+            {
+              "id": "c",
+              "text": "90"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "label": "Minutes left in the window after a normal run",
+          "options": [
+            {
+              "id": "a",
+              "text": "10"
+            },
+            {
+              "id": "b",
+              "text": "20"
+            },
+            {
+              "id": "c",
+              "text": "30"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "label": "Longest job in the list",
+          "options": [
+            {
+              "id": "a",
+              "text": "Index rebuild"
+            },
+            {
+              "id": "b",
+              "text": "Statistics update"
+            },
+            {
+              "id": "c",
+              "text": "Transaction log backup"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "f1": "b",
+        "f2": "a",
+        "f3": "a"
+      }
+    },
+    "explanation": "The three jobs add to 80 minutes, leaving 10 of the 90. The index rebuild is the longest single job, so it is the one to move out of the window if time runs short.",
+    "partExplanations": {
+      "f1": "45 + 20 + 15 = 80 minutes.",
+      "f2": "90 - 80 = 10 minutes.",
+      "f3": "45 minutes is the largest figure in the table."
+    },
+    "acronyms": [],
+    "searchTerm": "maintenance window job duration",
+    "status": "approved"
+  }
+]

@@ -1,0 +1,1308 @@
+[
+  {
+    "id": "ds2-4-2-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 1,
+    "stem": "A company wants to stop card numbers from leaving the building in outgoing email. Which control does that?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Data loss prevention"
+        },
+        {
+          "id": "b",
+          "text": "Data masking on the report"
+        },
+        {
+          "id": "c",
+          "text": "Backup encryption"
+        },
+        {
+          "id": "d",
+          "text": "Row-level security"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A data loss prevention control inspects traffic and blocks or holds a message that carries sensitive patterns. Masking changes a stored value, backup encryption protects a copy, and row-level security filters rows inside the database rather than messages on their way out.",
+    "acronyms": [],
+    "searchTerm": "data loss prevention email",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 1,
+    "stem": "A table holds support tickets. Which document states how long the tickets are kept before deletion?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A backup schedule"
+        },
+        {
+          "id": "b",
+          "text": "A retention policy"
+        },
+        {
+          "id": "c",
+          "text": "A masking policy"
+        },
+        {
+          "id": "d",
+          "text": "A disaster recovery plan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A retention policy names each record type and how long it stays. A backup schedule sets copy frequency, a masking policy hides values, and a disaster recovery plan describes how to restore service after an outage.",
+    "acronyms": [],
+    "searchTerm": "records retention policy",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "Litigation is expected. What happens to records that a legal hold covers?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "They are deleted at the next scheduled retention run"
+        },
+        {
+          "id": "b",
+          "text": "They are masked for every member of staff"
+        },
+        {
+          "id": "c",
+          "text": "They are kept past their normal retention date"
+        },
+        {
+          "id": "d",
+          "text": "They are copied into the test environment"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A legal hold suspends deletion, so the records stay beyond the normal retention date until the matter closes. The scheduled run is exactly what the hold stops, masking does not preserve evidence, and moving copies to test spreads them further.",
+    "acronyms": [],
+    "searchTerm": "legal hold retention",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "A law says that records about a country's citizens follow that country's legal rules, wherever the company operates. Which concept is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Data masking on the export"
+        },
+        {
+          "id": "b",
+          "text": "A retention policy"
+        },
+        {
+          "id": "c",
+          "text": "Data residency rules"
+        },
+        {
+          "id": "d",
+          "text": "Data sovereignty"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Sovereignty is the claim of a country's law over data about its people. Residency is the narrower rule about where the data is stored, masking changes values, and a retention policy sets how long records are kept.",
+    "acronyms": [],
+    "searchTerm": "data sovereignty law",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which item is personally identifiable information?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A customer's email address"
+        },
+        {
+          "id": "b",
+          "text": "A product's unit price"
+        },
+        {
+          "id": "c",
+          "text": "A store's opening hour on a Sunday"
+        },
+        {
+          "id": "d",
+          "text": "A warehouse aisle count"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An email address points to one person, so it is personally identifiable. A price, an opening hour and an aisle count describe things or places and identify nobody.",
+    "acronyms": [],
+    "searchTerm": "personally identifiable information example",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 1,
+    "stem": "A clinic stores treatment notes for each patient. Which classification applies to those notes?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Public data"
+        },
+        {
+          "id": "b",
+          "text": "Personal health information"
+        },
+        {
+          "id": "c",
+          "text": "Financial forecast"
+        },
+        {
+          "id": "d",
+          "text": "Marketing list"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Treatment notes link a person to their health condition, which is personal health information with the strictest handling rules. They are not public, they are not a forecast, and a marketing list is a different record type.",
+    "acronyms": [],
+    "searchTerm": "health information classification",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which data does the Payment Card Industry Data Security Standard protect?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Employee salaries"
+        },
+        {
+          "id": "b",
+          "text": "Server logs"
+        },
+        {
+          "id": "c",
+          "text": "Cardholder data"
+        },
+        {
+          "id": "d",
+          "text": "Source code"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The standard covers cardholder data such as the card number and the security code. Salaries, logs and source code matter to other controls, but they are outside its scope unless they hold card data.",
+    "acronyms": [
+      "PCI DSS"
+    ],
+    "searchTerm": "cardholder data standard scope",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "A retailer replaces stored card numbers with tokens held by its payment provider. What is the main compliance benefit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It removes the need for any database backup"
+        },
+        {
+          "id": "b",
+          "text": "It removes the need to manage encryption keys"
+        },
+        {
+          "id": "c",
+          "text": "It shortens the legal retention period for all invoices"
+        },
+        {
+          "id": "d",
+          "text": "It takes the card numbers out of the retailer's scope"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Once the retailer stores only tokens, the card data sits with the provider and fewer of its systems fall inside the audit scope. Backups are still needed, keys are still managed for other data, and the retention of invoices is set by law rather than by the token design.",
+    "acronyms": [],
+    "searchTerm": "tokenization reduce scope",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 1,
+    "stem": "A customer asks a company to delete the personal data it holds about them. Which right is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The right to erasure"
+        },
+        {
+          "id": "b",
+          "text": "The right to portability"
+        },
+        {
+          "id": "c",
+          "text": "The right to rectification"
+        },
+        {
+          "id": "d",
+          "text": "The right of access"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Erasure is the right to have personal data deleted when there is no remaining lawful reason to keep it. Portability is about receiving a copy in a usable format, rectification is about correcting errors, and access is about seeing the data.",
+    "acronyms": [
+      "GDPR"
+    ],
+    "searchTerm": "right to erasure request",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "A sign-up form asks for a birth date, a salary and hobbies that the service never uses. Which principle does this break?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Accuracy of the stored records"
+        },
+        {
+          "id": "b",
+          "text": "Data minimization"
+        },
+        {
+          "id": "c",
+          "text": "Integrity"
+        },
+        {
+          "id": "d",
+          "text": "Accountability"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Minimization says to collect only what the service needs, and these fields serve no purpose. Accuracy is about correct values, integrity is about protection from loss or change, and accountability is about being able to show compliance.",
+    "acronyms": [
+      "GDPR"
+    ],
+    "searchTerm": "data minimization collection",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "A newsletter has no record of how each subscriber agreed to receive it. Which requirement is unmet?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A backup of the subscriber list"
+        },
+        {
+          "id": "b",
+          "text": "A written retention schedule for the list"
+        },
+        {
+          "id": "c",
+          "text": "A lawful basis for the processing"
+        },
+        {
+          "id": "d",
+          "text": "A mask on the email column"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Sending marketing requires a lawful basis, and consent has to be recorded so the company can show it. A backup, a retention schedule and a mask say nothing about why the processing is allowed.",
+    "acronyms": [
+      "GDPR"
+    ],
+    "searchTerm": "lawful basis consent record",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 3,
+    "stem": "A company moves customer data from the European Union to a country with no adequacy decision. What must it put in place?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer retention period for the exported data set"
+        },
+        {
+          "id": "b",
+          "text": "A stronger password policy for staff"
+        },
+        {
+          "id": "c",
+          "text": "A weekly full backup of the database"
+        },
+        {
+          "id": "d",
+          "text": "Standard contractual clauses with the receiver"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A transfer to a country without an adequacy decision needs a legal safeguard, and standard contractual clauses are the usual one. Longer retention, stronger passwords and more backups do not make the transfer lawful.",
+    "acronyms": [
+      "GDPR"
+    ],
+    "searchTerm": "cross border transfer clauses",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "A regulation requires invoices for seven years, and finance reads them only for two. What should happen after the second year?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the records to long-term archive"
+        },
+        {
+          "id": "b",
+          "text": "Delete the records at once"
+        },
+        {
+          "id": "c",
+          "text": "Mask the invoice amounts"
+        },
+        {
+          "id": "d",
+          "text": "Copy the records to the test system"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The records must stay for seven years but no longer need fast access, so they move to archive storage. Deleting them breaks the rule, masking does not change the retention duty, and a test copy adds risk without a purpose.",
+    "acronyms": [],
+    "searchTerm": "archive versus delete retention",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 3,
+    "stem": "A data loss prevention rule blocks every message that contains a 16-digit number, including order references. What is the best fix?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn the rule off for all staff"
+        },
+        {
+          "id": "b",
+          "text": "Add a context check for card patterns"
+        },
+        {
+          "id": "c",
+          "text": "Block every outgoing message"
+        },
+        {
+          "id": "d",
+          "text": "Delete the rule and rely on annual training"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Order references and card numbers both have 16 digits, so the rule needs a second test such as the issuer prefix or the surrounding text. Turning it off, blocking all mail or deleting the rule loses the protection the company needs.",
+    "acronyms": [],
+    "searchTerm": "false positive tuning rule",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "A team needs realistic test data without real customer identities. Which approach fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Copy production and restrict access"
+        },
+        {
+          "id": "b",
+          "text": "Use production and mask nothing at all"
+        },
+        {
+          "id": "c",
+          "text": "Use invented names and email addresses"
+        },
+        {
+          "id": "d",
+          "text": "Keep production data and log every query"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Invented values give testers realistic shapes without exposing anyone. A restricted copy still holds real identities, an unmasked copy exposes them, and logging queries records the exposure rather than removing it.",
+    "acronyms": [],
+    "searchTerm": "synthetic test data",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "Why do teams label data as public, internal or confidential?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To choose the font and the colour of each report page"
+        },
+        {
+          "id": "b",
+          "text": "To count the rows in every table"
+        },
+        {
+          "id": "c",
+          "text": "To decide which index to build"
+        },
+        {
+          "id": "d",
+          "text": "To apply the right retention and access rules"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A classification label drives which people may see the data and how long it is kept. Report styling, row counts and index choice are unrelated to the label.",
+    "acronyms": [],
+    "searchTerm": "data classification labels",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "An auditor asks for proof that access reviews happen. What is the best evidence?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Signed review records with dates and reviewers"
+        },
+        {
+          "id": "b",
+          "text": "A verbal statement from the team lead"
+        },
+        {
+          "id": "c",
+          "text": "A copy of the database schema"
+        },
+        {
+          "id": "d",
+          "text": "A list of installed patches"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Dated and signed records show that each review happened and who performed it. A spoken assurance cannot be checked, and a schema or patch list is evidence about a different control.",
+    "acronyms": [],
+    "searchTerm": "audit evidence access review",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "A person asks for a copy of the data that a company holds about them. What must the company do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Refuse, because the data is internal to the company"
+        },
+        {
+          "id": "b",
+          "text": "Provide the data within the legal deadline"
+        },
+        {
+          "id": "c",
+          "text": "Charge a fee for the full archive"
+        },
+        {
+          "id": "d",
+          "text": "Delete the data instead of exporting it"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A request for a copy must be answered within the deadline set by the law, usually with no fee. Refusing on the grounds that the data is internal, charging for an archive or deleting the data instead are all non-compliant answers.",
+    "acronyms": [
+      "GDPR"
+    ],
+    "searchTerm": "data subject access request",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "A breach exposes customer records. Under the General Data Protection Regulation, how soon must the regulator be told?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Within 30 days of discovery"
+        },
+        {
+          "id": "b",
+          "text": "Within 7 days of discovery"
+        },
+        {
+          "id": "c",
+          "text": "Within 72 hours of discovery"
+        },
+        {
+          "id": "d",
+          "text": "At the next annual audit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The regulation sets 72 hours from the moment the breach is known. Thirty days, seven days and the next audit are all later than the deadline and would leave the company in breach of the notification rule.",
+    "acronyms": [
+      "GDPR"
+    ],
+    "searchTerm": "breach notification deadline",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 3,
+    "stem": "A company runs one database per region to meet residency rules. What is the main cost of this design?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Fewer backups are needed in total"
+        },
+        {
+          "id": "b",
+          "text": "The schema cannot use any indexes at all"
+        },
+        {
+          "id": "c",
+          "text": "Queries become read-only everywhere"
+        },
+        {
+          "id": "d",
+          "text": "Each region must be operated and patched"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Every regional copy is a separate system, so patching, monitoring and backup work multiply. Residency does not reduce backups, block indexes or force read-only queries.",
+    "acronyms": [],
+    "searchTerm": "regional database operating cost",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 3,
+    "stem": "A retention rule deletes records after 180 days, but backups run for a year. What must the policy say about backups?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "How long backups may keep the deleted records"
+        },
+        {
+          "id": "b",
+          "text": "That backups never contain deleted rows"
+        },
+        {
+          "id": "c",
+          "text": "That backups run only on weekdays"
+        },
+        {
+          "id": "d",
+          "text": "That backups are stored off-site"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Backups outlive the live rows, so the policy needs a limit on how long those copies keep the deleted records. Claiming that backups never hold them is untrue, and the schedule and location do not settle the retention question.",
+    "acronyms": [],
+    "searchTerm": "backup retention deleted records",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which TWO items are personally identifiable information?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A full name with a home address"
+        },
+        {
+          "id": "b",
+          "text": "A product serial number"
+        },
+        {
+          "id": "c",
+          "text": "A mobile phone number"
+        },
+        {
+          "id": "d",
+          "text": "A warehouse temperature reading"
+        },
+        {
+          "id": "e",
+          "text": "A store's daily sales total"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A name with an address and a phone number each point to one person. A product serial number, a temperature reading and a sales total describe things or aggregates.",
+    "acronyms": [
+      "PII"
+    ],
+    "searchTerm": "identifiable information examples",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO changes reduce the scope of a card data audit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Store only a payment token"
+        },
+        {
+          "id": "b",
+          "text": "Keep the full card number for five years"
+        },
+        {
+          "id": "c",
+          "text": "Let the payment provider hold the card data"
+        },
+        {
+          "id": "d",
+          "text": "Copy card numbers into the reporting database"
+        },
+        {
+          "id": "e",
+          "text": "Send card numbers to finance by email"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Storing only tokens and leaving the card data with the provider both shrink the systems that hold it. Long retention, reporting copies and email each add systems and people to the audit.",
+    "acronyms": [
+      "PCI DSS"
+    ],
+    "searchTerm": "card data audit scope",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO facts belong in a data retention schedule?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The record type and its owner"
+        },
+        {
+          "id": "b",
+          "text": "The colour of the dashboard tiles"
+        },
+        {
+          "id": "c",
+          "text": "How long the record is kept"
+        },
+        {
+          "id": "d",
+          "text": "The name of the backup operator"
+        },
+        {
+          "id": "e",
+          "text": "The number of columns in the table"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A schedule names what is kept, who owns it and for how long. Dashboard styling, the backup operator and the column count do not decide retention.",
+    "acronyms": [],
+    "searchTerm": "retention schedule contents",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are principles of the General Data Protection Regulation?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Minimization of collected data"
+        },
+        {
+          "id": "b",
+          "text": "Indefinite storage of every record"
+        },
+        {
+          "id": "c",
+          "text": "Accuracy of the stored data"
+        },
+        {
+          "id": "d",
+          "text": "Open public access to all records"
+        },
+        {
+          "id": "e",
+          "text": "Sale of personal data to third parties"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Minimization and accuracy are two of the regulation's principles for personal data. Storing everything forever, publishing it and selling it all conflict with the same rules.",
+    "acronyms": [
+      "GDPR"
+    ],
+    "searchTerm": "gdpr principles accuracy",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-match-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Match each situation to the rule that governs it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "A person asks for their account data to be deleted"
+        },
+        {
+          "id": "p2",
+          "text": "A merchant stores card numbers for later charges"
+        },
+        {
+          "id": "p3",
+          "text": "A country requires health records to stay inside its borders"
+        },
+        {
+          "id": "p4",
+          "text": "A company keeps invoices for seven years, then removes them"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "The right to erasure"
+        },
+        {
+          "id": "c2",
+          "text": "Card data protection rules"
+        },
+        {
+          "id": "c3",
+          "text": "A data residency requirement"
+        },
+        {
+          "id": "c4",
+          "text": "A retention policy"
+        },
+        {
+          "id": "c5",
+          "text": "A masking policy"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4"
+      }
+    },
+    "explanation": "A deletion request is the erasure right, stored card numbers fall under the card data standard, a border rule is residency, and a fixed keep-and-remove period is a retention policy. Masking is not involved because each value stays complete.",
+    "partExplanations": {
+      "p1": "A request to delete personal data is the right to erasure.",
+      "p2": "Stored card numbers fall under the card data security rules.",
+      "p3": "A rule about where the data may sit is a residency requirement.",
+      "p4": "A fixed period for keeping and removing records is a retention policy."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-buckets-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 1,
+    "pbqWeight": 5,
+    "stem": "Sort each item into the data class it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Personal data"
+        },
+        {
+          "id": "b2",
+          "text": "Health data"
+        },
+        {
+          "id": "b3",
+          "text": "Neither"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "A customer email address"
+        },
+        {
+          "id": "i2",
+          "text": "A lab result for a named patient"
+        },
+        {
+          "id": "i3",
+          "text": "The number of units sold today"
+        },
+        {
+          "id": "i4",
+          "text": "A home address with a date of birth"
+        },
+        {
+          "id": "i5",
+          "text": "A prescription written for a named patient"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b3",
+        "i4": "b1",
+        "i5": "b2"
+      }
+    },
+    "explanation": "Contact and identity details are personal data, while a result or a prescription tied to a patient is health data. A daily sales total describes no person and is neither.",
+    "partExplanations": {
+      "i1": "An email address identifies a customer, so it is personal data.",
+      "i2": "A lab result linked to a patient is health data.",
+      "i3": "A sales total is an aggregate, not data about a person.",
+      "i4": "An address with a birth date identifies a person, so it is personal data.",
+      "i5": "A prescription for a patient is health data."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-buckets-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Sort each record by the retention action that its state calls for.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Keep in production"
+        },
+        {
+          "id": "b2",
+          "text": "Move to archive"
+        },
+        {
+          "id": "b3",
+          "text": "Delete now"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "An open support ticket from this week"
+        },
+        {
+          "id": "i2",
+          "text": "A closed invoice from four years ago, inside its legal period"
+        },
+        {
+          "id": "i3",
+          "text": "A marketing click log past its 30-day window"
+        },
+        {
+          "id": "i4",
+          "text": "A contract that is still active"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b3",
+        "i4": "b1"
+      }
+    },
+    "explanation": "Work in progress and active agreements stay in production, a closed record that must be held but is rarely read moves to archive, and a log beyond its stated window is deleted.",
+    "partExplanations": {
+      "i1": "The ticket is open, so it stays in production.",
+      "i2": "The invoice is closed but must be held, so it moves to archive.",
+      "i3": "The log is past its window, so it is deleted now.",
+      "i4": "The contract is active, so it stays in production."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-2-buckets-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Sort each case by the state of the data that a loss prevention control inspects.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "In motion"
+        },
+        {
+          "id": "b2",
+          "text": "At rest"
+        },
+        {
+          "id": "b3",
+          "text": "In use"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "An email with a card number leaving the company"
+        },
+        {
+          "id": "i2",
+          "text": "A file share that holds customer records"
+        },
+        {
+          "id": "i3",
+          "text": "A query result held in an analyst's session memory"
+        },
+        {
+          "id": "i4",
+          "text": "A backup tape sitting in a vault"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b3",
+        "i4": "b2"
+      }
+    },
+    "explanation": "An email crosses the network, a file share and a tape are stored, and a result inside a running session is in use. Each state needs its own inspection point.",
+    "partExplanations": {
+      "i1": "The message is travelling, so the data is in motion.",
+      "i2": "The share stores the files, so the data is at rest.",
+      "i3": "The result sits in memory during the session, so the data is in use.",
+      "i4": "The tape is stored, so the data is at rest."
+    },
+    "acronyms": [],
+    "status": "approved"
+  }
+]

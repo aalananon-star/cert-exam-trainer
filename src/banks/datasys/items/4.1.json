@@ -1,0 +1,1339 @@
+[
+  {
+    "id": "ds2-4-1-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A team encrypts its database backups but keeps the encryption key in a file on the same server. A copy of the backup is stolen. Why does the key placement defeat the protection?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Backup files are never encrypted in practice"
+        },
+        {
+          "id": "b",
+          "text": "File encryption only works on the database files"
+        },
+        {
+          "id": "c",
+          "text": "The key can be used only once, then it expires"
+        },
+        {
+          "id": "d",
+          "text": "The key is copied along with the backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The key file sits on the same host, so anyone who takes the backup can take the key too and read the data. Backup files can be encrypted like any other file, file encryption does not care which files it protects, and keys are reusable until they are rotated or destroyed.",
+    "acronyms": [],
+    "searchTerm": "backup key storage weakness",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 1,
+    "stem": "A web form encrypts a card number on the user's device before sending it to the server. Which term describes this control?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Encryption in transit"
+        },
+        {
+          "id": "b",
+          "text": "Client-side encryption"
+        },
+        {
+          "id": "c",
+          "text": "Transparent data encryption"
+        },
+        {
+          "id": "d",
+          "text": "Column masking"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Client-side encryption runs on the user's device, so the plain value never leaves the client. Encryption in transit protects the channel but starts after the data leaves the device, transparent data encryption protects files on the server, and masking replaces part of a value rather than encrypting it.",
+    "acronyms": [],
+    "searchTerm": "client side encryption device",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which state of data does confidential computing protect?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Data at rest on disk"
+        },
+        {
+          "id": "b",
+          "text": "Data in motion on the network"
+        },
+        {
+          "id": "c",
+          "text": "Data in use in memory"
+        },
+        {
+          "id": "d",
+          "text": "Data in a backup archive"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Confidential computing protects data while a processor works on it, using hardware that keeps memory private to the workload. Data at rest is covered by disk encryption, data in motion by transport encryption, and archived data by encryption at rest.",
+    "acronyms": [],
+    "searchTerm": "confidential computing data in use",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 1,
+    "stem": "Support agents must confirm a caller's identity but must not see the full card number. Which technique fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Data masking"
+        },
+        {
+          "id": "b",
+          "text": "Anonymization"
+        },
+        {
+          "id": "c",
+          "text": "Suppression"
+        },
+        {
+          "id": "d",
+          "text": "Pseudonymization"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Masking hides part of each value, such as all but the last four characters, while the record stays usable. Anonymization removes the link to the person entirely, suppression leaves values or rows out, and pseudonymization swaps in a substitute value, none of which lets an agent check a number the caller reads out.",
+    "acronyms": [],
+    "searchTerm": "data masking card number",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "An analytics team receives a dataset that must not be reversible, even when it is combined with public records. Which treatment meets that goal?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Anonymization"
+        },
+        {
+          "id": "b",
+          "text": "Masking"
+        },
+        {
+          "id": "c",
+          "text": "Tokenization"
+        },
+        {
+          "id": "d",
+          "text": "Column encryption"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Anonymization breaks the link to the individual, so the result cannot be attributed back even with other sources. Masking keeps a partial value that often still identifies a person, tokenization is reversible by the token holder, and encrypted values are decrypted by whoever holds the key.",
+    "acronyms": [],
+    "searchTerm": "anonymization irreversibility analysis",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 1,
+    "stem": "A health report leaves out any cell that counts fewer than five patients. Which data protection technique is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Anonymization"
+        },
+        {
+          "id": "b",
+          "text": "Suppression"
+        },
+        {
+          "id": "c",
+          "text": "Tokenization"
+        },
+        {
+          "id": "d",
+          "text": "Encryption at rest"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Suppression withholds small counts that could point to one person. Anonymization would strip identifying fields from the whole set, tokenization would replace values with references, and encryption would hide the bytes rather than the count.",
+    "acronyms": [],
+    "searchTerm": "small cell suppression",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A records team must destroy data on decommissioned disks quickly and prove the data is unreadable. Which method meets both needs?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Overwrite the files with random data"
+        },
+        {
+          "id": "b",
+          "text": "Delete the rows from the table"
+        },
+        {
+          "id": "c",
+          "text": "Destroy the encryption key that protected them"
+        },
+        {
+          "id": "d",
+          "text": "Remove the disk from the server rack"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Destroying the key makes every encrypted block unreadable at once and leaves an auditable record of the act. Overwriting takes proportional time and can miss blocks, deleting rows leaves copies in files and backups, and removing the disk only moves the problem.",
+    "acronyms": [],
+    "searchTerm": "crypto shredding decommissioned disks",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A quarterly review finds 40 database accounts that have not signed in for a year but are still enabled. What is the best action?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reset each password and keep the accounts"
+        },
+        {
+          "id": "b",
+          "text": "Move the accounts to a read-only role"
+        },
+        {
+          "id": "c",
+          "text": "Add the accounts to a monitoring report"
+        },
+        {
+          "id": "d",
+          "text": "Disable the accounts and ask their owners"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Unused accounts are a standing risk, so they are disabled first and the owner confirms whether the account is still needed. A new password keeps the entry live, a read-only role still allows access, and a report records the risk without removing it.",
+    "acronyms": [],
+    "searchTerm": "dormant account review",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "During a security audit, the team reviews connection requests to the database. What does that review detect best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Slow queries that need a new index"
+        },
+        {
+          "id": "b",
+          "text": "Tables that have grown past their quota"
+        },
+        {
+          "id": "c",
+          "text": "Access from hosts or networks that should not connect"
+        },
+        {
+          "id": "d",
+          "text": "Jobs that failed during the nightly load"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The source addresses in the connection log show who reaches the database, so an unknown host or range stands out. Query time, table size and job status are useful, but they describe performance and operations rather than who is allowed in.",
+    "acronyms": [],
+    "searchTerm": "connection request audit",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "An administrator suspects an intruder changed rows in a production table. What should the administrator capture first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A new full backup of the affected database"
+        },
+        {
+          "id": "b",
+          "text": "A copy of the table and log files, with hashes"
+        },
+        {
+          "id": "c",
+          "text": "A list of all users who are currently connected"
+        },
+        {
+          "id": "d",
+          "text": "A screenshot of the query tool window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Forensics start with an unchanged copy of the evidence plus hashes, so later checks can prove the copy was not altered. A new backup overwrites or adds state, a user list is one small fact, and a screenshot is easy to edit and holds little detail.",
+    "acronyms": [],
+    "searchTerm": "forensic copy evidence hash",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A code audit finds a procedure that builds its statement by joining user input to SQL text. Which change removes the flaw?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Log the finished statement before it runs"
+        },
+        {
+          "id": "b",
+          "text": "Limit the procedure to one schema"
+        },
+        {
+          "id": "c",
+          "text": "Pass the input as bound parameters"
+        },
+        {
+          "id": "d",
+          "text": "Run the procedure under a read-only account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Bound parameters send the input as data, so it can never change the statement. Logging keeps a record of the bad statement, a single schema still accepts the injected text, and a read-only account limits damage without closing the hole.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "bound parameters injection fix",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "An audit finds a database password written in a configuration file that is committed to source control. Which response fixes the cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the file to the ignore list and keep the password"
+        },
+        {
+          "id": "b",
+          "text": "Change the password every quarter, in the same file"
+        },
+        {
+          "id": "c",
+          "text": "Restrict the repository to the database team"
+        },
+        {
+          "id": "d",
+          "text": "Move the secret to a vault and rotate the password"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The secret leaves the file, is rotated because it was exposed, and lives where access is controlled and logged. An ignore rule does not remove the history, a scheduled change leaves the secret in the file, and a smaller audience still has the password.",
+    "acronyms": [],
+    "searchTerm": "secret in source control",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 3,
+    "stem": "Analysts need the salary column for reporting but must not read individual amounts. Which control fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Column-level encryption with a key the analysts lack"
+        },
+        {
+          "id": "b",
+          "text": "A full backup of the salary table each night"
+        },
+        {
+          "id": "c",
+          "text": "A read-only account on the whole payroll schema"
+        },
+        {
+          "id": "d",
+          "text": "Row-level security on the employee table"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Encrypting the column keeps the individual values unreadable to a role without the key, while totals can be produced by a controlled path. A backup protects a copy, a schema-wide read account exposes every column, and row-level security filters rows without hiding the amount.",
+    "acronyms": [],
+    "searchTerm": "column level encryption reporting",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A payment service replaces each card number with a reference value and keeps the mapping in a separate vault. What is the main property of the reference?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It can be reversed with a public algorithm"
+        },
+        {
+          "id": "b",
+          "text": "It is useless without access to the vault"
+        },
+        {
+          "id": "c",
+          "text": "It keeps the same length as the card number"
+        },
+        {
+          "id": "d",
+          "text": "It can be joined to the card number directly"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A token means nothing on its own, because only the vault can map it back to the card number. It is not a reversible public scheme, its length is a design choice rather than a protection, and a direct join would defeat the separation.",
+    "acronyms": [],
+    "searchTerm": "tokenization vault reference",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 1,
+    "stem": "A team refreshes its test database from a production copy every night. Which step must come before the analysts use it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compress the copy to save disk space"
+        },
+        {
+          "id": "b",
+          "text": "Reindex every table in the copy"
+        },
+        {
+          "id": "c",
+          "text": "Mask the sensitive columns in the copy"
+        },
+        {
+          "id": "d",
+          "text": "Grant every analyst full access to the copy"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Test and development copies carry real personal data unless it is masked or replaced first. Compression and reindexing are housekeeping, and wide access on the copy is the opposite of the goal.",
+    "acronyms": [],
+    "searchTerm": "mask production copy test",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 3,
+    "stem": "An engineer deletes old rows from a table to meet a retention rule. Which gap remains?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The rows are still present in backups and replicas"
+        },
+        {
+          "id": "b",
+          "text": "The table keeps its indexes after the delete"
+        },
+        {
+          "id": "c",
+          "text": "The database log grows during the delete"
+        },
+        {
+          "id": "d",
+          "text": "The rows cannot be counted after the delete"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A delete in the live table leaves the same rows in earlier backups and in any replica, so the policy must cover those copies too. Indexes surviving a delete is normal, log growth is expected, and counting is not a data protection issue.",
+    "acronyms": [],
+    "searchTerm": "deleted rows remain backups",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "An application connects to its database with certificate validation turned off. What risk follows?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A host in the middle can read the traffic"
+        },
+        {
+          "id": "b",
+          "text": "The database cannot use an encrypted disk"
+        },
+        {
+          "id": "c",
+          "text": "The account cannot use a password login"
+        },
+        {
+          "id": "d",
+          "text": "The server must restart after each connection"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Without validation the client accepts any certificate, so an impostor can stand in the path and read or change the session. Disk encryption, password sign-in and server restarts are unrelated to how the certificate is checked.",
+    "acronyms": [],
+    "searchTerm": "certificate validation disabled risk",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A database holds decrypted rows in memory while a query runs. Which protection reduces the risk of a memory dump?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Whole-disk encryption"
+        },
+        {
+          "id": "b",
+          "text": "Confidential computing"
+        },
+        {
+          "id": "c",
+          "text": "Backup encryption"
+        },
+        {
+          "id": "d",
+          "text": "Network segmentation"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Confidential computing keeps memory private to the running workload, so a dump from outside that boundary fails. Disk and backup encryption protect stored copies, and segmentation limits which hosts can connect but not what is read from memory.",
+    "acronyms": [],
+    "searchTerm": "memory dump confidential computing",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A server is retired. Which action makes the data on its disks unreadable before disposal?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the database files with the operating system"
+        },
+        {
+          "id": "b",
+          "text": "Remove the disk and store it in a locked room"
+        },
+        {
+          "id": "c",
+          "text": "Crypto-shred the volume, then verify a sample"
+        },
+        {
+          "id": "d",
+          "text": "Format the volume with the default options"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Crypto-shredding destroys the key so the encrypted blocks are unreadable, and a sample check proves the result. A file delete leaves the blocks, storage in a room defers disposal, and a quick format leaves most data in place.",
+    "acronyms": [],
+    "searchTerm": "disk disposal crypto shred",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A review finds that the reporting application connects with an account that holds `GRANT ALL` on every schema. Which change follows least privilege?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the grants and add an audit trigger"
+        },
+        {
+          "id": "b",
+          "text": "Grant only the read rights that the reports use"
+        },
+        {
+          "id": "c",
+          "text": "Give the account a longer, stronger password"
+        },
+        {
+          "id": "d",
+          "text": "Move the reports to a separate server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Least privilege gives the account exactly the rights the reports need, which here is read access to a few objects. An audit trigger records misuse after the fact, a stronger password protects a role that is still too broad, and a new server changes nothing about the grants.",
+    "acronyms": [],
+    "searchTerm": "least privilege reporting account",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 3,
+    "stem": "A team rotates its encryption keys each quarter but keeps the previous key in the vault. Why?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To decrypt data that was written before the rotation"
+        },
+        {
+          "id": "b",
+          "text": "To speed up the next rotation of the keys"
+        },
+        {
+          "id": "c",
+          "text": "To let auditors read the current data"
+        },
+        {
+          "id": "d",
+          "text": "To reuse the key if the new one is lost"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Old ciphertext stays readable only with the key that produced it, so the previous key is kept for reads until the data is re-encrypted. Rotation speed does not depend on old keys, auditors do not need them, and falling back to an old key would undo the rotation.",
+    "acronyms": [],
+    "searchTerm": "key rotation old data",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which TWO controls protect data in motion?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "TLS on the database connection"
+        },
+        {
+          "id": "b",
+          "text": "Full-disk encryption on the server"
+        },
+        {
+          "id": "c",
+          "text": "A VPN tunnel between two sites"
+        },
+        {
+          "id": "d",
+          "text": "Column masking on the salary table"
+        },
+        {
+          "id": "e",
+          "text": "A nightly full backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "TLS encrypts a session and a VPN encrypts traffic between sites, so both protect data while it travels. Disk encryption protects stored files, masking changes the values rather than the channel, and a backup copies data without securing the path.",
+    "acronyms": [
+      "TLS",
+      "VPN"
+    ],
+    "searchTerm": "data in motion controls",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO steps make a released dataset harder to re-identify?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove direct identifiers such as names"
+        },
+        {
+          "id": "b",
+          "text": "Keep the exact date of birth for each row"
+        },
+        {
+          "id": "c",
+          "text": "Generalize ages into ranges"
+        },
+        {
+          "id": "d",
+          "text": "Keep the full postal code for each row"
+        },
+        {
+          "id": "e",
+          "text": "Store the mapping table beside the dataset"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Removing direct identifiers and grouping values into ranges both reduce the detail that allows a match to another source. Exact dates, full postal codes and a mapping held with the data each give a way back to the person.",
+    "acronyms": [],
+    "searchTerm": "reidentification reduce detail",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A security audit of database accounts should include which TWO checks?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Accounts with no sign-in for a long period"
+        },
+        {
+          "id": "b",
+          "text": "Connection requests from unexpected hosts"
+        },
+        {
+          "id": "c",
+          "text": "Rewrite of every stored procedure"
+        },
+        {
+          "id": "d",
+          "text": "Rebuild of every index in the schema"
+        },
+        {
+          "id": "e",
+          "text": "Shortening of the backup retention"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "An account audit asks who still needs access and where sessions come from, so dormant accounts and odd source hosts are the findings it seeks. Rewriting code, rebuilding indexes and changing retention belong to other reviews.",
+    "acronyms": [],
+    "searchTerm": "account audit checks",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 3,
+    "stem": "A code audit of database code looks for which TWO problems?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Credentials written into the source"
+        },
+        {
+          "id": "b",
+          "text": "Statements built by joining user input"
+        },
+        {
+          "id": "c",
+          "text": "Missing statistics on a large table"
+        },
+        {
+          "id": "d",
+          "text": "Slow index builds during a release"
+        },
+        {
+          "id": "e",
+          "text": "Unused space in a data file"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A code audit reads the code for secrets and for input that can change a statement, which are security defects. Statistics, index build time and free space are performance and storage topics.",
+    "acronyms": [],
+    "searchTerm": "code audit credentials injection",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-match-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 1,
+    "pbqWeight": 4,
+    "stem": "Match each situation to the protection it needs.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "A backup file that sits on an encrypted volume"
+        },
+        {
+          "id": "p2",
+          "text": "A query result travelling from the server to an application"
+        },
+        {
+          "id": "p3",
+          "text": "A value encrypted by the browser before upload"
+        },
+        {
+          "id": "p4",
+          "text": "A card number replaced by a reference held in a vault"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Encryption at rest"
+        },
+        {
+          "id": "c2",
+          "text": "Encryption in transit"
+        },
+        {
+          "id": "c3",
+          "text": "Client-side encryption"
+        },
+        {
+          "id": "c4",
+          "text": "Tokenization"
+        },
+        {
+          "id": "c5",
+          "text": "Data masking"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4"
+      }
+    },
+    "explanation": "A stored backup is protected at rest, a result on the network is protected in transit, encryption done on the device is client-side, and a reference held in a vault is tokenization. Masking is not used here because each value stays fully usable.",
+    "partExplanations": {
+      "p1": "The file is stored, so its protection is encryption at rest.",
+      "p2": "The result crosses the network, so the session needs encryption in transit.",
+      "p3": "The device encrypts before sending, which is client-side encryption.",
+      "p4": "The reference only maps back through the vault, which is tokenization."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-match-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Match each data protection technique to the result it produces.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Only the last four digits of a card stay visible"
+        },
+        {
+          "id": "p2",
+          "text": "A person can no longer be linked to any row"
+        },
+        {
+          "id": "p3",
+          "text": "A table cell is left blank because its count is small"
+        },
+        {
+          "id": "p4",
+          "text": "A key is destroyed so stored blocks cannot be read"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Masking"
+        },
+        {
+          "id": "c2",
+          "text": "Anonymization"
+        },
+        {
+          "id": "c3",
+          "text": "Suppression"
+        },
+        {
+          "id": "c4",
+          "text": "Destruction through key loss"
+        },
+        {
+          "id": "c5",
+          "text": "Tokenization"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4"
+      }
+    },
+    "explanation": "Partial hiding is masking, a broken link to the person is anonymization, a withheld small cell is suppression, and unreadable blocks after key loss are destruction. Tokenization would substitute a reference value instead.",
+    "partExplanations": {
+      "p1": "Hiding part of the value while the record stays usable is masking.",
+      "p2": "Removing the link to the individual is anonymization.",
+      "p3": "Leaving a small cell out is suppression.",
+      "p4": "Destroying the key makes the stored data unreadable, which is destruction."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-config-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Set the masking policy for a nightly copy of the customer table that the test team uses.",
+    "payload": {
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Column to mask",
+          "options": [
+            {
+              "id": "a",
+              "text": "Order total"
+            },
+            {
+              "id": "b",
+              "text": "Card number"
+            },
+            {
+              "id": "c",
+              "text": "Order status"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "label": "Masking method",
+          "options": [
+            {
+              "id": "a",
+              "text": "Keep the last four characters"
+            },
+            {
+              "id": "b",
+              "text": "Keep the full value"
+            },
+            {
+              "id": "c",
+              "text": "Drop the row that holds it"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "label": "Exempt role",
+          "options": [
+            {
+              "id": "a",
+              "text": "Every administrator"
+            },
+            {
+              "id": "b",
+              "text": "Every analyst"
+            },
+            {
+              "id": "c",
+              "text": "No role is exempt"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "f1": "b",
+        "f2": "a",
+        "f3": "c"
+      }
+    },
+    "explanation": "The card number is the sensitive value, so it is masked rather than the amount or the status. Keeping the last four characters still lets a tester match a record, and no role is exempt because the copy must not carry readable card data.",
+    "partExplanations": {
+      "f1": "The card number identifies a payment instrument, so it is the column to mask.",
+      "f2": "Keeping the last four characters hides the rest while the record stays usable in a test.",
+      "f3": "An exemption for any role would leave readable card data in the copy."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-1-config-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Configure the quarterly security audit of database accounts.",
+    "payload": {
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Accounts to flag",
+          "options": [
+            {
+              "id": "a",
+              "text": "Accounts with no sign-in for 90 days"
+            },
+            {
+              "id": "b",
+              "text": "Accounts that own a table"
+            },
+            {
+              "id": "c",
+              "text": "Accounts created this week"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "label": "Connection evidence to review",
+          "options": [
+            {
+              "id": "a",
+              "text": "Slow query timings"
+            },
+            {
+              "id": "b",
+              "text": "Requests by source host"
+            },
+            {
+              "id": "c",
+              "text": "Table growth rates"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "label": "Action on a flagged account",
+          "options": [
+            {
+              "id": "a",
+              "text": "Delete it at once"
+            },
+            {
+              "id": "b",
+              "text": "Keep it and note it in the report"
+            },
+            {
+              "id": "c",
+              "text": "Disable it and ask the owner"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "f1": "a",
+        "f2": "b",
+        "f3": "c"
+      }
+    },
+    "explanation": "The audit targets accounts that are idle, reviews where sessions come from, and disables a flagged account while the owner confirms whether it is still needed. Ownership, age and timings do not show unused access, and deleting without a check can break a service.",
+    "partExplanations": {
+      "f1": "A long period without a sign-in is the sign of a dormant account.",
+      "f2": "Source hosts show access from places that should not connect.",
+      "f3": "Disabling stops the access at once, and the owner decides whether the account stays."
+    },
+    "acronyms": [],
+    "status": "approved"
+  }
+]

@@ -1,0 +1,1608 @@
+[
+  {
+    "id": "ds2-2-2-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A vendor needs the table and column design for a new reporting database, with keys and relationships, but must not see storage files or disk layout. Which document fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The physical schema"
+        },
+        {
+          "id": "b",
+          "text": "The logical schema"
+        },
+        {
+          "id": "c",
+          "text": "The maintenance SOP"
+        },
+        {
+          "id": "d",
+          "text": "The backup schedule"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A logical schema describes tables, columns, keys and relationships without any storage detail, which is exactly what the vendor needs. The physical schema adds file groups and disk placement, so it exposes more than the vendor should see. A maintenance SOP and a backup schedule describe operations, not the design of the data.",
+    "acronyms": [
+      "SOP"
+    ],
+    "searchTerm": "logical schema handover",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which item belongs only in a physical schema?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The data type of each column"
+        },
+        {
+          "id": "b",
+          "text": "The foreign keys between tables"
+        },
+        {
+          "id": "c",
+          "text": "The file group for each table"
+        },
+        {
+          "id": "d",
+          "text": "The business name of each table"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "File groups and where a table sits on storage are physical decisions, so they belong in the physical schema. Column data types, foreign keys and table names appear in the logical design too, because they describe meaning and structure rather than storage.",
+    "acronyms": [],
+    "searchTerm": "physical schema file groups",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "A new analyst keeps asking what the column `ord_stat_cd` means and which values it allows. Which document answers this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The data dictionary"
+        },
+        {
+          "id": "b",
+          "text": "The entity relationship diagram"
+        },
+        {
+          "id": "c",
+          "text": "The backup catalog"
+        },
+        {
+          "id": "d",
+          "text": "The connection string"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A data dictionary gives the meaning, type, length and allowed values of each column, so it answers both questions. The entity relationship diagram shows how tables relate, not what a single code column means. A backup catalog lists copies, and a connection string holds access details.",
+    "acronyms": [],
+    "searchTerm": "data dictionary column meaning",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A team widens a column from `VARCHAR(20)` to `VARCHAR(40)`. Which document must change with it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The load balancer health check for the pool"
+        },
+        {
+          "id": "b",
+          "text": "The backup retention policy"
+        },
+        {
+          "id": "c",
+          "text": "The name server zone file"
+        },
+        {
+          "id": "d",
+          "text": "The column data dictionary entry"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The data dictionary records each column's type and length, so a length change makes its entry wrong until it is updated. The health check, the retention policy and the name server zone say nothing about column definitions.",
+    "acronyms": [],
+    "searchTerm": "data dictionary column length",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "In an entity relationship diagram, one customer places many orders and each order belongs to one customer. Which notation shows the many end?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A crow's foot at both ends"
+        },
+        {
+          "id": "b",
+          "text": "A single line with no symbol"
+        },
+        {
+          "id": "c",
+          "text": "A crow's foot at the order end"
+        },
+        {
+          "id": "d",
+          "text": "A circle at the customer end"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A crow's foot marks the many side of a relationship, so it goes at the order end. Crow's feet at both ends would mean many orders may relate to many customers. A plain line shows a relationship, and a circle usually marks the optional or zero side.",
+    "acronyms": [],
+    "searchTerm": "entity relationship crow foot",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "A child table stores `customer_id` so each row links to a parent row. What is this column called in the child table?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A foreign key"
+        },
+        {
+          "id": "b",
+          "text": "A primary key"
+        },
+        {
+          "id": "c",
+          "text": "A candidate key"
+        },
+        {
+          "id": "d",
+          "text": "A composite key"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A column that refers to a key in another table is a foreign key, and the database can enforce that each value matches a parent row. A primary key identifies rows in its own table, a candidate key could serve as that identifier, and a composite key is made of two or more columns.",
+    "acronyms": [],
+    "searchTerm": "foreign key child table",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "A booking system runs thousands of short inserts and updates each minute, and each one touches a single row. Which processing type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "OLAP"
+        },
+        {
+          "id": "b",
+          "text": "ETL"
+        },
+        {
+          "id": "c",
+          "text": "CDC"
+        },
+        {
+          "id": "d",
+          "text": "OLTP"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Many small single-row writes are the normal OLTP pattern. OLAP handles large aggregate reads over history, ETL is a data movement process rather than a workload, and CDC tracks changes so another system can copy them.",
+    "acronyms": [
+      "OLAP",
+      "OLTP",
+      "ETL",
+      "CDC"
+    ],
+    "searchTerm": "OLTP single row writes",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A finance team runs monthly roll-ups across three years of sales history, and the data changes only in the nightly load. Which design fits this workload?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A normalized schema tuned for single-row writes"
+        },
+        {
+          "id": "b",
+          "text": "A denormalized star schema tuned for aggregate reads"
+        },
+        {
+          "id": "c",
+          "text": "A key-value store with no history"
+        },
+        {
+          "id": "d",
+          "text": "A queue that holds one day of events"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Wide aggregate scans over history suit an analytical design, and a star schema that repeats a few descriptive columns avoids long joins on each query. A write-tuned normalized schema fits a booking system, not monthly roll-ups. A key-value store or a one-day queue cannot answer multi-year totals.",
+    "acronyms": [],
+    "searchTerm": "star schema aggregate reads",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "Why does a transaction system usually keep its tables in third normal form?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To make aggregate scans faster"
+        },
+        {
+          "id": "b",
+          "text": "To cut duplicate data and update errors"
+        },
+        {
+          "id": "c",
+          "text": "To avoid the need for backups"
+        },
+        {
+          "id": "d",
+          "text": "To remove the need for indexes"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Normalization stores each fact once, so an update touches one row and cannot leave two copies out of step. It does not speed up aggregate scans; repeated columns often help there. Normalization has no effect on the need for backups or indexes.",
+    "acronyms": [],
+    "searchTerm": "third normal form tradeoff",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "An auditor asks who runs the nightly index rebuild, when it runs, and who to call when it fails. Which document should hold this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The data dictionary"
+        },
+        {
+          "id": "b",
+          "text": "The entity relationship diagram"
+        },
+        {
+          "id": "c",
+          "text": "The maintenance SOP"
+        },
+        {
+          "id": "d",
+          "text": "The physical schema"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A maintenance SOP gives the owner, the schedule and the escalation path for each routine job, which is what the auditor asked for. The data dictionary describes columns, the diagram describes relationships, and the physical schema describes storage layout.",
+    "acronyms": [
+      "SOP"
+    ],
+    "searchTerm": "maintenance SOP escalation",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A payment provider requires proof that security patches are applied within 30 days. Which document records the commitment and the steps that meet it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The vendor compliance SOP"
+        },
+        {
+          "id": "b",
+          "text": "The data dictionary"
+        },
+        {
+          "id": "c",
+          "text": "The logical schema for the payments database"
+        },
+        {
+          "id": "d",
+          "text": "The backup catalog"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A third-party compliance SOP records an outside requirement and the procedure that satisfies it, so it is the right place for the 30-day patch rule. The dictionary and the logical schema describe data, and the backup catalog lists copies, so none of them carries an obligation to a vendor.",
+    "acronyms": [
+      "SOP"
+    ],
+    "searchTerm": "third party compliance patching",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which statement belongs in the organizational compliance section of a database SOP?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "How many rows the orders table holds"
+        },
+        {
+          "id": "b",
+          "text": "The address of the reporting server"
+        },
+        {
+          "id": "c",
+          "text": "The name of the backup vendor's sales contact"
+        },
+        {
+          "id": "d",
+          "text": "Who approves schema changes and where"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Organizational compliance states who may approve a change and where that approval is recorded, so the process can be audited. Row counts and a server address are facts that go stale quickly, and a sales contact is not part of how the team controls changes.",
+    "acronyms": [
+      "SOP"
+    ],
+    "searchTerm": "change approval SOP",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A transfer writes a debit and a credit in one transaction. The server crashes after the debit but before the credit. Which property makes the database undo the debit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Durability"
+        },
+        {
+          "id": "b",
+          "text": "Isolation"
+        },
+        {
+          "id": "c",
+          "text": "Atomicity"
+        },
+        {
+          "id": "d",
+          "text": "Consistency"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Atomicity treats the whole transaction as one unit, so a partly finished transfer is rolled back and the debit disappears. Durability keeps committed work after a crash, which is the opposite situation. Isolation separates concurrent sessions, and consistency keeps declared rules true.",
+    "acronyms": [],
+    "searchTerm": "transaction atomicity rollback",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "A transaction commits, the server loses power, and the change is still present after restart. Which property does this show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Durability"
+        },
+        {
+          "id": "b",
+          "text": "Atomicity"
+        },
+        {
+          "id": "c",
+          "text": "Isolation"
+        },
+        {
+          "id": "d",
+          "text": "Consistency"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Durability means a committed change survives a crash, usually because it reached a log on disk before the commit returned. Atomicity is about all-or-nothing execution, isolation is about concurrent sessions, and consistency is about rules that must stay true.",
+    "acronyms": [],
+    "searchTerm": "committed data survives crash",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "Two sessions update the same row at the same moment, and each one's result looks as if it ran alone. Which property covers this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Atomicity"
+        },
+        {
+          "id": "b",
+          "text": "Consistency"
+        },
+        {
+          "id": "c",
+          "text": "Durability"
+        },
+        {
+          "id": "d",
+          "text": "Isolation"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Isolation controls how much one transaction can see of another, so each result can look as if it ran alone. Atomicity is about partial work, durability is about crashes, and consistency is about the rules the data must obey.",
+    "acronyms": [],
+    "searchTerm": "transaction isolation concurrent sessions",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A product catalog accepts a short delay before every replica shows a new price, in exchange for staying online through a network split. Which consistency model is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "ACID"
+        },
+        {
+          "id": "b",
+          "text": "BASE"
+        },
+        {
+          "id": "c",
+          "text": "OLTP"
+        },
+        {
+          "id": "d",
+          "text": "RPO"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "BASE accepts that replicas may be briefly out of step, which is the trade the catalog makes. ACID would insist that each reader sees the committed state at once. OLTP is a workload type, and RPO is a recovery target rather than a consistency model.",
+    "acronyms": [
+      "ACID",
+      "BASE",
+      "OLTP",
+      "RPO"
+    ],
+    "searchTerm": "BASE eventual consistency catalog",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "What does a BASE design give up compared with an ACID design?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The ability to run on several nodes"
+        },
+        {
+          "id": "b",
+          "text": "Strict immediate consistency"
+        },
+        {
+          "id": "c",
+          "text": "The use of a primary key"
+        },
+        {
+          "id": "d",
+          "text": "The need for backups"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "BASE allows a window in which reads return older values, so strict immediate consistency is the thing given up. It usually runs on several nodes rather than forbidding them. Keys and backups are still needed.",
+    "acronyms": [
+      "BASE",
+      "ACID"
+    ],
+    "searchTerm": "BASE versus ACID consistency",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A delete of a customer row is rejected because orders still point to it. Which rule enforces this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The atomicity of the transaction"
+        },
+        {
+          "id": "b",
+          "text": "Normalization"
+        },
+        {
+          "id": "c",
+          "text": "Referential integrity"
+        },
+        {
+          "id": "d",
+          "text": "Partitioning"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Referential integrity stops a child row from pointing at a parent that no longer exists, so the delete is refused. Atomicity only makes a transaction all-or-nothing, normalization removes duplicate data, and partitioning splits one table across storage units.",
+    "acronyms": [],
+    "searchTerm": "referential integrity delete parent",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which question does the entity relationship diagram answer that the data dictionary does not?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Which tables are related to each other"
+        },
+        {
+          "id": "b",
+          "text": "The allowed values of the status column"
+        },
+        {
+          "id": "c",
+          "text": "The data type of the total column"
+        },
+        {
+          "id": "d",
+          "text": "The owner of the customer table"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The diagram shows entities and how they connect, which the dictionary does not. Allowed values, data types and table ownership are dictionary entries, because they describe a single object rather than a relationship.",
+    "acronyms": [],
+    "searchTerm": "entity relationship diagram relationships",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 3,
+    "stem": "A book can have many authors, and an author can write many books. How is this modeled in a relational schema?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "With a column that lists several author names"
+        },
+        {
+          "id": "b",
+          "text": "With two foreign keys in the book table"
+        },
+        {
+          "id": "c",
+          "text": "With a separate database for each author"
+        },
+        {
+          "id": "d",
+          "text": "With a junction table that holds both keys"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A many-to-many relationship needs a third table with one row per pairing, so each side keeps a single foreign key of its own. A list of names in one column is unstructured and hard to query. Two foreign keys in the book table only allow one author per book, and a database per author splits the data with no way to join it.",
+    "acronyms": [],
+    "searchTerm": "many to many junction table",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "A reporting table repeats the customer name on every order row to avoid a join on each query. What is this called?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Normalization of the order table"
+        },
+        {
+          "id": "b",
+          "text": "Partitioning"
+        },
+        {
+          "id": "c",
+          "text": "Denormalization"
+        },
+        {
+          "id": "d",
+          "text": "Sharding"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Copying a value into more than one row on purpose is denormalization, and the reason here is faster reads. Normalization would remove the copy. Partitioning splits rows by a rule, and sharding spreads rows over several databases.",
+    "acronyms": [],
+    "searchTerm": "denormalization repeated column",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "An order table uses an auto-numbered `id` column as its key instead of the business order number. What is this key called?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A surrogate key"
+        },
+        {
+          "id": "b",
+          "text": "A natural key"
+        },
+        {
+          "id": "c",
+          "text": "A foreign key"
+        },
+        {
+          "id": "d",
+          "text": "A composite key"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A surrogate key has no business meaning and exists only to identify the row, which is what the generated number does. The order number is the natural key because it comes from the business. A foreign key refers to another table, and a composite key spans several columns.",
+    "acronyms": [],
+    "searchTerm": "surrogate versus natural key",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "Where should a team record that version 7 of the schema added the `loyalty_id` column?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "In the load balancer health check configuration"
+        },
+        {
+          "id": "b",
+          "text": "In the name server zone file"
+        },
+        {
+          "id": "c",
+          "text": "In the backup retention policy"
+        },
+        {
+          "id": "d",
+          "text": "In the change log and data dictionary"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The change log records when and why the column appeared, and the dictionary records what it means, so both need the update. Health checks, name resolution and retention policies do not describe table structure.",
+    "acronyms": [],
+    "searchTerm": "schema change log",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A test database is refreshed from production each month. Which step must the SOP add before developers can use the copy?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Drop all indexes in production"
+        },
+        {
+          "id": "b",
+          "text": "Mask personal data in the copy"
+        },
+        {
+          "id": "c",
+          "text": "Restart the production listener"
+        },
+        {
+          "id": "d",
+          "text": "Delete the production backups"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A production copy carries real personal data, so it must be masked before it reaches a wider group. Dropping production indexes, restarting the production listener and deleting backups all damage the live system and do nothing for the test copy.",
+    "acronyms": [
+      "SOP"
+    ],
+    "searchTerm": "test refresh data masking",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which symbol in an entity relationship diagram marks the many end of a relationship?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A small open circle"
+        },
+        {
+          "id": "b",
+          "text": "A crow's foot"
+        },
+        {
+          "id": "c",
+          "text": "A diamond"
+        },
+        {
+          "id": "d",
+          "text": "A double line"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A crow's foot points to the side that can have many rows. An open circle marks an optional or zero minimum, a diamond usually marks a relationship in older notation, and a double line marks a mandatory one-to-one side.",
+    "acronyms": [],
+    "searchTerm": "crow foot notation cardinality",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-026",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which task belongs to physical database design rather than logical design?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Deciding that one customer can place many orders"
+        },
+        {
+          "id": "b",
+          "text": "Naming the attributes of an order"
+        },
+        {
+          "id": "c",
+          "text": "Choosing which indexes to create on a table"
+        },
+        {
+          "id": "d",
+          "text": "Drawing the entity relationship diagram"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Indexes are a storage and access decision, so they belong to physical design. Cardinality, attribute names and the diagram describe meaning and structure, which is logical design.",
+    "acronyms": [],
+    "searchTerm": "physical design index choice",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-027",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A single transaction moves stock between two warehouses. Which TWO properties must the database guarantee when the process stops halfway?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Atomicity"
+        },
+        {
+          "id": "b",
+          "text": "Consistency"
+        },
+        {
+          "id": "c",
+          "text": "High availability"
+        },
+        {
+          "id": "d",
+          "text": "Portability"
+        },
+        {
+          "id": "e",
+          "text": "Vertical scaling"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Atomicity makes the move all-or-nothing, and consistency keeps the stock rules true at the end. High availability, portability and vertical scaling describe the platform, not what one transaction must guarantee.",
+    "acronyms": [],
+    "searchTerm": "atomicity consistency transaction",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-028",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which TWO facts belong in a data dictionary entry for a column?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Its data type and length"
+        },
+        {
+          "id": "b",
+          "text": "Its allowed values or null rule"
+        },
+        {
+          "id": "c",
+          "text": "The name of the backup job"
+        },
+        {
+          "id": "d",
+          "text": "The address of the server"
+        },
+        {
+          "id": "e",
+          "text": "The load balancer port"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A dictionary entry describes the column itself: type, length, allowed values and whether null is accepted. Backup job names, server addresses and load balancer ports belong to operations documents.",
+    "acronyms": [],
+    "searchTerm": "data dictionary entry contents",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-029",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements describe an analytical workload rather than a transaction workload?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It runs few, large aggregate queries"
+        },
+        {
+          "id": "b",
+          "text": "It is read-mostly and refreshed in batches"
+        },
+        {
+          "id": "c",
+          "text": "It handles many single-row inserts per second"
+        },
+        {
+          "id": "d",
+          "text": "It depends on strict normalization for write speed"
+        },
+        {
+          "id": "e",
+          "text": "It stores only the current day of data"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Analytical systems run large aggregate reads over history and are refreshed in batches, so they are read-mostly. Single-row inserts and write-tuned normalization belong to transaction systems, and an analytical store keeps history rather than one day.",
+    "acronyms": [],
+    "searchTerm": "analytical workload characteristics",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-mcq-030",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "A maintenance SOP for the billing database must state which TWO items?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Who runs each job and when it runs"
+        },
+        {
+          "id": "b",
+          "text": "The escalation contact when a job fails"
+        },
+        {
+          "id": "c",
+          "text": "The full entity relationship diagram"
+        },
+        {
+          "id": "d",
+          "text": "The cost of the database licence"
+        },
+        {
+          "id": "e",
+          "text": "The names of all past employees"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A maintenance procedure must say who owns each job, when it runs and whom to call when it fails. A diagram belongs in the design documents, and licence costs and staff history are not part of running the job.",
+    "acronyms": [
+      "SOP"
+    ],
+    "searchTerm": "maintenance SOP contents",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-match-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Match each design artifact to the question it answers.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Logical schema"
+        },
+        {
+          "id": "p2",
+          "text": "Physical schema"
+        },
+        {
+          "id": "p3",
+          "text": "Data dictionary"
+        },
+        {
+          "id": "p4",
+          "text": "Entity relationship diagram"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Which tables, columns and keys exist, with no storage detail"
+        },
+        {
+          "id": "c2",
+          "text": "Which file group holds each table and index"
+        },
+        {
+          "id": "c3",
+          "text": "What each column means and which values it allows"
+        },
+        {
+          "id": "c4",
+          "text": "How the tables relate, and how many rows each side may have"
+        },
+        {
+          "id": "c5",
+          "text": "When the last full backup finished"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4"
+      }
+    },
+    "explanation": "The logical schema names structure, the physical schema adds storage placement, the dictionary explains columns, and the diagram shows relationships. The backup finish time is an operations fact, so it matches none of them.",
+    "partExplanations": {
+      "p1": "A logical schema lists tables, columns and keys without storage detail.",
+      "p2": "A physical schema adds file groups and where data is stored.",
+      "p3": "The dictionary explains each column and its allowed values.",
+      "p4": "The diagram shows relationships and cardinality between tables."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-match-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Match each consistency idea to the statement that describes it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Atomicity"
+        },
+        {
+          "id": "p2",
+          "text": "Durability"
+        },
+        {
+          "id": "p3",
+          "text": "Isolation"
+        },
+        {
+          "id": "p4",
+          "text": "Eventual consistency"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "A transaction leaves no partial work behind"
+        },
+        {
+          "id": "c2",
+          "text": "Committed work survives a crash"
+        },
+        {
+          "id": "c3",
+          "text": "Concurrent sessions do not see each other's half-finished rows"
+        },
+        {
+          "id": "c4",
+          "text": "Replicas converge after a short delay"
+        },
+        {
+          "id": "c5",
+          "text": "Every query returns within one second"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4"
+      }
+    },
+    "explanation": "Atomicity removes partial work, durability keeps committed work, isolation separates sessions, and eventual consistency lets replicas catch up. A one-second response limit is a performance target, not a consistency property.",
+    "partExplanations": {
+      "p1": "Atomicity means all of the transaction happens, or none of it does.",
+      "p2": "Durability keeps a committed change after a crash.",
+      "p3": "Isolation stops sessions from reading each other's uncommitted rows.",
+      "p4": "Eventual consistency allows replicas to lag, then converge."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-diagram-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Label each box in this nightly reporting build.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 40,
+          "w": 160,
+          "h": 60
+        },
+        {
+          "id": "n2",
+          "x": 220,
+          "y": 40,
+          "w": 160,
+          "h": 60
+        },
+        {
+          "id": "n3",
+          "x": 420,
+          "y": 40,
+          "w": 160,
+          "h": 60
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 20,
+          "y": 180,
+          "name": "First box"
+        },
+        {
+          "id": "z2",
+          "x": 220,
+          "y": 180,
+          "name": "Second box"
+        },
+        {
+          "id": "z3",
+          "x": 420,
+          "y": 180,
+          "name": "Third box"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Staging tables loaded from source files"
+        },
+        {
+          "id": "l2",
+          "text": "Transform step that cleans and joins rows"
+        },
+        {
+          "id": "l3",
+          "text": "Reporting tables read by dashboards"
+        },
+        {
+          "id": "l4",
+          "text": "Backup catalog"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3"
+      }
+    },
+    "explanation": "The build loads source files into staging first, cleans and joins them in the transform step, and writes the result to reporting tables. A backup catalog records copies and is not part of this data path.",
+    "partExplanations": {
+      "z1": "Source files land in staging before any cleaning.",
+      "z2": "The transform step cleans and joins the staged rows.",
+      "z3": "Dashboards read the finished reporting tables."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-order-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Place the steps of a documented schema change in the order they must run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Apply the script to a test copy and run checks"
+        },
+        {
+          "id": "s1",
+          "text": "Agree the logical change with the data owner"
+        },
+        {
+          "id": "s5",
+          "text": "Apply the script to production in the change window"
+        },
+        {
+          "id": "s2",
+          "text": "Update the data dictionary and the diagram"
+        },
+        {
+          "id": "s3",
+          "text": "Write the change script and have it reviewed"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The change is agreed first, the documents are updated to match, the script is written and reviewed, it is tested on a copy, and only then does it reach production.",
+    "partExplanations": {
+      "0": "The data owner agrees the change before any documents or code change.",
+      "1": "The dictionary and diagram are updated to describe the agreed design.",
+      "2": "A reviewed script is safer than an unreviewed one, and it comes after the design.",
+      "3": "The script is proved on a test copy before production.",
+      "4": "Production is the last step, inside the agreed window."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-2-match-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "pbqWeight": 3,
+    "stem": "Match each design document to what it records.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Data dictionary"
+        },
+        {
+          "id": "p2",
+          "text": "Entity relationship diagram"
+        },
+        {
+          "id": "p3",
+          "text": "Standard operating procedure"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Each column with its type, length and null rule"
+        },
+        {
+          "id": "c2",
+          "text": "Entities and the relationships between them"
+        },
+        {
+          "id": "c3",
+          "text": "The steps staff follow for a routine task"
+        },
+        {
+          "id": "c4",
+          "text": "The physical files and disks that hold the data"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3"
+      }
+    },
+    "explanation": "The three documents answer different questions: what each field is, how the entities relate, and how a routine task is carried out. Physical file placement belongs to the storage design, not to any of these three.",
+    "partExplanations": {
+      "p1": "A data dictionary describes fields and their rules.",
+      "p2": "The diagram shows entities and their relationships.",
+      "p3": "The procedure records the steps of a routine task."
+    },
+    "acronyms": [],
+    "searchTerm": "data dictionary entity relationship diagram",
+    "status": "approved"
+  }
+]

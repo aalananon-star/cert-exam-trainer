@@ -1,0 +1,1451 @@
+[
+  {
+    "id": "ds2-5-2-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 1,
+    "stem": "A business impact analysis finds that the order database may lose no more than 15 minutes of committed work. Which objective states that limit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The recovery point objective"
+        },
+        {
+          "id": "b",
+          "text": "The recovery time objective"
+        },
+        {
+          "id": "c",
+          "text": "The service-level agreement with the hosting vendor"
+        },
+        {
+          "id": "d",
+          "text": "The maintenance window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The recovery point objective (RPO) is the most data, measured in time, that the business accepts losing, so 15 minutes sets how often logs or backups must be captured. The recovery time objective is how long service may stay down, the service-level agreement records both targets with the customer, and a maintenance window is a planned outage.",
+    "acronyms": [
+      "RPO",
+      "RTO",
+      "SLA"
+    ],
+    "searchTerm": "recovery point objective data loss",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 1,
+    "stem": "A warehouse system must be usable again within four hours of any outage. Which objective does that time set?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The recovery point objective"
+        },
+        {
+          "id": "b",
+          "text": "The recovery time objective"
+        },
+        {
+          "id": "c",
+          "text": "The backup retention period"
+        },
+        {
+          "id": "d",
+          "text": "The data retention period"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The recovery time objective (RTO) is the longest acceptable time to restore service, so four hours is the target the DR plan must meet. The recovery point objective limits lost data rather than downtime, and the two retention periods govern how long backups and records are kept.",
+    "acronyms": [
+      "RTO",
+      "DR",
+      "RPO"
+    ],
+    "searchTerm": "recovery time objective downtime",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "Staff must keep taking orders by hand and posting them later while the database is down. Which plan covers that way of working?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The system design document for the database platform"
+        },
+        {
+          "id": "b",
+          "text": "The system security plan"
+        },
+        {
+          "id": "c",
+          "text": "The continuity of operations plan"
+        },
+        {
+          "id": "d",
+          "text": "The backup schedule"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The continuity of operations (COOP) plan describes how the business keeps working during a disruption, including manual workarounds for the people who depend on the system. The system security plan records controls, the system design document describes how the system is built, and the backup schedule only says when copies are made.",
+    "acronyms": [
+      "COOP"
+    ],
+    "searchTerm": "continuity of operations plan manual",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A DR team wants a first exercise that costs nothing to undo and does not touch production. Which test type fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A simulated disk failure on the primary server"
+        },
+        {
+          "id": "b",
+          "text": "A full failover of the primary database"
+        },
+        {
+          "id": "c",
+          "text": "A restore over the live production copy"
+        },
+        {
+          "id": "d",
+          "text": "A tabletop walkthrough of the plan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A tabletop exercise has the team talk through each step and find gaps in the plan with no system changes, so nothing can break. A full failover, a restore over production, and an injected disk fault all change live systems and carry a real chance of an outage.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "tabletop disaster recovery exercise",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A standby server stays offline until needed, and the primary sends it transaction log backups every five minutes. What is this arrangement called?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Log shipping to a standby"
+        },
+        {
+          "id": "b",
+          "text": "Peer-to-peer replication"
+        },
+        {
+          "id": "c",
+          "text": "A read-only reporting replica"
+        },
+        {
+          "id": "d",
+          "text": "An off-site archive copy"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Log shipping copies log backups to a second server and restores them there, so the standby follows the primary with a short delay. Peer-to-peer replication keeps every node writable and in step, a reporting replica serves queries from a live copy, and an archive copy is kept for retention rather than for takeover.",
+    "acronyms": [
+      "DB"
+    ],
+    "searchTerm": "log shipping standby server",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A migration has failed. Which documents must the administrator have ready so the team can rebuild the system on the DR site?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The backup catalog and the audit log"
+        },
+        {
+          "id": "b",
+          "text": "The DR runbook and the system design document"
+        },
+        {
+          "id": "c",
+          "text": "The purchase orders, invoices and the asset register"
+        },
+        {
+          "id": "d",
+          "text": "The licence keys and the support contract"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The runbook gives the ordered recovery steps and the design document states how the system and its dependencies fit together, which together let another team rebuild it. The catalog and audit log support the work but do not describe the steps, and purchase records and licence documents do not rebuild a database.",
+    "acronyms": [
+      "DR",
+      "SDD"
+    ],
+    "searchTerm": "disaster recovery runbook design document",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "What does failback mean after a disaster?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Switching clients to the standby copy during an outage, before the site is repaired"
+        },
+        {
+          "id": "b",
+          "text": "Restoring the most recent full backup to a test server"
+        },
+        {
+          "id": "c",
+          "text": "Moving service back to the original site once it is repaired"
+        },
+        {
+          "id": "d",
+          "text": "Copying the archive from the cloud to the office"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Failback returns production to the primary site after the fault is fixed, and it needs its own tested steps because data changed on the standby while it served traffic. A restore to a test server, a switch to the standby during the outage, and a copy of the archive are different operations.",
+    "acronyms": [],
+    "searchTerm": "failback return primary site",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A finance system has a recovery point objective of five minutes but each log backup takes twelve minutes to write and ship. What does this gap mean?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The target should be raised to match the job"
+        },
+        {
+          "id": "b",
+          "text": "The target is already met because the logs are copied continuously"
+        },
+        {
+          "id": "c",
+          "text": "The backup job should run once an hour instead"
+        },
+        {
+          "id": "d",
+          "text": "The backup method cannot meet the target as configured"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A five-minute target needs a copy at most five minutes old, and a twelve-minute cycle leaves a possible gap of twelve minutes, so the design falls short. Logs are not shipped continuously, running the job less often makes the gap larger, and changing the business target to fit the tool reverses the requirement.",
+    "acronyms": [
+      "RPO"
+    ],
+    "searchTerm": "log backup frequency recovery point",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "stem": "During a planned failover test the standby had applied all logs, and clients were moved with no lost work. Which statement about the test is correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It proved the standby can serve data with no loss, not that every DR step works"
+        },
+        {
+          "id": "b",
+          "text": "It proved the whole DR plan, so no further test is needed"
+        },
+        {
+          "id": "c",
+          "text": "It proved the recovery point, so the recovery time is also met"
+        },
+        {
+          "id": "d",
+          "text": "It proved nothing because the test ran on real hardware"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Moving clients with all logs applied shows the data tier was current at the switch, which is a data-loss result. The time to recover, the client changes, and the failback path are separate results, so one test does not close the plan, and it does not follow that the time target was met or that the test was worthless.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "disaster recovery test results scope",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A DR plan names people who left the company two years ago. Which maintenance step fixes the plan?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Shorten the backups that are kept in the archive each month"
+        },
+        {
+          "id": "b",
+          "text": "Review the call tree and contacts after every staff change"
+        },
+        {
+          "id": "c",
+          "text": "Move the standby to a cheaper region"
+        },
+        {
+          "id": "d",
+          "text": "Increase the frequency of full backups"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An out-of-date contact list stops the plan at the first step, because nobody can raise the team, so the call tree must be checked after each staff change. Backup retention, the region choice, and the full backup frequency change other properties and leave the stale names in place.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "disaster recovery contact list review",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A company runs its DR test each year, and has just replaced its storage platform. What should happen next?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Skip the test, because new storage is more reliable"
+        },
+        {
+          "id": "b",
+          "text": "Wait for the yearly date, because the plan did not change"
+        },
+        {
+          "id": "c",
+          "text": "Run the DR test again after the change"
+        },
+        {
+          "id": "d",
+          "text": "Cancel the test and update the diagrams only"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A storage replacement changes every restore path, so the assumptions in the plan must be tested again before the next yearly date. Waiting leaves an untested plan, new hardware still fails, and updated diagrams record the design without proving that recovery works.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "disaster recovery test after change",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 1,
+    "stem": "Where should the current DR plan and its contact list be available if the data center is lost?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "In the ticket system that runs on the same site"
+        },
+        {
+          "id": "b",
+          "text": "On the file share inside the data center"
+        },
+        {
+          "id": "c",
+          "text": "Only on the primary database server"
+        },
+        {
+          "id": "d",
+          "text": "Off site, and readable without the lost systems"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The plan is needed exactly when the site is gone, so a copy must live elsewhere and open without the servers that failed. The file share, the primary server, and the ticket system all sit on the lost site, so none can be relied on.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "disaster recovery plan offsite copy",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "stem": "A standby was promoted during an outage, and logs kept arriving from the old primary when it came back. What risk must the failback plan cover?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Two copies accepting writes and diverging"
+        },
+        {
+          "id": "b",
+          "text": "The standby losing its indexes"
+        },
+        {
+          "id": "c",
+          "text": "The archive becoming read-only"
+        },
+        {
+          "id": "d",
+          "text": "The clients caching old addresses"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "If both servers accept changes, the copies drift apart and later reconciliations become ambiguous, so the plan must stop writes on one side before the switch. Indexes, archive permissions, and client caches do not create two sources of truth.",
+    "acronyms": [],
+    "searchTerm": "split brain failback writes",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A DR site is warm, with servers ready but not running the current copy. Which target does that design most affect?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The recovery point objective"
+        },
+        {
+          "id": "b",
+          "text": "The recovery time objective"
+        },
+        {
+          "id": "c",
+          "text": "The backup retention period"
+        },
+        {
+          "id": "d",
+          "text": "The encryption key rotation period"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Starting servers and loading the current copy adds time before service returns, so the recovery time is what a warm site stretches. How much data may be lost, how long copies are kept, and how often keys change are set by other decisions.",
+    "acronyms": [
+      "DR",
+      "RTO",
+      "RPO"
+    ],
+    "searchTerm": "warm site recovery time",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A test restores the production copy into an isolated network. Why is that isolation needed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "So the backup files shrink during the test"
+        },
+        {
+          "id": "b",
+          "text": "So the restore runs faster than on the main network"
+        },
+        {
+          "id": "c",
+          "text": "So test clients cannot write to the live database"
+        },
+        {
+          "id": "d",
+          "text": "So the archive copy is deleted afterwards"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An isolated network keeps applications and users from reaching the restored copy, which would otherwise accept writes and then be thrown away. Speed, file size, and archive deletion are unrelated to the isolation.",
+    "acronyms": [
+      "DB"
+    ],
+    "searchTerm": "test restore isolated network",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "stem": "A DR plan sets a recovery time of two hours, but the last test took six hours because a license key was missing. Which change best closes the gap?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Test less often so the team stays calm"
+        },
+        {
+          "id": "b",
+          "text": "Raise the target to six hours"
+        },
+        {
+          "id": "c",
+          "text": "Buy faster storage for the standby"
+        },
+        {
+          "id": "d",
+          "text": "Store the needed keys and steps in the plan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The delay came from a missing prerequisite, so the plan must carry the keys and the step that needs them. Changing the target hides the gap, faster storage does not supply a key, and fewer tests keep the same fault in place.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "recovery time missing prerequisite",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A team must prove that a backup can be restored before it counts as a DR asset. Which task does that?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Restore it to a spare instance and check the data"
+        },
+        {
+          "id": "b",
+          "text": "Copy it to a second disk on the same server and mark it verified"
+        },
+        {
+          "id": "c",
+          "text": "Record its size in the backup catalog"
+        },
+        {
+          "id": "d",
+          "text": "Compress it before it leaves the host"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A restore to a spare instance shows the copy opens, applies, and holds the expected data, which is the only proof that matters. A second local disk, a catalog entry, and compression all leave the copy unproven.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "restore test backup proof",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which pair of figures must a DR plan state for each critical database?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The backup size and the backup count for each copy"
+        },
+        {
+          "id": "b",
+          "text": "The recovery point and the recovery time"
+        },
+        {
+          "id": "c",
+          "text": "The disk count and the memory size"
+        },
+        {
+          "id": "d",
+          "text": "The licence term and the support tier"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The recovery point says how much data may be lost and the recovery time says how long an outage may last, and both drive the design and the test. Sizes, counts, hardware, and contract terms describe the environment rather than the recovery promise.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "disaster recovery objectives database",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A failover test is scheduled for Saturday. What should the team confirm before it starts?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "That the primary has no indexes"
+        },
+        {
+          "id": "b",
+          "text": "That the archive has been emptied"
+        },
+        {
+          "id": "c",
+          "text": "That users know the test is running and where to report faults"
+        },
+        {
+          "id": "d",
+          "text": "That all of the log backups taken during the week have been deleted and removed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A test that looks like an outage must be announced, and the team needs a known place to report faults that the test itself causes. Emptying the archive, dropping indexes, and deleting logs would remove the parts the test depends on.",
+    "acronyms": [],
+    "searchTerm": "failover test communication plan",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "stem": "A plan says the standby is in another region, and a test shows both regions lost power in the same grid failure. What does the test reveal?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The recovery point is now too small"
+        },
+        {
+          "id": "b",
+          "text": "The standby needs a faster disk subsystem"
+        },
+        {
+          "id": "c",
+          "text": "The primary needs a newer database version"
+        },
+        {
+          "id": "d",
+          "text": "The regions share a failure domain, so the plan overstates its cover"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Two sites that fail together give no more protection than one, so the plan claims cover it does not have. Disk speed, version level, and the recovery point are not what the shared outage exposed.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "failure domain regions disaster recovery",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "After each DR test, what should the team do with the gaps it found?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Record them, assign owners, and fix the plan"
+        },
+        {
+          "id": "b",
+          "text": "File them and review them at the next yearly test"
+        },
+        {
+          "id": "c",
+          "text": "Remove them from the report to keep it short"
+        },
+        {
+          "id": "d",
+          "text": "Note them as acceptable, since a test is not real"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A test is only useful if its findings change the plan, so each gap needs an owner and a fix. Filing them for a year leaves the fault in place, hiding them loses the knowledge, and calling them acceptable keeps a known failure in the recovery path.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "disaster recovery test findings",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A new database joins the DR plan. Which TWO facts must its entry record?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Its recovery point and recovery time"
+        },
+        {
+          "id": "b",
+          "text": "The owner who can authorise a failover"
+        },
+        {
+          "id": "c",
+          "text": "The colour scheme of its dashboard"
+        },
+        {
+          "id": "d",
+          "text": "The version of its client library"
+        },
+        {
+          "id": "e",
+          "text": "The names of its former administrators"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The entry needs the two targets so the team knows what to meet, and it needs the person who may declare a failover so the decision has an owner. Dashboard styling, a client library version, and former staff names do not drive recovery.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "disaster recovery plan database entry",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO signs show that a DR plan is out of date?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It names a server that was retired last year"
+        },
+        {
+          "id": "b",
+          "text": "Its steps cite a console that no longer exists"
+        },
+        {
+          "id": "c",
+          "text": "It has a version number on the cover"
+        },
+        {
+          "id": "d",
+          "text": "It lists the recovery time for each system"
+        },
+        {
+          "id": "e",
+          "text": "It is stored off site as well as on line"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A plan that names retired servers or removed consoles cannot be followed, which is the mark of a stale document. A version number, stated targets, and an off-site copy are signs of good practice.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "stale disaster recovery plan",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "stem": "A team wants to reduce the time a failover takes. Which TWO changes help?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the standby loaded and applying logs continuously"
+        },
+        {
+          "id": "b",
+          "text": "Script and rehearse the client switch"
+        },
+        {
+          "id": "c",
+          "text": "Add more full backups to the schedule"
+        },
+        {
+          "id": "d",
+          "text": "Increase the archive retention period"
+        },
+        {
+          "id": "e",
+          "text": "Move the plan document to a shared drive"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A loaded standby shortens the gap between the decision and a usable copy, and a rehearsed switch cuts the time clients spend on the wrong address. More full backups, longer retention, and a document's location do not shorten the failover itself.",
+    "acronyms": [],
+    "searchTerm": "reduce failover time standby",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO results must a DR test report?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The time taken to restore service"
+        },
+        {
+          "id": "b",
+          "text": "How much data was lost at the switch"
+        },
+        {
+          "id": "c",
+          "text": "The number of tables in the schema"
+        },
+        {
+          "id": "d",
+          "text": "The size of the licence invoice"
+        },
+        {
+          "id": "e",
+          "text": "The names of the team's tools"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The report compares what happened with the recovery time and the recovery point, so both the elapsed time and the lost data belong in it. The schema count, the licence cost, and a tool list say nothing about recovery.",
+    "acronyms": [
+      "DR"
+    ],
+    "searchTerm": "disaster recovery test report metrics",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-order-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "The primary site is unreachable. Place the failover steps in the order the team must run them.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s2",
+          "text": "Notify the owners and open the incident channel"
+        },
+        {
+          "id": "s3",
+          "text": "Apply the remaining logs on the standby"
+        },
+        {
+          "id": "s4",
+          "text": "Promote the standby and open it for writes"
+        },
+        {
+          "id": "s5",
+          "text": "Point clients at the new primary and check a sample query"
+        },
+        {
+          "id": "s1",
+          "text": "Confirm the primary is down and declare the disaster"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The team first confirms the fault and declares the disaster, then raises the people who must act. Only after the standby has all the logs is it promoted, and clients move last, once a writable copy exists to receive them.",
+    "partExplanations": {
+      "0": "A declaration turns a suspected outage into a managed event with an owner.",
+      "1": "Owners and the incident channel let the team act and report at the same time.",
+      "2": "Applying the remaining logs brings the standby as close as possible to the lost primary.",
+      "3": "Promotion makes the standby accept writes, so it can serve instead of follow.",
+      "4": "Clients move last, and a sample query proves the new primary answers."
+    },
+    "acronyms": [],
+    "searchTerm": "failover steps order",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-order-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "The old primary is repaired and the team is ready to return to it. Place the failback steps in order.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s2",
+          "text": "Restore that backup to the repaired primary"
+        },
+        {
+          "id": "s3",
+          "text": "Reapply the logs written since the backup"
+        },
+        {
+          "id": "s4",
+          "text": "Stop writes on the standby and switch clients back"
+        },
+        {
+          "id": "s5",
+          "text": "Rebuild the standby from the primary and resume shipping"
+        },
+        {
+          "id": "s1",
+          "text": "Take a full backup of the standby that served traffic"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The standby now holds the only current data, so its backup is the source. The repaired primary is restored and caught up, clients move only once it is current, and the standby is rebuilt afterwards from the site that now leads.",
+    "partExplanations": {
+      "0": "The standby holds the changes made during the outage, so its copy is taken first.",
+      "1": "Restoring that copy gives the repaired primary the data it missed.",
+      "2": "Replaying later logs closes the small gap between the backup and the switch.",
+      "3": "Writes stop on one side before clients move, so only one copy accepts changes.",
+      "4": "The standby is rebuilt from the new primary so log shipping can resume."
+    },
+    "acronyms": [],
+    "searchTerm": "failback steps order",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-diagram-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A payroll database must survive the loss of its region. Place the right component under each need in the recovery path.",
+    "payload": {
+      "width": 600,
+      "height": 220,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 20,
+          "w": 130,
+          "h": 50,
+          "text": "Primary region"
+        },
+        {
+          "id": "n2",
+          "x": 160,
+          "y": 20,
+          "w": 130,
+          "h": 50,
+          "text": "Log archive"
+        },
+        {
+          "id": "n3",
+          "x": 310,
+          "y": 20,
+          "w": 130,
+          "h": 50,
+          "text": "Second region"
+        },
+        {
+          "id": "n4",
+          "x": 460,
+          "y": 20,
+          "w": 130,
+          "h": 50,
+          "text": "Clients"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n4",
+          "to": "n1"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 10,
+          "y": 120,
+          "name": "Serves writes in normal operation"
+        },
+        {
+          "id": "z2",
+          "x": 160,
+          "y": 120,
+          "name": "Holds log backups away from the primary"
+        },
+        {
+          "id": "z3",
+          "x": 310,
+          "y": 120,
+          "name": "Takes over after a declared disaster"
+        },
+        {
+          "id": "z4",
+          "x": 460,
+          "y": 120,
+          "name": "Reaches whichever copy is current"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Database on the primary server"
+        },
+        {
+          "id": "l2",
+          "text": "Log backups copied to object storage"
+        },
+        {
+          "id": "l3",
+          "text": "Standby server that applies the logs"
+        },
+        {
+          "id": "l4",
+          "text": "Connection string held by the application"
+        },
+        {
+          "id": "l5",
+          "text": "Read-only reporting view"
+        },
+        {
+          "id": "l6",
+          "text": "Local disk on the client workstation"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3",
+        "z4": "l4"
+      }
+    },
+    "explanation": "The primary server serves writes, its log backups are shipped to storage in another place, a standby in a second region applies them and takes over, and the application's connection string is what moves the clients to it. A reporting view and a local client disk take no part in recovery.",
+    "partExplanations": {
+      "z1": "The primary database accepts writes while the site is healthy.",
+      "z2": "Log backups kept away from the primary survive the loss of that region.",
+      "z3": "The standby applies the shipped logs and can be promoted.",
+      "z4": "The application's connection string points at the current primary."
+    },
+    "acronyms": [],
+    "searchTerm": "disaster recovery path components",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-2-diagram-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "A team tests a failover without touching production. Place the right item under each need of the test design.",
+    "payload": {
+      "width": 600,
+      "height": 220,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 20,
+          "w": 130,
+          "h": 50,
+          "text": "Test network"
+        },
+        {
+          "id": "n2",
+          "x": 160,
+          "y": 20,
+          "w": 130,
+          "h": 50,
+          "text": "Restored copy"
+        },
+        {
+          "id": "n3",
+          "x": 310,
+          "y": 20,
+          "w": 130,
+          "h": 50,
+          "text": "Test clients"
+        },
+        {
+          "id": "n4",
+          "x": 460,
+          "y": 20,
+          "w": 130,
+          "h": 50,
+          "text": "Report"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n3",
+          "to": "n1"
+        },
+        {
+          "from": "n2",
+          "to": "n4"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 10,
+          "y": 120,
+          "name": "Keeps the test away from live systems"
+        },
+        {
+          "id": "z2",
+          "x": 160,
+          "y": 120,
+          "name": "Gives the team a database to promote"
+        },
+        {
+          "id": "z3",
+          "x": 310,
+          "y": 120,
+          "name": "Proves the application reconnects"
+        },
+        {
+          "id": "z4",
+          "x": 460,
+          "y": 120,
+          "name": "Records time taken and data lost"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "A network with no route to production"
+        },
+        {
+          "id": "l2",
+          "text": "The latest full backup and logs, restored"
+        },
+        {
+          "id": "l3",
+          "text": "A copy of the application pointed at the test database"
+        },
+        {
+          "id": "l4",
+          "text": "The gap against the recovery objectives"
+        },
+        {
+          "id": "l5",
+          "text": "A second production licence key"
+        },
+        {
+          "id": "l6",
+          "text": "An archive of the last five years"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3",
+        "z4": "l4"
+      }
+    },
+    "explanation": "The test network has no path to live systems, the restored copy gives the team something to promote, a copy of the application shows that clients reconnect, and the report measures the result against the objectives. Licence keys and old archives do not make the test safe or prove it worked.",
+    "partExplanations": {
+      "z1": "No route to production means a mistake in the test cannot reach live data.",
+      "z2": "A restored copy supplies the instance that the test promotes.",
+      "z3": "The application copy shows whether clients reconnect on their own.",
+      "z4": "The report compares the time and the lost data with the targets."
+    },
+    "acronyms": [],
+    "searchTerm": "failover test design components",
+    "status": "approved"
+  }
+]

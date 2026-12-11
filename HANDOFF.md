@@ -1,4 +1,30 @@
-# NEXT (2026-12-06): new repo home; CySA+ domain 2 lessons live. START HERE
+# NEXT (2026-12-11): DS0-002 bank in the repo, not yet reviewed or deployed. START HERE
+
+**Done this session:** CompTIA DataSys+ DS0-002 is the fifth exam.
+- `src/banks/datasys/` with `meta.ts` (6 domains 19/17/18/19/14/13, 20 objectives, 117 official acronyms plus
+  15 community terms), `items/` (20 files, one per objective), `fixture.ts`, `bank.test.ts` (shipped checks and
+  the content targets) and `meta.test.ts`.
+- Registered in `src/banks/paths.ts` (`DS0-002` -> `datasys`/`ds2`), `metas.ts` and `index.ts`; `paths.test.ts`
+  and `tests/e2e/bounds.spec.ts` list it; `scripts/hashes-lib.test.ts` covers it; 7 tips added in `src/tips/list.ts`;
+  facts recorded in `docs/sources/DS0-002.md`.
+- Bank: **615 items = 527 MCQs (447 single + 80 multi) + 88 PBQs** (match 11, buckets 10, order 11, terminal 11,
+  data 13, diagram 10, config 12, hotspot 10). Every objective meets its quota.
+- Green: `npx vitest run src/banks/datasys`, `tsc --noEmit`, `eslint`, `npm run build:check`, `npm run build:single`,
+  `BOUNDS_EXAM=DS0-002 npx playwright test --project=bounds` (8 passed, 360 px and 1280 px).
+  Full unit suite: one flaky 5 s DOM timeout (`MockExamFlow > scores a perfect run`) under load; it passes alone.
+
+**Left to do next session, in order:**
+1. Blind subject review of the 615 items: one reviewer answers with `answer`/`explanation` stripped, per domain.
+   All items are `status: "approved"` from a single drafter pass. Highest-risk facts: `ds2-3-1-mcq-012` (deadlock
+   victim), `ds2-3-1-mcq-019` (read-only switch when a volume fills), `ds2-3-2-mcq-008` (log reuse), `ds2-3-2-mcq-018`
+   (online index build), `ds2-4-2-mcq-019` (72-hour breach deadline), `ds2-5-1-mcq-014` (differential with a corrupt
+   file), `ds2-1-2-mcq-019` (HAVING without GROUP BY differs by engine).
+2. 57 of 615 items still use the fallback "Learn more" search phrase; add `searchTerm` where it matters.
+3. Phase 2: lessons (`src/banks/datasys/lessons/<domain>.json`), about 3 per objective, as CySA+ has.
+4. `npm run check` (full gate, e2e included), then `npm run hashes -- --check` and `npm run deploy` (`-- --yes`
+   after reading the changed-id list). Deploy publishes 615 new hashes.
+
+# (history) 2026-12-06: new repo home; CySA+ domain 2 lessons live
 
 **Repo moved.** The old GitHub repo is gone. This repo restarted with a clean history at
 <https://github.com/aalananon-star/cert-exam-trainer> (`main`, `Security`, `gh-pages`); the app's addresses (site, hashes
@@ -7,7 +33,7 @@ The old history (to 2026-11-11) is archived on the private GitLab copy; do not p
 Git uses the `aalananon-star` gh login for this repo only (`credential.https://github.com.username`).
 
 **Deployed 2026-12-06:** CySA+ domain 2 lessons (16, objectives 2.1 to 2.4), release da14a4051c77 on `Security`.
-Next: CySA+ lessons domain 3 (3.1 to 3.3), then 4 (4.1, 4.2), by the method below.
+Next after that: CySA+ lessons domain 3 (3.1 to 3.3), then 4 (4.1, 4.2), by the method below.
 
 **Report relay:** Worker redeployed 2026-12-06 for the new repo; labels `content` and `from-app` made.
 `GITHUB_TOKEN` is a fine-grained token (aalananon-star, this repo only, Issues read and write) that **expires
@@ -62,7 +88,7 @@ Next session model: **Sonnet**. `gh issue list` first. Branch `chunk13-cysa`, no
 Domain 2 = 2.1 to 2.4, 39 items each (27 single + 6 multi + 6 PBQ) = 132 MCQ + 24 PBQ; bank now 390 items (330 MCQ + 60 PBQ).
 Left: domain 3 (3.1 to 3.3) and domain 4 (4.1, 4.2), 40 MCQ + 7 PBQ per objective; then close-out (`describeBankTargets`, full `npm run check`).
 PBQ tally now: terminal 6, data 9, hotspot 8, buckets 8, match 9, config 7, order 7, diagram 6. Domains 3 and 4 (35 PBQs) must lift
-every template to 10+: favour terminal (4 more), diagram (4), config (3), order (3), hotspot (2), buckets (2); containment and response
+every template to 10+: favour terminal (4 more), diagram (4), config (3), order (3), hotspot (2), buckets (2). Containment and response
 fit terminal, order and diagram.
 Same method as below. Briefs, `mkblind.cjs`, `cmp.cjs`, `keys.cjs` are in the session scratchpad `d2/` (the d1 ones still exist in an older
 scratchpad); rebuild from the list below if gone. Domain 2 notes: widened terminal `accept` lists are expected to change `answer` in

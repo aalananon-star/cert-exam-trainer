@@ -1,0 +1,1382 @@
+[
+  {
+    "id": "ds2-5-1-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "A database takes a full backup on Sunday and a differential backup every other night. An administrator must restore the Tuesday state after a failed upgrade on Wednesday morning. Which files are needed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The Sunday full backup and the Monday differential backup"
+        },
+        {
+          "id": "b",
+          "text": "The Sunday full backup and the Tuesday differential backup"
+        },
+        {
+          "id": "c",
+          "text": "The Sunday full backup and every differential from Monday to Tuesday"
+        },
+        {
+          "id": "d",
+          "text": "The Tuesday differential backup on its own"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A differential backup holds every change since the last full backup, so the newest differential plus the full backup reaches the Tuesday state. The Monday file stops at Monday, and applying both differentials would apply Monday's changes twice. The Tuesday file alone has no base to restore onto.",
+    "acronyms": [],
+    "searchTerm": "differential backup restore chain",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "A team takes a full backup on Sunday and an incremental backup every night. What is the smallest set of files that restores the Thursday state?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The Sunday full backup and each incremental from Monday to Thursday"
+        },
+        {
+          "id": "b",
+          "text": "The Sunday full backup and the Thursday incremental backup on its own"
+        },
+        {
+          "id": "c",
+          "text": "The Thursday incremental backup on its own"
+        },
+        {
+          "id": "d",
+          "text": "The Sunday full backup and the Monday incremental backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Each incremental holds only the changes since the previous backup of any type, so the full backup plus every incremental in order reaches Thursday. The Thursday file alone leaves out Monday to Wednesday, the Monday file stops at Monday, and the full backup has no later changes.",
+    "acronyms": [],
+    "searchTerm": "incremental backup restore order",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which backup type copies only the data that changed since the last backup of any type?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A full backup"
+        },
+        {
+          "id": "b",
+          "text": "A differential backup"
+        },
+        {
+          "id": "c",
+          "text": "An incremental backup"
+        },
+        {
+          "id": "d",
+          "text": "A snapshot"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An incremental backup records the changes since the most recent backup, whatever its type. A full backup copies everything, a differential copies every change since the last full backup, and a snapshot captures the state of storage at one moment rather than a change set.",
+    "acronyms": [],
+    "searchTerm": "incremental versus differential backup",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "A developer must move one table from a production database into a different database engine for analysis. Which method fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A storage-level snapshot of the production volume"
+        },
+        {
+          "id": "b",
+          "text": "A logical dump of that table"
+        },
+        {
+          "id": "c",
+          "text": "A copy of the database data files"
+        },
+        {
+          "id": "d",
+          "text": "A differential backup of the whole database"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A logical dump writes rows and schema as statements that another engine can load. A snapshot and a copy of the data files are tied to the source engine and its storage layout, and a differential backup also needs the source engine to restore it.",
+    "acronyms": [],
+    "searchTerm": "logical dump single table",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 3,
+    "stem": "A team plans to use a storage snapshot as its only protection before a schema change. What is the main weakness of that plan?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A snapshot cannot be taken while users are connected"
+        },
+        {
+          "id": "b",
+          "text": "A snapshot always needs more space than a full backup"
+        },
+        {
+          "id": "c",
+          "text": "A snapshot cannot be restored to the same storage volume once the schema change is committed"
+        },
+        {
+          "id": "d",
+          "text": "The snapshot sits on the same storage system, so a failure of that system loses it too"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A snapshot is a point-in-time view on the storage array, so it protects against a bad change but not against loss of that array. Users can stay connected, snapshots usually save space through sharing, and a snapshot can be rolled back to the same volume.",
+    "acronyms": [],
+    "searchTerm": "snapshot versus backup protection",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "A nightly backup completes and reports success, but the file is truncated. Which control finds this before a restore is needed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer retention period for every stored backup file"
+        },
+        {
+          "id": "b",
+          "text": "A larger backup window"
+        },
+        {
+          "id": "c",
+          "text": "A stored checksum that is compared after each job"
+        },
+        {
+          "id": "d",
+          "text": "A second copy on the same volume"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A checksum computed after the write and compared with the stored value shows that the bytes on disk match what the job produced, which a truncated file fails. Retention, a longer window and a second copy on the same volume change nothing about the file's content.",
+    "acronyms": [],
+    "searchTerm": "backup checksum validation",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "A full backup now runs into business hours and slows order entry. Which change reduces that impact with the least loss of recoverability?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the weekly full backup and take a differential on weeknights"
+        },
+        {
+          "id": "b",
+          "text": "Drop the full backup and keep only weekly differentials"
+        },
+        {
+          "id": "c",
+          "text": "Run the full backup every single night instead of a nightly differential job"
+        },
+        {
+          "id": "d",
+          "text": "Turn off backup compression to shorten the job"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Small nightly differentials finish quickly and still restore with the weekly full plus the newest one. Differentials without a full have no base, a nightly full makes the busy period worse, and dropping compression makes the job longer and larger.",
+    "acronyms": [],
+    "searchTerm": "backup window user impact",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which alert matters most for the reliability of a nightly backup job?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A report of table counts in the source database"
+        },
+        {
+          "id": "b",
+          "text": "A weekly summary of disk usage growth"
+        },
+        {
+          "id": "c",
+          "text": "A notice when a new user account is created"
+        },
+        {
+          "id": "d",
+          "text": "An alert when the job fails or does not start"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A missing or failed run leaves the site without a current copy, so the alert must fire on both failure and a missed start. Table counts and disk growth are useful context, and account notices are unrelated to whether a backup exists.",
+    "acronyms": [],
+    "searchTerm": "backup job failure alert",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "A regulator requires seven years of monthly backups, but production keeps only 35 days. What meets the requirement?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A second nightly backup on the same server"
+        },
+        {
+          "id": "b",
+          "text": "A longer backup window each month"
+        },
+        {
+          "id": "c",
+          "text": "An archive copy moved to long-term storage each month"
+        },
+        {
+          "id": "d",
+          "text": "A larger retention period for the copies kept on the production volume"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Archiving moves a monthly copy to storage that is kept for years, apart from the short production cycle. A second nightly copy still expires in 35 days, the window and the volume retention affect the operational copies only.",
+    "acronyms": [],
+    "searchTerm": "backup archive retention policy",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 3,
+    "stem": "At 14:05 an administrator deletes the wrong rows. The database uses full recovery with log backups every 15 minutes. What restore reaches 14:04?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The latest full backup on its own"
+        },
+        {
+          "id": "b",
+          "text": "The last full backup, then log backups applied to 14:04"
+        },
+        {
+          "id": "c",
+          "text": "The 14:00 log backup on its own"
+        },
+        {
+          "id": "d",
+          "text": "The latest differential backup taken earlier on the same day"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A point-in-time restore starts from a full backup and applies the log backups up to the chosen moment, here 14:04. The full backup alone stops at its own time, a log backup needs a base to apply to, and a differential alone is also incomplete.",
+    "acronyms": [],
+    "searchTerm": "point in time restore logs",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "Where should a test restore run to prove that a backup works?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "On an isolated test instance"
+        },
+        {
+          "id": "b",
+          "text": "On the production instance during business hours"
+        },
+        {
+          "id": "c",
+          "text": "On the same volume that holds the backup file"
+        },
+        {
+          "id": "d",
+          "text": "On the backup server's system disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A test instance lets the restore run and be checked without risk to live data. Restoring over production risks an outage, the volume that holds the file may not have room for the restored copy, and a system disk is a poor place for a database restore.",
+    "acronyms": [],
+    "searchTerm": "test restore isolated instance",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 3,
+    "stem": "A nightly logical dump of a busy order database sometimes fails to restore cleanly. Which change makes the dump consistent?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the dump twice each night"
+        },
+        {
+          "id": "b",
+          "text": "Increase the dump file's retention"
+        },
+        {
+          "id": "c",
+          "text": "Copy the finished dump file to a second disk on the same backup server"
+        },
+        {
+          "id": "d",
+          "text": "Take the dump from a replica or with the engine's consistent option"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A dump reads tables one after another, so writes during the run can produce a set that does not restore as one consistent state. A replica or a consistent-snapshot option gives the dump a fixed view. Repeating the job, keeping the file longer or copying it changes nothing about how it was read.",
+    "acronyms": [],
+    "searchTerm": "consistent logical dump",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "Why must a restore be tested rather than trusting a successful backup log?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The log records only the size of the file"
+        },
+        {
+          "id": "b",
+          "text": "The log is always written by the storage vendor's own backup agent software"
+        },
+        {
+          "id": "c",
+          "text": "The log shows that the copy ran, not that the copy can be read and applied"
+        },
+        {
+          "id": "d",
+          "text": "The log never includes a start time"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A job log reports what the copy process did, while a restore proves the file opens, the schema loads and the rows arrive. A log may hold more than the size and is not tied to one vendor, and a start time does not make the copy usable.",
+    "acronyms": [],
+    "searchTerm": "backup log versus restore test",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 3,
+    "stem": "A weekly plan takes a full backup on Sunday and a differential each night. The Wednesday differential is corrupt, and the team needs the Thursday state. What is the smallest valid restore?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The Sunday full backup and the Wednesday differential"
+        },
+        {
+          "id": "b",
+          "text": "The Sunday full backup and the Thursday differential"
+        },
+        {
+          "id": "c",
+          "text": "The Sunday full backup, then the Monday, Tuesday and Thursday differentials"
+        },
+        {
+          "id": "d",
+          "text": "The Thursday differential on its own"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Thursday's differential already contains every change since Sunday, so the corrupt Wednesday file is not needed. The Wednesday file stops at Wednesday, stacking several differentials applies the same changes more than once, and a differential without the full backup cannot be restored.",
+    "acronyms": [],
+    "searchTerm": "corrupt differential skip restore",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 3,
+    "stem": "A plan uses a Sunday full backup and nightly incrementals. The Tuesday file is lost. What is the effect on a Friday restore?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The chain is broken, so the restore cannot pass Monday"
+        },
+        {
+          "id": "b",
+          "text": "There is no effect, because Friday's file holds all earlier changes"
+        },
+        {
+          "id": "c",
+          "text": "Only Tuesday's changes are lost, and the rest applies"
+        },
+        {
+          "id": "d",
+          "text": "The restore works once the full backup is taken again"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An incremental chain must be applied in order, so a missing link stops the restore at Monday. Each file holds only its own period, which is why the Wednesday and later files cannot skip Tuesday, and a new full backup would create a separate chain rather than repair this one.",
+    "acronyms": [],
+    "searchTerm": "broken incremental chain restore",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "What is the trade-off of compressing backup files?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Less storage used and no other effect"
+        },
+        {
+          "id": "b",
+          "text": "Faster restores and more storage used"
+        },
+        {
+          "id": "c",
+          "text": "Slower backups and larger files"
+        },
+        {
+          "id": "d",
+          "text": "Less storage and network use, but more processor work and a slower restore"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Compression spends processor time to make the file smaller, which saves space and transfer time but adds work at restore. It never makes a restore faster, and it reduces rather than increases the file size.",
+    "acronyms": [],
+    "searchTerm": "backup compression tradeoff",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which naming habit makes a restore point easy to find months later?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A short random name for each file"
+        },
+        {
+          "id": "b",
+          "text": "The same name for every file in a folder"
+        },
+        {
+          "id": "c",
+          "text": "The database name, backup type and date in the file name, plus a catalog entry"
+        },
+        {
+          "id": "d",
+          "text": "The name of the administrator who ran the job"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A name that states what, which type and when, backed by a catalog, lets a responder find the right file under pressure. Random or repeated names hide the contents, and the operator's name says nothing about the data inside.",
+    "acronyms": [],
+    "searchTerm": "backup file naming catalog",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "After a backup file is written, which step belongs in the same automated job?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the previous night's file"
+        },
+        {
+          "id": "b",
+          "text": "Record the file in the catalog and compare its checksum"
+        },
+        {
+          "id": "c",
+          "text": "Restore the file to production"
+        },
+        {
+          "id": "d",
+          "text": "Email the file to every administrator"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Recording the file and checking its checksum proves the copy is intact and makes it findable at restore time. Deleting the earlier file removes a valid restore point, restoring over production is never routine, and mailing a database copy to staff exposes the data.",
+    "acronyms": [],
+    "searchTerm": "backup catalog checksum automation",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "A backup copy leaves the site each night on removable media. Which practice protects it on the way and at the destination?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Encrypt the copy before it leaves and keep the key separate"
+        },
+        {
+          "id": "b",
+          "text": "Compress the copy to make it smaller"
+        },
+        {
+          "id": "c",
+          "text": "Label the media with the database name"
+        },
+        {
+          "id": "d",
+          "text": "Store the media in the same room as the server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Encryption makes the copy unreadable if the media is lost, and a separate key keeps the data safe while the media travels. Compression only shrinks the file, a label adds no protection, and the server room is the one place an off-site copy must not stay.",
+    "acronyms": [],
+    "searchTerm": "offsite backup media encryption",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 3,
+    "stem": "A restore from a full backup plus twelve incrementals takes six hours. The recovery target is two hours. Which change meets the target?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep more incrementals in the chain"
+        },
+        {
+          "id": "b",
+          "text": "Compress the incremental files"
+        },
+        {
+          "id": "c",
+          "text": "Take a full backup more often, or use differentials"
+        },
+        {
+          "id": "d",
+          "text": "Move the backup files to a slower, cheaper disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Restore time grows with the number of files in the chain, so a shorter chain restores sooner. A longer chain adds time, compression slows a restore, and slower storage makes it worse.",
+    "acronyms": [],
+    "searchTerm": "restore time backup chain",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "An administrator needs a copy of the database from exactly 03:00 yesterday for an audit. Which step finds it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Open the newest backup file and read its first page"
+        },
+        {
+          "id": "b",
+          "text": "Restore the newest full backup and stop there"
+        },
+        {
+          "id": "c",
+          "text": "Search the application log for the time 03:00"
+        },
+        {
+          "id": "d",
+          "text": "Use the backup catalog to pick the restore point and its files"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The catalog records what each file holds and the time it covers, so it points to the set that reaches 03:00. A file's first page is not a readable index, the newest full backup covers a different moment, and the application log does not list backups.",
+    "acronyms": [],
+    "searchTerm": "backup catalog restore point",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO checks show that a backup file can actually be used for a restore?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare a recomputed checksum with the stored value"
+        },
+        {
+          "id": "b",
+          "text": "Read the file size from the job log"
+        },
+        {
+          "id": "c",
+          "text": "Restore the file to a test instance and run checks"
+        },
+        {
+          "id": "d",
+          "text": "Confirm that the job finished before midnight"
+        },
+        {
+          "id": "e",
+          "text": "Count the files in the backup folder"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A matching checksum proves the bytes are intact, and a test restore proves the file loads and the data arrives. A size from the log and a finish time describe the job rather than the file, and counting files says nothing about their contents.",
+    "acronyms": [],
+    "searchTerm": "verify backup restore test",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about incremental backups are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Each file holds every change since the last full backup"
+        },
+        {
+          "id": "b",
+          "text": "Each file holds the changes since the last backup of any type"
+        },
+        {
+          "id": "c",
+          "text": "A restore needs only the newest file"
+        },
+        {
+          "id": "d",
+          "text": "A restore needs the full backup and every later incremental in order"
+        },
+        {
+          "id": "e",
+          "text": "The files grow larger each night until the next full backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "An incremental captures the change set since the previous backup, so the chain must be applied from the full copy forward. Holding every change since the last full backup describes a differential, a restore cannot start from the newest file alone, and the files stay small rather than growing.",
+    "acronyms": [],
+    "searchTerm": "incremental backup properties",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO changes reduce the load a nightly full backup puts on users?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the job inside a maintenance window"
+        },
+        {
+          "id": "b",
+          "text": "Compress the backup file"
+        },
+        {
+          "id": "c",
+          "text": "Keep the backup on the same volume as the data"
+        },
+        {
+          "id": "d",
+          "text": "Take the copy from a read replica"
+        },
+        {
+          "id": "e",
+          "text": "Add more checksums to the job"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "A maintenance window keeps the read load away from peak hours, and a replica leaves the primary free to serve users. Compression and extra checksums add processor work, and writing to the data volume competes with the database for the same disks.",
+    "acronyms": [],
+    "searchTerm": "backup load on users",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which TWO items belong in a nightly backup report?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The list of tables changed during the day"
+        },
+        {
+          "id": "b",
+          "text": "The start and end time of each job"
+        },
+        {
+          "id": "c",
+          "text": "The names of users who signed in"
+        },
+        {
+          "id": "d",
+          "text": "The size of the production database's cache"
+        },
+        {
+          "id": "e",
+          "text": "The result of each job and any missed schedule"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "e"
+      ]
+    },
+    "explanation": "Times and results show whether every job ran and how long it took, and a missed schedule shows a gap before it becomes an outage. Table changes, sign-in names and cache size belong to other reports.",
+    "acronyms": [],
+    "searchTerm": "backup report contents",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-order-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Place the steps of a restore to a test instance in the order they must run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s2",
+          "text": "Restore the most recent full backup"
+        },
+        {
+          "id": "s3",
+          "text": "Apply the newest differential backup"
+        },
+        {
+          "id": "s4",
+          "text": "Apply the later log backups up to the chosen moment"
+        },
+        {
+          "id": "s5",
+          "text": "Run row counts and checksums against the source system"
+        },
+        {
+          "id": "s1",
+          "text": "Compare the backup file's checksum with the stored value"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "A restore proves nothing until the file is known to be intact, so the checksum comes first. The full copy is the base, the differential brings it forward, the logs reach the exact moment, and the comparison with the source confirms the result.",
+    "partExplanations": {
+      "0": "Confirm the file matches its stored value before spending time on a restore.",
+      "1": "The full backup is the base that every later file applies to.",
+      "2": "The newest differential carries all changes since the full backup.",
+      "3": "Log backups replay the changes after the differential, in time order.",
+      "4": "Counting rows and comparing checksums shows that the restored data matches the source."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-order-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 1,
+    "pbqWeight": 4,
+    "stem": "Place the steps to set up a new automated nightly backup in the order they should run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s2",
+          "text": "Schedule the job inside the maintenance window"
+        },
+        {
+          "id": "s3",
+          "text": "Run the job once by hand and read its output"
+        },
+        {
+          "id": "s4",
+          "text": "Enable failure alerts and complete a test restore"
+        },
+        {
+          "id": "s1",
+          "text": "Decide the retention period and where the copies are kept"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "explanation": "Retention and location decide what the job must write and for how long, so they come first. The schedule follows, a manual run proves the job works, and only then do alerts and a test restore make it trustworthy.",
+    "partExplanations": {
+      "0": "Retention and storage location set the size and the lifetime of every copy.",
+      "1": "The schedule puts the job in the window that does not disturb users.",
+      "2": "A hand run shows the job's output and errors before it repeats unattended.",
+      "3": "Alerts catch later failures, and the test restore proves the first copy is usable."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-data-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 3,
+    "stem": "The catalog below lists one week of backups for the sales database. Sizes are in megabytes. Use the catalog to answer each question.",
+    "payload": {
+      "caption": "Backup catalog, week of 7 December",
+      "columns": [
+        "Day",
+        "Type",
+        "Size, megabytes",
+        "Minutes",
+        "Result"
+      ],
+      "rows": [
+        [
+          "Sunday",
+          "Full",
+          "240",
+          "95",
+          "Success"
+        ],
+        [
+          "Monday",
+          "Incremental",
+          "12",
+          "4",
+          "Success"
+        ],
+        [
+          "Tuesday",
+          "Incremental",
+          "9",
+          "3",
+          "Success"
+        ],
+        [
+          "Wednesday",
+          "Incremental",
+          "15",
+          "5",
+          "Failed"
+        ],
+        [
+          "Thursday",
+          "Incremental",
+          "11",
+          "4",
+          "Success"
+        ],
+        [
+          "Friday",
+          "Incremental",
+          "14",
+          "5",
+          "Success"
+        ],
+        [
+          "Saturday",
+          "Incremental",
+          "10",
+          "3",
+          "Success"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Which day's failed job first blocks a restore to Saturday?",
+          "options": [
+            {
+              "id": "mon",
+              "text": "Monday"
+            },
+            {
+              "id": "tue",
+              "text": "Tuesday"
+            },
+            {
+              "id": "wed",
+              "text": "Wednesday"
+            },
+            {
+              "id": "thu",
+              "text": "Thursday"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "label": "How many files does a restore to the start of Wednesday need?",
+          "options": [
+            {
+              "id": "two",
+              "text": "2 files"
+            },
+            {
+              "id": "three",
+              "text": "3 files"
+            },
+            {
+              "id": "four",
+              "text": "4 files"
+            },
+            {
+              "id": "five",
+              "text": "5 files"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "label": "Which change cuts the number of files in every restore?",
+          "options": [
+            {
+              "id": "diff",
+              "text": "Take a differential each night instead of an incremental"
+            },
+            {
+              "id": "full",
+              "text": "Take a full backup every night"
+            },
+            {
+              "id": "keep",
+              "text": "Keep the backup files for longer"
+            },
+            {
+              "id": "comp",
+              "text": "Compress the incremental files"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "f1": "wed",
+        "f2": "three",
+        "f3": "diff"
+      }
+    },
+    "explanation": "The chain runs from the Sunday full backup through each incremental in order, so the failed Wednesday file stops every later restore. Reaching the start of Wednesday needs the full copy plus Monday and Tuesday, and a nightly differential always restores with the full copy plus one file.",
+    "partExplanations": {
+      "f1": "Wednesday's file is missing from the chain, so nothing after it can be applied.",
+      "f2": "The Sunday full copy plus the Monday and Tuesday incrementals make three files.",
+      "f3": "A differential holds every change since the full backup, so a restore needs two files."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-5-1-terminal-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "An administrator is checking last week's copies in the backup folder before a restore. The session below shows the folder contents. Complete each step; use the file names exactly as shown.",
+    "payload": {
+      "output": [
+        "$ ls -lh /backups",
+        "total 604M",
+        "-rw-r----- 1 dba dba 240M Dec  7 01:02 sales_full_2026-12-07.tar.gz",
+        "-rw-r----- 1 dba dba  12M Dec  8 01:04 sales_incr_2026-12-08.tar.gz",
+        "-rw-r----- 1 dba dba   9M Dec  9 01:03 sales_incr_2026-12-09.tar.gz",
+        "-rw-r----- 1 dba dba   1K Dec  7 01:03 sales_full_2026-12-07.tar.gz.sha256"
+      ],
+      "steps": [
+        {
+          "id": "sum",
+          "label": "Type a command that prints the checksum of sales_full_2026-12-07.tar.gz so it can be compared with the stored value"
+        },
+        {
+          "id": "list",
+          "label": "Type a command that lists the contents of sales_full_2026-12-07.tar.gz without extracting it"
+        },
+        {
+          "id": "space",
+          "label": "Type a command that shows the free space on the volume that holds /backups"
+        },
+        {
+          "id": "next",
+          "label": "The checksum does not match the stored value. Choose the best first action",
+          "options": [
+            {
+              "id": "restore",
+              "text": "Restore the file to production and check the row counts"
+            },
+            {
+              "id": "quarantine",
+              "text": "Mark the file as unusable and take a new full backup now"
+            },
+            {
+              "id": "rewrite",
+              "text": "Replace the stored checksum with the value just printed"
+            },
+            {
+              "id": "retry",
+              "text": "Run the checksum command again until the values match"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "sum": [
+          "sha256sum sales_full_2026-12-07.tar.gz",
+          "sha256sum ./sales_full_2026-12-07.tar.gz",
+          "sha256sum /backups/sales_full_2026-12-07.tar.gz",
+          "shasum -a 256 sales_full_2026-12-07.tar.gz",
+          "shasum -a 256 /backups/sales_full_2026-12-07.tar.gz",
+          "openssl dgst -sha256 sales_full_2026-12-07.tar.gz",
+          "openssl dgst -sha256 /backups/sales_full_2026-12-07.tar.gz"
+        ],
+        "list": [
+          "tar -tzf sales_full_2026-12-07.tar.gz",
+          "tar -tzf /backups/sales_full_2026-12-07.tar.gz",
+          "tar -tzvf sales_full_2026-12-07.tar.gz",
+          "tar -tzvf /backups/sales_full_2026-12-07.tar.gz",
+          "tar tzf sales_full_2026-12-07.tar.gz",
+          "tar tf sales_full_2026-12-07.tar.gz",
+          "tar --list -zf sales_full_2026-12-07.tar.gz",
+          "tar -ztf sales_full_2026-12-07.tar.gz"
+        ],
+        "space": [
+          "df -h /backups",
+          "df -h",
+          "df -H /backups",
+          "df /backups",
+          "df -h /backups/"
+        ],
+        "next": [
+          "quarantine"
+        ]
+      }
+    },
+    "explanation": "The checksum proves the file matches what the job wrote, and listing the archive shows that its contents open. Free space matters because a restore needs room beside the source. When the values differ the file cannot be trusted, so it is set aside and a fresh full backup is taken.",
+    "partExplanations": {
+      "sum": "A checksum tool prints a value that is compared with the stored file.",
+      "list": "Listing the archive reads its index without writing any files.",
+      "space": "The report shows the space left on the volume that holds the copies.",
+      "next": "A mismatch means the copy is damaged, so it is kept for analysis and a new full backup is taken."
+    },
+    "acronyms": [],
+    "status": "approved"
+  }
+]

@@ -1,0 +1,1309 @@
+[
+  {
+    "id": "ds2-1-1-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "A catalog team stores products whose attributes differ by category: some have sizes, others have voltage and plug type, and a new category appears most months. Which database type fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A relational table with one wide row per product and many nullable columns"
+        },
+        {
+          "id": "b",
+          "text": "A key-value store that maps each product name to a price string"
+        },
+        {
+          "id": "c",
+          "text": "A document store that keeps each product's own field set"
+        },
+        {
+          "id": "d",
+          "text": "A graph database that links products to their categories"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A document store keeps each record with its own field list, so a new category needs no schema change. A wide relational table forces a migration and a growing set of empty columns. A key-value store holds one opaque value per key and cannot filter on attributes, and a graph database is built for connections rather than product detail.",
+    "acronyms": [],
+    "searchTerm": "document store flexible schema",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "A fraud team must find accounts that link to a flagged account through up to four shared devices. Which database type suits this query best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A graph database that stores accounts and devices as nodes"
+        },
+        {
+          "id": "b",
+          "text": "A key-value store indexed by account number"
+        },
+        {
+          "id": "c",
+          "text": "A column-oriented store with one row per account"
+        },
+        {
+          "id": "d",
+          "text": "A document store with accounts nested under devices"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The question is about paths between entities, which is what a graph database follows edge by edge. A key-value store can only fetch by one key, a column store scans columns rather than traversing links, and nesting accounts under devices fixes the path at one hop, so a four-hop search needs a new document layout.",
+    "acronyms": [],
+    "searchTerm": "graph database multi hop",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 1,
+    "stem": "A web tier keeps short-lived session records and always reads one record by the token that the browser sends. Which store fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A document store with a filter on the token field"
+        },
+        {
+          "id": "b",
+          "text": "A key-value store that uses the token as the key"
+        },
+        {
+          "id": "c",
+          "text": "A graph database that links tokens to users"
+        },
+        {
+          "id": "d",
+          "text": "A column-oriented store for sessions by user"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Every access path is a single-key lookup, which is the one operation a key-value store does with the least overhead. Filtering a document store works but scans or indexes more than needed, a graph adds traversal that the lookup never uses, and a column store is tuned for wide scans.",
+    "acronyms": [],
+    "searchTerm": "key value session token",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "A nightly report scans 40 million sales rows but reads only three columns. Which storage layout gives the fastest scan?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A row-oriented table with an index on every column"
+        },
+        {
+          "id": "b",
+          "text": "A document store with one document per sale"
+        },
+        {
+          "id": "c",
+          "text": "A graph store with sales as edges"
+        },
+        {
+          "id": "d",
+          "text": "A column-oriented store that keeps each column together"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A column-oriented layout reads only the three requested columns and compresses the values that repeat, so the scan touches far less data. A row layout reads whole rows and skips nothing, extra indexes help lookups rather than a full scan, and documents and edges spread the three values across many small records.",
+    "acronyms": [],
+    "searchTerm": "column oriented scan performance",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "A support site must return the three help articles closest in meaning to a customer's question. Which database capability does this need?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A full-text index that matches whole words"
+        },
+        {
+          "id": "b",
+          "text": "A vector index with similarity search over embeddings"
+        },
+        {
+          "id": "c",
+          "text": "A graph index over links between articles"
+        },
+        {
+          "id": "d",
+          "text": "A key-value index over article numbers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A vector index compares numeric representations of meaning, so it finds an article that says the same thing in different words. Whole-word matching misses paraphrases, link graphs rank by citation rather than by the question, and article-number keys carry no meaning at all.",
+    "acronyms": [],
+    "searchTerm": "vector similarity search embeddings",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 1,
+    "stem": "An accounting system needs declared column types, foreign keys between invoices and customers, and transactions that post or undo several row changes as one unit. Which model meets all three?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The relational model with constraints and transactions"
+        },
+        {
+          "id": "b",
+          "text": "A document store with one document per invoice"
+        },
+        {
+          "id": "c",
+          "text": "A key-value store keyed by invoice number"
+        },
+        {
+          "id": "d",
+          "text": "A wide-column store with a customer column"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Declared types, foreign keys and multi-row transactions are core relational features, and together they give the atomic, consistent behavior that accounting needs. Document stores check little across documents, key-value stores hold opaque values with no constraints, and wide-column stores are built for large writes rather than relational guarantees.",
+    "acronyms": [],
+    "searchTerm": "relational constraints transactions",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 3,
+    "stem": "A simulation stores objects that carry both their data and the operations on that data, and the objects inherit behavior from parent classes. Which database model was designed for this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The relational model with stored procedures"
+        },
+        {
+          "id": "b",
+          "text": "A document store with nested arrays"
+        },
+        {
+          "id": "c",
+          "text": "A key-value store with serialized objects"
+        },
+        {
+          "id": "d",
+          "text": "The object-oriented model"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "An object-oriented database stores objects with their methods and honors class inheritance, so it keeps the program's own model. Stored procedures add behavior to tables but not inheritance, documents hold data without the class hierarchy, and serialized values in a key-value store are opaque to the engine.",
+    "acronyms": [],
+    "searchTerm": "object oriented database model",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 1,
+    "stem": "Application log entries arrive as JSON objects whose optional fields change with each release. How is this data classified?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Structured data"
+        },
+        {
+          "id": "b",
+          "text": "Unstructured data"
+        },
+        {
+          "id": "c",
+          "text": "Semistructured data"
+        },
+        {
+          "id": "d",
+          "text": "Encrypted data"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The objects follow a known notation with named fields, but the field set is not fixed, which is the mark of semistructured data. Structured data would have the same declared columns in every record, unstructured data has no field structure at all, and encryption says nothing about shape.",
+    "acronyms": [
+      "JSON"
+    ],
+    "searchTerm": "semistructured json logs",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 1,
+    "stem": "A hospital keeps scanned referral letters, recorded telephone calls and X-ray images. How is this collection classified?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Structured data"
+        },
+        {
+          "id": "b",
+          "text": "Unstructured data"
+        },
+        {
+          "id": "c",
+          "text": "Semistructured data"
+        },
+        {
+          "id": "d",
+          "text": "Relational data"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Images and audio carry no table of fields that a query can filter on, so they are unstructured. Structured data would need declared columns per record, semistructured data would keep named fields inside each item, and relational data means rows in tables.",
+    "acronyms": [],
+    "searchTerm": "unstructured data media files",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 1,
+    "stem": "A nightly file holds one row per order line, with a declared type for each of eight columns and the same columns in every row. How is this file classified?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Structured data"
+        },
+        {
+          "id": "b",
+          "text": "Semistructured data"
+        },
+        {
+          "id": "c",
+          "text": "Unstructured data"
+        },
+        {
+          "id": "d",
+          "text": "Polymorphic data"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Fixed columns with declared types in every row is the definition of structured data, so it loads straight into a table. Semistructured data would allow optional or varying fields, unstructured data has no columns, and a polymorphic shape means records differ in layout.",
+    "acronyms": [],
+    "searchTerm": "structured tabular file",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "A trading desk records a price for every instrument every second and reads rolling five-minute averages. Which database type is designed for this pattern?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A relational table with one row per instrument"
+        },
+        {
+          "id": "b",
+          "text": "A document store with an array of prices per instrument"
+        },
+        {
+          "id": "c",
+          "text": "A graph store with instruments as nodes"
+        },
+        {
+          "id": "d",
+          "text": "A time series database"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A time series database orders values by time and is built for windowed reads and downsampling, which is exactly the rolling average. One row per instrument overwrites history, an array per document grows without bound and blocks time-window queries, and a graph does not store readings by time.",
+    "acronyms": [],
+    "searchTerm": "time series rolling average",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "A team keeps customer records in a key-value store, then learns that support staff must search by email address. What is the main problem?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The store allows only one value per key"
+        },
+        {
+          "id": "b",
+          "text": "The store cannot replicate to other regions"
+        },
+        {
+          "id": "c",
+          "text": "The value is opaque, so a lookup needs the key, not a field inside it"
+        },
+        {
+          "id": "d",
+          "text": "The store cannot write to disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A key-value store finds records by key, and the value inside is not a searchable field, so an email search has no path to an answer. The store can hold several values under a compound value, it does replicate, and it does persist; none of those helps the search.",
+    "acronyms": [],
+    "searchTerm": "key value opaque value",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "An order service reads and writes a whole order, with all its line items, as one unit and never queries a single line item on its own. Which design fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Five normalized tables joined on every read"
+        },
+        {
+          "id": "b",
+          "text": "One document holding the order and its line items"
+        },
+        {
+          "id": "c",
+          "text": "One key-value pair per line item"
+        },
+        {
+          "id": "d",
+          "text": "A graph of orders and items"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The unit of work is the whole order, so one document reads and writes it in a single operation. Five tables need a join on every read for data that is never fetched alone, per-item keys lose the order boundary, and a graph adds traversal the service never asks for.",
+    "acronyms": [],
+    "searchTerm": "document aggregate order items",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "After invoices move to a document store, every invoice still names a customer, but nothing stops an invoice from naming a customer that does not exist. Which relational feature enforced the old rule?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A foreign key constraint"
+        },
+        {
+          "id": "b",
+          "text": "A covering index"
+        },
+        {
+          "id": "c",
+          "text": "A view with a filter"
+        },
+        {
+          "id": "d",
+          "text": "A stored procedure"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A foreign key makes the engine reject a reference that has no matching parent row. An index speeds lookups without checking references, a filtered view only hides rows, and a stored procedure checks a rule only when a caller uses it.",
+    "acronyms": [],
+    "searchTerm": "foreign key referential integrity",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 3,
+    "stem": "A planner needs the shortest route through a network of warehouses and lanes. Which query shape suits a graph store?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A full scan of every lane with an `ORDER BY` on distance"
+        },
+        {
+          "id": "b",
+          "text": "A group-by over the lane table"
+        },
+        {
+          "id": "c",
+          "text": "A join of every warehouse with every other warehouse"
+        },
+        {
+          "id": "d",
+          "text": "A traversal from one node along edges until the target is reached"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A graph walk visits only the nodes and edges on the promising paths, which keeps the work small. A full scan sorts every lane rather than following a route, a group-by answers counting questions, and joining every pair builds all possible paths before choosing one.",
+    "acronyms": [],
+    "searchTerm": "graph traversal shortest path",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 3,
+    "stem": "A team plans to use a column-oriented store for a checkout service that updates one order row at a time, many times a second. Why is this a poor fit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The store cannot hold text values"
+        },
+        {
+          "id": "b",
+          "text": "The store cannot define a primary key"
+        },
+        {
+          "id": "c",
+          "text": "Its layout suits large scans and bulk loads, not many single-row writes"
+        },
+        {
+          "id": "d",
+          "text": "The store keeps every row in its own file"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Columns are stored in blocks, so changing one row touches many column blocks and costs far more than a row write. Column stores do hold text and do support keys, and they group values into large blocks rather than one file per row.",
+    "acronyms": [],
+    "searchTerm": "column store single row writes",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "Suppliers send invoices as XML documents whose element sets differ from one supplier to the next. How is this data classified?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Semistructured data"
+        },
+        {
+          "id": "b",
+          "text": "Structured data"
+        },
+        {
+          "id": "c",
+          "text": "Unstructured data"
+        },
+        {
+          "id": "d",
+          "text": "Column-oriented data"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Each document marks up named elements, but the set varies by sender, which makes the data semistructured. Structured data would use one fixed layout for all suppliers, unstructured data would carry no element names, and column-oriented describes a storage layout rather than a data shape.",
+    "acronyms": [
+      "XML"
+    ],
+    "searchTerm": "semistructured xml documents",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "A mobile team wants one collection to hold three event shapes, each with its own fields, and to read each event as a whole. Which store fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A relational table with a text column for the whole event"
+        },
+        {
+          "id": "b",
+          "text": "A document store with one document per event"
+        },
+        {
+          "id": "c",
+          "text": "A graph store with events as nodes"
+        },
+        {
+          "id": "d",
+          "text": "A key-value store keyed by event number"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Documents let three shapes sit side by side while each event stays one readable unit. A text column hides the fields from the engine, so every query needs parsing in the application. A graph fits connections, and key-value lookup returns an opaque blob with no field access.",
+    "acronyms": [],
+    "searchTerm": "document store event shapes",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "A media archive must keep 200 terabytes of video files and let staff search the recordings by title, date and owner. What is the usual design?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Store every video as a `BLOB` row in one table"
+        },
+        {
+          "id": "b",
+          "text": "Keep only thumbnails and discard the original files"
+        },
+        {
+          "id": "c",
+          "text": "Encode each video into its primary key"
+        },
+        {
+          "id": "d",
+          "text": "Keep the files in object storage and their metadata rows in the database"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Large files live better in object storage, while the database holds small metadata rows that the search can index. Storing every video in a table makes backups and restores enormous, discarding originals loses the archive, and a key cannot hold a video.",
+    "acronyms": [
+      "BLOB"
+    ],
+    "searchTerm": "object storage metadata database",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 1,
+    "stem": "What is the main advantage of a flexible document schema for a catalog that gains new product fields every month?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It always uses less storage than fixed tables"
+        },
+        {
+          "id": "b",
+          "text": "It joins documents together automatically"
+        },
+        {
+          "id": "c",
+          "text": "New fields need no `ALTER TABLE` migration"
+        },
+        {
+          "id": "d",
+          "text": "It guarantees referential integrity across documents"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A document can carry a new field the moment one product needs it, so the team skips a schema migration on every change. Documents often repeat field names and use more space, the engine does not invent joins between them, and integrity across documents is exactly what the model gives up.",
+    "acronyms": [],
+    "searchTerm": "flexible schema no migration",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 3,
+    "stem": "A reporting team wants joins between the billing tables and raw events that arrive with changing fields. Which choice is most practical?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A relational engine with a native `JSON` column for the event"
+        },
+        {
+          "id": "b",
+          "text": "A key-value store for everything, with joins done in the client"
+        },
+        {
+          "id": "c",
+          "text": "A vector store for the events"
+        },
+        {
+          "id": "d",
+          "text": "A graph store with the billing tables as nodes"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A relational engine with a document column keeps the billing tables joinable and stores the event flexibly in the same database. Moving everything to key-value loses joins and pushes work into the client, a vector store compares meaning rather than fields, and modelling tables as graph nodes discards the relational tools.",
+    "acronyms": [
+      "JSON"
+    ],
+    "searchTerm": "relational json column joins",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO workloads fit a relational database better than a document store?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A payroll run that must post or undo several table changes as one transaction"
+        },
+        {
+          "id": "b",
+          "text": "A catalog whose items gain new optional fields every week"
+        },
+        {
+          "id": "c",
+          "text": "An inventory report that joins stock, orders and suppliers"
+        },
+        {
+          "id": "d",
+          "text": "A feed of click events with a different shape for each page"
+        },
+        {
+          "id": "e",
+          "text": "A set of embeddings that users search by similarity"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Multi-table transactions and joins across several entities are the relational strengths. Fast-changing optional fields favour documents, per-page event shapes suit documents, and similarity search needs a vector index rather than either model.",
+    "acronyms": [],
+    "searchTerm": "relational versus document workload",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which THREE non-relational database types appear in the exam objectives?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Document store"
+        },
+        {
+          "id": "b",
+          "text": "Key-value store"
+        },
+        {
+          "id": "c",
+          "text": "Graph store"
+        },
+        {
+          "id": "d",
+          "text": "Spreadsheet store"
+        },
+        {
+          "id": "e",
+          "text": "Message queue store"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "explanation": "Document, key-value and graph stores are three of the non-relational types that the objectives name. A spreadsheet is a file format, and a message queue moves events; neither is a database type in the objectives.",
+    "acronyms": [],
+    "searchTerm": "non-relational database types",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 3,
+    "stem": "A team replaces five normalized tables with one document per order. Which TWO statements about the change are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reading a whole order needs one fetch instead of five joins"
+        },
+        {
+          "id": "b",
+          "text": "The engine no longer guarantees a transaction across several orders"
+        },
+        {
+          "id": "c",
+          "text": "Line items can still be joined to other tables inside the engine"
+        },
+        {
+          "id": "d",
+          "text": "Every field must be declared before the first insert"
+        },
+        {
+          "id": "e",
+          "text": "Storage always falls because repeated values are removed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "One document reads as one unit, which removes the joins for a whole order, and a document store gives weaker guarantees across several documents. Joins to other entities are exactly what the change gives up, documents need no declared fields, and repeating field names can raise storage use.",
+    "acronyms": [],
+    "searchTerm": "document versus normalized tables",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about data types are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Structured data cannot be stored in a document store"
+        },
+        {
+          "id": "b",
+          "text": "Semistructured data has a known shape with optional or varying fields"
+        },
+        {
+          "id": "c",
+          "text": "Unstructured data must be loaded into fixed columns first"
+        },
+        {
+          "id": "d",
+          "text": "Images and audio files are unstructured data"
+        },
+        {
+          "id": "e",
+          "text": "Every document whose fields are named is structured data"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "Semistructured data keeps named fields but not a fixed set, and media files carry no field structure, so both statements hold. A document store can hold tabular records, unstructured data needs no columns, and named fields alone do not make a record structured when the set varies.",
+    "acronyms": [],
+    "searchTerm": "data type classification definitions",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-match-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Match each workload to the database type that fits it best.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "A fraud analyst walks connections between accounts and devices up to four hops away."
+        },
+        {
+          "id": "p2",
+          "text": "A web tier reads a session record by its token and never filters on the value."
+        },
+        {
+          "id": "p3",
+          "text": "A catalog keeps items whose optional fields differ by category."
+        },
+        {
+          "id": "p4",
+          "text": "A monitor stores processor readings every ten seconds and reads hourly averages."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c_graph",
+          "text": "Graph store"
+        },
+        {
+          "id": "c_kv",
+          "text": "Key-value store"
+        },
+        {
+          "id": "c_doc",
+          "text": "Document store"
+        },
+        {
+          "id": "c_ts",
+          "text": "Time series store"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c_graph",
+        "p2": "c_kv",
+        "p3": "c_doc",
+        "p4": "c_ts"
+      }
+    },
+    "explanation": "Each workload maps to the model built for its access pattern: hop-by-hop connections to a graph, single-key reads to key-value, varying field sets to documents, and readings ordered by time to a time series store.",
+    "partExplanations": {
+      "p1": "Path finding across several hops is a graph traversal.",
+      "p2": "One lookup by key, with no filtering on the value, is the key-value pattern.",
+      "p3": "A field set that varies per category needs document flexibility.",
+      "p4": "Readings stamped with time and averaged over a window belong in a time series store."
+    },
+    "acronyms": [],
+    "searchTerm": "workload matches database type",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-match-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "Match each database model to its main limitation.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Relational"
+        },
+        {
+          "id": "p2",
+          "text": "Key-value"
+        },
+        {
+          "id": "p3",
+          "text": "Document"
+        },
+        {
+          "id": "p4",
+          "text": "Graph"
+        }
+      ],
+      "choices": [
+        {
+          "id": "l1",
+          "text": "A column change needs a planned migration of the tables"
+        },
+        {
+          "id": "l2",
+          "text": "A fetch works by key, but the value cannot be filtered"
+        },
+        {
+          "id": "l3",
+          "text": "Guarantees are weak across several documents in one write"
+        },
+        {
+          "id": "l4",
+          "text": "Whole-dataset aggregation is slow next to a column store"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "l1",
+        "p2": "l2",
+        "p3": "l3",
+        "p4": "l4"
+      }
+    },
+    "explanation": "Each model trades one thing for another: the relational model gives structure and asks for migrations, key-value gives speed by key and hides the value, documents give flexibility and weaken cross-document guarantees, and graphs give fast paths but scan poorly.",
+    "partExplanations": {
+      "p1": "A declared schema means a schema change is a migration.",
+      "p2": "Keys find records; the value itself is opaque.",
+      "p3": "Atomic guarantees usually stop at one document.",
+      "p4": "Traversal is fast, but a full aggregation reads the whole graph."
+    },
+    "acronyms": [],
+    "searchTerm": "database model limitations",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-buckets-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 1,
+    "pbqWeight": 5,
+    "stem": "Sort each data set into the data type it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b_struct",
+          "text": "Structured"
+        },
+        {
+          "id": "b_semi",
+          "text": "Semistructured"
+        },
+        {
+          "id": "b_unstruct",
+          "text": "Unstructured"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "A payroll table with one row per employee and fixed columns"
+        },
+        {
+          "id": "i2",
+          "text": "JSON order events with optional nested fields"
+        },
+        {
+          "id": "i3",
+          "text": "A folder of recorded support calls"
+        },
+        {
+          "id": "i4",
+          "text": "An XML invoice feed whose optional elements vary by sender"
+        },
+        {
+          "id": "i5",
+          "text": "A CSV export with a fixed header row"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b_struct",
+        "i2": "b_semi",
+        "i3": "b_unstruct",
+        "i4": "b_semi",
+        "i5": "b_struct"
+      }
+    },
+    "explanation": "A table and a fixed-header export have declared columns, a JSON or XML item has named fields that may be absent, and recorded audio has no field structure.",
+    "partExplanations": {
+      "i1": "Every row has the same declared columns.",
+      "i2": "The fields are named but optional.",
+      "i3": "Audio carries no queryable fields.",
+      "i4": "The element set changes with the sender.",
+      "i5": "A fixed header row defines the columns."
+    },
+    "acronyms": [
+      "JSON",
+      "XML",
+      "CSV"
+    ],
+    "searchTerm": "structured semistructured unstructured examples",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-1-buckets-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Sort each description into the database family it describes.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b_rel",
+          "text": "Relational"
+        },
+        {
+          "id": "b_nonrel",
+          "text": "Non-relational"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Enforces a declared schema and foreign keys"
+        },
+        {
+          "id": "i2",
+          "text": "Stores each value behind an opaque key"
+        },
+        {
+          "id": "i3",
+          "text": "Stores nodes and edges for path queries"
+        },
+        {
+          "id": "i4",
+          "text": "Stores timestamped readings for window queries"
+        },
+        {
+          "id": "i5",
+          "text": "Joins tables with SQL in one query"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b_rel",
+        "i2": "b_nonrel",
+        "i3": "b_nonrel",
+        "i4": "b_nonrel",
+        "i5": "b_rel"
+      }
+    },
+    "explanation": "Declared schemas, keys and multi-table SQL are relational traits; opaque values, graph structures and time series layouts are non-relational models.",
+    "partExplanations": {
+      "i1": "Schema and foreign keys are relational constraints.",
+      "i2": "A key plus an opaque value is the key-value model.",
+      "i3": "A graph model stores nodes and edges.",
+      "i4": "A time series layout is a non-relational model.",
+      "i5": "Multi-table joins are a relational operation."
+    },
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "relational versus non-relational traits",
+    "status": "approved"
+  }
+]

@@ -1,0 +1,1312 @@
+[
+  {
+    "id": "ds2-1-2-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "A session runs `BEGIN`, then several `UPDATE` statements, and must now discard every change. Which statement does that?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`COMMIT`"
+        },
+        {
+          "id": "b",
+          "text": "`ROLLBACK`"
+        },
+        {
+          "id": "c",
+          "text": "`SAVEPOINT`"
+        },
+        {
+          "id": "d",
+          "text": "`TRUNCATE TABLE`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`ROLLBACK` ends the transaction and undoes every change made since `BEGIN`. `COMMIT` does the opposite and makes the changes permanent, `SAVEPOINT` only marks a point to return to later, and `TRUNCATE TABLE` removes rows as a separate statement rather than undoing work.",
+    "acronyms": [],
+    "searchTerm": "rollback transaction changes",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "After `COMMIT` returns, what does the engine guarantee about the transaction's changes?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "They are visible only to the session that made them"
+        },
+        {
+          "id": "b",
+          "text": "They can still be undone with `ROLLBACK`"
+        },
+        {
+          "id": "c",
+          "text": "They stay in memory until the next checkpoint"
+        },
+        {
+          "id": "d",
+          "text": "They are durable and visible to other sessions"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A successful `COMMIT` makes the changes permanent and releases them to other sessions. Visibility limited to one session would defeat the purpose, `ROLLBACK` only works before the commit, and durability means the changes survive a crash rather than waiting in memory.",
+    "acronyms": [],
+    "searchTerm": "commit durability visibility",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A team needs a saved query that other sessions can select from without copying the rows. Which statement creates it, and which subtype is it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`CREATE VIEW` — DDL"
+        },
+        {
+          "id": "b",
+          "text": "`CREATE VIEW` — DML"
+        },
+        {
+          "id": "c",
+          "text": "`INSERT INTO ... SELECT` — DML"
+        },
+        {
+          "id": "d",
+          "text": "`SELECT ... INTO` — DQL"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`CREATE VIEW` saves a query definition, and defining an object is DDL. The same statement is not DML, because it changes no rows. `INSERT INTO ... SELECT` copies rows into a table, and `SELECT ... INTO` also materializes a copy rather than a saved definition.",
+    "acronyms": [
+      "DDL",
+      "DML",
+      "DQL"
+    ],
+    "searchTerm": "create view ddl",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "A table must gain a nullable `note` column without losing any of its rows. Which statement does it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`UPDATE` the table and name the column in its `WHERE` clause"
+        },
+        {
+          "id": "b",
+          "text": "`INSERT` a row that contains the new column"
+        },
+        {
+          "id": "c",
+          "text": "`ALTER TABLE ... ADD COLUMN`"
+        },
+        {
+          "id": "d",
+          "text": "`CREATE TABLE` again and `DROP` the old table"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`ALTER TABLE ... ADD COLUMN` adds the column in place and keeps existing rows, with null in the new column. An `UPDATE` cannot add a column, an `INSERT` adds a row rather than a column, and recreating the table would discard the data unless it is copied first.",
+    "acronyms": [],
+    "searchTerm": "alter table add column",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A team must copy every row of `archive_2025` into `archive_all` as one set-based operation. Which statement does it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`INSERT INTO archive_all SELECT * FROM archive_2025`"
+        },
+        {
+          "id": "b",
+          "text": "`SELECT * FROM archive_2025` followed by one `INSERT` per row"
+        },
+        {
+          "id": "c",
+          "text": "`UPDATE archive_all SET id = (SELECT id FROM archive_2025)`"
+        },
+        {
+          "id": "d",
+          "text": "`CREATE VIEW archive_all AS SELECT * FROM archive_2025`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`INSERT ... SELECT` reads the source as one set and writes every row in a single statement. One `INSERT` per row is the row-by-row pattern that a set-based statement replaces, the `UPDATE` overwrites existing keys instead of copying rows, and a view stores a query rather than the data.",
+    "acronyms": [],
+    "searchTerm": "insert select set based copy",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A report numbers employees inside each department by salary, highest first, and must give different numbers to rows with equal salaries. Which window function does it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`RANK()`"
+        },
+        {
+          "id": "b",
+          "text": "`DENSE_RANK()`"
+        },
+        {
+          "id": "c",
+          "text": "`NTILE(4)`"
+        },
+        {
+          "id": "d",
+          "text": "`ROW_NUMBER()`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "`ROW_NUMBER()` assigns 1, 2, 3 and so on in order, so no two rows share a number even when the salaries match. `RANK()` and `DENSE_RANK()` give tied rows the same number, and `NTILE(4)` splits the rows into four buckets instead of numbering them.",
+    "acronyms": [],
+    "searchTerm": "row number window function",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "Three employees tie for first place, and the next employee must be numbered 2. Which function gives that result?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`RANK()`"
+        },
+        {
+          "id": "b",
+          "text": "`DENSE_RANK()`"
+        },
+        {
+          "id": "c",
+          "text": "`ROW_NUMBER()`"
+        },
+        {
+          "id": "d",
+          "text": "`NTILE(2)`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`DENSE_RANK()` gives tied rows the same number and leaves no gap, so the next row gets 2. `RANK()` would give the next row 4 because it skips the tied places, `ROW_NUMBER()` breaks the tie and numbers every row differently, and `NTILE(2)` divides rows into halves rather than ranking them.",
+    "acronyms": [],
+    "searchTerm": "dense rank ties gaps",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A query must list every customer, including those with no orders, with null order totals where none exist. Which join does it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`INNER JOIN` from customers to orders"
+        },
+        {
+          "id": "b",
+          "text": "`CROSS JOIN` of customers and orders"
+        },
+        {
+          "id": "c",
+          "text": "`LEFT JOIN` from customers to orders"
+        },
+        {
+          "id": "d",
+          "text": "`INNER JOIN` with a null check in the `SELECT` list"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A `LEFT JOIN` keeps every row of the table on the left and fills the right-hand columns with null when no order matches. An `INNER JOIN` drops the customers with no orders, so the null check never runs for them. A `CROSS JOIN` pairs every customer with every order instead of joining on the key.",
+    "acronyms": [],
+    "searchTerm": "left join unmatched rows",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "Table `a` holds 3 rows and table `b` holds 4 rows. How many rows does `SELECT * FROM a CROSS JOIN b` return?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "12"
+        },
+        {
+          "id": "b",
+          "text": "7"
+        },
+        {
+          "id": "c",
+          "text": "3"
+        },
+        {
+          "id": "d",
+          "text": "4"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A `CROSS JOIN` pairs every row of one table with every row of the other, so 3 times 4 gives 12. A count of 7 adds the row counts, and 3 or 4 would be the result of reading only one side.",
+    "acronyms": [],
+    "searchTerm": "cross join row count",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A query groups orders by customer and must keep only the groups with more than five orders. Which clause does it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`WHERE COUNT(*) > 5`"
+        },
+        {
+          "id": "b",
+          "text": "`ORDER BY COUNT(*) > 5`"
+        },
+        {
+          "id": "c",
+          "text": "`LIMIT 5`"
+        },
+        {
+          "id": "d",
+          "text": "`HAVING COUNT(*) > 5`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "`HAVING` filters after the rows are grouped, so it can test an aggregate such as `COUNT(*)`. `WHERE` runs before grouping, where the aggregate does not exist yet. `ORDER BY` only sorts the rows, and `LIMIT 5` cuts the list to five rows rather than testing each group.",
+    "acronyms": [],
+    "searchTerm": "having filter groups",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "Which predicate returns true when at least one order belongs to the current customer, without counting the orders?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`COUNT(*) > 0` in the `SELECT` list"
+        },
+        {
+          "id": "b",
+          "text": "`IN` with a single-value subquery"
+        },
+        {
+          "id": "c",
+          "text": "`EXISTS (SELECT 1 FROM orders WHERE ...)`"
+        },
+        {
+          "id": "d",
+          "text": "`LIKE` against a comma-separated list of order numbers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`EXISTS` stops at the first matching row and returns true, so no count is needed. A count in the `SELECT` list aggregates rather than tests each customer, `IN` compares values against a list, and `LIKE` matches text patterns rather than rows.",
+    "acronyms": [],
+    "searchTerm": "exists correlated subquery",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "Two `SELECT` statements return 100 rows each, and 10 rows appear in both results. How many rows do `UNION ALL` and `UNION` return?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "100 and 100"
+        },
+        {
+          "id": "b",
+          "text": "200 and 190"
+        },
+        {
+          "id": "c",
+          "text": "190 and 190"
+        },
+        {
+          "id": "d",
+          "text": "200 and 200"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`UNION ALL` keeps all 200 rows, including the 10 repeats. `UNION` removes duplicate rows, so it returns 190. Any answer that gives the same count for both ignores the duplicate removal that `UNION` performs.",
+    "acronyms": [],
+    "searchTerm": "union versus union all",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A team must write an audit row whenever a salary changes, whoever makes the change. Which object does it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A trigger on the salary table"
+        },
+        {
+          "id": "b",
+          "text": "A view with a filter on salary"
+        },
+        {
+          "id": "c",
+          "text": "A stored procedure that the application must call"
+        },
+        {
+          "id": "d",
+          "text": "A check constraint on salary"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A trigger fires as part of the change itself, so every caller is covered without changing the application. A view only reshapes reads, a procedure records an audit row only when a caller remembers to use it, and a check constraint rejects bad values rather than logging them.",
+    "acronyms": [],
+    "searchTerm": "trigger audit changes",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A calculation must run for every row inside a `SELECT` list. Which object fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A stored procedure called with `CALL`"
+        },
+        {
+          "id": "b",
+          "text": "A trigger on the table"
+        },
+        {
+          "id": "c",
+          "text": "A view over the table"
+        },
+        {
+          "id": "d",
+          "text": "A function that returns a value"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A function returns a value, so it can appear in a `SELECT` list and run once per row. A procedure is invoked as a statement and cannot be nested in a query, a trigger runs on a data change, and a view names a query rather than computing a value.",
+    "acronyms": [],
+    "searchTerm": "function versus procedure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "A nightly job updates 50,000 rows one at a time from a client loop and takes hours. Which change gives the largest speed-up?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a short pause between updates"
+        },
+        {
+          "id": "b",
+          "text": "Move the loop into a trigger"
+        },
+        {
+          "id": "c",
+          "text": "Replace the loop with one set-based `UPDATE`"
+        },
+        {
+          "id": "d",
+          "text": "Run the same loop in eight parallel sessions"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "One set-based statement lets the engine plan once and change all the rows without a round trip per row. A pause makes the job slower, a trigger still runs once per row change, and parallel loops add lock contention on the same rows.",
+    "acronyms": [],
+    "searchTerm": "set based versus row loop",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which statement changes the `tier` value of existing customers in one region?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`INSERT INTO customers (tier) VALUES ('gold')`"
+        },
+        {
+          "id": "b",
+          "text": "`UPDATE customers SET tier = 'gold' WHERE region = 'north'`"
+        },
+        {
+          "id": "c",
+          "text": "`ALTER TABLE customers ADD tier TEXT`"
+        },
+        {
+          "id": "d",
+          "text": "`SELECT tier FROM customers WHERE region = 'north'`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`UPDATE ... SET ... WHERE ...` changes the named column on the rows that match. The `INSERT` adds a new row, the `ALTER TABLE` adds an empty column, and the `SELECT` only reads values.",
+    "acronyms": [],
+    "searchTerm": "update rows where clause",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A query selects `region` and `COUNT(*)` and returns one row per region. Which clause must list `region`?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`GROUP BY`"
+        },
+        {
+          "id": "b",
+          "text": "`ORDER BY`"
+        },
+        {
+          "id": "c",
+          "text": "`HAVING`"
+        },
+        {
+          "id": "d",
+          "text": "`WHERE`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Every column in the `SELECT` list that is not inside an aggregate must be grouped, so `region` goes in `GROUP BY`. `ORDER BY` sorts the finished rows, `HAVING` filters groups, and `WHERE` filters rows before grouping; none of them defines the groups.",
+    "acronyms": [],
+    "searchTerm": "group by non aggregated columns",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "Which query lists customers that have at least one order, using a nested query and one row per customer?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`SELECT * FROM customers WHERE id = (SELECT id FROM orders)`"
+        },
+        {
+          "id": "b",
+          "text": "`SELECT * FROM customers JOIN orders ON customers.id = orders.customer_id`"
+        },
+        {
+          "id": "c",
+          "text": "`SELECT * FROM customers WHERE orders > 0`"
+        },
+        {
+          "id": "d",
+          "text": "`SELECT * FROM customers WHERE id IN (SELECT customer_id FROM orders)`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "`IN` with a subquery compares each customer key against the set of order keys and returns each customer once. `=` expects one value, so a subquery that returns many rows fails in most engines. A join returns one row per order, and `orders` is not a column of the customer table.",
+    "acronyms": [],
+    "searchTerm": "in subquery nested query",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A query over `orders` returns the same customer many times. Which change returns each customer once?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add `ORDER BY customer_id`"
+        },
+        {
+          "id": "b",
+          "text": "Add `LIMIT 1`"
+        },
+        {
+          "id": "c",
+          "text": "Add `DISTINCT` to the `SELECT`"
+        },
+        {
+          "id": "d",
+          "text": "Add `HAVING COUNT(*) = 1`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`DISTINCT` removes repeated result rows, so each customer appears once. `ORDER BY` groups the repeats together without removing them, `LIMIT 1` keeps a single row in total, and `HAVING` without a `GROUP BY` does not collapse rows per customer.",
+    "acronyms": [],
+    "searchTerm": "distinct duplicate rows",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "A table holds 10 rows, and `manager_id` is null in 3 of them. What do `COUNT(*)` and `COUNT(manager_id)` return?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "10 and 10"
+        },
+        {
+          "id": "b",
+          "text": "10 and 7"
+        },
+        {
+          "id": "c",
+          "text": "7 and 7"
+        },
+        {
+          "id": "d",
+          "text": "7 and 10"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`COUNT(*)` counts rows, so it returns 10. `COUNT(manager_id)` counts only non-null values, so it returns 7. Reversing the two, or reporting 7 for both, ignores the difference between counting rows and counting values.",
+    "acronyms": [],
+    "searchTerm": "count rows versus values",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "A reporting team needs `SQL` joins between billing tables and raw events that arrive with changing fields. Which choice is most practical?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A relational engine with a native `JSON` column for the event"
+        },
+        {
+          "id": "b",
+          "text": "A key-value store for everything, with joins done in the client"
+        },
+        {
+          "id": "c",
+          "text": "A vector store for the events"
+        },
+        {
+          "id": "d",
+          "text": "A graph store with billing tables as nodes"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A relational engine with a document column keeps the billing tables joinable and holds the event flexibly in the same query engine. Moving everything to key-value loses the joins, a vector store compares meaning rather than fields, and modelling tables as graph nodes discards relational tools.",
+    "acronyms": [
+      "SQL",
+      "JSON"
+    ],
+    "searchTerm": "relational json column joins",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which TWO statements are DDL?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`CREATE INDEX idx_total ON orders (total)`"
+        },
+        {
+          "id": "b",
+          "text": "`INSERT INTO orders (total) VALUES (10)`"
+        },
+        {
+          "id": "c",
+          "text": "`DROP TABLE archive_2025`"
+        },
+        {
+          "id": "d",
+          "text": "`COMMIT`"
+        },
+        {
+          "id": "e",
+          "text": "`UPDATE orders SET total = 10`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "`CREATE` and `DROP` change the objects in the database, which is what DDL does. `INSERT` and `UPDATE` change rows, and `COMMIT` ends a transaction; those belong to other subtypes.",
+    "acronyms": [
+      "DDL"
+    ],
+    "searchTerm": "ddl create drop index",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about a `LEFT JOIN` from customers to orders are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Every customer row appears at least once"
+        },
+        {
+          "id": "b",
+          "text": "Order columns are null when a customer has no order"
+        },
+        {
+          "id": "c",
+          "text": "Customers without an order are dropped"
+        },
+        {
+          "id": "d",
+          "text": "Both tables must hold the same number of rows"
+        },
+        {
+          "id": "e",
+          "text": "The result comes back sorted on the join key"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The left table is preserved, so every customer appears, and a missing match leaves the order columns null. Dropping unmatched rows is what an `INNER JOIN` does, row counts need not match, and a join does not sort the result.",
+    "acronyms": [],
+    "searchTerm": "left join behavior",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about stored procedures are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The engine keeps the parsed form, so repeated calls skip parsing"
+        },
+        {
+          "id": "b",
+          "text": "A user can be granted `EXECUTE` without direct rights on the tables"
+        },
+        {
+          "id": "c",
+          "text": "A procedure cannot accept parameters"
+        },
+        {
+          "id": "d",
+          "text": "A procedure cannot run inside a transaction"
+        },
+        {
+          "id": "e",
+          "text": "A procedure must return a result set"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The saved plan is reused, which saves parse and plan work on each call, and `EXECUTE` rights let a user run the procedure without table grants. Procedures do take parameters, do run inside transactions, and need not return a result set.",
+    "acronyms": [],
+    "searchTerm": "stored procedure benefits",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about `UNION` and `UNION ALL` are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`UNION` removes duplicate rows; `UNION ALL` keeps them"
+        },
+        {
+          "id": "b",
+          "text": "`UNION ALL` skips the duplicate removal, so it is usually faster"
+        },
+        {
+          "id": "c",
+          "text": "`UNION` always returns rows in sorted order"
+        },
+        {
+          "id": "d",
+          "text": "`UNION ALL` cannot be combined with `ORDER BY`"
+        },
+        {
+          "id": "e",
+          "text": "`UNION` requires a `GROUP BY` in each branch"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "`UNION` compares and removes duplicates, and `UNION ALL` writes both results as they come, which is why it is cheaper. `UNION` gives no ordering guarantee, `ORDER BY` is allowed after `UNION ALL`, and neither form needs a `GROUP BY`.",
+    "acronyms": [],
+    "searchTerm": "union all duplicate removal",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-match-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Match each statement to its SQL subtype.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "`CREATE VIEW v_active AS SELECT * FROM customers WHERE active = 1`"
+        },
+        {
+          "id": "p2",
+          "text": "`UPDATE customers SET tier = 'gold' WHERE total > 1000`"
+        },
+        {
+          "id": "p3",
+          "text": "`SAVEPOINT after_step_one`"
+        },
+        {
+          "id": "p4",
+          "text": "`SELECT ROW_NUMBER() OVER (ORDER BY total DESC) FROM customers`"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c_ddl",
+          "text": "DDL"
+        },
+        {
+          "id": "c_dml",
+          "text": "DML"
+        },
+        {
+          "id": "c_tcl",
+          "text": "TCL"
+        },
+        {
+          "id": "c_dql",
+          "text": "DQL"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c_ddl",
+        "p2": "c_dml",
+        "p3": "c_tcl",
+        "p4": "c_dql"
+      }
+    },
+    "explanation": "Defining an object is DDL, changing rows is DML, marking a point inside a transaction is TCL, and reading rows with a query is DQL.",
+    "partExplanations": {
+      "p1": "`CREATE VIEW` defines a database object, which is DDL.",
+      "p2": "`UPDATE` changes rows, which is DML.",
+      "p3": "`SAVEPOINT` marks a point in a transaction, which is TCL.",
+      "p4": "A `SELECT` with a window function reads rows, which is DQL."
+    },
+    "acronyms": [
+      "SQL",
+      "DDL",
+      "DML",
+      "TCL",
+      "DQL"
+    ],
+    "searchTerm": "sql statement subtypes",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-match-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "pbqWeight": 4,
+    "stem": "Match each clause to what it does in a grouped query.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Filters rows before any grouping"
+        },
+        {
+          "id": "p2",
+          "text": "Forms one row for each distinct key"
+        },
+        {
+          "id": "p3",
+          "text": "Filters groups after aggregation"
+        },
+        {
+          "id": "p4",
+          "text": "Sorts the rows of the final result"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c_where",
+          "text": "`WHERE`"
+        },
+        {
+          "id": "c_group",
+          "text": "`GROUP BY`"
+        },
+        {
+          "id": "c_having",
+          "text": "`HAVING`"
+        },
+        {
+          "id": "c_order",
+          "text": "`ORDER BY`"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c_where",
+        "p2": "c_group",
+        "p3": "c_having",
+        "p4": "c_order"
+      }
+    },
+    "explanation": "The query runs in stages: `WHERE` removes rows, `GROUP BY` collects them, `HAVING` removes groups, and `ORDER BY` arranges what is left.",
+    "partExplanations": {
+      "p1": "`WHERE` tests each row before grouping.",
+      "p2": "`GROUP BY` collapses rows that share a key.",
+      "p3": "`HAVING` tests the aggregate for each group.",
+      "p4": "`ORDER BY` sorts the finished rows."
+    },
+    "acronyms": [],
+    "searchTerm": "where group by having order",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-buckets-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 1,
+    "pbqWeight": 5,
+    "stem": "Sort each statement into the subtype it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b_ddl",
+          "text": "DDL"
+        },
+        {
+          "id": "b_dml",
+          "text": "DML"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "`CREATE INDEX idx_total ON orders (total)`"
+        },
+        {
+          "id": "i2",
+          "text": "`INSERT INTO orders (total) VALUES (10)`"
+        },
+        {
+          "id": "i3",
+          "text": "`ALTER TABLE orders ADD COLUMN note TEXT`"
+        },
+        {
+          "id": "i4",
+          "text": "`DELETE FROM orders WHERE total = 0`"
+        },
+        {
+          "id": "i5",
+          "text": "`DROP VIEW v_active`"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b_ddl",
+        "i2": "b_dml",
+        "i3": "b_ddl",
+        "i4": "b_dml",
+        "i5": "b_ddl"
+      }
+    },
+    "explanation": "Statements that define or remove objects are DDL; statements that add, change or remove rows are DML.",
+    "partExplanations": {
+      "i1": "`CREATE INDEX` defines an object.",
+      "i2": "`INSERT` adds a row.",
+      "i3": "`ALTER TABLE` changes a table definition.",
+      "i4": "`DELETE` removes rows.",
+      "i5": "`DROP VIEW` removes an object."
+    },
+    "acronyms": [
+      "DDL",
+      "DML"
+    ],
+    "searchTerm": "ddl versus dml statements",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-1-2-buckets-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Sort each description into the programmed object it describes.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b_trigger",
+          "text": "Trigger"
+        },
+        {
+          "id": "b_proc",
+          "text": "Stored procedure"
+        },
+        {
+          "id": "b_func",
+          "text": "Function"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Fires automatically after an `INSERT` on a table"
+        },
+        {
+          "id": "i2",
+          "text": "Called by name and may change several tables in one call"
+        },
+        {
+          "id": "i3",
+          "text": "Returns a single value used inside a `SELECT` list"
+        },
+        {
+          "id": "i4",
+          "text": "Runs before or after each changed row"
+        },
+        {
+          "id": "i5",
+          "text": "Can appear in a `WHERE` clause when it returns a value"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b_trigger",
+        "i2": "b_proc",
+        "i3": "b_func",
+        "i4": "b_trigger",
+        "i5": "b_func"
+      }
+    },
+    "explanation": "A trigger runs by itself on a data change, a procedure is invoked as a statement, and a function returns a value that a query can use.",
+    "partExplanations": {
+      "i1": "Running on an event without a call is what a trigger does.",
+      "i2": "A named call that changes several tables is a procedure.",
+      "i3": "A return value used in a `SELECT` list marks a function.",
+      "i4": "Before or after a row change is trigger timing.",
+      "i5": "Use inside a predicate needs a function's return value."
+    },
+    "acronyms": [],
+    "searchTerm": "trigger procedure function difference",
+    "status": "approved"
+  }
+]

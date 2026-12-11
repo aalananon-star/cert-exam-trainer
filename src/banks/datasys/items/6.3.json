@@ -1,0 +1,1320 @@
+[
+  {
+    "id": "ds2-6-3-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "A generated summary states that the `invoices` table holds a `refunded_at` column. The schema has no such column. Which term describes this output?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A hallucination"
+        },
+        {
+          "id": "b",
+          "text": "A schema drift event"
+        },
+        {
+          "id": "c",
+          "text": "A dead-letter record"
+        },
+        {
+          "id": "d",
+          "text": "A permission fault"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A model that invents a structure and states it as fact has produced a hallucination. Schema drift is a real change at the source, a dead-letter record is a message that could not be processed, and a permission fault is an access error.",
+    "acronyms": [],
+    "searchTerm": "model hallucination invented column",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "An assistant must answer only from the team's policy documents and show which document supports each answer. Which technique fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Raising the sampling temperature"
+        },
+        {
+          "id": "b",
+          "text": "Shortening every prompt"
+        },
+        {
+          "id": "c",
+          "text": "Retrieval-augmented generation"
+        },
+        {
+          "id": "d",
+          "text": "Caching the previous answers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Retrieving passages and passing them with the question grounds the answer in named documents, which also supplies the citation. Temperature changes variety, a shorter prompt removes evidence, and a cache repeats old answers without sources.",
+    "acronyms": [],
+    "searchTerm": "retrieval augmented generation citation",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 1,
+    "stem": "A clerk copies the same figures from a form into a portal about 200 times a day by fixed rules. Which technology removes this work with the least new risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A message queue between the two systems"
+        },
+        {
+          "id": "b",
+          "text": "Robotic process automation"
+        },
+        {
+          "id": "c",
+          "text": "A vector database for the figures"
+        },
+        {
+          "id": "d",
+          "text": "A data warehouse rebuilt each night"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A rule-based bot repeats a fixed sequence of screen or file actions, which is exactly the task. A queue needs both systems to cooperate, a vector store suits search, and a warehouse changes where the data lives rather than who types it.",
+    "acronyms": [],
+    "searchTerm": "robotic process automation repetitive entry",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "Analysts must query order data across three systems without copying it into one store. Which approach fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A nightly extract that copies all three systems into a single table"
+        },
+        {
+          "id": "b",
+          "text": "A graph copy of every order"
+        },
+        {
+          "id": "c",
+          "text": "A queue between the three systems"
+        },
+        {
+          "id": "d",
+          "text": "A virtual data warehouse that queries each source"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A virtual layer sends each query to the source that holds the data, so no copy is made. A nightly extract and a graph copy both duplicate the data, and a queue moves messages rather than answering queries.",
+    "acronyms": [],
+    "searchTerm": "virtual data warehouse federation",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 1,
+    "stem": "A Python developer needs to filter, group and join labelled tabular data during a load. Which library fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "pandas"
+        },
+        {
+          "id": "b",
+          "text": "scikit-learn"
+        },
+        {
+          "id": "c",
+          "text": "An R visualization package"
+        },
+        {
+          "id": "d",
+          "text": "Tidyverse"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "pandas provides labelled frames with filter, group and join operations. scikit-learn fits model training, an R visualization package draws charts rather than cleaning tables, and Tidyverse is an R collection.",
+    "acronyms": [],
+    "searchTerm": "pandas dataframe cleaning",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "A team needs to split data, train a classifier and score it with one Python library. Which library fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "pandas"
+        },
+        {
+          "id": "b",
+          "text": "NumPy"
+        },
+        {
+          "id": "c",
+          "text": "scikit-learn"
+        },
+        {
+          "id": "d",
+          "text": "Tidyverse"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "scikit-learn supplies splitting, estimators, preprocessing steps and scoring in one interface. pandas and NumPy handle data shape and arithmetic, and Tidyverse is an R collection.",
+    "acronyms": [],
+    "searchTerm": "scikit-learn classifier pipeline",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 1,
+    "stem": "What does NumPy provide that plain Python lists do not, for numeric work on large arrays?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Automatic query planning for the statements the job runs"
+        },
+        {
+          "id": "b",
+          "text": "Typed arrays and fast element-wise math"
+        },
+        {
+          "id": "c",
+          "text": "Scheduled report delivery"
+        },
+        {
+          "id": "d",
+          "text": "User sign-in and roles"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "NumPy stores values in typed arrays and runs arithmetic over them in compiled loops, which is far faster than a loop over a list. Query planning, report scheduling and sign-in belong to other layers.",
+    "acronyms": [],
+    "searchTerm": "numpy typed arrays vectorized",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 1,
+    "stem": "A reviewer must approve every AI-drafted customer reply before it is sent. Which pattern is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Prompt chaining"
+        },
+        {
+          "id": "b",
+          "text": "Zero-shot prompting"
+        },
+        {
+          "id": "c",
+          "text": "Model warm-up"
+        },
+        {
+          "id": "d",
+          "text": "Human-in-the-loop"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A person checks and approves the output before it takes effect, which is human-in-the-loop review. Prompt chaining and zero-shot prompting describe how a prompt is built, and warm-up is about starting a model.",
+    "acronyms": [
+      "AI"
+    ],
+    "searchTerm": "human in the loop review",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "The same prompt sent twice returns two different summaries. Which setting explains this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The sampling temperature is above zero"
+        },
+        {
+          "id": "b",
+          "text": "The context window is full and drops the older turns"
+        },
+        {
+          "id": "c",
+          "text": "The documents are split into chunks"
+        },
+        {
+          "id": "d",
+          "text": "The model runs on shared hardware"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A non-zero temperature makes the next-word choice random, so wording varies between runs. A full window truncates input, chunking changes what is retrieved, and shared hardware changes speed rather than choice.",
+    "acronyms": [],
+    "searchTerm": "temperature sampling variation",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 3,
+    "stem": "Before a long manual is loaded for retrieval, a team splits it into overlapping passages and stores a vector for each. Why is this done?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Vectors shrink the stored text so that each passage takes up much less disk space overall"
+        },
+        {
+          "id": "b",
+          "text": "Splitting removes the need for a prompt"
+        },
+        {
+          "id": "c",
+          "text": "Retrieval needs passages that fit the context window and match a query closely"
+        },
+        {
+          "id": "d",
+          "text": "Overlap stops the model from reading the passage"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Small passages let the search return only the relevant part, and they fit the limited room the model has for input. Vectors are for matching rather than storage saving, a prompt is still needed, and overlap protects a sentence that falls on a boundary.",
+    "acronyms": [],
+    "searchTerm": "chunk overlap embedding retrieval",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "A bot that pastes invoice totals into a portal stops working after the portal moves a button. Which weakness does this show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The model's training data is out of date for this portal and its buttons"
+        },
+        {
+          "id": "b",
+          "text": "Rule-based automation breaks when the interface changes"
+        },
+        {
+          "id": "c",
+          "text": "The vector index has become corrupt"
+        },
+        {
+          "id": "d",
+          "text": "The prompt is longer than the context window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The bot follows recorded screen positions and controls, so a layout change breaks the sequence. Training data, a vector index and prompt length belong to model-based tools, which this bot does not use.",
+    "acronyms": [],
+    "searchTerm": "rpa interface change failure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which outcome shows that an assistant answered from its own guess rather than from the supplied documents?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It quotes a passage and names the file it came from"
+        },
+        {
+          "id": "b",
+          "text": "It says the documents do not cover the question"
+        },
+        {
+          "id": "c",
+          "text": "It replies faster than it did the day before"
+        },
+        {
+          "id": "d",
+          "text": "It gives a precise figure that appears in no document"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A confident value with no source is the signature of a generated guess. A quotation with a file name is grounded, a refusal is honest about the gap, and speed says nothing about the origin of the content.",
+    "acronyms": [],
+    "searchTerm": "unsupported answer detection",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 3,
+    "stem": "A team wants to know whether a newly collected batch looks like the data a model was trained on. Which check fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare feature ranges and category shares with the training batch"
+        },
+        {
+          "id": "b",
+          "text": "Count the rows in the reporting table for every day covered by the new batch"
+        },
+        {
+          "id": "c",
+          "text": "Rebuild every index on the source system"
+        },
+        {
+          "id": "d",
+          "text": "Shorten the prompt by half"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Comparing ranges and category shares shows whether the new values fall inside the shape the model learned. A row count ignores the values, index work affects speed, and prompt length is unrelated to the input data.",
+    "acronyms": [],
+    "searchTerm": "training data distribution shift",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "An assistant writes SQL that runs on the test schema but fails in production, because a table was renamed. Which control fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the sampling temperature"
+        },
+        {
+          "id": "b",
+          "text": "Cache the generated statement"
+        },
+        {
+          "id": "c",
+          "text": "Validate the generated SQL against the live schema before it runs"
+        },
+        {
+          "id": "d",
+          "text": "Give the model more worked examples of the same query so it copies their shape"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A schema check catches a name that no longer exists before the statement reaches the server. Temperature and examples do not tell the model which tables exist, and a cache would repeat the failing statement.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "generated sql schema validation",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "An R analyst needs one set of packages for reshaping, grouping and summarizing tabular data. Which collection fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "pandas"
+        },
+        {
+          "id": "b",
+          "text": "scikit-learn"
+        },
+        {
+          "id": "c",
+          "text": "NumPy"
+        },
+        {
+          "id": "d",
+          "text": "Tidyverse"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Tidyverse is the R collection for reshaping, grouping and summarizing data. pandas and scikit-learn are Python tools, and NumPy is a Python array library.",
+    "acronyms": [],
+    "searchTerm": "tidyverse r data manipulation",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 1,
+    "stem": "Why must a person check AI-generated code before it runs against production data?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The model charges a fee for each run"
+        },
+        {
+          "id": "b",
+          "text": "The code may name tables or columns that do not exist"
+        },
+        {
+          "id": "c",
+          "text": "Generated code cannot be stored in a repository"
+        },
+        {
+          "id": "d",
+          "text": "The model can only write comments"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Generated code can invent objects or misuse a real column, so it must be read against the schema. Billing, storage and a comments-only limit are not properties of generated code.",
+    "acronyms": [
+      "AI"
+    ],
+    "searchTerm": "validate generated code schema",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "An assistant keeps citing a policy version that was replaced last month. Which cause fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The retrieval index was not rebuilt after the policy update"
+        },
+        {
+          "id": "b",
+          "text": "The sampling temperature is set to zero"
+        },
+        {
+          "id": "c",
+          "text": "The prompt asks for a short answer"
+        },
+        {
+          "id": "d",
+          "text": "The model runs on a slower host"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Retrieval can only return what its index holds, so an index built before the update keeps serving the old text. Temperature, answer length and host speed do not decide which document is found.",
+    "acronyms": [],
+    "searchTerm": "stale retrieval index",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 1,
+    "stem": "What does prompt engineering change when a team tunes an assistant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The size of the training set"
+        },
+        {
+          "id": "b",
+          "text": "The model's numeric weights"
+        },
+        {
+          "id": "c",
+          "text": "The instructions and examples sent with each request"
+        },
+        {
+          "id": "d",
+          "text": "The network link to the model host"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Prompt engineering edits the text that goes into the request: the task, the constraints and any examples. Training data and weights are set during training, and the network link is infrastructure.",
+    "acronyms": [],
+    "searchTerm": "prompt engineering instructions examples",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "In a long chat, the assistant forgets a detail from the first message. Which limit explains this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The response timeout"
+        },
+        {
+          "id": "b",
+          "text": "The context window"
+        },
+        {
+          "id": "c",
+          "text": "The storage quota of the browser"
+        },
+        {
+          "id": "d",
+          "text": "The number of retrieved passages"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A model reads only the text that fits in its context window, so the earliest turns fall out of view. A timeout ends a request, browser storage is local, and passage count applies to retrieval, not to the conversation history.",
+    "acronyms": [],
+    "searchTerm": "context window conversation",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO tasks suit rule-based automation rather than machine learning?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Copying a fixed report to a portal every morning"
+        },
+        {
+          "id": "b",
+          "text": "Predicting which customers will leave"
+        },
+        {
+          "id": "c",
+          "text": "Moving files into folders by a fixed name pattern"
+        },
+        {
+          "id": "d",
+          "text": "Detecting unusual network traffic"
+        },
+        {
+          "id": "e",
+          "text": "Grouping support tickets by topic"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A fixed report copy and a name-pattern file move follow stated rules, so a bot can do them exactly. Prediction, anomaly detection and topic grouping depend on patterns learned from examples.",
+    "acronyms": [],
+    "searchTerm": "rule based automation tasks",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO controls reduce the chance of a wrong answer from a retrieval assistant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Require a citation for each factual claim"
+        },
+        {
+          "id": "b",
+          "text": "Show the retrieved passages next to the answer"
+        },
+        {
+          "id": "c",
+          "text": "Raise the sampling temperature"
+        },
+        {
+          "id": "d",
+          "text": "Remove the document store"
+        },
+        {
+          "id": "e",
+          "text": "Use a longer prompt with no sources"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A required citation makes every claim traceable, and visible passages let the reader check the basis. More temperature adds variation, and removing the store or the sources leaves the answer ungrounded.",
+    "acronyms": [],
+    "searchTerm": "grounding citations review",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO signs suggest that the data behind an assistant is out of date?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Answers quote a price list that changed last quarter"
+        },
+        {
+          "id": "b",
+          "text": "Answers take longer than a minute to arrive"
+        },
+        {
+          "id": "c",
+          "text": "Products added last week are missing from the answers"
+        },
+        {
+          "id": "d",
+          "text": "The model refuses an unsafe request"
+        },
+        {
+          "id": "e",
+          "text": "The chat window scrolls slowly"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Old prices and missing new products both show that the source or the index predates the change. Slow replies, a refusal and a scrolling window are unrelated to the age of the data.",
+    "acronyms": [],
+    "searchTerm": "stale data symptoms",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 1,
+    "stem": "Which TWO library-to-task matches are correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "pandas for cleaning tabular data"
+        },
+        {
+          "id": "b",
+          "text": "Tidyverse for Python unit tests"
+        },
+        {
+          "id": "c",
+          "text": "scikit-learn for training a classifier"
+        },
+        {
+          "id": "d",
+          "text": "NumPy for managing user sessions"
+        },
+        {
+          "id": "e",
+          "text": "An R package for web page layout"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "pandas is built for tabular cleaning and scikit-learn for model training. Tidyverse is an R collection, NumPy handles numeric arrays rather than sessions, and an R package is not a layout tool.",
+    "acronyms": [],
+    "searchTerm": "library task matching",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-diagram-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Place each action into the step of a retrieval-augmented answer service where it happens.",
+    "payload": {
+      "width": 640,
+      "height": 320,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 30,
+          "w": 130,
+          "h": 50,
+          "text": "Question"
+        },
+        {
+          "id": "n2",
+          "x": 180,
+          "y": 30,
+          "w": 130,
+          "h": 50,
+          "text": "Search"
+        },
+        {
+          "id": "n3",
+          "x": 340,
+          "y": 30,
+          "w": 130,
+          "h": 50,
+          "text": "Model"
+        },
+        {
+          "id": "n4",
+          "x": 500,
+          "y": 30,
+          "w": 120,
+          "h": 50,
+          "text": "Answer"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 40,
+          "y": 180,
+          "name": "Step 1"
+        },
+        {
+          "id": "z2",
+          "x": 195,
+          "y": 180,
+          "name": "Step 2"
+        },
+        {
+          "id": "z3",
+          "x": 350,
+          "y": 180,
+          "name": "Step 3"
+        },
+        {
+          "id": "z4",
+          "x": 505,
+          "y": 180,
+          "name": "Step 4"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Look up the passages closest to the question"
+        },
+        {
+          "id": "l2",
+          "text": "Attach the passages to the prompt"
+        },
+        {
+          "id": "l3",
+          "text": "Return the answer with its sources"
+        },
+        {
+          "id": "l4",
+          "text": "Generate the reply from the prompt"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l4",
+        "z4": "l3"
+      }
+    },
+    "explanation": "The question is matched against the index first, the matching passages are added to the prompt, the model writes the reply, and the reply goes back with its citations.",
+    "partExplanations": {
+      "z1": "Search compares the question with stored passages.",
+      "z2": "The retrieved passages become part of the prompt.",
+      "z3": "The model produces the text from that prompt.",
+      "z4": "The reply is returned with the passages named as sources."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-diagram-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Place each action in the load-review stage where a human-in-the-loop check belongs.",
+    "payload": {
+      "width": 640,
+      "height": 320,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 30,
+          "w": 130,
+          "h": 50,
+          "text": "Source"
+        },
+        {
+          "id": "n2",
+          "x": 180,
+          "y": 30,
+          "w": 130,
+          "h": 50,
+          "text": "Checks"
+        },
+        {
+          "id": "n3",
+          "x": 340,
+          "y": 30,
+          "w": 130,
+          "h": 50,
+          "text": "Review"
+        },
+        {
+          "id": "n4",
+          "x": 500,
+          "y": 30,
+          "w": 120,
+          "h": 50,
+          "text": "Reporting"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 40,
+          "y": 180,
+          "name": "Stage 1"
+        },
+        {
+          "id": "z2",
+          "x": 195,
+          "y": 180,
+          "name": "Stage 2"
+        },
+        {
+          "id": "z3",
+          "x": 350,
+          "y": 180,
+          "name": "Stage 3"
+        },
+        {
+          "id": "z4",
+          "x": 505,
+          "y": 180,
+          "name": "Stage 4"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Extract the new rows from the source"
+        },
+        {
+          "id": "l2",
+          "text": "Run rule checks on counts and keys"
+        },
+        {
+          "id": "l3",
+          "text": "Publish the approved rows to reporting"
+        },
+        {
+          "id": "l4",
+          "text": "A reviewer clears the flagged rows"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l4",
+        "z4": "l3"
+      }
+    },
+    "explanation": "Rows are extracted first, then automatic checks mark the ones that need attention, a person clears those rows, and only approved rows reach reporting.",
+    "partExplanations": {
+      "z1": "Extraction brings the new rows in.",
+      "z2": "Automatic checks flag rows that fail a rule.",
+      "z3": "A person reviews and clears the flagged rows.",
+      "z4": "Approved rows are published to the reporting tables."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-hotspot-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 1,
+    "stem": "A reviewer checks an AI-drafted summary of the sales tables. Select the statement that shows a hallucination.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [],
+      "spots": [
+        {
+          "id": "h1",
+          "x": 10,
+          "y": 20,
+          "w": 560,
+          "h": 44,
+          "name": "Sales rose 4% in the last quarter, according to `sales_q3`"
+        },
+        {
+          "id": "h2",
+          "x": 10,
+          "y": 90,
+          "w": 560,
+          "h": 44,
+          "name": "The summary is one sentence shorter than the reviewer asked for"
+        },
+        {
+          "id": "h3",
+          "x": 10,
+          "y": 160,
+          "w": 560,
+          "h": 44,
+          "name": "The `refunds` table does not exist, yet the summary cites it"
+        },
+        {
+          "id": "h4",
+          "x": 10,
+          "y": 230,
+          "w": 560,
+          "h": 44,
+          "name": "The summary took eight seconds to arrive"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "h3"
+      ]
+    },
+    "explanation": "Citing a table that is not in the schema is an invented fact, which is a hallucination. A short summary, a style difference and a response time are quality or speed issues, not invented content.",
+    "acronyms": [
+      "AI"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-3-terminal-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "6.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A retrieval service returns no answers, though the ingest job reports success. From the ingest host, run the three checks that show whether the documents arrived and the index answers.",
+    "payload": {
+      "output": [
+        "$ ls -lh /srv/ingest/drop",
+        "total 0",
+        "$ nc -zv 127.0.0.1 8080",
+        "nc: connect to 127.0.0.1 port 8080 (tcp) failed: Connection refused"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "label": "List the files in the ingest drop folder with their sizes"
+        },
+        {
+          "id": "s2",
+          "label": "Count the files in the ingest drop folder"
+        },
+        {
+          "id": "s3",
+          "label": "Test whether the index service answers on port 8080 of this host"
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "s1": [
+          "ls -lh /srv/ingest/drop",
+          "ls -l /srv/ingest/drop",
+          "ls -lah /srv/ingest/drop"
+        ],
+        "s2": [
+          "ls /srv/ingest/drop | wc -l",
+          "ls -1 /srv/ingest/drop | wc -l",
+          "find /srv/ingest/drop -type f | wc -l"
+        ],
+        "s3": [
+          "nc -zv 127.0.0.1 8080",
+          "curl -sS http://127.0.0.1:8080/health",
+          "curl http://127.0.0.1:8080/health"
+        ]
+      }
+    },
+    "explanation": "The listing shows whether any document reached the drop folder, the count confirms the number, and the port test shows whether the index service is listening at all.",
+    "partExplanations": {
+      "s1": "`ls -lh` lists the folder with human-readable sizes.",
+      "s2": "Piping `ls` into `wc -l` counts the entries.",
+      "s3": "`nc -zv` reports whether the port accepts a connection."
+    },
+    "acronyms": [],
+    "status": "approved"
+  }
+]

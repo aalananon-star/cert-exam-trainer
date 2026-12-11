@@ -1,0 +1,1898 @@
+[
+  {
+    "id": "ds2-3-3-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 1,
+    "stem": "A table of customer accounts has no column for a loyalty tier, and the existing rows must keep their values. Which statement adds the column?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`UPDATE TABLE accounts ADD COLUMN tier VARCHAR(10);`"
+        },
+        {
+          "id": "b",
+          "text": "`ALTER TABLE accounts ADD COLUMN tier VARCHAR(10);`"
+        },
+        {
+          "id": "c",
+          "text": "`CREATE COLUMN tier ON accounts;`"
+        },
+        {
+          "id": "d",
+          "text": "`INSERT INTO accounts (tier) VALUES (NULL);`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`ALTER TABLE` with `ADD COLUMN` changes the table definition and leaves every existing row in place. `UPDATE` changes values rather than the structure, `CREATE COLUMN` is not a statement, and `INSERT` adds rows instead of a column.",
+    "acronyms": [],
+    "searchTerm": "alter table add column",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A reporting team reads the same three-table join every morning, so an administrator creates a view for it. What does the view hold?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A second copy of every row in the three tables"
+        },
+        {
+          "id": "b",
+          "text": "Only the rows that changed since the view was created"
+        },
+        {
+          "id": "c",
+          "text": "The query definition, not the rows"
+        },
+        {
+          "id": "d",
+          "text": "An index over the joined columns"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A plain view stores the defining query and builds its rows at run time from the base tables. A materialized view is the option that keeps rows, so a copy or a stored delta describes that kind of object; an index is a separate structure and is not created by a view.",
+    "acronyms": [],
+    "searchTerm": "view stores query definition",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "An orders table gets heavy lookups by order number and a steady stream of inserts. An administrator adds an index on `order_id`. How does each workload change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Lookups get faster and inserts get slower"
+        },
+        {
+          "id": "b",
+          "text": "Both workloads get faster"
+        },
+        {
+          "id": "c",
+          "text": "Lookups get slower and inserts get faster"
+        },
+        {
+          "id": "d",
+          "text": "Neither changes until statistics are rebuilt"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An index gives a fast path to matching rows, so the lookups improve. Every insert must also add an entry to that index, which adds work to each write, so inserts slow down. Rebuilding statistics can change plans later, but it does not remove the maintenance cost or create the speed-up.",
+    "acronyms": [],
+    "searchTerm": "index read write tradeoff",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "An administrator creates one composite index on `(region, order_date)`. Which query can use it to seek rows?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "One that filters on `order_date` alone"
+        },
+        {
+          "id": "b",
+          "text": "One that filters on `total` alone"
+        },
+        {
+          "id": "c",
+          "text": "One that filters on `order_date` and `total`"
+        },
+        {
+          "id": "d",
+          "text": "One that filters on `region` alone"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A composite index is ordered by its leading column first, so a filter on `region` alone can still seek. A filter on `order_date` alone skips the leading column and cannot seek, `total` is not in the index at all, and filtering on `order_date` with `total` misses the leading column too.",
+    "acronyms": [],
+    "searchTerm": "composite index leading column",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "An invoice table stores each customer's city and postal code, and those values depend on the customer rather than on the invoice. Which normal form does this break?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "First normal form"
+        },
+        {
+          "id": "b",
+          "text": "Third normal form"
+        },
+        {
+          "id": "c",
+          "text": "Second normal form"
+        },
+        {
+          "id": "d",
+          "text": "None; the design is already normalized"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Third normal form removes attributes that depend on another non-key attribute, and the city depends on the customer, not on the invoice key. First normal form concerns repeating groups, second normal form concerns part of a composite key, and the dependency is a real redundancy that raises update anomalies.",
+    "acronyms": [],
+    "searchTerm": "third normal form transitive dependency",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A nightly report joins five tables and runs too long, so the team copies the customer name into the orders table. Which term describes this change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Normalization to third normal form"
+        },
+        {
+          "id": "b",
+          "text": "Adding a computed column"
+        },
+        {
+          "id": "c",
+          "text": "Denormalization for read speed"
+        },
+        {
+          "id": "d",
+          "text": "Creating a unique constraint"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Copying a value into another table to avoid a join is denormalization, and it trades redundancy for read speed. Normalization removes such copies, a computed column is calculated from columns in the same row rather than copied, and a constraint enforces a rule instead of storing data.",
+    "acronyms": [],
+    "searchTerm": "denormalization reporting join",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 1,
+    "stem": "Which database object holds a value that is calculated from other columns in the same row?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A computed column"
+        },
+        {
+          "id": "b",
+          "text": "A check constraint"
+        },
+        {
+          "id": "c",
+          "text": "A foreign key"
+        },
+        {
+          "id": "d",
+          "text": "A view trigger"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A computed column is defined by an expression over other columns in the row, such as price times quantity. A check constraint only allows or rejects values, a foreign key links to another table, and a trigger runs code in response to an event rather than holding a value.",
+    "acronyms": [],
+    "searchTerm": "computed column expression",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "A generated column `total` is defined as `price * qty` and is not persisted. A report filters on `WHERE total > 100`. What is the effect on the query?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A stored index on `total` serves the filter"
+        },
+        {
+          "id": "b",
+          "text": "The statement is rejected because a generated column cannot be filtered"
+        },
+        {
+          "id": "c",
+          "text": "The filter is dropped and every row is returned"
+        },
+        {
+          "id": "d",
+          "text": "The value is computed for each row, so an index on `total` cannot serve the filter"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A column that is not persisted has no stored values, so the engine must calculate it row by row and cannot seek an index on it. Filtering such a column is valid and the filter stays in force, so neither rejection nor an ignored filter is correct, and an index on `total` exists only when the column is persisted.",
+    "acronyms": [],
+    "searchTerm": "generated column not persisted index",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "After a bulk load of two million rows, a query that used to be fast now gets a poor plan. What should the administrator refresh first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The backup catalog"
+        },
+        {
+          "id": "b",
+          "text": "The table statistics"
+        },
+        {
+          "id": "c",
+          "text": "The foreign keys"
+        },
+        {
+          "id": "d",
+          "text": "The view definitions"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The optimizer estimates row counts from statistics, and a large load makes the old estimates wrong, so a refresh gives it current data. The backup catalog records copies, foreign keys enforce referential integrity, and view definitions hold query text; none of them feeds the row estimates used for the plan.",
+    "acronyms": [],
+    "searchTerm": "update statistics after bulk load",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which isolation level lets one session read rows that another session has changed but not yet committed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`SERIALIZABLE`"
+        },
+        {
+          "id": "b",
+          "text": "`REPEATABLE READ`"
+        },
+        {
+          "id": "c",
+          "text": "`READ UNCOMMITTED`"
+        },
+        {
+          "id": "d",
+          "text": "`READ COMMITTED`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`READ UNCOMMITTED` is the level that permits a dirty read of uncommitted data. `READ COMMITTED` waits for the other transaction to commit, `REPEATABLE READ` also keeps the rows it has read stable, and `SERIALIZABLE` is the strictest level of all.",
+    "acronyms": [],
+    "searchTerm": "isolation level dirty read",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A report runs twice inside one transaction. The second run sees new rows that other committed sessions inserted between the two runs. Which level prevents this phantom read?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`SERIALIZABLE`"
+        },
+        {
+          "id": "b",
+          "text": "`READ UNCOMMITTED`"
+        },
+        {
+          "id": "c",
+          "text": "`READ COMMITTED`"
+        },
+        {
+          "id": "d",
+          "text": "`REPEATABLE READ`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`SERIALIZABLE` makes the transaction behave as if it ran alone, so a second read sees no new rows. `READ UNCOMMITTED` and `READ COMMITTED` both allow the new rows, and under the standard `REPEATABLE READ` keeps existing rows stable but still permits inserts that create phantoms.",
+    "acronyms": [],
+    "searchTerm": "isolation level phantom read",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "A table has no primary key, and repeated imports leave duplicate order rows. Which change stops the duplicates at the database level?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a non-unique index on `order_id`"
+        },
+        {
+          "id": "b",
+          "text": "Add a trigger that logs each insert"
+        },
+        {
+          "id": "c",
+          "text": "Rebuild the table statistics"
+        },
+        {
+          "id": "d",
+          "text": "Add a unique constraint on `order_id`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A unique constraint rejects a second row with the same key, which is the rule the imports break. A non-unique index only speeds lookups, a logging trigger records the duplicates without preventing them, and rebuilding statistics changes plans rather than data rules.",
+    "acronyms": [],
+    "searchTerm": "unique constraint prevent duplicates",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 1,
+    "stem": "Which statement creates a relationship between the orders table and the customers table?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`CREATE INDEX ON orders (customer_id);`"
+        },
+        {
+          "id": "b",
+          "text": "`ALTER TABLE orders ADD FOREIGN KEY (customer_id) REFERENCES customers (id);`"
+        },
+        {
+          "id": "c",
+          "text": "`CREATE VIEW orders_v AS SELECT * FROM orders;`"
+        },
+        {
+          "id": "d",
+          "text": "`UPDATE orders SET customer_id = 0;`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A foreign key names the parent table and column, and the engine then enforces the link on every write. An index only speeds lookups on the child column, a view is a stored query, and an update changes data without creating any rule between the tables.",
+    "acronyms": [],
+    "searchTerm": "foreign key relationship tables",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A team must copy the 2025 orders from `archive_orders` into the empty table `orders_2025`. Which statement does it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`UPDATE orders_2025 SELECT * FROM archive_orders;`"
+        },
+        {
+          "id": "b",
+          "text": "`ALTER TABLE orders_2025 ADD ROWS FROM archive_orders;`"
+        },
+        {
+          "id": "c",
+          "text": "`INSERT INTO orders_2025 SELECT * FROM archive_orders WHERE order_year = 2025;`"
+        },
+        {
+          "id": "d",
+          "text": "`CREATE VIEW orders_2025 AS SELECT * FROM archive_orders;`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`INSERT` with a `SELECT` reads the source rows and writes them into the target table. `UPDATE` changes existing rows and cannot add them, `ALTER TABLE` has no form that copies rows, and a view stores a query rather than the data.",
+    "acronyms": [],
+    "searchTerm": "insert select copy rows",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A staging table is reloaded each night. Which statement empties it in one operation, keeps its definition, and cannot filter which rows go?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`TRUNCATE TABLE staging_orders;`"
+        },
+        {
+          "id": "b",
+          "text": "`DROP TABLE staging_orders;`"
+        },
+        {
+          "id": "c",
+          "text": "`DELETE FROM staging_orders;`"
+        },
+        {
+          "id": "d",
+          "text": "`ALTER TABLE staging_orders REMOVE ROWS;`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`TRUNCATE` removes every row as a single operation and leaves the table and its definition in place, with no way to choose rows. `DROP` removes the table itself, `DELETE` without a filter also empties the table but can filter rows and logs each removal, and the last statement is not valid syntax.",
+    "acronyms": [],
+    "searchTerm": "truncate versus delete table",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 1,
+    "stem": "Which statement creates a view named `active_customers` that returns only customers with `active = 1`?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`CREATE TABLE active_customers AS VIEW;`"
+        },
+        {
+          "id": "b",
+          "text": "`ALTER VIEW active_customers AS SELECT 1;`"
+        },
+        {
+          "id": "c",
+          "text": "`CREATE VIEW active_customers AS SELECT * FROM customers WHERE active = 1;`"
+        },
+        {
+          "id": "d",
+          "text": "`INSERT INTO active_customers VIEW SELECT 1;`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`CREATE VIEW` takes a name and the query that defines it, which is the form shown. `CREATE TABLE` cannot end in `AS VIEW`, `ALTER VIEW` changes a view that already exists, and `INSERT` adds rows rather than defining an object.",
+    "acronyms": [],
+    "searchTerm": "create view statement",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "An administrator adds a `shipped_at` column that is not null to a table with 40 million existing rows, and the statement fails. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The column name is a reserved word"
+        },
+        {
+          "id": "b",
+          "text": "Existing rows would have no value for the new column, so the rule cannot be met"
+        },
+        {
+          "id": "c",
+          "text": "A table may hold only one timestamp column"
+        },
+        {
+          "id": "d",
+          "text": "A table with an index cannot take new columns"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A not-null column needs a value for every row, and the existing 40 million rows have none unless a default is supplied. The name is not reserved, a table may hold several timestamp columns, and an index does not block new columns; those answers describe limits the engine does not have.",
+    "acronyms": [],
+    "searchTerm": "add not null column default",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A support team must read a masked subset of the customer table and must never change the base table. Which object provides that?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A unique index over the masked columns of the table"
+        },
+        {
+          "id": "b",
+          "text": "A foreign key to the customer table"
+        },
+        {
+          "id": "c",
+          "text": "A stored procedure that deletes rows"
+        },
+        {
+          "id": "d",
+          "text": "A view that selects only the allowed columns"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A view can expose a chosen set of columns and rows while leaving the base table untouched, and access can be granted on the view alone. An index and a foreign key do not hide columns, and a procedure that deletes rows destroys the data the team needs.",
+    "acronyms": [],
+    "searchTerm": "view column access restriction",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A customer row holds `phone_1`, `phone_2` and `phone_3` as three separate columns. Which normal form does this break?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "First normal form"
+        },
+        {
+          "id": "b",
+          "text": "Second normal form"
+        },
+        {
+          "id": "c",
+          "text": "Third normal form"
+        },
+        {
+          "id": "d",
+          "text": "None; repeated columns are allowed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "First normal form requires one value per attribute with no repeating groups, and numbered phone columns are a repeating group. Second normal form concerns a composite key and third normal form concerns dependencies between attributes, so neither applies here, and the design does need a change.",
+    "acronyms": [],
+    "searchTerm": "first normal form repeating group",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "An order line table is keyed on `(order_id, product_id)` and also stores `product_name`, which depends on `product_id` alone. Which normal form does this break?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "First normal form"
+        },
+        {
+          "id": "b",
+          "text": "Third normal form"
+        },
+        {
+          "id": "c",
+          "text": "Second normal form"
+        },
+        {
+          "id": "d",
+          "text": "None; the design is normalized"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Second normal form removes attributes that depend on only part of a composite key, and the product name depends on `product_id` alone. First normal form concerns repeating groups, third normal form concerns a dependency on another non-key attribute, and the stored name is real redundancy.",
+    "acronyms": [],
+    "searchTerm": "second normal form partial dependency",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A query filters on `status`, and 98% of the rows carry the same status value. What is the best indexing decision for that column?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a unique index on status"
+        },
+        {
+          "id": "b",
+          "text": "Leave status unindexed and scan the table"
+        },
+        {
+          "id": "c",
+          "text": "Create an index on every column of the table"
+        },
+        {
+          "id": "d",
+          "text": "Create a composite index on (id, status)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "With almost every row matching, the engine reads most of the table either way, so an index adds write cost without saving reads. A unique index would also reject the repeated values, an index on every column multiplies that cost, and a composite index led by `id` cannot seek on `status`.",
+    "acronyms": [],
+    "searchTerm": "low selectivity index decision",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "A query uses `WHERE upper(last_name) = 'smith'` and runs slowly, although the table has an index on `last_name`. Why does the index not help?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The index is out of date"
+        },
+        {
+          "id": "b",
+          "text": "The function makes the column nullable"
+        },
+        {
+          "id": "c",
+          "text": "The comparison uses a range rather than equality"
+        },
+        {
+          "id": "d",
+          "text": "The function is applied to the column, so the stored values cannot be compared directly"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The index holds the stored values, and wrapping the column in a function gives the engine a computed result to compare, so it cannot seek those values. Stale statistics and nullability do not explain a function on the column, and the comparison is an equality test, not a range.",
+    "acronyms": [],
+    "searchTerm": "function on indexed column",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A new table needs a `created_at` column that always holds a value and is filled with the current time when a row is inserted. Which definition fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP`"
+        },
+        {
+          "id": "b",
+          "text": "`created_at TIMESTAMP`"
+        },
+        {
+          "id": "c",
+          "text": "`created_at TIMESTAMP UNIQUE`"
+        },
+        {
+          "id": "d",
+          "text": "`created_at TIMESTAMP PRIMARY KEY`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`NOT NULL` requires a value in every row and `DEFAULT` supplies one when the insert omits the column. A plain timestamp column accepts an empty value, and `UNIQUE` or `PRIMARY KEY` restricts which values are allowed without filling them in.",
+    "acronyms": [],
+    "searchTerm": "column default not null",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "A team adds an index on a column that no filter, join or sort uses. What is the main cost of keeping it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Queries against the table return wrong data"
+        },
+        {
+          "id": "b",
+          "text": "The table can no longer be backed up"
+        },
+        {
+          "id": "c",
+          "text": "Every insert and update maintains the index, so writes slow down"
+        },
+        {
+          "id": "d",
+          "text": "The stored column values are rewritten each and every time they are read"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An index must be updated whenever its column changes, so an unused index is pure overhead on writes plus the space it takes. It cannot corrupt results or block a backup, and reads do not rewrite stored column values.",
+    "acronyms": [],
+    "searchTerm": "unused index write overhead",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "A monthly report joins a normalized schema of seven tables. Which change is most likely to make it faster at the cost of extra storage?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Adding a unique constraint to each one of the seven tables"
+        },
+        {
+          "id": "b",
+          "text": "Keeping a denormalized reporting table refreshed by a job"
+        },
+        {
+          "id": "c",
+          "text": "Normalizing the schema to a higher normal form"
+        },
+        {
+          "id": "d",
+          "text": "Dropping every index so inserts get faster"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A denormalized reporting table stores the joined result, so the report reads one table, and the extra copy costs storage. Constraints do not reduce joins, a higher normal form adds tables and joins, and dropping indexes slows the reads the report needs.",
+    "acronyms": [],
+    "searchTerm": "denormalized reporting table",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-026",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 1,
+    "stem": "An administrator runs `CREATE INDEX idx_orders_customer ON orders (customer_id);`. What does it do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Adds a new column to the orders table"
+        },
+        {
+          "id": "b",
+          "text": "Requires that customer_id is unique"
+        },
+        {
+          "id": "c",
+          "text": "Copies the orders table into a separate lookup table"
+        },
+        {
+          "id": "d",
+          "text": "Builds a lookup structure on customer_id"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "`CREATE INDEX` builds a separate structure that maps column values to rows, which speeds lookups and joins on that column. It does not change the table columns, a plain index does not require unique values, and no rows are copied.",
+    "acronyms": [],
+    "searchTerm": "create index column lookup",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-027",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "Two transactions update the same row. The second one waits, and when it proceeds it reads only the value the first one committed. Which property of a transaction does this describe?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Isolation"
+        },
+        {
+          "id": "b",
+          "text": "Durability"
+        },
+        {
+          "id": "c",
+          "text": "Atomicity"
+        },
+        {
+          "id": "d",
+          "text": "Consistency"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Isolation controls what concurrent transactions can see of each other, and here the lock and the committed read keep them apart. Durability concerns survival after a crash, atomicity means all-or-nothing, and consistency means the move from one valid state to another.",
+    "acronyms": [],
+    "searchTerm": "transaction isolation concurrent update",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-028",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements are DDL rather than DML?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`CREATE VIEW report_v AS SELECT id FROM orders;`"
+        },
+        {
+          "id": "b",
+          "text": "`UPDATE orders SET status = 2;`"
+        },
+        {
+          "id": "c",
+          "text": "`ALTER TABLE orders ADD COLUMN note TEXT;`"
+        },
+        {
+          "id": "d",
+          "text": "`SELECT * FROM orders;`"
+        },
+        {
+          "id": "e",
+          "text": "`DELETE FROM orders WHERE id = 9;`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "`CREATE VIEW` and `ALTER TABLE` change the structure of the database, which is what DDL covers. `UPDATE` and `DELETE` change rows and `SELECT` reads them, so all three are DML or query statements rather than definition statements.",
+    "acronyms": [
+      "DDL",
+      "DML"
+    ],
+    "searchTerm": "ddl versus dml statements",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-029",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements are true of a computed column that is not persisted?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It is calculated when a row is read"
+        },
+        {
+          "id": "b",
+          "text": "It takes storage in every row"
+        },
+        {
+          "id": "c",
+          "text": "It can be indexed only if it is persisted"
+        },
+        {
+          "id": "d",
+          "text": "It must be the primary key of the table"
+        },
+        {
+          "id": "e",
+          "text": "It can never be used in a filter"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Without a persisted value, the engine evaluates the expression as rows are read and there is nothing in storage to index. A persisted column is the one that takes space, a computed column is not a key candidate here, and filtering on it is allowed.",
+    "acronyms": [],
+    "searchTerm": "computed column persistence index",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-030",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "stem": "Which THREE conditions make the optimizer skip an index and scan the table instead?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A function wraps the indexed column in the filter"
+        },
+        {
+          "id": "b",
+          "text": "An equality filter names the leading index column"
+        },
+        {
+          "id": "c",
+          "text": "A filter starts `LIKE` with a wildcard"
+        },
+        {
+          "id": "d",
+          "text": "The value type does not match the column type"
+        },
+        {
+          "id": "e",
+          "text": "A range filter names the leading index column"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    "explanation": "A function on the column, a pattern that can match anywhere in the text, and a type mismatch all stop the engine from seeking stored index values. Equality and range filters on the leading column are exactly what an index is built to serve.",
+    "acronyms": [],
+    "searchTerm": "index skipped predicate patterns",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-mcq-031",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are good reasons to denormalize part of a schema?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To remove duplicate values from the tables"
+        },
+        {
+          "id": "b",
+          "text": "To avoid joins in a nightly report"
+        },
+        {
+          "id": "c",
+          "text": "To enforce referential integrity"
+        },
+        {
+          "id": "d",
+          "text": "To keep a fixed historical snapshot"
+        },
+        {
+          "id": "e",
+          "text": "To reach first normal form"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "Denormalization copies values so reads need fewer joins, and a snapshot that must never change is a natural place for a fixed copy. Removing duplicates is the aim of normalization, referential integrity comes from keys, and first normal form forbids the repeating values that a denormalized design accepts.",
+    "acronyms": [],
+    "searchTerm": "denormalization reasons schema",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-data-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 3,
+    "stem": "A team measured the orders table with different indexes in place. Use the table to answer each question.",
+    "payload": {
+      "caption": "Orders table (2 million rows): index set, size, insert cost and report time",
+      "columns": [
+        "Index in place",
+        "Size in megabytes",
+        "Insert ms per 1k rows",
+        "Report time (ms)"
+      ],
+      "rows": [
+        [
+          "none",
+          "0",
+          "40",
+          "1200"
+        ],
+        [
+          "customer_id",
+          "180",
+          "52",
+          "300"
+        ],
+        [
+          "status",
+          "120",
+          "48",
+          "1180"
+        ],
+        [
+          "customer_id + status",
+          "220",
+          "57",
+          "190"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "unused",
+          "label": "Index that does not repay its write cost",
+          "options": [
+            {
+              "id": "status",
+              "text": "status"
+            },
+            {
+              "id": "customer",
+              "text": "customer_id"
+            },
+            {
+              "id": "both",
+              "text": "customer_id + status"
+            }
+          ]
+        },
+        {
+          "id": "gain",
+          "label": "Report time saved by the composite index, as a whole percent of the no-index time",
+          "options": [
+            {
+              "id": "84",
+              "text": "84%"
+            },
+            {
+              "id": "92",
+              "text": "92%"
+            },
+            {
+              "id": "16",
+              "text": "16%"
+            }
+          ]
+        },
+        {
+          "id": "cost",
+          "label": "Extra insert cost of the composite index against no index, as a whole percent",
+          "options": [
+            {
+              "id": "17",
+              "text": "17%"
+            },
+            {
+              "id": "30",
+              "text": "30%"
+            },
+            {
+              "id": "43",
+              "text": "43%"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "unused": "status",
+        "gain": "84",
+        "cost": "43"
+      }
+    },
+    "explanation": "The status index cuts the report from 1200 ms to 1180 ms, so it does not repay its write cost. The composite index gives (1200 − 190) / 1200 = 84.2%, which rounds to 84%. Its insert cost is (57 − 40) / 40 = 42.5%, which rounds to 43%.",
+    "partExplanations": {
+      "unused": "A 20 ms gain on the report does not justify an extra 8 ms per 1k inserts.",
+      "gain": "1200 − 190 = 1010; 1010 / 1200 = 0.842, so 84%.",
+      "cost": "57 − 40 = 17 ms; 17 / 40 = 0.425, so 43%."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-data-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A sales extract holds one row per order line, with the customer name and city repeated on each row. Use the table to answer each question.",
+    "payload": {
+      "caption": "Weekly sales extract",
+      "columns": [
+        "order_id",
+        "customer_name",
+        "city",
+        "amount"
+      ],
+      "rows": [
+        [
+          "1001",
+          "Ana Lima",
+          "Recife",
+          "240"
+        ],
+        [
+          "1002",
+          "Ana Lima",
+          "Recife",
+          "180"
+        ],
+        [
+          "1003",
+          "Ana Lima",
+          "Recife",
+          "300"
+        ],
+        [
+          "1004",
+          "Ben Osei",
+          "Accra",
+          "120"
+        ],
+        [
+          "1005",
+          "Ben Osei",
+          "Accra",
+          "560"
+        ],
+        [
+          "1006",
+          "Cai Wu",
+          "Hangzhou",
+          "90"
+        ],
+        [
+          "1007",
+          "Cai Wu",
+          "Hangzhou",
+          "410"
+        ],
+        [
+          "1008",
+          "Cai Wu",
+          "Hangzhou",
+          "150"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "customers",
+          "label": "Distinct customers in the extract",
+          "options": [
+            {
+              "id": "3",
+              "text": "3"
+            },
+            {
+              "id": "8",
+              "text": "8"
+            },
+            {
+              "id": "24",
+              "text": "24"
+            }
+          ]
+        },
+        {
+          "id": "copies",
+          "label": "Rows that store Ana Lima's city",
+          "options": [
+            {
+              "id": "1",
+              "text": "1"
+            },
+            {
+              "id": "3",
+              "text": "3"
+            },
+            {
+              "id": "8",
+              "text": "8"
+            }
+          ]
+        },
+        {
+          "id": "removed",
+          "label": "Name and city copies removed by moving them to a customers table",
+          "options": [
+            {
+              "id": "3",
+              "text": "3"
+            },
+            {
+              "id": "5",
+              "text": "5"
+            },
+            {
+              "id": "8",
+              "text": "8"
+            }
+          ]
+        },
+        {
+          "id": "tables",
+          "label": "Tables needed after that split",
+          "options": [
+            {
+              "id": "2",
+              "text": "2"
+            },
+            {
+              "id": "3",
+              "text": "3"
+            },
+            {
+              "id": "4",
+              "text": "4"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "customers": "3",
+        "copies": "3",
+        "removed": "5",
+        "tables": "2"
+      }
+    },
+    "explanation": "Three customers appear: Ana, Ben and Cai. Ana has three order lines, so her city is stored three times. Moving name and city to a customers table keeps three copies in place of eight, which removes five. The split leaves two tables: customers and order lines.",
+    "partExplanations": {
+      "customers": "Ana Lima, Ben Osei and Cai Wu, so three.",
+      "copies": "Orders 1001 to 1003 are hers, so three rows.",
+      "removed": "Eight copies before, three after: 8 − 3 = 5.",
+      "tables": "One customers table and one order line table."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-hotspot-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A migration script mixes statements of different kinds. Select every statement that is DDL.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 15,
+          "w": 260,
+          "h": 44,
+          "text": "create table audit_log (...)"
+        },
+        {
+          "id": "n2",
+          "x": 320,
+          "y": 15,
+          "w": 260,
+          "h": 44,
+          "text": "insert into audit_log"
+        },
+        {
+          "id": "n3",
+          "x": 20,
+          "y": 100,
+          "w": 260,
+          "h": 44,
+          "text": "alter table orders add note"
+        },
+        {
+          "id": "n4",
+          "x": 320,
+          "y": 100,
+          "w": 260,
+          "h": 44,
+          "text": "update orders set note = 1"
+        },
+        {
+          "id": "n5",
+          "x": 20,
+          "y": 185,
+          "w": 260,
+          "h": 44,
+          "text": "create view open_orders"
+        },
+        {
+          "id": "n6",
+          "x": 320,
+          "y": 185,
+          "w": 260,
+          "h": 44,
+          "text": "drop index idx_note"
+        }
+      ],
+      "spots": [
+        {
+          "id": "s1",
+          "x": 20,
+          "y": 15,
+          "w": 260,
+          "h": 44,
+          "name": "create table audit_log"
+        },
+        {
+          "id": "s2",
+          "x": 320,
+          "y": 15,
+          "w": 260,
+          "h": 44,
+          "name": "insert into audit_log"
+        },
+        {
+          "id": "s3",
+          "x": 20,
+          "y": 100,
+          "w": 260,
+          "h": 44,
+          "name": "alter table orders"
+        },
+        {
+          "id": "s4",
+          "x": 320,
+          "y": 100,
+          "w": 260,
+          "h": 44,
+          "name": "update orders"
+        },
+        {
+          "id": "s5",
+          "x": 20,
+          "y": 185,
+          "w": 260,
+          "h": 44,
+          "name": "create view open_orders"
+        },
+        {
+          "id": "s6",
+          "x": 320,
+          "y": 185,
+          "w": 260,
+          "h": 44,
+          "name": "drop index idx_note"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "s1",
+        "s3",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "Creating a table, adding a column, creating a view and dropping an index all change the structure of the database, which is DDL. Inserting rows and updating values change data and belong to DML.",
+    "partExplanations": {
+      "s1": "Creating a table defines a new object, so it is DDL.",
+      "s2": "An insert adds rows to an existing table, so it is DML.",
+      "s3": "Adding a column changes the table definition, so it is DDL.",
+      "s4": "An update changes stored values, so it is DML.",
+      "s5": "A view is a new object, so its creation is DDL.",
+      "s6": "Dropping an index removes an object, so it is DDL."
+    },
+    "acronyms": [
+      "DDL",
+      "DML"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-hotspot-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "A review of a proposed order table found several defects. Select every design defect.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 15,
+          "w": 260,
+          "h": 44,
+          "text": "order_id integer, primary key"
+        },
+        {
+          "id": "n2",
+          "x": 320,
+          "y": 15,
+          "w": 260,
+          "h": 44,
+          "text": "customer_id, no foreign key"
+        },
+        {
+          "id": "n3",
+          "x": 20,
+          "y": 100,
+          "w": 260,
+          "h": 44,
+          "text": "product name and supplier city"
+        },
+        {
+          "id": "n4",
+          "x": 320,
+          "y": 100,
+          "w": 260,
+          "h": 44,
+          "text": "phone_1, phone_2, phone_3"
+        },
+        {
+          "id": "n5",
+          "x": 20,
+          "y": 185,
+          "w": 260,
+          "h": 44,
+          "text": "line_total computed at read"
+        },
+        {
+          "id": "n6",
+          "x": 320,
+          "y": 185,
+          "w": 260,
+          "h": 44,
+          "text": "order_date, date type"
+        }
+      ],
+      "spots": [
+        {
+          "id": "s1",
+          "x": 20,
+          "y": 15,
+          "w": 260,
+          "h": 44,
+          "name": "order_id key"
+        },
+        {
+          "id": "s2",
+          "x": 320,
+          "y": 15,
+          "w": 260,
+          "h": 44,
+          "name": "customer_id"
+        },
+        {
+          "id": "s3",
+          "x": 20,
+          "y": 100,
+          "w": 260,
+          "h": 44,
+          "name": "product name and city"
+        },
+        {
+          "id": "s4",
+          "x": 320,
+          "y": 100,
+          "w": 260,
+          "h": 44,
+          "name": "phone columns"
+        },
+        {
+          "id": "s5",
+          "x": 20,
+          "y": 185,
+          "w": 260,
+          "h": 44,
+          "name": "line_total"
+        },
+        {
+          "id": "s6",
+          "x": 320,
+          "y": 185,
+          "w": 260,
+          "h": 44,
+          "name": "order_date"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "explanation": "Without a foreign key the customer link is unenforced, product name and supplier city repeat values that belong to other entities, and the numbered phone columns are a repeating group. The primary key, the computed line total and the date column follow good practice.",
+    "partExplanations": {
+      "s1": "A primary key uniquely identifies each order, so it is correct.",
+      "s2": "A child column with no foreign key lets rows point at customers that do not exist.",
+      "s3": "The product name and supplier city depend on other entities, so they belong in their own tables.",
+      "s4": "Numbered phone columns are a repeating group and break first normal form.",
+      "s5": "A computed total avoids a stored duplicate, so it is a sound choice.",
+      "s6": "A date column with a date type is the right way to store a date."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-3-3-terminal-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 2,
+    "stem": "A query on the orders table is slow. The plan below is from a test copy. Choose the action for each step.",
+    "payload": {
+      "output": [
+        "Seq Scan on orders  (cost=0.00..18334.00 rows=1 width=8)",
+        "  Filter: (status = 'open')",
+        "Planning Time: 0.412 ms",
+        "Execution Time: 812.377 ms"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "label": "First action to remove the sequential scan",
+          "options": [
+            {
+              "id": "a",
+              "text": "Create an index on the status column"
+            },
+            {
+              "id": "b",
+              "text": "Raise the memory setting for sorts"
+            },
+            {
+              "id": "c",
+              "text": "Run a statistics update on orders"
+            },
+            {
+              "id": "d",
+              "text": "Add a row limit to the query"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "label": "Check that the new index is used",
+          "options": [
+            {
+              "id": "a",
+              "text": "Re-run the plan and look for an index scan"
+            },
+            {
+              "id": "b",
+              "text": "Count the rows in the table"
+            },
+            {
+              "id": "c",
+              "text": "Check the free space on the data disk"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "s1": [
+          "a"
+        ],
+        "s2": [
+          "a"
+        ]
+      }
+    },
+    "explanation": "The plan filters on status, so an index on that column gives the engine a way to avoid reading every row. The plan is the evidence that the index is used, so re-run it and look for an index scan.",
+    "partExplanations": {
+      "s1": "The filter names status, so an index on that column targets the cost.",
+      "s2": "Only the plan shows whether the engine chose the new index."
+    },
+    "acronyms": [],
+    "searchTerm": "query plan index scan",
+    "status": "approved"
+  }
+]

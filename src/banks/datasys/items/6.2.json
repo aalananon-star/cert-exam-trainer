@@ -1,0 +1,1239 @@
+[
+  {
+    "id": "ds2-6-2-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A nightly load reads a delimited export into a staging table. After a change at the source, names with accented letters arrive as `Ã©` while plain letters stay correct. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The reader decodes the file with a different character set than the writer used"
+        },
+        {
+          "id": "b",
+          "text": "The staging column is too short for the accented values, so it cuts each one short"
+        },
+        {
+          "id": "c",
+          "text": "The transfer compresses the file and the loader does not expand it"
+        },
+        {
+          "id": "d",
+          "text": "The loader applies a numeric format to the name column"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Two-byte characters read as single-byte characters lose their meaning, which is why only the accented names break. A narrow column would truncate instead of garbling, a compressed file would fail to parse at all, and a numeric format would reject the text rather than change its letters.",
+    "acronyms": [],
+    "searchTerm": "character set mismatch import",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 1,
+    "stem": "A feed that used to load cleanly now stops at the first record with `KeyError: 'customerId'`. The provider confirms the field is now called `customer_id`. Which issue class is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A network timeout while the transfer is still copying the last few records"
+        },
+        {
+          "id": "b",
+          "text": "A schema mismatch between the feed and the loader"
+        },
+        {
+          "id": "c",
+          "text": "A character-set error in the file"
+        },
+        {
+          "id": "d",
+          "text": "A missing write permission on the target table"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The loader asks for a field name that no longer exists, which is a schema mismatch and a mapping problem. A timeout would report a network error, a character-set problem would corrupt text rather than a key lookup, and a permission problem would fail at write time, not at field access.",
+    "acronyms": [],
+    "searchTerm": "schema mismatch renamed field",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A new load host reaches the database port, but every session ends at sign-in with `Login failed for user 'etl_svc'`. The same account still works from the old host. Which cause fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The port is blocked between the two hosts"
+        },
+        {
+          "id": "b",
+          "text": "The client driver is too old for the server"
+        },
+        {
+          "id": "c",
+          "text": "The account may not connect from the new host"
+        },
+        {
+          "id": "d",
+          "text": "The source file uses the wrong character set for its accented text"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A rejection at sign-in after the port answers points to an account restriction such as an allowed-host list. A blocked port would fail before any credentials are sent, an old driver usually fails with a protocol error, and file encoding has no bearing on the session.",
+    "acronyms": [],
+    "searchTerm": "database login host restriction",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A load times out at 30 seconds whenever it reads the full orders table, which now holds 40 million rows. Small tables load without error. The timeout setting must not change. Which fix fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Convert the target key column to a wider type"
+        },
+        {
+          "id": "b",
+          "text": "Move the job to a host with more memory"
+        },
+        {
+          "id": "c",
+          "text": "Disable logging on the target table for the whole run to make each write faster"
+        },
+        {
+          "id": "d",
+          "text": "Page the extract into batches that finish inside the limit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Splitting the read into key-range pages keeps each statement short, so the job finishes inside the unchanged limit. A wider key, more memory on the client and less logging do not shorten a single long-running read, and the last one also removes the ability to recover the load.",
+    "acronyms": [],
+    "searchTerm": "large table extract timeout",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 1,
+    "stem": "Notes in a staging table stop at 255 characters, but the source sends up to 900. What must the administrator change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a unique index to the notes column so matching rows are found faster"
+        },
+        {
+          "id": "b",
+          "text": "Widen the staging column to hold the incoming length"
+        },
+        {
+          "id": "c",
+          "text": "Change the notes column to a whole-number type"
+        },
+        {
+          "id": "d",
+          "text": "Compress the staging table after each load"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The column definition is narrower than the data, so the value is cut at the limit. An index does not change storage length, a numeric type cannot hold text, and compression saves space rather than restoring the lost characters.",
+    "acronyms": [],
+    "searchTerm": "column length truncation load",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A load fails halfway and is rerun from the start. The target then holds two copies of the rows that were already written. Which design change prevents this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Take a full backup before every run"
+        },
+        {
+          "id": "b",
+          "text": "Increase the size of each batch"
+        },
+        {
+          "id": "c",
+          "text": "Make the load idempotent by merging on the business key"
+        },
+        {
+          "id": "d",
+          "text": "Turn on compression for the target table so each row takes less space"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A merge that matches on a business key updates an existing row instead of adding a duplicate, so a rerun produces the same result. A backup, a larger batch and compression all leave the second insert in place.",
+    "acronyms": [],
+    "searchTerm": "idempotent load rerun duplicates",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "stem": "A source sends dates such as `03/04/2026`. After the load, rows that should hold April dates sit in March. Which cause fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The loader uses a default date format instead of an explicit one"
+        },
+        {
+          "id": "b",
+          "text": "The target date column is too narrow to hold the full value with the year"
+        },
+        {
+          "id": "c",
+          "text": "The transfer changed the time zone of the server"
+        },
+        {
+          "id": "d",
+          "text": "The rows were written in the wrong order"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A value with slashes and no declared order is read as month first or day first depending on the session default, so April becomes March. Column width, time zone and row order do not swap day and month.",
+    "acronyms": [],
+    "searchTerm": "ambiguous date format load",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "stem": "Loads that decrypt an encrypted source file began to fail right after a scheduled key rotation. Files from before the rotation still decrypt. Which cause fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The file transfer now compresses each part twice"
+        },
+        {
+          "id": "b",
+          "text": "The source changed the column order in the file during the release"
+        },
+        {
+          "id": "c",
+          "text": "The load host lost write access to the target table"
+        },
+        {
+          "id": "d",
+          "text": "The loader holds a data key that the new key cannot unwrap"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A rotation replaces the key that wraps the data encryption key, so a loader still using the old wrapping key cannot open new files. Compression would break the parse, a column reorder would surface as a mapping error, and lost write access would fail after a successful decrypt.",
+    "acronyms": [],
+    "searchTerm": "key rotation decrypt failure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "After a database server upgrade, one load host cannot connect and reports a protocol error, while every other client connects normally. Which fix fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Recreate the source export with a different delimiter"
+        },
+        {
+          "id": "b",
+          "text": "Update the client driver on that load host"
+        },
+        {
+          "id": "c",
+          "text": "Add a second index to the target table"
+        },
+        {
+          "id": "d",
+          "text": "Raise the retry count for the job"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "One client failing while others work points to that client's library version, which must support the server's protocol. The delimiter affects parsing, an index affects query speed, and more retries repeat the same failed handshake.",
+    "acronyms": [],
+    "searchTerm": "driver version protocol error",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A file arrives with the expected size and row count, but values in the middle are unreadable after the load. Which check finds this before the data is written?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare the target row count with the number of rows the source reported"
+        },
+        {
+          "id": "b",
+          "text": "Inspect the file name and its timestamp"
+        },
+        {
+          "id": "c",
+          "text": "Compare the file hash with the value the sender recorded"
+        },
+        {
+          "id": "d",
+          "text": "Confirm the size of the target tablespace"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A hash covers every byte, so damage in the middle changes it even when the count and size match. A row count only shows missing rows, the file name proves nothing about content, and tablespace size is unrelated.",
+    "acronyms": [],
+    "searchTerm": "file hash corruption check",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A source endpoint returns `503` for the whole of one scheduled window, then recovers about twenty minutes later. Which change lets the job survive this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Widen every text column in the staging table"
+        },
+        {
+          "id": "b",
+          "text": "Move the job onto the same host as the source so the calls are local"
+        },
+        {
+          "id": "c",
+          "text": "Remove the job's own error log"
+        },
+        {
+          "id": "d",
+          "text": "Retry with exponential backoff and a bounded attempt count"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Backoff waits out a short outage and the attempt limit stops an endless loop. Column width and job placement do not change the service state, and dropping the error log hides the evidence without making the call succeed.",
+    "acronyms": [],
+    "searchTerm": "retry backoff transient error",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A transform raises `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'` on a small number of rows. What is the correct fix?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Handle missing values before the arithmetic runs"
+        },
+        {
+          "id": "b",
+          "text": "Increase the memory limit of the worker that runs the transform"
+        },
+        {
+          "id": "c",
+          "text": "Add a retry around the whole job"
+        },
+        {
+          "id": "d",
+          "text": "Change the target column to a text type"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Some rows carry no value, so the addition has nothing to add. A default, a skip or a filtered set of rows removes the condition. More memory, a retry and a wider type leave the code adding to an empty value.",
+    "acronyms": [],
+    "searchTerm": "NoneType arithmetic transform error",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "stem": "An extract query that runs on the old platform fails on the new one with a syntax error near `LIMIT`. The logic and the columns are the same. Which fix fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Grant the loader account more rows per read so each page is larger"
+        },
+        {
+          "id": "b",
+          "text": "Recreate the source table with the same columns"
+        },
+        {
+          "id": "c",
+          "text": "Rewrite the paging clause in the new platform's syntax"
+        },
+        {
+          "id": "d",
+          "text": "Convert the query to use a character-set hint"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Row-limiting syntax is one of the parts that differ between engines, so the clause must follow the target platform. Permissions, table shape and encoding hints do not change how the parser reads the statement.",
+    "acronyms": [],
+    "searchTerm": "row limit syntax platform",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "Every imported row has an invisible prefix on the name of the first column, so the mapping never finds it. Which cause fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The header row is written in a different letter case from the column map"
+        },
+        {
+          "id": "b",
+          "text": "The target table has too many indexes"
+        },
+        {
+          "id": "c",
+          "text": "The file was split into parts during transfer"
+        },
+        {
+          "id": "d",
+          "text": "The file starts with a byte-order mark that the reader keeps"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A mark at the start of the file is invisible on screen but becomes part of the first field name for a reader that does not strip it. Letter case would still match on a case-insensitive map, indexes are irrelevant to parsing, and a split file fails differently.",
+    "acronyms": [],
+    "searchTerm": "byte order mark header",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "The nightly load starts on time but its first read waits 40 minutes. Month-end reports are running against the same source at that hour. Which fix fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Shorten the timeout so the job fails sooner and retries in the next window"
+        },
+        {
+          "id": "b",
+          "text": "Read from a replica or a snapshot, not the busy source"
+        },
+        {
+          "id": "c",
+          "text": "Add an index to the staging table"
+        },
+        {
+          "id": "d",
+          "text": "Increase the number of retries in the job"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The read waits on locks held by the reports, so a separate read-only copy removes the contention. A shorter timeout only fails sooner, the staging index is not used by the read, and retries meet the same lock.",
+    "acronyms": [],
+    "searchTerm": "lock wait read replica",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 1,
+    "stem": "A backfill job fails because its source was moved to archive storage a year ago. What must happen before the backfill can read it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The archive copy must be restored to readable storage"
+        },
+        {
+          "id": "b",
+          "text": "The target table must be truncated first"
+        },
+        {
+          "id": "c",
+          "text": "The job must run with a larger batch size"
+        },
+        {
+          "id": "d",
+          "text": "The source table must be re-indexed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Archived data is not online, so it has to be brought back before any query can run. Truncating the target destroys data, batch size does not change availability, and an index cannot be built on data that is offline.",
+    "acronyms": [],
+    "searchTerm": "archived source restore access",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "stem": "A provider adds a column in the middle of a file that the loader reads by field position. Every field after the new one now lands in the wrong column. Which fix fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Increase the number of rows read per batch"
+        },
+        {
+          "id": "b",
+          "text": "Encrypt the file at the sender"
+        },
+        {
+          "id": "c",
+          "text": "Reload the file with a different delimiter so the fields line up again"
+        },
+        {
+          "id": "d",
+          "text": "Load by column name and reject a header that does not match"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Position-based reads cannot survive an inserted column, so the map must follow names and the job must stop on an unexpected header. Batch size, encryption and a new delimiter all leave the position assumption in place.",
+    "acronyms": [],
+    "searchTerm": "positional file schema drift",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A partner feed fails during the secure handshake with a message that the certificate has expired. Other feeds from the same partner work. Which fix fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a retry around the transfer step"
+        },
+        {
+          "id": "b",
+          "text": "Skip the certificate check for this one feed so the transfer can start"
+        },
+        {
+          "id": "c",
+          "text": "Renew the certificate, or trust the renewed one"
+        },
+        {
+          "id": "d",
+          "text": "Move the job to a host outside the firewall"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The handshake fails because the certificate is past its end date, so it must be replaced or the new one trusted. Retries meet the same expiry, skipping the check removes protection instead of fixing it, and moving the host changes nothing about the certificate.",
+    "acronyms": [],
+    "searchTerm": "expired certificate transfer handshake",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "An extract query calls a function that the new source platform does not provide. The data must still arrive on schedule. Which approach fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the query against a larger compute size"
+        },
+        {
+          "id": "b",
+          "text": "Move that calculation into the transform stage"
+        },
+        {
+          "id": "c",
+          "text": "Ask the source team to grant more permissions"
+        },
+        {
+          "id": "d",
+          "text": "Increase the read timeout for the query"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A missing function is a platform limitation, so the work moves to a stage that can do it and the extract sends the raw columns. Compute size, permissions and timeouts do not add a function that the platform lacks.",
+    "acronyms": [],
+    "searchTerm": "unsupported function extract platform",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO symptoms point to a character-set problem rather than a schema change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Accented letters appear as two odd characters"
+        },
+        {
+          "id": "b",
+          "text": "The row count is below the control total"
+        },
+        {
+          "id": "c",
+          "text": "An invisible mark appears at the start of the first field name"
+        },
+        {
+          "id": "d",
+          "text": "The load finishes faster than usual"
+        },
+        {
+          "id": "e",
+          "text": "A numeric column rejects a text value"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Garbled accented letters and a leading mark are both read-side encoding faults. A low row count means missing data, a faster run says nothing about encoding, and a numeric rejection is a type or mapping problem.",
+    "acronyms": [],
+    "searchTerm": "encoding symptoms import",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which TWO checks show that a received file is intact before it is loaded?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare the file hash with the value the sender recorded"
+        },
+        {
+          "id": "b",
+          "text": "Compare the row count with the control total"
+        },
+        {
+          "id": "c",
+          "text": "Check the file's modification time"
+        },
+        {
+          "id": "d",
+          "text": "Read the first ten rows by eye"
+        },
+        {
+          "id": "e",
+          "text": "Confirm which account owns the file"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A hash covers every byte and a control total covers every record, so together they catch damage and missing rows. Time, ownership and a quick look at the top of the file can all pass while the data is wrong.",
+    "acronyms": [],
+    "searchTerm": "file integrity control total",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A load stops with a schema mismatch after a source change. Which TWO changes fix the cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Map the renamed column in the transform"
+        },
+        {
+          "id": "b",
+          "text": "Add the missing target column with a default"
+        },
+        {
+          "id": "c",
+          "text": "Raise the statement timeout"
+        },
+        {
+          "id": "d",
+          "text": "Change the file character set"
+        },
+        {
+          "id": "e",
+          "text": "Restart the load host"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A mismatch is closed either by mapping the new name or by shaping the target to accept it. Timeouts, encoding and a restart leave the name and the structure as they are, so the same error returns.",
+    "acronyms": [],
+    "searchTerm": "schema mismatch fix mapping",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO conditions call for a retry with backoff rather than a code change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A source returns `503` during a short outage"
+        },
+        {
+          "id": "b",
+          "text": "A required column is missing from every record"
+        },
+        {
+          "id": "c",
+          "text": "A connection attempt times out while the network is busy"
+        },
+        {
+          "id": "d",
+          "text": "A date column holds an impossible value"
+        },
+        {
+          "id": "e",
+          "text": "The target table name is misspelled"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A service outage and a congested network are temporary, so a later attempt can succeed. A missing column, an impossible date and a misspelled table name are faults in the data or the code, and each repeats on every retry.",
+    "acronyms": [],
+    "searchTerm": "transient versus permanent failure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-hotspot-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 1,
+    "stem": "A feed stopped loading after an upstream release. Select the line that shows a schema mismatch.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [],
+      "spots": [
+        {
+          "id": "h1",
+          "x": 10,
+          "y": 20,
+          "w": 560,
+          "h": 44,
+          "name": "The field `customerId` is now sent as `customer_id`"
+        },
+        {
+          "id": "h2",
+          "x": 10,
+          "y": 90,
+          "w": 560,
+          "h": 44,
+          "name": "The file arrives 40 seconds later than last week"
+        },
+        {
+          "id": "h3",
+          "x": 10,
+          "y": 160,
+          "w": 560,
+          "h": 44,
+          "name": "The loader runs on the same host as before"
+        },
+        {
+          "id": "h4",
+          "x": 10,
+          "y": 230,
+          "w": 560,
+          "h": 44,
+          "name": "The file is 20 megabytes larger than last week"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "h1"
+      ]
+    },
+    "explanation": "A renamed field no longer matches the loader's map, which is a schema mismatch. A later arrival, the same host and a larger file are observations that do not break the field map.",
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-hotspot-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 1,
+    "stem": "Accented names arrive garbled in a nightly load. Select the reader setting that explains the fault.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [],
+      "spots": [
+        {
+          "id": "h1",
+          "x": 10,
+          "y": 20,
+          "w": 560,
+          "h": 44,
+          "name": "`encoding = 'latin-1'` while the writer declares 'utf-8'"
+        },
+        {
+          "id": "h2",
+          "x": 10,
+          "y": 90,
+          "w": 560,
+          "h": 44,
+          "name": "`batch_size = 5000`"
+        },
+        {
+          "id": "h3",
+          "x": 10,
+          "y": 160,
+          "w": 560,
+          "h": 44,
+          "name": "`timeout_seconds = 30`"
+        },
+        {
+          "id": "h4",
+          "x": 10,
+          "y": 230,
+          "w": 560,
+          "h": 44,
+          "name": "`trim_whitespace = true`"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "h1"
+      ]
+    },
+    "explanation": "The reader decodes with a single-byte set while the writer produced two-byte characters, so accented letters split into pairs of wrong characters. Batch size, timeout and trimming do not change how bytes are decoded.",
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-hotspot-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 1,
+    "stem": "A batch fails with an integrity error. Select the line that shows data corruption rather than a format change.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [],
+      "spots": [
+        {
+          "id": "h1",
+          "x": 10,
+          "y": 20,
+          "w": 560,
+          "h": 44,
+          "name": "The file hash differs from the value the sender recorded"
+        },
+        {
+          "id": "h2",
+          "x": 10,
+          "y": 90,
+          "w": 560,
+          "h": 44,
+          "name": "The header has an extra column named `region`"
+        },
+        {
+          "id": "h3",
+          "x": 10,
+          "y": 160,
+          "w": 560,
+          "h": 44,
+          "name": "Two dates are written as `2026-13-04`"
+        },
+        {
+          "id": "h4",
+          "x": 10,
+          "y": 230,
+          "w": 560,
+          "h": 44,
+          "name": "One field uses a comma as the decimal mark"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "h1"
+      ]
+    },
+    "explanation": "A hash that no longer matches proves the bytes changed after the sender wrote them, which is corruption. The other three are format or content problems that a mapping rule or a data check can handle.",
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-hotspot-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 1,
+    "stem": "A load that used to finish in minutes now stalls at the first read. Select the log line that points to a lock wait rather than a slow query.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [],
+      "spots": [
+        {
+          "id": "h1",
+          "x": 10,
+          "y": 20,
+          "w": 560,
+          "h": 44,
+          "name": "`wait_event = 'transactionid'` held for 2,400 s"
+        },
+        {
+          "id": "h2",
+          "x": 10,
+          "y": 90,
+          "w": 560,
+          "h": 44,
+          "name": "`rows_examined = 40000000` for the first page"
+        },
+        {
+          "id": "h3",
+          "x": 10,
+          "y": 160,
+          "w": 560,
+          "h": 44,
+          "name": "`disk_reads = 120000` on the staging write"
+        },
+        {
+          "id": "h4",
+          "x": 10,
+          "y": 230,
+          "w": 560,
+          "h": 44,
+          "name": "`client_encoding = 'latin1'` in the session"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "h1"
+      ]
+    },
+    "explanation": "A wait on a transaction identifier means the session is blocked by another transaction, not that its own plan is slow. Rows examined and disk reads point to plan or I/O cost, and the encoding line affects text only.",
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-6-2-terminal-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "The host name resolves, but the load host cannot reach the database on port 5432. From the load host, run the three checks that show where the connection stops.",
+    "payload": {
+      "output": [
+        "$ hostname",
+        "load01.example.internal",
+        "$ nc -zv db01.example.internal 5432",
+        "nc: connect to db01.example.internal port 5432 (tcp) failed: Connection timed out"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Test whether the database port answers from this host"
+        },
+        {
+          "id": "s2",
+          "label": "Show the local listening sockets with the owning process"
+        },
+        {
+          "id": "s3",
+          "label": "Show the network path taken to the database host"
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "s1": [
+          "nc -zv db01.example.internal 5432",
+          "nc -vz db01.example.internal 5432",
+          "telnet db01.example.internal 5432"
+        ],
+        "s2": [
+          "ss -ltnp",
+          "netstat -ltnp",
+          "ss -lntp"
+        ],
+        "s3": [
+          "traceroute db01.example.internal",
+          "tracepath db01.example.internal",
+          "tracert db01.example.internal"
+        ]
+      }
+    },
+    "explanation": "A port test shows whether anything answers at the far end, the socket list shows whether the client side is listening where it should, and the path shows where packets stop.",
+    "partExplanations": {
+      "s1": "`nc -zv` opens a connection to the port and prints whether it succeeded.",
+      "s2": "`ss -ltnp` lists listening sockets with the process that owns each one.",
+      "s3": "`traceroute` prints each hop and where replies stop."
+    },
+    "acronyms": [],
+    "status": "approved"
+  }
+]

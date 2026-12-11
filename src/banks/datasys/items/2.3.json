@@ -1,0 +1,1742 @@
+[
+  {
+    "id": "ds2-2-3-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "Two application servers serve the same API. Which component spreads incoming connections across them?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A load balancer"
+        },
+        {
+          "id": "b",
+          "text": "A name server forwarder"
+        },
+        {
+          "id": "c",
+          "text": "A jump host"
+        },
+        {
+          "id": "d",
+          "text": "A file share"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A load balancer accepts the connection and forwards it to one of several servers, which spreads the work. A name server only resolves names, a jump host gives administrators a way in, and a file share stores files.",
+    "acronyms": [
+      "API"
+    ],
+    "searchTerm": "load balancer spreads connections",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A load balancer stops sending traffic to one application server after its health check fails. What do users see?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Every request fails until the server returns"
+        },
+        {
+          "id": "b",
+          "text": "The database takes over the web role"
+        },
+        {
+          "id": "c",
+          "text": "Clients must clear their local name cache"
+        },
+        {
+          "id": "d",
+          "text": "Requests go to the remaining healthy server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The health check exists so the balancer can take a bad node out of rotation and keep serving from the rest. Requests do not all fail, the database cannot take over a web role, and the client cache has nothing to do with the choice of server.",
+    "acronyms": [],
+    "searchTerm": "load balancer health check failover",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "An application connects to `db01.example.internal`. Which service turns that name into an address?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "DHCP"
+        },
+        {
+          "id": "b",
+          "text": "TLS"
+        },
+        {
+          "id": "c",
+          "text": "DNS"
+        },
+        {
+          "id": "d",
+          "text": "SMB"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The name service resolves a host name to an address. The address service hands out addresses to hosts, the encryption protocol protects the connection, and the file sharing protocol moves files.",
+    "acronyms": [
+      "DNS",
+      "DHCP",
+      "TLS",
+      "SMB"
+    ],
+    "searchTerm": "name resolution host name",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A database host moves to a new address and its record is updated. Some clients keep using the old address for an hour. Which setting causes this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The time to live of the record"
+        },
+        {
+          "id": "b",
+          "text": "The port the database listens on"
+        },
+        {
+          "id": "c",
+          "text": "The lifetime of the server certificate"
+        },
+        {
+          "id": "d",
+          "text": "The size of the connection pool"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The record's time to live tells a client how long it may cache the answer, so a long value keeps the old address in use. The port, the certificate lifetime and the pool size do not control how long an address is cached.",
+    "acronyms": [],
+    "searchTerm": "record time to live caching",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "In a client/server database model, which part runs the query and returns only the result rows?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The client library"
+        },
+        {
+          "id": "b",
+          "text": "The load balancer"
+        },
+        {
+          "id": "c",
+          "text": "The name resolver"
+        },
+        {
+          "id": "d",
+          "text": "The server process"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The server parses and runs the query against its files, then sends back the rows. The client library sends the request and shows the result, the load balancer only forwards connections, and the resolver only finds the address.",
+    "acronyms": [],
+    "searchTerm": "client server query execution",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "An application subnet must reach only the database port on the database subnet. Where is this enforced?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "In the database data dictionary"
+        },
+        {
+          "id": "b",
+          "text": "In a firewall rule between the subnets"
+        },
+        {
+          "id": "c",
+          "text": "In the backup schedule"
+        },
+        {
+          "id": "d",
+          "text": "In the entity relationship diagram"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A rule that names a source, a destination and one port is a firewall rule, and it sits between the two subnets. The dictionary and the diagram describe data, and the backup schedule describes copies.",
+    "acronyms": [],
+    "searchTerm": "firewall rule between subnets",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which location is best for a database that holds customer records?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "In the perimeter network next to the web proxy"
+        },
+        {
+          "id": "b",
+          "text": "In a private subnet with no inbound internet route"
+        },
+        {
+          "id": "c",
+          "text": "On the web server itself to save a hop"
+        },
+        {
+          "id": "d",
+          "text": "On a public address so staff can connect"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A private subnet with no inbound route keeps the database off the internet while the application tier reaches it over the internal network. The perimeter network faces the internet, the web server is exposed, and a public address widens the attack surface for no benefit.",
+    "acronyms": [],
+    "searchTerm": "database private subnet placement",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Why does a database server usually get a fixed address rather than one that is handed out automatically?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Static addresses respond faster on the network"
+        },
+        {
+          "id": "b",
+          "text": "The address service cannot serve database hosts"
+        },
+        {
+          "id": "c",
+          "text": "Clients and firewall rules refer to a fixed address"
+        },
+        {
+          "id": "d",
+          "text": "A fixed address removes the need for a name"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Applications, connection settings and firewall rules all name the address, so it must not change on each lease. A static address is not faster, the address service can serve any host, and a name is still useful for people.",
+    "acronyms": [],
+    "searchTerm": "static address database host",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "A lab of developer laptops moves between rooms and must get addresses automatically. Which service provides them?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "DHCP"
+        },
+        {
+          "id": "b",
+          "text": "DNS"
+        },
+        {
+          "id": "c",
+          "text": "LDAP"
+        },
+        {
+          "id": "d",
+          "text": "SSH"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The dynamic host configuration protocol hands out addresses and related settings to a host when it joins the network. The name service resolves names, the directory service holds identity records, and the secure shell gives remote command access.",
+    "acronyms": [
+      "DHCP",
+      "DNS",
+      "LDAP",
+      "SSH"
+    ],
+    "searchTerm": "automatic address assignment laptops",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A cloud database must keep running when one data centre in its region is lost. Which design does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Two replicas on the same physical rack"
+        },
+        {
+          "id": "b",
+          "text": "A nightly backup to the same disk"
+        },
+        {
+          "id": "c",
+          "text": "A read replica in the same zone"
+        },
+        {
+          "id": "d",
+          "text": "Replicas spread across zones in one region"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A multizone region has separate data centres, so copies in different zones survive the loss of one. One rack or one zone fails together, and a backup on the same disk is lost with the disk.",
+    "acronyms": [
+      "MZR"
+    ],
+    "searchTerm": "multizone region replicas",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A client reaches the database port and receives a sign-in error. Which layer is working?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The backup plan"
+        },
+        {
+          "id": "b",
+          "text": "The index design"
+        },
+        {
+          "id": "c",
+          "text": "Network reachability to the port"
+        },
+        {
+          "id": "d",
+          "text": "The schema version"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A sign-in error means the packets arrived and the service answered, so the path and the port are open. Backups, indexes and schema versions are not involved in reaching the port.",
+    "acronyms": [],
+    "searchTerm": "connection refused versus login",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "A Windows file server must share a folder with a database import job on another Windows host. Which protocol fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "SMB"
+        },
+        {
+          "id": "b",
+          "text": "NFS"
+        },
+        {
+          "id": "c",
+          "text": "SFTP"
+        },
+        {
+          "id": "d",
+          "text": "SOAP"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The server message block protocol is the native file sharing method for Windows hosts and supports the access controls the share uses. NFS is the usual choice on Linux, SFTP copies files rather than sharing a folder, and SOAP is a message format for services.",
+    "acronyms": [
+      "SMB",
+      "NFS",
+      "SFTP",
+      "SOAP"
+    ],
+    "searchTerm": "windows file share protocol",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "A Linux database host must mount a directory from a Linux file server for nightly imports. Which protocol fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "SMB"
+        },
+        {
+          "id": "b",
+          "text": "FTP"
+        },
+        {
+          "id": "c",
+          "text": "RPC"
+        },
+        {
+          "id": "d",
+          "text": "NFS"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The network file system lets one Linux host mount another's directory as if it were local. The Windows sharing protocol is the usual choice for Windows hosts, the file transfer protocol copies files rather than mounting a directory, and the remote procedure call is the mechanism underneath rather than a file sharing choice.",
+    "acronyms": [
+      "NFS",
+      "SMB",
+      "FTP",
+      "RPC"
+    ],
+    "searchTerm": "linux mount file share",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "An application opens and closes a database connection for every request, and latency is high. Which change helps most?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add more indexes to every table"
+        },
+        {
+          "id": "b",
+          "text": "Use a connection pool"
+        },
+        {
+          "id": "c",
+          "text": "Increase the backup frequency"
+        },
+        {
+          "id": "d",
+          "text": "Move the database to a larger disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A pool keeps a set of open connections and lends one per request, so the handshake and sign-in cost is paid once. More indexes help query speed rather than connection setup, and backups and disk size do not remove the per-request connection work.",
+    "acronyms": [],
+    "searchTerm": "connection pool latency",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "The host name resolves, but a connection to the database port is refused. What should the administrator check first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the backup ran last night"
+        },
+        {
+          "id": "b",
+          "text": "Whether the database listens on that port"
+        },
+        {
+          "id": "c",
+          "text": "Whether the indexes are fragmented"
+        },
+        {
+          "id": "d",
+          "text": "Whether the schema is normalized"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A refusal means the address was found but nothing accepted the connection, so the listener or a rule blocking the port is the first check. Backup status, index fragmentation and normalization do not stop a connection from being accepted.",
+    "acronyms": [],
+    "searchTerm": "connection refused database port",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "Data between the application and the database must be encrypted while it travels. Which control does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "TDE on the data files"
+        },
+        {
+          "id": "b",
+          "text": "A longer sign-in password"
+        },
+        {
+          "id": "c",
+          "text": "TLS on the connection"
+        },
+        {
+          "id": "d",
+          "text": "An audit trail on the tables"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Transport layer security encrypts the session between client and server. Transparent data encryption protects files at rest, a password controls who may sign in, and an audit trail records activity.",
+    "acronyms": [
+      "TLS",
+      "TDE"
+    ],
+    "searchTerm": "encryption in transit database",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Why place a database in a private subnet of a cloud network?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It has no inbound route from the internet"
+        },
+        {
+          "id": "b",
+          "text": "It receives a public address from the provider"
+        },
+        {
+          "id": "c",
+          "text": "It removes the need for a firewall"
+        },
+        {
+          "id": "d",
+          "text": "It makes backups unnecessary"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A private subnet has no route in from the internet, so only the application tier can open a connection. A public address is the opposite of what you want, and the subnet does not remove the need for a firewall or for backups.",
+    "acronyms": [
+      "VPC"
+    ],
+    "searchTerm": "private subnet database cloud",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "Which advantage does a load balancer have over name based round robin?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes every database query run faster"
+        },
+        {
+          "id": "b",
+          "text": "It removes the need for a name record"
+        },
+        {
+          "id": "c",
+          "text": "It encrypts traffic between the tiers"
+        },
+        {
+          "id": "d",
+          "text": "It takes a failed node out of rotation"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A load balancer checks each node and stops sending to one that fails, while round robin keeps handing out every address until a cache expires. Query speed, name records and encryption are separate concerns.",
+    "acronyms": [],
+    "searchTerm": "load balancer versus round robin",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Reporting queries slow the primary database. Which change moves load away without changing the report code?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Route every query to the replica and stop the primary"
+        },
+        {
+          "id": "b",
+          "text": "Give the reports a larger connection pool"
+        },
+        {
+          "id": "c",
+          "text": "Route read-only queries to a replica"
+        },
+        {
+          "id": "d",
+          "text": "Increase the backup retention period"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A replica can serve reads, so pointing the reports at it removes that work from the primary. Stopping the primary breaks writes, a larger pool adds pressure on the same host, and retention has no effect on query load.",
+    "acronyms": [],
+    "searchTerm": "read replica reporting load",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A developer has the host, port and database name, but the application still cannot sign in. Which setting is missing?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The credentials and the encryption setting"
+        },
+        {
+          "id": "b",
+          "text": "The name of the primary key index"
+        },
+        {
+          "id": "c",
+          "text": "The backup location"
+        },
+        {
+          "id": "d",
+          "text": "The table names"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A connection needs an identity and the agreed transport settings, so a user and password plus the encryption mode are what remain. Index names, backup locations and table names are not part of the connection settings.",
+    "acronyms": [],
+    "searchTerm": "connection string missing credentials",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "A firewall drops connections that stay idle for 30 minutes, and overnight jobs fail. Which fix targets the cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a new index on the job queue table"
+        },
+        {
+          "id": "b",
+          "text": "Increase the backup window"
+        },
+        {
+          "id": "c",
+          "text": "Shorten the name record time to live"
+        },
+        {
+          "id": "d",
+          "text": "Send a keepalive on the connection"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Small periodic traffic keeps the session from reaching the idle limit, so the firewall does not drop it. An index, a longer window and a shorter cache time do not stop an idle session from being removed.",
+    "acronyms": [],
+    "searchTerm": "idle timeout keepalive firewall",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "A name has two address records and one server is down. What happens to a client that picks the dead address?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The name server detects the dead host and removes its record at once"
+        },
+        {
+          "id": "b",
+          "text": "It fails until its cached answer expires or it retries"
+        },
+        {
+          "id": "c",
+          "text": "The database sends the traffic to the live server"
+        },
+        {
+          "id": "d",
+          "text": "The client falls back to a standby database"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Plain round robin has no health awareness, so a client keeps the dead address until the cache entry expires and a new lookup returns the live one. The name server does not test hosts, the database cannot redirect a connection that never reached it, and clients do not switch databases on their own.",
+    "acronyms": [],
+    "searchTerm": "round robin dead node",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Administrators need remote access to the database subnet without exposing it to the internet. Which control fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A public address on the database"
+        },
+        {
+          "id": "b",
+          "text": "A jump host in the perimeter network"
+        },
+        {
+          "id": "c",
+          "text": "A wider firewall rule from any network"
+        },
+        {
+          "id": "d",
+          "text": "A shared administrator password"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A jump host gives one controlled entry point, and administrators reach the database from there. A public address, a rule open to any network and a shared password each widen access rather than control it.",
+    "acronyms": [],
+    "searchTerm": "jump host administration access",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "Two zones in one region host copies of the same database. Which statement about copying between the zones is true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It removes the need for any backup in either of the zones"
+        },
+        {
+          "id": "b",
+          "text": "It only works inside a single physical rack"
+        },
+        {
+          "id": "c",
+          "text": "It adds latency between zones but survives a zone loss"
+        },
+        {
+          "id": "d",
+          "text": "It copies data once a month by default"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Zones sit apart, so a write that must reach the other zone takes longer, and that distance is exactly what keeps a copy alive when one zone fails. Copies are not backups, they are not limited to one rack, and the interval is set by the design rather than a monthly default.",
+    "acronyms": [
+      "MZR"
+    ],
+    "searchTerm": "cross zone replication latency",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Only the application servers must reach the database port. Which rule setting enforces this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The source address range of the rule"
+        },
+        {
+          "id": "b",
+          "text": "The database name in the connection"
+        },
+        {
+          "id": "c",
+          "text": "The backup retention period"
+        },
+        {
+          "id": "d",
+          "text": "The index fill factor"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A rule allows or refuses traffic by source, so limiting it to the application subnet is what enforces the requirement. The database name, retention and fill factor do not affect who may open the port.",
+    "acronyms": [],
+    "searchTerm": "security rule source address",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-026",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Where is a query plan built in a client/server database system?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "In the client application"
+        },
+        {
+          "id": "b",
+          "text": "In the load balancer"
+        },
+        {
+          "id": "c",
+          "text": "In the name resolver"
+        },
+        {
+          "id": "d",
+          "text": "On the database server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The server holds the statistics and the storage layout, so it chooses the plan. The client only sends the statement, while the balancer and the resolver never see the query.",
+    "acronyms": [],
+    "searchTerm": "query plan server side",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-027",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "Which TWO items must a connection setting carry to reach a database over the network?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The host name and port"
+        },
+        {
+          "id": "b",
+          "text": "The database name"
+        },
+        {
+          "id": "c",
+          "text": "The backup schedule"
+        },
+        {
+          "id": "d",
+          "text": "The index names"
+        },
+        {
+          "id": "e",
+          "text": "The table owner's phone number"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The host and port say where to connect, and the database name says which database on that server to open. Backup schedules, index names and phone numbers are not part of a connection.",
+    "acronyms": [],
+    "searchTerm": "connection settings host database",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-028",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO changes remove a single point of failure in the connection path?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Two application servers behind a load balancer"
+        },
+        {
+          "id": "b",
+          "text": "A second name server for the zone"
+        },
+        {
+          "id": "c",
+          "text": "A larger disk on the database host"
+        },
+        {
+          "id": "d",
+          "text": "A longer password policy"
+        },
+        {
+          "id": "e",
+          "text": "A nightly full backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Two servers behind a balancer and a second resolver each remove a place where the whole path would stop. A larger disk, a longer password and a backup do not add a second working component to the path.",
+    "acronyms": [],
+    "searchTerm": "single point of failure connection",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-029",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO reasons support putting a database in a private subnet?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It cannot be reached directly from the internet"
+        },
+        {
+          "id": "b",
+          "text": "Only the application tier can open the port"
+        },
+        {
+          "id": "c",
+          "text": "It makes every query run faster"
+        },
+        {
+          "id": "d",
+          "text": "It removes the need for authentication"
+        },
+        {
+          "id": "e",
+          "text": "It makes backups smaller"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A private subnet has no inbound route from the internet and lets a rule admit only the application tier. It does not change query speed, replace authentication or shrink backups.",
+    "acronyms": [],
+    "searchTerm": "private subnet security reasons",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-mcq-030",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A load balancer health check on a database node should verify which TWO things?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "That the port accepts a connection"
+        },
+        {
+          "id": "b",
+          "text": "That a simple query returns a result"
+        },
+        {
+          "id": "c",
+          "text": "That the disk is half full"
+        },
+        {
+          "id": "d",
+          "text": "That the backup job ran"
+        },
+        {
+          "id": "e",
+          "text": "That the schema is normalized"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A port check proves the listener is up, and a small query proves the engine can answer, so together they show the node can serve traffic. Disk usage, backup status and normalization are not measures of readiness.",
+    "acronyms": [],
+    "searchTerm": "health check database node",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-diagram-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Label each tier in this three-tier layout.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 40,
+          "w": 160,
+          "h": 60
+        },
+        {
+          "id": "n2",
+          "x": 220,
+          "y": 40,
+          "w": 160,
+          "h": 60
+        },
+        {
+          "id": "n3",
+          "x": 420,
+          "y": 40,
+          "w": 160,
+          "h": 60
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 20,
+          "y": 180,
+          "name": "First tier"
+        },
+        {
+          "id": "z2",
+          "x": 220,
+          "y": 180,
+          "name": "Second tier"
+        },
+        {
+          "id": "z3",
+          "x": 420,
+          "y": 180,
+          "name": "Third tier"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Web server in the perimeter network"
+        },
+        {
+          "id": "l2",
+          "text": "Application server in its own subnet"
+        },
+        {
+          "id": "l3",
+          "text": "Database in a private subnet"
+        },
+        {
+          "id": "l4",
+          "text": "Backup catalog"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3"
+      }
+    },
+    "explanation": "Traffic arrives at the web server in the perimeter network, passes to the application server, and only the application tier reaches the database in its private subnet. A backup catalog is not a tier of the request path.",
+    "partExplanations": {
+      "z1": "The web server sits in the perimeter network and faces the internet.",
+      "z2": "The application server runs the code and holds the connection pool.",
+      "z3": "The database sits in a private subnet reached only by the application tier."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-diagram-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Label each step a client takes to reach a database replica.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 40,
+          "w": 150,
+          "h": 50,
+          "text": "Client"
+        },
+        {
+          "id": "n2",
+          "x": 230,
+          "y": 40,
+          "w": 150,
+          "h": 50
+        },
+        {
+          "id": "n3",
+          "x": 440,
+          "y": 40,
+          "w": 150,
+          "h": 50
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 20,
+          "y": 180,
+          "name": "Step 1"
+        },
+        {
+          "id": "z2",
+          "x": 230,
+          "y": 180,
+          "name": "Step 2"
+        },
+        {
+          "id": "z3",
+          "x": 440,
+          "y": 180,
+          "name": "Step 3"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Resolve the host name to an address"
+        },
+        {
+          "id": "l2",
+          "text": "Spread connections over the replicas"
+        },
+        {
+          "id": "l3",
+          "text": "Serve the query on the chosen replica"
+        },
+        {
+          "id": "l4",
+          "text": "Store the nightly backup"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3"
+      }
+    },
+    "explanation": "The client first looks up the address, then opens a connection through the balancer, and finally the chosen replica answers the query. Storing a backup happens on a schedule and is not a step in the client path.",
+    "partExplanations": {
+      "z1": "The name server returns the address for the host name.",
+      "z2": "The load balancer picks a healthy replica for the new connection.",
+      "z3": "The replica runs the query and returns the rows."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-config-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A new reporting service must connect to the internal database over the private network. Set each connection option for a least-privilege, encrypted connection.",
+    "payload": {
+      "fields": [
+        {
+          "id": "host",
+          "label": "Server address",
+          "options": [
+            {
+              "id": "h2",
+              "text": "localhost"
+            },
+            {
+              "id": "h1",
+              "text": "The internal host name of the database"
+            },
+            {
+              "id": "h3",
+              "text": "The public web address of the company"
+            }
+          ]
+        },
+        {
+          "id": "auth",
+          "label": "Sign-in identity",
+          "options": [
+            {
+              "id": "a2",
+              "text": "The database owner account"
+            },
+            {
+              "id": "a3",
+              "text": "The server operating system administrator"
+            },
+            {
+              "id": "a1",
+              "text": "A database login with read-only rights"
+            }
+          ]
+        },
+        {
+          "id": "enc",
+          "label": "Transport encryption",
+          "options": [
+            {
+              "id": "e1",
+              "text": "Require encryption on the connection"
+            },
+            {
+              "id": "e2",
+              "text": "Allow plain text"
+            }
+          ]
+        },
+        {
+          "id": "pool",
+          "label": "Connection pool",
+          "options": [
+            {
+              "id": "p2",
+              "text": "One new connection per report request"
+            },
+            {
+              "id": "p3",
+              "text": "One connection shared by every session"
+            },
+            {
+              "id": "p1",
+              "text": "A pool sized to the server connection limit"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "host": "h1",
+        "auth": "a1",
+        "enc": "e1",
+        "pool": "p1"
+      }
+    },
+    "explanation": "The report reaches the database by its internal name, signs in with a read-only login, requires encryption, and uses a pool sized to the server limit. Localhost, a public address, the owner account, plain text and a pool that ignores the limit each break one of the requirements.",
+    "partExplanations": {
+      "host": "The internal name keeps the traffic on the private network.",
+      "auth": "A read-only login gives the report only the rights it needs.",
+      "enc": "Requiring encryption protects the data while it travels.",
+      "pool": "A pool matched to the limit avoids exhausting server connections."
+    },
+    "acronyms": [
+      "TLS"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-config-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Only the application subnet may reach the database port. Complete the new rule.",
+    "payload": {
+      "fields": [
+        {
+          "id": "src",
+          "label": "Source",
+          "options": [
+            {
+              "id": "s2",
+              "text": "Any address"
+            },
+            {
+              "id": "s1",
+              "text": "The application subnet"
+            },
+            {
+              "id": "s3",
+              "text": "The internet"
+            }
+          ]
+        },
+        {
+          "id": "dst",
+          "label": "Destination",
+          "options": [
+            {
+              "id": "d1",
+              "text": "The database host on its port"
+            },
+            {
+              "id": "d2",
+              "text": "Every host in the network"
+            }
+          ]
+        },
+        {
+          "id": "proto",
+          "label": "Protocol",
+          "options": [
+            {
+              "id": "pr1",
+              "text": "The protocol the database listens on"
+            },
+            {
+              "id": "pr2",
+              "text": "All protocols"
+            }
+          ]
+        },
+        {
+          "id": "act",
+          "label": "Action",
+          "options": [
+            {
+              "id": "ac2",
+              "text": "Deny"
+            },
+            {
+              "id": "ac1",
+              "text": "Allow"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "src": "s1",
+        "dst": "d1",
+        "proto": "pr1",
+        "act": "ac1"
+      }
+    },
+    "explanation": "The rule names the application subnet as the only source, the database host and its port as the destination, the single protocol the database uses, and allows that traffic. Any address, the internet, every host or all protocols would each open more than the requirement allows.",
+    "partExplanations": {
+      "src": "Limiting the source to the application subnet enforces the requirement.",
+      "dst": "Naming the database host and port keeps the rule narrow.",
+      "proto": "Only the protocol the database uses needs to pass.",
+      "act": "The rule allows exactly the traffic named above."
+    },
+    "acronyms": [
+      "TCP/IP"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-2-3-config-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A reporting service opens a new connection for every request and then fails under load. Set the connection options for a stable service.",
+    "payload": {
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Host name verification for the server certificate",
+          "options": [
+            {
+              "id": "a",
+              "text": "Verify the certificate against the host name"
+            },
+            {
+              "id": "b",
+              "text": "Skip verification to avoid start-up errors"
+            },
+            {
+              "id": "c",
+              "text": "Trust any certificate the server presents"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "label": "Connection pool size",
+          "options": [
+            {
+              "id": "a",
+              "text": "One connection per request"
+            },
+            {
+              "id": "b",
+              "text": "A fixed pool sized to the database limit"
+            },
+            {
+              "id": "c",
+              "text": "No limit, so bursts never wait"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "label": "Statement timeout",
+          "options": [
+            {
+              "id": "a",
+              "text": "A value that fits inside the service level objective"
+            },
+            {
+              "id": "b",
+              "text": "No limit, so long reports always finish"
+            },
+            {
+              "id": "c",
+              "text": "One second for every statement"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "f1": "a",
+        "f2": "b",
+        "f3": "a"
+      }
+    },
+    "explanation": "A pooled connection that has been checked against the host name, a pool that stays under the database connection limit, and a timeout inside the agreed service level keep the service stable and its reports honest.",
+    "partExplanations": {
+      "f1": "Verifying the host name stops a server with a valid but wrong certificate from being trusted.",
+      "f2": "A fixed pool reuses connections and stays below the database limit, so bursts queue instead of failing.",
+      "f3": "A timeout inside the service level objective bounds a runaway report instead of holding a connection open."
+    },
+    "acronyms": [],
+    "searchTerm": "connection pool timeout settings",
+    "status": "approved"
+  }
+]

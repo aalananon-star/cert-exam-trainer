@@ -1,0 +1,1345 @@
+[
+  {
+    "id": "ds2-4-4-mcq-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 1,
+    "stem": "A review finds that any host on the office network can reach the production database without further checks. Which principle does this break?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Separation of duties, so one person cannot both approve a change and perform it in production"
+        },
+        {
+          "id": "b",
+          "text": "Data retention"
+        },
+        {
+          "id": "c",
+          "text": "Zero Trust, which verifies every request"
+        },
+        {
+          "id": "d",
+          "text": "Service-level management"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Zero Trust treats the internal network as no more trustworthy than the outside, so each request must carry identity and context before it is allowed. Separation of duties splits conflicting tasks between people, data retention limits how long records are kept, and service-level management sets performance targets.",
+    "acronyms": [
+      "ZTA"
+    ],
+    "searchTerm": "zero trust network location",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A scan finds that a database listener answers on the public internet. What is the first step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Restrict the listener to the application subnet and close the public path"
+        },
+        {
+          "id": "b",
+          "text": "Turn on query logging and wait for a report"
+        },
+        {
+          "id": "c",
+          "text": "Raise the connection limit to absorb probes"
+        },
+        {
+          "id": "d",
+          "text": "Rename the database to an unguessable name"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An exposed listener is reachable by every scanner on the internet, so the first action removes that path and allows only the subnet that needs it. Logging records the exposure without ending it, a higher connection limit accepts more probes, and the database name is visible to any client that connects.",
+    "acronyms": [
+      "IP"
+    ],
+    "searchTerm": "database listener public exposure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-003",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "An application builds its search query by joining user input into the SQL text. Which fix removes the injection path?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Return a generic error page to the user"
+        },
+        {
+          "id": "b",
+          "text": "Filter out the word `SELECT` from the input before it reaches the database parser"
+        },
+        {
+          "id": "c",
+          "text": "Move the database to a non-default port"
+        },
+        {
+          "id": "d",
+          "text": "Send user input as a bound parameter, apart from the statement"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A bound parameter travels separately from the statement, so input can never change its structure. A generic error hides details but leaves the flaw, a block list of one word is easy to bypass, and moving the port changes nothing about how the query is built.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "sql injection bound parameters",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-004",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A team puts a web application firewall in front of an application that still builds SQL from user strings. How should the firewall be described?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A compensating control that buys time, not a repair of the flaw"
+        },
+        {
+          "id": "b",
+          "text": "A complete replacement for fixing the query code"
+        },
+        {
+          "id": "c",
+          "text": "A tool that encrypts the database at rest"
+        },
+        {
+          "id": "d",
+          "text": "A backup of the application's configuration"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A firewall that filters requests can block known patterns while the code is repaired, but a new encoding or a different route can slip past it. It cannot replace parameterized queries, it does not encrypt stored files, and it holds no configuration backup.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "web application firewall compensating control",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-005",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 3,
+    "stem": "A model that scores loan applications started approving unusual applicants after a feed change. Records in the feed came from an unverified third party. Which attack fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A denial-of-service flood on the scoring service that slows every request during the day"
+        },
+        {
+          "id": "b",
+          "text": "Data poisoning, where bad training data shifts the model"
+        },
+        {
+          "id": "c",
+          "text": "A brute-force attack on an administrator password"
+        },
+        {
+          "id": "d",
+          "text": "A stolen backup tape"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Poisoned records in the training or reference data teach the model the wrong pattern, so the model then behaves as the attacker intended. A flood exhausts resources, brute force guesses credentials, and a stolen tape exposes stored data rather than changing how the model scores.",
+    "acronyms": [
+      "ML"
+    ],
+    "searchTerm": "data poisoning training data",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-006",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Why should a public web server that queries a database sit in a perimeter network rather than beside the database?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes the web pages load faster for remote users by shortening the network path"
+        },
+        {
+          "id": "b",
+          "text": "It removes the need to patch the web server"
+        },
+        {
+          "id": "c",
+          "text": "It keeps a compromised web server away from the database's own network"
+        },
+        {
+          "id": "d",
+          "text": "It lets the web server hold a second copy of the data"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A perimeter network holds internet-facing services in their own segment, so an attacker who takes the web server still has to cross another boundary to reach the data. Page speed comes from caching and network design, patching is still required, and a second copy of the data widens exposure.",
+    "acronyms": [],
+    "searchTerm": "perimeter network database isolation",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-007",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A scan reports a known flaw in the database server version. What is the correct order of work?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Ignore it until the next annual review, since the server is not reachable from the internet"
+        },
+        {
+          "id": "b",
+          "text": "Delete the scan report and rescan later"
+        },
+        {
+          "id": "c",
+          "text": "Open the port so patching is easier"
+        },
+        {
+          "id": "d",
+          "text": "Test the vendor update, deploy it within the agreed window, then rescan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The finding is closed by applying the vendor's fix through a tested change, and a rescan proves it is gone. Deferring leaves a known hole, deleting the report hides rather than fixes it, and opening a port adds exposure while the flaw remains.",
+    "acronyms": [],
+    "searchTerm": "vulnerability remediation rescan",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-008",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "An application only reads three tables. Which grant gives the smallest useful attack surface?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The database owner role"
+        },
+        {
+          "id": "b",
+          "text": "Read on those three tables, with no schema change rights"
+        },
+        {
+          "id": "c",
+          "text": "Read and write on the whole schema"
+        },
+        {
+          "id": "d",
+          "text": "Rights to create new databases"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Read on the tables in use leaves an attacker with little to change or reach if the application is compromised. The owner role, write on the whole schema and database creation rights each add operations the application never performs, and an injected statement could use them.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "least privilege database attack surface",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-009",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 1,
+    "stem": "Which change keeps a database listener from answering on a public address while clients still connect from the application subnet?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Bind the listener to the private interface only"
+        },
+        {
+          "id": "b",
+          "text": "Change the database name"
+        },
+        {
+          "id": "c",
+          "text": "Raise the connection timeout"
+        },
+        {
+          "id": "d",
+          "text": "Enable query logging for all sessions so that every statement that runs is recorded"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Binding to the private interface stops the listener from accepting connections on the public address. The name, the timeout and logging do not change which addresses the listener serves, so the exposure stays.",
+    "acronyms": [
+      "IP"
+    ],
+    "searchTerm": "listener bind private interface",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-010",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 1,
+    "stem": "Which control belongs to physical database security?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A row-level access policy"
+        },
+        {
+          "id": "b",
+          "text": "A firewall rule on the database port"
+        },
+        {
+          "id": "c",
+          "text": "A locked rack with badge access and camera coverage"
+        },
+        {
+          "id": "d",
+          "text": "Transport encryption for client connections"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A locked rack with badge entry and camera coverage protects the hardware itself. Row-level policies and firewall rules are logical controls on access, and transport encryption protects data in motion rather than the room the server sits in.",
+    "acronyms": [],
+    "searchTerm": "physical database security controls",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-011",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Someone claiming to be from the help desk calls a database administrator and asks for a password reset code. Which action follows good practice?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the code aloud, since the caller gave a staff number and a manager's name"
+        },
+        {
+          "id": "b",
+          "text": "Send the code to the address in the caller's email signature"
+        },
+        {
+          "id": "c",
+          "text": "Post the code in the team chat so others can confirm it"
+        },
+        {
+          "id": "d",
+          "text": "End the call and verify the request by calling a known help desk number"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A caller can quote any staff number, so the request is confirmed through a channel the caller does not control. Reading the code, using a signature address or posting it in chat all hand the secret to the caller and defeat the second factor.",
+    "acronyms": [
+      "MFA"
+    ],
+    "searchTerm": "social engineering verification callback",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-012",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A database host shows an unfamiliar process writing to its data directory. Which pair of controls reduces this risk before the next occurrence?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer database password and a new database name"
+        },
+        {
+          "id": "b",
+          "text": "Application allow-listing and timely operating system patches"
+        },
+        {
+          "id": "c",
+          "text": "A second backup schedule and larger disks"
+        },
+        {
+          "id": "d",
+          "text": "More indexes and a higher connection limit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Allow-listing lets only known programs run, and patched systems close the holes that malware uses. Names, passwords, backup schedules and tuning change none of the paths a rogue process takes to start on the host.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "malware prevention allow listing",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-013",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 1,
+    "stem": "Which action reduces the attack surface of a newly installed database?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Disable unused features and remove the sample database"
+        },
+        {
+          "id": "b",
+          "text": "Add a second administrator account for each team that needs one, with a shared password"
+        },
+        {
+          "id": "c",
+          "text": "Turn on every optional service so nothing breaks"
+        },
+        {
+          "id": "d",
+          "text": "Keep the default demonstration login for testing"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Every service and sample object is code that can be attacked, so removing the ones the application does not use leaves less to exploit. More administrators and enabled services add entry points, and a default demonstration login is a known credential.",
+    "acronyms": [],
+    "searchTerm": "reduce database attack surface",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-014",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A critical database update is released with a fixed deadline. Which approach fits a maintained patching process?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Apply it in production first, then test on a copy"
+        },
+        {
+          "id": "b",
+          "text": "Wait for the next major version upgrade"
+        },
+        {
+          "id": "c",
+          "text": "Skip it because the server sits behind a firewall"
+        },
+        {
+          "id": "d",
+          "text": "Test on a copy, then deploy inside the agreed window and record the change"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A test on a copy catches breakage, the agreed window keeps the outage predictable, and the record supports later audits. Deploying before testing risks the service, waiting leaves the flaw open, and a firewall does not stop an attacker who reaches the host or an insider.",
+    "acronyms": [
+      "SLA"
+    ],
+    "searchTerm": "patch management change window",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-015",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 3,
+    "stem": "After a database breach, the team finds that administrator actions were never recorded. Which control was missing?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Encryption of the backup files, which protects every stored copy of the data at rest"
+        },
+        {
+          "id": "b",
+          "text": "An audit trail of privileged actions, kept where administrators cannot edit it"
+        },
+        {
+          "id": "c",
+          "text": "A longer password for each administrator"
+        },
+        {
+          "id": "d",
+          "text": "A second network interface on the server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Privileged actions need a record that is written off the server and protected from the very accounts it watches, because those accounts are the ones an attacker would use. Backup encryption protects copies, password length affects sign-in, and an extra interface adds no record.",
+    "acronyms": [],
+    "searchTerm": "privileged action audit trail",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-016",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 3,
+    "stem": "A code review finds one query that still builds SQL from a request value, and the application account can write to every table. Which statement is correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Least privilege limits the damage of the flaw but does not remove it"
+        },
+        {
+          "id": "b",
+          "text": "Least privilege removes the flaw completely, so the query needs no change once grants are small"
+        },
+        {
+          "id": "c",
+          "text": "The flaw has no effect while the server is patched"
+        },
+        {
+          "id": "d",
+          "text": "A larger connection pool closes the flaw"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Narrowing the account's grants and fixing the query are separate controls: the first caps what an injected statement can reach, and only the second stops the injection. Patching the server does not change how the query is built, and pool size has no effect on the flaw.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "defense in depth sql injection",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-017",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A data science team imports a large public data set to train a model. Which check lowers the risk of poisoned records?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the source name in a comment"
+        },
+        {
+          "id": "b",
+          "text": "Encrypt the file after loading it"
+        },
+        {
+          "id": "c",
+          "text": "Verify the source, compare the profile with earlier loads, and quarantine outliers"
+        },
+        {
+          "id": "d",
+          "text": "Load the data twice to double its weight"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Checking where the data came from, comparing its profile with known-good loads, and holding suspicious records back catches tampering before training. A comment, encryption after the load and loading twice change nothing about the content's trustworthiness.",
+    "acronyms": [
+      "ML"
+    ],
+    "searchTerm": "training data validation outliers",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-018",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "What does micro-segmentation add to a Zero Trust design?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "One large network so traffic is easier to monitor and troubleshoot from end to end"
+        },
+        {
+          "id": "b",
+          "text": "Per-workload rules that allow only the flows each service needs"
+        },
+        {
+          "id": "c",
+          "text": "A permanent administrator route for support"
+        },
+        {
+          "id": "d",
+          "text": "A shared password between services"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Micro-segmentation puts a policy boundary around each workload, so a compromised service reaches only the flows it was allowed. A flat network gives an intruder a wide path, a standing administrator route is a permanent hole, and a shared password removes attribution.",
+    "acronyms": [
+      "ZTA"
+    ],
+    "searchTerm": "micro-segmentation zero trust",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-019",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 1,
+    "stem": "A nightly export leaves database dump files on a web server's public folder. What should change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Give the files shorter names"
+        },
+        {
+          "id": "b",
+          "text": "Compress the files before leaving them there"
+        },
+        {
+          "id": "c",
+          "text": "Keep only the newest file in the folder"
+        },
+        {
+          "id": "d",
+          "text": "Write the export to private storage that the web server cannot serve"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Data that must stay private belongs where the web server cannot read or serve it. Renaming, compressing or trimming the folder still leaves the newest dump exposed to anyone who guesses or finds the path.",
+    "acronyms": [],
+    "searchTerm": "database dump file exposure",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-020",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 1,
+    "stem": "A new database is installed with the vendor's example administrator login still active. Which action is required before it enters service?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Change or remove the default account and set a unique administrator credential"
+        },
+        {
+          "id": "b",
+          "text": "Add a second default account for backup use, so support always has a way in after hours"
+        },
+        {
+          "id": "c",
+          "text": "Publish the login in the operations runbook"
+        },
+        {
+          "id": "d",
+          "text": "Leave it active so support can always get in"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Default credentials are published in every installation guide, so they must be replaced or removed. A second default account doubles the problem, publishing the login hands it to anyone who reads the runbook, and leaving it for support keeps a known way in.",
+    "acronyms": [
+      "SOP"
+    ],
+    "searchTerm": "default credentials hardening",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-021",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 3,
+    "stem": "A firewall rule allows any host to any database on any port, added years ago for a migration. Which risk does it create?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Backups run more slowly because the rule sends their traffic through more hops and checks"
+        },
+        {
+          "id": "b",
+          "text": "Any compromised host becomes a direct path to every database"
+        },
+        {
+          "id": "c",
+          "text": "Encryption keys expire sooner"
+        },
+        {
+          "id": "d",
+          "text": "Query plans change shape"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A wide rule removes the boundaries that would otherwise contain an intruder, so one foothold reaches every database it names. Backup speed, key expiry and plan shape are unaffected by a firewall rule.",
+    "acronyms": [],
+    "searchTerm": "overly broad firewall rule",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-022",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO controls limit the damage of a SQL injection flaw that has not yet been fixed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Parameterized queries in the affected code path"
+        },
+        {
+          "id": "b",
+          "text": "Generic error pages that hide database messages"
+        },
+        {
+          "id": "c",
+          "text": "Disabling the audit log during the emergency"
+        },
+        {
+          "id": "d",
+          "text": "A database account with only the grants the feature needs"
+        },
+        {
+          "id": "e",
+          "text": "A longer password for the application account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "Hiding error text removes hints an attacker uses, and narrow grants cap what an injected statement can reach. Parameterized queries fix the flaw itself rather than limiting it, disabling the log destroys the evidence, and password length does not stop an injection that reuses an open session.",
+    "acronyms": [
+      "SQL"
+    ],
+    "searchTerm": "sql injection containment controls",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-023",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO practices follow Zero Trust?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Trust every request that comes from the internal network"
+        },
+        {
+          "id": "b",
+          "text": "Verify identity and device state on each request"
+        },
+        {
+          "id": "c",
+          "text": "Keep one flat network for all workloads"
+        },
+        {
+          "id": "d",
+          "text": "Give administrators permanent owner rights"
+        },
+        {
+          "id": "e",
+          "text": "Grant the least privilege needed, raised only for a short approved window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "e"
+      ]
+    },
+    "explanation": "Zero Trust checks every request and keeps privileges small and temporary. Trusting the internal network, one flat segment and standing owner rights are the assumptions the model replaces.",
+    "acronyms": [
+      "ZTA"
+    ],
+    "searchTerm": "zero trust verify explicitly",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-024",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO findings suggest tampered training data rather than a normal seasonal shift?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A gradual rise in values that matches the same months last year"
+        },
+        {
+          "id": "b",
+          "text": "A sudden change in label balance that no business event explains"
+        },
+        {
+          "id": "c",
+          "text": "A planned price change reflected in the records"
+        },
+        {
+          "id": "d",
+          "text": "Records that trace back to an unverified third-party feed"
+        },
+        {
+          "id": "e",
+          "text": "An index that needs a rebuild"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "An unexplained jump in label balance, and records whose origin cannot be verified, both point at tampering. A rise that repeats last year and a price change that the business planned are expected. An index that needs a rebuild is a maintenance matter.",
+    "acronyms": [],
+    "searchTerm": "data poisoning indicators",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-mcq-025",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO results follow from an unpatched database server on a network?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Queries return faster results"
+        },
+        {
+          "id": "b",
+          "text": "Known flaws stay open to anyone who can reach the service"
+        },
+        {
+          "id": "c",
+          "text": "Backup jobs stop on their own"
+        },
+        {
+          "id": "d",
+          "text": "The attack surface stays wider than it needs to be"
+        },
+        {
+          "id": "e",
+          "text": "Encryption at rest turns itself off"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "A missing fix leaves a published weakness that an attacker can use, and every extra reachable service adds to the surface. Patching has no effect on query speed in this sense, and it neither stops backups nor turns encryption off.",
+    "acronyms": [],
+    "searchTerm": "unpatched database server risk",
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-buckets-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 1,
+    "pbqWeight": 3,
+    "stem": "Sort each control into physical or logical security.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "phys",
+          "text": "Physical"
+        },
+        {
+          "id": "logic",
+          "text": "Logical"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "A badge reader on the server room door"
+        },
+        {
+          "id": "i2",
+          "text": "A firewall rule that allows only the application subnet"
+        },
+        {
+          "id": "i3",
+          "text": "A locked cabinet that holds the backup tapes"
+        },
+        {
+          "id": "i4",
+          "text": "A database role that grants read on three tables"
+        },
+        {
+          "id": "i5",
+          "text": "A camera that covers the rack aisle"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "phys",
+        "i2": "logic",
+        "i3": "phys",
+        "i4": "logic",
+        "i5": "phys"
+      }
+    },
+    "explanation": "Badge entry, a locked cabinet and camera coverage protect the room and the media, so they are physical. Firewall rules and database roles act on network traffic and grants, so they are logical.",
+    "partExplanations": {
+      "i1": "The badge controls who can enter the room.",
+      "i2": "The rule filters traffic by address.",
+      "i3": "The cabinet protects the media from hands-on access.",
+      "i4": "The role limits what a session may read.",
+      "i5": "The camera records who approaches the racks."
+    },
+    "acronyms": [
+      "ACL"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-buckets-002",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "Sort each control by whether it prevents an attack or detects one.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "prev",
+          "text": "Prevents"
+        },
+        {
+          "id": "det",
+          "text": "Detects"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "A patched database engine"
+        },
+        {
+          "id": "i2",
+          "text": "A weekly review of failed sign-in alerts"
+        },
+        {
+          "id": "i3",
+          "text": "A rule that blocks the public internet from the database port"
+        },
+        {
+          "id": "i4",
+          "text": "A monthly vulnerability scan report"
+        },
+        {
+          "id": "i5",
+          "text": "Least-privilege grants for the application account"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "prev",
+        "i2": "det",
+        "i3": "prev",
+        "i4": "det",
+        "i5": "prev"
+      }
+    },
+    "explanation": "A patch, a port block and narrow grants stop an attack from working or from reaching the service. Reviewing alerts and reading a scan report discover what happened or what is exposed, so they detect.",
+    "partExplanations": {
+      "i1": "The fix closes the weakness before it is used.",
+      "i2": "The review finds signs of an attempt after the fact.",
+      "i3": "The rule stops traffic before it arrives.",
+      "i4": "The scan finds exposed weaknesses to fix.",
+      "i5": "The grants cap what a stolen account can do."
+    },
+    "acronyms": [],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-config-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Harden the network settings for a production database that only the application servers use.",
+    "payload": {
+      "fields": [
+        {
+          "id": "bind",
+          "label": "Listener address",
+          "options": [
+            {
+              "id": "private",
+              "text": "The private interface only"
+            },
+            {
+              "id": "all",
+              "text": "All interfaces"
+            },
+            {
+              "id": "public",
+              "text": "The public interface only"
+            }
+          ]
+        },
+        {
+          "id": "source",
+          "label": "Allowed source",
+          "options": [
+            {
+              "id": "subnet",
+              "text": "The application subnet only"
+            },
+            {
+              "id": "any",
+              "text": "Any address"
+            },
+            {
+              "id": "office",
+              "text": "Every office network"
+            }
+          ]
+        },
+        {
+          "id": "tls",
+          "label": "Client encryption",
+          "options": [
+            {
+              "id": "required",
+              "text": "Required for every connection"
+            },
+            {
+              "id": "optional",
+              "text": "Optional"
+            },
+            {
+              "id": "off",
+              "text": "Not used"
+            }
+          ]
+        },
+        {
+          "id": "admin",
+          "label": "Remote administrator access",
+          "options": [
+            {
+              "id": "bastion",
+              "text": "Through a managed jump host with logging"
+            },
+            {
+              "id": "direct",
+              "text": "Directly to the database port from anywhere"
+            },
+            {
+              "id": "always",
+              "text": "A permanent open session for support"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "bind": "private",
+        "source": "subnet",
+        "tls": "required",
+        "admin": "bastion"
+      }
+    },
+    "explanation": "The listener should answer only on the private interface, and only the application subnet should reach it. Requiring encryption protects data in motion, and administrator access through a logged jump host keeps a controlled path. All interfaces, any address, no encryption or a direct open port each widen exposure; a permanent support session leaves a standing way in.",
+    "partExplanations": {
+      "bind": "The public address has no database traffic, so the listener should not use it.",
+      "source": "Only the application servers need the port, so the rule names their subnet.",
+      "tls": "Requiring encryption stops plaintext sessions on the network.",
+      "admin": "A jump host keeps administrative sessions logged and controlled."
+    },
+    "acronyms": [
+      "TLS",
+      "IP"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "ds2-4-4-order-001",
+    "exam": "DS0-002",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Place the response steps after a confirmed SQL injection finding in the order they should run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Block the attack path at the web application firewall"
+        },
+        {
+          "id": "s2",
+          "text": "Reproduce the finding in a test copy to confirm it"
+        },
+        {
+          "id": "s3",
+          "text": "Replace the string-built query with bound parameters"
+        },
+        {
+          "id": "s4",
+          "text": "Rotate the application credentials and review the audit log"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s2",
+        "s1",
+        "s3",
+        "s4"
+      ]
+    },
+    "explanation": "Confirm the finding first so the response targets a real flaw, then block the path while it exists, then fix the code so the block is no longer needed. Rotating credentials and reviewing the log follow the fix, because the review shows what the attacker reached.",
+    "partExplanations": {
+      "0": "A confirmed finding avoids a scramble over a false positive.",
+      "1": "The block limits exploitation until the code changes.",
+      "2": "Bound parameters remove the injection path itself.",
+      "3": "New credentials and a log review close the incident."
+    },
+    "acronyms": [
+      "SQL"
+    ],
+    "status": "approved"
+  }
+]
