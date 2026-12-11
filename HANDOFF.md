@@ -42,9 +42,20 @@ Verified: `node content-drafts/lessons/validate.cjs src/banks/datasys/lessons/*.
 and 1280 px (2 passed), which opens all 60 lesson pages. A browser run on `dist-single` showed the Learn screen lists
 60 lessons, opens one, and starts its check ("Item 1 of 3").
 
+**Search terms done (2026-12-11).** All 615 items now carry `searchTerm`; the bank test logs
+`DS0-002: 0 of 615 questions still use the fallback search phrase`. The 57 that were missing were all PBQs, and the
+terms are 2 to 6 words each (`content-drafts/searchterms/` holds the list and the apply script, which is git-ignored).
+These terms are committed but not deployed, so the live site still shows the fallback phrase for those 57 items.
+
+**Next bank: Security+ V8 (SY0-801).** Research only so far, in `content-drafts/sy0-801/` (git-ignored):
+`facts.md` (V8, launched 17 Nov 2026, 90 questions, 90 minutes, pass 750 of 100-900, English, V7 retires 11 Jun 2027;
+five domains 16/24/19/27/14), `objectives.md` (all 27 objective sentences verbatim from the official PDF, with their
+topic bullets) and `acronyms.md` (106 printed acronyms in document order, with the printed quirks). The objectives
+PDF prints no version number, and the comptia.org page calls the document "version 2.0". Nothing is built or
+registered yet: no `src/banks/sy801/`, no meta, no paths entry.
+
 **Left to do next session, in order:**
-1. 57 of 615 items still use the fallback "Learn more" search phrase; add `searchTerm` where it matters.
-2. **Lessons deployed 2026-12-11:** release `97c7ff3438a0` on `Security` (60 lessons added), gh-pages commit
+1. **Lessons deployed 2026-12-11:** release `97c7ff3438a0` on `Security` (60 lessons added), gh-pages commit
    `b12b663`; `npm run hashes -- --check` reports the published release of 2026-12-11 (commit `3d158c8`),
    DS0-002 615 questions and 60 lessons, exam hash `9ced2ca2…`. Live site: card shows 615 questions, the Learn
    screen lists 60 lessons in six domain groups and opens one.

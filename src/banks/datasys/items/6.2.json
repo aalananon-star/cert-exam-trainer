@@ -996,7 +996,8 @@
     },
     "explanation": "A renamed field no longer matches the loader's map, which is a schema mismatch. A later arrival, the same host and a larger file are observations that do not break the field map.",
     "acronyms": [],
-    "status": "approved"
+    "status": "approved",
+    "searchTerm": "feed schema mismatch error"
   },
   {
     "id": "ds2-6-2-hotspot-002",
@@ -1055,7 +1056,8 @@
     },
     "explanation": "The reader decodes with a single-byte set while the writer produced two-byte characters, so accented letters split into pairs of wrong characters. Batch size, timeout and trimming do not change how bytes are decoded.",
     "acronyms": [],
-    "status": "approved"
+    "status": "approved",
+    "searchTerm": "character encoding garbled accents"
   },
   {
     "id": "ds2-6-2-hotspot-003",
@@ -1114,7 +1116,8 @@
     },
     "explanation": "A hash that no longer matches proves the bytes changed after the sender wrote them, which is corruption. The other three are format or content problems that a mapping rule or a data check can handle.",
     "acronyms": [],
-    "status": "approved"
+    "status": "approved",
+    "searchTerm": "data corruption integrity error"
   },
   {
     "id": "ds2-6-2-hotspot-004",
@@ -1173,7 +1176,8 @@
     },
     "explanation": "A wait on a transaction identifier means the session is blocked by another transaction, not that its own plan is slow. Rows examined and disk reads point to plan or I/O cost, and the encoding line affects text only.",
     "acronyms": [],
-    "status": "approved"
+    "status": "approved",
+    "searchTerm": "lock wait versus slow query"
   },
   {
     "id": "ds2-6-2-terminal-001",
@@ -1234,6 +1238,7 @@
       "s3": "`traceroute` prints each hop and where replies stop."
     },
     "acronyms": [],
-    "status": "approved"
+    "status": "approved",
+    "searchTerm": "test database port reachability"
   }
 ]
