@@ -1152,7 +1152,7 @@
     ],
     "difficulty": 2,
     "pbqWeight": 6,
-    "stem": "Sort each finding into the kind of weakness it shows.",
+    "stem": "Sort each finding into the maintenance area that needs the fix.",
     "payload": {
       "buckets": [
         {
@@ -1171,7 +1171,7 @@
       "items": [
         {
           "id": "i1",
-          "text": "A server runs a library version the vendor stopped supporting"
+          "text": "A database engine has missed three quarterly security fixes"
         },
         {
           "id": "i2",
@@ -1179,7 +1179,7 @@
         },
         {
           "id": "i3",
-          "text": "A storage bucket allows anonymous reads"
+          "text": "A web server prints its full version number in every response"
         },
         {
           "id": "i4",
@@ -1207,9 +1207,9 @@
     },
     "explanation": "Support and patch level cover the library and the missed updates; configuration covers the bucket setting and the reachable page; credentials cover the stored password and the unchanged service account.",
     "partExplanations": {
-      "i1": "An unsupported library has no more vendor fixes.",
+      "i1": "Three missed security fixes leave known flaws in place, so patch work is needed.",
       "i2": "A password in a shared script is a stored secret.",
-      "i3": "Anonymous read access is a setting on the bucket.",
+      "i3": "A banner that names the full version is a setting the team can change.",
       "i4": "A password that never changes is a stale credential.",
       "i5": "Six months without updates leaves known flaws in place.",
       "i6": "A page open to the internet is an exposure set by configuration."

@@ -56,7 +56,17 @@ timeouts at 30 s that pass alone (4/4). `BOUNDS_EXAM=SY0-801 npm run check-bound
 "CompTIA Security+ (SY0-801), Stock: 816 questions", and the Learn screen lists 81 lessons in five domains; the first
 opens. Screenshots: `content-drafts/live-sy801-home.png` and `content-drafts/live-sy801-learn.png` (git-ignored).
 
-**Left to do:** nothing on this plan. The card says 816, because the quota section raised the total from 810.
+**Near-duplicate sweep (2026-12-11, after the release).** `nearDuplicates` at 0.35 over the 816 items gave 6 pairs;
+a key-text overlap check inside each objective gave 3 more. Five items repeated a point and were rewritten:
+`sy8-5-1-mcq-026` (processor versus controller, not the data owner again), `sy8-2-1-mcq-024` (threat hunting, since
+the diagram already labels the six stages), `sy8-2-2-mcq-022` (why a shared tool does not name an actor), 
+`sy8-2-4-buckets-001` (new stem and two findings, so it no longer shares examples with the match item), and
+`sy8-4-8-mcq-025` (chain-of-custody record, not the HR and legal sign-off again). What remains is shared phrasing only:
+the order PBQs say "Put the steps ... in the order", and 3.3 and 5.1 both start "Which TWO duties belong to the data
+..." while testing the owner and the processor. Tooling: `content-drafts/dupes/{sy801-dupes,key-overlap}.ts`.
+Bank tests 29/29, bounds 8 passed. This change is not deployed yet.
+
+**Left to do:** deploy this sweep with the next release. The card says 816, because the quota section raised the total from 810.
 
 # (history) DS0-002 bank in the repo, not yet reviewed or deployed
 

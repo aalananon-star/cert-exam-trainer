@@ -947,38 +947,38 @@
       "2.1"
     ],
     "difficulty": 2,
-    "stem": "Which TWO are stages of the threat intelligence life cycle?",
+    "stem": "Which TWO practices describe threat hunting rather than alert monitoring?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Collection"
+          "text": "Start from a hypothesis about attacker behaviour"
         },
         {
           "id": "b",
-          "text": "Dissemination"
+          "text": "Wait for a detection rule to fire before an analyst looks"
         },
         {
           "id": "c",
-          "text": "Escalation"
+          "text": "Search the data for activity that no rule has flagged"
         },
         {
           "id": "d",
-          "text": "Reimaging"
+          "text": "Close every ticket after a fixed period whether or not it is solved"
         },
         {
           "id": "e",
-          "text": "Billing"
+          "text": "Watch only the log sources named in an old checklist"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "c"
       ]
     },
-    "explanation": "Collection gathers the raw data, and dissemination shares the finished findings. Escalation, reimaging and billing belong to incident handling and operations, not to the intelligence cycle.",
+    "explanation": "A hunter starts with a hypothesis about how an attacker would act here, then searches the data for signs that no rule covers. Waiting for a rule, closing tickets on a timer and watching a fixed list of sources are monitoring habits, not hunting.",
     "acronyms": [],
     "searchTerm": "threat intelligence cycle stages",
     "status": "approved"
