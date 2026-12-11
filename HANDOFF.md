@@ -17,11 +17,11 @@
   `npm run build` failed. `maximumFileSizeToCacheInBytes` is now 8 MiB.
 - Full unit suite (`CHECK=1 npx vitest run --maxWorkers=3`): 1343 passed, 15 failed, and every failure was a timeout
   under load (git hooks at 10 s, DOM tests at 5 s). All five files pass when run alone, with `dist/` built.
-- `BOUNDS_EXAM=SY0-801 npm run check-bounds` was started at the end of the session; read `/tmp/sy801-bounds.log`.
+- `BOUNDS_EXAM=SY0-801 npm run check-bounds`: 8 passed (2.2 min), including every SY0-801 item and its review at
+  360 px and 1280 px. No item splits a word or runs past its box.
 
 **Left to do next session, in order:**
-1. Read the bounds result. Fix any item that splits a word or runs past its box, then rerun the check.
-2. Task 4: blind review. Make answer-free copies, six reviewers across the domains, compare the keys as for DS0-002.
+1. Task 4: blind review. Make answer-free copies, six reviewers across the domains, compare the keys as for DS0-002.
 3. Task 5: 81 lessons (three per objective), CySA+ shape, then add the lesson block to `sy801/bank.test.ts`.
 4. Task 6: `npm run check`, commit, `npm run deploy -- --yes`, then confirm the live card and the Learn screen.
 
