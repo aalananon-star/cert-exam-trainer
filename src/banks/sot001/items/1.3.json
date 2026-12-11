@@ -1,1 +1,663 @@
-[]
+[
+  {
+    "id": "so1-1-3-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 1,
+    "stem": "An operator wants the water in a tank held at 4.0 meters. The level transmitter reads 3.7 meters. Which value is the set point?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "3.7 meters, the level the transmitter reports" },
+        { "id": "b", "text": "60 percent, the position of the inlet valve" },
+        { "id": "c", "text": "4.8 meters, the high-level alarm limit" },
+        { "id": "d", "text": "4.0 meters, the target the operator entered" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The set point is the target the loop drives toward, and here the operator entered 4.0 meters. The 3.7 meter reading is the measured process variable, the valve position is the controller output, and the alarm limit is a separate trip value.",
+    "acronyms": [],
+    "searchTerm": "set point target tank level",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 1,
+    "stem": "A control room screen shows the tank level as 3.7 meters, taken from a transmitter in the tank. What does the 3.7 meters show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The measured value of the process variable" },
+        { "id": "b", "text": "The set point the loop is driving toward" },
+        { "id": "c", "text": "The output command sent to the inlet valve" },
+        { "id": "d", "text": "The elapsed time since the last scan" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A transmitter reports the measured value of the process variable, and the screen shows that live measurement. The set point is the target, the output is the command the logic sends to an actuator, and scan time is a timing figure, not a level.",
+    "acronyms": [],
+    "searchTerm": "process variable measured value",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 1,
+    "stem": "A controls engineer adds a data point to the controller program so the logic can read a pressure and write a run command. What is this data point called?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A cable label printed on the signal wire" },
+        { "id": "b", "text": "The scan time of the controller program" },
+        { "id": "c", "text": "A named data point the logic can use" },
+        { "id": "d", "text": "The maximum value the sensor can report" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A tag is the named data point that holds a value, and the logic and the displays refer to it by that name. A cable label is physical marking, scan time is how long one pass of the program takes, and a sensor range is a limit, not a data point.",
+    "acronyms": [],
+    "searchTerm": "tag named data point controller",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "Which pair lists one input and one output of a controller?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A level transmitter and a valve positioner" },
+        { "id": "b", "text": "Two motor starters on the same panel" },
+        { "id": "c", "text": "A pressure transmitter and a limit switch" },
+        { "id": "d", "text": "A horn and a stack light on one pole" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A level transmitter sends a measurement into the controller, so it is an input, and a valve positioner receives a command from the controller, so it is an output. Two starters are both outputs, a pressure transmitter and a limit switch are both inputs, and a horn and a stack light are both outputs.",
+    "acronyms": [],
+    "searchTerm": "controller input output pair",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "In ladder logic, two contacts are wired one after the other in the same rung. When does the rung pass power to its coil?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "When either one of the contacts is closed" },
+        { "id": "b", "text": "When the coil is already energized" },
+        { "id": "c", "text": "When both contacts are open at the same time" },
+        { "id": "d", "text": "When both contacts are closed at the same time" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Contacts in series form an AND condition, so power reaches the coil only when both are closed. Either contact closed is an OR, which needs a parallel branch, an open contact breaks the path, and the coil is the result of the rung, not its condition.",
+    "acronyms": [],
+    "searchTerm": "ladder logic series contacts AND",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "Two contacts in a ladder rung sit side by side, so current can take either path to the coil. What logic does this arrangement give?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "AND: both contacts must be closed" },
+        { "id": "b", "text": "NOT: the coil inverts the contact state" },
+        { "id": "c", "text": "OR: either contact can close the path" },
+        { "id": "d", "text": "A latch that holds the coil after a reset" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Parallel paths give an OR condition, so either closed contact energizes the coil. Series contacts give AND, a NOT inverts one signal, and a latch is a deliberate hold circuit built with its own contacts, not a parallel pair alone.",
+    "acronyms": [],
+    "searchTerm": "ladder logic parallel contacts OR",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 3,
+    "stem": "A stop button on a motor rung is wired as a normally closed contact. Why does that arrangement fail safe?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The rung stays closed when the wire breaks, so the motor keeps running until the next shift" },
+        { "id": "b", "text": "A broken wire opens the rung, so the motor stops as if the button were pressed" },
+        { "id": "c", "text": "It removes the need for any power at the stop button" },
+        { "id": "d", "text": "It lets the operator restart the motor without a reset step" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A normally closed stop contact holds the rung closed in normal operation, so a cut wire or a loose terminal opens the rung and stops the motor. A design that keeps running on a broken wire is the unsafe case, the button still needs a circuit, and a fail-safe stop still takes a deliberate reset.",
+    "acronyms": [],
+    "searchTerm": "normally closed stop contact fail safe",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "Which description fits a function block diagram?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Rows of contacts and coils read from left to right" },
+        { "id": "b", "text": "Blocks with inputs and outputs wired together" },
+        { "id": "c", "text": "Text statements such as `IF` and `CASE`" },
+        { "id": "d", "text": "Numbered steps joined by transitions" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A function block diagram draws each function as a block with input and output pins and connects the pins with signal lines. Contacts and coils are ladder logic, IF and CASE statements are structured text, and steps with transitions are a sequential function chart.",
+    "acronyms": [],
+    "searchTerm": "function block diagram inputs outputs",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 1,
+    "stem": "Which description fits structured text in a controller?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Rows of contacts and coils on rungs" },
+        { "id": "b", "text": "Blocks with input and output pins wired together on a canvas" },
+        { "id": "c", "text": "Statements such as `IF` and `CASE`, typed in a text editor" },
+        { "id": "d", "text": "Boxes joined by arrows that show a sequence" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Structured text is written as program statements, using constructs such as `IF`, `CASE` and loops. Contacts and coils are ladder logic, wired blocks are a function block diagram, and boxes joined by arrows are a sequential function chart.",
+    "acronyms": [],
+    "searchTerm": "structured text IF CASE controller",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "A batch must run step 1, then step 2 only after the vessel reaches temperature. Which logic form fits this job best?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Ladder rungs with a timer on every branch of the circuit" },
+        { "id": "b", "text": "A sequence of steps, each waiting for its transition" },
+        { "id": "c", "text": "One long structured text program with nested `IF` statements" },
+        { "id": "d", "text": "A function block with one input and one output" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A sequential function chart expresses a step-by-step batch directly: each step is active until its transition condition, such as reaching temperature, becomes true. Ladder rungs, one long structured text block and a single function block can all be made to work, but they hide the sequence and make each step harder to see and prove.",
+    "acronyms": [],
+    "searchTerm": "sequential function chart batch steps transition",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "A controller program stops cycling because of an internal fault. What does the watchdog do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It restarts the network switch that feeds the controller" },
+        { "id": "b", "text": "It keeps the last output values until an operator arrives" },
+        { "id": "c", "text": "It raises the set point so the alarm clears by itself" },
+        { "id": "d", "text": "It sets the outputs to their safe state and reports a fault" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A watchdog expects the program to check in during every scan, so when the check stops it drives the outputs to their defined safe state and raises a fault. It does not manage the network, it does not leave stale outputs in force, and it does not change the set point.",
+    "acronyms": [],
+    "searchTerm": "watchdog safe state fault",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 3,
+    "stem": "A pump must stop if the controller program itself freezes. Which control feature does that job?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An on-delay timer" },
+        { "id": "b", "text": "A retentive timer" },
+        { "id": "c", "text": "The watchdog timer" },
+        { "id": "d", "text": "A counter of pump starts" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The watchdog measures whether the program keeps cycling, so a frozen program trips it and the outputs go safe. An on-delay timer waits for a signal that a frozen program cannot give, a retentive timer only holds elapsed time, and a start counter says nothing about program health.",
+    "acronyms": [],
+    "searchTerm": "watchdog timer frozen program",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "A pressure switch chatters for about a second when a pump starts. The team wants a trip only if the pressure stays low for 5 seconds. Which timer setting fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An on-delay timer of 5 seconds" },
+        { "id": "b", "text": "An off-delay timer of 5 seconds" },
+        { "id": "c", "text": "A retentive timer that never resets" },
+        { "id": "d", "text": "A counter that trips at 5 pulses" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "An on-delay timer starts when the low-pressure condition appears and acts only after the condition has lasted 5 seconds, so a short chatter passes. An off-delay timer acts on the release of a signal, a retentive timer keeps elapsed time across resets, and a counter reacts to repeated events, not to one condition that persists.",
+    "acronyms": [],
+    "searchTerm": "on-delay timer chatter trip",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "In one scan, which order does a controller follow?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Write outputs, then read inputs, then run logic" },
+        { "id": "b", "text": "Read inputs, then run logic, then write outputs" },
+        { "id": "c", "text": "Run logic, then read inputs, then write outputs" },
+        { "id": "d", "text": "Read inputs, then write outputs, then run logic" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The scan copies the inputs, runs the program against those values, and then writes the results to the outputs. Writing before reading would use last scan's values, running logic before reading would act on stale data, and writing before running logic would send an uncalculated result.",
+    "acronyms": [],
+    "searchTerm": "controller scan cycle order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 3,
+    "stem": "A press sends a start pulse that lasts 20 milliseconds. The controller scan takes 60 milliseconds. What is the risk?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The pulse is missed because no scan reads it" },
+        { "id": "b", "text": "The pulse is read twice and counted twice" },
+        { "id": "c", "text": "The output changes before the input is read by the program" },
+        { "id": "d", "text": "The watchdog resets the program at once" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The scan reads the input at one moment, so a pulse shorter than the scan can start and finish between reads and never be seen. A shorter pulse cannot be read twice, the scan order does not change because of pulse length, and the watchdog watches program cycling, not pulse width.",
+    "acronyms": [],
+    "searchTerm": "scan time missed short pulse",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "A temperature loop holds a vessel at 60 degrees Celsius. The operator raises the set point to 65 degrees Celsius. What does the controller do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It waits for the next scheduled shift to apply it" },
+        { "id": "b", "text": "It changes the range of the temperature transmitter" },
+        { "id": "c", "text": "It opens the high-temperature alarm contact first" },
+        { "id": "d", "text": "It adjusts the output toward the new target" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The set point is the target, so a higher set point makes the loop increase its output until the measured temperature reaches it. The scan applies the new value at once, the transmitter range is a sensor setting, and a high alarm is a separate limit, not the control action.",
+    "acronyms": [],
+    "searchTerm": "set point change controller output",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 3,
+    "stem": "A conveyor runs for exactly 10 seconds after a start button and never checks whether the box reached the end. Which description fits this control?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A closed loop with feedback" },
+        { "id": "b", "text": "An open loop with no feedback" },
+        { "id": "c", "text": "A watchdog loop" },
+        { "id": "d", "text": "A sequential function chart" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The controller runs a timed output and never measures the result, which is an open loop. A closed loop compares a measurement with a target, a watchdog checks program cycling, and a sequential function chart describes steps, which this logic does not have.",
+    "acronyms": [],
+    "searchTerm": "open loop no feedback conveyor",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "A level transmitter sends 4 to 20 milliamps, and the controller shows 0 to 100 percent. What is this conversion called?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Scaling to engineering units" },
+        { "id": "b", "text": "Filtering the signal to remove noise" },
+        { "id": "c", "text": "Calibrating the set point against a gauge" },
+        { "id": "d", "text": "Latching the output until a reset" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Scaling maps the raw electrical signal to the units the operator reads, such as percent or meters. Filtering smooths a signal, calibration checks the sensor against a known reference, and a latch holds an output, so none of them converts a 4 to 20 milliamp range to a percentage.",
+    "acronyms": [],
+    "searchTerm": "scaling engineering units",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "Which TWO are graphical control logic languages?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Ladder logic" },
+        { "id": "b", "text": "Structured text" },
+        { "id": "c", "text": "Function block diagram" },
+        { "id": "d", "text": "Python" },
+        { "id": "e", "text": "A spreadsheet formula" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "Ladder logic draws contacts and coils, and a function block diagram draws wired blocks, so both are graphical. Structured text is typed statements, Python is a scripting language, and a spreadsheet formula is a calculation, so none of those three is a graphical control language.",
+    "acronyms": [],
+    "searchTerm": "graphical control logic languages",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "Which TWO jobs fit a timer in control logic?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Store the controller program for a backup" },
+        { "id": "b", "text": "Delay a trip until a low condition has lasted 5 seconds" },
+        { "id": "c", "text": "Assign a network address to a transmitter" },
+        { "id": "d", "text": "Hold a cooling fan on for 2 minutes after a motor stops" },
+        { "id": "e", "text": "Encrypt traffic between the controller and the display" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "Timers wait for a set period, so they delay a trip and hold an output on after a stop. A backup, an address assignment and encryption are jobs for storage, network setup and cryptography, not for a timer.",
+    "acronyms": [],
+    "searchTerm": "timer jobs delay hold output",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.3"],
+    "difficulty": 3,
+    "stem": "Which TWO statements about tags are correct?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A tag has a name and a data type" },
+        { "id": "b", "text": "A display can read a tag without running the control logic" },
+        { "id": "c", "text": "A tag must match the physical label on its cable" },
+        { "id": "d", "text": "A tag changes value only when the controller reboots" },
+        { "id": "e", "text": "A tag is another name for the scan time" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "A tag carries a name and a data type, and other clients such as a human-machine interface (HMI) can read it without running the logic. A cable label is a physical marking, a tag updates as the logic and the inputs change, and scan time is a duration, not a data point.",
+    "acronyms": ["HMI"],
+    "searchTerm": "tag name data type HMI read",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "Which TWO values does a closed control loop compare?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The scan time" },
+        { "id": "b", "text": "The set point" },
+        { "id": "c", "text": "The tag name" },
+        { "id": "d", "text": "The alarm horn" },
+        { "id": "e", "text": "The process variable" }
+      ]
+    },
+    "answer": { "correct": ["b", "e"] },
+    "explanation": "A closed loop compares the target, the set point, with the measured process variable, and acts on the difference. Scan time is a timing figure, a tag name is a label, and an alarm horn is an output device, so none of them is a value the loop compares.",
+    "acronyms": [],
+    "searchTerm": "closed loop compares values",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Put the steps of a closed level loop in the order they run after the operator sets a new target.",
+    "payload": {
+      "steps": [
+        { "id": "s1", "text": "The operator enters the new set point" },
+        { "id": "s3", "text": "The controller changes the output to the inlet valve" },
+        { "id": "s5", "text": "The level transmitter reports the new process variable" },
+        { "id": "s2", "text": "The controller compares the set point with the measured level" },
+        { "id": "s4", "text": "The valve moves to its new position" }
+      ]
+    },
+    "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
+    "explanation": "The loop starts with the new target, compares it with the measured level, changes the output, the valve moves, and the sensor reports the result, which becomes the next comparison.",
+    "partExplanations": {
+      "0": "The new target is entered before any comparison can use it.",
+      "1": "The controller compares the target with the measured level.",
+      "2": "The comparison produces a change to the output.",
+      "3": "The output command moves the valve.",
+      "4": "The sensor reports the new level for the next pass."
+    },
+    "acronyms": [],
+    "searchTerm": "closed loop set point output order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each control term to the description that fits it.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "Set point" },
+        { "id": "p2", "text": "Process variable" },
+        { "id": "p3", "text": "Current value" },
+        { "id": "p4", "text": "Tag" },
+        { "id": "p5", "text": "Watchdog" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "The target the loop drives toward" },
+        { "id": "c2", "text": "The measured value the sensor reports" },
+        { "id": "c3", "text": "The number a data point holds right now" },
+        { "id": "c4", "text": "A named data point the logic can read or write" },
+        { "id": "c5", "text": "A check that sets outputs safe if the program stops cycling" }
+      ]
+    },
+    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5" } },
+    "explanation": "Each term names a different part of a control loop: the target, the measurement, the live number, the named data point and the program health check.",
+    "partExplanations": {
+      "p1": "The set point is the target.",
+      "p2": "The process variable is the measured value.",
+      "p3": "The current value is what the data point holds now.",
+      "p4": "A tag names a data point.",
+      "p5": "The watchdog guards program cycling."
+    },
+    "acronyms": [],
+    "searchTerm": "control terms watchdog tag",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each signal into the kind of input or output it is.",
+    "payload": {
+      "buckets": [
+        { "id": "ai", "text": "Analog input" },
+        { "id": "di", "text": "Discrete input" },
+        { "id": "ao", "text": "Analog output" },
+        { "id": "do", "text": "Discrete output" }
+      ],
+      "items": [
+        { "id": "i1", "text": "A level transmitter that sends a 4 to 20 milliamp signal to the controller" },
+        { "id": "i2", "text": "A limit switch that is either open or closed" },
+        { "id": "i3", "text": "A 4 to 20 milliamp signal sent to a valve positioner" },
+        { "id": "i4", "text": "A motor starter commanded on or off" },
+        { "id": "i5", "text": "A pressure transmitter with a 0 to 10 volt range" },
+        { "id": "i6", "text": "A stack light that is lit or dark" }
+      ]
+    },
+    "answer": { "placements": { "i1": "ai", "i2": "di", "i3": "ao", "i4": "do", "i5": "ai", "i6": "do" } },
+    "explanation": "A signal into the controller is an input and a signal out is an output; a range such as 4 to 20 milliamps or 0 to 10 volts is analog, and an open or closed state is discrete.",
+    "partExplanations": {
+      "i1": "The transmitter sends a variable current into the controller, so it is an analog input.",
+      "i2": "A switch has two states and feeds the controller, so it is a discrete input.",
+      "i3": "The controller sends a variable current out to the valve, so it is an analog output.",
+      "i4": "The controller commands a starter on or off, so it is a discrete output.",
+      "i5": "A voltage range sent into the controller is an analog input.",
+      "i6": "The light has two states and is driven by the controller, so it is a discrete output."
+    },
+    "acronyms": [],
+    "searchTerm": "sort analog discrete input output signals",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-3-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["1.3"],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "Choose the control feature that meets each requirement.",
+    "payload": {
+      "fields": [
+        {
+          "id": "freeze",
+          "label": "Stop the outputs at their safe state if the program stops cycling",
+          "options": [
+            { "id": "watchdog", "text": "Watchdog" },
+            { "id": "ondelay", "text": "On-delay timer" },
+            { "id": "offdelay", "text": "Off-delay timer" },
+            { "id": "retentive", "text": "Retentive timer" }
+          ]
+        },
+        {
+          "id": "chatter",
+          "label": "Wait 5 seconds before a trip so a chattering switch does not stop the line",
+          "options": [
+            { "id": "watchdog", "text": "Watchdog" },
+            { "id": "ondelay", "text": "On-delay timer" },
+            { "id": "offdelay", "text": "Off-delay timer" },
+            { "id": "retentive", "text": "Retentive timer" }
+          ]
+        },
+        {
+          "id": "fan",
+          "label": "Keep a cooling fan running for 2 minutes after the motor stops",
+          "options": [
+            { "id": "watchdog", "text": "Watchdog" },
+            { "id": "ondelay", "text": "On-delay timer" },
+            { "id": "offdelay", "text": "Off-delay timer" },
+            { "id": "retentive", "text": "Retentive timer" }
+          ]
+        },
+        {
+          "id": "elapsed",
+          "label": "Keep the elapsed run time after the input drops out, until an operator resets it",
+          "options": [
+            { "id": "watchdog", "text": "Watchdog" },
+            { "id": "ondelay", "text": "On-delay timer" },
+            { "id": "offdelay", "text": "Off-delay timer" },
+            { "id": "retentive", "text": "Retentive timer" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "freeze": "watchdog", "chatter": "ondelay", "fan": "offdelay", "elapsed": "retentive" } },
+    "explanation": "The watchdog watches the program, an on-delay timer waits before acting, an off-delay timer keeps an output on after the command ends, and a retentive timer keeps its accumulated time until it is reset.",
+    "partExplanations": {
+      "freeze": "The watchdog trips when the program stops cycling.",
+      "chatter": "An on-delay timer ignores a condition shorter than its preset.",
+      "fan": "An off-delay timer holds the fan on after the stop.",
+      "elapsed": "A retentive timer keeps its value until a reset."
+    },
+    "acronyms": [],
+    "searchTerm": "watchdog on-delay off-delay retentive timer",
+    "status": "approved"
+  }
+]

@@ -11,7 +11,10 @@ objectives document version 2.1). Registered as the seventh exam:
 - Plan: `docs/superpowers/plans/2026-12-11-sot-001-bank.md`. Quota 26 per objective (22 MCQ + 4 PBQ), 806 items.
 - Green: `npx vitest run src/banks/sot001 src/banks/paths.test.ts src/banks/registry.test.ts` (29 passed, 2 skipped),
   `tsc --noEmit`, `npm run lint`. The bank has no items yet, so it is not deployed.
-- Next: draft the 31 objectives (Task 3), one agent per objective, domain 1 first.
+- **Domain 1 drafted:** 130 items (1.1–1.5, 26 each: 18 single, 4 multi, 4 PBQs). `check-drafts` prints
+  `130 items ... no problems`; four config keys were moved off option index 0 to pass the select-key clustering check.
+  `npx vitest run src/banks/sot001` 21/21; `tsc` and lint clean.
+- Next: draft domains 2 to 6 (26 objectives, 676 items), then the sweep, review, lessons and ship (Tasks 3–6).
 
 # (history) SY0-801 is live (release 436d027fa011)
 

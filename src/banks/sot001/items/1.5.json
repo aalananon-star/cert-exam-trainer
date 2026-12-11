@@ -1,1 +1,1392 @@
-[]
+[
+  {
+    "id": "so1-1-5-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 1,
+    "stem": "A plant keeps a controller that runs one small fixed program on a chip with no disk and no general-purpose operating system (OS). How is this controller platform described?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An embedded system"
+        },
+        {
+          "id": "b",
+          "text": "A virtual machine"
+        },
+        {
+          "id": "c",
+          "text": "A software-defined network"
+        },
+        {
+          "id": "d",
+          "text": "A public cloud region"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A fixed program on a dedicated chip with no general-purpose operating system (OS) is an embedded system. A virtual machine runs a full guest OS, a software-defined network moves traffic, and a cloud region is a set of remote data centers, so none of them describes the device.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "embedded system fixed program controller",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 1,
+    "stem": "A control loop must finish each cycle inside the same short time window every time, or the valve moves late. Which platform property matters most?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A larger disk for log storage"
+        },
+        {
+          "id": "b",
+          "text": "A longer backup window each night"
+        },
+        {
+          "id": "c",
+          "text": "Deterministic timing from a real-time operating system (RTOS)"
+        },
+        {
+          "id": "d",
+          "text": "More processor cores shared with office applications and reporting"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A real-time operating system (RTOS) gives each task a bounded response time, so the cycle finishes in its window. Disk size, backup length and extra cores for office work do not promise a fixed response time, and a busy general-purpose OS can delay the loop.",
+    "acronyms": [
+      "RTOS",
+      "OS"
+    ],
+    "searchTerm": "RTOS deterministic control loop timing",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "An engineer wants to point a modern vulnerability scanner at a legacy controller that speaks a proprietary serial protocol. What is the main risk of that scan?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The scanner will install missing patches on the controller"
+        },
+        {
+          "id": "b",
+          "text": "Probes can stall the device and interrupt its process"
+        },
+        {
+          "id": "c",
+          "text": "The scan will convert the serial link into an Ethernet link"
+        },
+        {
+          "id": "d",
+          "text": "The controller will share its program with the scanner"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A device with a small stack and no spare processor time can hang when it receives packets it does not expect, and a stalled controller can stop a live process. A scanner does not patch devices, change the physical link, or read and copy a controller program on its own.",
+    "acronyms": [],
+    "searchTerm": "scanning legacy controller risk stall",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A legacy programmable logic controller (PLC) has no network stack. How does a technician load a program change into it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Over a remote desktop session to the controller"
+        },
+        {
+          "id": "b",
+          "text": "Through the plant wireless access point"
+        },
+        {
+          "id": "c",
+          "text": "By sending the file to the controller's cloud account"
+        },
+        {
+          "id": "d",
+          "text": "With a cable at the programming port on the device"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "With no network stack, the only path into the programmable logic controller (PLC) is a direct cable at its programming port. A remote desktop, a wireless link and a cloud account all need network services the device does not have.",
+    "acronyms": [
+      "PLC"
+    ],
+    "searchTerm": "legacy PLC programming port cable",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 1,
+    "stem": "One server now hosts six virtual machines (VMs) that used to run on six physical boxes. Which component assigns processor time and memory to each virtual machine (VM)?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The plant firewall"
+        },
+        {
+          "id": "b",
+          "text": "The hypervisor"
+        },
+        {
+          "id": "c",
+          "text": "The historian"
+        },
+        {
+          "id": "d",
+          "text": "The domain name system (DNS) server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The hypervisor runs on the physical host and divides its processor, memory and devices between the guests. A firewall filters traffic, a historian stores process data, and the domain name system (DNS) resolves names, so none of them allocates host resources.",
+    "acronyms": [
+      "VM",
+      "DNS"
+    ],
+    "searchTerm": "hypervisor allocates host resources",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A plant replaces a physical programmable logic controller (PLC) with a virtual one that runs on a server. Which new dependency comes with this change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The server, the hypervisor and the network must stay up or control stops"
+        },
+        {
+          "id": "b",
+          "text": "The controller program no longer needs a backup"
+        },
+        {
+          "id": "c",
+          "text": "The plant no longer needs a safety instrumented system (SIS) to trip it"
+        },
+        {
+          "id": "d",
+          "text": "The control protocol becomes invisible to the network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A virtual programmable logic controller (PLC) depends on the host, the hypervisor and the path to the plant, so a fault in any of them stops control. Backups are still needed, a safety instrumented system (SIS) stays independent by design, and the protocol still crosses the network.",
+    "acronyms": [
+      "PLC",
+      "SIS"
+    ],
+    "searchTerm": "virtual PLC new dependency host",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A team packs an analytics tool in a container on a plant server. How does the container differ from a virtual machine (VM)?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It always runs in a public cloud"
+        },
+        {
+          "id": "b",
+          "text": "It includes a full hardware emulator and its own drivers"
+        },
+        {
+          "id": "c",
+          "text": "It shares the host operating system (OS) kernel"
+        },
+        {
+          "id": "d",
+          "text": "It cannot use the plant network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A container packages one application and shares the host operating system (OS) kernel, while a virtual machine (VM) carries its own kernel and virtual hardware. A container can run on site and use the network, so the cloud-only and network-free claims are wrong, and it has no hardware emulator of its own.",
+    "acronyms": [
+      "VM",
+      "OS"
+    ],
+    "searchTerm": "container versus VM shared kernel",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A software-defined network (SDN) controller sends flow rules to every switch in the plant from one console. Which benefit does this give the security team?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It removes the need for any physical cabling between switches"
+        },
+        {
+          "id": "b",
+          "text": "It makes every controller self-patching"
+        },
+        {
+          "id": "c",
+          "text": "It replaces the plant firewall with a proxy"
+        },
+        {
+          "id": "d",
+          "text": "It keeps segmentation rules the same across all the switches"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "One controller that pushes the same rules to many switches keeps segmentation consistent and easy to audit. Software-defined networking does not remove cabling, patch devices or replace a firewall with a proxy.",
+    "acronyms": [
+      "SDN"
+    ],
+    "searchTerm": "SDN consistent segmentation rules",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A historian must send production totals to a business reporting system that cannot read the plant protocol. What role does middleware play here?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It stores the plant's control logic"
+        },
+        {
+          "id": "b",
+          "text": "It translates between the plant protocol and the report format"
+        },
+        {
+          "id": "c",
+          "text": "It replaces the plant's safety instrumented system (SIS) during a trip"
+        },
+        {
+          "id": "d",
+          "text": "It encrypts every controller program at rest"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Middleware sits between two systems that cannot talk directly and converts one protocol and data format into the other. Control logic belongs in the controller, a safety instrumented system (SIS) is separate, and program encryption is a storage control, not a translation job.",
+    "acronyms": [
+      "SIS"
+    ],
+    "searchTerm": "middleware translates plant protocol",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 1,
+    "stem": "A model reads vibration data from a pump and raises a warning before the bearing fails. Which capability does this show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Generative artificial intelligence (AI) writing a report"
+        },
+        {
+          "id": "b",
+          "text": "A software-defined network (SDN) policy"
+        },
+        {
+          "id": "c",
+          "text": "Machine learning (ML) detection of an unusual pattern"
+        },
+        {
+          "id": "d",
+          "text": "Virtualization of the pump controller"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Machine learning (ML) learns the normal vibration pattern and flags a reading that departs from it, which is the early warning. Generative artificial intelligence (AI) writes text, a software-defined network (SDN) moves traffic, and virtualization runs software on a host, so none of them analyzes vibration.",
+    "acronyms": [
+      "AI",
+      "ML",
+      "SDN"
+    ],
+    "searchTerm": "ML vibration anomaly pump bearing",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "An engineer asks a generative artificial intelligence (AI) assistant to draft a procedure for changing a controller setting. What must happen before the plant uses the draft?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A qualified person checks it against plant rules and safety limits"
+        },
+        {
+          "id": "b",
+          "text": "The assistant runs the change on the controller itself"
+        },
+        {
+          "id": "c",
+          "text": "The draft is used as written because the model was trained on standards"
+        },
+        {
+          "id": "d",
+          "text": "The source documents are deleted so the model stays current"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A language model can invent steps or miss a site rule, so a person with plant knowledge reviews the draft before anyone follows it. The assistant has no authority to change a controller, a trained model is not proof of correctness, and deleting sources removes the evidence the review needs.",
+    "acronyms": [
+      "AI"
+    ],
+    "searchTerm": "generative AI draft procedure review",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A plant copies historian data to a public cloud analytics service. Which risk is specific to that choice?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The plant loses all local control at once when the link drops"
+        },
+        {
+          "id": "b",
+          "text": "The historian can no longer store any data"
+        },
+        {
+          "id": "c",
+          "text": "The control loop becomes faster than before"
+        },
+        {
+          "id": "d",
+          "text": "The data leaves plant control and depends on the provider"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Public cloud use moves a copy of the data outside the plant and adds a provider whose access control, patching and availability now matter. Local control keeps running unless it was moved, the historian keeps its own store, and the control loop does not speed up because a copy went to the cloud.",
+    "acronyms": [],
+    "searchTerm": "public cloud historian data provider risk",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 1,
+    "stem": "A company builds cloud-style services with self-service and automation in its own data center for plant data. Which cloud model is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A public cloud"
+        },
+        {
+          "id": "b",
+          "text": "A private cloud"
+        },
+        {
+          "id": "c",
+          "text": "A community cloud shared with competitors"
+        },
+        {
+          "id": "d",
+          "text": "An edge device fleet"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Cloud-style automation inside one organization's own data center is a private cloud. A public cloud is owned by a provider, a community cloud is shared by several organizations, and an edge fleet is a set of local devices, not a cloud service model.",
+    "acronyms": [],
+    "searchTerm": "private cloud own data center",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A plant keeps control on site and sends only summary data to a cloud dashboard. Which model does this describe?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A stand-alone air-gapped system"
+        },
+        {
+          "id": "b",
+          "text": "A pure public cloud"
+        },
+        {
+          "id": "c",
+          "text": "A hybrid cloud"
+        },
+        {
+          "id": "d",
+          "text": "A single physical server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Work is split between local systems and a cloud service, which is a hybrid model. An air-gapped system has no outside path, a pure public cloud puts the service entirely with the provider, and a single server does not span two environments.",
+    "acronyms": [],
+    "searchTerm": "hybrid cloud local control summary data",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 3,
+    "stem": "A remote pump station has an unreliable wide area network (WAN) link to the control center. Where should the decision to stop the pump on high pressure run?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "At the local edge controller beside the pump"
+        },
+        {
+          "id": "b",
+          "text": "In the control center, after the alarm reaches it"
+        },
+        {
+          "id": "c",
+          "text": "In the cloud dashboard that shows the pressure trend"
+        },
+        {
+          "id": "d",
+          "text": "On the engineer's phone over a mobile link"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A protective stop must work when the wide area network (WAN) link is down, so the logic belongs at the edge beside the pump. The control center, the cloud dashboard and a phone all depend on the failing link and add delay before the pump stops.",
+    "acronyms": [
+      "WAN"
+    ],
+    "searchTerm": "edge control unreliable WAN pump stop",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 3,
+    "stem": "An original equipment manufacturer (OEM) offers to monitor a plant's turbines through its own cloud service. Which condition belongs in the agreement before access starts?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Standing administrator access for the vendor, with no time limit at all"
+        },
+        {
+          "id": "b",
+          "text": "Vendor ownership of every log the plant produces"
+        },
+        {
+          "id": "c",
+          "text": "No audit trail, so the vendor can work faster"
+        },
+        {
+          "id": "d",
+          "text": "A named access path, limited permissions and a per-session record"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Remote vendor access needs a defined path, the smallest set of permissions that does the job, and session logging so the plant can review what happened. Standing access, vendor ownership of plant logs and no audit trail all remove the plant's control over its own equipment.",
+    "acronyms": [
+      "OEM"
+    ],
+    "searchTerm": "OEM remote monitoring contract access",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "Two plants connect over a dedicated fiber link that the company owns, separate from the internet. What does this arrangement improve?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It removes the need to encrypt traffic between the two sites"
+        },
+        {
+          "id": "b",
+          "text": "It gives a predictable path and avoids internet outages"
+        },
+        {
+          "id": "c",
+          "text": "It makes every connected device supported by its vendor"
+        },
+        {
+          "id": "d",
+          "text": "It stops all insider misuse of the link"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A private backbone gives the plant a path it controls, with steadier latency and no reliance on an internet provider's routing. Encryption is still needed because the link can be tapped, vendor support depends on the device, and insiders with access can still misuse it.",
+    "acronyms": [],
+    "searchTerm": "private backbone dedicated fiber latency",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 3,
+    "stem": "A mine runs autonomous haul trucks that receive routes from a dispatch system. Which control matters most when a truck loses contact with dispatch?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Send an email to the shift supervisor"
+        },
+        {
+          "id": "b",
+          "text": "Record the loss in a monthly report"
+        },
+        {
+          "id": "c",
+          "text": "A local safe stop that needs no network"
+        },
+        {
+          "id": "d",
+          "text": "Restart the dispatch server on a timer"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An autonomous vehicle must reach a safe state on its own when the link fails, so a local stop that needs no network is the key control. An email, a monthly report and a timed restart all depend on the link or arrive after the hazard is present.",
+    "acronyms": [],
+    "searchTerm": "autonomous truck contact loss safe stop",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO signs show that a controller platform is legacy or unsupported?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The vendor has stopped issuing firmware fixes for it"
+        },
+        {
+          "id": "b",
+          "text": "The device speaks a custom protocol with no public specification"
+        },
+        {
+          "id": "c",
+          "text": "The vendor publishes a security advisory each quarter"
+        },
+        {
+          "id": "d",
+          "text": "The device supports the current transport layer security (TLS) version"
+        },
+        {
+          "id": "e",
+          "text": "The device runs as a guest on a current hypervisor"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "No vendor fixes and a private protocol that no outside tool can speak are the common marks of a legacy platform. Quarterly advisories, a current transport layer security (TLS) version and a modern hypervisor all point to a supported, maintained system.",
+    "acronyms": [
+      "TLS"
+    ],
+    "searchTerm": "legacy controller unsupported signs",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 3,
+    "stem": "A plant moves several control functions onto virtual machines (VMs) on one host. Which TWO risks grow with that design?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A hypervisor flaw can reach every guest at once"
+        },
+        {
+          "id": "b",
+          "text": "Each function now needs its own physical control panel"
+        },
+        {
+          "id": "c",
+          "text": "The plant loses all network segmentation"
+        },
+        {
+          "id": "d",
+          "text": "One host outage stops several control functions together"
+        },
+        {
+          "id": "e",
+          "text": "Patching the guests becomes unnecessary"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "Guests on one host share its hypervisor and its power, so a hypervisor flaw or a host failure can affect several control functions at the same time. Virtualization does not add physical panels, remove segmentation or remove the need for guest patches.",
+    "acronyms": [
+      "VM"
+    ],
+    "searchTerm": "virtualization shared host risks OT",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO reasons favor making a control decision at the edge instead of in a distant cloud region?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The decision keeps working when the wide area network (WAN) link fails"
+        },
+        {
+          "id": "b",
+          "text": "Edge devices never need security patches"
+        },
+        {
+          "id": "c",
+          "text": "Cloud storage becomes free of charge"
+        },
+        {
+          "id": "d",
+          "text": "The response time stays short and predictable"
+        },
+        {
+          "id": "e",
+          "text": "The plant no longer needs backups"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "Local processing keeps the decision inside the plant when the wide area network (WAN) link is down, and it avoids the variable delay of a distant region. Edge devices still need patches, and neither choice makes storage free or backups unnecessary.",
+    "acronyms": [
+      "WAN"
+    ],
+    "searchTerm": "edge versus cloud latency availability",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO checks belong before a plant trusts an artificial intelligence (AI) model that flags process anomalies?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The model runs on the newest graphics processing unit (GPU)"
+        },
+        {
+          "id": "b",
+          "text": "The model was tested against known normal and known fault cases"
+        },
+        {
+          "id": "c",
+          "text": "The model was trained only on public data"
+        },
+        {
+          "id": "d",
+          "text": "Someone watches for drift when the process or its sensors change"
+        },
+        {
+          "id": "e",
+          "text": "The model replaces the plant's safety system for trips"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "A model earns trust when it separates known good from known bad cases, and when its accuracy is watched as the process and sensors change. New hardware, public training data and replacing a safety system say nothing about accuracy, and a model must never take over a safety function.",
+    "acronyms": [
+      "AI",
+      "GPU"
+    ],
+    "searchTerm": "AI model validation drift OT",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each property into the kind of infrastructure it describes.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "legacy",
+          "text": "Legacy or unsupported"
+        },
+        {
+          "id": "modern",
+          "text": "Modern"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "The controller has had no firmware fixes from its vendor since 2019"
+        },
+        {
+          "id": "i2",
+          "text": "A virtual programmable logic controller (PLC) runs on a hypervisor cluster"
+        },
+        {
+          "id": "i3",
+          "text": "A serial port is the only way to load a program"
+        },
+        {
+          "id": "i4",
+          "text": "Flow rules arrive from a software-defined network (SDN) controller"
+        },
+        {
+          "id": "i5",
+          "text": "An edge gateway analyzes historian data on site"
+        },
+        {
+          "id": "i6",
+          "text": "The protocol has no public specification and one vendor owns it"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "legacy",
+        "i2": "modern",
+        "i3": "legacy",
+        "i4": "modern",
+        "i5": "modern",
+        "i6": "legacy"
+      }
+    },
+    "explanation": "A platform with no vendor fixes, a serial-only programming path and a private protocol are the marks of legacy or unsupported equipment. A virtual programmable logic controller (PLC), centrally pushed flow rules from a software-defined network (SDN) controller and on-site edge analytics are modern designs.",
+    "partExplanations": {
+      "i1": "No firmware fixes since 2019 means the vendor no longer supports the device.",
+      "i2": "A virtual programmable logic controller (PLC) on a hypervisor is a modern design.",
+      "i3": "A serial-only programming path is a legacy hardware limit.",
+      "i4": "Rules pushed from a software-defined network (SDN) controller are a modern network design.",
+      "i5": "On-site edge analytics is a modern architecture choice.",
+      "i6": "A private protocol with one owner is a legacy integration."
+    },
+    "acronyms": [
+      "PLC",
+      "SDN"
+    ],
+    "searchTerm": "legacy versus modern OT infrastructure sort",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each virtualization term to the job it does.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Hypervisor"
+        },
+        {
+          "id": "p2",
+          "text": "Virtual machine (VM)"
+        },
+        {
+          "id": "p3",
+          "text": "Virtual programmable logic controller (PLC)"
+        },
+        {
+          "id": "p4",
+          "text": "Container"
+        },
+        {
+          "id": "p5",
+          "text": "Software-defined network (SDN) controller"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Shares the host kernel and packages one application"
+        },
+        {
+          "id": "c2",
+          "text": "Assigns processor time and memory to guests on one server"
+        },
+        {
+          "id": "c3",
+          "text": "Runs a control program as software on a server"
+        },
+        {
+          "id": "c4",
+          "text": "Holds an isolated operating system (OS) image with virtual hardware"
+        },
+        {
+          "id": "c5",
+          "text": "Sends flow rules to switches from a central point"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c4",
+        "p3": "c3",
+        "p4": "c1",
+        "p5": "c5"
+      }
+    },
+    "explanation": "The hypervisor allocates host resources, the virtual machine (VM) carries its own operating system (OS) image, and a virtual programmable logic controller (PLC) is control software on a server. A container shares the host kernel, and a software-defined network (SDN) controller pushes flow rules.",
+    "partExplanations": {
+      "p1": "The hypervisor divides one host between its guests.",
+      "p2": "A virtual machine (VM) has its own operating system (OS) and virtual hardware.",
+      "p3": "A virtual programmable logic controller (PLC) runs the control program in software.",
+      "p4": "A container shares the host kernel and holds one application.",
+      "p5": "A software-defined network (SDN) controller sends flow rules to switches."
+    },
+    "acronyms": [
+      "VM",
+      "OS",
+      "PLC",
+      "SDN"
+    ],
+    "searchTerm": "virtualization terms match hypervisor container",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-hotspot-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Select every element in this plant design that is modern infrastructure.",
+    "payload": {
+      "width": 480,
+      "height": 300,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 50,
+          "text": "Serial remote terminal unit (RTU)"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 50,
+          "text": "Hypervisor host"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 80,
+          "w": 220,
+          "h": 50,
+          "text": "Direct-wired relay panel"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 80,
+          "w": 220,
+          "h": 50,
+          "text": "Edge gateway with analytics"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 150,
+          "w": 220,
+          "h": 50,
+          "text": "Stand-alone engineer laptop"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 150,
+          "w": 220,
+          "h": 50,
+          "text": "Software-defined network controller"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 220,
+          "w": 220,
+          "h": 50,
+          "text": "Paper logbook at the panel"
+        },
+        {
+          "id": "n8",
+          "x": 250,
+          "y": 220,
+          "w": 220,
+          "h": 50,
+          "text": "Cloud historian replica"
+        }
+      ],
+      "spots": [
+        {
+          "id": "s1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 50,
+          "name": "Serial remote terminal unit (RTU)"
+        },
+        {
+          "id": "s2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 50,
+          "name": "Hypervisor host"
+        },
+        {
+          "id": "s3",
+          "x": 10,
+          "y": 80,
+          "w": 220,
+          "h": 50,
+          "name": "Direct-wired relay panel"
+        },
+        {
+          "id": "s4",
+          "x": 250,
+          "y": 80,
+          "w": 220,
+          "h": 50,
+          "name": "Edge gateway with analytics"
+        },
+        {
+          "id": "s5",
+          "x": 10,
+          "y": 150,
+          "w": 220,
+          "h": 50,
+          "name": "Stand-alone engineer laptop"
+        },
+        {
+          "id": "s6",
+          "x": 250,
+          "y": 150,
+          "w": 220,
+          "h": 50,
+          "name": "Software-defined network controller"
+        },
+        {
+          "id": "s7",
+          "x": 10,
+          "y": 220,
+          "w": 220,
+          "h": 50,
+          "name": "Paper logbook at the panel"
+        },
+        {
+          "id": "s8",
+          "x": 250,
+          "y": 220,
+          "w": 220,
+          "h": 50,
+          "name": "Cloud historian replica"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "s2",
+        "s4",
+        "s6",
+        "s8"
+      ]
+    },
+    "explanation": "The hypervisor host, the edge gateway, the software-defined network controller and the cloud historian replica are modern designs. A serial-only remote terminal unit, a direct-wired relay panel, a stand-alone laptop and a paper logbook belong to older, unsupported practice.",
+    "partExplanations": {
+      "s2": "A hypervisor host runs virtual control services, which is modern infrastructure.",
+      "s4": "An edge gateway that analyzes data on site is a modern element.",
+      "s6": "A software-defined network controller is a modern network design.",
+      "s8": "A cloud historian replica is a modern data service."
+    },
+    "acronyms": [
+      "RTU",
+      "SDN"
+    ],
+    "searchTerm": "modern infrastructure hotspot plant design",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-5-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the infrastructure option that meets each plant requirement.",
+    "payload": {
+      "fields": [
+        {
+          "id": "outage",
+          "label": "Analytics must keep running through an internet outage",
+          "options": [
+            {
+              "id": "edge",
+              "text": "Edge processing"
+            },
+            {
+              "id": "public",
+              "text": "Public cloud"
+            },
+            {
+              "id": "private",
+              "text": "Private cloud"
+            },
+            {
+              "id": "sdn",
+              "text": "Software-defined network"
+            }
+          ]
+        },
+        {
+          "id": "control",
+          "label": "Plant data must stay under company control while cloud automation is used",
+          "options": [
+            {
+              "id": "edge",
+              "text": "Edge processing"
+            },
+            {
+              "id": "public",
+              "text": "Public cloud"
+            },
+            {
+              "id": "private",
+              "text": "Private cloud"
+            },
+            {
+              "id": "sdn",
+              "text": "Software-defined network"
+            }
+          ]
+        },
+        {
+          "id": "host",
+          "label": "Several isolated controllers must run on one server",
+          "options": [
+            {
+              "id": "public",
+              "text": "Public cloud"
+            },
+            {
+              "id": "edge",
+              "text": "Edge processing"
+            },
+            {
+              "id": "sdn",
+              "text": "Software-defined network"
+            },
+            {
+              "id": "virtual",
+              "text": "Virtualization"
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "label": "Segmentation rules must reach forty switches from one place",
+          "options": [
+            {
+              "id": "sdn",
+              "text": "Software-defined network"
+            },
+            {
+              "id": "private",
+              "text": "Private cloud"
+            },
+            {
+              "id": "virtual",
+              "text": "Virtualization"
+            },
+            {
+              "id": "public",
+              "text": "Public cloud"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "outage": "edge",
+        "control": "private",
+        "host": "virtual",
+        "rules": "sdn"
+      }
+    },
+    "explanation": "Local processing survives an internet outage, and a private cloud keeps data in company hands while giving cloud automation. Virtualization puts several isolated controllers on one server, and a software-defined network pushes segmentation rules to many switches from one point.",
+    "partExplanations": {
+      "outage": "Edge processing keeps the analytics local when the internet link is down.",
+      "control": "A private cloud stays inside the company's own environment.",
+      "host": "Virtualization runs several isolated controllers on one server.",
+      "rules": "A software-defined network sends rules to many switches from one controller."
+    },
+    "acronyms": [
+      "SDN"
+    ],
+    "searchTerm": "infrastructure choice requirement config",
+    "status": "approved"
+  }
+]

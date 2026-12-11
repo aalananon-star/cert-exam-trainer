@@ -1,1 +1,1285 @@
-[]
+[
+  {
+    "id": "so1-1-4-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "A plant must connect twelve serial devices along one two-wire bus. Which serial standard supports several devices on one pair of wires?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`RS-485`"
+        },
+        {
+          "id": "b",
+          "text": "`RS-232`"
+        },
+        {
+          "id": "c",
+          "text": "Universal Serial Bus"
+        },
+        {
+          "id": "d",
+          "text": "802.11"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`RS-485` is a multidrop serial bus, so several devices share one pair of wires. `RS-232` links only two devices over a short cable, the Universal Serial Bus is a host-to-peripheral bus rather than a field bus, and 802.11 is a wireless network standard.",
+    "acronyms": [],
+    "searchTerm": "RS-485 multidrop serial bus",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "A legacy programmable logic controller (PLC) speaks Modbus RTU. Which medium does this protocol use?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A plant Ethernet switch"
+        },
+        {
+          "id": "b",
+          "text": "A serial cable"
+        },
+        {
+          "id": "c",
+          "text": "A satellite link"
+        },
+        {
+          "id": "d",
+          "text": "A low-power wireless mesh"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Modbus RTU is the serial form of Modbus, carried over `RS-232` or `RS-485` wiring. Modbus over Ethernet is Modbus TCP, which is a different form; a satellite link and a wireless mesh are other media that this serial protocol does not use.",
+    "acronyms": [
+      "PLC",
+      "RTU",
+      "TCP"
+    ],
+    "searchTerm": "Modbus RTU serial medium",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "An engineer moves a Modbus link from a serial cable to the plant Ethernet. Which protocol name now fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Modbus RTU"
+        },
+        {
+          "id": "b",
+          "text": "Profibus"
+        },
+        {
+          "id": "c",
+          "text": "Modbus TCP"
+        },
+        {
+          "id": "d",
+          "text": "Data Highway Plus"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Modbus TCP carries the same Modbus requests inside Transmission Control Protocol (TCP) segments over Ethernet. Modbus RTU runs on serial wiring, Profibus is a separate serial field bus, and Data Highway Plus is a legacy serial network, so none of them describes a Modbus link on Ethernet.",
+    "acronyms": [
+      "RTU",
+      "TCP"
+    ],
+    "searchTerm": "Modbus TCP over Ethernet",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A Modbus segment has no built-in authentication. What does that allow on the same network segment?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the master can send a request"
+        },
+        {
+          "id": "b",
+          "text": "Every message is encrypted by default"
+        },
+        {
+          "id": "c",
+          "text": "The protocol rejects unknown function codes"
+        },
+        {
+          "id": "d",
+          "text": "Any host can send commands that look valid"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Modbus has no identity check, so a host that can reach the segment can send a well-formed request and the device will act on it. Nothing in the protocol limits sending to one master, encryption is not part of it, and a device does not reject a function code because the sender is unknown.",
+    "acronyms": [],
+    "searchTerm": "Modbus no authentication risk",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "An electric utility uses Distributed Network Protocol 3 (DNP3) between its control center and substations. What is this protocol designed for?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Telemetry between a utility master and remote outstations"
+        },
+        {
+          "id": "b",
+          "text": "Building lighting and blind control"
+        },
+        {
+          "id": "c",
+          "text": "Very short motion control cycles between drives"
+        },
+        {
+          "id": "d",
+          "text": "File transfer from an engineering workstation"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "DNP3 carries status and control data between a utility master station and remote terminal units at substations, with time-stamped events. Building controls belong to BACnet or `KNX`, drive motion cycles belong to EtherCAT, and bulk file movement is not what DNP3 is built for.",
+    "acronyms": [
+      "DNP3",
+      "RTU"
+    ],
+    "searchTerm": "DNP3 utility telemetry",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A utility wants message authentication on its serial and Internet Protocol (IP) telemetry links without replacing the protocol. Which protocol offers this as an optional add-on?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Modbus RTU"
+        },
+        {
+          "id": "b",
+          "text": "DNP3"
+        },
+        {
+          "id": "c",
+          "text": "Profibus"
+        },
+        {
+          "id": "d",
+          "text": "EtherCAT"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "DNP3 includes secure authentication as an optional feature, so a utility can add message authentication without changing the protocol. Modbus, Profibus and EtherCAT have no such option; each needs a compensating control such as a virtual private network or a gateway.",
+    "acronyms": [
+      "DNP3",
+      "IP",
+      "RTU"
+    ],
+    "searchTerm": "DNP3 secure authentication",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "A vendor offers a Profinet device for a new production cell. Which medium does Profinet require?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A two-wire `RS-485` bus"
+        },
+        {
+          "id": "b",
+          "text": "A satellite terminal"
+        },
+        {
+          "id": "c",
+          "text": "Industrial Ethernet"
+        },
+        {
+          "id": "d",
+          "text": "A very high frequency radio link"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Profinet is an industrial Ethernet standard and runs on Ethernet cabling and switches. Profibus is the older serial bus that uses `RS-485` wiring, and satellite and radio links are long-range media that Profinet does not use.",
+    "acronyms": [],
+    "searchTerm": "Profinet industrial Ethernet",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A controls engineer needs to carry Common Industrial Protocol (CIP) messages over standard plant Ethernet. Which protocol does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Modbus RTU"
+        },
+        {
+          "id": "b",
+          "text": "BACnet"
+        },
+        {
+          "id": "c",
+          "text": "`RS-232`"
+        },
+        {
+          "id": "d",
+          "text": "EtherNet/IP"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "EtherNet/IP carries CIP objects over Ethernet, which is how many drives and controllers exchange control data. Modbus RTU and `RS-232` are serial, and BACnet is a building automation protocol, so none of them carries CIP on Ethernet.",
+    "acronyms": [
+      "CIP",
+      "IP",
+      "RTU"
+    ],
+    "searchTerm": "EtherNet IP CIP over Ethernet",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 3,
+    "stem": "A machine builder needs a repeatable cycle of under one millisecond between a controller and its servo drives. Which Ethernet-based protocol fits this need?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "EtherCAT"
+        },
+        {
+          "id": "b",
+          "text": "Modbus TCP"
+        },
+        {
+          "id": "c",
+          "text": "BACnet"
+        },
+        {
+          "id": "d",
+          "text": "OPC DA"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "EtherCAT is built for very short, deterministic motion cycles, because each frame is processed by every node as it passes. Modbus TCP and OPC DA carry process data but are not deterministic at that speed, and BACnet serves building systems rather than servo motion.",
+    "acronyms": [
+      "OPC DA",
+      "TCP"
+    ],
+    "searchTerm": "EtherCAT deterministic motion cycle",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A team replaces a Windows-only OPC Data Access (DA) server with one that runs on Linux and Windows and encrypts its sessions. Which protocol does it move to?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "OPC DA"
+        },
+        {
+          "id": "b",
+          "text": "OPC Unified Architecture (UA)"
+        },
+        {
+          "id": "c",
+          "text": "Modbus RTU"
+        },
+        {
+          "id": "d",
+          "text": "Profibus"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "OPC UA is platform independent and secures sessions with certificates and encryption, which OPC DA lacks because it depends on a Windows-only component model. Modbus RTU and Profibus are field buses, not data-exchange platforms for this job.",
+    "acronyms": [
+      "OPC DA",
+      "OPC UA",
+      "RTU"
+    ],
+    "searchTerm": "OPC UA replaces OPC DA",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A plant must prove that a data request came from an approved client and keep the reply private on a shared network. Which protocol feature provides both?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A Modbus function code check"
+        },
+        {
+          "id": "b",
+          "text": "A BACnet device instance number"
+        },
+        {
+          "id": "c",
+          "text": "An OPC UA secure channel with certificates"
+        },
+        {
+          "id": "d",
+          "text": "An `RS-485` bias resistor"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An OPC UA secure channel authenticates both ends with certificates and encrypts the traffic, which gives identity and privacy together. A Modbus function code names the action but carries no identity, a BACnet device number is only an address, and a bias resistor keeps an idle serial bus stable.",
+    "acronyms": [
+      "OPC UA"
+    ],
+    "searchTerm": "OPC UA secure channel certificates",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "A facilities team must link chillers, air handlers and a building management console from several vendors. Which protocol is made for this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "EtherCAT"
+        },
+        {
+          "id": "b",
+          "text": "DNP3"
+        },
+        {
+          "id": "c",
+          "text": "Data Highway Plus"
+        },
+        {
+          "id": "d",
+          "text": "BACnet"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "BACnet is the building automation protocol for heating, cooling and other plant equipment, and vendors build it into their controllers. EtherCAT is for fast machine motion, DNP3 is for utility telemetry, and Data Highway Plus is a legacy industrial serial network.",
+    "acronyms": [
+      "DNP3"
+    ],
+    "searchTerm": "BACnet building automation",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "A hotel wants one bus for room lighting, blinds and heating controls from many suppliers. Which building protocol fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`KNX`"
+        },
+        {
+          "id": "b",
+          "text": "Profinet"
+        },
+        {
+          "id": "c",
+          "text": "Modbus TCP"
+        },
+        {
+          "id": "d",
+          "text": "OPC UA"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`KNX` is a building automation standard for lighting, blinds and room control, and products from different makers interoperate on it. Profinet and Modbus TCP serve machines and processes, and OPC UA is a data-exchange platform rather than a room control bus.",
+    "acronyms": [
+      "OPC UA",
+      "TCP"
+    ],
+    "searchTerm": "KNX building control bus",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "An old controller uses Data Highway Plus. What kind of network is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A wireless sensor mesh"
+        },
+        {
+          "id": "b",
+          "text": "A legacy serial industrial network"
+        },
+        {
+          "id": "c",
+          "text": "An encrypted Ethernet standard"
+        },
+        {
+          "id": "d",
+          "text": "A satellite telemetry service"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Data Highway Plus is a legacy serial network for industrial controllers, so it needs a serial path and a gateway to reach Ethernet. It is not wireless, it does not encrypt traffic, and it has nothing to do with satellite links.",
+    "acronyms": [],
+    "searchTerm": "Data Highway Plus legacy serial",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "Battery-powered sensors must report every minute and relay for each other across a plant floor. Which wireless standard fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "802.11"
+        },
+        {
+          "id": "b",
+          "text": "Very small aperture terminal (VSAT)"
+        },
+        {
+          "id": "c",
+          "text": "802.15.4"
+        },
+        {
+          "id": "d",
+          "text": "Very high frequency (VHF) radio"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "802.15.4 is the low-power, low-rate standard behind sensor meshes, so small batteries last and nodes can relay for each other. 802.11 uses more power, VSAT is a satellite link, and VHF radio is a long-range voice and telemetry band, not a mesh for battery sensors.",
+    "acronyms": [
+      "VHF",
+      "VSAT"
+    ],
+    "searchTerm": "802.15.4 low power sensor mesh",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A remote pipeline valve station has no cable and no cellular coverage, and it must reach the control center. Which link fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A plant Ethernet switch"
+        },
+        {
+          "id": "b",
+          "text": "A Modbus RTU cable"
+        },
+        {
+          "id": "c",
+          "text": "A short-range 802.15.4 mesh"
+        },
+        {
+          "id": "d",
+          "text": "A VSAT terminal"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A very small aperture terminal is a satellite earth station, so it reaches a control center from a site with no other infrastructure. Ethernet and Modbus cable need a physical path, and a short-range mesh cannot span the distance to the control center.",
+    "acronyms": [
+      "RTU",
+      "VSAT"
+    ],
+    "searchTerm": "VSAT remote site link",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 3,
+    "stem": "A utility needs low-bandwidth telemetry from a mountain repeater site 40 kilometers away. Which medium is the usual fit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "VHF radio"
+        },
+        {
+          "id": "b",
+          "text": "`RS-232` cable"
+        },
+        {
+          "id": "c",
+          "text": "802.11 in ad hoc mode"
+        },
+        {
+          "id": "d",
+          "text": "A two-wire M-Bus"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Very high frequency radio carries low-rate telemetry over tens of kilometers and suits a repeater on high ground. `RS-232` and M-Bus are short cable buses, and 802.11 needs a much closer line of sight for a reliable link.",
+    "acronyms": [
+      "VHF"
+    ],
+    "searchTerm": "VHF long range telemetry",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "A building collects water and heat meter readings over a two-wire bus that also powers the meters. Which protocol is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "EtherNet/IP"
+        },
+        {
+          "id": "b",
+          "text": "M-Bus"
+        },
+        {
+          "id": "c",
+          "text": "Profinet"
+        },
+        {
+          "id": "d",
+          "text": "DNP3"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "M-Bus is a two-wire meter bus that carries readings and can power the meters on the same pair. EtherNet/IP and Profinet need Ethernet, and DNP3 is a utility telemetry protocol for substations rather than a meter bus.",
+    "acronyms": [
+      "DNP3",
+      "IP"
+    ],
+    "searchTerm": "M-Bus meter readings",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about Modbus are correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It has no built-in authentication of the sender"
+        },
+        {
+          "id": "b",
+          "text": "It exists in a serial form and a form that runs over Ethernet"
+        },
+        {
+          "id": "c",
+          "text": "It encrypts every request with a shared key"
+        },
+        {
+          "id": "d",
+          "text": "It works only over wireless links"
+        },
+        {
+          "id": "e",
+          "text": "It requires a certificate on every controller"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Modbus has a serial form, Modbus RTU, and an Ethernet form, Modbus TCP, and neither checks who sent a request. It has no encryption, it does not need certificates, and it is not limited to wireless links.",
+    "acronyms": [
+      "RTU",
+      "TCP"
+    ],
+    "searchTerm": "Modbus facts serial Ethernet no auth",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO protocols carry control traffic over industrial Ethernet?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Modbus RTU"
+        },
+        {
+          "id": "b",
+          "text": "EtherNet/IP"
+        },
+        {
+          "id": "c",
+          "text": "Profinet"
+        },
+        {
+          "id": "d",
+          "text": "`RS-485`"
+        },
+        {
+          "id": "e",
+          "text": "VHF radio"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "c"
+      ]
+    },
+    "explanation": "EtherNet/IP and Profinet are both industrial Ethernet protocols used for control traffic. Modbus RTU and `RS-485` are serial, and VHF radio is a wireless medium.",
+    "acronyms": [
+      "IP",
+      "RTU",
+      "VHF"
+    ],
+    "searchTerm": "industrial Ethernet protocols",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 1,
+    "stem": "Which TWO are wireless links used in OT environments?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Profibus"
+        },
+        {
+          "id": "b",
+          "text": "802.15.4"
+        },
+        {
+          "id": "c",
+          "text": "EtherCAT"
+        },
+        {
+          "id": "d",
+          "text": "VSAT"
+        },
+        {
+          "id": "e",
+          "text": "`RS-232`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "802.15.4 is a short-range wireless standard and VSAT is a satellite link, so both are wireless. Profibus, EtherCAT and `RS-232` all need a cable.",
+    "acronyms": [
+      "OT",
+      "VSAT"
+    ],
+    "searchTerm": "wireless OT links",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 3,
+    "stem": "A team replaces an OPC DA server with OPC UA. Which TWO gains does this give the plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Sessions can be encrypted and authenticated with certificates"
+        },
+        {
+          "id": "b",
+          "text": "The server runs on Linux as well as Windows"
+        },
+        {
+          "id": "c",
+          "text": "The plant no longer needs any network segmentation"
+        },
+        {
+          "id": "d",
+          "text": "Every controller can drop its own access control"
+        },
+        {
+          "id": "e",
+          "text": "The protocol no longer needs an address"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "OPC UA secures sessions with certificates and encryption, and it is platform independent, so a Linux server is supported. It does not remove the need for segmentation, controller access control or addressing; those remain part of the design.",
+    "acronyms": [
+      "OPC DA",
+      "OPC UA"
+    ],
+    "searchTerm": "OPC UA gains security portability",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each protocol to the job it is built for.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Modbus RTU"
+        },
+        {
+          "id": "p2",
+          "text": "Profinet"
+        },
+        {
+          "id": "p3",
+          "text": "BACnet"
+        },
+        {
+          "id": "p4",
+          "text": "OPC UA"
+        },
+        {
+          "id": "p5",
+          "text": "VSAT"
+        },
+        {
+          "id": "p6",
+          "text": "802.15.4"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Serial field bus between controllers"
+        },
+        {
+          "id": "c2",
+          "text": "Industrial Ethernet for machine control"
+        },
+        {
+          "id": "c3",
+          "text": "Building systems such as chillers and air handlers"
+        },
+        {
+          "id": "c4",
+          "text": "Secure, platform-independent data exchange"
+        },
+        {
+          "id": "c5",
+          "text": "Satellite link to a remote site"
+        },
+        {
+          "id": "c6",
+          "text": "Low-power wireless sensor mesh"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5",
+        "p6": "c6"
+      }
+    },
+    "explanation": "Modbus RTU is the serial form of Modbus, Profinet is an industrial Ethernet, BACnet serves building equipment, OPC UA is the secure data-exchange platform, VSAT is a satellite earth station, and 802.15.4 is a low-power mesh standard for sensors.",
+    "partExplanations": {
+      "p1": "Modbus RTU runs over serial wiring.",
+      "p2": "Profinet is industrial Ethernet for control.",
+      "p3": "BACnet is the building automation protocol.",
+      "p4": "OPC UA exchanges data securely across platforms.",
+      "p5": "VSAT reaches a site by satellite.",
+      "p6": "802.15.4 is the low-power sensor mesh standard."
+    },
+    "acronyms": [
+      "OPC UA",
+      "RTU",
+      "VSAT"
+    ],
+    "searchTerm": "match OT protocols to jobs",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each protocol into the medium it uses.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "serial",
+          "text": "Serial cable"
+        },
+        {
+          "id": "eth",
+          "text": "Industrial Ethernet"
+        },
+        {
+          "id": "wireless",
+          "text": "Wireless"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Profibus"
+        },
+        {
+          "id": "i2",
+          "text": "Modbus RTU"
+        },
+        {
+          "id": "i3",
+          "text": "Data Highway Plus"
+        },
+        {
+          "id": "i4",
+          "text": "EtherCAT"
+        },
+        {
+          "id": "i5",
+          "text": "EtherNet/IP"
+        },
+        {
+          "id": "i6",
+          "text": "802.11"
+        },
+        {
+          "id": "i7",
+          "text": "M-Bus"
+        },
+        {
+          "id": "i8",
+          "text": "802.15.4"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "serial",
+        "i2": "serial",
+        "i3": "serial",
+        "i4": "eth",
+        "i5": "eth",
+        "i6": "wireless",
+        "i7": "serial",
+        "i8": "wireless"
+      }
+    },
+    "explanation": "Profibus, Modbus RTU, Data Highway Plus and M-Bus all run on serial wiring. EtherCAT and EtherNet/IP are industrial Ethernet protocols, and 802.11 and 802.15.4 are wireless standards.",
+    "partExplanations": {
+      "i1": "Profibus is a serial field bus.",
+      "i2": "Modbus RTU is the serial form of Modbus.",
+      "i3": "Data Highway Plus is a legacy serial network.",
+      "i4": "EtherCAT runs on Ethernet cabling.",
+      "i5": "EtherNet/IP carries CIP over Ethernet.",
+      "i6": "802.11 is the Wi-Fi standard.",
+      "i7": "M-Bus is a two-wire meter bus.",
+      "i8": "802.15.4 is a wireless sensor standard."
+    },
+    "acronyms": [
+      "CIP",
+      "IP",
+      "RTU"
+    ],
+    "searchTerm": "sort protocols by medium",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Put the steps of a Modbus TCP read in the order they run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "The server reads the requested registers and returns a response"
+        },
+        {
+          "id": "s1",
+          "text": "The client opens a Transmission Control Protocol connection to the server port"
+        },
+        {
+          "id": "s4",
+          "text": "The client checks the response, then closes or reuses the connection"
+        },
+        {
+          "id": "s2",
+          "text": "The client sends a request with the unit identifier, function code, start address and count"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "explanation": "The client connects first, then sends the request that names the registers it wants. The server answers with the values, and the client checks the answer before it closes or reuses the connection.",
+    "partExplanations": {
+      "0": "A Modbus TCP exchange needs a connection before any request.",
+      "1": "The request names the unit, function, start address and count.",
+      "2": "The server returns the requested register values.",
+      "3": "The client checks the response before it ends or reuses the session."
+    },
+    "acronyms": [
+      "TCP"
+    ],
+    "searchTerm": "Modbus TCP read order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-1-4-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "An engineer specifies a new link between a plant and a vendor. Choose the right answer for each item.",
+    "payload": {
+      "fields": [
+        {
+          "id": "port",
+          "label": "Port a Modbus TCP server listens on by default",
+          "options": [
+            {
+              "id": "p502",
+              "text": "502"
+            },
+            {
+              "id": "p22",
+              "text": "22"
+            },
+            {
+              "id": "p443",
+              "text": "443"
+            }
+          ]
+        },
+        {
+          "id": "cross",
+          "label": "Way to carry the link between two sites over the internet",
+          "options": [
+            {
+              "id": "raw",
+              "text": "Expose the controller port directly"
+            },
+            {
+              "id": "vpn",
+              "text": "A virtual private network tunnel"
+            },
+            {
+              "id": "telnet",
+              "text": "A Telnet session"
+            }
+          ]
+        },
+        {
+          "id": "vendor",
+          "label": "Protocol for secure data exchange with the vendor's software on Linux",
+          "options": [
+            {
+              "id": "da",
+              "text": "OPC DA"
+            },
+            {
+              "id": "ua",
+              "text": "OPC UA"
+            },
+            {
+              "id": "rtu",
+              "text": "Modbus RTU"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "port": "p502",
+        "cross": "vpn",
+        "vendor": "ua"
+      }
+    },
+    "explanation": "Modbus TCP uses port 502, a virtual private network tunnel protects traffic between sites, and OPC UA gives encrypted, platform-independent exchange with the vendor. Port 22 is Secure Shell, port 443 is Hypertext Transfer Protocol Secure, an exposed controller port has no protection, Telnet is cleartext, OPC DA needs Windows, and Modbus RTU is serial.",
+    "partExplanations": {
+      "port": "The registered Modbus TCP port is 502.",
+      "cross": "A virtual private network tunnel encrypts and authenticates the link between sites.",
+      "vendor": "OPC UA runs on Linux and secures the session with certificates."
+    },
+    "acronyms": [
+      "OPC DA",
+      "OPC UA",
+      "RTU",
+      "TCP"
+    ],
+    "searchTerm": "Modbus TCP port OPC UA link",
+    "status": "approved"
+  }
+]
