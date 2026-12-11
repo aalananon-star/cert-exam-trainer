@@ -73,7 +73,23 @@ processing stage. Bank tests 29/29, bounds 8 passed.
 fetched the served bundle: all five new stems are present and the five old ones are gone; the card still says 816
 and the Learn screen still lists 81 lessons.
 
-**Left to do:** nothing on this plan. The card says 816, because the quota section raised the total from 810.
+**Check-fit audit (2026-12-11).** All 386 checked questions across the 81 lessons were read against the lesson that
+lists them. 12 did not fit and were replaced with approved MCQs from the same objective; one was removed, so
+`sy8-5-1-data-roles-references` now has 4 checks:
+- 1.3 symmetric/asymmetric: `sy8-1-3-mcq-011` -> `-004` (salt).
+- 2.2 motivations: `-006` -> `-024` (hacktivist aims), `-009` -> `-008` (revenge).
+- 2.4 unknown devices: `-026` -> `-023` (NAC plus enrolment).
+- 3.1 design trade-offs: `-019` -> `-013` (second site). 3.2 remote access: `-007` -> `-005` (verify every request).
+  3.3 classify/label: `-006` -> `-015` (custodian). 3.3 mask/tokenize: `-011` -> `-009` (hash integrity), `-024` -> `-013`
+  (obfuscation).
+- 4.4 logs/flows/packets: `-005` (NetFlow, not named in the lesson) -> `-010` (packet contents). 4.7 containment:
+  `-016` (incident commander, taught in the preparation lesson) -> `-020` (smallest containment).
+- 5.1 data roles: `-001` -> `-005` (advisory); `-002` removed.
+Tooling: `content-drafts/lessons/sy801/{AUDIT.md,verify.cjs}` (git-ignored). Checks: lesson checker `81 lessons, no
+problems`; `verify.cjs` `386 checked questions, no problems` (3 to 5 per lesson, no repeat in an objective, all
+approved MCQs of that objective); bank tests 29/29; tsc and lint clean. **Not deployed yet.**
+
+**Left to do:** deploy this lesson change when the next release goes out. The card says 816, because the quota section raised the total from 810.
 
 # (history) DS0-002 bank in the repo, not yet reviewed or deployed
 

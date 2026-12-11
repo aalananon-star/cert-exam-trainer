@@ -4,7 +4,9 @@
     "exam": "SY0-801",
     "area": "3",
     "title": "Cloud models and shared duties",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "meaning": [
       "A cloud service runs on hardware that another organization owns and operates. The customer still owns the accounts, the data and the configuration, so the security duties are split between the two.",
       "The split depends on the service model and on who else shares the platform. A gap in that split is a gap that neither side watches."
@@ -19,11 +21,27 @@
       "intro": "A retailer moves three workloads to a provider and lists who does what.",
       "table": {
         "caption": "Duties for three cloud workloads",
-        "head": ["Workload", "Who patches the OS", "Who manages accounts and data"],
+        "head": [
+          "Workload",
+          "Who patches the OS",
+          "Who manages accounts and data"
+        ],
         "rows": [
-          ["Rented virtual servers", "The retailer", "The retailer"],
-          ["Managed application platform", "The provider", "The retailer"],
-          ["Email service", "The provider", "The retailer, for its own users"]
+          [
+            "Rented virtual servers",
+            "The retailer",
+            "The retailer"
+          ],
+          [
+            "Managed application platform",
+            "The provider",
+            "The retailer"
+          ],
+          [
+            "Email service",
+            "The provider",
+            "The retailer, for its own users"
+          ]
         ]
       },
       "steps": [
@@ -37,14 +55,21 @@
       "wrong": "The provider secures the cloud, so our data is secure once we move it.",
       "why": "The provider secures the facility, the hardware and, in higher service models, the platform. The customer keeps the accounts, the keys, the data and the settings. Most cloud breaches come from a customer setting such as a public bucket or a key in a public repository, not from a broken provider."
     },
-    "checkIds": ["sy8-3-1-mcq-001", "sy8-3-1-mcq-005", "sy8-3-1-mcq-006", "sy8-3-1-mcq-017"]
+    "checkIds": [
+      "sy8-3-1-mcq-001",
+      "sy8-3-1-mcq-005",
+      "sy8-3-1-mcq-006",
+      "sy8-3-1-mcq-017"
+    ]
   },
   {
     "id": "sy8-3-segmentation",
     "exam": "SY0-801",
     "area": "3",
     "title": "Segmentation and separate networks",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "meaning": [
       "Segmentation puts systems into groups and limits which groups may talk to each other. It turns one large network into several smaller ones, so a single lost host cannot reach everything.",
       "The choice between physical and logical separation, and the decision to keep a control network apart, changes how far an attacker can move."
@@ -60,11 +85,27 @@
       "intro": "A plant connects its controllers to the office network through one flat switch.",
       "table": {
         "caption": "Flows after the plant is segmented",
-        "head": ["Flow", "Allowed", "Reason"],
+        "head": [
+          "Flow",
+          "Allowed",
+          "Reason"
+        ],
         "rows": [
-          ["Office laptop to a controller console", "No", "No daily task needs it"],
-          ["History server to a controller", "Yes, on one port", "Collects readings"],
-          ["Vendor laptop to a controller", "Only in a set window", "Reached through a jump host"]
+          [
+            "Office laptop to a controller console",
+            "No",
+            "No daily task needs it"
+          ],
+          [
+            "History server to a controller",
+            "Yes, on one port",
+            "Collects readings"
+          ],
+          [
+            "Vendor laptop to a controller",
+            "Only in a set window",
+            "Reached through a jump host"
+          ]
         ]
       },
       "steps": [
@@ -78,14 +119,22 @@
       "wrong": "An air-gapped network cannot be attacked, so its devices need no patching.",
       "why": "The gap removes the network path, not every path. Removable media, a shared laptop and an insider can all carry code across. The devices also keep their old flaws. Control the media, limit who touches the devices, and keep a patch plan for what can be updated."
     },
-    "checkIds": ["sy8-3-1-mcq-008", "sy8-3-1-mcq-009", "sy8-3-1-mcq-011", "sy8-3-1-mcq-012", "sy8-3-1-mcq-026"]
+    "checkIds": [
+      "sy8-3-1-mcq-008",
+      "sy8-3-1-mcq-009",
+      "sy8-3-1-mcq-011",
+      "sy8-3-1-mcq-012",
+      "sy8-3-1-mcq-026"
+    ]
   },
   {
     "id": "sy8-3-design-trade-offs",
     "exam": "SY0-801",
     "area": "3",
     "title": "Design trade-offs",
-    "objectiveIds": ["3.1"],
+    "objectiveIds": [
+      "3.1"
+    ],
     "meaning": [
       "Every architecture choice trades one risk for another. A control that slows work invites people to go around it, and a design that ignores the data it holds will fail an audit or a law.",
       "Good design starts from the data, the threats and the recovery goal, then picks the model that fits."
@@ -101,11 +150,27 @@
       "intro": "A team compares three requirements with the design it chose.",
       "table": {
         "caption": "Requirements and their design costs",
-        "head": ["Requirement", "Design choice", "Trade-off"],
+        "head": [
+          "Requirement",
+          "Design choice",
+          "Trade-off"
+        ],
         "rows": [
-          ["Records must stay in one country", "Single region", "Higher cost, one region to protect"],
-          ["The line must run during an update", "Two controllers, one at a time", "Double hardware, more patching"],
-          ["Recovery within one hour", "Warm standby site", "Cost of idle equipment"]
+          [
+            "Records must stay in one country",
+            "Single region",
+            "Higher cost, one region to protect"
+          ],
+          [
+            "The line must run during an update",
+            "Two controllers, one at a time",
+            "Double hardware, more patching"
+          ],
+          [
+            "Recovery within one hour",
+            "Warm standby site",
+            "Cost of idle equipment"
+          ]
         ]
       },
       "steps": [
@@ -119,6 +184,12 @@
       "wrong": "More redundancy always gives more resilience.",
       "why": "Resilience needs detection, failover and a tested recovery path. Two copies of the same flawed build, in the same room, fail together. A standby that has never been started may not start at all."
     },
-    "checkIds": ["sy8-3-1-mcq-010", "sy8-3-1-mcq-015", "sy8-3-1-mcq-016", "sy8-3-1-mcq-019", "sy8-3-1-mcq-021"]
+    "checkIds": [
+      "sy8-3-1-mcq-010",
+      "sy8-3-1-mcq-015",
+      "sy8-3-1-mcq-016",
+      "sy8-3-1-mcq-013",
+      "sy8-3-1-mcq-021"
+    ]
   }
 ]

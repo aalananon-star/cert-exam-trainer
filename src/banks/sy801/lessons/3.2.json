@@ -4,7 +4,9 @@
     "exam": "SY0-801",
     "area": "3",
     "title": "Zones and screened subnets",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "meaning": [
       "A screened subnet, also called a demilitarized zone (DMZ), holds the servers that the internet must reach. It sits between the internet and the internal network, so a breach there does not open the inside.",
       "Zones turn trust into topology. Each zone holds systems of similar exposure, and the rules between zones say what may cross."
@@ -19,12 +21,37 @@
       "intro": "A review reads four firewall rules for a shop.",
       "table": {
         "caption": "Firewall rules under review",
-        "head": ["Rule", "Source", "Destination", "Verdict"],
+        "head": [
+          "Rule",
+          "Source",
+          "Destination",
+          "Verdict"
+        ],
         "rows": [
-          ["1", "Internet", "Web server, port 443", "Keep"],
-          ["2", "Web server", "Database, port 5432", "Keep, one host only"],
-          ["3", "Internet", "Database, port 5432", "Remove"],
-          ["4", "Any internal host", "Any internal host, any port", "Remove"]
+          [
+            "1",
+            "Internet",
+            "Web server, port 443",
+            "Keep"
+          ],
+          [
+            "2",
+            "Web server",
+            "Database, port 5432",
+            "Keep, one host only"
+          ],
+          [
+            "3",
+            "Internet",
+            "Database, port 5432",
+            "Remove"
+          ],
+          [
+            "4",
+            "Any internal host",
+            "Any internal host, any port",
+            "Remove"
+          ]
         ]
       },
       "steps": [
@@ -38,14 +65,20 @@
       "wrong": "The screened subnet is separate, so its servers need no hardening.",
       "why": "The screened subnet is the part attackers reach first. A server there should hold the least data, run the fewest services and log the most. The separation limits where a breach spreads; it does not stop the breach."
     },
-    "checkIds": ["sy8-3-2-mcq-001", "sy8-3-2-mcq-002", "sy8-3-2-mcq-008"]
+    "checkIds": [
+      "sy8-3-2-mcq-001",
+      "sy8-3-2-mcq-002",
+      "sy8-3-2-mcq-008"
+    ]
   },
   {
     "id": "sy8-3-hardening-surface",
     "exam": "SY0-801",
     "area": "3",
     "title": "Hardening and attack surface",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "meaning": [
       "The attack surface is every service, port, account and feature that an attacker can reach. Hardening removes what is not needed and keeps what remains at a known, patched state.",
       "A smaller surface is easier to watch, patch and explain."
@@ -61,12 +94,32 @@
       "intro": "A new web server is built for a shop and checked before it goes live.",
       "table": {
         "caption": "Checks on the new web server",
-        "head": ["Check", "Result", "Action"],
+        "head": [
+          "Check",
+          "Result",
+          "Action"
+        ],
         "rows": [
-          ["Listening ports", "22, 80, 443, 8080", "Close 8080"],
-          ["Local accounts", "admin, guest, deploy", "Remove admin and guest"],
-          ["Patch level", "Four updates missing", "Patch before go-live"],
-          ["Installed software", "Web server, print tools", "Remove print tools"]
+          [
+            "Listening ports",
+            "22, 80, 443, 8080",
+            "Close 8080"
+          ],
+          [
+            "Local accounts",
+            "admin, guest, deploy",
+            "Remove admin and guest"
+          ],
+          [
+            "Patch level",
+            "Four updates missing",
+            "Patch before go-live"
+          ],
+          [
+            "Installed software",
+            "Web server, print tools",
+            "Remove print tools"
+          ]
         ]
       },
       "steps": [
@@ -80,14 +133,20 @@
       "wrong": "If the server still serves the site, it is hardened enough.",
       "why": "Working and hardened are different tests. An open test port, a default account or a missing patch does not stop the site from loading. Check the host against a baseline, not against whether users notice a problem."
     },
-    "checkIds": ["sy8-3-2-mcq-003", "sy8-3-2-mcq-004", "sy8-3-2-mcq-024"]
+    "checkIds": [
+      "sy8-3-2-mcq-003",
+      "sy8-3-2-mcq-004",
+      "sy8-3-2-mcq-024"
+    ]
   },
   {
     "id": "sy8-3-remote-access",
     "exam": "SY0-801",
     "area": "3",
     "title": "Reach systems without widening access",
-    "objectiveIds": ["3.2"],
+    "objectiveIds": [
+      "3.2"
+    ],
     "meaning": [
       "Staff and vendors need to reach internal systems from outside. Each path that opens for them is also a path an attacker can use, so the design must give the least access that the task needs.",
       "The way in, the check before entry and the way out when a control fails all belong to the same plan."
@@ -104,12 +163,32 @@
       "intro": "A company lists four access needs and the control it chose for each.",
       "table": {
         "caption": "Access needs and controls",
-        "head": ["Need", "Control", "Why"],
+        "head": [
+          "Need",
+          "Control",
+          "Why"
+        ],
         "rows": [
-          ["Office staff use one internal app", "Per-app gateway", "No full network path"],
-          ["Admins patch servers", "Jump host", "Recorded, named sessions"],
-          ["Unknown laptop at a desk", "NAC check", "Limited network until it passes"],
-          ["Vendor supports a controller", "Timed window, jump host", "Narrow and logged"]
+          [
+            "Office staff use one internal app",
+            "Per-app gateway",
+            "No full network path"
+          ],
+          [
+            "Admins patch servers",
+            "Jump host",
+            "Recorded, named sessions"
+          ],
+          [
+            "Unknown laptop at a desk",
+            "NAC check",
+            "Limited network until it passes"
+          ],
+          [
+            "Vendor supports a controller",
+            "Timed window, jump host",
+            "Narrow and logged"
+          ]
         ]
       },
       "steps": [
@@ -123,6 +202,12 @@
       "wrong": "Once a user is on the VPN, the user can be trusted with the internal network.",
       "why": "A VPN proves that a path is encrypted and that someone signed in. It does not prove that the device is healthy or that the user needs every server. A stolen VPN account would otherwise be inside the network. Check each request and grant each application on its own."
     },
-    "checkIds": ["sy8-3-2-mcq-006", "sy8-3-2-mcq-007", "sy8-3-2-mcq-009", "sy8-3-2-mcq-010", "sy8-3-2-mcq-020"]
+    "checkIds": [
+      "sy8-3-2-mcq-006",
+      "sy8-3-2-mcq-005",
+      "sy8-3-2-mcq-009",
+      "sy8-3-2-mcq-010",
+      "sy8-3-2-mcq-020"
+    ]
   }
 ]
