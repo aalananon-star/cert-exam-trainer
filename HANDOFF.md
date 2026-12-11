@@ -45,7 +45,10 @@ and 1280 px (2 passed), which opens all 60 lesson pages. A browser run on `dist-
 **Search terms done (2026-12-11).** All 615 items now carry `searchTerm`; the bank test logs
 `DS0-002: 0 of 615 questions still use the fallback search phrase`. The 57 that were missing were all PBQs, and the
 terms are 2 to 6 words each (`content-drafts/searchterms/` holds the list and the apply script, which is git-ignored).
-These terms are committed but not deployed, so the live site still shows the fallback phrase for those 57 items.
+**Deployed 2026-12-11:** release `00a9dc514aef` on `Security` (57 questions changed), gh-pages commit `302eab7`.
+Checked on the live site: the deployed bundle holds all 57 phrases, and finished-mock reviews showed several of those PBQs
+(for example `list backup files folder`, `retrieval service no results`, `client connection to replica`) with their own
+phrase in the Learn more button, so none of them falls back to the objective wording.
 
 **Next bank: Security+ V8 (SY0-801).** Research only so far, in `content-drafts/sy0-801/` (git-ignored):
 `facts.md` (V8, launched 17 Nov 2026, 90 questions, 90 minutes, pass 750 of 100-900, English, V7 retires 11 Jun 2027;
