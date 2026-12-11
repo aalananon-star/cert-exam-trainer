@@ -69,6 +69,19 @@ Verified: `npx vitest run src/banks/secai src/ui/exam/pbq` (33 passed), `BOUNDS_
 bounds runs (8 passed each), and a browser run on `dist-single` that found the item at 1280 px and 360 px: 6 fields,
 0 overlapping pairs, with the six stage names in order.
 
+**Bank-wide PBQ audit (2026-12-11).** After that fix, all 495 PBQs in the five banks were audited against the schema
+and the part rules (`content-drafts/audit/`). Results:
+- Diagram fields: no other diagram has a numbering gap or a numbered box without a field. `at1-1-2-diagram-001` looks
+  like a gap only because a zone name contains the version "2.4". The overlay fix is in the shared `DiagramView` and
+  `.diagram-zones`, so it already applies to all five banks.
+- **Real defect found and fixed in 18 order PBQs** (DA0-002 13, CY0-001 4, CS0-004 1): `partExplanations` were keyed
+  by step id (`s1`...), but order parts are positions (`0`...), so the results screen showed no note for any position.
+  Each note is now keyed by the position where its step belongs.
+- Six hotspots had no part explanations at all (five in DS0-002, `da2-pbq-hotspot-001`); each now explains its correct
+  spots. The old `da2-pbq-*` sample items still have none, as before.
+- Two new checks in `shippedChecks` run for every bank: every part explanation must be keyed by a real part, and every
+  numbered diagram box must have its own field with no gap in the numbering. Both pass on all five banks (149 tests).
+
 **Left to do next session, in order:**
 1. **Lessons deployed 2026-12-11:** release `97c7ff3438a0` on `Security` (60 lessons added), gh-pages commit
    `b12b663`; `npm run hashes -- --check` reports the published release of 2026-12-11 (commit `3d158c8`),
