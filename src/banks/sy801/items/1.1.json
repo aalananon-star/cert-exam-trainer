@@ -747,5 +747,102 @@
     "acronyms": [],
     "searchTerm": "least privilege report account permissions",
     "status": "approved"
+  },
+  {
+    "id": "sy8-1-1-mcq-031",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A zero trust design refuses a laptop with a valid user sign-in because its disk encryption is switched off. Which zero trust principle does this refusal show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Least privilege on the user's file shares" },
+        { "id": "b", "text": "Non-repudiation of the user's actions" },
+        { "id": "c", "text": "Device health counts in the access decision" },
+        { "id": "d", "text": "Defense in depth through a second network firewall" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Zero trust weighs the state of the device as well as the identity of the user, so a laptop that fails its health check is refused even with valid credentials. Least privilege limits what an approved identity may reach, non-repudiation proves who acted, and defense in depth adds layers of control; none of them explains a refusal based on the device's own condition.",
+    "acronyms": [],
+    "searchTerm": "zero trust device health check",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-1-data-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A review records six controls in one table. Use the table to answer each part.",
+    "payload": {
+      "caption": "Controls recorded in the review",
+      "columns": ["Control", "Category", "Type"],
+      "rows": [
+        ["Badge reader on the server room door", "Physical and environmental", "Preventive"],
+        ["Weekly review of administrator actions", "Operational", "Detective"],
+        ["Restore of a file share from backup", "Operational", "Corrective"],
+        ["Signed acceptable use policy", "Managerial and administrative", "Directive"],
+        ["Firewall rule that blocks inbound port 23", "Technical and logical", "Preventive"],
+        ["Fence sign that warns trespassers", "Physical and environmental", "Deterring"]
+      ],
+      "fields": [
+        {
+          "id": "preventive",
+          "label": "Number of preventive controls in the table",
+          "options": [
+            { "id": "one", "text": "1" },
+            { "id": "two", "text": "2" },
+            { "id": "three", "text": "3" },
+            { "id": "four", "text": "4" }
+          ]
+        },
+        {
+          "id": "missing",
+          "label": "Control type that has no example in the table",
+          "options": [
+            { "id": "comp", "text": "Compensating" },
+            { "id": "det", "text": "Detective" },
+            { "id": "dir", "text": "Directive" },
+            { "id": "deter", "text": "Deterring" }
+          ]
+        },
+        {
+          "id": "restore",
+          "label": "Category of the control that rebuilds the share from backup",
+          "options": [
+            { "id": "tech", "text": "Technical and logical" },
+            { "id": "mgmt", "text": "Managerial and administrative" },
+            { "id": "phys", "text": "Physical and environmental" },
+            { "id": "ops", "text": "Operational" }
+          ]
+        },
+        {
+          "id": "directive",
+          "label": "Control that states the behavior people must follow",
+          "options": [
+            { "id": "badge", "text": "Badge reader on the door" },
+            { "id": "aup", "text": "Signed acceptable use policy" },
+            { "id": "sign", "text": "Fence sign that warns trespassers" },
+            { "id": "fw", "text": "Firewall rule on port 23" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "preventive": "two", "missing": "comp", "restore": "ops", "directive": "aup" } },
+    "explanation": "Two rows are preventive: the badge reader and the firewall rule. The table has detective, corrective, directive, deterring and preventive examples, but no compensating control. The restore is a routine task carried out by the team, so it is operational, and the signed policy is the control that states required behavior.",
+    "partExplanations": {
+      "preventive": "The badge reader and the firewall rule stop an action before it happens, so 2 of the 6 controls are preventive.",
+      "missing": "No row stands in for a control that cannot be used, which is what a compensating control does.",
+      "restore": "The restore is a routine task the team runs after an event, so its category is operational.",
+      "directive": "The signed policy tells people what they must do, which makes it the directive control."
+    },
+    "acronyms": [],
+    "searchTerm": "control inventory category and type",
+    "status": "approved"
   }
 ]

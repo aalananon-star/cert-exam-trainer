@@ -1564,5 +1564,171 @@
     "acronyms": [],
     "searchTerm": "change approval attachments",
     "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-mcq-031",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 3,
+    "stem": "A change is running late in its maintenance window and the service still fails its checks. The plan names a time by which the team must stop and restore the earlier state. Why does the plan set that time?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To skip the test step and save the team time"
+        },
+        {
+          "id": "b",
+          "text": "To let the board approve the change later"
+        },
+        {
+          "id": "c",
+          "text": "To restore service before users return"
+        },
+        {
+          "id": "d",
+          "text": "To avoid updating the diagram"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The stop time protects the service: past it, the team backs out so the old state is back before the working day starts. Skipping the test would remove the evidence the board needs, a later approval restores nothing, and the diagram is updated after the change either way.",
+    "acronyms": [],
+    "searchTerm": "backout deadline in window",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-2-diagram-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A change runs in a maintenance window. Label each point in the flow, from deployment to the result.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 40,
+          "w": 110,
+          "h": 60,
+          "text": "1"
+        },
+        {
+          "id": "n2",
+          "x": 160,
+          "y": 40,
+          "w": 110,
+          "h": 60,
+          "text": "2"
+        },
+        {
+          "id": "n3",
+          "x": 300,
+          "y": 40,
+          "w": 110,
+          "h": 60,
+          "text": "3"
+        },
+        {
+          "id": "n4",
+          "x": 440,
+          "y": 40,
+          "w": 110,
+          "h": 60,
+          "text": "4"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n2",
+          "to": "n4"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 20,
+          "y": 150,
+          "name": "Step 1"
+        },
+        {
+          "id": "z2",
+          "x": 160,
+          "y": 150,
+          "name": "Step 2"
+        },
+        {
+          "id": "z3",
+          "x": 300,
+          "y": 150,
+          "name": "Step 3"
+        },
+        {
+          "id": "z4",
+          "x": 440,
+          "y": 150,
+          "name": "Step 4"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Deploy in the window"
+        },
+        {
+          "id": "l2",
+          "text": "Run the success checks"
+        },
+        {
+          "id": "l3",
+          "text": "Record the result and close"
+        },
+        {
+          "id": "l4",
+          "text": "Restore the earlier state"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3",
+        "z4": "l4"
+      }
+    },
+    "explanation": "The change is deployed in the window and then checked. If the checks pass, the result is recorded and the change is closed; if they fail, the backout plan restores the earlier state.",
+    "partExplanations": {
+      "z1": "Deployment starts the window.",
+      "z2": "The success checks decide what happens next.",
+      "z3": "A passing check is recorded and the change is closed.",
+      "z4": "A failing check triggers the backout plan."
+    },
+    "acronyms": [],
+    "searchTerm": "change window backout decision",
+    "status": "approved"
   }
 ]

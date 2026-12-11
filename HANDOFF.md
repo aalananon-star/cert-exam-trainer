@@ -1,4 +1,31 @@
-# NEXT (2026-12-11): DS0-002 bank in the repo, not yet reviewed or deployed. START HERE
+# NEXT (2026-12-11): SY0-801 bank drafted, not reviewed or deployed. START HERE
+
+**Done this session:** CompTIA Security+ V8 (SY0-801) is registered as the sixth exam, with all 816 items drafted.
+- `src/banks/sy801/` holds `meta.ts` (5 domains 16/24/19/27/14, 27 objectives, 106 printed acronyms plus SLA, SLO,
+  IPAM and IoT as community terms), `items/` (27 files, one per objective), `fixture.ts`, `items.ts`, `questions.ts`,
+  `bank.test.ts` and `meta.test.ts`.
+- Registered in `paths.ts` (`SY0-801` -> `sy801`/`sy8`), `metas.ts` and `index.ts`; `paths.test.ts`,
+  `tests/e2e/bounds.spec.ts` (EXAMS) and `scripts/hashes-lib.test.ts` (ITEMS) list it. Five SY0-801 tips added.
+- **Bank: 816 items = 705 MCQs (621 single + 84 multi) + 111 PBQs.** The plan's 30 items per objective came up one
+  MCQ and one PBQ short for 1.1, 1.2 and 1.3, because `describeBankTargets` splits 500/80 by the 16% weight over three
+  objectives (27 MCQ + 5 PBQ each). Those three objectives carry 32 items each, and the plan records the new totals.
+- One drafting agent per objective, six at once, each validated with
+  `npm run check-drafts -- --exam SY0-801 <file>`; all 27 files together print `816 items ... no problems`.
+- Green: `npx vitest run src/banks/sy801` (25 tests), `npx tsc --noEmit`, `npm run lint`, `npm run build`,
+  `npm run build:single` and `src/content/pwa-build.test.ts`.
+- **`vite.config.ts` change:** the sixth bank pushed the bundle to about 5.4 MiB, over the workbox precache limit, so
+  `npm run build` failed. `maximumFileSizeToCacheInBytes` is now 8 MiB.
+- Full unit suite (`CHECK=1 npx vitest run --maxWorkers=3`): 1343 passed, 15 failed, and every failure was a timeout
+  under load (git hooks at 10 s, DOM tests at 5 s). All five files pass when run alone, with `dist/` built.
+- `BOUNDS_EXAM=SY0-801 npm run check-bounds` was started at the end of the session; read `/tmp/sy801-bounds.log`.
+
+**Left to do next session, in order:**
+1. Read the bounds result. Fix any item that splits a word or runs past its box, then rerun the check.
+2. Task 4: blind review. Make answer-free copies, six reviewers across the domains, compare the keys as for DS0-002.
+3. Task 5: 81 lessons (three per objective), CySA+ shape, then add the lesson block to `sy801/bank.test.ts`.
+4. Task 6: `npm run check`, commit, `npm run deploy -- --yes`, then confirm the live card and the Learn screen.
+
+# (history) DS0-002 bank in the repo, not yet reviewed or deployed
 
 **Done this session:** CompTIA DataSys+ DS0-002 is the fifth exam.
 - `src/banks/datasys/` with `meta.ts` (6 domains 19/17/18/19/14/13, 20 objectives, 117 official acronyms plus

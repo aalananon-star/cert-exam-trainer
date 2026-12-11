@@ -757,5 +757,92 @@
     "acronyms": [],
     "searchTerm": "expired certificate renew and trust",
     "status": "approved"
+  },
+  {
+    "id": "sy8-1-3-mcq-031",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "stem": "A recipient receives a signed contract file and must confirm that the signature came from the named sender. Which key does the recipient use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The sender's private key" },
+        { "id": "b", "text": "The recipient's private key" },
+        { "id": "c", "text": "The recipient's public key" },
+        { "id": "d", "text": "The sender's public key" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A signature is checked with the public key that matches the private key used to make it, so the recipient uses the sender's public key. The sender's private key must stay secret and is never shared, the recipient's private key proves the recipient's own identity, and the recipient's public key is what the sender would use to encrypt a reply.",
+    "acronyms": [],
+    "searchTerm": "verify digital signature public key",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-1-3-config-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["1.3"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A hospital is choosing where to apply encryption. Pick the encryption level that meets each requirement.",
+    "payload": {
+      "fields": [
+        {
+          "id": "laptop",
+          "label": "A stolen laptop must keep the operating system and every stored file unreadable",
+          "options": [
+            { "id": "disk", "text": "Full disk" },
+            { "id": "file", "text": "File" },
+            { "id": "db", "text": "Database" },
+            { "id": "record", "text": "Record" }
+          ]
+        },
+        {
+          "id": "export",
+          "label": "One exported report must stay encrypted wherever the file is copied",
+          "options": [
+            { "id": "disk", "text": "Full disk" },
+            { "id": "file", "text": "File" },
+            { "id": "db", "text": "Database" },
+            { "id": "record", "text": "Record" }
+          ]
+        },
+        {
+          "id": "tables",
+          "label": "Every table in the patient database must be encrypted at rest under one key",
+          "options": [
+            { "id": "disk", "text": "Full disk" },
+            { "id": "file", "text": "File" },
+            { "id": "db", "text": "Database" },
+            { "id": "record", "text": "Record" }
+          ]
+        },
+        {
+          "id": "row",
+          "label": "Each patient record must have its own key, so one exposed key unlocks one record",
+          "options": [
+            { "id": "disk", "text": "Full disk" },
+            { "id": "file", "text": "File" },
+            { "id": "db", "text": "Database" },
+            { "id": "record", "text": "Record" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "laptop": "disk", "export": "file", "tables": "db", "row": "record" } },
+    "explanation": "The level follows the scope of what must stay unreadable: the whole device for a stolen laptop, a single file for an export, the whole database for every table, and one record when each record needs its own key.",
+    "partExplanations": {
+      "laptop": "Full disk encryption covers the operating system and every file on the device.",
+      "export": "File-level encryption travels with the file wherever it is copied.",
+      "tables": "Database-level encryption protects every table under one key.",
+      "row": "Record-level encryption gives each record its own key."
+    },
+    "acronyms": [],
+    "searchTerm": "encryption levels at rest",
+    "status": "approved"
   }
 ]

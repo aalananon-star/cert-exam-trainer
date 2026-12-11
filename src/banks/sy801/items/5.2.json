@@ -1,1 +1,749 @@
-[]
+[
+  {
+    "id": "sy8-5-2-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 1,
+    "stem": "A retailer buys a cyber insurance policy that pays part of the loss after a breach. Which risk treatment is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Mitigate the risk with a control" },
+        { "id": "b", "text": "Transfer the risk to another party" },
+        { "id": "c", "text": "Avoid the risk by stopping the activity" },
+        { "id": "d", "text": "Accept the risk and record the decision" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Insurance moves the financial loss to the insurer, which is risk transfer. Mitigation lowers the chance or the size of the loss with a control, avoidance removes the activity that carries the risk, and acceptance keeps the risk and funds it.",
+    "acronyms": [],
+    "searchTerm": "cyber insurance risk transfer",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 1,
+    "stem": "A company stops offering online checkout because it cannot secure the payment page. Which risk treatment is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Accept the risk and record the decision in the register" },
+        { "id": "b", "text": "Transfer the risk to another party" },
+        { "id": "c", "text": "Avoid the risk by stopping the activity" },
+        { "id": "d", "text": "Mitigate the risk with a control" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Removing the activity removes the risk, which is avoidance. Acceptance keeps the activity and the risk, transfer moves the loss to another party, and mitigation keeps the activity but adds a control.",
+    "acronyms": [],
+    "searchTerm": "risk avoidance stopping service",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "A board reviews a low-rated risk, decides the fix costs more than the likely loss, and records the decision with a named owner. Which treatment did the board choose?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Accept the risk and record the decision" },
+        { "id": "b", "text": "Avoid the risk by stopping the online service" },
+        { "id": "c", "text": "Mitigate the risk with a control" },
+        { "id": "d", "text": "Transfer the risk to another party" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The board keeps the risk and records the decision, which is acceptance. Avoidance would stop the activity, mitigation would add a control, and transfer would move the loss to an insurer or a contract partner.",
+    "acronyms": [],
+    "searchTerm": "risk acceptance board decision",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 1,
+    "stem": "A team adds MFA to the admin console so that a stolen password alone no longer works. Which risk treatment is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Transfer the risk to another party" },
+        { "id": "b", "text": "Accept the risk and record the decision" },
+        { "id": "c", "text": "Avoid the risk by stopping the activity" },
+        { "id": "d", "text": "Mitigate the risk with a control" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A second factor lowers the chance that a stolen password leads to a break-in, so the risk is reduced with a control, which is mitigation. The activity continues, so it is not avoidance; no loss is moved to another party; and the risk is not simply accepted.",
+    "acronyms": ["MFA"],
+    "searchTerm": "MFA mitigation admin console",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "A warehouse worth 50,000 dollars would lose 40 percent of its value in a fire. What is the single loss expectancy?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "50,000 dollars" },
+        { "id": "b", "text": "40,000 dollars" },
+        { "id": "c", "text": "20,000 dollars" },
+        { "id": "d", "text": "2,000 dollars" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "SLE is the asset value times the exposure factor: 50,000 times 0.40 is 20,000 dollars. 50,000 is the full asset value, 40,000 would be an 80 percent loss, and 2,000 is ten times too small.",
+    "acronyms": ["SLE"],
+    "searchTerm": "single loss expectancy fire",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 3,
+    "stem": "A risk has a single loss expectancy of 20,000 dollars and an annualized rate of occurrence of 0.5. What is the annualized loss expectancy?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "40,000 dollars" },
+        { "id": "b", "text": "10,000 dollars" },
+        { "id": "c", "text": "20,500 dollars" },
+        { "id": "d", "text": "5,000 dollars" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "ALE is SLE times ARO: 20,000 times 0.5 is 10,000 dollars. 40,000 doubles the loss instead of halving it, 20,500 adds the two numbers, and 5,000 divides by four rather than by two.",
+    "acronyms": ["SLE", "ALE", "ARO"],
+    "searchTerm": "annualized loss expectancy calculation",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 1,
+    "stem": "In a quantitative risk analysis, what does the annualized rate of occurrence measure?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "How often the event is expected each year" },
+        { "id": "b", "text": "The money lost in one event" },
+        { "id": "c", "text": "The share of an asset damaged in one event" },
+        { "id": "d", "text": "The yearly cost of the control" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "ARO is a frequency: the expected number of events in a year, such as 0.5 for once every two years. The money lost in one event is the single loss expectancy, the damaged share is the exposure factor, and the control cost is a separate figure.",
+    "acronyms": ["ARO"],
+    "searchTerm": "annualized rate of occurrence meaning",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 1,
+    "stem": "After new controls are in place, a risk still carries some possible loss. What is the remaining risk called?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Inherent risk" },
+        { "id": "b", "text": "Risk appetite for the year" },
+        { "id": "c", "text": "Control risk" },
+        { "id": "d", "text": "Residual risk" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Residual risk is what remains after the controls are applied. Inherent risk is the level before any control, risk appetite is how much risk the organization is willing to carry, and control risk is not the standard term for the leftover amount.",
+    "acronyms": [],
+    "searchTerm": "residual risk after controls",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "A policy says the company will not carry more than a small chance of outage for its order system. What does this statement describe?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The risk register" },
+        { "id": "b", "text": "The risk appetite" },
+        { "id": "c", "text": "The residual risk" },
+        { "id": "d", "text": "The business impact analysis" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Risk appetite is the amount of risk the organization is willing to accept in pursuit of its goals, and the policy states that limit. The register records risks, residual risk is what remains after controls, and a business impact analysis studies the effect of an outage rather than setting the limit.",
+    "acronyms": [],
+    "searchTerm": "risk appetite policy statement",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 1,
+    "stem": "Which risk assessment uses labels such as high, medium and low instead of money values?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Quantitative analysis" },
+        { "id": "b", "text": "Annualized loss expectancy" },
+        { "id": "c", "text": "Qualitative analysis" },
+        { "id": "d", "text": "Exposure factor" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Qualitative analysis ranks risks with descriptive scales such as high, medium and low. Quantitative analysis uses money and frequency figures, annualized loss expectancy is one of those figures, and the exposure factor is a percentage used in the calculation.",
+    "acronyms": [],
+    "searchTerm": "qualitative risk assessment labels",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 1,
+    "stem": "What is the main purpose of a risk register?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "To record each risk, its owner, score and treatment" },
+        { "id": "b", "text": "To store the backup copies of the servers" },
+        { "id": "c", "text": "To list every software licence the company owns" },
+        { "id": "d", "text": "To hold the incident response playbooks" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The register is the running record of identified risks, with the owner, the score and the chosen treatment, so decisions can be tracked and reviewed. Backups, licences and playbooks live in their own systems and do not track risk decisions.",
+    "acronyms": [],
+    "searchTerm": "risk register purpose",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "Why does a risk register name one owner for each risk?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "So the owner can approve the security budget for the year" },
+        { "id": "b", "text": "So auditors can close their findings" },
+        { "id": "c", "text": "So the register stays short" },
+        { "id": "d", "text": "So one person is accountable for the treatment" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A named owner makes one person accountable for choosing and carrying out the treatment and for reporting the risk. The owner does not automatically control the budget, the register length is unrelated, and audit findings are closed by evidence, not by a name.",
+    "acronyms": [],
+    "searchTerm": "risk owner accountability",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "A business impact analysis is run for a payment provider. What does it mainly establish?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The cheapest insurance policy available" },
+        { "id": "b", "text": "Which processes are critical and how long they can stop" },
+        { "id": "c", "text": "The number of staff in the security team" },
+        { "id": "d", "text": "The list of software vulnerabilities on each host" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A business impact analysis identifies the critical processes and the outage each can tolerate, which sets recovery priorities. Insurance choice, team size and vulnerability lists are separate activities that do not measure the effect of an outage on the business.",
+    "acronyms": [],
+    "searchTerm": "business impact analysis critical processes",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "A risk analysis finds that an existing control already lowers the chance of an attack. How should the analysis treat that control?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Ignore it, because only controls added in this project count" },
+        { "id": "b", "text": "Count it as a new risk" },
+        { "id": "c", "text": "Weigh it as a current mitigation when scoring the risk" },
+        { "id": "d", "text": "Remove the risk from the register" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Current mitigations are part of the analysis, so the score reflects the protection that is already in place. Ignoring the control overstates the risk, a control is not a risk, and removing the entry loses the record of the remaining risk.",
+    "acronyms": [],
+    "searchTerm": "current mitigations risk scoring",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 1,
+    "stem": "A team scores each risk by multiplying its likelihood by its impact. What does the resulting number support?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Ranking the risks for treatment" },
+        { "id": "b", "text": "Proving that the risk cannot happen" },
+        { "id": "c", "text": "Setting the insurance premium" },
+        { "id": "d", "text": "Choosing the backup schedule" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A score that combines likelihood and impact lets the team compare risks and rank them for treatment. It cannot prove a risk impossible, it is not the insurer's premium calculation, and the backup schedule follows recovery needs rather than the score alone.",
+    "acronyms": [],
+    "searchTerm": "risk score likelihood impact ranking",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "A risk affects the payroll team and the finance director. Who should own the risk?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The security analyst who first found the risk in a review" },
+        { "id": "b", "text": "The vendor that supplied the system" },
+        { "id": "c", "text": "The internal audit team" },
+        { "id": "d", "text": "The manager accountable for the affected process" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The owner is the person accountable for the business process that carries the risk, because that person can decide how to treat it. The analyst, the vendor and the audit team can advise or check, but they do not carry the business consequence.",
+    "acronyms": [],
+    "searchTerm": "risk owner business process",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 1,
+    "stem": "What is the first step of risk identification for a new cloud service?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Buy an insurance policy that covers the new service" },
+        { "id": "b", "text": "List the assets and data the service will hold" },
+        { "id": "c", "text": "Test the service for vulnerabilities" },
+        { "id": "d", "text": "Write the incident response plan" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Risk identification starts with the assets and data at stake, because a risk needs something to harm. Insurance, vulnerability testing and incident planning come later and depend on knowing what the service holds.",
+    "acronyms": [],
+    "searchTerm": "asset identification risk first step",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "Two analysts score the same risk very differently. Which change makes their scores comparable?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Let each analyst keep a personal scale of high, medium and low" },
+        { "id": "b", "text": "Score only the impact and ignore likelihood" },
+        { "id": "c", "text": "Use one agreed scoring scale and definitions" },
+        { "id": "d", "text": "Raise every score to the maximum" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A shared scale with written definitions gives both analysts the same meaning for each level, so their scores can be compared. Personal scales keep the gap, dropping likelihood loses half the picture, and raising every score destroys the ranking.",
+    "acronyms": [],
+    "searchTerm": "risk scoring scale consistency",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "A risk score passes the level the board set for escalation. What should happen next?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The risk goes to management for a decision" },
+        { "id": "b", "text": "The analyst closes the risk and removes it from the list" },
+        { "id": "c", "text": "The register entry is deleted" },
+        { "id": "d", "text": "The control is switched off" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A score above the escalation level goes to management, which has the authority to choose and fund a treatment. The analyst cannot close it alone, deleting the entry hides the risk, and switching off a control makes the risk worse.",
+    "acronyms": [],
+    "searchTerm": "risk escalation management oversight",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "A risk treatment would move customer data to another country. Which consideration must the team check first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The colour of the risk label used in the quarterly report" },
+        { "id": "b", "text": "The age of the servers" },
+        { "id": "c", "text": "The number of staff trained" },
+        { "id": "d", "text": "The legal and regulatory rules on data location" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Moving data across a border can break legal and regulatory rules on where data may be held, so those rules come first. The label colour, server age and training count do not decide whether the move is allowed.",
+    "acronyms": [],
+    "searchTerm": "data location legal regulatory risk",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "A company groups its risks into categories such as operational, financial and legal. What does this grouping support?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Hiding low risks from the board and from auditors" },
+        { "id": "b", "text": "Consistent reporting and ownership by category" },
+        { "id": "c", "text": "Removing the need to score risks" },
+        { "id": "d", "text": "Faster patching of servers" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Categories give each risk a home, so reports follow the same structure and the right manager owns each group. Grouping does not hide risks, it does not replace scoring, and it does not patch anything.",
+    "acronyms": [],
+    "searchTerm": "risk categorization reporting",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.2"],
+    "difficulty": 3,
+    "stem": "A risk is accepted with no further control. Who should sign that decision?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The analyst who wrote the register entry" },
+        { "id": "b", "text": "Any member of the security team" },
+        { "id": "c", "text": "The manager who owns the risk and has the authority" },
+        { "id": "d", "text": "The vendor that supplies the system" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Acceptance is a business decision, so the risk owner with the authority signs it. The analyst records the risk but does not carry it, any team member has no such authority, and the vendor does not own the company's risk.",
+    "acronyms": [],
+    "searchTerm": "risk acceptance authority sign",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "A company wants to transfer part of its risk. Which TWO actions do that?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Buy a cyber insurance policy" },
+        { "id": "b", "text": "Put the service under a contract that makes the vendor liable" },
+        { "id": "c", "text": "Add MFA to the admin console" },
+        { "id": "d", "text": "Patch the servers each month" },
+        { "id": "e", "text": "Stop using the service" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "Insurance and a contract that shifts liability both move the financial consequence to another party, which is transfer. MFA and patching reduce the risk, which is mitigation, and stopping the service is avoidance.",
+    "acronyms": ["MFA"],
+    "searchTerm": "risk transfer insurance contract",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "Which THREE values feed a quantitative risk calculation?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Asset value" },
+        { "id": "b", "text": "Exposure factor" },
+        { "id": "c", "text": "Annualized rate of occurrence" },
+        { "id": "d", "text": "Analyst opinion score" },
+        { "id": "e", "text": "Colour rating" }
+      ]
+    },
+    "answer": { "correct": ["a", "b", "c"] },
+    "explanation": "Asset value and exposure factor give the single loss expectancy, and the annualized rate of occurrence turns that into the yearly figure. An opinion score and a colour rating belong to qualitative assessment, not to the money calculation.",
+    "acronyms": [],
+    "searchTerm": "quantitative risk inputs asset value",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "stem": "Which TWO statements about residual risk are correct?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It remains after the controls are applied" },
+        { "id": "b", "text": "It is always zero once a control is added" },
+        { "id": "c", "text": "It is the risk before any control" },
+        { "id": "d", "text": "The risk owner must accept it" },
+        { "id": "e", "text": "It can be removed by deleting the register entry" }
+      ]
+    },
+    "answer": { "correct": ["a", "d"] },
+    "explanation": "Residual risk is what is left after the controls, and the owner must accept that remainder. It is rarely zero, the level before controls is inherent risk, and deleting the entry hides the risk without removing it.",
+    "acronyms": [],
+    "searchTerm": "residual risk owner acceptance",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["5.2"],
+    "difficulty": 1,
+    "stem": "Which TWO details belong in a risk register entry?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The office floor plan" },
+        { "id": "b", "text": "The named risk owner" },
+        { "id": "c", "text": "The chosen treatment and its status" },
+        { "id": "d", "text": "The password vault contents" },
+        { "id": "e", "text": "The list of staff birthdays" }
+      ]
+    },
+    "answer": { "correct": ["b", "c"] },
+    "explanation": "An entry tracks who owns the risk and what treatment is planned or done. A floor plan, vault contents and birthday list are unrelated records and do not belong in the register.",
+    "acronyms": [],
+    "searchTerm": "risk register entry details",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-match-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each risk term to the statement that describes it.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "The money expected to be lost each year from one risk" },
+        { "id": "p2", "text": "The money lost from one event, before how often it happens" },
+        { "id": "p3", "text": "How many times a year the event is expected" },
+        { "id": "p4", "text": "The risk that remains after the controls are in place" },
+        { "id": "p5", "text": "The amount of risk the organization is willing to carry" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "Annualized loss expectancy" },
+        { "id": "c2", "text": "Single loss expectancy" },
+        { "id": "c3", "text": "Annualized rate of occurrence" },
+        { "id": "c4", "text": "Residual risk" },
+        { "id": "c5", "text": "Risk appetite" }
+      ]
+    },
+    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5" } },
+    "explanation": "The yearly loss is the annualized figure, one event is the single loss, the frequency is the rate of occurrence, what is left after controls is residual risk, and the limit the organization will carry is its appetite.",
+    "partExplanations": {
+      "p1": "A yearly total is the annualized loss expectancy.",
+      "p2": "One event, before frequency, is the single loss expectancy.",
+      "p3": "The expected number of events a year is the annualized rate of occurrence.",
+      "p4": "What remains after controls is residual risk.",
+      "p5": "The risk the organization will carry is its risk appetite."
+    },
+    "acronyms": [],
+    "searchTerm": "risk terms expectancy appetite",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-buckets-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each activity into the risk management step it belongs to.",
+    "payload": {
+      "buckets": [
+        { "id": "identify", "text": "Risk identification" },
+        { "id": "analyze", "text": "Risk analysis" },
+        { "id": "treat", "text": "Risk treatment" }
+      ],
+      "items": [
+        { "id": "i1", "text": "Listing every server that holds customer records" },
+        { "id": "i2", "text": "Estimating how often a flood would stop the data center" },
+        { "id": "i3", "text": "Buying insurance for the warehouse" },
+        { "id": "i4", "text": "Naming the manager who owns each risk" },
+        { "id": "i5", "text": "Comparing the cost of a fix with the expected yearly loss" },
+        { "id": "i6", "text": "Deciding to stop a service that cannot be secured" }
+      ]
+    },
+    "answer": { "placements": { "i1": "identify", "i2": "analyze", "i3": "treat", "i4": "identify", "i5": "analyze", "i6": "treat" } },
+    "explanation": "Listing assets and naming owners finds and records risks. Estimating frequency and comparing cost with loss measures them. Insurance and stopping a service are choices about what to do with the risk.",
+    "partExplanations": {
+      "i1": "An asset list is part of finding the risks.",
+      "i2": "Frequency is a measure used in analysis.",
+      "i3": "Insurance moves the loss, which is a treatment.",
+      "i4": "Assigning an owner records the risk, which is identification.",
+      "i5": "Comparing cost with loss is analysis.",
+      "i6": "Stopping the service removes the risk, which is treatment."
+    },
+    "acronyms": [],
+    "searchTerm": "risk steps identify analyze treat",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-order-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["5.2"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Put the steps of one pass through the risk management process in order.",
+    "payload": {
+      "steps": [
+        { "id": "s1", "text": "Record the owner and the chosen treatment in the register" },
+        { "id": "s2", "text": "List the assets and the threats that apply to each one" },
+        { "id": "s3", "text": "Review the register on a set schedule" },
+        { "id": "s4", "text": "Score each risk for likelihood and impact" },
+        { "id": "s5", "text": "Apply the control and note the residual risk" }
+      ]
+    },
+    "answer": { "order": ["s2", "s4", "s1", "s5", "s3"] },
+    "explanation": "The pass starts by finding the risks, then scores them, records the owner and treatment, applies the control and records what remains, and finally reviews the register on schedule.",
+    "partExplanations": {
+      "0": "Identification comes before anything can be scored.",
+      "1": "Scoring follows identification and sets the priority.",
+      "2": "The owner and treatment are recorded once the score is known.",
+      "3": "The control is applied after the treatment is chosen.",
+      "4": "The scheduled review closes the pass and starts the next one."
+    },
+    "acronyms": [],
+    "searchTerm": "risk management process order",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-5-2-terminal-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": ["5.2"],
+    "difficulty": 3,
+    "pbqWeight": 3,
+    "stem": "The risk register for a retail company is shown. Review it, then complete each step.",
+    "payload": {
+      "output": [
+        "$ head -n 6 risk_register.csv",
+        "id,asset,owner,likelihood,impact,score,treatment",
+        "R-101,payment gateway,payments team,4,5,20,mitigate",
+        "R-102,old file server,facilities team,2,2,4,accept",
+        "R-103,customer database,data team,5,5,25,mitigate",
+        "R-104,office printer,office team,1,2,2,accept",
+        "R-105,backup tapes,storage team,3,5,15,transfer"
+      ],
+      "steps": [
+        { "id": "find", "label": "Type a command that shows every row for the payment gateway" },
+        { "id": "count", "label": "Type a command that counts the rows marked accept" },
+        {
+          "id": "action",
+          "label": "The register marks the backup tapes as transfer. What does that treatment mean?",
+          "options": [
+            { "id": "insurance", "text": "The loss is moved to another party, such as an insurer" },
+            { "id": "keep", "text": "The risk is kept and funded by the company" },
+            { "id": "control", "text": "A control lowers the chance or the size of the loss" },
+            { "id": "stop", "text": "The activity that carries the risk is stopped" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "find": [
+          "grep 'payment gateway' risk_register.csv",
+          "grep \"payment gateway\" risk_register.csv",
+          "grep payment risk_register.csv",
+          "grep gateway risk_register.csv",
+          "grep -i 'payment gateway' risk_register.csv",
+          "cat risk_register.csv | grep 'payment gateway'"
+        ],
+        "count": [
+          "grep -c accept risk_register.csv",
+          "grep -c 'accept' risk_register.csv",
+          "grep -c \"accept\" risk_register.csv",
+          "grep accept risk_register.csv | wc -l",
+          "grep 'accept' risk_register.csv | wc -l"
+        ],
+        "action": ["insurance"]
+      }
+    },
+    "explanation": "grep filters the register to matching rows, and grep -c counts them. Transfer moves the financial loss to another party, while keeping the risk is acceptance, adding a control is mitigation, and stopping the activity is avoidance.",
+    "partExplanations": {
+      "find": "grep 'payment gateway' risk_register.csv prints only the row for that asset.",
+      "count": "grep -c accept risk_register.csv counts the two rows marked accept.",
+      "action": "Transfer moves the loss to an insurer or a contract partner."
+    },
+    "acronyms": [],
+    "searchTerm": "risk register grep transfer",
+    "status": "approved"
+  }
+]

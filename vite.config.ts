@@ -34,7 +34,8 @@ const pwa = VitePWA({
     globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
     navigateFallback: 'index.html',
     cleanupOutdatedCaches: true,
-    maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+    // Six banks in one bundle pass the old 5 MiB limit (about 5.4 MiB at 3,394 items).
+    maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
   },
 });
 
