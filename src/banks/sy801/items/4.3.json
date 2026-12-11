@@ -1,1 +1,805 @@
-[]
+[
+  {
+    "id": "sy8-4-3-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A team runs two scans of the same file server: one with a domain account that can read installed software, and one without. What does the credentialed scan add?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It reads installed packages and settings from inside the host" },
+        { "id": "b", "text": "It needs no account on the target host at all" },
+        { "id": "c", "text": "It reports only the services that answer on the network" },
+        { "id": "d", "text": "It cannot see the operating system version" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A credentialed scan logs on to the host, so it can list installed packages, patch levels and local settings. A scan without credentials sees only what answers on the network, which is why it misses missing patches and weak local settings. Options b and c describe the uncredentialed scan, and option d is the opposite of the truth.",
+    "acronyms": [],
+    "searchTerm": "credentialed scan installed packages",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A scan of a busy order system caused slow responses during the working day. How should the next scan be run?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "At full speed during peak hours, so the scan finishes sooner" },
+        { "id": "b", "text": "In a maintenance window, with the request rate limited" },
+        { "id": "c", "text": "Only against the test network, never production" },
+        { "id": "d", "text": "With the host firewall switched off for the scan" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A scan sends many requests, so a maintenance window and a rate limit keep the load away from customers. Full speed at peak makes the slowdown worse, skipping production leaves the real systems unchecked, and turning off the firewall changes the result and weakens the host.",
+    "acronyms": [],
+    "searchTerm": "scan maintenance window rate limit",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A vulnerability team cannot say how many devices sit on its network. Which tool closes that gap first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Address management, which shows every address in use" },
+        { "id": "b", "text": "A scanner that scores every finding it reports on each host" },
+        { "id": "c", "text": "A firewall that blocks traffic from unknown hosts" },
+        { "id": "d", "text": "A patch server that pushes updates to known hosts" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Address management records which addresses are assigned and to what, so a device that answers on an unassigned address stands out. A scanner only reports hosts it is told to scan, a firewall blocks traffic without listing assets, and a patch server can only reach hosts it already knows.",
+    "acronyms": ["IPAM"],
+    "searchTerm": "address management unknown devices",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A company wants an early warning when a cloud storage bucket is made public by mistake. Which tool is built for that job?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A source code review tool that reads the application" },
+        { "id": "b", "text": "A network scanner that probes open ports" },
+        { "id": "c", "text": "A posture tool that compares cloud settings with a baseline" },
+        { "id": "d", "text": "A backup tool that copies the bucket each night" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Cloud posture management reads the account configuration and flags a setting that departs from the approved baseline, such as public access on a bucket. A code review reads source files, a port scan sees services rather than storage permissions, and a backup copies data without judging who can read it.",
+    "acronyms": ["CSPM"],
+    "searchTerm": "cloud posture public bucket",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A team reviews its own application code before a release. What can this review find that a network scan cannot?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A server that answers on an unexpected port" },
+        { "id": "b", "text": "A hardcoded password left in a source file" },
+        { "id": "c", "text": "A backup that has never been restored" },
+        { "id": "d", "text": "A switch that runs an old firmware version" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Reading the code shows secrets and unsafe logic before anything is deployed, which a scan of a running host cannot see. An unexpected port and old switch firmware are found by scanning the network, and restore testing is a backup task, not a code review.",
+    "acronyms": [],
+    "searchTerm": "source code review hardcoded secret",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 1,
+    "stem": "What does the base score of a published severity rating describe?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The chance that the flaw is used against this company" },
+        { "id": "b", "text": "The severity of the flaw itself, before local factors" },
+        { "id": "c", "text": "The number of hosts in the estate that run the software" },
+        { "id": "d", "text": "The staff hours needed to install the patch" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The base score rates the flaw on its own: how it is reached, how hard it is to use and what it would affect. It does not know your estate, so it says nothing about how likely an attack is here, how many hosts you run or how long a fix takes. Those local facts go into the environmental score and your own prioritisation.",
+    "acronyms": ["CVSS"],
+    "searchTerm": "base score severity meaning",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "stem": "A flaw scores 9.8 on its own, but the affected service sits behind a blocking rule and holds no data. Which score should the team use to set its priority?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The base score, because it stays the same for every company that runs it" },
+        { "id": "b", "text": "The score from the scanner that found it first" },
+        { "id": "c", "text": "The environmental score, which weighs local controls and assets" },
+        { "id": "d", "text": "The score of the next most severe finding on the host" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The environmental score adjusts the base rating for the controls already in place and for how much the affected asset matters, which is exactly this situation. The base score ignores those facts, the scanner that found the flaw does not change its severity, and another finding's score says nothing about this one.",
+    "acronyms": ["CVSS"],
+    "searchTerm": "environmental score local controls",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A penetration test report shows a working attack against a payroll service, with screenshots of the data it reached. How should the team use this report?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Treat every finding as critical because a person found it" },
+        { "id": "b", "text": "Ignore findings the scanner did not also report" },
+        { "id": "c", "text": "File the report and wait for the next scheduled scan" },
+        { "id": "d", "text": "Raise priority where the proof of exploit applies" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A demonstrated attack is strong evidence that the flaw is reachable and worth fixing, so it raises priority for that finding. Not every finding in a report is critical, a scanner may simply have missed a flaw that a person proved, and waiting leaves a proven path open.",
+    "acronyms": [],
+    "searchTerm": "penetration test report proof",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "stem": "Four findings compete for the same maintenance window. Which one should be fixed first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A high score on an isolated test server with no data" },
+        { "id": "b", "text": "A medium score on an exposed server with customer records, under active attack" },
+        { "id": "c", "text": "A critical score on a retired server that is switched off and holds no data at all" },
+        { "id": "d", "text": "A low score on a laptop that is offline all week" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Exposure, asset value and active attacks together make this the most urgent finding, even though its score is not the highest. The isolated test server limits the damage, the retired server is not running, and the offline laptop is both low risk and hard to reach.",
+    "acronyms": [],
+    "searchTerm": "prioritize exposure active attacks",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A high-severity flaw has no vendor patch yet, and the vendor publishes a rule that blocks the known attack. What should the team do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Wait for the patch and accept the exposure meanwhile" },
+        { "id": "b", "text": "Remove the server from the asset list until the patch ships" },
+        { "id": "c", "text": "Lower the finding to low severity and close it" },
+        { "id": "d", "text": "Add the vendor rule at the web firewall as a temporary control" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A blocking rule is a compensating control: it reduces the chance of the known attack while the real fix is unavailable. Waiting leaves the flaw open, hiding the server from the asset list does not protect it, and lowering the severity changes the record rather than the risk.",
+    "acronyms": ["WAF"],
+    "searchTerm": "compensating control no patch",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 1,
+    "stem": "An administrator reports that a patch is installed on a server. How should the vulnerability team verify the fix?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Rescan the host and confirm the finding is gone" },
+        { "id": "b", "text": "Close the ticket as soon as the change window ends" },
+        { "id": "c", "text": "Wait for the next quarterly scan to check" },
+        { "id": "d", "text": "Ask the vendor to confirm the patch works" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A rescan tests the host itself and shows whether the finding still appears, which is direct evidence. Closing on the change window assumes success, a quarterly wait leaves the flaw unconfirmed for months, and the vendor cannot see this host.",
+    "acronyms": [],
+    "searchTerm": "verify fix rescan",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A scan reports a flaw in a service that the host does not run. What is the right first step?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Close it as a false positive without checking" },
+        { "id": "b", "text": "Reproduce the finding by hand, then close it if it does not hold" },
+        { "id": "c", "text": "Patch the host anyway, to be safe, even though the service is absent" },
+        { "id": "d", "text": "Raise its severity so someone checks it later" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A quick manual check confirms whether the service is really there, and only then is closing it as a false positive safe. Closing blind may hide a real flaw, patching a service that is not installed wastes a change window, and raising severity does not answer the question.",
+    "acronyms": [],
+    "searchTerm": "false positive reproduce finding",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "stem": "The business decides not to fix a medium finding before the next release. What must the team record?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Nothing, because the business owns the decision and carries the risk" },
+        { "id": "b", "text": "Only the date of the decision" },
+        { "id": "c", "text": "A note that the scanner was wrong" },
+        { "id": "d", "text": "The owner, the reason and an expiry date for the acceptance" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A risk acceptance needs an accountable owner, the reason it is safe to wait and a date when it is reviewed again. Recording nothing leaves no trace, a date alone names no one, and calling the scanner wrong is false unless the finding was checked and disproved.",
+    "acronyms": [],
+    "searchTerm": "risk acceptance expiry owner",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A team has more findings than it can fix this month. Which order follows a severity-based fix time?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The oldest findings first, whatever their severity" },
+        { "id": "b", "text": "The findings that are quickest to patch first" },
+        { "id": "c", "text": "The most severe findings first, within the agreed time" },
+        { "id": "d", "text": "The findings on the newest servers first" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A fix time tied to severity puts the dangerous flaws first and keeps the promise made for each band. Age, ease and server age are not measures of risk, so they can leave a critical flaw open while easy low findings are closed.",
+    "acronyms": ["SLA"],
+    "searchTerm": "remediation time by severity",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 1,
+    "stem": "What does a bug bounty program add to a vulnerability management process?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It replaces the need for internal scanning" },
+        { "id": "b", "text": "It hides every flaw from the public until a patch is ready to ship" },
+        { "id": "c", "text": "It tests staff awareness with fake phishing mail" },
+        { "id": "d", "text": "It pays outside researchers for valid flaws under set rules" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A bounty program invites outside researchers to report flaws within a published scope and pays for valid reports. It adds a source of findings rather than replacing scans, it does not control publication by itself, and phishing tests are an awareness activity.",
+    "acronyms": [],
+    "searchTerm": "bug bounty program scope",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "An outside researcher finds a flaw and wants to report it. What does a responsible disclosure policy tell that person?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Which flaws the company already knows about and has fixed" },
+        { "id": "b", "text": "How to report the flaw and when it may be published" },
+        { "id": "c", "text": "How to reach the production network directly" },
+        { "id": "d", "text": "That every report earns a payment" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The policy sets the reporting route, the time the company needs to fix the flaw and when the researcher may publish. It does not list known flaws, it never grants network access, and payment belongs to a bounty program, not to disclosure rules.",
+    "acronyms": [],
+    "searchTerm": "responsible disclosure policy timeline",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A security manager asks for a monthly vulnerability report. Which content serves that audience best?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The names of the analysts who ran each scan and their hours" },
+        { "id": "b", "text": "The full scanner output for every host" },
+        { "id": "c", "text": "Open findings by severity and the time taken to fix them" },
+        { "id": "d", "text": "The vendor price list for each scanning tool" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A manager needs the trend and the backlog: how many findings are open at each severity and how quickly they are closed. Analyst names and tool prices say nothing about risk, and raw output for every host hides the trend in detail.",
+    "acronyms": [],
+    "searchTerm": "vulnerability report open findings",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "stem": "A scan of the plant network may crash an old controller that cannot be patched. How should the team handle that device?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Scan it at full speed to get complete results in one pass" },
+        { "id": "b", "text": "Switch the device off for the length of the scan" },
+        { "id": "c", "text": "Add it to the deny list and stop tracking it" },
+        { "id": "d", "text": "Exclude it from the active scan and check it another way" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A fragile controller is checked with a passive method or a vendor-approved test, so the scan cannot take the plant down. A full-speed scan risks an outage, switching the device off stops production, and dropping it from tracking leaves it unmanaged.",
+    "acronyms": ["OT"],
+    "searchTerm": "fragile controller passive check",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A company wants scan results from laptops that are often away from the office. Which approach fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An agent on the laptop that reports when it next connects" },
+        { "id": "b", "text": "A nightly network scan of the office subnet" },
+        { "id": "c", "text": "A quarterly review of the asset list" },
+        { "id": "d", "text": "A firewall rule that blocks the laptops while away" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "An agent runs on the device and sends its findings whenever the device reaches the network, so travel does not hide it. A subnet scan misses devices that are elsewhere, an asset list shows ownership rather than flaws, and blocking the laptops does not scan them.",
+    "acronyms": [],
+    "searchTerm": "agent based scanning remote laptops",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 1,
+    "stem": "Which sentence states the difference between a vulnerability and an exploit?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A vulnerability is the weakness; an exploit is a way to use it" },
+        { "id": "b", "text": "A vulnerability is an attack; an exploit is the damage it does" },
+        { "id": "c", "text": "A vulnerability is a patch; an exploit is the flaw it fixes" },
+        { "id": "d", "text": "A vulnerability is a scan; an exploit is its report" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The vulnerability is the flaw itself, and the exploit is the technique or code that takes advantage of it. An attack is the event, damage is the result, a patch is the fix, and a scan is how the flaw is found.",
+    "acronyms": [],
+    "searchTerm": "vulnerability versus exploit",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "How often should an estate be scanned for vulnerabilities?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Once a year, at the same time as the external audit" },
+        { "id": "b", "text": "Only when a breach is suspected" },
+        { "id": "c", "text": "On a set schedule, and again after major changes" },
+        { "id": "d", "text": "Only when a new scanner is bought" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A regular schedule catches new flaws, and an extra scan after a major change catches what the change introduced. A yearly scan leaves months of exposure, waiting for a breach is too late, and a purchase is not a security event.",
+    "acronyms": [],
+    "searchTerm": "scan schedule after changes",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "An old server runs software that the vendor no longer supports and cannot be patched. What is the best remediation?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Keep it running but move it to a quieter network" },
+        { "id": "b", "text": "Add a second scanner to watch it more often" },
+        { "id": "c", "text": "Lower its findings to informational" },
+        { "id": "d", "text": "Remove the system from service and retire its data" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "When no patch will ever come, taking the system out of service removes the risk instead of managing it forever. A quieter network still exposes it, more scanning only reports the same flaws, and lowering severity does not change the danger.",
+    "acronyms": [],
+    "searchTerm": "unsupported system decommission",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "Which TWO facts make a finding more urgent than its score alone suggests?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Attacks that use the flaw are seen in the wild" },
+        { "id": "b", "text": "The scanner was installed last year" },
+        { "id": "c", "text": "The host is internet-facing and holds customer records" },
+        { "id": "d", "text": "The report runs to many pages" },
+        { "id": "e", "text": "The analyst who ran the scan is on leave" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "Active attacks raise the chance of use, and an exposed host with valuable data raises the damage if it is used. The scanner's age, the report length and the analyst's leave say nothing about this finding's risk.",
+    "acronyms": [],
+    "searchTerm": "urgency active attacks exposed host",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "Which TWO are identification methods named in this objective?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Cloud security posture management" },
+        { "id": "b", "text": "Password spraying" },
+        { "id": "c", "text": "Source code review" },
+        { "id": "d", "text": "Shoulder surfing" },
+        { "id": "e", "text": "Disk defragmentation" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "Posture management and code review both look for weaknesses before they are used. Password spraying and shoulder surfing are attacks, and defragmentation is a disk maintenance task.",
+    "acronyms": ["CSPM"],
+    "searchTerm": "identification methods posture code review",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "stem": "Which TWO steps verify that a fix actually worked?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Rescan the host and check the finding is gone" },
+        { "id": "b", "text": "Close the ticket at the end of the change window" },
+        { "id": "c", "text": "Try the known attack against the patched host and see it fail" },
+        { "id": "d", "text": "Ask the vendor to remove the finding" },
+        { "id": "e", "text": "Lower the severity to low" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "A rescan and a controlled retry of the known attack both test the host itself. Closing on schedule assumes the fix worked, the vendor cannot change your finding, and lowering severity hides the result.",
+    "acronyms": [],
+    "searchTerm": "verify remediation rescan retest",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "stem": "Which THREE belong in an external vulnerability reporting program?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A published scope that names the systems in bounds" },
+        { "id": "b", "text": "A promise to pay for every report received" },
+        { "id": "c", "text": "A stated time in which the company will respond" },
+        { "id": "d", "text": "Safe harbor for researchers who follow the rules" },
+        { "id": "e", "text": "A list of internal staff passwords" },
+        { "id": "f", "text": "A rule that no report is ever published" }
+      ]
+    },
+    "answer": { "correct": ["a", "c", "d"] },
+    "explanation": "A scope tells researchers what they may test, a response time sets expectations, and safe harbor protects those who follow the rules. Paying for every report invites junk, a password list is a secret, and a ban on publication discourages careful research.",
+    "acronyms": [],
+    "searchTerm": "external reporting scope safe harbor",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-data-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Use the monthly vulnerability table to answer each question.",
+    "payload": {
+      "caption": "Findings by severity for March",
+      "columns": ["Severity", "Open", "Fixed this month", "Past due"],
+      "rows": [
+        ["Critical", "4", "6", "1"],
+        ["High", "12", "10", "3"],
+        ["Medium", "20", "14", "5"],
+        ["Low", "9", "8", "2"]
+      ],
+      "fields": [
+        {
+          "id": "open",
+          "label": "Total findings still open",
+          "options": [
+            { "id": "45", "text": "45" },
+            { "id": "40", "text": "40" },
+            { "id": "50", "text": "50" }
+          ]
+        },
+        {
+          "id": "critical",
+          "label": "Share of critical findings fixed this month",
+          "options": [
+            { "id": "60", "text": "60%" },
+            { "id": "40", "text": "40%" },
+            { "id": "6", "text": "6%" }
+          ]
+        },
+        {
+          "id": "late",
+          "label": "Findings past their fix date",
+          "options": [
+            { "id": "11", "text": "11" },
+            { "id": "9", "text": "9" },
+            { "id": "14", "text": "14" }
+          ]
+        },
+        {
+          "id": "first",
+          "label": "Severity to work first",
+          "options": [
+            { "id": "crit", "text": "Critical" },
+            { "id": "med", "text": "Medium" },
+            { "id": "low", "text": "Low" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "open": "45", "critical": "60", "late": "11", "first": "crit" } },
+    "explanation": "Open findings are 4 + 12 + 20 + 9 = 45. Critical fixed is 6 of 10 critical findings in total, so 60%. Past due is 1 + 3 + 5 + 2 = 11. Critical findings carry the most risk, so they are worked first.",
+    "partExplanations": {
+      "open": "Add the open column: 4 + 12 + 20 + 9 = 45.",
+      "critical": "Six fixed out of 4 open plus 6 fixed is 6 of 10, or 60%.",
+      "late": "Add the past due column: 1 + 3 + 5 + 2 = 11.",
+      "first": "Critical findings are fixed before lower severities."
+    },
+    "acronyms": [],
+    "searchTerm": "vulnerability table open findings",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-diagram-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Label each stage of the vulnerability management workflow.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        { "id": "n1", "x": 20, "y": 30, "w": 100, "h": 50, "text": "1" },
+        { "id": "n2", "x": 140, "y": 30, "w": 100, "h": 50, "text": "2" },
+        { "id": "n3", "x": 260, "y": 30, "w": 100, "h": 50, "text": "3" },
+        { "id": "n4", "x": 380, "y": 30, "w": 100, "h": 50, "text": "4" },
+        { "id": "n5", "x": 500, "y": 30, "w": 80, "h": 50, "text": "5" }
+      ],
+      "edges": [
+        { "from": "n1", "to": "n2" },
+        { "from": "n2", "to": "n3" },
+        { "from": "n3", "to": "n4" },
+        { "from": "n4", "to": "n5" }
+      ],
+      "zones": [
+        { "id": "z1", "x": 20, "y": 110, "name": "Stage 1: identify" },
+        { "id": "z2", "x": 140, "y": 110, "name": "Stage 2: prioritize" },
+        { "id": "z3", "x": 260, "y": 110, "name": "Stage 3: remediate" },
+        { "id": "z4", "x": 380, "y": 110, "name": "Stage 4: verify" },
+        { "id": "z5", "x": 500, "y": 110, "name": "Stage 5: report" }
+      ],
+      "labels": [
+        { "id": "l1", "text": "Identify" },
+        { "id": "l2", "text": "Prioritize" },
+        { "id": "l3", "text": "Remediate" },
+        { "id": "l4", "text": "Verify" },
+        { "id": "l5", "text": "Report" }
+      ]
+    },
+    "answer": { "placements": { "z1": "l1", "z2": "l2", "z3": "l3", "z4": "l4", "z5": "l5" } },
+    "explanation": "The workflow finds weaknesses, ranks them, fixes them, checks the fix and reports the result. Reporting comes last because it uses the verified outcome.",
+    "partExplanations": {
+      "z1": "Scanning and code review identify the findings.",
+      "z2": "Severity, exposure and asset value set the order.",
+      "z3": "Patching or a compensating control removes the risk.",
+      "z4": "A rescan or retest confirms the finding is closed.",
+      "z5": "The verified result goes to the internal or external report."
+    },
+    "acronyms": [],
+    "searchTerm": "vulnerability workflow stages",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-config-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "Choose the best action for each finding.",
+    "payload": {
+      "fields": [
+        {
+          "id": "patch",
+          "label": "Critical flaw, vendor patch ready, host in the maintenance window",
+          "options": [
+            { "id": "now", "text": "Patch now" },
+            { "id": "accept", "text": "Accept the risk for a quarter" },
+            { "id": "watch", "text": "Watch it with a second scanner" }
+          ]
+        },
+        {
+          "id": "rule",
+          "label": "High flaw with no patch, vendor publishes a blocking rule",
+          "options": [
+            { "id": "block", "text": "Add the blocking rule" },
+            { "id": "log", "text": "Turn off logging on the service" },
+            { "id": "low", "text": "Lower the severity" }
+          ]
+        },
+        {
+          "id": "retire",
+          "label": "Medium flaw on a retired system that holds no data",
+          "options": [
+            { "id": "off", "text": "Decommission the system" },
+            { "id": "next", "text": "Patch it next year" },
+            { "id": "scan", "text": "Add a second scanner" }
+          ]
+        },
+        {
+          "id": "accept",
+          "label": "Low flaw that cannot be fixed before the next release",
+          "options": [
+            { "id": "record", "text": "Record the acceptance with an owner and expiry" },
+            { "id": "delete", "text": "Delete the finding" },
+            { "id": "fixed", "text": "Mark it fixed" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "patch": "now", "rule": "block", "retire": "off", "accept": "record" } },
+    "explanation": "A ready patch in a maintenance window is fixed at once. With no patch, a vendor blocking rule is the compensating control. A retired system with no data is removed from service. A flaw that must wait is accepted on record, with an owner and an expiry date.",
+    "partExplanations": {
+      "patch": "The patch is ready and the window is open, so fix it now.",
+      "rule": "The blocking rule reduces the known attack until a patch exists.",
+      "retire": "Removing the system from service ends the exposure.",
+      "accept": "A recorded acceptance names an owner and a review date."
+    },
+    "acronyms": [],
+    "searchTerm": "remediation action per finding",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-3-hotspot-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A scan report lists the findings below. Select every finding that must be fixed before the internet-facing server returns to service.",
+    "payload": {
+      "width": 480,
+      "height": 260,
+      "nodes": [
+        { "id": "n1", "x": 10, "y": 10, "w": 460, "h": 36, "text": "Critical: remote code execution, patch ready" },
+        { "id": "n2", "x": 10, "y": 52, "w": 460, "h": 36, "text": "High: old TLS version still enabled" },
+        { "id": "n3", "x": 10, "y": 94, "w": 460, "h": 36, "text": "Medium: verbose error page shows a path" },
+        { "id": "n4", "x": 10, "y": 136, "w": 460, "h": 36, "text": "Critical: flaw in a service not installed" },
+        { "id": "n5", "x": 10, "y": 178, "w": 460, "h": 36, "text": "High: default admin password on the console" },
+        { "id": "n6", "x": 10, "y": 220, "w": 460, "h": 36, "text": "Low: server banner names the product" }
+      ],
+      "spots": [
+        { "id": "s1", "x": 10, "y": 10, "w": 460, "h": 36, "name": "Critical: remote code execution, patch ready" },
+        { "id": "s2", "x": 10, "y": 52, "w": 460, "h": 36, "name": "High: old TLS version still enabled" },
+        { "id": "s3", "x": 10, "y": 94, "w": 460, "h": 36, "name": "Medium: verbose error page shows a path" },
+        { "id": "s4", "x": 10, "y": 136, "w": 460, "h": 36, "name": "Critical: flaw in a service not installed" },
+        { "id": "s5", "x": 10, "y": 178, "w": 460, "h": 36, "name": "High: default admin password on the console" },
+        { "id": "s6", "x": 10, "y": 220, "w": 460, "h": 36, "name": "Low: server banner names the product" }
+      ]
+    },
+    "answer": { "selected": ["s1", "s2", "s5"] },
+    "explanation": "The ready remote-code-execution patch, the old TLS version and the default console password all expose the server now. The verbose error page is a lower risk that can wait, the service in the fourth line is not installed, and the banner is a low finding.",
+    "partExplanations": {
+      "s1": "A patched remote code execution flaw is fixed before the server returns.",
+      "s2": "An old TLS version weakens every connection to the server.",
+      "s5": "A default admin password gives away the console.",
+      "s3": "A verbose error page is a medium finding that can wait.",
+      "s4": "The affected service is not installed, so the finding does not apply.",
+      "s6": "The product banner is a low finding."
+    },
+    "acronyms": ["TLS"],
+    "searchTerm": "findings to fix before service",
+    "status": "approved"
+  }
+]

@@ -1,1 +1,808 @@
-[]
+[
+  {
+    "id": "sy8-4-1-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A retail company runs every server and workstation on one flat network. After one workstation is infected, the malware reaches the payment servers within minutes. Which control most directly limits that spread?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A longer minimum password length" },
+        { "id": "b", "text": "Network segmentation" },
+        { "id": "c", "text": "Full disk encryption" },
+        { "id": "d", "text": "A stricter email filter" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Segmentation puts systems into separate zones with controlled paths between them, so an infected host cannot reach the payment servers directly. A longer password and full disk encryption protect credentials and stored data but do not stop traffic between hosts, and an email filter only guards one entry path.",
+    "acronyms": [],
+    "searchTerm": "segmentation limits malware spread",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 1,
+    "stem": "An administrator builds a new file server and leaves the vendor's sample services and default accounts in place. Which hardening step should come first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Remove unused services and default accounts" },
+        { "id": "b", "text": "Add the server to the backup schedule" },
+        { "id": "c", "text": "Install a second antivirus product" },
+        { "id": "d", "text": "Move the server to the busiest network segment" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Hardening starts by removing what the server does not need, because every unused service and default account is an entry point. A backup protects data after a loss but does not reduce exposure, a second antivirus adds little, and moving the server to a busier segment increases its reach.",
+    "acronyms": [],
+    "searchTerm": "harden server remove unused services",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "An analyst must open an attachment from an unknown sender to see what it does. Which control lets the file run while keeping the analyst's workstation safe?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A full disk backup of the workstation" },
+        { "id": "b", "text": "A longer screen lock timeout" },
+        { "id": "c", "text": "A sandbox" },
+        { "id": "d", "text": "A host firewall rule that blocks all outbound traffic" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A sandbox runs the file in an isolated environment, so any harmful action stays away from the real workstation. A backup restores data after damage, a screen lock timeout only affects idle sessions, and blocking all outbound traffic stops the file from working without isolating it.",
+    "acronyms": [],
+    "searchTerm": "sandbox run suspicious attachment",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 1,
+    "stem": "A security team places a server that looks like a payroll system on a separated network. No real data is on it, and every connection to it raises an alert. What is this server?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A backup replica" },
+        { "id": "b", "text": "A jump host" },
+        { "id": "c", "text": "A load balancer" },
+        { "id": "d", "text": "A honeypot" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A honeypot is a decoy system with no production role, so any contact with it is suspicious and worth studying. A backup replica holds real data, a jump host is a real access path for administrators, and a load balancer spreads real traffic.",
+    "acronyms": [],
+    "searchTerm": "honeypot decoy server alert",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 3,
+    "stem": "A finance share holds a file named `2026_bonus_plan.xlsx` that no employee needs to open. The security team is alerted the moment anyone opens it. Which deception control is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A honeyfile" },
+        { "id": "b", "text": "A canary account" },
+        { "id": "c", "text": "A honeynet" },
+        { "id": "d", "text": "A honeytoken in a database row" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A honeyfile is a decoy document that alerts when it is opened, which is exactly what the planted spreadsheet does. A canary account is a decoy sign-in identity, a honeynet is a group of decoy systems, and a honeytoken is a decoy data value such as a fake record.",
+    "acronyms": [],
+    "searchTerm": "honeyfile decoy document alert",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A company creates a sign-in identity that no employee uses and that has no permissions beyond reading one empty folder. Any use of it pages the security team. What is this identity called?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A service account" },
+        { "id": "b", "text": "An emergency access account" },
+        { "id": "c", "text": "A canary account" },
+        { "id": "d", "text": "A group managed service account" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A canary account is a decoy identity that should never be used, so any sign-in is a strong signal of an intruder. A service account runs an application, an emergency access account is a real break-glass path, and a group managed service account is a real account whose password the domain manages.",
+    "acronyms": [],
+    "searchTerm": "canary account decoy sign-in",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 1,
+    "stem": "A sales manager loses a company phone that holds customer notes. Which control removes the company data from that phone without touching the manager's personal photos?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A longer device passcode" },
+        { "id": "b", "text": "A selective wipe from the mobile device management system" },
+        { "id": "c", "text": "A factory reset of the phone" },
+        { "id": "d", "text": "A new subscriber identity card" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Mobile device management can remove only the managed work profile, which clears company data and leaves personal files alone. A passcode helps if the phone is found, a factory reset destroys personal data too, and a new subscriber card does not erase anything already stored.",
+    "acronyms": ["MDM"],
+    "searchTerm": "MDM selective wipe lost phone",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A hospital wants only a short list of approved clinical programs to run on its nursing station computers, and every other program must be blocked. Which application control fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A block list of known bad programs" },
+        { "id": "b", "text": "A content filter on web traffic" },
+        { "id": "c", "text": "A host firewall with open outbound rules" },
+        { "id": "d", "text": "An allow list of approved programs" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "An allow list permits only the named programs and blocks everything else, which matches the requirement. A block list stops only the programs already known to be bad, a content filter acts on web pages rather than installed programs, and an open host firewall does not control which programs run.",
+    "acronyms": [],
+    "searchTerm": "application allow list approved programs",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A sensor on the network copies traffic and raises an alert when it matches a known attack pattern, but it never blocks the traffic. Which device is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A network-based intrusion detection system" },
+        { "id": "b", "text": "A network-based intrusion prevention system" },
+        { "id": "c", "text": "A web application firewall" },
+        { "id": "d", "text": "A unified threat management appliance" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A detection system watches a copy of the traffic and alerts without changing it, which is what the sensor does. A prevention system sits inline and drops the traffic, a web application firewall filters requests to one application, and a unified threat management appliance combines several blocking functions.",
+    "acronyms": ["NIDS"],
+    "searchTerm": "NIDS alerts without blocking",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 3,
+    "stem": "A workstation starts a process that tries to change a protected system file. The agent on that workstation stops the process at once. Which control acted?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A network-based intrusion detection system" },
+        { "id": "b", "text": "A wireless intrusion prevention system" },
+        { "id": "c", "text": "A host-based intrusion prevention system" },
+        { "id": "d", "text": "A centralized web proxy" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A host-based prevention system runs on the endpoint and can block a local action, which is what stopped the process. A network detection system only watches traffic, a wireless prevention system guards the wireless network, and a web proxy filters web requests rather than local file changes.",
+    "acronyms": ["HIPS"],
+    "searchTerm": "HIPS blocks local process",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "An attacker sets up an access point that copies the office network name to collect staff sign-ins. Which control is built to find and block that access point?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A host-based intrusion detection system" },
+        { "id": "b", "text": "A wireless intrusion prevention system" },
+        { "id": "c", "text": "A data loss prevention tool" },
+        { "id": "d", "text": "A web application firewall" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A wireless prevention system watches the radio space for rogue access points and can block them. A host detection system sees only one computer, a data loss prevention tool watches data leaving, and a web application firewall protects a web application from bad requests.",
+    "acronyms": ["WIPS"],
+    "searchTerm": "WIPS rogue access point",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A public web store keeps receiving requests that try to inject database commands through its search box. Which control inspects those requests and blocks the malicious ones?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A stateful packet filter on the network edge" },
+        { "id": "b", "text": "A virtual private network concentrator" },
+        { "id": "c", "text": "A mobile device management server" },
+        { "id": "d", "text": "A web application firewall" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A web application firewall reads the content of web requests and blocks patterns such as injected database commands. A packet filter looks only at addresses and ports, a virtual private network concentrator serves remote staff, and a mobile device management server manages phones and tablets.",
+    "acronyms": ["WAF"],
+    "searchTerm": "WAF blocks injection requests",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A sign-in page is hit by thousands of password guesses each minute from one address. Which firewall setting slows the guesses without blocking honest users?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Rate limiting on requests" },
+        { "id": "b", "text": "A rule that allows all traffic from that address" },
+        { "id": "c", "text": "A longer session timeout" },
+        { "id": "d", "text": "A wider address range in the allow rule" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Rate limiting caps how many requests a source may send in a period, so the guesses slow down while normal traffic continues. Allowing all traffic or widening the allow rule helps the attacker, and a longer session timeout does not affect the rate of new attempts.",
+    "acronyms": [],
+    "searchTerm": "rate limiting password guesses",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 1,
+    "stem": "A small branch office wants one appliance that provides a firewall, intrusion prevention, antivirus scanning and content filtering. Which device fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A load balancer" },
+        { "id": "b", "text": "A virtual private network concentrator" },
+        { "id": "c", "text": "A unified threat management appliance" },
+        { "id": "d", "text": "A packet analyzer" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A unified threat management appliance bundles several security functions in one box, which suits a small site. A load balancer spreads traffic, a virtual private network concentrator serves remote access, and a packet analyzer only records traffic for review.",
+    "acronyms": ["UTM"],
+    "searchTerm": "UTM appliance branch office",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A support team keeps emailing files that hold full payment card numbers to outside addresses. Which control blocks those messages while allowing ordinary email?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A sender policy record on the mail domain" },
+        { "id": "b", "text": "A data loss prevention rule on the mail gateway" },
+        { "id": "c", "text": "A digital signature on every message" },
+        { "id": "d", "text": "A shorter mailbox retention period" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A data loss prevention rule inspects message content and blocks or quarantines the ones that match the card-number pattern. A sender policy record only says which servers may send for the domain, a signature proves origin rather than content, and a shorter retention period deletes mail after it has already gone out.",
+    "acronyms": ["DLP"],
+    "searchTerm": "DLP blocks card numbers email",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 3,
+    "stem": "A company wants one console that correlates endpoint activity with email, network and cloud logs to show the full path of an intrusion. Which tool class fits best?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Extended detection and response" },
+        { "id": "b", "text": "Endpoint detection and response" },
+        { "id": "c", "text": "Antivirus on each workstation" },
+        { "id": "d", "text": "A host-based intrusion detection system" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Extended detection and response collects and correlates signals from several sources, which is what the console must do. Endpoint detection and response stays on the endpoint, antivirus checks files on one host, and a host detection system watches a single computer.",
+    "acronyms": ["XDR", "EDR"],
+    "searchTerm": "XDR correlates multiple sources",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A visitor plugs a laptop into a meeting room wall port. The switch checks the device's patch level and antivirus state before it grants access, and it moves the laptop to a limited network when the checks fail. Which control is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A captive portal on the guest wireless" },
+        { "id": "b", "text": "A web application firewall" },
+        { "id": "c", "text": "Network access control with endpoint posture checks" },
+        { "id": "d", "text": "A virtual private network with split tunneling" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Network access control decides whether a device may join, and the posture check is what inspects its patch and antivirus state. A captive portal only asks a guest to accept terms, a web application firewall protects a web app, and a virtual private network gives remote access rather than checking a wall port.",
+    "acronyms": [],
+    "searchTerm": "network access control posture check",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A developer commits a file that holds a live cloud access key to a public code repository. Which control would have caught this before the commit left the developer's machine?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A code signing certificate" },
+        { "id": "b", "text": "Secrets scanning in the repository pipeline" },
+        { "id": "c", "text": "A static code analysis rule for unused variables" },
+        { "id": "d", "text": "A content filter on the office wireless" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Secrets scanning looks for key and password patterns in commits and can stop the push. A code signing certificate proves who built a release, a rule about unused variables does not look for secrets, and a wireless content filter does not inspect repository commits.",
+    "acronyms": [],
+    "searchTerm": "secrets scanning repository commit",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 3,
+    "stem": "A login form passes whatever the user types straight into a database query. Which application security control removes the risk of injected commands?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A secure cookie flag on the session" },
+        { "id": "b", "text": "A longer session timeout" },
+        { "id": "c", "text": "A web proxy that caches pages" },
+        { "id": "d", "text": "Input validation with parameterized queries" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Input validation rejects unexpected characters, and parameterized queries keep user text out of the command itself, so injected text cannot run. A secure cookie flag protects the session token, a longer timeout extends a session, and a caching proxy changes nothing about how the query is built.",
+    "acronyms": ["SQL"],
+    "searchTerm": "input validation parameterized queries",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A mail domain already publishes a sender policy record and signs its messages. The owner now wants receiving servers to quarantine messages that fail both checks. Which record sets that instruction?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A DMARC record with a quarantine policy" },
+        { "id": "b", "text": "A second sender policy record" },
+        { "id": "c", "text": "A brand indicator record" },
+        { "id": "d", "text": "A certificate revocation list" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A DMARC record tells receivers what to do when a message fails the sender policy and signature checks, and the policy can be none, quarantine or reject. A second sender policy record adds no policy, a brand indicator record only shows a logo in supporting mail clients, and a revocation list concerns certificates.",
+    "acronyms": ["DMARC", "SPF", "DKIM"],
+    "searchTerm": "DMARC quarantine policy record",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A software vendor wants customers to confirm that an installer came from the vendor and was not altered after release. Which practice provides both checks?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Publishing the installer on a faster download server" },
+        { "id": "b", "text": "Compressing the installer into a smaller archive" },
+        { "id": "c", "text": "Code signing the installer" },
+        { "id": "d", "text": "Adding a version number to the file name" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A code signature ties the file to the vendor's private key and covers its contents, so customers can check both origin and integrity. A faster server, a smaller archive and a version number in the name change nothing about who built the file or whether it was altered.",
+    "acronyms": [],
+    "searchTerm": "code signing installer integrity",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.1"],
+    "difficulty": 1,
+    "stem": "An administrator must set the same screen lock and update rules on 400 domain-joined workstations at once. Which operating system feature applies those settings centrally?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A local security policy on each workstation" },
+        { "id": "b", "text": "Group Policy" },
+        { "id": "c", "text": "A host firewall rule" },
+        { "id": "d", "text": "A disk encryption key" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Group Policy pushes settings from the directory to every joined computer, so one change reaches all 400. A local policy must be set on each machine, a firewall rule controls traffic rather than screen locks, and an encryption key protects stored data.",
+    "acronyms": ["OS"],
+    "searchTerm": "Group Policy central settings",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "After one workstation is compromised, which TWO controls most directly limit how far the attacker can move?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Network segmentation between user and server zones" },
+        { "id": "b", "text": "A longer password for the local administrator" },
+        { "id": "c", "text": "Least privilege on service accounts" },
+        { "id": "d", "text": "A nightly full backup of the workstation" },
+        { "id": "e", "text": "A larger mailbox quota for staff" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "Segmentation cuts the paths an attacker can take, and least privilege limits what a stolen service account can reach. A longer password slows one guess path but does not limit movement, a backup restores data after damage, and a mailbox quota has no security effect.",
+    "acronyms": [],
+    "searchTerm": "limit lateral movement segmentation privilege",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "Which THREE are deception and disruption controls?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A honeypot that records every connection" },
+        { "id": "b", "text": "A honeyfile that alerts when opened" },
+        { "id": "c", "text": "A canary account that pages the team on sign-in" },
+        { "id": "d", "text": "A firewall rule that allows web traffic" },
+        { "id": "e", "text": "A backup job that runs each night" },
+        { "id": "f", "text": "A patch that fixes a reported flaw" }
+      ]
+    },
+    "answer": { "correct": ["a", "b", "c"] },
+    "explanation": "A honeypot, a honeyfile and a canary account are all decoys that exist to catch activity that should not happen. A firewall allow rule, a nightly backup and a patch are ordinary protective or recovery measures, not deception.",
+    "acronyms": [],
+    "searchTerm": "deception controls honeypot honeyfile canary",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.1"],
+    "difficulty": 3,
+    "stem": "Which TWO protections run on the endpoint itself?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A network-based intrusion detection sensor" },
+        { "id": "b", "text": "A host-based intrusion detection agent" },
+        { "id": "c", "text": "A web application firewall" },
+        { "id": "d", "text": "A host-based intrusion prevention agent" },
+        { "id": "e", "text": "A wireless intrusion prevention system" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "Host-based detection and prevention agents are installed on the computer they watch. A network detection sensor and a wireless prevention system watch network traffic, and a web application firewall sits in front of a web application.",
+    "acronyms": ["HIDS", "HIPS", "NIDS", "WAF", "WIPS"],
+    "searchTerm": "host-based protection endpoint agents",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "stem": "A mail domain publishes a DMARC record. Which TWO checks does that record rely on?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A sender policy record that lists allowed sending servers" },
+        { "id": "b", "text": "A brand indicator record that supplies a logo" },
+        { "id": "c", "text": "A signature that covers the message headers and body" },
+        { "id": "d", "text": "A certificate revocation list for the web server" },
+        { "id": "e", "text": "A content filter that scans attachments" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "DMARC compares the sending server against the sender policy record and checks the message signature, then applies its policy. A brand indicator record only controls the logo, a revocation list concerns certificates, and an attachment filter is a separate control.",
+    "acronyms": ["DMARC", "SPF", "DKIM"],
+    "searchTerm": "DMARC relies on SPF and DKIM",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-data-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Use the edge firewall rule counts for one hour to answer each question.",
+    "payload": {
+      "caption": "Edge firewall rules, one hour",
+      "columns": ["Rule", "Action", "Port", "Requests"],
+      "rows": [
+        ["R1", "Allow", "443", "4200"],
+        ["R2", "Deny", "23", "310"],
+        ["R3", "Deny", "3389", "180"],
+        ["R4", "Allow", "80", "900"],
+        ["R5", "Deny", "Any", "60"]
+      ],
+      "fields": [
+        {
+          "id": "denied",
+          "label": "Total requests denied in the hour",
+          "options": [
+            { "id": "490", "text": "490" },
+            { "id": "550", "text": "550" },
+            { "id": "5650", "text": "5,650" }
+          ]
+        },
+        {
+          "id": "share",
+          "label": "Share of all requests that were denied",
+          "options": [
+            { "id": "25", "text": "About 25%" },
+            { "id": "10", "text": "About 10%" },
+            { "id": "50", "text": "About 50%" }
+          ]
+        },
+        {
+          "id": "top",
+          "label": "Rule that denied the most requests",
+          "options": [
+            { "id": "r2", "text": "R2" },
+            { "id": "r3", "text": "R3" },
+            { "id": "r5", "text": "R5" }
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Rule to review first, because it denies a service staff still need",
+          "options": [
+            { "id": "r1", "text": "R1" },
+            { "id": "r3", "text": "R3" },
+            { "id": "r4", "text": "R4" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "denied": "550", "share": "10", "top": "r2", "review": "r3" } },
+    "explanation": "The denied rows are R2, R3 and R5: 310 + 180 + 60 = 550. All requests total 4200 + 310 + 180 + 900 + 60 = 5650, and 550 of 5650 is about 10%. R2 denied the most at 310. R3 denies port 3389, the remote desktop service, so it is the rule to review when staff still need that access.",
+    "partExplanations": {
+      "denied": "310 + 180 + 60 = 550 denied requests.",
+      "share": "550 divided by 5650 is about 0.097, so about 10%.",
+      "top": "R2 denied 310 requests, more than R3 at 180 or R5 at 60.",
+      "review": "R3 blocks the remote desktop port, which staff may still need, so check it first."
+    },
+    "acronyms": [],
+    "searchTerm": "firewall rule counts denied requests",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-diagram-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Place each control at the layer where it belongs in this network.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [
+        { "id": "n1", "x": 20, "y": 40, "w": 110, "h": 60, "text": "1" },
+        { "id": "n2", "x": 170, "y": 40, "w": 110, "h": 60, "text": "2" },
+        { "id": "n3", "x": 320, "y": 40, "w": 110, "h": 60, "text": "3" },
+        { "id": "n4", "x": 470, "y": 40, "w": 110, "h": 60, "text": "4" }
+      ],
+      "edges": [
+        { "from": "n1", "to": "n2" },
+        { "from": "n2", "to": "n3" },
+        { "from": "n3", "to": "n4" }
+      ],
+      "zones": [
+        { "id": "z1", "x": 20, "y": 130, "name": "1 Internet edge" },
+        { "id": "z2", "x": 170, "y": 130, "name": "2 Screened subnet" },
+        { "id": "z3", "x": 320, "y": 130, "name": "3 Internal network" },
+        { "id": "z4", "x": 470, "y": 130, "name": "4 Endpoint" }
+      ],
+      "labels": [
+        { "id": "waf", "text": "Web application firewall" },
+        { "id": "nids", "text": "Network intrusion detection" },
+        { "id": "proxy", "text": "Centralized content filter" },
+        { "id": "edr", "text": "Endpoint detection and response" }
+      ]
+    },
+    "answer": { "placements": { "z1": "waf", "z2": "nids", "z3": "proxy", "z4": "edr" } },
+    "explanation": "The web application firewall faces the internet and filters requests to the public web service. The network detection sensor watches traffic in the screened subnet, the content filter controls what the internal network may reach, and the endpoint agent runs on the device itself.",
+    "partExplanations": {
+      "z1": "A web application firewall sits at the internet edge in front of the public service.",
+      "z2": "A network detection sensor watches traffic in the screened subnet.",
+      "z3": "A centralized content filter controls web access for the internal network.",
+      "z4": "An endpoint agent runs on the device, so it belongs at the endpoint."
+    },
+    "acronyms": [],
+    "searchTerm": "place security controls network layers",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-config-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A company is choosing controls for five needs. Pick the control that fits each need.",
+    "payload": {
+      "fields": [
+        {
+          "id": "programs",
+          "label": "Stop every program that is not on the approved list from running on laptops",
+          "options": [
+            { "id": "block", "text": "Application block list" },
+            { "id": "allow", "text": "Application allow list" },
+            { "id": "av", "text": "Antivirus signatures" }
+          ]
+        },
+        {
+          "id": "detect",
+          "label": "Record what a suspicious program does on a host and let an analyst respond",
+          "options": [
+            { "id": "fw", "text": "Host firewall" },
+            { "id": "patch", "text": "Patch management" },
+            { "id": "edr", "text": "Endpoint detection and response" }
+          ]
+        },
+        {
+          "id": "cards",
+          "label": "Stop payment card numbers from leaving in outbound email",
+          "options": [
+            { "id": "spf", "text": "Sender policy record" },
+            { "id": "dlp", "text": "Data loss prevention" },
+            { "id": "sig", "text": "Message signature" }
+          ]
+        },
+        {
+          "id": "guesses",
+          "label": "Slow repeated password guesses against the sign-in page",
+          "options": [
+            { "id": "timeout", "text": "Longer session timeout" },
+            { "id": "captcha", "text": "A larger login page" },
+            { "id": "rate", "text": "Rate limiting" }
+          ]
+        },
+        {
+          "id": "decoy",
+          "label": "Alert when anyone opens a decoy spreadsheet on a file share",
+          "options": [
+            { "id": "honeynet", "text": "Honeynet" },
+            { "id": "canary", "text": "Canary account" },
+            { "id": "honeyfile", "text": "Honeyfile" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "programs": "allow", "detect": "edr", "cards": "dlp", "guesses": "rate", "decoy": "honeyfile" } },
+    "explanation": "An allow list blocks everything not named, and endpoint detection and response records host activity for the analyst. Data loss prevention inspects outbound mail for card numbers, rate limiting caps repeated guesses, and a honeyfile is the decoy document that alerts when opened.",
+    "partExplanations": {
+      "programs": "Only an allow list blocks every program that is not approved.",
+      "detect": "Endpoint detection and response records host behavior and supports a response.",
+      "cards": "Data loss prevention matches card-number patterns in outbound mail.",
+      "guesses": "Rate limiting caps how often one source may try to sign in.",
+      "decoy": "A honeyfile is a decoy document that alerts when it is opened."
+    },
+    "acronyms": ["EDR", "DLP"],
+    "searchTerm": "choose control for each need",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-1-hotspot-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": ["4.1"],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A control inventory is shown. Select every control that runs on the host it protects.",
+    "payload": {
+      "width": 480,
+      "height": 220,
+      "nodes": [
+        { "id": "n1", "x": 10, "y": 10, "w": 220, "h": 40, "text": "Host intrusion detection agent" },
+        { "id": "n2", "x": 250, "y": 10, "w": 220, "h": 40, "text": "Web application firewall" },
+        { "id": "n3", "x": 10, "y": 90, "w": 220, "h": 40, "text": "Host intrusion prevention agent" },
+        { "id": "n4", "x": 250, "y": 90, "w": 220, "h": 40, "text": "Network intrusion sensor" },
+        { "id": "n5", "x": 10, "y": 170, "w": 220, "h": 40, "text": "Endpoint detection agent" },
+        { "id": "n6", "x": 250, "y": 170, "w": 220, "h": 40, "text": "Network traffic tap" }
+      ],
+      "spots": [
+        { "id": "hids", "x": 10, "y": 10, "w": 220, "h": 40, "name": "Host intrusion detection agent" },
+        { "id": "waf", "x": 250, "y": 10, "w": 220, "h": 40, "name": "Web application firewall" },
+        { "id": "hips", "x": 10, "y": 90, "w": 220, "h": 40, "name": "Host intrusion prevention agent" },
+        { "id": "nids", "x": 250, "y": 90, "w": 220, "h": 40, "name": "Network intrusion sensor" },
+        { "id": "edr", "x": 10, "y": 170, "w": 220, "h": 40, "name": "Endpoint detection agent" },
+        { "id": "tap", "x": 250, "y": 170, "w": 220, "h": 40, "name": "Network traffic tap" }
+      ]
+    },
+    "answer": { "selected": ["hids", "hips", "edr"] },
+    "explanation": "Host intrusion detection, host intrusion prevention and endpoint detection all install an agent on the computer they protect. A web application firewall, a network intrusion sensor and a traffic tap sit on the network path instead.",
+    "partExplanations": {
+      "hids": "The host detection agent runs on the computer it watches.",
+      "hips": "The host prevention agent runs on the computer and can block local actions.",
+      "edr": "The endpoint detection agent runs on the device and records its activity."
+    },
+    "acronyms": [],
+    "searchTerm": "host-based controls inventory",
+    "status": "approved"
+  }
+]

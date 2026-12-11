@@ -1,1 +1,751 @@
-[]
+[
+  {
+    "id": "sy8-4-2-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 1,
+    "stem": "A security team is starting an asset management program. What should it define before any device is bought or tracked?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The asset types in scope and an owner for each" },
+        { "id": "b", "text": "The scan schedule for the next quarter and the owner" },
+        { "id": "c", "text": "The disposal vendor's hourly rate" },
+        { "id": "d", "text": "The password length for the admin accounts" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Scope and ownership come first, because every later stage depends on knowing which assets are covered and who answers for them. A scan schedule is a monitoring detail, a vendor rate is a procurement detail, and password length is an access control setting; none of them says what the program covers.",
+    "acronyms": [],
+    "searchTerm": "asset management scope and ownership",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "Before a team buys a network video recorder, the security review asks for the vendor's patch history and end-of-support date. Which risk does this review reduce?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The device arriving with a damaged case and no spare parts" },
+        { "id": "b", "text": "The device losing vendor support while still in service" },
+        { "id": "c", "text": "The device using too much rack space" },
+        { "id": "d", "text": "The device shipping with the wrong power cable" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The patch history and the support date show whether the vendor will keep fixing the device for as long as it is needed, which is the main security question at procurement. A damaged case, rack space and a wrong cable are delivery or fit problems that a return or a spare part solves, and none of them leaves the device unpatched for years.",
+    "acronyms": [],
+    "searchTerm": "procurement vendor support end of life",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "A department buys 40 tablets on a corporate card and hands them out without telling the security team. What is the main security result?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The tablets cost more than the approved budget allowed" },
+        { "id": "b", "text": "The tablets cannot reach the internet or the file server" },
+        { "id": "c", "text": "The devices are unknown to the inventory and miss patches" },
+        { "id": "d", "text": "The tablets need a different charger and a new case" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "An asset that no one recorded is not scanned, patched or reviewed, so it becomes an unmanaged device on the network. The budget, connectivity and accessories are practical concerns, but they do not leave a device outside every control the way an unknown asset does.",
+    "acronyms": [],
+    "searchTerm": "unmanaged devices missing from inventory",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 1,
+    "stem": "A new employee receives a laptop. Which record keeps accountability clear?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The laptop's screen brightness setting and theme" },
+        { "id": "b", "text": "The employee's favourite browser" },
+        { "id": "c", "text": "The laptop's delivery box size" },
+        { "id": "d", "text": "The asset tag, the assigned user and the date" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The asset tag ties the physical unit to its record, and the user and date show who is accountable for it from when. Screen settings, browser choice and box size say nothing about custody or ownership.",
+    "acronyms": [],
+    "searchTerm": "asset assignment record custodian",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "A contractor needs a loan laptop for two weeks. What should the asset record show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The borrower, the return date and the asset tag" },
+        { "id": "b", "text": "The contractor's home address only" },
+        { "id": "c", "text": "The laptop's original purchase price and the invoice" },
+        { "id": "d", "text": "The name of the delivery driver" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A loan record needs the three facts that let the team chase the device: who has it, when it is due back, and which unit it is. A home address, a price and a driver's name do not show which laptop is out or when it should return.",
+    "acronyms": [],
+    "searchTerm": "loan device return date record",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "A scan finds a printer on the network that is not in the asset register. What is the correct first step?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Block the printer's network port and close the ticket" },
+        { "id": "b", "text": "Identify the device and add it to the register" },
+        { "id": "c", "text": "Replace the printer with a newer model" },
+        { "id": "d", "text": "Add every printer model to the allow list" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "An unknown device is a gap in the inventory, so the first step is to find out what it is and who owns it, then record it. Blocking the port may cut off a legitimate printer, replacing it is costly, and allowing every printer model would weaken control without closing the gap.",
+    "acronyms": [],
+    "searchTerm": "unknown device asset register discovery",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 3,
+    "stem": "An analyst compares the software inventory with the installed programs and finds a file-sharing tool on 30 hosts that no team requested. What does this show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A licence renewal is due next month" },
+        { "id": "b", "text": "The hosts need larger disks" },
+        { "id": "c", "text": "Unapproved software is in use on the hosts" },
+        { "id": "d", "text": "The inventory export is out of date by one day" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Software that no team requested and that is missing from the inventory is unapproved software, which puts those hosts outside the approved baseline. A licence date, disk space and a one-day export lag are ordinary housekeeping points, not a control gap on 30 hosts.",
+    "acronyms": [],
+    "searchTerm": "unapproved software installed baseline",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "A company has 500 licences for a design suite and the inventory shows 540 installs. Which risk does this create?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Slower drawing performance on the older hosts" },
+        { "id": "b", "text": "Loss of the design files" },
+        { "id": "c", "text": "Higher electricity use in the office" },
+        { "id": "d", "text": "Licence non-compliance and audit penalties" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "More installs than licences is a compliance breach that can bring penalties and forced removal of the software. Performance, file loss and power use are operational concerns, and none of them follows from a licence count.",
+    "acronyms": [],
+    "searchTerm": "software licence count compliance",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 1,
+    "stem": "A hard disk that held payroll data is leaving the building. Which action is correct?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Sanitize or destroy the media, and record the result" },
+        { "id": "b", "text": "Delete the files and empty the recycle bin before pickup" },
+        { "id": "c", "text": "Format it once and hand it to the courier" },
+        { "id": "d", "text": "Keep it in a desk drawer until next year" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Deleting files and a single quick format leave recoverable data on the disk, so the media must be sanitized with an approved method or destroyed, and the step must be recorded. Keeping the disk in a drawer leaves the data exposed and the asset open on the register.",
+    "acronyms": [],
+    "searchTerm": "media sanitization disposal record",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "After a server is removed from service, what must be updated in the asset register?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Its purchase order number and the invoice copy" },
+        { "id": "b", "text": "Its status, its owner and its disposal date" },
+        { "id": "c", "text": "Its rack unit height" },
+        { "id": "d", "text": "Its original install media" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The register must show that the server is no longer in service, who owned the decision and when it left, so scans and audits stop expecting it. A purchase order, rack height and install media describe the server while it was in use and do not close the record.",
+    "acronyms": [],
+    "searchTerm": "decommissioned server asset register status",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "A leased office copier goes back to the lessor. The copier stored scanned documents on an internal drive. What must happen first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The toner must be replaced" },
+        { "id": "b", "text": "The counter must be reset" },
+        { "id": "c", "text": "The drive must be sanitized and the step recorded" },
+        { "id": "d", "text": "The network cable must be returned with the copier" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A leased device can hold copies of scanned documents, so its storage must be sanitized before it leaves the site and the step must be recorded. Toner, a counter reset and a cable are handover details that leave the stored documents in place.",
+    "acronyms": [],
+    "searchTerm": "leased copier drive sanitization",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 3,
+    "stem": "A laptop is seized for an investigation. Why does each handler sign a form when the laptop moves?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "To show the laptop was switched off" },
+        { "id": "b", "text": "To record the laptop's battery level" },
+        { "id": "c", "text": "To prove the laptop was bought legally" },
+        { "id": "d", "text": "To show who held it at each step" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A signed handover at each move is the chain of custody, and it shows that the device was not tampered with between handlers. Power state, battery level and a purchase record do not show who had the device, so they cannot answer a challenge to the evidence.",
+    "acronyms": [],
+    "searchTerm": "chain of custody asset handover",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 1,
+    "stem": "A file holds customer bank details. What should its label show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Its classification and the handling rules for it" },
+        { "id": "b", "text": "The name of the person who typed the file" },
+        { "id": "c", "text": "The size of the file in megabytes" },
+        { "id": "d", "text": "The date the folder was created" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A label carries the classification and the handling rules, so anyone who opens the file knows how to store, share and dispose of it. The author, the size and the folder date are metadata that do not tell a reader how to protect the content.",
+    "acronyms": [],
+    "searchTerm": "data classification label handling rules",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "A firewall model stops receiving firmware updates next month but must stay in use for a year. What is the best response?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Turn off logging to reduce the load on the device" },
+        { "id": "b", "text": "Isolate it and plan a replacement" },
+        { "id": "c", "text": "Publish its management page to the internet" },
+        { "id": "d", "text": "Share its admin password with the team" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A device that no longer gets firmware fixes must be limited in what it can reach and replaced as soon as possible. Turning off logging removes the evidence of an attack, exposing the management page invites one, and sharing the admin password removes accountability.",
+    "acronyms": [],
+    "searchTerm": "unsupported device isolate replace",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "An inventory shows a reporting tool that the vendor stopped supporting two years ago. Which risk matters most?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The tool starts faster than it did before" },
+        { "id": "b", "text": "The tool uses less memory" },
+        { "id": "c", "text": "New flaws in the tool will not be fixed by anyone" },
+        { "id": "d", "text": "The tool's icons look old" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Without vendor support, a newly found flaw in the tool stays open, so the host keeps a known weakness. Faster start, lower memory use and old icons are cosmetic or performance points, and none of them leaves a security hole unpatched.",
+    "acronyms": [],
+    "searchTerm": "end of support software risk",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 1,
+    "stem": "Why does a data centre attach a barcode tag to each server?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "To make the server run cooler in the rack" },
+        { "id": "b", "text": "To increase the server's storage" },
+        { "id": "c", "text": "To speed up the network link" },
+        { "id": "d", "text": "To match the physical unit to its record in audits" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The tag ties the physical unit to its entry in the asset register, so an audit or a repair visit can confirm which server is which. Cooling, storage and link speed are hardware and network properties that a label cannot change.",
+    "acronyms": [],
+    "searchTerm": "asset tag physical inventory audit",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 3,
+    "stem": "A broker offers switches at half the usual price with no vendor warranty. What is the security concern?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The devices may be counterfeit and get no vendor patches" },
+        { "id": "b", "text": "The devices will use more power than the rack can supply" },
+        { "id": "c", "text": "The devices will be too heavy for the rack rails" },
+        { "id": "d", "text": "The devices will arrive in plain boxes with no manuals" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Hardware outside the vendor's supply chain may be counterfeit or altered, and it will not receive firmware fixes, which leaves a network device with no patch path. Power draw, weight and packaging are logistics points that a return or a spare part can settle.",
+    "acronyms": [],
+    "searchTerm": "counterfeit hardware supply chain risk",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "An employee leaves and returns a laptop. What should happen before it is reissued?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The screen should be cleaned before the next user takes it" },
+        { "id": "b", "text": "Wipe the disk, remove the account and update the record" },
+        { "id": "c", "text": "The battery should be replaced before reissue" },
+        { "id": "d", "text": "The keyboard layout should be changed for the next user" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The disk may hold the leaver's data, and the account may still be active, so both must go before the laptop reaches another user, and the register must show the change. Cleaning, a new battery and a keyboard layout are comfort details that leave the data and the account in place.",
+    "acronyms": [],
+    "searchTerm": "returned laptop wipe before reissue",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 3,
+    "stem": "A quarterly reconciliation finds 12 devices in the register that no longer exist and 4 devices on the network that are not registered. What does this show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The network is running at full capacity" },
+        { "id": "b", "text": "The register is complete and accurate" },
+        { "id": "c", "text": "The register has drifted from reality" },
+        { "id": "d", "text": "The scan tool is broken and needs a restart" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Records for devices that are gone and live devices with no record are both signs that the register no longer matches the estate. A full network, a perfect register and a broken scanner do not explain both findings at once.",
+    "acronyms": [],
+    "searchTerm": "asset register reconciliation drift",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "A laptop due for disposal is named in a legal hold. What should the team do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Dispose of it as planned" },
+        { "id": "b", "text": "Wipe only the user's home folder" },
+        { "id": "c", "text": "Give it back to the user who returned it last week" },
+        { "id": "d", "text": "Keep it and its data until the hold is lifted" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A legal hold suspends normal disposal, so the device and its data must stay intact until the hold is lifted. Disposal or a partial wipe destroys evidence, and handing the laptop to a former user removes it from the team's control.",
+    "acronyms": [],
+    "searchTerm": "legal hold asset disposal",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 3,
+    "stem": "A team must prove that a solid-state drive no longer holds recoverable data before it leaves the site. Which evidence is best?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A sanitisation record with the method and the result" },
+        { "id": "b", "text": "A photo of the drive in its box" },
+        { "id": "c", "text": "A note that the drive was formatted twice by the team" },
+        { "id": "d", "text": "A list of the files that were deleted" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A record that names the approved method, the operator and the result is the evidence an auditor accepts for sanitisation. A photo, a repeated format and a list of deleted files do not show that the data is unrecoverable, and a format alone can leave data behind on this media.",
+    "acronyms": [],
+    "searchTerm": "sanitization evidence solid state drive",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "A subscription for an endpoint agent expires and is not renewed. Which security effect follows first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The agent uses more disk space on every host" },
+        { "id": "b", "text": "The agent stops receiving updates and signatures" },
+        { "id": "c", "text": "The agent starts blocking all traffic on the host" },
+        { "id": "d", "text": "The agent changes its own settings" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "An expired subscription cuts the agent off from vendor updates and new detection signatures, so its protection ages from that day. Disk use, a total traffic block and self-changed settings are not what an expired licence does.",
+    "acronyms": [],
+    "searchTerm": "expired endpoint agent subscription",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "A company has no complete asset inventory. Which TWO risks does this create?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Unknown devices miss patches and scans" },
+        { "id": "b", "text": "Staff forget their passwords" },
+        { "id": "c", "text": "Software licences are used without count control" },
+        { "id": "d", "text": "Backups take longer to restore" },
+        { "id": "e", "text": "The network cable runs are too short" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "An incomplete inventory hides devices from patching and scanning, and it hides installs from licence counting. Forgotten passwords, slow restores and short cables have other causes and are not fixed by knowing what the company owns.",
+    "acronyms": [],
+    "searchTerm": "incomplete inventory risks",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "stem": "Which TWO steps belong to decommissioning a server?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Increase the server's memory" },
+        { "id": "b", "text": "Sanitize or destroy its storage media" },
+        { "id": "c", "text": "Add the server to the monitoring dashboard" },
+        { "id": "d", "text": "Remove it from the asset register and revoke its accounts" },
+        { "id": "e", "text": "Install the newest operating system on it" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "Decommissioning ends with the media sanitized or destroyed and the record closed, with the server's accounts revoked. More memory, a monitoring entry and a new operating system all keep the server in service, which is the opposite of decommissioning.",
+    "acronyms": [],
+    "searchTerm": "server decommissioning steps",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.2"],
+    "difficulty": 1,
+    "stem": "Which TWO details should an asset register hold for a laptop?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Its asset tag and serial number" },
+        { "id": "b", "text": "The name of the shop that sold it" },
+        { "id": "c", "text": "Its screen wallpaper" },
+        { "id": "d", "text": "The user's favourite application" },
+        { "id": "e", "text": "Its assigned user and location" }
+      ]
+    },
+    "answer": { "correct": ["a", "e"] },
+    "explanation": "The tag and serial number identify the unit, and the user and location show where it is and who answers for it. The shop, the wallpaper and a favourite application do not help anyone find, audit or recover the laptop.",
+    "acronyms": [],
+    "searchTerm": "asset register laptop details",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.2"],
+    "difficulty": 3,
+    "stem": "Which TWO findings point to unapproved technology in use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A server that is patched on schedule" },
+        { "id": "b", "text": "A printer with a valid asset tag" },
+        { "id": "c", "text": "A cloud service that no one registered or reviewed" },
+        { "id": "d", "text": "A laptop returned at the end of a loan" },
+        { "id": "e", "text": "Software installed outside the approved request process" }
+      ]
+    },
+    "answer": { "correct": ["c", "e"] },
+    "explanation": "Unapproved technology is adopted without the security team's knowledge or approval, so an unregistered cloud service and unrequested software both fit. A patched server, a tagged printer and a returned loan laptop are all inside the normal process.",
+    "acronyms": [],
+    "searchTerm": "unapproved technology signs",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-match-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each stage of the asset management life cycle to the work it covers.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "Planning and scoping" },
+        { "id": "p2", "text": "Acquisition and procurement" },
+        { "id": "p3", "text": "Assignment and accounting" },
+        { "id": "p4", "text": "Monitoring and asset tracking" },
+        { "id": "p5", "text": "Disposal and decommissioning" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "Decide which asset types are covered and who owns each" },
+        { "id": "c2", "text": "Check support terms and licence counts before the order" },
+        { "id": "c3", "text": "Record who holds the device and when it was issued" },
+        { "id": "c4", "text": "Reconcile the register with scans and installed software" },
+        { "id": "c5", "text": "Sanitize the media and close the record" }
+      ]
+    },
+    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5" } },
+    "explanation": "Each stage answers a different question: what is covered and who owns it, what is safe to buy, who holds it now, whether the record still matches the estate, and how it leaves without data.",
+    "partExplanations": {
+      "p1": "Scope and ownership are set before anything is bought or tracked.",
+      "p2": "Support terms and licence counts are checked at the order.",
+      "p3": "Issue records show the holder and the date.",
+      "p4": "Tracking compares the register with scans and software.",
+      "p5": "Disposal sanitizes the media and closes the record."
+    },
+    "acronyms": [],
+    "searchTerm": "asset life cycle stages",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-buckets-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["4.2"],
+    "difficulty": 1,
+    "pbqWeight": 6,
+    "stem": "Sort each item into the asset type it belongs to.",
+    "payload": {
+      "buckets": [
+        { "id": "hw", "text": "Hardware asset" },
+        { "id": "sw", "text": "Software asset" },
+        { "id": "data", "text": "Data asset" }
+      ],
+      "items": [
+        { "id": "i1", "text": "A rack-mounted switch" },
+        { "id": "i2", "text": "A per-seat licence key" },
+        { "id": "i3", "text": "A customer contact list" },
+        { "id": "i4", "text": "A leased printer" },
+        { "id": "i5", "text": "An installed endpoint agent" },
+        { "id": "i6", "text": "A payroll archive" }
+      ]
+    },
+    "answer": { "placements": { "i1": "hw", "i2": "sw", "i3": "data", "i4": "hw", "i5": "sw", "i6": "data" } },
+    "explanation": "A switch and a printer are physical units, a licence key and an installed agent are software, and a contact list and a payroll archive are data.",
+    "partExplanations": {
+      "i1": "A switch is a physical network device.",
+      "i2": "A licence key is a software entitlement.",
+      "i3": "A contact list is stored information.",
+      "i4": "A printer is a physical unit, even when leased.",
+      "i5": "An endpoint agent is installed software.",
+      "i6": "A payroll archive is stored information."
+    },
+    "acronyms": [],
+    "searchTerm": "asset types hardware software data",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-order-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of decommissioning a server in the order they should run.",
+    "payload": {
+      "steps": [
+        { "id": "s3", "text": "Move the services and data to the replacement host" },
+        { "id": "s1", "text": "Confirm the owner and check for a legal hold" },
+        { "id": "s5", "text": "Sanitize or destroy the storage media" },
+        { "id": "s2", "text": "Notify the users and stakeholders of the date" },
+        { "id": "s6", "text": "Update the asset register and record the disposal" },
+        { "id": "s4", "text": "Revoke the accounts, certificates and licences tied to it" }
+      ]
+    },
+    "answer": { "order": ["s1", "s2", "s3", "s4", "s5", "s6"] },
+    "explanation": "Confirm the owner and any hold first, tell the users next, move the work, revoke the access, sanitize the media, and only then close the record.",
+    "partExplanations": {
+      "0": "Owner and legal hold are checked before anything changes.",
+      "1": "Users and stakeholders are told before the work moves.",
+      "2": "Services and data move to the replacement host.",
+      "3": "Accounts, certificates and licences are revoked once the server is empty.",
+      "4": "The media is sanitized after the data has moved.",
+      "5": "The register is updated and the disposal recorded last."
+    },
+    "acronyms": [],
+    "searchTerm": "server decommissioning order",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-2-terminal-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": ["4.2"],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "An analyst reviews an asset list export. Read the output, then complete each step.",
+    "payload": {
+      "output": [
+        "$ head -n 6 asset-list.txt",
+        "tag|type|owner|status",
+        "A-1042|laptop|m.reyes|active",
+        "A-1043|laptop||active",
+        "A-1044|server|ops-team|retired",
+        "A-1045|printer||active",
+        "A-1046|laptop|j.okafor|active"
+      ],
+      "steps": [
+        { "id": "find", "label": "Type a command that shows only the laptop rows in asset-list.txt" },
+        { "id": "count", "label": "Type a command that counts the lines in asset-list.txt" },
+        {
+          "id": "fix",
+          "label": "Choose the best next action",
+          "options": [
+            { "id": "delete", "text": "Delete the two rows that have no owner" },
+            { "id": "retire", "text": "Mark every printer in the file as retired" },
+            { "id": "assign", "text": "Assign an owner to A-1043 and A-1045, then confirm both are approved devices" },
+            { "id": "ignore", "text": "Ignore the gap because printers are not assets" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "find": [
+          "grep laptop asset-list.txt",
+          "grep \"laptop\" asset-list.txt",
+          "grep 'laptop' asset-list.txt",
+          "grep -i laptop asset-list.txt",
+          "grep -n laptop asset-list.txt",
+          "grep laptop ./asset-list.txt",
+          "cat asset-list.txt | grep laptop"
+        ],
+        "count": [
+          "wc -l asset-list.txt",
+          "wc -l < asset-list.txt",
+          "wc -l ./asset-list.txt",
+          "cat asset-list.txt | wc -l"
+        ],
+        "fix": ["assign"]
+      }
+    },
+    "explanation": "grep filters the file to the laptop rows, and wc -l counts its lines. Two active devices have no owner, so the right action is to assign one and confirm the devices are approved; deleting the rows would hide the gap, and printers are assets too.",
+    "partExplanations": {
+      "find": "grep laptop asset-list.txt prints only the lines that contain laptop.",
+      "count": "wc -l asset-list.txt prints the number of lines in the file.",
+      "fix": "An active device with no owner is an accountability gap, so it needs an owner and a check that it is approved."
+    },
+    "acronyms": [],
+    "searchTerm": "asset list owner gap review",
+    "status": "approved"
+  }
+]

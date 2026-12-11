@@ -1,1 +1,1668 @@
-[]
+[
+  {
+    "id": "sy8-4-5-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 1,
+    "stem": "A new analyst joins the finance team on Monday. The help desk creates the account, adds the finance role, and issues a laptop before the analyst signs in. Which process is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Provisioning"
+        },
+        {
+          "id": "b",
+          "text": "Deprovisioning"
+        },
+        {
+          "id": "c",
+          "text": "Access review"
+        },
+        {
+          "id": "d",
+          "text": "Identity proofing"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Provisioning creates the account and grants the access a person needs to start work. Deprovisioning removes access when someone leaves, an access review checks existing access, and identity proofing confirms who a person is before an account exists.",
+    "acronyms": [],
+    "searchTerm": "provisioning new user account",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "An employee moves from the warehouse team to the payroll team. The payroll role is added, but the warehouse role stays on the account for a year. Which problem does this create?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A weak password policy"
+        },
+        {
+          "id": "b",
+          "text": "Privilege creep"
+        },
+        {
+          "id": "c",
+          "text": "A federation error"
+        },
+        {
+          "id": "d",
+          "text": "An expired certificate"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Privilege creep is access that builds up as people change roles, so the account keeps rights the job no longer needs. A password policy, federation and certificates all concern how a person signs in, not which roles the account still holds.",
+    "acronyms": [],
+    "searchTerm": "privilege creep role change",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A company hires a contractor who will work for six months. Before the account is created, the contractor must show a passport and a signed contract to a staff member. Which step is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Federation"
+        },
+        {
+          "id": "b",
+          "text": "Access review"
+        },
+        {
+          "id": "c",
+          "text": "Identity proofing"
+        },
+        {
+          "id": "d",
+          "text": "Just-in-time access"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Identity proofing confirms that the person is who they claim to be, using documents and a check by staff, before any credential is issued. Federation links identity providers, an access review checks access that already exists, and just-in-time access grants a role for a short period.",
+    "acronyms": [],
+    "searchTerm": "identity proofing contractor onboarding",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "Staff sign in once at a partner company's identity provider and then open the partner's expense tool without a second sign-in. Which concept lets the two organizations trust one sign-in?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Passwordless sign-in"
+        },
+        {
+          "id": "b",
+          "text": "Federation"
+        },
+        {
+          "id": "c",
+          "text": "Mandatory access control"
+        },
+        {
+          "id": "d",
+          "text": "Account auditing"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Federation lets one organization accept the sign-in that another organization's identity provider performed, so the user needs no second account. Passwordless sign-in is a way to authenticate without a password, mandatory access control is a model for deciding access, and account auditing records what accounts did.",
+    "acronyms": [],
+    "searchTerm": "federation trusted identity provider",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A staff member opens the payroll portal from the company identity provider and is signed in without typing a password. Which protocol most likely carried the sign-in assertion between the two systems?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "LDAP"
+        },
+        {
+          "id": "b",
+          "text": "SNMP"
+        },
+        {
+          "id": "c",
+          "text": "SAML"
+        },
+        {
+          "id": "d",
+          "text": "IPFIX"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "SAML carries signed assertions about a user from an identity provider to a service, which is how single sign-on across web applications works. LDAP is a directory lookup protocol, SNMP monitors network devices, and IPFIX exports flow records.",
+    "acronyms": [
+      "SAML",
+      "LDAP",
+      "SNMP",
+      "IPFIX"
+    ],
+    "searchTerm": "SAML assertion single sign-on",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "An application asks a user to approve access to their calendar on a separate authorization server, and the application then receives a token instead of the user's password. Which protocol is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "OAuth"
+        },
+        {
+          "id": "b",
+          "text": "LDAP"
+        },
+        {
+          "id": "c",
+          "text": "SAML"
+        },
+        {
+          "id": "d",
+          "text": "TLS"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "OAuth lets a user grant an application limited access through a token, so the application never sees the password. LDAP reads directory entries, SAML passes sign-in assertions for single sign-on, and TLS protects data in transit.",
+    "acronyms": [
+      "OAuth",
+      "LDAP",
+      "SAML",
+      "TLS"
+    ],
+    "searchTerm": "OAuth token delegated access",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "An application must look up a user's group memberships in a directory service to decide what to show. Which protocol does it use for that lookup?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "SAML"
+        },
+        {
+          "id": "b",
+          "text": "LDAP"
+        },
+        {
+          "id": "c",
+          "text": "OAuth"
+        },
+        {
+          "id": "d",
+          "text": "SCAP"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "LDAP queries a directory for entries such as users and groups, which is exactly what the application needs. SAML and OAuth carry sign-in and authorization results, and SCAP describes how to express and check configuration and vulnerability data.",
+    "acronyms": [
+      "SAML",
+      "LDAP",
+      "OAuth",
+      "SCAP"
+    ],
+    "searchTerm": "LDAP directory group lookup",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 1,
+    "stem": "A backup job signs in with an account that no person uses, and the account holds only the rights the job needs. Which account type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A user account"
+        },
+        {
+          "id": "b",
+          "text": "An emergency access account"
+        },
+        {
+          "id": "c",
+          "text": "A third-party account"
+        },
+        {
+          "id": "d",
+          "text": "A service account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A service account belongs to a program rather than a person, so it is scoped to the job it runs. A user account belongs to a person, an emergency access account is held for a break-glass situation, and a third-party account belongs to an outside organization.",
+    "acronyms": [],
+    "searchTerm": "service account backup job",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "An administrator needs to change a setting on one server only, and the change must not touch any other server. Which account should the administrator use?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A local privileged account on that server"
+        },
+        {
+          "id": "b",
+          "text": "A global privileged account for the whole directory"
+        },
+        {
+          "id": "c",
+          "text": "A shared service account used by the backup job"
+        },
+        {
+          "id": "d",
+          "text": "A standard user account with no admin rights"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A local privileged account gives administrator rights on one machine, which matches the task and keeps the blast radius small. A global privileged account reaches every system, a service account belongs to a program, and a standard account cannot change the setting.",
+    "acronyms": [],
+    "searchTerm": "local privileged account scope",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A company keeps one account sealed in a safe, with its password in a tamper-evident envelope, for the day the identity provider fails and nobody can sign in. Which account type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A third-party account"
+        },
+        {
+          "id": "b",
+          "text": "An emergency access account"
+        },
+        {
+          "id": "c",
+          "text": "A standard user account"
+        },
+        {
+          "id": "d",
+          "text": "A service account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An emergency access account exists for the case where normal sign-in is unavailable, so it is stored securely and used rarely. A third-party account belongs to an outside firm, a standard account has ordinary rights, and a service account belongs to a program.",
+    "acronyms": [],
+    "searchTerm": "emergency access break glass account",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A staff member loses their phone, which held the authenticator app for the company portal. Which control should the help desk have ready so the staff member can still sign in that day?",
+    "payload": {
+      "options": [
+                { "id": "a", "text": "A shared team password" },
+        { "id": "b", "text": "A longer session timeout" },
+        { "id": "c", "text": "A second password" },
+        { "id": "d", "text": "A backup code" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A backup code is a single-use code issued in advance, so it restores access when the usual second factor is gone. A shared password removes accountability, a longer session timeout does not help a new sign-in, and a second password is still only the knowledge factor.",
+    "acronyms": [],
+    "searchTerm": "backup code lost authenticator",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A company issues a small key fob that shows a six-digit code, and the code changes every 60 seconds. Which kind of second factor is the fob?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A soft token"
+        },
+        {
+          "id": "b",
+          "text": "A biometric factor"
+        },
+        {
+          "id": "c",
+          "text": "A hard token"
+        },
+        {
+          "id": "d",
+          "text": "A password manager"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A hard token is a separate physical device that generates one-time codes. A soft token is software on a phone or computer, a biometric factor is a body measurement, and a password manager stores credentials rather than generating codes.",
+    "acronyms": [],
+    "searchTerm": "hard token one-time code",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 1,
+    "stem": "A hospital grants access only to staff whose job title is on an approved list, and the rule is written as a policy that applies to everyone. Which access control model is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Discretionary access control"
+        },
+        {
+          "id": "b",
+          "text": "Rule-based access control"
+        },
+        {
+          "id": "c",
+          "text": "Role-based access control"
+        },
+        {
+          "id": "d",
+          "text": "Just-in-time access"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Rule-based access control applies a written rule, such as an approved list of job titles, to every request. Discretionary control lets an owner decide, role-based control grants access through a role assignment, and just-in-time access opens a role for a short window.",
+    "acronyms": [],
+    "searchTerm": "rule-based access control policy",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 1,
+    "stem": "A company gives every member of the help desk the same set of permissions by assigning them to a help desk group. Which access control model is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Role-based access control"
+        },
+        {
+          "id": "b",
+          "text": "Mandatory access control"
+        },
+        {
+          "id": "c",
+          "text": "Discretionary access control"
+        },
+        {
+          "id": "d",
+          "text": "Time-based access control"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Role-based access control grants permissions through a role, and the help desk group is that role. Mandatory control uses labels set by the system, discretionary control lets a data owner decide, and time-based control limits access to set hours.",
+    "acronyms": [],
+    "searchTerm": "role-based access control group",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A file server allows the night shift to open the dispatch folder only between 22:00 and 06:00. Which access control model is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Discretionary access control"
+        },
+        {
+          "id": "b",
+          "text": "Role-based access control"
+        },
+        {
+          "id": "c",
+          "text": "Time-based access control"
+        },
+        {
+          "id": "d",
+          "text": "Mandatory access control"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Time-based access control allows access only during set hours, which is the 22:00 to 06:00 window. Discretionary control leaves the decision to an owner, role-based control grants access through a role, and mandatory control uses system labels.",
+    "acronyms": [],
+    "searchTerm": "time-based access control hours",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A defense system marks each document with a classification label, and the system itself decides who may read it from that label and the user's clearance. Which access control model is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Discretionary access control"
+        },
+        {
+          "id": "b",
+          "text": "Mandatory access control"
+        },
+        {
+          "id": "c",
+          "text": "Rule-based access control"
+        },
+        {
+          "id": "d",
+          "text": "Role-based access control"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Mandatory access control uses labels that users cannot change, and the system compares them with the user's clearance. Discretionary control lets owners set permissions, rule-based control applies a written rule to requests, and role-based control grants access through a role.",
+    "acronyms": [],
+    "searchTerm": "mandatory access control labels clearance",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A project lead shares a folder with two colleagues and can later remove them without asking an administrator. Which access control model is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Mandatory access control"
+        },
+        {
+          "id": "b",
+          "text": "Time-based access control"
+        },
+        {
+          "id": "c",
+          "text": "Just-in-time access"
+        },
+        {
+          "id": "d",
+          "text": "Discretionary access control"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Discretionary access control lets the owner of a resource decide who may use it. Mandatory control uses system labels, time-based control limits hours, and just-in-time access grants a role for a short period.",
+    "acronyms": [],
+    "searchTerm": "discretionary access control owner shares",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "stem": "An engineer needs administrator rights on a database for a 40-minute migration. The team wants the rights to expire on their own and to be recorded. Which approach fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the engineer to the database administrator role permanently"
+        },
+        {
+          "id": "b",
+          "text": "Grant the role for the window, then remove it automatically"
+        },
+        {
+          "id": "c",
+          "text": "Share the database administrator password with the engineer"
+        },
+        {
+          "id": "d",
+          "text": "Give the engineer a copy of the database to test on"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Just-in-time access grants the role for the window and removes it automatically, so the rights do not outlive the task and the grant is logged. A permanent role leaves standing privilege, a shared password removes accountability, and a copy of the database does not let the engineer run the migration.",
+    "acronyms": [],
+    "searchTerm": "just-in-time access temporary role",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A company wants staff to sign in with a fingerprint and a device-bound key stored in the laptop chip, with no password at all. Which approach is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A password manager with a long master password"
+        },
+        {
+          "id": "b",
+          "text": "A shared password with a second code"
+        },
+        {
+          "id": "c",
+          "text": "A password that changes every 30 days"
+        },
+        {
+          "id": "d",
+          "text": "Passwordless sign-in with a passkey"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A passkey pairs a device-bound key with a local check such as a fingerprint, so the user never types a password. A password manager still relies on a master password, a shared password removes accountability, and frequent password changes do not remove the password.",
+    "acronyms": [],
+    "searchTerm": "passkey passwordless sign-in",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "stem": "A security team is rewriting the password policy. Which change follows current guidance best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Require a new password every 30 days"
+        },
+        {
+          "id": "b",
+          "text": "Require at least one symbol in every password"
+        },
+        {
+          "id": "c",
+          "text": "Require a minimum length of 16 characters"
+        },
+        {
+          "id": "d",
+          "text": "Require the user name inside the password"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Current guidance favors length over forced complexity and frequent rotation, so a 16-character minimum adds more strength than a symbol rule. Forced changes every 30 days push users toward predictable patterns, and putting the user name in the password makes it easier to guess.",
+    "acronyms": [],
+    "searchTerm": "password length policy guidance",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A company checks every new password against a list of passwords that have appeared in known breaches, and it blocks any match. Which control is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compromised credential monitoring"
+        },
+        {
+          "id": "b",
+          "text": "Account lockout"
+        },
+        {
+          "id": "c",
+          "text": "Time-based access control"
+        },
+        {
+          "id": "d",
+          "text": "A password manager"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Compromised credential monitoring compares passwords or accounts with known breach data and blocks or flags a match. Account lockout stops repeated failed attempts, time-based control limits access hours, and a password manager stores credentials.",
+    "acronyms": [],
+    "searchTerm": "compromised credential monitoring breach list",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "stem": "A company must show an auditor that its password rules are set as intended on every system. Which artifact gives that evidence?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A policy report from the identity system"
+        },
+        {
+          "id": "b",
+          "text": "A list of users who reset a password"
+        },
+        {
+          "id": "c",
+          "text": "A backup of the directory database"
+        },
+        {
+          "id": "d",
+          "text": "A screenshot of one user's settings page"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A policy report from the identity system shows the password settings that apply across accounts, which is the evidence an auditor needs. A list of resets shows events, a directory backup is a copy of data, and one user's page shows only that user.",
+    "acronyms": [],
+    "searchTerm": "password policy report evidence",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-027",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A user leaves the company on Friday. Which TWO actions belong in the deprovisioning step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Disable the account and revoke its sessions"
+        },
+        {
+          "id": "b",
+          "text": "Remove the roles the account held"
+        },
+        {
+          "id": "c",
+          "text": "Extend the account's password expiry"
+        },
+        {
+          "id": "d",
+          "text": "Add the account to the on-call group"
+        },
+        {
+          "id": "e",
+          "text": "Copy the account to a test group"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Deprovisioning disables the account, ends its active sessions and removes the access it held. Extending expiry, adding the account to a group and copying it to a test group all keep or widen access for someone who has left.",
+    "acronyms": [],
+    "searchTerm": "deprovisioning leaver account",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-028",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are valid second factors for multifactor authentication?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A code from a soft token app"
+        },
+        {
+          "id": "b",
+          "text": "A second password for the same account"
+        },
+        {
+          "id": "c",
+          "text": "A fingerprint scan"
+        },
+        {
+          "id": "d",
+          "text": "A longer password"
+        },
+        {
+          "id": "e",
+          "text": "A password hint"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A soft token code is something the user has, and a fingerprint is something the user is, so each adds a new factor. A second password, a longer password and a password hint are all knowledge, the same factor as the first password.",
+    "acronyms": [],
+    "searchTerm": "second factor types MFA",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-029",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "stem": "A company plans single sign-on for its web applications. Which TWO statements about the design are correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A stolen session can reach every connected application"
+        },
+        {
+          "id": "b",
+          "text": "Each application must store its own copy of the user password"
+        },
+        {
+          "id": "c",
+          "text": "Disabling the central account ends access to the applications"
+        },
+        {
+          "id": "d",
+          "text": "Single sign-on removes the need for a second factor"
+        },
+        {
+          "id": "e",
+          "text": "Single sign-on encrypts the data each application stores"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Single sign-on concentrates risk, so one stolen session reaches every connected application, and it also concentrates control, so disabling the central account cuts access at once. Applications do not store the password, a second factor is still needed, and encryption of stored data is a separate control.",
+    "acronyms": [],
+    "searchTerm": "single sign-on risk concentration",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-mcq-030",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO practices reduce the risk that a service account becomes a way in?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Give the account only the rights its job needs"
+        },
+        {
+          "id": "b",
+          "text": "Let staff sign in with the account when their own fails"
+        },
+        {
+          "id": "c",
+          "text": "Rotate the account's credential on a schedule"
+        },
+        {
+          "id": "d",
+          "text": "Set the account's password to never expire"
+        },
+        {
+          "id": "e",
+          "text": "Add the account to the domain administrators group"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Least privilege limits what a stolen service account can do, and scheduled rotation limits how long a leaked credential works. Sharing the account with staff removes accountability, a password that never expires keeps a leaked one valid, and adding it to a privileged group widens the damage.",
+    "acronyms": [],
+    "searchTerm": "service account least privilege rotation",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-data-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Use the access review table to answer each question about the finance application.",
+    "payload": {
+      "caption": "Access review, finance application",
+      "columns": [
+        "Account",
+        "Role",
+        "Last sign-in",
+        "Days since sign-in"
+      ],
+      "rows": [
+        [
+          "a.reyes",
+          "Approver",
+          "2026-12-01",
+          "10"
+        ],
+        [
+          "t.okafor",
+          "Approver",
+          "2026-06-02",
+          "192"
+        ],
+        [
+          "m.singh",
+          "Clerk",
+          "2026-12-09",
+          "2"
+        ],
+        [
+          "svc-report",
+          "Clerk",
+          "2026-12-10",
+          "1"
+        ],
+        [
+          "j.park",
+          "Approver",
+          "2026-03-14",
+          "272"
+        ],
+        [
+          "l.novak",
+          "Clerk",
+          "2026-11-20",
+          "21"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "stale",
+          "label": "Number of human accounts with no sign-in for more than 90 days",
+          "options": [
+            {
+              "id": "one",
+              "text": "1"
+            },
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            }
+          ]
+        },
+        {
+          "id": "approvers",
+          "label": "Number of active approver accounts",
+          "options": [
+            {
+              "id": "one",
+              "text": "1"
+            },
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "label": "Best action for t.okafor",
+          "options": [
+            {
+              "id": "keep",
+              "text": "Keep the role as it is"
+            },
+            {
+              "id": "disable",
+              "text": "Disable the account and confirm with the owner"
+            },
+            {
+              "id": "share",
+              "text": "Share the role with a new hire"
+            }
+          ]
+        },
+        {
+          "id": "service",
+          "label": "Why svc-report should not be judged by its sign-in date",
+          "options": [
+            {
+              "id": "service",
+              "text": "It is a service account, so it signs in on its own schedule"
+            },
+            {
+              "id": "human",
+              "text": "It is a human account with a short name"
+            },
+            {
+              "id": "none",
+              "text": "It should be disabled like any other account"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "stale": "two",
+        "approvers": "two",
+        "action": "disable",
+        "service": "service"
+      }
+    },
+    "explanation": "Two human accounts, t.okafor and j.park, have gone more than 90 days without a sign-in. Of the three approver accounts, a.reyes signed in 10 days ago and t.okafor 192 days ago, so two are active; j.park is the third and is stale. A stale approver account should be disabled after the owner confirms, and svc-report is a service account whose sign-in pattern follows the job, not a person.",
+    "partExplanations": {
+      "stale": "t.okafor at 192 days and j.park at 272 days are both over 90; svc-report is a service account, so it is not counted.",
+      "approvers": "a.reyes and t.okafor hold the approver role and are enabled, so two are active.",
+      "action": "A stale privileged account is disabled, and the owner confirms before the role is removed.",
+      "service": "A service account signs in when its job runs, so its date shows the job, not a person."
+    },
+    "acronyms": [],
+    "searchTerm": "access review stale accounts",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-diagram-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A staff member signs in to the company portal and then opens a partner application. Place each step at the stage where it happens.",
+    "payload": {
+      "width": 600,
+      "height": 300,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 30,
+          "w": 150,
+          "h": 60,
+          "text": "1 User"
+        },
+        {
+          "id": "n2",
+          "x": 225,
+          "y": 30,
+          "w": 150,
+          "h": 60,
+          "text": "2 Identity provider"
+        },
+        {
+          "id": "n3",
+          "x": 430,
+          "y": 30,
+          "w": 150,
+          "h": 60,
+          "text": "3 Partner app"
+        },
+        {
+          "id": "n4",
+          "x": 225,
+          "y": 170,
+          "w": 150,
+          "h": 60,
+          "text": "4 Directory"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n2",
+          "to": "n4"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 20,
+          "y": 90,
+          "name": "Stage 1: user"
+        },
+        {
+          "id": "z2",
+          "x": 225,
+          "y": 90,
+          "name": "Stage 2: identity provider"
+        },
+        {
+          "id": "z3",
+          "x": 430,
+          "y": 90,
+          "name": "Stage 3: partner app"
+        },
+        {
+          "id": "z4",
+          "x": 225,
+          "y": 230,
+          "name": "Stage 4: directory"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Types the password and a code"
+        },
+        {
+          "id": "l2",
+          "text": "Checks the password and issues an assertion"
+        },
+        {
+          "id": "l3",
+          "text": "Accepts the assertion and opens the page"
+        },
+        {
+          "id": "l4",
+          "text": "Holds the user and group entries"
+        },
+        {
+          "id": "l5",
+          "text": "Stores the partner's audit log"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3",
+        "z4": "l4"
+      }
+    },
+    "explanation": "The user supplies the credentials, the identity provider checks them and issues a signed assertion, the partner application accepts the assertion, and the directory holds the user and group entries the provider reads. The partner's audit log belongs to the partner application, not to a stage of the sign-in.",
+    "partExplanations": {
+      "z1": "The user types the password and the second code.",
+      "z2": "The identity provider checks the credentials and issues the assertion.",
+      "z3": "The partner application accepts the assertion and opens the page.",
+      "z4": "The directory holds the user and group entries."
+    },
+    "acronyms": [],
+    "searchTerm": "federated sign-in stages",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-config-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A company is setting up access for a new finance application. Choose the right setting for each item.",
+    "payload": {
+      "fields": [
+        {
+          "id": "model",
+          "label": "Model that grants access through the finance clerk role",
+          "options": [
+            {
+              "id": "rbac",
+              "text": "Role-based"
+            },
+            {
+              "id": "dac",
+              "text": "Discretionary"
+            },
+            {
+              "id": "mac",
+              "text": "Mandatory"
+            }
+          ]
+        },
+        {
+          "id": "hours",
+          "label": "Model that allows the night team in only from 22:00 to 06:00",
+          "options": [
+            {
+              "id": "time",
+              "text": "Time-based"
+            },
+            {
+              "id": "rbac",
+              "text": "Role-based"
+            },
+            {
+              "id": "jit",
+              "text": "Just-in-time"
+            }
+          ]
+        },
+        {
+          "id": "admin",
+          "label": "Grant for a one-hour admin task, removed automatically",
+          "options": [
+            {
+              "id": "jit",
+              "text": "Just-in-time"
+            },
+            {
+              "id": "perm",
+              "text": "Permanent role"
+            },
+            {
+              "id": "shared",
+              "text": "Shared admin password"
+            }
+          ]
+        },
+        {
+          "id": "factor",
+          "label": "Second factor for staff who have no phone or token",
+          "options": [
+            {
+              "id": "backup",
+              "text": "Backup code"
+            },
+            {
+              "id": "none",
+              "text": "No second factor"
+            },
+            {
+              "id": "hint",
+              "text": "Password hint"
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Activity that confirms each role is still needed every quarter",
+          "options": [
+            {
+              "id": "review",
+              "text": "Access review"
+            },
+            {
+              "id": "reset",
+              "text": "Password reset"
+            },
+            {
+              "id": "proof",
+              "text": "Identity proofing"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "model": "rbac",
+        "hours": "time",
+        "admin": "jit",
+        "factor": "backup",
+        "review": "review"
+      }
+    },
+    "explanation": "Access through a named role is role-based control, and a set window of hours is time-based control. A grant that expires on its own is just-in-time access. A backup code gives a second factor to someone without a phone or token, and a quarterly confirmation of roles is an access review.",
+    "partExplanations": {
+      "model": "The finance clerk role is the grant, so the model is role-based.",
+      "hours": "The 22:00 to 06:00 window makes it time-based.",
+      "admin": "The grant ends by itself after the task, which is just-in-time access.",
+      "factor": "A backup code is a single-use second factor that needs no device.",
+      "review": "A quarterly confirmation of each role is an access review."
+    },
+    "acronyms": [],
+    "searchTerm": "access control model settings",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-5-hotspot-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "An access review lists the accounts below. Select every account that should be disabled or removed.",
+    "payload": {
+      "width": 480,
+      "height": 300,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Contractor left 3 months ago"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Analyst, signed in today"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Shared team login, 6 users"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Backup job account, in use"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Admin account, no owner"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "New hire, starts Monday"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "text": "Test account, never used"
+        },
+        {
+          "id": "n8",
+          "x": 250,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "text": "Manager, signed in yesterday"
+        },
+        {
+          "id": "n9",
+          "x": 10,
+          "y": 250,
+          "w": 220,
+          "h": 40,
+          "text": "Vendor account, contract ended"
+        },
+        {
+          "id": "n10",
+          "x": 250,
+          "y": 250,
+          "w": 220,
+          "h": 40,
+          "text": "Clerk, signed in last week"
+        }
+      ],
+      "spots": [
+        {
+          "id": "s1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Contractor left 3 months ago"
+        },
+        {
+          "id": "s2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Analyst, signed in today"
+        },
+        {
+          "id": "s3",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Shared team login, 6 users"
+        },
+        {
+          "id": "s4",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Backup job account, in use"
+        },
+        {
+          "id": "s5",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Admin account, no owner"
+        },
+        {
+          "id": "s6",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "New hire, starts Monday"
+        },
+        {
+          "id": "s7",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Test account, never used"
+        },
+        {
+          "id": "s8",
+          "x": 250,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Manager, signed in yesterday"
+        },
+        {
+          "id": "s9",
+          "x": 10,
+          "y": 250,
+          "w": 220,
+          "h": 40,
+          "name": "Vendor account, contract ended"
+        },
+        {
+          "id": "s10",
+          "x": 250,
+          "y": 250,
+          "w": 220,
+          "h": 40,
+          "name": "Clerk, signed in last week"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "s1",
+        "s3",
+        "s5",
+        "s7",
+        "s9"
+      ]
+    },
+    "explanation": "The contractor who left, the shared login, the admin account with no owner, the unused test account and the vendor account whose contract ended all give access that no current person needs. The analyst, manager and clerk are active, the backup job account is in use, and the new hire's account is prepared for Monday.",
+    "partExplanations": {
+      "s1": "The contractor left, so the account should already be disabled.",
+      "s3": "A shared login removes accountability and should be replaced with named accounts.",
+      "s5": "An admin account with no owner cannot be reviewed, so it should be disabled.",
+      "s7": "An unused test account is standing access with no purpose.",
+      "s9": "The contract ended, so the vendor account should be removed."
+    },
+    "acronyms": [],
+    "searchTerm": "disable stale accounts review",
+    "status": "approved"
+  }
+]

@@ -1,1 +1,749 @@
-[]
+[
+  {
+    "id": "sy8-4-4-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 1,
+    "stem": "A security team wants one place to collect firewall, sign-in and endpoint events, correlate them, and raise an alert when a pattern matches. Which tool class does this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A SIEM" },
+        { "id": "b", "text": "A packet analyzer" },
+        { "id": "c", "text": "A vulnerability scanner" },
+        { "id": "d", "text": "A port mirror" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A SIEM collects events from many sources, correlates them and raises alerts on patterns, which is the job described. A packet analyzer reads individual packets, a vulnerability scanner looks for weaknesses rather than live events, and a port mirror only copies traffic to a monitoring port.",
+    "acronyms": ["SIEM"],
+    "searchTerm": "SIEM collect correlate events",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 1,
+    "stem": "An analyst needs every device's log lines in one store, in one common format, so a single query can search them all. Which activity is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Alert tuning" },
+        { "id": "b", "text": "Port mirroring" },
+        { "id": "c", "text": "Log aggregation" },
+        { "id": "d", "text": "Archiving" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Log aggregation gathers events from many sources into one store and normalizes their format so one query can search them. Alert tuning changes when a rule fires, port mirroring copies network traffic, and archiving moves old data to long-term storage rather than making it searchable together.",
+    "acronyms": [],
+    "searchTerm": "log aggregation common format",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "A rule fires 300 times a day for a backup account that signs in on a schedule. The team changes the rule to ignore that account during the backup window. What is this change?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Archiving" },
+        { "id": "b", "text": "Alert tuning" },
+        { "id": "c", "text": "Port mirroring" },
+        { "id": "d", "text": "Orchestration" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Alert tuning adjusts a rule so it fires on real problems and stays quiet on known-good behavior, which is what the backup window exception does. Archiving stores old logs, port mirroring copies traffic, and orchestration runs response steps across tools.",
+    "acronyms": [],
+    "searchTerm": "alert tuning backup window",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 1,
+    "stem": "A switch copies all traffic from one uplink to a monitoring port so a capture tool can read it. What is this called?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Flow export" },
+        { "id": "b", "text": "Log aggregation" },
+        { "id": "c", "text": "Agentless monitoring" },
+        { "id": "d", "text": "Port mirroring" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Port mirroring sends a copy of traffic from one port to another so a monitoring tool can inspect it. Flow export sends only summary records, log aggregation collects event messages, and agentless monitoring polls a host without installing software.",
+    "acronyms": [],
+    "searchTerm": "port mirroring capture traffic",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "A router sends records of source and destination addresses, ports, byte counts and timestamps, but not the packet contents. Which protocol produces these records?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "NetFlow" },
+        { "id": "b", "text": "syslog" },
+        { "id": "c", "text": "SNMP" },
+        { "id": "d", "text": "SCAP" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "NetFlow exports summary records about conversations, so it shows who talked to whom and how much data moved without the payload. syslog carries event messages, SNMP polls device counters, and SCAP describes automated configuration checks.",
+    "acronyms": ["SNMP", "SCAP"],
+    "searchTerm": "NetFlow conversation records",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 1,
+    "stem": "A monitoring server polls each switch every minute for interface error counts and uptime. Which protocol does it use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "syslog" },
+        { "id": "b", "text": "NetFlow" },
+        { "id": "c", "text": "SNMP" },
+        { "id": "d", "text": "SCAP" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "SNMP is the protocol for polling device status such as counters, uptime and interface errors. syslog pushes event messages rather than answering polls, NetFlow reports traffic conversations, and SCAP carries configuration checks.",
+    "acronyms": ["SNMP", "SCAP"],
+    "searchTerm": "SNMP poll switch counters",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 1,
+    "stem": "A Linux host sends its event messages to a central collector over the network in a standard message format. Which protocol is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "SNMP" },
+        { "id": "b", "text": "syslog" },
+        { "id": "c", "text": "NetFlow" },
+        { "id": "d", "text": "SCAP" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "syslog is the standard way a host sends event messages to a collector. SNMP is used to poll device status, NetFlow exports traffic summaries, and SCAP defines automated configuration checks.",
+    "acronyms": ["SNMP", "SCAP"],
+    "searchTerm": "syslog central collector",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "An auditor wants automated, standardized checks of host settings against a published security baseline. Which protocol carries those checks?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "syslog" },
+        { "id": "b", "text": "SNMP" },
+        { "id": "c", "text": "NetFlow" },
+        { "id": "d", "text": "SCAP" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "SCAP is a standardized framework for expressing and running configuration and vulnerability checks against a baseline. syslog carries event text, SNMP polls device counters, and NetFlow reports traffic summaries; none of them defines automated baseline checks.",
+    "acronyms": ["SNMP", "SCAP"],
+    "searchTerm": "SCAP baseline configuration checks",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "A team monitors virtual machines without installing software on them; the collector uses remote management interfaces and stored credentials. Which monitoring approach is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Agentless" },
+        { "id": "b", "text": "Agent-based" },
+        { "id": "c", "text": "Packet capture" },
+        { "id": "d", "text": "Port mirroring" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Agentless monitoring collects data through remote interfaces and credentials, so nothing is installed on the host. Agent-based monitoring needs software on each host, packet capture reads traffic, and port mirroring copies traffic to a monitoring port.",
+    "acronyms": [],
+    "searchTerm": "agentless monitoring remote interfaces",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "An analyst must read the full contents of a suspicious session, including headers and payload. Which tool fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A SIEM correlation rule" },
+        { "id": "b", "text": "A vulnerability scanner" },
+        { "id": "c", "text": "A packet analyzer" },
+        { "id": "d", "text": "A log aggregator" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A packet analyzer captures and decodes whole packets, so it can show headers and payload. A SIEM rule works on events rather than raw packets, a vulnerability scanner looks for weaknesses, and a log aggregator stores messages that hosts chose to write.",
+    "acronyms": ["SIEM"],
+    "searchTerm": "packet analyzer full payload",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 1,
+    "stem": "A team wants a weekly list of missing patches and weak settings on 400 servers. Which tool fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A SIEM" },
+        { "id": "b", "text": "A vulnerability scanner" },
+        { "id": "c", "text": "A packet analyzer" },
+        { "id": "d", "text": "A network management system" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A vulnerability scanner checks hosts for missing patches and weak settings and reports them. A SIEM correlates events, a packet analyzer reads traffic, and a network management system watches device health rather than software weaknesses.",
+    "acronyms": ["SIEM"],
+    "searchTerm": "vulnerability scanner missing patches",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "A tool inspects outbound mail and blocks messages that contain customer account numbers. Which tool class is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Antivirus" },
+        { "id": "b", "text": "A SIEM" },
+        { "id": "c", "text": "A packet analyzer" },
+        { "id": "d", "text": "DLP" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "DLP inspects content for sensitive data and can block it from leaving, which matches the account numbers in mail. Antivirus looks for malicious code, a SIEM correlates events, and a packet analyzer reads traffic without enforcing a data rule.",
+    "acronyms": ["SIEM", "DLP"],
+    "searchTerm": "DLP block account numbers",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 1,
+    "stem": "A tool compares files on a workstation with signatures of known malicious code and quarantines a match. Which tool is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Antivirus" },
+        { "id": "b", "text": "DLP" },
+        { "id": "c", "text": "A SIEM" },
+        { "id": "d", "text": "A vulnerability scanner" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Antivirus matches files against signatures of known malicious code and can quarantine them. DLP watches for sensitive data, a SIEM correlates events, and a vulnerability scanner finds missing patches and weak settings.",
+    "acronyms": ["DLP", "SIEM"],
+    "searchTerm": "antivirus signature quarantine",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "A team compares its server settings with a published, vetted secure configuration for that operating system. What is the published configuration called?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A playbook" },
+        { "id": "b", "text": "A runbook" },
+        { "id": "c", "text": "A benchmark" },
+        { "id": "d", "text": "A dashboard" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A benchmark is a published, vetted secure configuration that a team can compare its systems against. A playbook or runbook holds steps for people to follow, and a dashboard shows current status rather than a target configuration.",
+    "acronyms": [],
+    "searchTerm": "benchmark secure configuration",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 1,
+    "stem": "Operators need one screen that shows current alert counts, top blocked sources and service health at a glance. What is this screen?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An archive" },
+        { "id": "b", "text": "A dashboard" },
+        { "id": "c", "text": "A benchmark" },
+        { "id": "d", "text": "A packet capture" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A dashboard presents live status and trends on one screen for quick reading. An archive stores old data, a benchmark is a target configuration, and a packet capture records traffic for later analysis.",
+    "acronyms": [],
+    "searchTerm": "dashboard live status",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "A tool polls routers and switches for uptime, interface errors and processor load, and draws a graph over time. Which tool class is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A network management system" },
+        { "id": "b", "text": "A SIEM" },
+        { "id": "c", "text": "DLP" },
+        { "id": "d", "text": "A vulnerability scanner" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A network management system polls devices for health and performance data and graphs it over time. A SIEM correlates security events, DLP watches sensitive data, and a vulnerability scanner looks for weaknesses rather than device health.",
+    "acronyms": ["SIEM", "DLP"],
+    "searchTerm": "network management system device health",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "A rule keeps every log line for one year in cheap storage that is rarely queried, so an investigation can go back to it. Which activity is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Alert tuning" },
+        { "id": "b", "text": "Scanning" },
+        { "id": "c", "text": "Port mirroring" },
+        { "id": "d", "text": "Archiving" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Archiving moves logs to long-term storage so they remain available for later investigation or a retention rule. Alert tuning changes rule behavior, scanning discovers hosts and services, and port mirroring copies live traffic.",
+    "acronyms": [],
+    "searchTerm": "log archiving retention",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 1,
+    "stem": "A rule watches for five failed sign-ins from one account in a minute and sends a message to the on-call analyst without human action. What is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A dashboard" },
+        { "id": "b", "text": "A benchmark" },
+        { "id": "c", "text": "An automated alert" },
+        { "id": "d", "text": "An archive" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "An automated alert fires from a rule and notifies someone without a person watching the screen. A dashboard shows status, a benchmark is a target configuration, and an archive stores old data.",
+    "acronyms": [],
+    "searchTerm": "automated alert failed sign-ins",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "A tool sweeps the network each night to find hosts and services that were not in the inventory. Which monitoring activity is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Archiving" },
+        { "id": "b", "text": "Scanning" },
+        { "id": "c", "text": "Alert tuning" },
+        { "id": "d", "text": "Port mirroring" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Scanning probes the network to discover hosts and services, which is how the unknown ones appear. Archiving stores old logs, alert tuning adjusts rules, and port mirroring copies traffic to a monitoring port.",
+    "acronyms": [],
+    "searchTerm": "scanning discover hosts services",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 3,
+    "stem": "Analysts start ignoring the console because most alerts are low-value. What is the best first response?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Tune the rules to cut the noise" },
+        { "id": "b", "text": "Turn off logging on the sources" },
+        { "id": "c", "text": "Delete the log archive" },
+        { "id": "d", "text": "Add more rules for the same events" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Alert fatigue is fixed by tuning rules so they fire on real problems, which restores trust in the console. Turning off logging or deleting the archive removes the evidence, and adding more rules for the same events makes the noise worse.",
+    "acronyms": [],
+    "searchTerm": "alert fatigue tune rules",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 3,
+    "stem": "When an alert fires, a platform opens a ticket, gathers host details and asks the endpoint tool to isolate the host, all from one workflow. Which tool class is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A packet analyzer" },
+        { "id": "b", "text": "A vulnerability scanner" },
+        { "id": "c", "text": "A log archive" },
+        { "id": "d", "text": "Orchestration" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Orchestration runs a defined workflow across several tools, which is what the ticket, the host details and the isolation request show. A packet analyzer reads traffic, a vulnerability scanner finds weaknesses, and a log archive stores events.",
+    "acronyms": [],
+    "searchTerm": "orchestration alert workflow",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "Management asks for a monthly summary of alert volume, mean time to respond and top recurring issues. Which activity produces it?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Port mirroring" },
+        { "id": "b", "text": "Alert tuning" },
+        { "id": "c", "text": "Reporting" },
+        { "id": "d", "text": "Packet capture" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Reporting turns monitoring data into a periodic summary for management and compliance. Port mirroring and packet capture collect traffic, and alert tuning changes rule behavior rather than summarizing it.",
+    "acronyms": [],
+    "searchTerm": "monitoring report alert volume",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "Which TWO sources give flow or device metadata without the full packet contents?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "NetFlow records from a router" },
+        { "id": "b", "text": "IPFIX records from a switch" },
+        { "id": "c", "text": "A packet capture file" },
+        { "id": "d", "text": "A copy of traffic on a mirrored port" },
+        { "id": "e", "text": "A screenshot of a dashboard" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "NetFlow and IPFIX both export summary records about conversations, such as addresses, ports and byte counts, without the payload. A capture file and a mirrored port both carry full packets, and a dashboard screenshot is a picture of results, not a data source.",
+    "acronyms": ["IPFIX"],
+    "searchTerm": "NetFlow IPFIX metadata records",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "Which TWO changes reduce false positives from a noisy rule?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Raise the threshold so it fires after more events" },
+        { "id": "b", "text": "Suppress it for a known scheduled job" },
+        { "id": "c", "text": "Disable logging on the source" },
+        { "id": "d", "text": "Delete the log archive" },
+        { "id": "e", "text": "Remove the rule owner" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "A higher threshold and a suppression window for known-good activity both cut false positives while keeping the rule useful. Disabling logging or deleting the archive hides the evidence, and removing the owner leaves no one accountable for the rule.",
+    "acronyms": [],
+    "searchTerm": "reduce false positives threshold suppression",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "stem": "Which TWO statements are true of agentless monitoring?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It installs no software on the monitored host" },
+        { "id": "b", "text": "It uses remote interfaces and stored credentials" },
+        { "id": "c", "text": "It needs a kernel driver on every host" },
+        { "id": "d", "text": "It can only watch endpoint devices" },
+        { "id": "e", "text": "It cannot collect performance data" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "Agentless monitoring reaches a host through remote interfaces with stored credentials, so nothing is installed there. A kernel driver belongs to an agent, the approach works for servers and network devices as well as endpoints, and it does collect performance data.",
+    "acronyms": [],
+    "searchTerm": "agentless monitoring no software",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.4"],
+    "difficulty": 1,
+    "stem": "Which THREE steps belong in a log pipeline that feeds a SIEM?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Collect events from each source" },
+        { "id": "b", "text": "Parse events into a common format" },
+        { "id": "c", "text": "Retain events for later search" },
+        { "id": "d", "text": "Sign the collector's code" },
+        { "id": "e", "text": "Defragment the collector disk" },
+        { "id": "f", "text": "Rotate every user password" }
+      ]
+    },
+    "answer": { "correct": ["a", "b", "c"] },
+    "explanation": "A log pipeline collects events, parses them into a common format and retains them for search, which is what a SIEM needs. Code signing, disk defragmentation and password rotation are useful tasks elsewhere but are not steps that move events into the SIEM.",
+    "acronyms": ["SIEM"],
+    "searchTerm": "log pipeline SIEM steps",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-match-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each monitoring source to what it provides.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "A router's summary records of who talked to whom" },
+        { "id": "p2", "text": "A switch's interface counters, polled every minute" },
+        { "id": "p3", "text": "A host's event messages sent to a collector" },
+        { "id": "p4", "text": "A copy of every packet on one uplink" },
+        { "id": "p5", "text": "A standardized check of host settings against a baseline" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "NetFlow" },
+        { "id": "c2", "text": "SNMP" },
+        { "id": "c3", "text": "syslog" },
+        { "id": "c4", "text": "Port mirroring" },
+        { "id": "c5", "text": "SCAP" }
+      ]
+    },
+    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5" } },
+    "explanation": "NetFlow summarizes conversations, SNMP polls device counters, syslog carries host event messages, port mirroring copies traffic, and SCAP expresses automated baseline checks.",
+    "partExplanations": {
+      "p1": "Summary records of conversations are NetFlow exports.",
+      "p2": "Polled interface counters come from SNMP.",
+      "p3": "Host event messages travel by syslog.",
+      "p4": "A copy of every packet comes from port mirroring.",
+      "p5": "Standardized baseline checks are written in SCAP."
+    },
+    "acronyms": ["SNMP", "SCAP"],
+    "searchTerm": "monitoring source to protocol",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-buckets-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["4.4"],
+    "difficulty": 1,
+    "pbqWeight": 6,
+    "stem": "Sort each entry into the monitoring activity it is or the tool that performs it.",
+    "payload": {
+      "buckets": [
+        { "id": "act", "text": "Monitoring activity" },
+        { "id": "tool", "text": "Monitoring tool" }
+      ],
+      "items": [
+        { "id": "i1", "text": "Log aggregation" },
+        { "id": "i2", "text": "SIEM" },
+        { "id": "i3", "text": "Alert tuning" },
+        { "id": "i4", "text": "Packet analyzer" },
+        { "id": "i5", "text": "Archiving" },
+        { "id": "i6", "text": "Vulnerability scanner" }
+      ]
+    },
+    "answer": { "placements": { "i1": "act", "i2": "tool", "i3": "act", "i4": "tool", "i5": "act", "i6": "tool" } },
+    "explanation": "Aggregation, tuning and archiving are things a team does with monitoring data. A SIEM, a packet analyzer and a vulnerability scanner are products that do the work.",
+    "partExplanations": {
+      "i1": "Aggregation is an activity that gathers events.",
+      "i2": "A SIEM is a tool that collects and correlates events.",
+      "i3": "Tuning is an activity that adjusts rules.",
+      "i4": "A packet analyzer is a tool that decodes traffic.",
+      "i5": "Archiving is an activity that stores old data.",
+      "i6": "A vulnerability scanner is a tool that finds weaknesses."
+    },
+    "acronyms": ["SIEM"],
+    "searchTerm": "monitoring activity versus tool",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-order-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Put the steps in order to add monitoring for a new branch subnet.",
+    "payload": {
+      "steps": [
+        { "id": "s3", "text": "Point the branch hosts' event messages at the central collector" },
+        { "id": "s1", "text": "List the devices and events the branch must report" },
+        { "id": "s5", "text": "Tune the new rules after a week of real traffic" },
+        { "id": "s2", "text": "Enable flow export on the branch router" },
+        { "id": "s4", "text": "Write correlation rules for the new sources" }
+      ]
+    },
+    "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
+    "explanation": "Decide what must be seen first, then turn on the data sources, then write rules over them, and tune once real traffic shows what the rules miss.",
+    "partExplanations": {
+      "0": "Scope comes first, so the team knows which devices and events matter.",
+      "1": "Flow export starts the traffic summary data.",
+      "2": "Host messages then reach the central collector.",
+      "3": "Rules are written once the sources deliver data.",
+      "4": "Tuning follows real traffic, not guesses."
+    },
+    "acronyms": [],
+    "searchTerm": "add monitoring new subnet order",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-4-terminal-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": ["4.4"],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A rule alerts on repeated sign-ins by the backup account. Review the log, then complete each step.",
+    "payload": {
+      "output": [
+        "$ tail -n 4 auth.log",
+        "09:00:01 sshd[2210]: session opened for user svc-backup",
+        "09:01:01 sshd[2214]: session opened for user svc-backup",
+        "09:02:01 sshd[2218]: session opened for user svc-backup",
+        "09:03:01 sshd[2222]: session opened for user svc-backup"
+      ],
+      "steps": [
+        { "id": "count", "label": "Type a command that counts the lines in auth.log that mention svc-backup" },
+        {
+          "id": "act",
+          "label": "Choose the best next action",
+          "options": [
+            { "id": "tune", "text": "Tune the rule to accept the scheduled backup account in its window" },
+            { "id": "off", "text": "Turn the rule off for every account" },
+            { "id": "block", "text": "Block the backup account from signing in" },
+            { "id": "wipe", "text": "Delete auth.log to clear the alert" }
+          ]
+        },
+        {
+          "id": "tool",
+          "label": "Choose the tool class that correlates this pattern with events from other hosts",
+          "options": [
+            { "id": "analyzer", "text": "Packet analyzer" },
+            { "id": "siem", "text": "SIEM" },
+            { "id": "scanner", "text": "Vulnerability scanner" },
+            { "id": "mirror", "text": "Port mirror" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "count": [
+          "grep -c svc-backup auth.log",
+          "grep -c \"svc-backup\" auth.log",
+          "grep -c 'svc-backup' auth.log",
+          "grep svc-backup auth.log | wc -l",
+          "cat auth.log | grep -c svc-backup"
+        ],
+        "act": ["tune"],
+        "tool": ["siem"]
+      }
+    },
+    "explanation": "The sign-ins repeat once a minute, which fits a scheduled job, so the rule should be tuned rather than removed. A SIEM is the tool that correlates this pattern with events from other hosts.",
+    "partExplanations": {
+      "count": "grep -c counts the matching lines, so the analyst sees how often the account signed in.",
+      "act": "A scheduled backup account needs an exception in its window, not a disabled rule or a blocked account.",
+      "tool": "A SIEM correlates events across many hosts; the other tools read traffic or find weaknesses."
+    },
+    "acronyms": ["SIEM"],
+    "searchTerm": "tune rule scheduled account",
+    "status": "approved"
+  }
+]

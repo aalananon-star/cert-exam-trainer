@@ -1,1 +1,750 @@
-[]
+[
+  {
+    "id": "sy8-4-8-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 1,
+    "stem": "A badge reader at the data center door records each entry with a name and a time. An investigator needs to know who entered at 02:10. Which log answers that question?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The physical access log" },
+        { "id": "b", "text": "The authentication log for the directory service" },
+        { "id": "c", "text": "The application log of the payroll system" },
+        { "id": "d", "text": "The flow records from the core switch" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The physical access log records each door entry with a name and a time, which is exactly what the badge reader writes. The authentication log records sign-ins to systems, the application log records events inside one program, and flow records show network conversations rather than people.",
+    "acronyms": [],
+    "searchTerm": "physical access log door entry",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "An analyst must show which internal hosts contacted a suspicious external address last week, without storing the contents of the traffic. Which source fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A full packet capture from the core switch" },
+        { "id": "b", "text": "Flow records exported by the routers" },
+        { "id": "c", "text": "The endpoint antivirus log" },
+        { "id": "d", "text": "The web server access log" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Flow records list the source, destination, ports, byte counts and times of each conversation, so they answer who talked to whom without holding the payload. A full packet capture does hold the contents and is far too large for a week of traffic, the antivirus log covers detections on endpoints, and the web server log covers only that one server.",
+    "acronyms": [],
+    "searchTerm": "flow records host contact external address",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "Malware that runs only in memory left no file on disk. Which artifact is most likely to hold its code and the process list?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A bit-level copy of the disk" },
+        { "id": "b", "text": "The firewall rule table" },
+        { "id": "c", "text": "A memory dump from the host" },
+        { "id": "d", "text": "The backup catalogue" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A memory dump captures the running processes and any code that exists only in memory, which is where fileless malware lives. A disk image misses code that never touched the disk, and the firewall rule table and backup catalogue are configuration and metadata, not process evidence.",
+    "acronyms": [],
+    "searchTerm": "memory dump fileless malware",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "An investigator must recover a deleted file and the slack space around it. Which collection method keeps that data?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A file copy made with the operating system's copy command" },
+        { "id": "b", "text": "A virtual machine snapshot taken after the deletion" },
+        { "id": "c", "text": "A printout of the directory listing" },
+        { "id": "d", "text": "A bit-level copy of the whole disk" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A bit-level copy reads every sector, so it keeps deleted file content and slack space as they were. A file copy takes only live files, a snapshot taken after the deletion records the current state rather than the earlier one, and a directory listing holds names and sizes but no content.",
+    "acronyms": [],
+    "searchTerm": "bit level copy deleted file",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 1,
+    "stem": "Before an analyst copies a log file from a server, the team records its hash. What does a later matching hash prove?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The copied file is identical to the original" },
+        { "id": "b", "text": "The log entries are accurate and complete for that day" },
+        { "id": "c", "text": "No one read the file" },
+        { "id": "d", "text": "The server clock was correct" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A hash is a fingerprint of the file's bytes, so a match shows the copy was not changed in the copy or in storage. It says nothing about whether the entries are accurate, whether someone opened the file, or whether the clock was right.",
+    "acronyms": [],
+    "searchTerm": "log file hash integrity",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 1,
+    "stem": "A team must show the exact text of a request that carried an attack. Which source holds it?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Flow records for the connection, with byte counts" },
+        { "id": "b", "text": "A packet capture taken at the time" },
+        { "id": "c", "text": "The authentication log" },
+        { "id": "d", "text": "The asset inventory" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A packet capture keeps the payload of each packet, so the request text is there. Flow records keep only connection details such as addresses and byte counts, the authentication log records sign-ins, and the asset inventory lists equipment.",
+    "acronyms": [],
+    "searchTerm": "packet capture request contents",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "An investigator must examine an employee's laptop and mailbox. Which group should approve the search before it starts?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The service desk" },
+        { "id": "b", "text": "The network team" },
+        { "id": "c", "text": "Human resources and legal" },
+        { "id": "d", "text": "The vendor of the mail service" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Human resources applies the employee-process rules and legal covers privacy duties and any legal hold, so both approve before a search of personal workspace. The service desk and the network team run systems but do not own that decision, and the mail vendor only hosts the service.",
+    "acronyms": ["HR"],
+    "searchTerm": "employee mailbox search approval",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 3,
+    "stem": "After a breach, an investigator asks whether the host was known to be exposed before the attack. Which source answers that?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The packet capture from the day of the attack" },
+        { "id": "b", "text": "The endpoint process log" },
+        { "id": "c", "text": "The change calendar" },
+        { "id": "d", "text": "The vulnerability scan report from the week before" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A scan report lists the weaknesses that were open on that host at the time of the scan, which shows what was known before the attack. A packet capture shows traffic rather than known weaknesses, the process log shows what ran, and the change calendar shows planned work.",
+    "acronyms": [],
+    "searchTerm": "vulnerability scan report prior exposure",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 1,
+    "stem": "A service account shows 400 failed sign-ins in ten minutes from many addresses. Which log holds that evidence?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The authentication log" },
+        { "id": "b", "text": "The physical access log" },
+        { "id": "c", "text": "The web server access log" },
+        { "id": "d", "text": "The flow records" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The authentication log records each sign-in attempt, the account and the result, so the failed attempts are there. The physical access log covers doors, the web server access log covers page requests, and flow records cover network conversations.",
+    "acronyms": [],
+    "searchTerm": "authentication log failed sign-ins",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "Someone changed a firewall rule at 03:00. Which log shows who made the change?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The application log of the finance system, which records payments" },
+        { "id": "b", "text": "The audit log of the firewall management console" },
+        { "id": "c", "text": "The endpoint antivirus log" },
+        { "id": "d", "text": "The flow records" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The audit log of the management console records each configuration change with the account that made it. The finance application log covers that program's events, the antivirus log covers detections, and flow records show traffic rather than rule edits.",
+    "acronyms": [],
+    "searchTerm": "audit log firewall rule change",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "An alert names a document viewer, but the investigator needs the child process it started. Which log shows process creation on the host?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The domain name system query log" },
+        { "id": "b", "text": "The switch flow records" },
+        { "id": "c", "text": "The endpoint log from the detection agent" },
+        { "id": "d", "text": "The mail gateway log" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The endpoint agent records process creation, including the parent and child processes, so the chain from the viewer is visible. The name query log shows lookups, flow records show connections, and the mail gateway log shows messages.",
+    "acronyms": [],
+    "searchTerm": "endpoint log process creation",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 3,
+    "stem": "A web application log shows many requests with quote characters in a search field. Which activity does this pattern suggest?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A backup job reading the database" },
+        { "id": "b", "text": "A user mistyping a search" },
+        { "id": "c", "text": "A scheduled report running" },
+        { "id": "d", "text": "An attempt at injection" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Repeated quote characters in an input field are a common probe for injection, because the attacker is testing how the query is built. A backup reads rows without such input, a mistyped search is not repeated in the same pattern, and a scheduled report sends no user input.",
+    "acronyms": [],
+    "searchTerm": "injection quote characters application log",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 1,
+    "stem": "An investigator needs the sending server and the time a message left it, without reading the body. Which part of the message holds that?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The message metadata in the headers" },
+        { "id": "b", "text": "The attachment contents, including any embedded files" },
+        { "id": "c", "text": "The mailbox quota report" },
+        { "id": "d", "text": "The user's contact list" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The headers carry the routing servers and the timestamps, which is metadata about the message. Attachment contents are the payload, the quota report covers storage, and the contact list holds addresses.",
+    "acronyms": [],
+    "searchTerm": "message headers metadata timestamps",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "A badge log shows a valid entry at 02:10, but the team suspects the badge was shared. Which source can confirm who was at the door?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The server audit log" },
+        { "id": "b", "text": "The surveillance footage for that corridor" },
+        { "id": "c", "text": "The flow records for the server" },
+        { "id": "d", "text": "The vulnerability scan report" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The footage shows the person at the door, which a badge log cannot do because it records only the credential. The server audit log covers changes on the server, flow records cover traffic, and the scan report covers weaknesses.",
+    "acronyms": [],
+    "searchTerm": "surveillance footage badge entry",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "A manager asks for the trend of blocked sign-ins over a month, and an analyst needs the exact entries for one hour. Which pairing fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Raw logs for the trend, and a dashboard for the exact entries" },
+        { "id": "b", "text": "A packet capture for both needs" },
+        { "id": "c", "text": "A dashboard for the trend, and raw logs for the exact entries" },
+        { "id": "d", "text": "A vulnerability report for both needs" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A dashboard summarizes counts over time, which suits the monthly trend, and the raw log holds each entry, which suits the one-hour detail. The pairing in option a reverses the two, a packet capture shows traffic rather than sign-ins, and a vulnerability report shows weaknesses.",
+    "acronyms": [],
+    "searchTerm": "dashboard trend raw logs detail",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 3,
+    "stem": "A team takes a virtual machine snapshot after an incident and calls it a forensic image. Why is that wrong?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A snapshot deletes the original disk" },
+        { "id": "b", "text": "A snapshot encrypts the disk" },
+        { "id": "c", "text": "A snapshot is only a list of file names" },
+        { "id": "d", "text": "A snapshot records the current state, not every sector and its history" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A snapshot captures the current state of the virtual machine for rollback, so it can omit deleted data, slack space and memory that a bit-level copy would keep. It does not delete the original disk, it does not encrypt the disk, and it holds far more than a list of names.",
+    "acronyms": [],
+    "searchTerm": "snapshot versus forensic image",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "Logs from a server in one region and a firewall in another show times two hours apart. What must the investigator do before correlating them?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Convert every timestamp to one time zone" },
+        { "id": "b", "text": "Delete the older entries" },
+        { "id": "c", "text": "Trust the server clock only" },
+        { "id": "d", "text": "Sort the entries by file size and read the largest first" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Normalizing every timestamp to one time zone lines the events up in the true order. Deleting entries loses evidence, trusting one clock hides any clock skew, and file size says nothing about when an event happened.",
+    "acronyms": [],
+    "searchTerm": "normalize timestamps time zone",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 3,
+    "stem": "An attacker with administrator rights cleared the local event log. Which control would have kept a copy?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A longer password for the administrator account" },
+        { "id": "b", "text": "Forwarding every log entry to a central store as it is written" },
+        { "id": "c", "text": "A nightly full backup of the server disk" },
+        { "id": "d", "text": "A firewall rule that blocks the administrator address" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Real-time forwarding keeps a copy off the host, so clearing the local log leaves the central copy intact. A longer password does not stop an administrator who already has rights, a nightly backup may run after the clearing, and a firewall rule does not stop a local administrator.",
+    "acronyms": [],
+    "searchTerm": "central log forwarding tamper",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "A network team exports flow records in a standard template format that a collector can parse. Which export format is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A packet capture file" },
+        { "id": "b", "text": "A syslog message" },
+        { "id": "c", "text": "IPFIX" },
+        { "id": "d", "text": "A memory dump" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "IPFIX is a standard format for exporting flow records with a template the collector reads. A packet capture file holds packets, a syslog message is a single log line, and a memory dump is host memory.",
+    "acronyms": ["IPFIX"],
+    "searchTerm": "IPFIX flow export format",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 1,
+    "stem": "A security team wants the same summary of open findings every Monday without anyone building it. Which source fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A one-off packet capture" },
+        { "id": "b", "text": "A memory dump" },
+        { "id": "c", "text": "A manual spreadsheet" },
+        { "id": "d", "text": "A scheduled automated report" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A scheduled report repeats on its own, so the summary arrives every Monday without manual work. A packet capture and a memory dump are one-time artifacts, and a manual spreadsheet needs a person each week.",
+    "acronyms": [],
+    "searchTerm": "scheduled automated security report",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 3,
+    "stem": "Law enforcement asks for copies of logs that may contain customer data. Who should decide what may be released?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The legal team" },
+        { "id": "b", "text": "The service desk" },
+        { "id": "c", "text": "The network engineer on duty" },
+        { "id": "d", "text": "The vendor that hosts the logs" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The legal team decides what may be disclosed and which privacy duties apply to the request. The service desk, the engineer on duty and the hosting vendor can supply data, but none of them owns that decision.",
+    "acronyms": [],
+    "searchTerm": "legal review law enforcement request",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "An analyst has a 2-gigabyte log and needs only the lines from one account. Which technique fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Read the whole file from the top" },
+        { "id": "b", "text": "Filter the file on the account field" },
+        { "id": "c", "text": "Open the file in a spreadsheet and scroll through it" },
+        { "id": "d", "text": "Print the file and highlight lines" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Filtering on the account field returns only the matching lines and is quick on a large file. Reading the whole file wastes time, a spreadsheet struggles with a file that size, and printing is impractical.",
+    "acronyms": [],
+    "searchTerm": "log parsing filter account field",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "A team suspects someone entered the server room after hours. Which TWO sources best confirm it?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The physical access log for the door" },
+        { "id": "b", "text": "The surveillance footage for the corridor" },
+        { "id": "c", "text": "The payroll report for the month" },
+        { "id": "d", "text": "The endpoint antivirus log" },
+        { "id": "e", "text": "The flow records from the core switch" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "The door log shows when a credential was used, and the footage shows who was there, so together they confirm the entry. A payroll report says nothing about movement, the antivirus log covers detections on hosts, and flow records cover network traffic rather than the room.",
+    "acronyms": [],
+    "searchTerm": "physical entry after hours evidence",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "Which TWO artifacts keep evidence that a normal file copy of a running host would miss?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A memory dump from the host" },
+        { "id": "b", "text": "A bit-level copy of the disk" },
+        { "id": "c", "text": "A list of open ports" },
+        { "id": "d", "text": "A copy of the home folder" },
+        { "id": "e", "text": "A screenshot of the desktop" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "A memory dump keeps running processes and in-memory code, and a bit-level copy keeps deleted files and slack space, so both hold more than a file copy. A port list and a screenshot are summaries, and a home folder copy takes only live files.",
+    "acronyms": [],
+    "searchTerm": "memory dump disk image evidence",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "Before searching an employee's laptop, which TWO groups should be involved?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Human resources" },
+        { "id": "b", "text": "Legal" },
+        { "id": "c", "text": "The facilities team" },
+        { "id": "d", "text": "The software vendor" },
+        { "id": "e", "text": "The service desk" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "Human resources applies the employee-process rules, and legal covers privacy duties and any legal hold, so both take part before the search. Facilities, the software vendor and the service desk run buildings and systems but do not authorize a search of personal workspace.",
+    "acronyms": ["HR"],
+    "searchTerm": "employee laptop search stakeholders",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "stem": "Which TWO are flow records rather than full packet captures?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A NetFlow export from a router" },
+        { "id": "b", "text": "An IPFIX export from a switch" },
+        { "id": "c", "text": "A capture file from a mirrored switch port" },
+        { "id": "d", "text": "A memory dump from a server" },
+        { "id": "e", "text": "A syslog message from a firewall" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "NetFlow and IPFIX both export summaries of each conversation, such as addresses, ports and byte counts, without the payload. A mirrored port capture holds full packets, a memory dump is host memory, and a syslog message is a single log line.",
+    "acronyms": ["IPFIX"],
+    "searchTerm": "NetFlow IPFIX flow records",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-match-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each investigation question to the source that answers it.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "Which hosts talked to the file server, and how much data moved" },
+        { "id": "p2", "text": "What exactly was sent in one request" },
+        { "id": "p3", "text": "Which process was running when the alert fired" },
+        { "id": "p4", "text": "Who entered the server room at 02:10" },
+        { "id": "p5", "text": "Which known weaknesses did the host have last week" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "Flow records" },
+        { "id": "c2", "text": "Packet capture" },
+        { "id": "c3", "text": "Memory dump" },
+        { "id": "c4", "text": "Physical access log" },
+        { "id": "c5", "text": "Vulnerability scan report" }
+      ]
+    },
+    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5" } },
+    "explanation": "Each source answers a different question: flow records summarize conversations, a packet capture holds the payload, a memory dump holds running processes, the door log records entries, and a scan report lists known weaknesses.",
+    "partExplanations": {
+      "p1": "Flow records list the endpoints and byte counts of each conversation.",
+      "p2": "A packet capture keeps the payload, so the request text is there.",
+      "p3": "A memory dump holds the process list and in-memory code.",
+      "p4": "The physical access log records each door entry with a name and time.",
+      "p5": "The scan report lists the weaknesses open at the time of the scan."
+    },
+    "acronyms": [],
+    "searchTerm": "investigation question data source",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-buckets-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each item into the kind of investigation artifact it is.",
+    "payload": {
+      "buckets": [
+        { "id": "b1", "text": "Log or trace data" },
+        { "id": "b2", "text": "System image" },
+        { "id": "b3", "text": "Other investigation source" }
+      ],
+      "items": [
+        { "id": "i1", "text": "Authentication log" },
+        { "id": "i2", "text": "Flow record export" },
+        { "id": "i3", "text": "Memory dump" },
+        { "id": "i4", "text": "Bit-level disk copy" },
+        { "id": "i5", "text": "Vulnerability scan report" },
+        { "id": "i6", "text": "Surveillance footage" }
+      ]
+    },
+    "answer": { "placements": { "i1": "b1", "i2": "b1", "i3": "b2", "i4": "b2", "i5": "b3", "i6": "b3" } },
+    "explanation": "Logs and flow records are trace data written as events happen. A memory dump and a bit-level disk copy are system images. A scan report and surveillance footage are other sources that support the investigation.",
+    "partExplanations": {
+      "i1": "The authentication log records sign-in events, so it is trace data.",
+      "i2": "A flow export records conversations as events, so it is trace data.",
+      "i3": "A memory dump captures the state of the host, so it is a system image.",
+      "i4": "A bit-level copy captures every sector of the disk, so it is a system image.",
+      "i5": "A scan report is a separate assessment, not a log or an image.",
+      "i6": "Footage is a separate physical source, not a log or an image."
+    },
+    "acronyms": [],
+    "searchTerm": "investigation artifact types sort",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-order-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of a log investigation in the order they should run.",
+    "payload": {
+      "steps": [
+        { "id": "s1", "text": "Filter the entries to the incident window" },
+        { "id": "s2", "text": "Verify the hash of each log file before you copy it" },
+        { "id": "s3", "text": "Record the findings and the queries you used" },
+        { "id": "s4", "text": "Copy the logs to a write-once evidence store" },
+        { "id": "s5", "text": "Correlate the entries with other sources" },
+        { "id": "s6", "text": "Normalize every timestamp to one time zone" }
+      ]
+    },
+    "answer": { "order": ["s2", "s4", "s6", "s1", "s5", "s3"] },
+    "explanation": "Prove the copy is faithful before you make it, keep it where it cannot change, put every clock on one scale, cut the volume to the incident window, compare with other sources, and record what you found and how you found it.",
+    "partExplanations": {
+      "0": "The hash comes first, so the copy can be shown to match the original.",
+      "1": "A write-once store keeps the evidence from being changed after collection.",
+      "2": "One time zone lets entries from different sources line up.",
+      "3": "Filtering cuts the volume to the window under investigation.",
+      "4": "Correlation with other sources shows the full sequence of events.",
+      "5": "The record closes the work and makes the queries reproducible."
+    },
+    "acronyms": [],
+    "searchTerm": "log investigation steps order",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-8-terminal-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": ["4.8"],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A web server logged a burst of requests from one address. Review the log, then complete each step.",
+    "payload": {
+      "output": [
+        "$ tail -n 6 access.log",
+        "203.0.113.45 - - [12/Mar/2026:02:14:07] \"GET /admin\" 404 512",
+        "203.0.113.45 - - [12/Mar/2026:02:14:09] \"GET /admin\" 404 512",
+        "203.0.113.45 - - [12/Mar/2026:02:14:11] \"GET /backup.zip\" 404 512",
+        "203.0.113.45 - - [12/Mar/2026:02:14:13] \"GET /admin\" 404 512",
+        "198.51.100.7 - - [12/Mar/2026:02:15:02] \"GET /index\" 200 1840",
+        "203.0.113.45 - - [12/Mar/2026:02:15:05] \"GET /admin\" 404 512"
+      ],
+      "steps": [
+        { "id": "count", "label": "Type a command that counts the requests from 203.0.113.45 in access.log" },
+        { "id": "status", "label": "Type a command that shows only the lines with status 404" },
+        {
+          "id": "action",
+          "label": "Choose the best next action",
+          "options": [
+            { "id": "ignore", "text": "Ignore it, because every request returned 404" },
+            { "id": "block", "text": "Block the address at the firewall and review the web server for exposed files" },
+            { "id": "delete", "text": "Delete access.log to stop the noise" },
+            { "id": "restart", "text": "Restart the web server" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "count": [
+          "grep -c 203.0.113.45 access.log",
+          "grep -c \"203.0.113.45\" access.log",
+          "grep -c '203.0.113.45' access.log",
+          "grep 203.0.113.45 access.log | wc -l",
+          "cat access.log | grep -c 203.0.113.45"
+        ],
+        "status": [
+          "grep 404 access.log",
+          "grep \" 404 \" access.log",
+          "grep ' 404 ' access.log",
+          "grep -w 404 access.log",
+          "cat access.log | grep 404"
+        ],
+        "action": ["block"]
+      }
+    },
+    "explanation": "Five lines carry that address, and four of them ask for admin paths or a backup file and get 404, which is probing for exposed files. Counting and filtering the log shows the pattern, and the right response is to block the address and check the server for files that should not be reachable.",
+    "partExplanations": {
+      "count": "grep -c 203.0.113.45 access.log counts the matching lines and prints 5.",
+      "status": "grep 404 access.log prints only the lines whose status is 404.",
+      "action": "Repeated 404s for admin paths are probing, so block the address and review the server."
+    },
+    "acronyms": [],
+    "searchTerm": "web server log probe count",
+    "status": "approved"
+  }
+]

@@ -1,1 +1,753 @@
-[]
+[
+  {
+    "id": "sy8-4-6-mcq-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 1,
+    "stem": "A configuration tool checks each server every hour and reapplies the approved settings when it finds a difference. Which automation use case is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Ticket management" },
+        { "id": "b", "text": "Desired state management" },
+        { "id": "c", "text": "Anomaly detection" },
+        { "id": "d", "text": "User provisioning" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Desired state management compares each system with an approved definition and corrects any drift, which is what the hourly check does. Ticket management handles cases, anomaly detection looks for unusual behavior, and user provisioning creates accounts, so none of them reapplies server settings.",
+    "acronyms": [],
+    "searchTerm": "desired state management drift",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-002",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "On a new hire's start date, the identity system creates the account, adds the standard groups and sends the welcome mail without a ticket. Which use case does this show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "User provisioning" },
+        { "id": "b", "text": "Resource provisioning" },
+        { "id": "c", "text": "Desired state management" },
+        { "id": "d", "text": "Predictive analysis" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "User provisioning creates and configures a person's account and access, which is exactly the hire's start date flow. Resource provisioning creates servers or storage, desired state management corrects drift on existing systems, and predictive analysis estimates future events rather than creating accounts.",
+    "acronyms": [],
+    "searchTerm": "automated user provisioning new hire",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-003",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "A build pipeline asks for a clean test environment, and the platform creates the network, storage and virtual machines for that run, then removes them when it ends. Which use case is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Ticket management" },
+        { "id": "b", "text": "Anomaly detection" },
+        { "id": "c", "text": "Resource provisioning" },
+        { "id": "d", "text": "User provisioning" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Resource provisioning creates the infrastructure a task needs and can remove it afterwards, which matches the temporary test environment. Ticket management handles cases, anomaly detection flags unusual activity, and user provisioning creates accounts for people, not servers.",
+    "acronyms": [],
+    "searchTerm": "automated resource provisioning test environment",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-004",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 3,
+    "stem": "A monitoring tool learns the normal sign-in volume for each hour of the week, then alerts when a branch office signs in far more accounts than usual at 3 a.m. Which AI capability does the tool use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Agentic action" },
+        { "id": "b", "text": "A chatbot" },
+        { "id": "c", "text": "Predictive analysis of next quarter" },
+        { "id": "d", "text": "An AI-augmented baseline" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "An AI-augmented baseline learns the expected range for each period and flags a value far outside it, which is the 3 a.m. alert. Agentic action means the tool takes steps on its own, a chatbot answers questions in conversation, and forecasting next quarter looks forward rather than comparing with a learned norm.",
+    "acronyms": ["AI"],
+    "searchTerm": "AI augmented baseline sign-in volume",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-005",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "An alert opens a case, adds the asset owner, the last scan result and the matching playbook link, then routes it to the on-call analyst. Which use case is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Desired state management" },
+        { "id": "b", "text": "Ticket management" },
+        { "id": "c", "text": "Resource provisioning" },
+        { "id": "d", "text": "User provisioning" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Ticket management enriches a case with context and sends it to the right queue, which is what happens here. Desired state management corrects system settings, resource provisioning creates infrastructure, and user provisioning creates accounts, so none of them handles the case.",
+    "acronyms": [],
+    "searchTerm": "automated ticket enrichment routing",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-006",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "A playbook can disable a user account. Before it runs that step, it waits for an analyst to approve the action in the console. What is the approval step?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A guardrail" },
+        { "id": "b", "text": "A process risk" },
+        { "id": "c", "text": "An integration" },
+        { "id": "d", "text": "A baseline" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A guardrail is a limit that keeps automation inside safe bounds, and a human approval before a disruptive step is a common one. A process risk is a way the workflow can go wrong, an integration is the link to another tool, and a baseline is the approved configuration, not a check before an action.",
+    "acronyms": [],
+    "searchTerm": "automation guardrail analyst approval",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-007",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 3,
+    "stem": "A script closes every alert that mentions a known scanner name. Analysts find that real intrusions from that scanner are now closed too. What is the cause?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The integration is missing" },
+        { "id": "b", "text": "The baseline is stale" },
+        { "id": "c", "text": "The automation logic is too broad" },
+        { "id": "d", "text": "The guardrail is too strict" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The condition matches any alert that names the scanner, so it also closes real findings, which is faulty automation logic. A missing integration would stop the script from acting at all, a stale baseline concerns expected values rather than the close rule, and a strict guardrail would block actions instead of closing too many.",
+    "acronyms": [],
+    "searchTerm": "automation logic too broad alerts",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-008",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "A team wants to automate a manual approval that three groups repeat for every request. Before writing the workflow, what should the team do first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Buy a larger automation platform" },
+        { "id": "b", "text": "Add more approvers to the chain" },
+        { "id": "c", "text": "Schedule the workflow to run hourly" },
+        { "id": "d", "text": "Redesign the process so one approval is enough" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Process engineering comes before automation, because automating a wasteful chain only makes the waste faster. A larger platform, more approvers and an hourly schedule all keep the repeated approvals in place, so none of them fixes the process.",
+    "acronyms": [],
+    "searchTerm": "process engineering before automation",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-009",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 3,
+    "stem": "An automated response now calls nine tools in a chain. When one call fails, no one can tell which step broke the case. Which consideration did the team underestimate?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Financial cost" },
+        { "id": "b", "text": "Complexity" },
+        { "id": "c", "text": "Deployment" },
+        { "id": "d", "text": "Intended outcomes" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A long chain of tools is hard to trace and support, which is the complexity consideration. Financial cost is about money, deployment is about how the workflow is rolled out, and intended outcomes are the results the team wants, not the difficulty of finding a failed step.",
+    "acronyms": [],
+    "searchTerm": "automation complexity troubleshooting chain",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-010",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "A team compares an automation platform's yearly cost with the analyst hours the workflow would save. Which consideration are they weighing?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Financial" },
+        { "id": "b", "text": "Guardrails" },
+        { "id": "c", "text": "Automation logic" },
+        { "id": "d", "text": "Process engineering" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Comparing a platform's cost with the hours it saves is the financial consideration. Guardrails are safety limits, automation logic is the decision rules in the workflow, and process engineering is the redesign of the work itself, so none of them describes the cost comparison.",
+    "acronyms": [],
+    "searchTerm": "automation financial cost saved hours",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-011",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 3,
+    "stem": "A response workflow runs under a service account that can change every mailbox in the company, though it only needs to read one shared mailbox. Which risk does this create?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Reduced downtime" },
+        { "id": "b", "text": "A stale baseline" },
+        { "id": "c", "text": "A process risk from excessive permission" },
+        { "id": "d", "text": "A missing integration" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "An automation account with far more access than its task needs can cause wide damage if the workflow is wrong or abused, which is a process risk. Reduced downtime is a benefit, a stale baseline concerns expected values, and a missing integration would stop the workflow rather than widen its reach.",
+    "acronyms": [],
+    "searchTerm": "automation account excessive permission risk",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-012",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "A new automated containment workflow is ready. Which deployment step limits the damage if its logic is wrong?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Turn it on for every site at once" },
+        { "id": "b", "text": "Remove the approval step to save time" },
+        { "id": "c", "text": "Run it only during the holiday period" },
+        { "id": "d", "text": "Run it for one pilot group and watch the results" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A pilot group limits the blast radius and gives the team real results before a wider rollout. Turning it on everywhere spreads any error, removing the approval takes away a guardrail, and choosing a holiday period adds risk because fewer people are watching.",
+    "acronyms": [],
+    "searchTerm": "automation pilot deployment rollout",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-013",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "An assistant is given a goal, such as contain this host, and it chooses and runs the steps itself within set limits. Which AI capability is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A chatbot that answers questions" },
+        { "id": "b", "text": "Agentic behavior" },
+        { "id": "c", "text": "Predictive analysis" },
+        { "id": "d", "text": "An AI-augmented baseline" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Agentic behavior means the assistant plans and carries out steps toward a goal, which is what happens within the set limits. A chatbot only replies in conversation, predictive analysis estimates future values, and a baseline sets an expected range, so none of them acts on the host.",
+    "acronyms": ["AI"],
+    "searchTerm": "agentic AI goal steps",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-014",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 1,
+    "stem": "An analyst asks a security assistant, in plain words, how to reset a locked service account, and the assistant replies with the steps. Which AI capability is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A chatbot" },
+        { "id": "b", "text": "Agentic action" },
+        { "id": "c", "text": "Predictive analysis" },
+        { "id": "d", "text": "Desired state management" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A chatbot answers a question in conversation, which is what the assistant does here. Agentic action would carry out the reset itself, predictive analysis would forecast an event, and desired state management would correct a system setting rather than explain the steps.",
+    "acronyms": ["AI"],
+    "searchTerm": "security chatbot answers analyst",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-015",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 3,
+    "stem": "A tool reads three years of patch records and estimates which servers are most likely to miss the next patch window. Which AI capability is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A chatbot" },
+        { "id": "b", "text": "Agentic action" },
+        { "id": "c", "text": "Predictive analysis" },
+        { "id": "d", "text": "An AI-augmented baseline" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Predictive analysis uses past records to estimate a future outcome, which is the likely miss on the next patch window. A chatbot answers questions, agentic action takes steps toward a goal, and a baseline describes the expected range now rather than a forecast.",
+    "acronyms": ["AI"],
+    "searchTerm": "predictive analysis patch window",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-016",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 3,
+    "stem": "Instead of one fixed threshold for failed sign-ins, a tool builds a separate expected range for each user from that user's own history. What does this improve?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The order of the ticket queue" },
+        { "id": "b", "text": "The cost of the platform" },
+        { "id": "c", "text": "The speed of user provisioning" },
+        { "id": "d", "text": "The accuracy of the baseline" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A baseline built from each user's own history fits normal behavior more closely, so fewer false alerts and fewer misses occur. Queue order, platform cost and account creation speed are separate concerns that the per-user range does not change.",
+    "acronyms": [],
+    "searchTerm": "per user baseline failed sign-ins",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-017",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 1,
+    "stem": "A team automates the collection of host details for every new case. Which intended outcome does this show first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Reduced downtime" },
+        { "id": "b", "text": "Efficiency and time saved" },
+        { "id": "c", "text": "Enforced baselines" },
+        { "id": "d", "text": "Increased proactivity" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Collecting details by hand takes time, so automating it saves analyst effort, which is efficiency. Downtime concerns service outages, enforced baselines concern system settings, and proactivity concerns acting before a report arrives, so none of them is the first result here.",
+    "acronyms": [],
+    "searchTerm": "automation efficiency time saved",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-018",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "A tool resets any server whose settings drift from the approved build, every night. Which intended outcome is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Enforcing baselines" },
+        { "id": "b", "text": "Efficiency and time saved" },
+        { "id": "c", "text": "Reduced downtime" },
+        { "id": "d", "text": "Continuous improvement" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Returning each server to the approved build keeps the baseline in force, which is the intended outcome. Time saved is a side effect of any automation, reduced downtime concerns outages, and continuous improvement comes from reviewing results, not from the nightly reset itself.",
+    "acronyms": [],
+    "searchTerm": "enforcing baselines nightly reset",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-019",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "Each week the team reviews which automated steps failed, fixes the logic and redeploys. Which intended outcome does this support?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Enforcing baselines" },
+        { "id": "b", "text": "Reduced downtime" },
+        { "id": "c", "text": "Continuous improvement" },
+        { "id": "d", "text": "Increased proactivity" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Reviewing failures and improving the workflow each week is continuous improvement. Enforcing baselines keeps settings in place, reduced downtime is about outages, and proactivity is about acting before an event, so none of them describes the weekly review cycle.",
+    "acronyms": [],
+    "searchTerm": "continuous improvement review failures",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-020",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "When a service stops answering, a workflow restarts it and checks the health endpoint before it pages anyone. Which intended outcome does this serve?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Enforcing baselines" },
+        { "id": "b", "text": "Continuous improvement" },
+        { "id": "c", "text": "Efficiency and time saved" },
+        { "id": "d", "text": "Reduced downtime" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A quick restart brings the service back before a person is paged, which shortens the outage, so the outcome is reduced downtime. Baselines concern settings, continuous improvement comes from later review, and time saved is about effort rather than the length of the outage.",
+    "acronyms": [],
+    "searchTerm": "reduced downtime restart workflow",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-021",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 3,
+    "stem": "A workflow scans for exposed storage buckets every hour and opens a case before anyone reports a leak. Which intended outcome is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Reduced downtime" },
+        { "id": "b", "text": "Increased proactivity" },
+        { "id": "c", "text": "Enforcing baselines" },
+        { "id": "d", "text": "Efficiency and time saved" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Finding the exposure before a person reports it means the team acts ahead of the event, which is increased proactivity. Downtime concerns outages, baselines concern settings, and time saved concerns effort, so none of them captures acting before the report.",
+    "acronyms": [],
+    "searchTerm": "proactive scanning before report",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-022",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.6"],
+    "difficulty": 3,
+    "stem": "A security team adds a check to the pipeline that scans infrastructure code for public storage and open ports before any change is deployed. Which practice is this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Security checks in CI/CD" },
+        { "id": "b", "text": "Ticket management" },
+        { "id": "c", "text": "Desired state management" },
+        { "id": "d", "text": "Anomaly detection" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A scan that runs inside the build and deploy pipeline and blocks a bad change is a security check in CI/CD. Ticket management handles cases, desired state management corrects drift after deployment, and anomaly detection looks for unusual behavior rather than reviewing code before release.",
+    "acronyms": ["CI/CD"],
+    "searchTerm": "security checks in build pipeline",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-023",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "Which TWO are guardrails for an automated response that can isolate a host?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A required analyst approval before isolation" },
+        { "id": "b", "text": "A wider permission set for the workflow account" },
+        { "id": "c", "text": "A limit on how many hosts one run can isolate" },
+        { "id": "d", "text": "A shorter log retention for the workflow" },
+        { "id": "e", "text": "A second copy of the playbook on a laptop" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "An approval before a disruptive step and a cap on how much one run can change both keep the workflow inside safe limits. Wider permissions increase the damage a mistake can cause, shorter log retention removes evidence, and a spare copy of the playbook does not limit the action.",
+    "acronyms": [],
+    "searchTerm": "guardrails automated isolation limits",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-024",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "Which TWO results show that an automation program is meeting its intended outcomes?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "More manual steps in the runbook" },
+        { "id": "b", "text": "Cases handled per analyst rises while errors stay flat" },
+        { "id": "c", "text": "The workflow account gains more permissions" },
+        { "id": "d", "text": "The mean time to contain a host falls" },
+        { "id": "e", "text": "The number of unapproved changes rises" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "More cases per analyst with steady errors shows productivity, and a falling containment time shows reduced downtime and faster response. More manual steps means less automation, wider permissions add risk, and more unapproved changes is a control failure.",
+    "acronyms": [],
+    "searchTerm": "automation outcomes productivity containment time",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-025",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "stem": "Which THREE tasks suit automation better than a person doing them by hand?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Creating a standard account for each new hire" },
+        { "id": "b", "text": "Deciding whether to notify law enforcement" },
+        { "id": "c", "text": "Reapplying the approved build to a drifted server" },
+        { "id": "d", "text": "Judging whether a vendor contract is acceptable" },
+        { "id": "e", "text": "Collecting host details into a new case" },
+        { "id": "f", "text": "Approving a payment above the usual limit" }
+      ]
+    },
+    "answer": { "correct": ["a", "c", "e"] },
+    "explanation": "Account creation, baseline reapplication and case enrichment are repeatable steps with clear rules, so automation fits them. Legal notification, contract judgement and high-value payment approval need human judgement and accountability, so they stay with a person.",
+    "acronyms": [],
+    "searchTerm": "tasks suited to automation",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-mcq-026",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.6"],
+    "difficulty": 3,
+    "stem": "Which TWO are process risks of automating a response workflow?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The workflow runs faster than a person" },
+        { "id": "b", "text": "The workflow account holds more permission than the task needs" },
+        { "id": "c", "text": "The workflow writes a log entry for each step" },
+        { "id": "d", "text": "The workflow follows the same steps every time" },
+        { "id": "e", "text": "A wrong condition closes real alerts without review" }
+      ]
+    },
+    "answer": { "correct": ["b", "e"] },
+    "explanation": "Excess permission widens the damage from a mistake, and a wrong condition can close real alerts, so both are process risks. Speed, consistent steps and per-step logging are normal and useful properties of automation, not risks.",
+    "acronyms": [],
+    "searchTerm": "automation process risks permissions",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-match-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each automation use case to the example that shows it.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "User provisioning" },
+        { "id": "p2", "text": "Resource provisioning" },
+        { "id": "p3", "text": "Desired state management" },
+        { "id": "p4", "text": "Anomaly detection" },
+        { "id": "p5", "text": "Ticket management" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "Creates a test network and hosts for one pipeline run" },
+        { "id": "c2", "text": "Creates an account and groups on a hire's start date" },
+        { "id": "c3", "text": "Reapplies the approved settings when a server drifts" },
+        { "id": "c4", "text": "Flags a sign-in volume far above the learned range" },
+        { "id": "c5", "text": "Adds asset details and routes a case to the on-call analyst" }
+      ]
+    },
+    "answer": { "pairs": { "p1": "c2", "p2": "c1", "p3": "c3", "p4": "c4", "p5": "c5" } },
+    "explanation": "Each use case acts on a different object: a person's account, temporary infrastructure, a drifted system, an unusual value, or a case that needs context and routing.",
+    "partExplanations": {
+      "p1": "An account and its groups for a new hire are user provisioning.",
+      "p2": "A temporary test network and hosts are resource provisioning.",
+      "p3": "Reapplying approved settings after drift is desired state management.",
+      "p4": "A sign-in volume far outside the learned range is anomaly detection.",
+      "p5": "Adding context and routing a case is ticket management."
+    },
+    "acronyms": [],
+    "searchTerm": "automation use case examples match",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-buckets-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each statement about an automated response workflow into the right group.",
+    "payload": {
+      "buckets": [
+        { "id": "guard", "text": "Guardrail" },
+        { "id": "risk", "text": "Process risk" },
+        { "id": "outcome", "text": "Intended outcome" }
+      ],
+      "items": [
+        { "id": "i1", "text": "An analyst must approve host isolation" },
+        { "id": "i2", "text": "The workflow account can change every mailbox" },
+        { "id": "i3", "text": "Mean time to contain falls by half" },
+        { "id": "i4", "text": "One run can isolate at most five hosts" },
+        { "id": "i5", "text": "A broad condition closes real alerts" },
+        { "id": "i6", "text": "Drifted servers return to the approved build" }
+      ]
+    },
+    "answer": { "placements": { "i1": "guard", "i2": "risk", "i3": "outcome", "i4": "guard", "i5": "risk", "i6": "outcome" } },
+    "explanation": "Approvals and run limits keep the workflow inside safe bounds, so they are guardrails. Excess permission and a broad condition are ways the workflow can go wrong, so they are process risks. Faster containment and servers back on the approved build are results the team wants, so they are intended outcomes.",
+    "partExplanations": {
+      "i1": "A human approval before a disruptive step is a guardrail.",
+      "i2": "Permission beyond the task need is a process risk.",
+      "i3": "Faster containment is an intended outcome.",
+      "i4": "A cap on hosts per run is a guardrail.",
+      "i5": "A condition that closes real alerts is a process risk.",
+      "i6": "Returning to the approved build is an intended outcome."
+    },
+    "acronyms": [],
+    "searchTerm": "guardrail risk outcome sorting",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-order-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps for safely automating a response playbook in the order they should run.",
+    "payload": {
+      "steps": [
+        { "id": "s3", "text": "Add guardrails such as approvals and run limits" },
+        { "id": "s1", "text": "Write down the manual steps and the decision points" },
+        { "id": "s5", "text": "Run it for one pilot team and compare the results" },
+        { "id": "s2", "text": "Remove steps that exist only because of the old process" },
+        { "id": "s6", "text": "Expand to other teams and review failures each week" },
+        { "id": "s4", "text": "Test the workflow against recorded cases in a lab" }
+      ]
+    },
+    "answer": { "order": ["s1", "s2", "s3", "s4", "s5", "s6"] },
+    "explanation": "Document the manual work first, then simplify it before automating, because automating a wasteful step keeps the waste. Guardrails go in before any test, the lab test comes before real cases, a pilot limits exposure, and the weekly review supports the wider rollout.",
+    "partExplanations": {
+      "0": "The manual steps and decisions must be written down before anything is automated.",
+      "1": "Unneeded steps are removed before the workflow is built.",
+      "2": "Guardrails are added before the workflow touches real cases.",
+      "3": "The workflow is tested against recorded cases in a lab.",
+      "4": "A pilot team runs it on real work with close watching.",
+      "5": "The wider rollout comes last, with a weekly review of failures."
+    },
+    "acronyms": [],
+    "searchTerm": "automate playbook safe steps order",
+    "status": "approved"
+  },
+  {
+    "id": "sy8-4-6-terminal-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": ["4.6"],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A pipeline gate blocked a deployment after a scan of the infrastructure code. Review the log, then complete each step.",
+    "payload": {
+      "output": [
+        "$ tail -n 6 pipeline.log",
+        "09:12:01 INFO  stage: plan",
+        "09:12:04 INFO  scan: infrastructure code",
+        "09:12:05 WARN  bucket logs-archive allows public read",
+        "09:12:05 ERROR policy check failed: 1 high finding",
+        "09:12:05 INFO  deploy blocked by gate",
+        "09:12:06 INFO  run finished with status failed"
+      ],
+      "steps": [
+        { "id": "find", "label": "Type a command that shows every line with ERROR in pipeline.log" },
+        { "id": "count", "label": "Type a command that prints only the number of lines with ERROR in pipeline.log" },
+        {
+          "id": "fix",
+          "label": "Choose the best next action",
+          "options": [
+            { "id": "code", "text": "Remove public read from the bucket in the code, then rerun the pipeline" },
+            { "id": "approve", "text": "Approve the deploy and fix the bucket afterwards" },
+            { "id": "off", "text": "Turn off the policy gate for this run" },
+            { "id": "log", "text": "Delete pipeline.log and rerun" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "find": [
+          "grep ERROR pipeline.log",
+          "grep \"ERROR\" pipeline.log",
+          "grep 'ERROR' pipeline.log",
+          "grep -n ERROR pipeline.log",
+          "grep -w ERROR pipeline.log",
+          "grep ERROR ./pipeline.log",
+          "cat pipeline.log | grep ERROR"
+        ],
+        "count": [
+          "grep -c ERROR pipeline.log",
+          "grep -c \"ERROR\" pipeline.log",
+          "grep -c 'ERROR' pipeline.log",
+          "cat pipeline.log | grep -c ERROR",
+          "grep ERROR pipeline.log | wc -l"
+        ],
+        "fix": ["code"]
+      }
+    },
+    "explanation": "grep prints the matching lines, and grep -c prints only their count. The gate blocked the deploy because the code allows public read on a bucket, so the fix belongs in the code; approving the deploy or turning the gate off lets the exposure through, and deleting the log hides the evidence.",
+    "partExplanations": {
+      "find": "grep ERROR pipeline.log prints only the lines that contain ERROR.",
+      "count": "grep -c ERROR pipeline.log prints the number of matching lines.",
+      "fix": "The finding is in the code, so the code is corrected and the pipeline rerun with the gate in place."
+    },
+    "acronyms": [],
+    "searchTerm": "pipeline gate scan log review",
+    "status": "approved"
+  }
+]
