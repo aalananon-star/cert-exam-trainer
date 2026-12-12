@@ -1,19 +1,35 @@
 import { questionText } from '../acronyms/extract';
+import { fieldBox, fieldMarker, MARKER_R } from '../domain/diagramLinks';
 import type { DiagramPayload } from '../domain/pbq';
 import type { McqAnswer, McqPayload, Question } from '../domain/types';
 
 const NUMBERED = /^(?:stage|step|phase)\s+(\d{1,2})$/i;
-/** How far, in picture units, a diagram field's anchor may sit from the nearest box. */
+/** How far, in picture units, a diagram field's number may sit from its box. */
 const MAX_FIELD_GAP = 150;
-const boxGap = (z: { x: number; y: number }, n: { x: number; y: number; w: number; h: number }) =>
-  Math.hypot(Math.max(n.x - z.x, 0, z.x - (n.x + n.w)), Math.max(n.y - z.y, 0, z.y - (n.y + n.h)));
+/** How much nearer a field's own box must be than the next candidate, so the number points at one box alone. */
+const MIN_BOX_MARGIN = 20;
+
+const plain = (s: string) => s.replace(/<[^>]*>/g, '').trim().toLowerCase();
+
+/** The box whose text starts a field's name ("Client: unable to ..." names the box "Client"); the longest such box wins. */
+function namedBox(name: string, nodes: DiagramPayload['nodes']) {
+  const n = plain(name);
+  return nodes
+    .filter((b) => b.text && n.startsWith(plain(b.text)) && !/[\p{L}\p{N}]/u.test(n.charAt(plain(b.text).length)))
+    .sort((a, b) => plain(b.text ?? '').length - plain(a.text ?? '').length)[0];
+}
 
 /**
  * Problems linking a diagram's fields to its picture; none for any other question type.
- * A field is shown below the picture with a number, and the same number is drawn on the picture at the field's anchor
- * (DiagramView). So the anchor must be near a box, the field's own name may not claim another number, and the field
- * nearest a numbered box ("Stage 2") must be that number. Only "Stage 2", "Step 2" or "Phase 2" count as numbers:
- * a name such as "2.4 hotfix" does not.
+ * A field is listed below the picture with a number, and the same number is drawn on the picture at the field's anchor
+ * (DiagramView). The rules, so that every field maps to exactly one box and a reader can follow the number:
+ * - the anchor lies inside the picture, and its number belongs to one box (fieldBox: inside it, or nearest in its
+ *   column, within 150 units, and clearly nearer than any other box);
+ * - a field whose name starts with a box's text ("Client: unable to ...") sits on that box;
+ * - a field named "Stage 2", "Step 2" or "Phase 2" is number 2, and a box with that text has field 2 alone (a name such
+ *   as "2.4 hotfix" is not a number);
+ * - every box without text has a field, or it could not be answered;
+ * - numbers do not overlap each other and do not cover a box's text.
  */
 export function diagramFieldProblems(q: Question): string[] {
   if (q.type !== 'pbq-diagram') return [];
@@ -21,17 +37,34 @@ export function diagramFieldProblems(q: Question): string[] {
   const bad: string[] = [];
   const names = d.zones.map((z) => z.name.trim().toLowerCase());
   if (new Set(names).size !== names.length) bad.push(`${q.id}: two fields share a name`);
-  d.zones.forEach((z, i) => {
-    if (!d.nodes.some((n) => boxGap(z, n) <= MAX_FIELD_GAP)) bad.push(`${q.id}: field "${z.name}" is far from every box`);
-    const named = z.name.trim().match(NUMBERED);
-    if (named && Number(named[1]) !== i + 1) bad.push(`${q.id}: field "${z.name}" is number ${i + 1} on the picture`);
+  const owners = d.zones.map((z, i) => {
+    if (z.x < 0 || z.y < 0 || z.x > d.width || z.y > d.height) bad.push(`${q.id}: field "${z.name}" lies outside the picture`);
+    const own = fieldBox(d, z);
+    if (!own || own.gap > MAX_FIELD_GAP) bad.push(`${q.id}: field "${z.name}" is far from every box`);
+    else if (own.margin < MIN_BOX_MARGIN) bad.push(`${q.id}: field "${z.name}" does not point at one box alone`);
+    const named = namedBox(z.name, d.nodes);
+    if (own && named && named.id !== own.box.id) bad.push(`${q.id}: field "${z.name}" names box "${named.text}" but its number sits on box "${own.box.text ?? own.box.id}"`);
+    const number = z.name.trim().match(NUMBERED);
+    if (number && Number(number[1]) !== i + 1) bad.push(`${q.id}: field "${z.name}" is number ${i + 1} on the picture`);
+    return own?.box.id;
   });
   for (const n of d.nodes) {
     const k = Number((n.text ?? '').trim().match(NUMBERED)?.[1]);
-    if (!Number.isFinite(k)) continue;
-    const nearest = d.zones.map((z, i) => ({ i, gap: boxGap(z, n) })).sort((a, b) => a.gap - b.gap)[0];
-    if (!nearest || nearest.i !== k - 1) bad.push(`${q.id}: the field nearest box "${n.text}" is not number ${k}`);
+    if (Number.isFinite(k)) {
+      const on = d.zones.flatMap((_, i) => (owners[i] === n.id ? [i] : []));
+      if (on.length !== 1 || on[0] !== k - 1) bad.push(`${q.id}: the fields on box "${n.text}" are not field ${k} alone`);
+    } else if (!n.text && !owners.includes(n.id)) bad.push(`${q.id}: box ${n.id} has no text and no field`);
   }
+  d.zones.forEach((z, i) => {
+    const a = fieldMarker(d, z);
+    for (const w of d.zones.slice(i + 1)) {
+      const b = fieldMarker(d, w);
+      if (Math.hypot(a.x - b.x, a.y - b.y) < 2 * MARKER_R + 2) bad.push(`${q.id}: numbers of fields "${z.name}" and "${w.name}" overlap`);
+    }
+    for (const n of d.nodes) {
+      if (n.text && a.x >= n.x && a.x <= n.x + n.w && a.y >= n.y && a.y <= n.y + n.h) bad.push(`${q.id}: the number of field "${z.name}" covers box "${n.text}"`);
+    }
+  });
   return bad;
 }
 
