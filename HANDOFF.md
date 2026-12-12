@@ -1,4 +1,13 @@
-# NEXT (2026-12-12, evening): leftovers 1 to 9 are done; ask the owner what is next
+# NEXT (2026-12-12): deployed; nothing is open in this repo
+
+**Deployed 2026-12-12** from `6e8ef11`: hashes release `86d749a37768` on `Security`, gh-pages `bc86f1a`. The live site
+served the same `index.html` and 19 assets as the build, with no page errors; A+ Core 2 shows 968 questions (108 lessons
+added). Before it, the 108 A+ lessons had a second full read against their linked questions (`6e8ef11`: small fixes in
+13 files, one example that contradicted its question in 2.4, and broken "16-gigabyte of" wording in 1.10 and 3.3).
+Both reads were by the same model, with no independent reviewer and no outside source. `main` is **not pushed** to origin
+(deploy does not push it). The sections below that say "not deployed" are history.
+
+# (earlier) 2026-12-12, evening: leftovers 1 to 9 are done; ask the owner what is next
 
 **Done** (on `main`, not pushed, not deployed). `check:full` passed at `7a622b812`: 142 unit files, 1541 tests; 143
 Playwright tests, including the bounds checks of every exam at 360 and 1280 px.
