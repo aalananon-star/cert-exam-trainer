@@ -435,7 +435,7 @@
    "1.2"
   ],
   "difficulty": 2,
-  "stem": "A company buys 200 laptops that the vendor ships already built with the company image. No technician prepares a laptop. Which deployment type is this?",
+  "stem": "A company buys 200 laptops. Each one configures itself from the company cloud service when its user first signs in, and no technician touches it. Which deployment type is this?",
   "payload": {
    "options": [
     {
@@ -830,7 +830,7 @@
    "options": [
     {
      "id": "a",
-     "text": "The desktop wallpaper set on each PC"
+     "text": "The warranty period of each PC"
     },
     {
      "id": "b",
@@ -842,7 +842,7 @@
     },
     {
      "id": "d",
-     "text": "The colour depth of each monitor"
+     "text": "The brand of each monitor in use"
     },
     {
      "id": "e",
@@ -857,7 +857,7 @@
     "e"
    ]
   },
-  "explanation": "An upgrade can fail or break a workflow when an application, a driver or the hardware itself is unsupported, and a backup covers the user if it does. Wallpaper and colour depth are settings the new system keeps or changes without risk to the work.",
+  "explanation": "An upgrade can fail or break a workflow when an application, a driver or the hardware itself is unsupported, and a backup covers the user if it does. The warranty period and the monitor brand do not change whether the new version installs or whether the work keeps running.",
   "acronyms": [
    "PC"
   ],
@@ -917,29 +917,29 @@
   "objectiveIds": [
    "1.2"
   ],
-  "difficulty": 3,
-  "stem": "Which TWO statements about GUID Partition Table (GPT) and master boot record (MBR) disks are true?",
+  "difficulty": 2,
+  "stem": "A help desk lead explains Windows feature updates to new staff. Which TWO statements are true?",
   "payload": {
    "options": [
     {
      "id": "a",
-     "text": "An MBR disk can address a drive larger than two-terabyte."
+     "text": "It is a small monthly package that only repairs security holes"
     },
     {
      "id": "b",
-     "text": "A GPT disk can address a drive larger than two-terabyte."
+     "text": "It adds new functions and design changes to the operating system"
     },
     {
      "id": "c",
-     "text": "A GPT disk limits primary partitions to four."
+     "text": "It erases the disk, so a clean install is the only way to apply it"
     },
     {
      "id": "d",
-     "text": "MBR is the required partition style for UEFI boot."
+     "text": "It moves the computer from one edition to a higher edition"
     },
     {
      "id": "e",
-     "text": "An MBR disk supports up to four primary partitions."
+     "text": "Microsoft ships a new feature release about once a year"
     }
    ]
   },
@@ -949,14 +949,9 @@
     "e"
    ]
   },
-  "explanation": "GPT uses 64-bit addresses and allows many more partitions than MBR, so the two-terabyte limit and the four-partition limit both belong to MBR. UEFI boot expects GPT, which makes the MBR requirement false.",
-  "acronyms": [
-   "GPT",
-   "GUID",
-   "MBR",
-   "UEFI"
-  ],
-  "searchTerm": "GPT MBR partition limits",
+  "explanation": "A feature update is a major release that brings new functions and design changes, and Microsoft ships one about once a year. The small monthly package that repairs security holes is a quality update, not a feature update. A feature update installs over the current system, so it does not erase the disk, and it keeps the same edition instead of moving a computer from Home to Pro.",
+  "acronyms": [],
+  "searchTerm": "windows feature updates",
   "status": "approved"
  },
  {
@@ -982,7 +977,7 @@
     },
     {
      "id": "s3",
-     "text": "Install the operating system and load any third-party drivers"
+     "text": "Install the operating system on the formatted drive"
     },
     {
      "id": "s4",
@@ -1008,109 +1003,19 @@
     "s5"
    ]
   },
-  "explanation": "The PC is checked against the requirements, then the user's data and application list are saved, because the install will erase the volume. Setup starts from the chosen boot method, the drive is partitioned and formatted, the system and its drivers go on, and the files and updates come last.",
+  "explanation": "The PC is checked against the requirements, then the user's data and application list are saved, because the install will erase the volume. Setup starts from the chosen boot method, the drive is partitioned and formatted, the system goes on, and the files and updates come last.",
   "partExplanations": {
    "0": "A requirement check comes first, so an unsupported PC is found before the disk is wiped.",
    "1": "The backup and the application list protect what the clean install will remove.",
    "2": "Setup can only run once it has started from the boot method.",
    "3": "The target partition is prepared before files are written to it.",
-   "4": "The system goes on before its drivers and the user's data.",
+   "4": "The system goes on the formatted drive before the user's data comes back.",
    "5": "Files come back and updates finish the job after the system runs."
   },
   "acronyms": [
    "PC"
   ],
   "searchTerm": "clean install task order",
-  "status": "approved"
- },
- {
-  "id": "a2-1-2-match-001",
-  "exam": "220-1202",
-  "source": "ours",
-  "type": "pbq-match",
-  "objectiveIds": [
-   "1.2"
-  ],
-  "difficulty": 2,
-  "pbqWeight": 6,
-  "stem": "Match each situation to the installation type that fits it.",
-  "payload": {
-   "prompts": [
-    {
-     "id": "p1",
-     "text": "A new PC with no data to keep"
-    },
-    {
-     "id": "p2",
-     "text": "A working PC that must keep its apps while it moves to a newer version"
-    },
-    {
-     "id": "p3",
-     "text": "Forty identical laptops that must get the same build"
-    },
-    {
-     "id": "p4",
-     "text": "A PC that starts, but its system files are damaged and the user data must stay"
-    },
-    {
-     "id": "p5",
-     "text": "A PC reset from a hidden copy of the factory system"
-    },
-    {
-     "id": "p6",
-     "text": "A PC that runs two operating systems, each on its own partition"
-    }
-   ],
-   "choices": [
-    {
-     "id": "c1",
-     "text": "Recovery partition"
-    },
-    {
-     "id": "c2",
-     "text": "Multiboot"
-    },
-    {
-     "id": "c3",
-     "text": "Clean install"
-    },
-    {
-     "id": "c4",
-     "text": "Image deployment"
-    },
-    {
-     "id": "c5",
-     "text": "Repair installation"
-    },
-    {
-     "id": "c6",
-     "text": "In-place upgrade"
-    }
-   ]
-  },
-  "answer": {
-   "pairs": {
-    "p1": "c3",
-    "p2": "c6",
-    "p3": "c4",
-    "p4": "c5",
-    "p5": "c1",
-    "p6": "c2"
-   }
-  },
-  "explanation": "Each situation picks the type by what it keeps and how many PCs it covers: nothing to keep, files to keep with the apps, many identical machines, damaged system files with data to save, a hidden factory copy, and two systems side by side.",
-  "partExplanations": {
-   "p1": "Nothing has to survive, so a clean install is the direct choice.",
-   "p2": "An in-place upgrade keeps programs and files on the same volume.",
-   "p3": "One image sent to many laptops gives the same build each time.",
-   "p4": "A repair installation replaces damaged system files and keeps the data.",
-   "p5": "The recovery partition holds the factory copy used for the reset.",
-   "p6": "Two systems on one disk need separate partitions and a boot menu."
-  },
-  "acronyms": [
-   "PC"
-  ],
-  "searchTerm": "installation type match",
   "status": "approved"
  },
  {
@@ -1292,6 +1197,128 @@
    "USB"
   ],
   "searchTerm": "boot path per situation",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-terminal-001",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "pbq-terminal",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "pbqWeight": 5,
+  "stem": "A technician must prepare a new, blank drive for a clean Windows 11 install on a PC that starts in Unified Extensible Firmware Interface (UEFI) mode. The other disks hold data and the setup media, so only the blank drive may change. Review the `diskpart` output from the setup screen, then complete each step.",
+  "payload": {
+   "output": [
+    "X:\\> diskpart",
+    "",
+    "DiskPart> list disk",
+    "",
+    "  Disk ###  Status         Size      Free      Dyn  Gpt",
+    "  --------  -------------  --------  --------  ---  ---",
+    "  Disk 0    Online         1863 GiB       0 B        *",
+    "  Disk 1    Online          931 GiB   931 GiB",
+    "  Disk 2    Online           14 GiB       0 B"
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "label": "Choose the disk that is the new, blank drive",
+     "options": [
+      {
+       "id": "a",
+       "text": "Disk 0, the 1863 GiB drive"
+      },
+      {
+       "id": "b",
+       "text": "Disk 1, the 931 GiB drive"
+      },
+      {
+       "id": "c",
+       "text": "Disk 2, the 14 GiB drive"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "Type the command that selects that disk, so the next commands act on it"
+    },
+    {
+     "id": "s3",
+     "label": "Type the command that gives the selected disk the partition style a UEFI install needs"
+    },
+    {
+     "id": "s4",
+     "label": "Type the command that creates a 100 megabyte partition to hold the UEFI boot files on the selected disk"
+    },
+    {
+     "id": "s5",
+     "label": "Type the command that quick formats the new partition with the file system UEFI firmware reads there"
+    }
+   ]
+  },
+  "answer": {
+   "accept": {
+    "s1": [
+     "b"
+    ],
+    "s2": [
+     "select disk 1",
+     "SELECT DISK 1",
+     "Select Disk 1",
+     "sel disk 1",
+     "SEL DISK 1",
+     "select disk=1",
+     "sel disk=1"
+    ],
+    "s3": [
+     "convert gpt",
+     "CONVERT GPT",
+     "Convert GPT"
+    ],
+    "s4": [
+     "create partition efi size=100",
+     "create partition EFI size=100",
+     "CREATE PARTITION EFI SIZE=100",
+     "Create Partition EFI Size=100",
+     "create part efi size=100",
+     "create partition efi size=100 noerr"
+    ],
+    "s5": [
+     "format quick fs=fat32",
+     "format fs=fat32 quick",
+     "format quick fs=FAT32",
+     "format fs=FAT32 quick",
+     "FORMAT QUICK FS=FAT32",
+     "FORMAT FS=FAT32 QUICK",
+     "format quick fs=fat32 label=*",
+     "format fs=fat32 quick label=*",
+     "format fs=fat32 label=* quick",
+     "format quick label=* fs=fat32",
+     "format label=* fs=fat32 quick",
+     "format label=* quick fs=fat32"
+    ]
+   }
+  },
+  "explanation": "Disk 1 is the only disk whose free space equals its size, so it is the blank drive; Disk 0 already holds a system and Disk 2 is the setup media with no free space. `select disk 1` aims the later commands at it, and `convert gpt` gives it the partition style that UEFI firmware boots from, as the star under Gpt on Disk 0 also shows. The boot files go on the partition made by `create partition efi size=100`, and UEFI firmware reads FAT32 there, so the quick format uses `fs=fat32` and not NTFS, which is for the Windows partition that setup creates later.",
+  "partExplanations": {
+   "s1": "Only Disk 1 shows 931 GiB free out of 931 GiB, so it holds no partitions.",
+   "s2": "`select disk 1` gives that disk the focus, so each later command acts on it and not on Disk 0.",
+   "s3": "`convert gpt` writes the GUID Partition Table (GPT) that UEFI firmware boots from; a blank disk converts without a wipe.",
+   "s4": "`create partition efi size=100` makes the 100 megabyte partition that holds the UEFI boot files.",
+   "s5": "`format quick fs=fat32` gives that partition the FAT32 file system that UEFI firmware reads."
+  },
+  "acronyms": [
+   "UEFI",
+   "FAT32",
+   "NTFS",
+   "PC",
+   "GUID",
+   "GPT"
+  ],
+  "searchTerm": "diskpart prepare gpt uefi drive",
   "status": "approved"
  }
 ]

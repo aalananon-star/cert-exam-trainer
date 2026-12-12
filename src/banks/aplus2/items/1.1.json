@@ -160,7 +160,7 @@
     "type": "mcq-single",
     "objectiveIds": ["1.1"],
     "difficulty": 3,
-    "stem": "A video team keeps 50-gigabyte master files on a Linux server and needs the highest parallel throughput from the storage array. The administrator picks XFS instead of ext4. Which reason supports that choice?",
+    "stem": "A video team keeps 50-gigabyte master files on a Linux server, and several editors read and write them at the same time. The administrator picks XFS instead of ext4. Which reason supports that choice?",
     "payload": {
       "options": [
         { "id": "a", "text": "It is the only Linux file system that keeps a journal" },
@@ -204,7 +204,7 @@
     "type": "mcq-single",
     "objectiveIds": ["1.1"],
     "difficulty": 3,
-    "stem": "A Windows file server must find and repair corrupted metadata without a full restore, and it must clone large blocks between files. Which file system meets both needs?",
+    "stem": "A Windows file server must detect corrupted file system data and repair it from a stored copy without a long offline repair. Which file system is built for this?",
     "payload": {
       "options": [
         { "id": "a", "text": "NTFS" },
@@ -214,9 +214,9 @@
       ]
     },
     "answer": { "correct": ["c"] },
-    "explanation": "ReFS keeps checksums with the data, repairs a damaged block from a copy, and clones blocks without moving them. NTFS has no block cloning across files, and FAT32 and exFAT have no integrity checks at all.",
+    "explanation": "ReFS keeps checksums with the data and repairs a damaged block from a copy while the volume stays online. NTFS relies on an offline check for this, and FAT32 and exFAT have no integrity checks at all.",
     "acronyms": ["ReFS", "NTFS", "FAT32", "exFAT"],
-    "searchTerm": "refs integrity streams block cloning",
+    "searchTerm": "refs integrity repair",
     "status": "approved"
   },
   {
@@ -380,7 +380,7 @@
     "type": "mcq-single",
     "objectiveIds": ["1.1"],
     "difficulty": 3,
-    "stem": "A user on a supported Windows release cannot install the newest release of a web browser. The support team finds no fault on the computer. What is the cause?",
+    "stem": "A user signs in as an administrator on a computer that runs a Windows release the vendor no longer supports. The newest release of a web browser will not install, although the download is complete and the disk has plenty of space. What is the most likely cause?",
     "payload": {
       "options": [
         { "id": "a", "text": "The browser download was corrupted" },
@@ -402,20 +402,35 @@
     "type": "mcq-multi",
     "objectiveIds": ["1.1"],
     "difficulty": 2,
-    "stem": "A technician reviews a fleet that still runs an operating system (OS) version past its end-of-life (EOL) date. Which TWO statements are true?",
+    "stem": "A support lead reviews the operating system (OS) update status of older Chrome OS laptops, Android phones and iPads. Which TWO statements about update limitations are true?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The vendor no longer issues security updates for the version" },
-        { "id": "b", "text": "The computers can still start and run installed applications" },
-        { "id": "c", "text": "The licence stops working when the date passes" },
-        { "id": "d", "text": "Files on the drives become unreadable" },
-        { "id": "e", "text": "Every application on the computers stops working at once" }
+        {
+          "id": "a",
+          "text": "A maker can end new releases for an older model while its newer models keep receiving them"
+        },
+        {
+          "id": "b",
+          "text": "A Chrome OS laptop stops receiving updates on a date the maker sets for that model"
+        },
+        {
+          "id": "c",
+          "text": "Every Android phone receives each new release on the same day, whatever its maker or carrier"
+        },
+        {
+          "id": "d",
+          "text": "An older iPad can be made to accept the newest iPadOS release by adding storage"
+        },
+        {
+          "id": "e",
+          "text": "Turning on automatic updates in settings makes a retired model receive new releases"
+        }
       ]
     },
     "answer": { "correct": ["a", "b"] },
-    "explanation": "An EOL date ends vendor support, so new security flaws stay open, but nothing removes the OS from the disk, so the computers keep working. The licence is not switched off by the date, files stay readable, and applications do not stop on a schedule.",
-    "acronyms": ["OS", "EOL"],
-    "searchTerm": "end of life operating system fleet",
+    "explanation": "Each maker sets the last update for every model, so an older phone, tablet or Chrome OS laptop can stop getting releases while newer models carry on, and a Chrome OS laptop has a fixed date after which it stops. Android makers and carriers release updates on their own schedules, not on one day. An iPad that is too old for the newest iPadOS is limited by its hardware, so extra storage does not help, and an automatic update setting cannot bring releases to a model whose maker has ended them.",
+    "acronyms": ["OS"],
+    "searchTerm": "os update limitations devices",
     "status": "approved"
   },
   {
@@ -447,21 +462,21 @@
     "source": "ours",
     "type": "mcq-multi",
     "objectiveIds": ["1.1"],
-    "difficulty": 3,
-    "stem": "A Linux administrator compares XFS with ext4 for a new data volume. Which TWO statements describe XFS?",
+    "difficulty": 2,
+    "stem": "A technician moves a data drive that is formatted with ext4 between a Linux computer and a Windows 11 computer. Which TWO statements are true?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It is well suited to very large files and parallel input and output" },
-        { "id": "b", "text": "It is the default on most Linux distributions" },
-        { "id": "c", "text": "It can be enlarged while it is mounted and in use" },
-        { "id": "d", "text": "It stores each file in a single block that cannot be moved" },
-        { "id": "e", "text": "It does not keep a journal of changes" }
+        { "id": "a", "text": "Windows 11 cannot read an ext4 volume without extra software" },
+        { "id": "b", "text": "Windows 11 formats and reads ext4 drives in File Explorer" },
+        { "id": "c", "text": "Linux reads and writes an ext4 volume with no extra software" },
+        { "id": "d", "text": "Reformatting the drive as exFAT keeps the files that are on it" },
+        { "id": "e", "text": "macOS reads and writes ext4 drives by default" }
       ]
     },
     "answer": { "correct": ["a", "c"] },
-    "explanation": "XFS is built for large files and many writers, and it grows while mounted. ext4 is the common default, XFS stores a file in many extents rather than one fixed block, and it does keep a journal.",
-    "acronyms": ["XFS"],
-    "searchTerm": "xfs ext4 compare grow",
+    "explanation": "ext4 is the usual Linux file system, so Linux handles it natively, while Windows 11 does not understand it without extra software. Windows does not format it in File Explorer, a format to exFAT erases the files, and macOS does not read ext4 by default.",
+    "acronyms": ["ext4"],
+    "searchTerm": "ext4 on windows compatibility",
     "status": "approved"
   },
   {
@@ -560,47 +575,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-1-1-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": ["1.1"],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each file system into the system it belongs to.",
-    "payload": {
-      "buckets": [
-        { "id": "b1", "text": "Windows volume" },
-        { "id": "b2", "text": "Linux volume" },
-        { "id": "b3", "text": "Apple volume" },
-        { "id": "b4", "text": "Removable drive used by several systems" }
-      ],
-      "items": [
-        { "id": "i1", "text": "NTFS" },
-        { "id": "i2", "text": "ext4" },
-        { "id": "i3", "text": "APFS" },
-        { "id": "i4", "text": "exFAT" },
-        { "id": "i5", "text": "ReFS" },
-        { "id": "i6", "text": "XFS" }
-      ]
-    },
-    "answer": {
-      "placements": { "i1": "b1", "i2": "b2", "i3": "b3", "i4": "b4", "i5": "b1", "i6": "b2" }
-    },
-    "explanation": "NTFS and ReFS are the Windows formats, ext4 and XFS are the Linux formats, and APFS is the Apple format. exFAT is the format made to move between systems on removable media.",
-    "partExplanations": {
-      "i1": "NTFS is the standard Windows file system.",
-      "i2": "ext4 is the common Linux file system.",
-      "i3": "APFS is the Apple file system.",
-      "i4": "exFAT is designed for removable drives read by several systems.",
-      "i5": "ReFS is a Windows file system for file servers.",
-      "i6": "XFS is a Linux file system for large data volumes."
-    },
-    "acronyms": ["NTFS", "APFS", "exFAT", "ReFS", "XFS"],
-    "searchTerm": "sort file systems by platform",
-    "status": "approved"
-  },
-  {
     "id": "a2-1-1-config-001",
     "exam": "220-1202",
     "source": "ours",
@@ -659,6 +633,111 @@
     },
     "acronyms": ["exFAT", "NTFS", "ReFS", "FAT32", "APFS", "XFS"],
     "searchTerm": "choose file system by requirement",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-data-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A library reviews seven devices before it renews its software. The table shows each device's operating system (OS), whether the vendor still sends it security updates, and the software it must run. Use the table to answer each question.",
+    "payload": {
+      "caption": "Device review, Brightwell Library",
+      "columns": [
+        "Device",
+        "Operating system",
+        "Security updates",
+        "Why updates stopped",
+        "Software it must run"
+      ],
+      "rows": [
+        [
+          "Desk-01",
+          "Windows 11 Pro",
+          "Yes",
+          "Not applicable",
+          "LedgerPlus, a Windows-only program"
+        ],
+        [
+          "Desk-02",
+          "Windows 7 Professional",
+          "No",
+          "The version reached end-of-life (EOL)",
+          "LedgerPlus, a Windows-only program"
+        ],
+        [
+          "Desk-03",
+          "Windows 8.1",
+          "No",
+          "The version reached end-of-life (EOL)",
+          "A web browser only"
+        ],
+        ["Mac-01", "macOS", "Yes", "Not applicable", "CoverLayout, an Apple-only program"],
+        [
+          "Lab-01",
+          "Chrome OS",
+          "No",
+          "The maker's update date for this model passed",
+          "A web browser only"
+        ],
+        ["Lab-02", "Chrome OS", "Yes", "Not applicable", "A web browser only"],
+        ["Tab-01", "iPadOS", "Yes", "Not applicable", "A web browser only"]
+      ],
+      "fields": [
+        {
+          "id": "supported",
+          "label": "How many devices still receive vendor security updates?",
+          "options": [
+            { "id": "three", "text": "3" },
+            { "id": "four", "text": "4" },
+            { "id": "five", "text": "5" }
+          ]
+        },
+        {
+          "id": "replace",
+          "label": "Desk-02 must get updates again and keep running its software. Which replacement does this?",
+          "options": [
+            { "id": "chrome", "text": "A Chrome OS laptop" },
+            { "id": "windows", "text": "A Windows 11 PC" },
+            { "id": "mac", "text": "A Mac running macOS" },
+            { "id": "tablet", "text": "An Apple tablet" }
+          ]
+        },
+        {
+          "id": "browser",
+          "label": "How many devices have no security updates and need only a web browser?",
+          "options": [
+            { "id": "one", "text": "1" },
+            { "id": "two", "text": "2" },
+            { "id": "three", "text": "3" }
+          ]
+        },
+        {
+          "id": "reason",
+          "label": "Which device lost updates because of its hardware model, not because its OS version reached end-of-life?",
+          "options": [
+            { "id": "lab01", "text": "Lab-01" },
+            { "id": "desk02", "text": "Desk-02" },
+            { "id": "desk03", "text": "Desk-03" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": { "supported": "four", "replace": "windows", "browser": "two", "reason": "lab01" }
+    },
+    "explanation": "Desk-02, Desk-03 and Lab-01 no longer get updates, so four of the seven devices still do. LedgerPlus runs only on Windows, so a Chrome OS laptop, a Mac or a tablet would lose the program, and only a Windows 11 PC restores updates and keeps it. Lab-01's updates stopped because its maker set an end date for that model, while the two Windows computers stopped because their versions reached end-of-life.",
+    "partExplanations": {
+      "supported": "Desk-01, Mac-01, Lab-02 and Tab-01 show Yes, which makes four; Desk-02, Desk-03 and Lab-01 show No.",
+      "replace": "LedgerPlus is Windows-only, so the replacement must run Windows, and Windows 11 still receives updates.",
+      "browser": "Of the three devices without updates, Desk-03 and Lab-01 need only a browser; Desk-02 needs a Windows-only program.",
+      "reason": "Lab-01 is the row whose updates stopped when the maker's date for the model passed; the Windows rows stopped at end-of-life."
+    },
+    "acronyms": ["OS", "EOL", "PC"],
+    "searchTerm": "device review update support",
     "status": "approved"
   }
 ]

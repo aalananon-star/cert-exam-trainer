@@ -1034,88 +1034,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-1-10-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "1.10"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 5,
-    "stem": "Match each installation situation to the step that answers it.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "The application opens a 12-gigabyte data file in one process"
-        },
-        {
-          "id": "p2",
-          "text": "The installer needs 24-gigabyte and the drive shows 14-gigabyte free"
-        },
-        {
-          "id": "p3",
-          "text": "Sign-in needs a certificate kept on a small USB device"
-        },
-        {
-          "id": "p4",
-          "text": "The installer stops and says the OS is not supported"
-        },
-        {
-          "id": "p5",
-          "text": "The application is 32-bit only and the PC runs 32-bit Windows 10"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Install the 32-bit build"
-        },
-        {
-          "id": "c2",
-          "text": "Free disk space before the install"
-        },
-        {
-          "id": "c3",
-          "text": "Use a 64-bit build on a 64-bit OS"
-        },
-        {
-          "id": "c4",
-          "text": "Attach a supported hardware token"
-        },
-        {
-          "id": "c5",
-          "text": "Check that the application supports this OS version"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c3",
-        "p2": "c2",
-        "p3": "c4",
-        "p4": "c5",
-        "p5": "c1"
-      }
-    },
-    "explanation": "A 12-gigabyte file in one process needs a 64-bit build. A 14-gigabyte drive is short of a 24-gigabyte installer, so the space comes first. A certificate on a key means a hardware token. A refused OS means the compatibility claim is wrong or the version is wrong. A 32-bit system takes only the 32-bit build.",
-    "partExplanations": {
-      "p1": "Only a 64-bit process can hold a file of that size.",
-      "p2": "The installer cannot run below its disk figure.",
-      "p3": "A certificate in a key form is a hardware token.",
-      "p4": "The message names the OS version as the limit.",
-      "p5": "A 32-bit OS runs only 32-bit applications."
-    },
-    "acronyms": [
-      "USB",
-      "OS",
-      "PC"
-    ],
-    "searchTerm": "install situation match",
-    "status": "approved"
-  },
-  {
     "id": "a2-1-10-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1255,6 +1173,207 @@
     },
     "acronyms": [],
     "searchTerm": "application install steps order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-data-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "A new design application will go on one of five personal computers (PC). The first row of the table gives what the application needs, and the other rows give what each workstation has, including its operating system (OS). Integrated graphics have no dedicated video memory. Use the table to answer each question.",
+    "payload": {
+      "caption": "Application requirements and five workstations",
+      "columns": [
+        "Computer",
+        "Operating system",
+        "Memory (gigabytes)",
+        "Dedicated video memory (gigabytes)",
+        "Free disk space (gigabytes)",
+        "Free Universal Serial Bus (USB) ports"
+      ],
+      "rows": [
+        [
+          "Application needs",
+          "64-bit Windows 10 or 11",
+          "16",
+          "4",
+          "25 installer + 15 cache",
+          "1 for the hardware token"
+        ],
+        [
+          "PC-A",
+          "Windows 11, 64-bit",
+          "16",
+          "4",
+          "45",
+          "1"
+        ],
+        [
+          "PC-B",
+          "Windows 11, 64-bit",
+          "32",
+          "0 (integrated graphics)",
+          "200",
+          "2"
+        ],
+        [
+          "PC-C",
+          "Windows 10, 32-bit",
+          "16",
+          "4",
+          "90",
+          "2"
+        ],
+        [
+          "PC-D",
+          "Windows 11, 64-bit",
+          "16",
+          "8",
+          "35",
+          "1"
+        ],
+        [
+          "PC-E",
+          "Windows 10, 64-bit",
+          "8",
+          "4",
+          "60",
+          "1"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "fits",
+          "label": "Which computer meets every requirement as it stands?",
+          "options": [
+            {
+              "id": "b",
+              "text": "PC-B"
+            },
+            {
+              "id": "a",
+              "text": "PC-A"
+            },
+            {
+              "id": "d",
+              "text": "PC-D"
+            },
+            {
+              "id": "e",
+              "text": "PC-E"
+            }
+          ]
+        },
+        {
+          "id": "lack",
+          "label": "What does PC-B lack?",
+          "options": [
+            {
+              "id": "mem",
+              "text": "Enough memory"
+            },
+            {
+              "id": "os",
+              "text": "A 64-bit operating system"
+            },
+            {
+              "id": "vram",
+              "text": "Dedicated video memory"
+            },
+            {
+              "id": "disk",
+              "text": "Free disk space"
+            }
+          ]
+        },
+        {
+          "id": "bits",
+          "label": "Which computer is ruled out because the application needs a 64-bit operating system?",
+          "options": [
+            {
+              "id": "c",
+              "text": "PC-C"
+            },
+            {
+              "id": "d",
+              "text": "PC-D"
+            },
+            {
+              "id": "e",
+              "text": "PC-E"
+            }
+          ]
+        },
+        {
+          "id": "short",
+          "label": "How many gigabytes of free disk space does PC-D lack?",
+          "options": [
+            {
+              "id": "five",
+              "text": "5 gigabytes"
+            },
+            {
+              "id": "ten",
+              "text": "10 gigabytes"
+            },
+            {
+              "id": "fifteen",
+              "text": "15 gigabytes"
+            }
+          ]
+        },
+        {
+          "id": "step",
+          "label": "Which single step makes PC-E meet the requirements?",
+          "options": [
+            {
+              "id": "gpu",
+              "text": "Fit a graphics card with 4 gigabytes"
+            },
+            {
+              "id": "ram",
+              "text": "Add 8 gigabytes of memory"
+            },
+            {
+              "id": "disk",
+              "text": "Free 5 gigabytes of disk space"
+            },
+            {
+              "id": "os",
+              "text": "Install a 64-bit Windows 11"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "fits": "a",
+        "lack": "vram",
+        "bits": "c",
+        "short": "five",
+        "step": "ram"
+      }
+    },
+    "explanation": "Only PC-A meets every line: it has the 64-bit OS, 16 gigabytes of memory, 4 gigabytes of dedicated video memory, 45 gigabytes free against the 40 needed, and the one USB port for the token. Each other computer fails exactly one line: PC-B has integrated graphics with no dedicated video memory, PC-C runs a 32-bit OS, PC-D has 35 free against 40, and PC-E has 8 gigabytes of memory against 16. The cache lives on the same drive as the installer, so the disk need is 25 plus 15.",
+    "partExplanations": {
+      "fits": "PC-A has 16 memory, 4 video memory, 45 free (40 needed), a 64-bit OS and 1 port, so it meets every line.",
+      "lack": "PC-B shows 0 dedicated video memory because its graphics are integrated, and the application needs 4.",
+      "bits": "PC-C runs Windows 10, 32-bit; the application needs a 64-bit operating system.",
+      "short": "The installer and cache need 25 + 15 = 40 gigabytes, and PC-D has 35, so it lacks 5.",
+      "step": "PC-E has 8 gigabytes of memory against 16 needed, so adding 8 gigabytes meets the requirement."
+    },
+    "acronyms": [
+      "OS",
+      "PC",
+      "USB"
+    ],
+    "searchTerm": "application requirements workstation comparison",
     "status": "approved"
   }
 ]

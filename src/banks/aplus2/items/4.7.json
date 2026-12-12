@@ -956,94 +956,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-4-7-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "4.7"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each situation to the professional action that fits it.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "The user is on a call when you arrive"
-        },
-        {
-          "id": "p2",
-          "text": "The user uses a word you do not know"
-        },
-        {
-          "id": "p3",
-          "text": "The repair will take longer than agreed"
-        },
-        {
-          "id": "p4",
-          "text": "The user blames you for an old fault"
-        },
-        {
-          "id": "p5",
-          "text": "You must carry a laptop through a client area"
-        },
-        {
-          "id": "p6",
-          "text": "The fault is fixed and the ticket is closed"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Ask what the word means in plain terms"
-        },
-        {
-          "id": "c2",
-          "text": "Call the user later to confirm the fix"
-        },
-        {
-          "id": "c3",
-          "text": "Wait out of earshot and start when the call ends"
-        },
-        {
-          "id": "c4",
-          "text": "Hold the laptop closed and out of sight"
-        },
-        {
-          "id": "c5",
-          "text": "Call the user with the new time and the reason"
-        },
-        {
-          "id": "c6",
-          "text": "Stay calm, restate the fault and check the facts"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c3",
-        "p2": "c1",
-        "p3": "c5",
-        "p4": "c6",
-        "p5": "c4",
-        "p6": "c2"
-      }
-    },
-    "explanation": "A call in progress gets quiet waiting, and an unknown word gets a plain question. A longer repair needs the new time and the reason, and a complaint needs calm and a restated fault. A laptop in a public area stays closed, and a closed ticket gets a follow-up call.",
-    "partExplanations": {
-      "p1": "The user finishes the call before the work starts.",
-      "p2": "Asking what the word means keeps the talk plain.",
-      "p3": "The new time and the reason keep the user informed.",
-      "p4": "Calm and a restated fault answer the complaint.",
-      "p5": "A closed lid keeps the screen out of sight.",
-      "p6": "The follow-up call checks that the fix held."
-    },
-    "acronyms": [],
-    "searchTerm": "professional action situations",
-    "status": "approved"
-  },
-  {
     "id": "a2-4-7-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1052,7 +964,7 @@
       "4.7"
     ],
     "difficulty": 2,
-    "pbqWeight": 2,
+    "pbqWeight": 6,
     "stem": "Sort each action by whether it protects the professional image of the visit or private material.",
     "payload": {
       "buckets": [
@@ -1232,5 +1144,192 @@
     "acronyms": [],
     "searchTerm": "service visit best action",
     "status": "approved"
+  },
+  {
+    "id": "a2-4-7-data-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "status": "approved",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "4.7"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A support team keeps notes on five customer visits. The team standard is to call the customer before the start time when running late, to give the customer full attention, to keep what is seen on site private, and to use plain words. Use the notes to answer each question.",
+    "payload": {
+      "caption": "Service visit notes, week of 7 December",
+      "columns": [
+        "Visit",
+        "What the technician did",
+        "How the customer responded",
+        "Minutes late",
+        "Called before the start"
+      ],
+      "rows": [
+        [
+          "A",
+          "Arrived, apologized at the door and started work",
+          "Said the wait made them miss a meeting",
+          "25",
+          "No"
+        ],
+        [
+          "B",
+          "Called from the road, arrived and started work after a greeting",
+          "Thanked the technician for the warning",
+          "20",
+          "Yes"
+        ],
+        [
+          "C",
+          "Replied to chat messages on a phone during the repair",
+          "Asked what was happening to the work",
+          "0",
+          "Not needed"
+        ],
+        [
+          "D",
+          "Posted a joke online about the customer's cluttered office",
+          "Saw the post and complained to the manager",
+          "0",
+          "Not needed"
+        ],
+        [
+          "E",
+          "Told the customer the profile hive was corrupt and the cache needed a purge",
+          "Said they did not follow any of it",
+          "10",
+          "No"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "late",
+          "label": "Which visit handled a late arrival the way the standard asks?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Visit A"
+            },
+            {
+              "id": "b",
+              "text": "Visit B"
+            },
+            {
+              "id": "c",
+              "text": "Visit C"
+            },
+            {
+              "id": "e",
+              "text": "Visit E"
+            }
+          ]
+        },
+        {
+          "id": "minutes",
+          "label": "In total, how many minutes late were the visits where the customer was not called before the start?",
+          "options": [
+            {
+              "id": "m10",
+              "text": "10 minutes"
+            },
+            {
+              "id": "m25",
+              "text": "25 minutes"
+            },
+            {
+              "id": "m35",
+              "text": "35 minutes"
+            },
+            {
+              "id": "m55",
+              "text": "55 minutes"
+            }
+          ]
+        },
+        {
+          "id": "chat",
+          "label": "What should the technician in Visit C have done about the chat messages?",
+          "options": [
+            {
+              "id": "after",
+              "text": "Kept the phone put away and replied after the visit"
+            },
+            {
+              "id": "quick",
+              "text": "Answered each message quickly between steps of the repair"
+            },
+            {
+              "id": "wait",
+              "text": "Asked the customer to wait while a long chat finished"
+            }
+          ]
+        },
+        {
+          "id": "private",
+          "label": "Which visit shows poor discretion about a customer?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Visit A"
+            },
+            {
+              "id": "c",
+              "text": "Visit C"
+            },
+            {
+              "id": "e",
+              "text": "Visit E"
+            },
+            {
+              "id": "d",
+              "text": "Visit D"
+            }
+          ]
+        },
+        {
+          "id": "words",
+          "label": "What should the technician in Visit E have done?",
+          "options": [
+            {
+              "id": "more",
+              "text": "Added more technical terms to show the fault was serious"
+            },
+            {
+              "id": "slow",
+              "text": "Repeated the same terms more slowly and clearly"
+            },
+            {
+              "id": "plain",
+              "text": "Used plain words and checked the customer followed"
+            },
+            {
+              "id": "skip",
+              "text": "Skipped the explanation and fixed the fault quietly"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "late": "b",
+        "minutes": "m35",
+        "chat": "after",
+        "private": "d",
+        "words": "plain"
+      }
+    },
+    "explanation": "Visit B was 20 minutes late but the technician called before the start, which is what the standard asks. Visits A and E were late with no call, and 25 plus 10 gives 35 minutes; adding Visit B would wrongly give 55. Chat messages wait until after the visit so the customer has full attention, a joke about a customer site breaks discretion, and jargon must be replaced with plain words that the customer is checked to have followed.",
+    "partExplanations": {
+      "late": "Visit B ran 20 minutes late and called first; A and E were late with no call, and C was on time.",
+      "minutes": "The visits with No in the last column are A (25) and E (10), so 25 + 10 = 35; B is left out because the customer was called.",
+      "chat": "Messages wait until after the visit so the customer has full attention.",
+      "private": "Posting a joke about the customer site online breaks the duty to keep what is seen on site private.",
+      "words": "The customer said they did not follow, so the fix is plain words and a check that they understood."
+    },
+    "acronyms": [],
+    "searchTerm": "service visit professional conduct notes"
   }
 ]

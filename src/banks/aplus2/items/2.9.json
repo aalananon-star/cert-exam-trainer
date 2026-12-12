@@ -980,96 +980,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-2-9-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "2.9"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each disposal situation to the method that fits it.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "A failed solid-state drive (SSD) that holds customer records and will not be repaired"
-        },
-        {
-          "id": "p2",
-          "text": "Old payroll tapes that are no longer needed and will not be used again"
-        },
-        {
-          "id": "p3",
-          "text": "A leased drive that must still work when the owner takes it back"
-        },
-        {
-          "id": "p4",
-          "text": "A working drive that another team will use as a spare"
-        },
-        {
-          "id": "p5",
-          "text": "A small office with no staff and no equipment for disposal"
-        },
-        {
-          "id": "p6",
-          "text": "Media that must leave with no readable parts at all"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Degaussing with a strong magnetic field"
-        },
-        {
-          "id": "c2",
-          "text": "Shredding the drive into small pieces"
-        },
-        {
-          "id": "c3",
-          "text": "Wiping every sector with a software tool"
-        },
-        {
-          "id": "c4",
-          "text": "Incineration at a licensed site"
-        },
-        {
-          "id": "c5",
-          "text": "Firmware erase command from the maker's tool"
-        },
-        {
-          "id": "c6",
-          "text": "A certified third-party disposal vendor"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c2",
-        "p2": "c1",
-        "p3": "c5",
-        "p4": "c3",
-        "p5": "c6",
-        "p6": "c4"
-      }
-    },
-    "explanation": "A failed flash drive cannot be written, so it is shredded. A magnetic tape gives up its data to a degausser. A leased drive must work on return, so the firmware erase is used. A drive that stays in service is wiped. A site with no staff sends the work to a certified vendor, and media that must leave no readable parts is incinerated.",
-    "partExplanations": {
-      "p1": "A failed drive cannot be overwritten, so it is broken up.",
-      "p2": "A degausser uses a magnetic field, which suits tape.",
-      "p3": "The firmware erase leaves the drive in working order.",
-      "p4": "A wipe removes the data and keeps the drive usable.",
-      "p5": "A certified vendor supplies the labor, the method and the record.",
-      "p6": "Incineration leaves no readable media behind."
-    },
-    "acronyms": [
-      "SSD"
-    ],
-    "searchTerm": "match disposal method situation",
-    "status": "approved"
-  },
-  {
     "id": "a2-2-9-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1078,8 +988,8 @@
       "2.9"
     ],
     "difficulty": 2,
-    "pbqWeight": 4,
-    "stem": "Sort each action into the group it belongs to.",
+    "pbqWeight": 6,
+    "stem": "Sort each disposal or sanitization action by what it leaves behind: a usable drive or a destroyed one.",
     "payload": {
       "buckets": [
         {
@@ -1257,6 +1167,168 @@
     },
     "acronyms": [],
     "searchTerm": "choose disposal method request",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-diagram-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "A company has an outside vendor destroy 40 failed drives that hold regulated customer records. Five numbered stages take the drives from the company building to the recycler. Rules: the drives stay locked up until the vendor signs for them, the vendor destroys only drives it holds, the company must hold proof of destruction before any remains move on, and recycling is the last stage. Label each stage with the action that belongs there.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 20,
+          "w": 130,
+          "h": 60,
+          "text": "1"
+        },
+        {
+          "id": "n2",
+          "x": 235,
+          "y": 20,
+          "w": 130,
+          "h": 60,
+          "text": "2"
+        },
+        {
+          "id": "n3",
+          "x": 450,
+          "y": 20,
+          "w": 130,
+          "h": 60,
+          "text": "3"
+        },
+        {
+          "id": "n4",
+          "x": 450,
+          "y": 150,
+          "w": 130,
+          "h": 60,
+          "text": "4"
+        },
+        {
+          "id": "n5",
+          "x": 235,
+          "y": 150,
+          "w": 130,
+          "h": 60,
+          "text": "5"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 20,
+          "y": 88,
+          "name": "Stage 1"
+        },
+        {
+          "id": "z2",
+          "x": 235,
+          "y": 88,
+          "name": "Stage 2"
+        },
+        {
+          "id": "z3",
+          "x": 450,
+          "y": 88,
+          "name": "Stage 3"
+        },
+        {
+          "id": "z4",
+          "x": 450,
+          "y": 218,
+          "name": "Stage 4"
+        },
+        {
+          "id": "z5",
+          "x": 235,
+          "y": 218,
+          "name": "Stage 5"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l3",
+          "text": "Shred the drives while a company witness watches"
+        },
+        {
+          "id": "d1",
+          "text": "Wipe each drive and return it to stock"
+        },
+        {
+          "id": "l5",
+          "text": "Send the remains to a certified recycler"
+        },
+        {
+          "id": "l1",
+          "text": "Lock the drives in a bin kept on site"
+        },
+        {
+          "id": "d3",
+          "text": "Put the remains in the general waste bin"
+        },
+        {
+          "id": "l4",
+          "text": "Receive a certificate of destruction that lists each serial number"
+        },
+        {
+          "id": "d2",
+          "text": "Leave the drives on a shelf until pickup day"
+        },
+        {
+          "id": "l2",
+          "text": "Sign a custody form as the vendor collects them"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3",
+        "z4": "l4",
+        "z5": "l5"
+      }
+    },
+    "explanation": "The drives are locked up first, the vendor signs for custody before it touches them, and the vendor destroys them with a company witness present. The certificate of destruction comes next because it proves the work was done, and only then do the remains go to a certified recycler. Wiping cannot work on failed drives that hold regulated records, and a shelf or the general waste bin breaks custody or electronic-waste rules.",
+    "partExplanations": {
+      "z1": "The drives stay locked up from collection until the vendor signs for them.",
+      "z2": "A signed custody form moves responsibility for the drives to the vendor.",
+      "z3": "The vendor destroys only drives it holds, and a witness confirms the work.",
+      "z4": "The certificate of destruction lists each serial number and is held before any remains move on.",
+      "z5": "Recycling is last, and a certified recycler handles the remains under the electronic-waste rules."
+    },
+    "acronyms": [],
+    "searchTerm": "outsourced drive destruction custody certificate",
     "status": "approved"
   }
 ]

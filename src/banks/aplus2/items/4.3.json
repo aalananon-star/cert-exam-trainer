@@ -708,28 +708,28 @@
       "4.3"
     ],
     "difficulty": 2,
-    "stem": "A team plans a nightly incremental backup. Which TWO statements are true of this type?",
+    "stem": "A support team keeps workstation backups and wants a routine for test restores. Which TWO occasions call for a test restore?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Each set holds the changes since the last job of any type"
+          "text": "After a change to the backup software or job"
         },
         {
           "id": "b",
-          "text": "A restore needs the full and every incremental after it"
+          "text": "On a set schedule, such as each quarter"
         },
         {
           "id": "c",
-          "text": "Each set grows larger until the next full runs"
+          "text": "Only after a real restore has already failed"
         },
         {
           "id": "d",
-          "text": "A restore needs only the newest set"
+          "text": "Once, on the day the new job is first set up"
         },
         {
           "id": "e",
-          "text": "It removes the need for a full backup"
+          "text": "Only when the backup disk runs out of free space"
         }
       ]
     },
@@ -739,9 +739,9 @@
         "b"
       ]
     },
-    "explanation": "An incremental set is small because it holds only the changes since the last job, and that is also why a restore must replay every set in order. The growth belongs to a differential, the newest set alone cannot rebuild the data, and a full is still needed as the base.",
+    "explanation": "A test restore proves a set can be read, so it belongs after a change to the backup software or job and on a regular schedule, which finds a slow fault early. Testing only after a real restore has failed finds the fault too late, and one test on the day the job is set up cannot cover later changes. A full backup disk is a capacity problem to fix, not a reason to test.",
     "acronyms": [],
-    "searchTerm": "incremental backup two facts",
+    "searchTerm": "when to test backup restores",
     "status": "approved"
   },
   {
@@ -798,28 +798,28 @@
       "4.3"
     ],
     "difficulty": 2,
-    "stem": "A company writes a backup plan that follows the 3-2-1 rule. Which TWO statements describe that rule?",
+    "stem": "A small office keeps one backup copy on a drive in its server cupboard and a second copy with an online storage service. Which TWO statements about these copies are true?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Keep three copies of the data"
+          "text": "The onsite copy restores faster than a download over the internet"
         },
         {
           "id": "b",
-          "text": "Keep one copy at another site"
+          "text": "The online copy counts as the offsite copy"
         },
         {
           "id": "c",
-          "text": "Keep three copies on the same disk"
+          "text": "The cupboard drive counts as the offsite copy"
         },
         {
           "id": "d",
-          "text": "Use one type of media for every copy"
+          "text": "The online copy restores a whole disk faster than the cupboard drive does"
         },
         {
           "id": "e",
-          "text": "Keep every copy in the same room"
+          "text": "A fire at the office would destroy both of the copies"
         }
       ]
     },
@@ -829,9 +829,9 @@
         "b"
       ]
     },
-    "explanation": "The rule asks for three copies, on two media types, with one copy offsite. Three copies on one disk share a single failure, one media type removes the second layer of protection, and copies in one room share a fire or flood.",
+    "explanation": "The copy in the cupboard reaches the workstation over the local network or a cable, so it restores faster than a large download, and the online service holds its copy at another site, so it is the offsite one. A drive in the same building is onsite and shares the fire risk with the originals, a large restore over an internet link is slower than one from a local drive, and a fire at the office cannot reach the copy held at the service.",
     "acronyms": [],
-    "searchTerm": "3-2-1 rule two facts",
+    "searchTerm": "onsite versus offsite backup copy",
     "status": "approved"
   },
   {
@@ -933,96 +933,6 @@
     },
     "acronyms": [],
     "searchTerm": "restore incremental chain steps",
-    "status": "approved"
-  },
-  {
-    "id": "a2-4-3-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "4.3"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each backup term to its meaning.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "Copies every selected file each time it runs"
-        },
-        {
-          "id": "p2",
-          "text": "Copies the changes since the last job of any type"
-        },
-        {
-          "id": "p3",
-          "text": "Copies the changes since the last full backup"
-        },
-        {
-          "id": "p4",
-          "text": "Built from a full and its incrementals on the backup server"
-        },
-        {
-          "id": "p5",
-          "text": "Keeps daily, weekly and monthly sets for set periods"
-        },
-        {
-          "id": "p6",
-          "text": "Three copies, two media types, one copy offsite"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Differential backup"
-        },
-        {
-          "id": "c2",
-          "text": "The 3-2-1 rule"
-        },
-        {
-          "id": "c3",
-          "text": "Full backup"
-        },
-        {
-          "id": "c4",
-          "text": "Synthetic full backup"
-        },
-        {
-          "id": "c5",
-          "text": "Incremental backup"
-        },
-        {
-          "id": "c6",
-          "text": "The Grandfather-Father-Son (GFS) scheme"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c3",
-        "p2": "c5",
-        "p3": "c1",
-        "p4": "c4",
-        "p5": "c6",
-        "p6": "c2"
-      }
-    },
-    "explanation": "A full copies everything, an incremental takes the changes since the last job, and a differential takes the changes since the last full. A synthetic full is built on the backup server, the Grandfather-Father-Son scheme sets the retention tiers, and the 3-2-1 rule sets how many copies and where they live.",
-    "partExplanations": {
-      "p1": "A full backup copies every selected file.",
-      "p2": "An incremental measures from the last job of any type.",
-      "p3": "A differential measures from the last full.",
-      "p4": "A synthetic full is assembled from earlier sets.",
-      "p5": "The Grandfather-Father-Son scheme keeps three retention tiers.",
-      "p6": "The 3-2-1 rule sets the copies, the media and the offsite copy."
-    },
-    "acronyms": [
-      "GFS"
-    ],
-    "searchTerm": "backup term to meaning",
     "status": "approved"
   },
   {
@@ -1233,6 +1143,152 @@
     },
     "acronyms": [],
     "searchTerm": "choose backup type for job",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-diagram-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A workstation follows the 3-2-1 rule. Each night it backs up to a local backup server, which sends a copy to cloud storage in another city. For boxes 1 to 3, choose the copy each one holds. For events 4 and 5, choose the fastest source that still works: a restore from the cloud is slower than one from the local backup server.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 14,
+          "w": 160,
+          "h": 60,
+          "text": "1 Workstation in the office"
+        },
+        {
+          "id": "n2",
+          "x": 220,
+          "y": 14,
+          "w": 160,
+          "h": 60,
+          "text": "2 Local backup server in the office"
+        },
+        {
+          "id": "n3",
+          "x": 420,
+          "y": 14,
+          "w": 160,
+          "h": 60,
+          "text": "3 Cloud storage in another city"
+        },
+        {
+          "id": "n4",
+          "x": 120,
+          "y": 135,
+          "w": 160,
+          "h": 60,
+          "text": "4 One file deleted by mistake"
+        },
+        {
+          "id": "n5",
+          "x": 320,
+          "y": 135,
+          "w": 160,
+          "h": 60,
+          "text": "5 Office destroyed by a fire"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 30,
+          "y": 84,
+          "name": "Stage 1: workstation"
+        },
+        {
+          "id": "z2",
+          "x": 230,
+          "y": 84,
+          "name": "Stage 2: local backup server"
+        },
+        {
+          "id": "z3",
+          "x": 430,
+          "y": 84,
+          "name": "Stage 3: cloud storage"
+        },
+        {
+          "id": "z4",
+          "x": 130,
+          "y": 205,
+          "name": "Stage 4: file deleted"
+        },
+        {
+          "id": "z5",
+          "x": 330,
+          "y": 205,
+          "name": "Stage 5: office fire"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Restore from the cloud copy"
+        },
+        {
+          "id": "l2",
+          "text": "Copy 2 of 3: a backup kept onsite"
+        },
+        {
+          "id": "l3",
+          "text": "Copy 3 of 3: a drive kept beside the desk"
+        },
+        {
+          "id": "l4",
+          "text": "Copy 1 of 3: the live data"
+        },
+        {
+          "id": "l5",
+          "text": "Restore from the local backup server"
+        },
+        {
+          "id": "l6",
+          "text": "Copy 3 of 3: a backup kept offsite"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l4",
+        "z2": "l2",
+        "z3": "l6",
+        "z4": "l5",
+        "z5": "l1"
+      }
+    },
+    "explanation": "The 3-2-1 rule means three copies of the data (the live data plus two backups) on two kinds of media, with one copy offsite. So the workstation holds copy 1, the local backup server holds the onsite copy 2, and the cloud storage holds the offsite copy 3. A deleted file comes back fastest from the local backup server, but a fire takes the office, the workstation and the local backup server together, so only the cloud copy is left. A drive beside the desk shares the office with the other copies, so it cannot be the offsite copy.",
+    "partExplanations": {
+      "z1": "The live data counts as the first of the three copies.",
+      "z2": "The local backup server holds the second copy, in the same building as the data.",
+      "z3": "Cloud storage in another city is the one offsite copy, and it survives the loss of the office.",
+      "z4": "The local backup server has the file and restores faster than the cloud.",
+      "z5": "A fire takes the office, the workstation and the local backup server, so only the cloud copy remains."
+    },
+    "acronyms": [],
+    "searchTerm": "3-2-1 backup layout restore",
     "status": "approved"
   }
 ]

@@ -793,28 +793,28 @@
       "2.10"
     ],
     "difficulty": 2,
-    "stem": "A technician stops the broadcast of the service set identifier (SSID). Which TWO statements are true?",
+    "stem": "A technician must install a vendor firmware update on a small office router. Which TWO actions fit the job?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "The name no longer appears in a scan list"
+          "text": "Save the current settings to a file before the update begins"
         },
         {
           "id": "b",
-          "text": "A client that knows the name still joins"
+          "text": "Keep the router powered until it finishes restarting"
         },
         {
           "id": "c",
-          "text": "The wireless traffic is now encrypted"
+          "text": "Turn off the router firewall so the file is not blocked"
         },
         {
           "id": "d",
-          "text": "Only approved devices can join"
+          "text": "Install the file made for a bigger model, for its extra features"
         },
         {
           "id": "e",
-          "text": "The router stops giving out addresses"
+          "text": "Reset the router to factory settings first and save nothing"
         }
       ]
     },
@@ -824,11 +824,9 @@
         "b"
       ]
     },
-    "explanation": "Hiding the name keeps it off the list a scan shows, but the network still answers a client that asks for it by name. The setting does not encrypt traffic, does not approve devices, and does not stop address leases.",
-    "acronyms": [
-      "SSID"
-    ],
-    "searchTerm": "hidden SSID still joins",
+    "explanation": "Saving the settings first lets the technician restore them if the update resets the router, and the power must stay on until the restart finishes, because a cut during the write can leave the router unusable. The firewall does not block a file that the technician loads on purpose, a file for another model can ruin the router, and a reset with no saved copy only adds work.",
+    "acronyms": [],
+    "searchTerm": "safe router firmware update steps",
     "status": "approved"
   },
   {
@@ -887,28 +885,28 @@
       "2.10"
     ],
     "difficulty": 2,
-    "stem": "A small office must let guests use the internet but keep them away from the file server. Which TWO settings are needed?",
+    "stem": "A small office router logs repeated hostile scans from one block of internet addresses, and the owner wants them dropped. Which TWO statements about Internet Protocol (IP) filtering are true?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "A guest network on its own address range, with client isolation on"
+          "text": "A rule can allow or block traffic by source or destination address"
         },
         {
           "id": "b",
-          "text": "A firewall rule that blocks guest traffic from reaching the office network"
+          "text": "A rule can name a single address or a whole range of addresses"
         },
         {
           "id": "c",
-          "text": "A hidden network name for the office"
+          "text": "A rule blocks web sites by category, such as gambling or adult pages"
         },
         {
           "id": "d",
-          "text": "The router firewall turned off"
+          "text": "A rule lets only listed hardware addresses join the wireless network"
         },
         {
           "id": "e",
-          "text": "A forward of the file server port to the guest network"
+          "text": "A rule encrypts the traffic between the two addresses that it names"
         }
       ]
     },
@@ -918,9 +916,11 @@
         "b"
       ]
     },
-    "explanation": "A separate guest range with isolation keeps guest devices apart from the office hosts, and a firewall rule enforces the block on the router. A hidden name does not separate traffic, a firewall that is off removes the control, and forwarding the file server to the guest network is the opposite of the goal.",
-    "acronyms": [],
-    "searchTerm": "guest network firewall rule",
+    "explanation": "IP filtering rules allow or block traffic by the address it comes from or goes to, and one rule can cover a single address or a whole range, which suits a hostile block of addresses. Blocking sites by category is content filtering, listing hardware addresses is a media access control allow list for wireless, and a filter rule does not encrypt anything.",
+    "acronyms": [
+      "IP"
+    ],
+    "searchTerm": "IP filtering router rule",
     "status": "approved"
   },
   {
@@ -1125,99 +1125,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-2-10-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": [
-      "2.10"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each setting into the group of the router where an administrator changes it.",
-    "payload": {
-      "buckets": [
-        {
-          "id": "b1",
-          "text": "Wireless security"
-        },
-        {
-          "id": "b2",
-          "text": "Router administration"
-        },
-        {
-          "id": "b3",
-          "text": "Firewall"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "Change the network name"
-        },
-        {
-          "id": "i2",
-          "text": "Choose Wi-Fi Protected Access (WPA) with Advanced Encryption Standard (AES)"
-        },
-        {
-          "id": "i3",
-          "text": "Stop broadcasting the service set identifier (SSID)"
-        },
-        {
-          "id": "i4",
-          "text": "Change the administrator password"
-        },
-        {
-          "id": "i5",
-          "text": "Install the newest firmware"
-        },
-        {
-          "id": "i6",
-          "text": "Turn off Universal Plug and Play (UPnP)"
-        },
-        {
-          "id": "i7",
-          "text": "Close the ports that no service uses"
-        },
-        {
-          "id": "i8",
-          "text": "Forward one port to the camera"
-        }
-      ]
-    },
-    "answer": {
-      "placements": {
-        "i1": "b1",
-        "i2": "b1",
-        "i3": "b1",
-        "i4": "b2",
-        "i5": "b2",
-        "i6": "b2",
-        "i7": "b3",
-        "i8": "b3"
-      }
-    },
-    "explanation": "The name, the encryption and the broadcast setting are on the wireless page. The administrator password, the firmware and Universal Plug and Play are router administration. Closing unused ports and forwarding one port are firewall rules.",
-    "partExplanations": {
-      "i1": "The network name sits with the other wireless settings.",
-      "i2": "The encryption choice is a wireless setting.",
-      "i3": "The broadcast of the name is a wireless setting.",
-      "i4": "The administrator password controls access to the router itself.",
-      "i5": "Firmware is the router's own software, so it is administration.",
-      "i6": "Universal Plug and Play is a router service setting.",
-      "i7": "Closing ports is a firewall rule.",
-      "i8": "A forward is a firewall rule that sends one port inside."
-    },
-    "acronyms": [
-      "WPA",
-      "AES",
-      "SSID",
-      "UPnP"
-    ],
-    "searchTerm": "router settings by group",
-    "status": "approved"
-  },
-  {
     "id": "a2-2-10-order-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1271,6 +1178,175 @@
     },
     "acronyms": [],
     "searchTerm": "publish camera steps order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-hotspot-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A technician has set up the wireless side of a new office router (the network name, Wi-Fi Protected Access 3 (WPA3) encryption and a guest network) and has changed nothing else. No office device needs Universal Plug and Play (UPnP) to open its own ports, and no one manages the router from outside the building. Select the FOUR settings that leave the router open to attack and must change before it carries traffic.",
+    "payload": {
+      "width": 480,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Wi-Fi name: Ridgeline-Office"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Remote management from internet: On"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Administrator password: admin (factory)"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Wi-Fi encryption: WPA3 Personal"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "UPnP: On"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Guest network: On, isolated from office"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "text": "Firmware: 1.0.2 (1.4.1 is available)"
+        },
+        {
+          "id": "n8",
+          "x": 250,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "text": "Port forwarding rules: none set"
+        }
+      ],
+      "spots": [
+        {
+          "id": "name",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Wi-Fi name: Ridgeline-Office"
+        },
+        {
+          "id": "remote",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Remote management from internet: On"
+        },
+        {
+          "id": "admin",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Administrator password: admin (factory)"
+        },
+        {
+          "id": "encryption",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Wi-Fi encryption: WPA3 Personal"
+        },
+        {
+          "id": "upnp",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "UPnP: On"
+        },
+        {
+          "id": "guest",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Guest network: On, isolated from office"
+        },
+        {
+          "id": "firmware",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Firmware: 1.0.2 (1.4.1 is available)"
+        },
+        {
+          "id": "forwards",
+          "x": 250,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Port forwarding rules: none set"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "admin",
+        "remote",
+        "upnp",
+        "firmware"
+      ]
+    },
+    "explanation": "The factory password is public knowledge, remote management from the internet lets anyone try to sign in, UPnP lets a device open ports without approval, and old firmware keeps flaws the vendor has already fixed. The custom Wi-Fi name, WPA3 encryption, an isolated guest network and an empty port forward list are already safe, so changing them adds nothing.",
+    "partExplanations": {
+      "admin": "A factory password is known to everyone, so it must be replaced first.",
+      "remote": "With nobody managing the router from outside, the internet-facing administrator page is only an attack path.",
+      "upnp": "UPnP lets a device open a router port without approval, and no device here needs it.",
+      "firmware": "Version 1.4.1 carries fixes for flaws that version 1.0.2 still has."
+    },
+    "acronyms": [
+      "WPA3",
+      "UPnP"
+    ],
+    "searchTerm": "new router settings to change",
     "status": "approved"
   }
 ]

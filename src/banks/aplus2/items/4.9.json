@@ -1019,101 +1019,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-4-9-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "4.9"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each task to the remote access tool that fits it best.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "Full Windows desktop on an office workstation from home"
-        },
-        {
-          "id": "p2",
-          "text": "Text session to a Linux server with no desktop"
-        },
-        {
-          "id": "p3",
-          "text": "Screen and mouse control of a lab computer that runs another system"
-        },
-        {
-          "id": "p4",
-          "text": "Patch and monitor 200 customer computers from one console"
-        },
-        {
-          "id": "p5",
-          "text": "Run one command on many Windows servers from a script"
-        },
-        {
-          "id": "p6",
-          "text": "Console of a virtual machine before it has a network address"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Secure Shell (SSH)"
-        },
-        {
-          "id": "c2",
-          "text": "Simple Protocol for Independent Computing Environments (SPICE)"
-        },
-        {
-          "id": "c3",
-          "text": "Remote monitoring and management (RMM)"
-        },
-        {
-          "id": "c4",
-          "text": "Remote Desktop Protocol (RDP)"
-        },
-        {
-          "id": "c5",
-          "text": "Virtual Network Computer (VNC)"
-        },
-        {
-          "id": "c6",
-          "text": "Windows Remote Management (WinRM)"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c4",
-        "p2": "c1",
-        "p3": "c5",
-        "p4": "c3",
-        "p5": "c6",
-        "p6": "c2"
-      }
-    },
-    "explanation": "RDP carries a Windows desktop, SSH gives a text session to a Linux host, and VNC shares a screen across different systems. RMM manages a fleet from one console, WinRM runs commands on Windows servers, and SPICE opens a virtual machine console before the guest has a network address.",
-    "partExplanations": {
-      "p1": "RDP sends the Windows desktop and returns input.",
-      "p2": "SSH gives an encrypted text session with no desktop.",
-      "p3": "VNC shares the screen and input across different systems.",
-      "p4": "RMM patches and monitors many customer computers from one console.",
-      "p5": "WinRM runs a command on Windows servers and returns the output.",
-      "p6": "SPICE reaches the console through the hypervisor, so no guest address is needed."
-    },
-    "acronyms": [
-      "SSH",
-      "SPICE",
-      "RMM",
-      "RDP",
-      "VNC",
-      "WinRM"
-    ],
-    "searchTerm": "match remote access tool task",
-    "status": "approved"
-  },
-  {
     "id": "a2-4-9-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1316,5 +1221,107 @@
     ],
     "searchTerm": "choose remote access tool request",
     "status": "approved"
+  },
+  {
+    "id": "a2-4-9-terminal-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "status": "approved",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A technician on a Linux laptop must check the free disk space on a server and copy one log file from it. Use the ticket note and the failed attempt to complete each step.",
+    "payload": {
+      "output": [
+        "$ cat srv01-note.txt",
+        "Server: srv01.example.internal (203.0.113.10)",
+        "Account: dana",
+        "Secure Shell (SSH) service: port 2222",
+        "File Transfer Protocol (FTP) service: port 21",
+        "Both services accept the account password.",
+        "Task: show the free disk space, then copy /var/log/app.log to this laptop",
+        "$ ssh dana@srv01.example.internal",
+        "ssh: connect to host srv01.example.internal port 22: Connection refused"
+      ],
+      "steps": [
+        {
+          "id": "remote",
+          "label": "Type one command that runs df -h on the server as dana, on the SSH port from the note, and returns to the laptop prompt"
+        },
+        {
+          "id": "service",
+          "label": "Choose the best service for copying the log file",
+          "options": [
+            {
+              "id": "a",
+              "text": "The FTP service on port 21, which is already open"
+            },
+            {
+              "id": "b",
+              "text": "Either service, because both accept the same password"
+            },
+            {
+              "id": "c",
+              "text": "The SSH service on port 2222, which encrypts the session"
+            },
+            {
+              "id": "d",
+              "text": "The FTP service, because a password protects the transfer"
+            }
+          ]
+        },
+        {
+          "id": "copy",
+          "label": "Type the command that copies /var/log/app.log from the server to the current folder using the SSH port"
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "remote": [
+          "ssh -p 2222 dana@srv01.example.internal df -h",
+          "ssh -p 2222 dana@srv01.example.internal \"df -h\"",
+          "ssh -p 2222 dana@srv01.example.internal 'df -h'",
+          "ssh dana@srv01.example.internal -p 2222 df -h",
+          "ssh -l dana -p 2222 srv01.example.internal df -h",
+          "ssh -p 2222 dana@203.0.113.10 df -h",
+          "ssh -p 2222 dana@203.0.113.10 \"df -h\"",
+          "ssh -p 2222 dana@203.0.113.10 'df -h'",
+          "ssh dana@203.0.113.10 -p 2222 df -h",
+          "ssh -l dana -p 2222 203.0.113.10 df -h"
+        ],
+        "service": [
+          "c"
+        ],
+        "copy": [
+          "scp -P 2222 dana@srv01.example.internal:/var/log/app.log .",
+          "scp -P 2222 dana@srv01.example.internal:/var/log/app.log ./",
+          "scp -P 2222 dana@srv01.example.internal:/var/log/app.log app.log",
+          "scp -P 2222 dana@srv01.example.internal:/var/log/app.log ./app.log",
+          "sftp -P 2222 dana@srv01.example.internal:/var/log/app.log",
+          "sftp -P 2222 dana@srv01.example.internal:/var/log/app.log .",
+          "scp -P 2222 dana@203.0.113.10:/var/log/app.log .",
+          "scp -P 2222 dana@203.0.113.10:/var/log/app.log ./",
+          "scp -P 2222 dana@203.0.113.10:/var/log/app.log app.log",
+          "scp -P 2222 dana@203.0.113.10:/var/log/app.log ./app.log",
+          "sftp -P 2222 dana@203.0.113.10:/var/log/app.log",
+          "sftp -P 2222 dana@203.0.113.10:/var/log/app.log ."
+        ]
+      }
+    },
+    "explanation": "Port 22 refuses the connection and the note puts the SSH service on 2222, so `ssh -p 2222` names the port and a command after the host runs there and returns. The FTP service on port 21 sends the password and the file as plain text, while SSH encrypts the session, so the copy goes through the SSH port. `scp` and `sftp` take the port with a capital `-P`, unlike `ssh`, which uses a lowercase `-p`.",
+    "partExplanations": {
+      "remote": "A lowercase `-p 2222` sets the port for `ssh`, and `df -h` after the host runs on the server and returns.",
+      "service": "FTP sends the password and the data in plain text; the SSH service encrypts both.",
+      "copy": "`scp -P 2222` uses a capital P for the port, `dana@host:/var/log/app.log` names the remote file and `.` is the current folder."
+    },
+    "acronyms": [
+      "SSH",
+      "FTP"
+    ],
+    "searchTerm": "ssh port remote command scp"
   }
 ]

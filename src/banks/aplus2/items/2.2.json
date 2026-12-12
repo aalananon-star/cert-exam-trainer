@@ -1067,82 +1067,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-2-2-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": [
-      "2.2"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each control by what it does for the data.",
-    "payload": {
-      "buckets": [
-        {
-          "id": "b1",
-          "text": "Protects data at rest"
-        },
-        {
-          "id": "b2",
-          "text": "Controls who may open a folder"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "BitLocker on the system drive"
-        },
-        {
-          "id": "i2",
-          "text": "Encrypting File System (EFS) on a payroll file"
-        },
-        {
-          "id": "i3",
-          "text": "BitLocker To Go on a USB drive"
-        },
-        {
-          "id": "i4",
-          "text": "An NTFS permission on a folder"
-        },
-        {
-          "id": "i5",
-          "text": "A share permission on a folder"
-        },
-        {
-          "id": "i6",
-          "text": "A security group added to a folder"
-        }
-      ]
-    },
-    "answer": {
-      "placements": {
-        "i1": "b1",
-        "i2": "b1",
-        "i3": "b1",
-        "i4": "b2",
-        "i5": "b2",
-        "i6": "b2"
-      }
-    },
-    "explanation": "The three encryption controls keep the stored bytes unreadable, so they protect data at rest. The three permission controls decide which accounts may reach the folder, over the network or on the disk.",
-    "partExplanations": {
-      "i1": "BitLocker keeps the stored volume unreadable without the key.",
-      "i2": "EFS keeps the stored file unreadable to other accounts.",
-      "i3": "BitLocker To Go protects the stored contents of the removable drive.",
-      "i4": "An NTFS permission decides which accounts may open the folder.",
-      "i5": "A share permission decides which accounts may reach it over the network.",
-      "i6": "A security group gives its members access to the folder."
-    },
-    "acronyms": [
-      "EFS",
-      "USB",
-      "NTFS"
-    ],
-    "searchTerm": "encryption versus permission controls",
-    "status": "approved"
-  },
-  {
     "id": "a2-2-2-config-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1248,6 +1172,152 @@
       "PIN"
     ],
     "searchTerm": "choose windows sign in method",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-terminal-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "A technician is hardening a Windows 11 PC for dsmith, an accounts clerk who needs only a standard account. The Command Prompt output below is already on screen. In `icacls` output, `(F)` means Full control, `(M)` means Modify and `(I)` marks an entry inherited from the folder above. Review the output, then complete each step.",
+    "payload": {
+      "output": [
+        "C:\\> net localgroup Administrators",
+        "Alias name     Administrators",
+        "Comment        Administrators have complete and unrestricted access to the computer/domain",
+        "",
+        "Members",
+        "",
+        "-------------------------------------------------------------------------------",
+        "Administrator",
+        "dsmith",
+        "The command completed successfully.",
+        "",
+        "C:\\> net user Guest",
+        "User name                    Guest",
+        "Full Name",
+        "Comment                      Built-in account for guest access to the computer/domain",
+        "Account active               Yes",
+        "Account expires              Never",
+        "Local Group Memberships      *Guests",
+        "Global Group memberships     *None",
+        "The command completed successfully.",
+        "",
+        "C:\\> icacls C:\\Accounts\\Q4-report.xlsx",
+        "C:\\Accounts\\Q4-report.xlsx Everyone:(F)",
+        "                           Ledger01\\Accounts-Team:(I)(M)",
+        "                           Ledger01\\Administrators:(I)(F)",
+        "",
+        "Successfully processed 1 files; Failed processing 0 files",
+        "",
+        "C:\\> attrib C:\\Accounts\\Q4-report.xlsx",
+        "A            C:\\Accounts\\Q4-report.xlsx"
+      ],
+      "steps": [
+        {
+          "id": "admin",
+          "label": "Type the command that removes dsmith from the local Administrators group"
+        },
+        {
+          "id": "guest",
+          "label": "Type the command that turns off the Guest account without deleting it"
+        },
+        {
+          "id": "reading",
+          "label": "Choose what the icacls listing shows for the Q4-report.xlsx file",
+          "options": [
+            {
+              "id": "a",
+              "text": "Everyone has Full control only because the folder above passes it down"
+            },
+            {
+              "id": "b",
+              "text": "Everyone is denied access, and only administrators can open the file"
+            },
+            {
+              "id": "c",
+              "text": "Everyone has Full control through an entry set on the file itself"
+            },
+            {
+              "id": "d",
+              "text": "Everyone can read the file, and the Accounts-Team group can change it"
+            }
+          ]
+        },
+        {
+          "id": "everyone",
+          "label": "Type the command that removes the Everyone entry from C:\\Accounts\\Q4-report.xlsx"
+        },
+        {
+          "id": "readonly",
+          "label": "Type the command that sets the read-only attribute on C:\\Accounts\\Q4-report.xlsx"
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "admin": [
+          "net localgroup Administrators dsmith /delete",
+          "net localgroup administrators dsmith /delete",
+          "net localgroup Administrators dsmith /del",
+          "net localgroup administrators dsmith /del",
+          "net localgroup Administrators dsmith /DELETE",
+          "net localgroup administrators dsmith /DELETE",
+          "net localgroup \"Administrators\" dsmith /delete",
+          "net localgroup \"administrators\" dsmith /delete",
+          "NET LOCALGROUP ADMINISTRATORS dsmith /DELETE"
+        ],
+        "guest": [
+          "net user Guest /active:no",
+          "net user guest /active:no",
+          "net user Guest /active:No",
+          "net user guest /active:No",
+          "net user Guest /active:NO",
+          "net user guest /active:NO",
+          "NET USER GUEST /ACTIVE:NO"
+        ],
+        "reading": [
+          "c"
+        ],
+        "everyone": [
+          "icacls C:\\Accounts\\Q4-report.xlsx /remove Everyone",
+          "icacls C:\\Accounts\\Q4-report.xlsx /remove:g Everyone",
+          "icacls \"C:\\Accounts\\Q4-report.xlsx\" /remove Everyone",
+          "icacls \"C:\\Accounts\\Q4-report.xlsx\" /remove:g Everyone",
+          "icacls C:\\Accounts\\Q4-report.xlsx /remove \"Everyone\"",
+          "icacls C:\\Accounts\\Q4-report.xlsx /remove everyone",
+          "icacls C:\\Accounts\\Q4-report.xlsx /remove:g everyone",
+          "icacls c:\\accounts\\q4-report.xlsx /remove Everyone",
+          "icacls c:\\accounts\\q4-report.xlsx /remove everyone"
+        ],
+        "readonly": [
+          "attrib +r C:\\Accounts\\Q4-report.xlsx",
+          "attrib +R C:\\Accounts\\Q4-report.xlsx",
+          "attrib +r \"C:\\Accounts\\Q4-report.xlsx\"",
+          "attrib +R \"C:\\Accounts\\Q4-report.xlsx\"",
+          "attrib +r c:\\accounts\\q4-report.xlsx",
+          "attrib +R c:\\accounts\\q4-report.xlsx"
+        ]
+      }
+    },
+    "explanation": "The first listing shows dsmith in the Administrators group, so `net localgroup Administrators dsmith /delete` leaves a standard account, while `net user dsmith /delete` would remove the whole account. The Guest line reads `Account active  Yes`, and `/active:no` turns the account off without deleting it. The entry `Everyone:(F)` has no `(I)` marker, so it is set on the file itself and gives every account Full control; it is an NTFS entry, not a share permission, and `/remove Everyone` clears it. `attrib +r` sets the read-only attribute and leaves the file contents alone.",
+    "partExplanations": {
+      "admin": "`net localgroup Administrators dsmith /delete` takes the account out of the group, and the account stays in Users.",
+      "guest": "`net user Guest /active:no` switches the account off, and `Account active` then reads No.",
+      "reading": "`Everyone:(F)` is Full control with no `(I)` marker, so the entry is set on the file itself and is not inherited.",
+      "everyone": "`icacls ... /remove Everyone` deletes the explicit Everyone entry and keeps the two inherited entries.",
+      "readonly": "`attrib +r` adds the read-only attribute, and the `A` already shown stays."
+    },
+    "acronyms": [
+      "PC",
+      "NTFS"
+    ],
+    "searchTerm": "net localgroup icacls attrib commands",
     "status": "approved"
   }
 ]

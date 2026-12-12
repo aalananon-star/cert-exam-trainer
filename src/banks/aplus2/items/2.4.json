@@ -1003,100 +1003,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-2-4-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": [
-      "2.4"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each task into the part of malware defense it belongs to.",
-    "payload": {
-      "buckets": [
-        {
-          "id": "detect",
-          "text": "Detection"
-        },
-        {
-          "id": "remove",
-          "text": "Removal"
-        },
-        {
-          "id": "prevent",
-          "text": "Prevention"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "Run a full scan with current definitions"
-        },
-        {
-          "id": "i2",
-          "text": "Read the alert history an endpoint tool holds"
-        },
-        {
-          "id": "i3",
-          "text": "Delete the files the scan named"
-        },
-        {
-          "id": "i4",
-          "text": "Reimage the machine from a known-good image"
-        },
-        {
-          "id": "i5",
-          "text": "Restore files from a backup made before the infection"
-        },
-        {
-          "id": "i6",
-          "text": "Filter attachments at the email security gateway"
-        },
-        {
-          "id": "i7",
-          "text": "Run antiphishing training for all staff"
-        },
-        {
-          "id": "i8",
-          "text": "Keep the antivirus definitions current"
-        },
-        {
-          "id": "i9",
-          "text": "Check which programs start with Windows"
-        }
-      ]
-    },
-    "answer": {
-      "placements": {
-        "i1": "detect",
-        "i2": "detect",
-        "i3": "remove",
-        "i4": "remove",
-        "i5": "remove",
-        "i6": "prevent",
-        "i7": "prevent",
-        "i8": "prevent",
-        "i9": "detect"
-      }
-    },
-    "explanation": "Detection finds the infection: a scan, the alert history and a start-up list all show what is there. Removal takes it off the machine with a delete, a reimage or a restore from a clean backup. Prevention blocks it from arriving, through the mail gateway, user training and current definitions.",
-    "partExplanations": {
-      "i1": "A scan with current definitions is how the malware is found.",
-      "i2": "The alert history records what the endpoint tool saw.",
-      "i3": "Deleting the named files removes them.",
-      "i4": "A reimage replaces every file on the machine.",
-      "i5": "A clean backup restores files without the infection.",
-      "i6": "The gateway stops the message before delivery.",
-      "i7": "Training stops staff opening what does arrive.",
-      "i8": "Current definitions let the scan recognize new threats.",
-      "i9": "The start-up list shows what runs at log-in."
-    },
-    "acronyms": [],
-    "searchTerm": "malware defense task sort",
-    "status": "approved"
-  },
-  {
     "id": "a2-2-4-order-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1300,6 +1206,211 @@
       "MDR"
     ],
     "searchTerm": "malware tool for job",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-4-data-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "2.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A quick scan and a process review of one Windows 11 workstation gave the report below. Idle processor use was measured while the user was away, and the file counts cover five minutes. Use the report to answer each question.",
+    "payload": {
+      "caption": "Scan and process review, workstation tw-pc-31, user away since 22:00",
+      "columns": [
+        "Item",
+        "Folder",
+        "Idle processor use, %",
+        "Files changed in 5 minutes",
+        "Behavior seen"
+      ],
+      "rows": [
+        [
+          "report-view.exe",
+          "Program Files",
+          "0",
+          "0",
+          "Starts only when the user opens a report"
+        ],
+        [
+          "calc-helper.exe",
+          "User Temp folder",
+          "94",
+          "0",
+          "Sends one small packet to the same outside address every second"
+        ],
+        [
+          "SpeedBoost Optimizer",
+          "Program Files",
+          "1",
+          "0",
+          "Came with a free photo tool, shows no ads and asks for payment to clean the computer"
+        ],
+        [
+          "inv-view.exe",
+          "Program Files",
+          "12",
+          "37",
+          "Adds its own code to other program files, which then spread it when they run"
+        ],
+        [
+          "svcupd.exe",
+          "ProgramData",
+          "31",
+          "4812",
+          "Renames files with a .locked ending and leaves a note that asks for payment"
+        ],
+        [
+          "mail-sync.exe",
+          "Program Files",
+          "2",
+          "0",
+          "Checks for new mail every five minutes"
+        ]
+      ],
+      "chart": {
+        "kind": "bar",
+        "labelColumn": 0,
+        "valueColumn": 2
+      },
+      "fields": [
+        {
+          "id": "miner",
+          "label": "Which item is the cryptominer?",
+          "options": [
+            {
+              "id": "svcupd",
+              "text": "svcupd.exe"
+            },
+            {
+              "id": "calc",
+              "text": "calc-helper.exe"
+            },
+            {
+              "id": "inv",
+              "text": "inv-view.exe"
+            },
+            {
+              "id": "mail",
+              "text": "mail-sync.exe"
+            }
+          ]
+        },
+        {
+          "id": "pup",
+          "label": "What kind of program is SpeedBoost Optimizer?",
+          "options": [
+            {
+              "id": "adware",
+              "text": "Adware that pushes ads into the browser"
+            },
+            {
+              "id": "trojan",
+              "text": "A trojan that hides a remote access tool"
+            },
+            {
+              "id": "pup",
+              "text": "A potentially unwanted program (PUP)"
+            },
+            {
+              "id": "miner",
+              "text": "A cryptominer that uses idle processor time"
+            }
+          ]
+        },
+        {
+          "id": "virus",
+          "label": "What kind of malware is inv-view.exe?",
+          "options": [
+            {
+              "id": "boot",
+              "text": "A boot sector virus that loads before Windows"
+            },
+            {
+              "id": "trojan",
+              "text": "A trojan that arrives inside a useful program"
+            },
+            {
+              "id": "rootkit",
+              "text": "A rootkit that hides its files from the user"
+            },
+            {
+              "id": "virus",
+              "text": "A virus that copies itself into program files"
+            }
+          ]
+        },
+        {
+          "id": "rate",
+          "label": "About how many files per minute did svcupd.exe change?",
+          "options": [
+            {
+              "id": "r96",
+              "text": "About 96 files a minute"
+            },
+            {
+              "id": "r481",
+              "text": "About 481 files a minute"
+            },
+            {
+              "id": "r962",
+              "text": "About 962 files a minute"
+            },
+            {
+              "id": "r4812",
+              "text": "About 4812 files a minute"
+            }
+          ]
+        },
+        {
+          "id": "clean",
+          "label": "How many of the six items show no sign of malware or unwanted software?",
+          "options": [
+            {
+              "id": "one",
+              "text": "1"
+            },
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            },
+            {
+              "id": "four",
+              "text": "4"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "miner": "calc",
+        "pup": "pup",
+        "virus": "virus",
+        "rate": "r962",
+        "clean": "two"
+      }
+    },
+    "explanation": "calc-helper.exe holds the processor at 94 percent while the user is away and contacts one outside address every second, which is how a cryptominer works. SpeedBoost Optimizer came bundled, shows no ads and hides nothing, so it is a potentially unwanted program and not adware or a trojan. inv-view.exe adds its code to other program files, which a trojan never does, so it is a virus. svcupd.exe changed 4812 files in 5 minutes, and report-view.exe and mail-sync.exe are the two clean rows.",
+    "partExplanations": {
+      "miner": "calc-helper.exe uses 94 percent of the processor while idle, far above the rest, and calls one outside address every second.",
+      "pup": "The program came bundled, shows no ads and changes no files, so it is unwanted software and not adware or a trojan.",
+      "virus": "inv-view.exe adds its code to other program files and 37 files changed, which is how a virus spreads.",
+      "rate": "4812 files divided by 5 minutes is 962.4, so about 962 files a minute.",
+      "clean": "report-view.exe and mail-sync.exe are normal; the other four rows are the miner, the potentially unwanted program, the virus and the ransomware, so 2 are clean."
+    },
+    "acronyms": [
+      "PUP"
+    ],
+    "searchTerm": "scan report malware types",
     "status": "approved"
   }
 ]

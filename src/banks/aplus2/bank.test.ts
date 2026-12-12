@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { lessonText } from '../../domain/lesson';
+import { isPbqTemplate } from '../../domain/pbq';
 import { primerText } from '../../domain/primer';
 import { shownTopics } from '../../primer/match';
 import { shippedLessons } from '../lessons';
@@ -20,38 +21,33 @@ describeShippedBank(aplus2Meta, aplus2Items, {
   },
 });
 
-// The plan fixes 4 PBQs for each of the 36 objectives (144 in all), drafted as match, order, config and buckets, and a flat
-// 26 items per objective. Ten of each template needs about 35 PBQs re-templated; domain 3 (23%) needs 29 MCQ and 5 PBQs per
-// objective against the flat 26, so 3.1 to 3.4 each hold 22 MCQ and 4 PBQs. The floors are what the bank holds today; the test
-// fails if one drops, or if a target is met and its exception is left behind.
-const DOMAIN3 = 'Domain 3 (23%) is weighted above the plan\'s flat 26 items per objective; add items when the lessons are written.';
-describeBankTargets(aplus2Meta, aplus2Items, {
-  pbqTypes: {
-    'pbq-diagram': { min: 0, why: 'The plan quota is 4 PBQs per objective, drafted as match, order, config and buckets; diagrams need re-templating to reach 10.' },
-    'pbq-data': { min: 0, why: 'The plan quota is 4 PBQs per objective, drafted as match, order, config and buckets; data tables need re-templating to reach 10.' },
-    'pbq-hotspot': { min: 3, why: 'The plan quota is 4 PBQs per objective, drafted as match, order, config and buckets; hotspots need re-templating to reach 10.' },
-    'pbq-terminal': { min: 2, why: 'The plan quota is 4 PBQs per objective, drafted as match, order, config and buckets; terminals need re-templating to reach 10.' },
-  },
-  objectives: {
-    '3.1': { mcq: 22, pbq: 4, why: DOMAIN3 },
-    '3.2': { mcq: 22, pbq: 4, why: DOMAIN3 },
-    '3.3': { mcq: 22, pbq: 4, why: DOMAIN3 },
-    '3.4': { mcq: 22, pbq: 4, why: DOMAIN3 },
-  },
-});
+// The bank meets every content target with no exception: at least 500 MCQs and 80 PBQs, 10 of each PBQ template, and the
+// weighted quota for every objective. Domain 3 (23% of the exam) is weighted above domains 1, 2 and 4, so each of 3.1 to 3.4
+// holds 29 MCQs and 5 PBQs (see the plan quota test below).
+describeBankTargets(aplus2Meta, aplus2Items);
 // The plan (Task 5) ships three lessons per objective, 108 in all, with no formula and no diagram: switch on
 // `perObjective: 3, count: 108` when they land.
 describeShippedLessons(aplus2Meta, aplus2Items, lessons, { prefix: 'a2-', noDiagrams: true });
 
-describe('220-1202 bank under construction', () => {
+describe('220-1202 bank plan', () => {
   it('keeps only approved items', () => {
     expect(aplus2Items.filter((q) => q.status !== 'approved').map((q) => q.id)).toEqual([]);
   });
 
-  // The plan quota: 26 items for each drafted objective (18 single, 4 multi, 4 PBQs). Empty objectives are still to come.
-  it('gives every drafted objective its 26 items, and no objective overshoots', () => {
-    const counts = new Map<string, number>();
-    for (const q of aplus2Items) counts.set(q.objectiveIds[0], (counts.get(q.objectiveIds[0]) ?? 0) + 1);
-    expect([...counts].filter(([, n]) => n !== 26)).toEqual([]);
+  // The plan quota: 22 MCQs (18 single, 4 multi) and 4 PBQs for every objective of domains 1, 2 and 4 (26 items), and 29 MCQs
+  // (24 single, 5 multi) and 5 PBQs for each of 3.1 to 3.4 (34 items), because domain 3 carries 23% of the exam. The
+  // ten-per-template PBQ target is met by giving 35 objectives one diagram, data, hotspot or terminal PBQ (2.6 keeps its
+  // printed ten-step order PBQs).
+  it('gives every objective its planned MCQs and PBQs, and no objective overshoots', () => {
+    const counts = new Map<string, { mcq: number; pbq: number }>();
+    for (const o of aplus2Meta.objectives) counts.set(o.id, { mcq: 0, pbq: 0 });
+    for (const q of aplus2Items) counts.get(q.objectiveIds[0])![isPbqTemplate(q.type) ? 'pbq' : 'mcq']++;
+    const off = [...counts]
+      .map(([id, c]) => {
+        const want = id.startsWith('3.') ? { mcq: 29, pbq: 5 } : { mcq: 22, pbq: 4 };
+        return c.mcq === want.mcq && c.pbq === want.pbq ? '' : `${id}: ${c.mcq} MCQ + ${c.pbq} PBQ, planned ${want.mcq} + ${want.pbq}`;
+      })
+      .filter(Boolean);
+    expect(off).toEqual([]);
   });
 });

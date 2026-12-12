@@ -964,94 +964,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-4-2-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "4.2"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each change management term to its meaning.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "Repeat, low-risk task that policy already approves"
-        },
-        {
-          "id": "p2",
-          "text": "Planned work that needs a board decision"
-        },
-        {
-          "id": "p3",
-          "text": "Urgent fix during an active fault"
-        },
-        {
-          "id": "p4",
-          "text": "Written steps that undo the work"
-        },
-        {
-          "id": "p5",
-          "text": "Period when non-urgent changes wait"
-        },
-        {
-          "id": "p6",
-          "text": "Slot chosen to limit the effect on users"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Change freeze"
-        },
-        {
-          "id": "c2",
-          "text": "Rollback plan"
-        },
-        {
-          "id": "c3",
-          "text": "Standard change"
-        },
-        {
-          "id": "c4",
-          "text": "Maintenance window"
-        },
-        {
-          "id": "c5",
-          "text": "Normal change"
-        },
-        {
-          "id": "c6",
-          "text": "Emergency change"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c3",
-        "p2": "c5",
-        "p3": "c6",
-        "p4": "c2",
-        "p5": "c1",
-        "p6": "c4"
-      }
-    },
-    "explanation": "A standard change is pre-approved and repeatable, a normal change needs the board, and an emergency change answers a fault in progress. The rollback plan undoes the work, a freeze stops non-urgent work, and a maintenance window sets the time.",
-    "partExplanations": {
-      "p1": "A standard change is pre-approved by policy.",
-      "p2": "A normal change goes to the change board.",
-      "p3": "An emergency change fixes an active fault.",
-      "p4": "The rollback plan restores the earlier state.",
-      "p5": "A change freeze holds non-urgent work.",
-      "p6": "The maintenance window sets a quiet time for the work."
-    },
-    "acronyms": [],
-    "searchTerm": "change management term meaning",
-    "status": "approved"
-  },
-  {
     "id": "a2-4-2-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1249,6 +1161,167 @@
     },
     "acronyms": [],
     "searchTerm": "choose change type scenario",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-2-diagram-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A change request form for replacing a failing network switch in a clinic is drawn as six sections. For each section, choose the entry that belongs in it.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 14,
+          "w": 160,
+          "h": 60,
+          "text": "1 Scope of the change"
+        },
+        {
+          "id": "n2",
+          "x": 220,
+          "y": 14,
+          "w": 160,
+          "h": 60,
+          "text": "2 Affected systems and impact"
+        },
+        {
+          "id": "n3",
+          "x": 420,
+          "y": 14,
+          "w": 160,
+          "h": 60,
+          "text": "3 Date and time"
+        },
+        {
+          "id": "n4",
+          "x": 20,
+          "y": 135,
+          "w": 160,
+          "h": 60,
+          "text": "4 Backup plan"
+        },
+        {
+          "id": "n5",
+          "x": 220,
+          "y": 135,
+          "w": 160,
+          "h": 60,
+          "text": "5 Rollback plan"
+        },
+        {
+          "id": "n6",
+          "x": 420,
+          "y": 135,
+          "w": 160,
+          "h": 60,
+          "text": "6 Responsible staff members"
+        }
+      ],
+      "edges": [],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 30,
+          "y": 84,
+          "name": "Step 1: scope"
+        },
+        {
+          "id": "z2",
+          "x": 230,
+          "y": 84,
+          "name": "Step 2: impact"
+        },
+        {
+          "id": "z3",
+          "x": 430,
+          "y": 84,
+          "name": "Step 3: date and time"
+        },
+        {
+          "id": "z4",
+          "x": 30,
+          "y": 205,
+          "name": "Step 4: backup plan"
+        },
+        {
+          "id": "z5",
+          "x": 230,
+          "y": 205,
+          "name": "Step 5: rollback plan"
+        },
+        {
+          "id": "z6",
+          "x": 430,
+          "y": 205,
+          "name": "Step 6: responsible staff"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "If links stay down at 07:30, refit the old switch"
+        },
+        {
+          "id": "l2",
+          "text": "The quote from the switch supplier"
+        },
+        {
+          "id": "l3",
+          "text": "A. Reed does the work and M. Okoye checks it"
+        },
+        {
+          "id": "l4",
+          "text": "Replace one switch and re-patch its 24 cables"
+        },
+        {
+          "id": "l5",
+          "text": "Copy the switch settings to a file before work starts"
+        },
+        {
+          "id": "l6",
+          "text": "Sunday 06:00 to 08:00, before the clinic opens"
+        },
+        {
+          "id": "l7",
+          "text": "Warranty end date of the new switch"
+        },
+        {
+          "id": "l8",
+          "text": "Reception, exam rooms and phones lose the network"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l4",
+        "z2": "l8",
+        "z3": "l6",
+        "z4": "l5",
+        "z5": "l1",
+        "z6": "l3"
+      }
+    },
+    "explanation": "The scope lists the work that is included, while the affected systems and impact name what the users lose. The date and time fix the slot in the maintenance window. The backup plan is the copy made before the work starts, but the rollback plan is the written steps that undo the change if it fails, so the two are not interchangeable. The supplier quote and the warranty date are not sections of a change request form.",
+    "partExplanations": {
+      "z1": "Scope states exactly what work is included.",
+      "z2": "Impact names the systems and people affected, here the front desk, exam rooms and phones.",
+      "z3": "The date and time place the work in a window before staff arrive.",
+      "z4": "A backup plan is a copy of the data or settings made before the change.",
+      "z5": "A rollback plan gives the steps that undo the change, with a trigger for using them.",
+      "z6": "Responsible staff names who does the work and who checks it."
+    },
+    "acronyms": [],
+    "searchTerm": "change request form sections",
     "status": "approved"
   }
 ]

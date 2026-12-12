@@ -425,20 +425,32 @@
     "type": "mcq-multi",
     "objectiveIds": ["1.6"],
     "difficulty": 2,
-    "stem": "A technician must make File Explorer show hidden items and the full file name of each file. Which TWO File Explorer Options settings do this?",
+    "stem": "A Windows 11 laptop stays awake with its lid open on battery power, but an external drive on a Universal Serial Bus (USB) port vanishes after ten idle minutes and returns when it is plugged in again. Which TWO changes keep the port powered?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Turn on Hide protected operating system files" },
-        { "id": "b", "text": "Turn on Show hidden files, folders, and drives" },
-        { "id": "c", "text": "Set Open File Explorer to: This PC" },
-        { "id": "d", "text": "Clear Hide extensions for known file types" },
-        { "id": "e", "text": "Turn on Display file icon on thumbnails" }
+        {
+          "id": "a",
+          "text": "Turn on fast startup in the shutdown settings of the Power Options page"
+        },
+        {
+          "id": "b",
+          "text": "Disable USB selective suspend in the power plan's advanced settings"
+        },
+        {
+          "id": "c",
+          "text": "Set the display to turn off after one hour in the current power plan"
+        },
+        { "id": "d", "text": "Clear the power-saving box for the USB root hub in Device Manager" },
+        {
+          "id": "e",
+          "text": "Set the lid-close action to Do nothing on the Power Options page for the plan"
+        }
       ]
     },
     "answer": { "correct": ["b", "d"] },
-    "explanation": "Showing hidden items makes marked files appear, and clearing the hide-extensions option puts the extension back in every name. Hiding protected operating system files does the opposite of the first goal. The start location and the thumbnail icon option change the view, not visibility or names.",
-    "acronyms": ["PC"],
-    "searchTerm": "file explorer options hidden extensions",
+    "explanation": "USB selective suspend lets Windows cut power to an idle port, so a drive can drop off; disabling it in the plan's advanced settings stops that. The power-saving box on the USB root hub in Device Manager does the same for that hub, so clearing it keeps the port powered. Fast startup only changes how Windows boots after a shutdown, the display timer controls the screen, and the lid action has no effect while the lid is open.",
+    "acronyms": ["USB"],
+    "searchTerm": "usb selective suspend setting",
     "status": "approved"
   },
   {
@@ -578,56 +590,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-1-6-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": ["1.6"],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each Control Panel page to the job it does.",
-    "payload": {
-      "prompts": [
-        { "id": "p1", "text": "Devices and Printers" },
-        { "id": "p2", "text": "Programs and Features" },
-        { "id": "p3", "text": "Administrative Tools" },
-        { "id": "p4", "text": "Indexing Options" },
-        { "id": "p5", "text": "User Accounts" },
-        { "id": "p6", "text": "Windows Defender Firewall" }
-      ],
-      "choices": [
-        { "id": "c1", "text": "Open Event Viewer, Services and Computer Management" },
-        { "id": "c2", "text": "Clear a stuck print job and set the default printer" },
-        { "id": "c3", "text": "Choose which folders search reads" },
-        { "id": "c4", "text": "Uninstall a program or turn a Windows feature on" },
-        { "id": "c5", "text": "Allow a program through the firewall" },
-        { "id": "c6", "text": "Change a local account type and its picture" }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c2",
-        "p2": "c4",
-        "p3": "c1",
-        "p4": "c3",
-        "p5": "c6",
-        "p6": "c5"
-      }
-    },
-    "explanation": "Devices and Printers manages printers and their jobs, Programs and Features manages installed software, and Administrative Tools holds the management shortcuts. Indexing Options sets the search locations, User Accounts manages local accounts, and the firewall page decides which programs may pass traffic.",
-    "partExplanations": {
-      "p1": "Printers, their queues and the default printer live here.",
-      "p2": "Installed programs and optional Windows features are managed here.",
-      "p3": "This folder holds the shortcuts to the management consoles.",
-      "p4": "This page lists the locations that are indexed for search.",
-      "p5": "Account type, name and picture are changed here.",
-      "p6": "Allowed apps and port rules are set here."
-    },
-    "acronyms": [],
-    "searchTerm": "control panel page job match",
-    "status": "approved"
-  },
-  {
     "id": "a2-1-6-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -723,6 +685,102 @@
     },
     "acronyms": ["PC"],
     "searchTerm": "settings category for task",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-data-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A technician tested five laptops on battery power. Each laptop sat idle for one hour with its lid open and no user input, and the table shows its Power Options settings and the battery it used. Use the table to answer each question.",
+    "payload": {
+      "caption": "Idle battery test, Power Options settings on battery",
+      "columns": [
+        "Laptop",
+        "Power plan",
+        "Display off after",
+        "Sleep after",
+        "Lid close action",
+        "Battery used in the hour"
+      ],
+      "rows": [
+        ["Laptop A", "Balanced", "5 minutes", "10 minutes", "Sleep", "4%"],
+        ["Laptop B", "Power saver", "2 minutes", "5 minutes", "Sleep", "2%"],
+        ["Laptop C", "High performance", "20 minutes", "Never", "Do nothing", "22%"],
+        ["Laptop D", "Balanced", "10 minutes", "30 minutes", "Hibernate", "10%"],
+        ["Laptop E", "High performance", "15 minutes", "Never", "Sleep", "20%"]
+      ],
+      "fields": [
+        {
+          "id": "lid",
+          "label": "Which laptop keeps running when its lid is closed, so a long download can finish?",
+          "options": [
+            { "id": "lt02", "text": "Laptop B" },
+            { "id": "lt05", "text": "Laptop E" },
+            { "id": "lt03", "text": "Laptop C" }
+          ]
+        },
+        {
+          "id": "count",
+          "label": "How many laptops go to sleep within 15 minutes of no activity?",
+          "options": [
+            { "id": "one", "text": "1" },
+            { "id": "two", "text": "2" },
+            { "id": "three", "text": "3" }
+          ]
+        },
+        {
+          "id": "diff",
+          "label": "How many more percentage points of battery did Laptop C use in the hour than Laptop B?",
+          "options": [
+            { "id": "twenty", "text": "20" },
+            { "id": "twentytwo", "text": "22" },
+            { "id": "twentyfour", "text": "24" }
+          ]
+        },
+        {
+          "id": "hibernate",
+          "label": "Which laptop saves its open work to the drive and uses no battery power while its lid stays closed?",
+          "options": [
+            { "id": "lt02", "text": "Laptop B" },
+            { "id": "lt04", "text": "Laptop D" },
+            { "id": "lt03", "text": "Laptop C" }
+          ]
+        },
+        {
+          "id": "setting",
+          "label": "Which Power Options change cuts the idle battery use of Laptop E the most while it keeps its High performance plan?",
+          "options": [
+            { "id": "display", "text": "Raise Display off after to 30 minutes" },
+            { "id": "fast", "text": "Turn on fast startup" },
+            { "id": "sleep", "text": "Set Sleep after to 15 minutes" },
+            { "id": "lid", "text": "Set Lid close action to Do nothing" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "lid": "lt03",
+        "count": "two",
+        "diff": "twenty",
+        "hibernate": "lt04",
+        "setting": "sleep"
+      }
+    },
+    "explanation": "Laptop C is the only laptop whose lid action is Do nothing, so it keeps running with the lid closed; Sleep and Hibernate both stop a download. Laptop A and Laptop B sleep after 10 and 5 minutes, Laptop D waits 30 and the two High performance laptops never sleep. Hibernate writes the open work to the drive and powers the laptop off, while Sleep still draws a little battery. The laptops that sleep soonest used 4% and 2% and the two that never sleep used 20% and 22%, so a sleep timer saves the most; fast startup changes only shutdown and start-up, and a longer display timeout adds drain.",
+    "partExplanations": {
+      "lid": "Only Laptop C shows Do nothing for the lid, so it keeps running after the lid closes.",
+      "count": "Laptop A sleeps after 10 minutes and Laptop B after 5, which makes two; Laptop D waits 30 and Laptop C and Laptop E never sleep.",
+      "diff": "Laptop C used 22% and Laptop B used 2%, so the gap is 20 percentage points.",
+      "hibernate": "Laptop D is the only laptop set to Hibernate when the lid closes, so it holds its work on the drive with the power off.",
+      "setting": "The laptops with a sleep timer used far less than those set to Never, so a sleep time of 15 minutes saves the most on Laptop E."
+    },
+    "acronyms": [],
+    "searchTerm": "power plan settings battery use",
     "status": "approved"
   }
 ]

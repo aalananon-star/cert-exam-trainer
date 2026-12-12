@@ -151,6 +151,36 @@ Each template needs at least 10 approved items across the exam (quota 89 PBQs). 
 | match | tool to purpose, framework stage to activity, control to type |
 | buckets | indicator types, control categories, scan types |
 
+## 220-1202 rules (A+ Core 2)
+
+- **Windows 10 and 11 are both in scope.** Name the version in the stem when the answer depends on it. Command-line and
+  tool names (`diskpart`, `icacls`, `sfc`, `ssh`) are real and may appear; a brand name is never the answer by itself.
+- **Printed acronym forms.** The A+ list prints CAC, WISP, NAS and RADIUS with unusual expansions (see
+  `docs/sources/220-1202.md`). Do not build an item on those four; say "local backup server", not NAS. The list prints
+  TACACS+ as TACACS; items say TACACS+.
+- **No unlisted acronym in a picture or an output.** The acronym check reads PBQ output, table cells and box labels, so
+  write "GiB" or "square barcode" when the listed form is missing, and keep prompts such as `PS` out of terminal output.
+- **2.6 is the printed ten-step order.** Its two order PBQs follow it; they show the steps shuffled.
+- Domain 3 carries 23% of the exam: each of 3.1 to 3.4 holds 29 MCQs (24 single, 5 multi) and 5 PBQs; the other
+  objectives hold 22 MCQs and 4 PBQs.
+
+### 220-1202 PBQ plan
+
+Each template has at least 10 approved items (the bank holds order 34, config 33, buckets 22, match 19, and 10 each of
+data, diagram, hotspot and terminal). Every objective except 2.6 carries one of the four rarer templates:
+
+| Template | Objectives |
+| --- | --- |
+| terminal | 1.2 diskpart, 1.5 tracert and pathping, 1.7 client network fault, 1.9 Linux permissions and packages, 2.2 account and permission commands, 3.1 slow sign-in (gpresult), 4.8 PowerShell execution policy, 4.9 ssh and scp |
+| data | 1.1 fleet support status, 1.3 edition table, 1.6 power settings, 1.8 macOS backup review, 1.10 install requirements, 2.4 scan results, 2.7 hardening audit, 3.2 mobile battery report, 4.7 visit notes, 4.10 AI usage log |
+| diagram | 1.11 identity sync, 2.3 wireless sign-in path, 2.5 phishing chain, 2.8 MDM enforcement, 2.9 destruction chain, 3.4 browser request, 4.1 ticket stages, 4.2 change form, 4.3 3-2-1 layout, 4.6 order of volatility |
+| hotspot | 1.4 Task Manager pages, 2.1 vestibule placement, 2.10 router settings, 2.11 clear browsing data, 3.3 phone security settings, 4.4 bench hazards, 4.5 server closet hazards |
+
+A new PBQ in domains 1, 2 and 4 replaces a match, buckets or config PBQ of the same objective (so the objective keeps 4
+PBQs and 26 items); in domain 3 it is added. `pbqWeight` is the number of parts, capped at 6 (a hotspot uses 3 to 6).
+Typed terminal steps list every working equivalent and nothing that fails; bank-level checks cannot catch an accept
+list that is too narrow, so read each one against the real command.
+
 ## Lessons (CS0-004 and later exams)
 
 Lessons live in `src/banks/<dir>/lessons/<domain id>.json` (a `Lesson[]`; schema in `src/domain/lesson.ts`). Data+ groups by area letter; every other exam sets `area` to the domain id (`"1"`), shown under the domain title from `meta.ts`.

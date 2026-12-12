@@ -820,28 +820,28 @@
       "4.8"
     ],
     "difficulty": 2,
-    "stem": "Which TWO statements about script file types are true?",
+    "stem": "A support team wants to cut routine work on 50 workstations that nobody is using overnight. Which TWO jobs suit a script?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "A `.sh` file runs in the Linux shell"
+          "text": "Copy user folders to a backup share each night"
         },
         {
           "id": "b",
-          "text": "A `.bat` file runs in the Windows command prompt"
+          "text": "Start the installation of pending updates"
         },
         {
           "id": "c",
-          "text": "A `.py` file runs with no interpreter installed"
+          "text": "Clean the dust out of the fans inside each computer case"
         },
         {
           "id": "d",
-          "text": "A `.ps1` file runs in the Linux shell"
+          "text": "Choose the vendor for next year's laptop order with price in mind"
         },
         {
           "id": "e",
-          "text": "A `.vbs` file must be compiled before it runs"
+          "text": "Walk a new user through the first sign-in at the desk"
         }
       ]
     },
@@ -851,9 +851,9 @@
         "b"
       ]
     },
-    "explanation": "The `.sh` type belongs to the Linux shell and the `.bat` type to the Windows command prompt. A `.py` file needs the Python interpreter, a `.ps1` file needs PowerShell, and a `.vbs` file runs through the Windows Script Host without a build step.",
+    "explanation": "Copying folders to a share and starting an update install are repeatable steps that need no judgement, so a script can run them on a schedule while nobody is present. Cleaning fans needs hands on the hardware, and choosing a vendor or guiding a new user needs human judgement, so a script cannot do those jobs.",
     "acronyms": [],
-    "searchTerm": "script file type statements",
+    "searchTerm": "script backups and updates",
     "status": "approved"
   },
   {
@@ -865,28 +865,28 @@
       "4.8"
     ],
     "difficulty": 3,
-    "stem": "Which TWO steps lower the risk of running a new script on a production computer?",
+    "stem": "A technician is about to run a script that edits system settings. Which TWO statements about the account used to run it are true?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Read the script and confirm what it changes"
+          "text": "A script that edits system settings may need an administrator account"
         },
         {
           "id": "b",
-          "text": "Test it on one computer before the rest"
+          "text": "A script is limited by the rights of the account that starts it"
         },
         {
           "id": "c",
-          "text": "Run it as administrator on every computer at once"
+          "text": "A script takes the rights of the account that owns the file, not the one that starts it"
         },
         {
           "id": "d",
-          "text": "Turn off the antivirus for the length of the run"
+          "text": "Running scripts as an administrator is the safest habit for a technician"
         },
         {
           "id": "e",
-          "text": "Keep a second copy of the script in an email"
+          "text": "A standard user account can change any system setting that a script names"
         }
       ]
     },
@@ -896,97 +896,9 @@
         "b"
       ]
     },
-    "explanation": "Reading the script shows the changes, and a test on one computer shows the result before the fleet is touched. A wide run with high rights spreads any fault, turning off protection adds risk, and a copy of the script is not a safeguard.",
+    "explanation": "A script runs with the rights of whichever account starts it, so one that edits system settings needs an account with enough rights, and a standard account cannot go beyond its own. File ownership does not hand the script extra rights, and an administrator account for every script is the riskier habit because a fault or a bad script can then change anything.",
     "acronyms": [],
-    "searchTerm": "reduce script rollout risk",
-    "status": "approved"
-  },
-  {
-    "id": "a2-4-8-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "4.8"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each script file type to the tool that runs it.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "Commands for the Windows command prompt"
-        },
-        {
-          "id": "p2",
-          "text": "Commands that use cmdlets and objects"
-        },
-        {
-          "id": "p3",
-          "text": "VBScript for the Windows Script Host"
-        },
-        {
-          "id": "p4",
-          "text": "Commands for the Linux shell"
-        },
-        {
-          "id": "p5",
-          "text": "Code for a web page or a JavaScript runtime"
-        },
-        {
-          "id": "p6",
-          "text": "Code that needs the Python interpreter"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "`.py`"
-        },
-        {
-          "id": "c2",
-          "text": "`.sh`"
-        },
-        {
-          "id": "c3",
-          "text": "`.js`"
-        },
-        {
-          "id": "c4",
-          "text": "`.bat`"
-        },
-        {
-          "id": "c5",
-          "text": "`.vbs`"
-        },
-        {
-          "id": "c6",
-          "text": "`.ps1`"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c4",
-        "p2": "c6",
-        "p3": "c5",
-        "p4": "c2",
-        "p5": "c3",
-        "p6": "c1"
-      }
-    },
-    "explanation": "Each file type belongs to one tool: `.bat` to the command prompt, `.ps1` to PowerShell, `.vbs` to the Windows Script Host, `.sh` to the Linux shell, `.js` to a browser or JavaScript runtime, and `.py` to the Python interpreter.",
-    "partExplanations": {
-      "p1": "The command prompt reads `.bat` files.",
-      "p2": "PowerShell reads `.ps1` files and passes objects between steps.",
-      "p3": "The Windows Script Host runs `.vbs` files.",
-      "p4": "The Linux shell reads `.sh` files.",
-      "p5": "A browser or a JavaScript runtime runs `.js` files.",
-      "p6": "The Python interpreter runs `.py` files."
-    },
-    "acronyms": [],
-    "searchTerm": "match script type to tool",
+    "searchTerm": "script run as administrator account",
     "status": "approved"
   },
   {
@@ -1242,5 +1154,130 @@
     "acronyms": [],
     "searchTerm": "choose script file type",
     "status": "approved"
+  },
+  {
+    "id": "a2-4-8-terminal-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "status": "approved",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "A technician must run an in-house script saved in `C:\\Scripts` on a Windows laptop. The script only writes a small report. Review the PowerShell session, then complete each step.",
+    "payload": {
+      "output": [
+        "C:\\Scripts> Get-Content .\\disk-report.ps1",
+        "# disk-report.ps1: write the computer name and free space to a report",
+        "$name = $env:COMPUTERNAME",
+        "$free = [math]::Round((Get-PSDrive C).Free / 1GB, 1)",
+        "\"$name,$free\" | Out-File C:\\Reports\\disk.csv -Append",
+        "C:\\Scripts> disk-report.ps1",
+        "disk-report.ps1 : The term 'disk-report.ps1' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.",
+        "Suggestion [3,General]: The command disk-report.ps1 was not found, but does exist in the current location. Windows PowerShell does not load commands from the current location by default. If you trust this command, instead type: \".\\disk-report.ps1\".",
+        "C:\\Scripts> Get-ExecutionPolicy",
+        "Restricted"
+      ],
+      "steps": [
+        {
+          "id": "run",
+          "label": "Type the command that runs the script from the current folder"
+        },
+        {
+          "id": "why",
+          "label": "Choose the reason the script will still not start",
+          "options": [
+            {
+              "id": "a",
+              "text": "The report folder does not exist on the laptop"
+            },
+            {
+              "id": "b",
+              "text": "The file needs a .bat ending to run in PowerShell"
+            },
+            {
+              "id": "c",
+              "text": "The policy is Restricted, so no script may run"
+            },
+            {
+              "id": "d",
+              "text": "The signed-in account is not an administrator"
+            }
+          ]
+        },
+        {
+          "id": "setpol",
+          "label": "Type the command that sets the RemoteSigned policy for this PowerShell window only"
+        },
+        {
+          "id": "scope",
+          "label": "Choose why that scope is the safer choice",
+          "options": [
+            {
+              "id": "a",
+              "text": "It signs the script with a company certificate"
+            },
+            {
+              "id": "b",
+              "text": "It changes only this window, not the whole laptop"
+            },
+            {
+              "id": "c",
+              "text": "It gives the script the rights of an administrator"
+            },
+            {
+              "id": "d",
+              "text": "It stops all other scripts from running"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "run": [
+          ".\\disk-report.ps1",
+          "./disk-report.ps1",
+          "& .\\disk-report.ps1",
+          "& ./disk-report.ps1",
+          "& '.\\disk-report.ps1'",
+          "& \".\\disk-report.ps1\"",
+          "& './disk-report.ps1'",
+          "& \"./disk-report.ps1\""
+        ],
+        "why": [
+          "c"
+        ],
+        "setpol": [
+          "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process",
+          "Set-ExecutionPolicy RemoteSigned -Scope Process",
+          "Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned",
+          "Set-ExecutionPolicy -Scope Process RemoteSigned",
+          "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process -Force",
+          "Set-ExecutionPolicy RemoteSigned -Scope Process -Force",
+          "Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force",
+          "Set-ExecutionPolicy -Scope Process RemoteSigned -Force",
+          "Set-ExecutionPolicy -Force -Scope Process -ExecutionPolicy RemoteSigned",
+          "set-executionpolicy -executionpolicy remotesigned -scope process",
+          "set-executionpolicy remotesigned -scope process",
+          "set-executionpolicy -scope process -executionpolicy remotesigned",
+          "set-executionpolicy -scope process remotesigned"
+        ],
+        "scope": [
+          "b"
+        ]
+      }
+    },
+    "explanation": "PowerShell does not start a script from the current folder by name alone, so the script is called as `.\\disk-report.ps1`. The `Restricted` policy blocks every script, which is why it still will not start; a missing report folder, a `.bat` ending or a standard account does not match that result. Setting `RemoteSigned` with `-Scope Process` lasts only for the open window, so no machine-wide setting is left changed.",
+    "partExplanations": {
+      "run": "The `.\\` prefix names the current folder, which PowerShell does not search by default.",
+      "why": "`Get-ExecutionPolicy` printed `Restricted`, and that policy blocks every script, whatever its folder or account.",
+      "setpol": "`-Scope Process` applies `RemoteSigned` to this window only and sets nothing for the laptop.",
+      "scope": "The Process scope ends with the window, so no machine-wide setting is left changed."
+    },
+    "acronyms": [],
+    "searchTerm": "powershell script execution policy"
   }
 ]

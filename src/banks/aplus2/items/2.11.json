@@ -775,28 +775,28 @@
       "2.11"
     ],
     "difficulty": 2,
-    "stem": "A user downloads a browser installer from a page found by search. Which TWO signs show that the file may not come from the vendor?",
+    "stem": "A technician cuts the attack surface of a company browser by switching off what the staff do not need. Which TWO changes fit?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "The file hash does not match the value on the vendor page"
+          "text": "Turn off a plug-in that no work site uses"
         },
         {
           "id": "b",
-          "text": "The file name ends with the usual installer extension"
+          "text": "Clear the cache on every computer each evening"
         },
         {
           "id": "c",
-          "text": "The page asks the user to turn off the antivirus first"
+          "text": "Disable an extension that no one uses for work"
         },
         {
           "id": "d",
-          "text": "The installer is larger than 80 megabytes"
+          "text": "Compare the installer hash with the vendor value before setup"
         },
         {
           "id": "e",
-          "text": "The page offers a free download with no account"
+          "text": "Raise the cache size so pages load from the stored copy"
         }
       ]
     },
@@ -806,9 +806,9 @@
         "c"
       ]
     },
-    "explanation": "A hash that does not match shows the file was changed, and a request to turn off protection is a common trick in a tampered installer. A normal file extension, a large size and a free download are all usual for legitimate software as well.",
+    "explanation": "Plug-ins and extensions each add code that can carry its own flaws, so switching off the ones that no work needs removes that exposure. Clearing the cache removes stored page files but leaves every plug-in and extension in place. A hash comparison checks an installer rather than the add-ons already present, and a larger cache only changes how many pages are stored.",
     "acronyms": [],
-    "searchTerm": "installer hash mismatch signs",
+    "searchTerm": "disable unused plug-ins extensions",
     "status": "approved"
   },
   {
@@ -910,7 +910,7 @@
       "2.11"
     ],
     "difficulty": 2,
-    "pbqWeight": 4,
+    "pbqWeight": 5,
     "stem": "Put the steps of a safe browser installation in the order they run on a new Windows computer.",
     "payload": {
       "steps": [
@@ -955,96 +955,6 @@
     },
     "acronyms": [],
     "searchTerm": "safe browser install steps",
-    "status": "approved"
-  },
-  {
-    "id": "a2-2-11-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "2.11"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each browser task to the setting or feature that does it.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "Stop windows that open without a click"
-        },
-        {
-          "id": "p2",
-          "text": "Leave no history or cookies on a borrowed computer"
-        },
-        {
-          "id": "p3",
-          "text": "Fetch a changed page instead of the stored copy"
-        },
-        {
-          "id": "p4",
-          "text": "Encrypt the lookup of site names"
-        },
-        {
-          "id": "p5",
-          "text": "Fill a separate strong password for each site"
-        },
-        {
-          "id": "p6",
-          "text": "Send browser requests through a company server"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Secure DNS"
-        },
-        {
-          "id": "c2",
-          "text": "Pop-up blocker"
-        },
-        {
-          "id": "c3",
-          "text": "Password manager"
-        },
-        {
-          "id": "c4",
-          "text": "Private-browsing mode"
-        },
-        {
-          "id": "c5",
-          "text": "Proxy settings"
-        },
-        {
-          "id": "c6",
-          "text": "Clear cache"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c2",
-        "p2": "c4",
-        "p3": "c6",
-        "p4": "c1",
-        "p5": "c3",
-        "p6": "c5"
-      }
-    },
-    "explanation": "Each task names the effect of one feature: the pop-up blocker stops script-opened windows, private mode leaves no local record, and the cache clear replaces stored page files. Secure DNS encrypts name lookups, the password manager fills a different password per site, and the proxy sends requests through another server.",
-    "partExplanations": {
-      "p1": "The pop-up blocker stops windows opened by page scripts.",
-      "p2": "Private mode keeps no history or cookies after it closes.",
-      "p3": "Clearing the cache forces a fresh copy of the page.",
-      "p4": "Secure DNS encrypts each site name lookup.",
-      "p5": "The password manager fills a different strong password per site.",
-      "p6": "The proxy setting sends requests through the named server."
-    },
-    "acronyms": [
-      "DNS"
-    ],
-    "searchTerm": "match browser task to setting",
     "status": "approved"
   },
   {
@@ -1225,6 +1135,154 @@
       "DNS"
     ],
     "searchTerm": "choose browser setting by task",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-hotspot-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A technician cleans the browser on a front-desk computer before the next person uses it. The Clear browsing data panel lists the entries shown. Select the THREE entries that meet these needs and nothing more: no page the last person visited may appear in a list of visited pages; every web site must ask the next person to sign in again; and forms must stop offering the last person's saved home address and card details.",
+    "payload": {
+      "width": 480,
+      "height": 240,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Saved passwords"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Browsing history"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Cached images and files"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Cookies and other site data"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Download history"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Autofill form data"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "text": "Site settings and permissions"
+        }
+      ],
+      "spots": [
+        {
+          "id": "passwords",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Saved passwords"
+        },
+        {
+          "id": "history",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Browsing history"
+        },
+        {
+          "id": "cache",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Cached images and files"
+        },
+        {
+          "id": "cookies",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Cookies and other site data"
+        },
+        {
+          "id": "downloads",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Download history"
+        },
+        {
+          "id": "autofill",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Autofill form data"
+        },
+        {
+          "id": "permissions",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Site settings and permissions"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "history",
+        "cookies",
+        "autofill"
+      ]
+    },
+    "explanation": "Browsing history is the list of visited pages, cookies hold the session that keeps a person signed in to a site, and autofill data holds the addresses and card details that forms offer. Cached files are stored page copies and not a list, saved passwords only fill a sign-in form and do not keep a site signed in, download history lists files, and site settings hold permissions, so none of those meets a stated need.",
+    "partExplanations": {
+      "history": "Browsing history is the list of pages the last person visited.",
+      "cookies": "Cookies hold the signed-in session, so clearing them makes each site ask for a sign-in again.",
+      "autofill": "Autofill form data holds the saved addresses and card details that forms offer."
+    },
+    "acronyms": [],
+    "searchTerm": "clear browsing data entries",
     "status": "approved"
   }
 ]

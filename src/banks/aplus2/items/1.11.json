@@ -402,20 +402,32 @@
     "type": "mcq-multi",
     "objectiveIds": ["1.11"],
     "difficulty": 2,
-    "stem": "A laptop has little free disk, and the user still needs access to a large shared cloud folder. Which TWO settings keep local disk use low?",
+    "stem": "On a Windows 11 laptop, a user joins a cloud video meeting. Other people see the video but cannot hear the user, and the voice meter in the meeting app stays flat when the user speaks. Which TWO checks should the technician make?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A longer account password" },
-        { "id": "b", "text": "Selective sync of only the folders the user needs" },
-        { "id": "c", "text": "Automatic version history for every file" },
-        { "id": "d", "text": "A larger local recycle bin" },
-        { "id": "e", "text": "Online-only files that download when opened" }
+        { "id": "a", "text": "Turn on live captions and the transcript in the meeting settings" },
+        {
+          "id": "b",
+          "text": "Pick the headset as the input device in the meeting app's audio settings"
+        },
+        {
+          "id": "c",
+          "text": "Lower the video quality of the call to standard definition for the meeting"
+        },
+        {
+          "id": "d",
+          "text": "Raise the speaker volume on the laptop and on the headset for the meeting"
+        },
+        {
+          "id": "e",
+          "text": "Allow the app to use the microphone under Settings > Privacy & security"
+        }
       ]
     },
     "answer": { "correct": ["b", "e"] },
-    "explanation": "Selective sync leaves unneeded folders off the disk, and online-only files keep a placeholder in place of each downloaded file. A password, version history and the recycle bin change security or recovery, not the number of files stored locally.",
+    "explanation": "The meeting app must be set to the right input device, and Windows must let the app use the microphone, or the voice meter stays flat. Captions only show text of what is already heard, a lower video quality changes the picture and not the audio from the user, and speaker volume controls what the user hears, not what others hear.",
     "acronyms": [],
-    "searchTerm": "selective sync online-only disk space",
+    "searchTerm": "meeting app microphone not working",
     "status": "approved"
   },
   {
@@ -563,7 +575,7 @@
     "objectiveIds": ["1.11"],
     "difficulty": 2,
     "pbqWeight": 6,
-    "stem": "Match each task to the cloud productivity tool that does it best.",
+    "stem": "Match each work task to the cloud productivity app that handles it best.",
     "payload": {
       "prompts": [
         { "id": "p1", "text": "Send and receive mail with folders that look the same on every device" },
@@ -606,53 +618,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-1-11-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": ["1.11"],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each setting into the part of the cloud service it belongs to.",
-    "payload": {
-      "buckets": [
-        { "id": "storage", "text": "Storage and sync" },
-        { "id": "identity", "text": "Identity and licence" },
-        { "id": "sharing", "text": "Sharing and access" }
-      ],
-      "items": [
-        { "id": "i1", "text": "Turn on online-only files to save disk space" },
-        { "id": "i2", "text": "Assign one licence to the new hire" },
-        { "id": "i3", "text": "Set a folder link to view only" },
-        { "id": "i4", "text": "Limit sync while the laptop is on a metered connection" },
-        { "id": "i5", "text": "Reset a user's multifactor authentication (MFA) method" },
-        { "id": "i6", "text": "Stop sharing with an address outside the company" }
-      ]
-    },
-    "answer": {
-      "placements": {
-        "i1": "storage",
-        "i2": "identity",
-        "i3": "sharing",
-        "i4": "storage",
-        "i5": "identity",
-        "i6": "sharing"
-      }
-    },
-    "explanation": "Online-only files and a sync limit control how files move and how much disk they use. A licence and a reset sign-in method belong to the account. A link permission and an outside share decide who reaches the file.",
-    "partExplanations": {
-      "i1": "A placeholder in place of a downloaded file is a storage and sync choice.",
-      "i2": "A licence belongs to the account, not to a folder.",
-      "i3": "A view-only link is a permission on the file.",
-      "i4": "Traffic control on a metered link is a sync setting.",
-      "i5": "A sign-in method belongs to the account.",
-      "i6": "Removing an outside address changes who may reach the file."
-    },
-    "acronyms": ["MFA"],
-    "searchTerm": "sort cloud storage identity sharing settings",
-    "status": "approved"
-  },
-  {
     "id": "a2-1-11-order-001",
     "exam": "220-1202",
     "source": "ours",
@@ -683,6 +648,61 @@
     },
     "acronyms": [],
     "searchTerm": "new hire cloud account setup order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-diagram-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A new hire cannot open cloud mail or storage. The account was created on the company's own servers and reaches the cloud services through the five numbered stages, in order. Label each stage with the check that belongs to it.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        { "id": "n1", "x": 20, "y": 15, "w": 130, "h": 60, "text": "1" },
+        { "id": "n2", "x": 235, "y": 15, "w": 130, "h": 60, "text": "2" },
+        { "id": "n3", "x": 450, "y": 15, "w": 130, "h": 60, "text": "3" },
+        { "id": "n4", "x": 450, "y": 140, "w": 130, "h": 60, "text": "4" },
+        { "id": "n5", "x": 235, "y": 140, "w": 130, "h": 60, "text": "5" }
+      ],
+      "edges": [
+        { "from": "n1", "to": "n2" },
+        { "from": "n2", "to": "n3" },
+        { "from": "n3", "to": "n4" },
+        { "from": "n4", "to": "n5" }
+      ],
+      "zones": [
+        { "id": "z1", "x": 20, "y": 80, "name": "Stage 1" },
+        { "id": "z2", "x": 235, "y": 80, "name": "Stage 2" },
+        { "id": "z3", "x": 450, "y": 80, "name": "Stage 3" },
+        { "id": "z4", "x": 450, "y": 205, "name": "Stage 4" },
+        { "id": "z5", "x": 235, "y": 205, "name": "Stage 5" }
+      ],
+      "labels": [
+        { "id": "l1", "text": "Check that the account exists in the on-premises directory" },
+        { "id": "l2", "text": "Check the synchronization log for errors on this account" },
+        { "id": "l3", "text": "Check that the account is listed in the cloud identity" },
+        { "id": "l4", "text": "Check that a license is assigned to the cloud account" },
+        { "id": "l5", "text": "Check that the user can sign in and open mail and storage" },
+        { "id": "l6", "text": "Check the mapped drives on the laptop" },
+        { "id": "l7", "text": "Check the signal strength of the office Wi-Fi" }
+      ]
+    },
+    "answer": { "placements": { "z1": "l1", "z2": "l2", "z3": "l3", "z4": "l4", "z5": "l5" } },
+    "explanation": "The account starts in the on-premises directory, and the synchronization service copies it to the cloud, so the sync log is the next place to look. Once the copy arrives it is listed in the cloud identity, a license must then be assigned to that cloud account before mail and storage are switched on, and the last check is a real sign-in to the services. Mapped drives and Wi-Fi signal are on the laptop and do not lie on the path of the account.",
+    "partExplanations": {
+      "z1": "The account is created on the company servers, so the first check is that it exists in the on-premises directory.",
+      "z2": "The synchronization service copies the account to the cloud, so its log shows whether the copy failed.",
+      "z3": "A copied account is listed in the cloud identity, which holds the accounts that can sign in to the cloud.",
+      "z4": "A license can only be assigned to an account that already exists in the cloud.",
+      "z5": "A sign-in to mail and storage proves every earlier stage worked."
+    },
+    "acronyms": [],
+    "searchTerm": "identity synchronization license cloud stages",
     "status": "approved"
   }
 ]

@@ -785,29 +785,29 @@
     "objectiveIds": [
       "4.6"
     ],
-    "difficulty": 3,
-    "stem": "Which TWO actions keep a drive copy valid as evidence?",
+    "difficulty": 2,
+    "stem": "A payroll laptop holds several kinds of files. Which TWO of them hold personal government-issued information?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Connect the drive through a write blocker"
+          "text": "Scans of staff passports"
         },
         {
           "id": "b",
-          "text": "Record a hash of the original and of the copy"
+          "text": "Staff Social Security numbers"
         },
         {
           "id": "c",
-          "text": "Open the files to check that they are there"
+          "text": "Badge numbers that the company gives each employee"
         },
         {
           "id": "d",
-          "text": "Rename the folders to match the ticket"
+          "text": "Log-in names for the company network"
         },
         {
           "id": "e",
-          "text": "Store the copy on the user's network share"
+          "text": "Purchase order numbers from the finance system"
         }
       ]
     },
@@ -817,9 +817,9 @@
         "b"
       ]
     },
-    "explanation": "A write blocker keeps the original unchanged, and matching hashes prove that the copy holds the same data. Opening the files, renaming folders and storing the copy on the user's share all change the evidence or put it where the user can reach it.",
+    "explanation": "A passport and a Social Security number are issued by a government to one person, so files that hold them are regulated personal data that must be protected. A badge number, a network log-in name and a purchase order number all come from the company's own systems, so none of them is a government-issued identifier.",
     "acronyms": [],
-    "searchTerm": "evidence integrity copy steps",
+    "searchTerm": "government issued personal information",
     "status": "approved"
   },
   {
@@ -878,28 +878,28 @@
       "4.6"
     ],
     "difficulty": 3,
-    "stem": "A user has signed the acceptable use policy (AUP). Which TWO actions break it?",
+    "stem": "A technician has taken a laptop in a data-theft case and must pass it to the security team. Which TWO steps keep its chain of custody unbroken?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Using the work laptop to run a side business"
+          "text": "Seal it in a tamper-evident bag and sign across the seal"
         },
         {
           "id": "b",
-          "text": "Sending company files to a personal mailbox"
+          "text": "Keep it in a locked store that only named staff can open"
         },
         {
           "id": "c",
-          "text": "Locking the screen when leaving the desk"
+          "text": "Leave it on the technician's desk until the security team asks for it"
         },
         {
           "id": "d",
-          "text": "Using the approved backup tool"
+          "text": "Let the user take it back to confirm that nothing is missing"
         },
         {
           "id": "e",
-          "text": "Reporting a lost phone to the service desk"
+          "text": "Pass it to the team by word of mouth, without a signed form"
         }
       ]
     },
@@ -909,11 +909,9 @@
         "b"
       ]
     },
-    "explanation": "Company equipment is for company work, and company files stay inside company systems, so a side business and a personal mailbox both break the policy. Locking the screen, using the approved backup tool and reporting a lost phone are the actions the policy asks for.",
-    "acronyms": [
-      "AUP"
-    ],
-    "searchTerm": "AUP breaches examples",
+    "explanation": "A tamper-evident seal shows whether anyone opened the bag, and a locked store limited to named staff shows who could reach the device, so the record of handling stays whole. Leaving it on a desk, letting the user take it back, or handing it over by word of mouth leaves gaps where nobody can prove who touched it.",
+    "acronyms": [],
+    "searchTerm": "keeping chain of custody intact",
     "status": "approved"
   },
   {
@@ -1007,94 +1005,6 @@
       "AUP"
     ],
     "searchTerm": "match policy terms meanings",
-    "status": "approved"
-  },
-  {
-    "id": "a2-4-6-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": [
-      "4.6"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each item into the record where it belongs.",
-    "payload": {
-      "buckets": [
-        {
-          "id": "b1",
-          "text": "Regulated data"
-        },
-        {
-          "id": "b2",
-          "text": "Licence record"
-        },
-        {
-          "id": "b3",
-          "text": "Public information"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "Card payment details of a customer"
-        },
-        {
-          "id": "i2",
-          "text": "The date the software terms were accepted"
-        },
-        {
-          "id": "i3",
-          "text": "A patient record from the clinic"
-        },
-        {
-          "id": "i4",
-          "text": "The opening hours of the office"
-        },
-        {
-          "id": "i5",
-          "text": "A customer's name with a home address"
-        },
-        {
-          "id": "i6",
-          "text": "The serial number of a bought licence"
-        },
-        {
-          "id": "i7",
-          "text": "The model list of the office printers"
-        },
-        {
-          "id": "i8",
-          "text": "A government-issued identification number"
-        }
-      ]
-    },
-    "answer": {
-      "placements": {
-        "i1": "b1",
-        "i2": "b2",
-        "i3": "b1",
-        "i4": "b3",
-        "i5": "b1",
-        "i6": "b2",
-        "i7": "b3",
-        "i8": "b1"
-      }
-    },
-    "explanation": "Card details, health records, a name with an address and a government-issued number are regulated data, so they are protected and kept for a set period. The acceptance date and the licence serial number belong to the licence record, and the opening hours and printer models are public information.",
-    "partExplanations": {
-      "i1": "Card payment details are regulated data.",
-      "i2": "The acceptance date proves the licence terms were agreed.",
-      "i3": "Health records are regulated data.",
-      "i4": "Opening hours are published to everyone.",
-      "i5": "A name with a home address is personally identifiable information.",
-      "i6": "The serial number proves the licence is valid.",
-      "i7": "Printer models are public information.",
-      "i8": "A government-issued number is regulated data."
-    },
-    "acronyms": [],
-    "searchTerm": "sort data handling records",
     "status": "approved"
   },
   {
@@ -1258,5 +1168,157 @@
     "acronyms": [],
     "searchTerm": "choose licence type request",
     "status": "approved"
+  },
+  {
+    "id": "a2-4-6-diagram-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "status": "approved",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "A technician must collect evidence from a running workstation. Collection follows the order of volatility: the source that is lost soonest is collected first, at stage 1, and the source that lasts longest is collected last, at stage 5. Label each stage with the source collected there.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 52,
+          "y": 10,
+          "w": 130,
+          "h": 60,
+          "text": "1 Collect first"
+        },
+        {
+          "id": "n2",
+          "x": 235,
+          "y": 10,
+          "w": 130,
+          "h": 60,
+          "text": "2"
+        },
+        {
+          "id": "n3",
+          "x": 418,
+          "y": 10,
+          "w": 130,
+          "h": 60,
+          "text": "3"
+        },
+        {
+          "id": "n4",
+          "x": 418,
+          "y": 140,
+          "w": 130,
+          "h": 60,
+          "text": "4"
+        },
+        {
+          "id": "n5",
+          "x": 235,
+          "y": 140,
+          "w": 130,
+          "h": 60,
+          "text": "5 Collect last"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 62,
+          "y": 76,
+          "name": "Stage 1"
+        },
+        {
+          "id": "z2",
+          "x": 245,
+          "y": 76,
+          "name": "Stage 2"
+        },
+        {
+          "id": "z3",
+          "x": 428,
+          "y": 76,
+          "name": "Stage 3"
+        },
+        {
+          "id": "z4",
+          "x": 428,
+          "y": 206,
+          "name": "Stage 4"
+        },
+        {
+          "id": "z5",
+          "x": 245,
+          "y": 206,
+          "name": "Stage 5"
+        }
+      ],
+      "labels": [
+        {
+          "id": "tape",
+          "text": "Backup tapes kept off site"
+        },
+        {
+          "id": "cache",
+          "text": "Processor cache and registers"
+        },
+        {
+          "id": "disk",
+          "text": "Files saved on the hard disk"
+        },
+        {
+          "id": "ram",
+          "text": "Running memory (RAM)"
+        },
+        {
+          "id": "temp",
+          "text": "Temporary files and the page file"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "cache",
+        "z2": "ram",
+        "z3": "temp",
+        "z4": "disk",
+        "z5": "tape"
+      }
+    },
+    "explanation": "Volatility is how soon data is lost, so collection starts with the data that disappears first. Processor cache and registers change with every instruction, running memory is lost when power is cut, and the page file and temporary files are rewritten or cleared by the running system. Saved files stay on the disk until they are overwritten or deleted, and backup tapes kept off site outlast the computer itself. Copying the disk first is tempting because files are easy to reach, but the running system would overwrite memory and temporary data in the meantime.",
+    "partExplanations": {
+      "z1": "Cache and registers change with every instruction and vanish first, so they come first.",
+      "z2": "Running memory holds programs and open connections and is lost when power is cut.",
+      "z3": "The page file and temporary files are rewritten or cleared by the running system, so they go before saved files.",
+      "z4": "Saved files stay on the disk until they are overwritten or deleted.",
+      "z5": "Backup tapes kept off site last longest, so they are collected last."
+    },
+    "acronyms": [
+      "RAM"
+    ],
+    "searchTerm": "order of volatility evidence collection"
   }
 ]
