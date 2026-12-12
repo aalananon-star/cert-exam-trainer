@@ -781,7 +781,7 @@
         "b"
       ]
     },
-    "explanation": "The condition requires the header bytes at offset zero and at least one of the two strings, so the second option qualifies. Without the header the other conditions cannot be met, and a file with no string fails the second half.",
+    "explanation": "The condition requires the header bytes at offset zero and at least one of the two strings, so a file that starts with those bytes and contains `invoice_` qualifies. Without the header the other conditions cannot be met, and a file with neither string fails the second half.",
     "acronyms": [
       "YARA"
     ]
