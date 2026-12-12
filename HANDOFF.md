@@ -1,3 +1,85 @@
+# content-gaps branch (2026-12-12): content gaps the audit fix left, part done, resume here
+
+Branch `content-gaps`, worktree `C:/repo/testingUtility-content` (from `main` at 258e7a7, `npm install` done; not pushed, not
+deployed, not merged). Owner's rules for the run: no sub-agents (nine were used, all finished; none is running), every
+test or build through `bash C:/repo/salvage-rights/.superpowers/e2e-gate.sh heavy -- <cmd>`, `npm run check:quick` only, no
+Playwright, `aplus2` untouched. Commits end with `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
+
+**Done (3 commits; `check:quick` passed at e0146bf: lint, tsc, both builds, 138 files, 1503 tests):**
+- Task 5, `0b1740c`: 12 explanations no longer cite option letters or positions (the 3 named: `cy1-1-1-mcq-009`,
+  `cy1-2-3-mcq-020`, `da2-2-2-mcq-021`; 9 more: `at1-1-1-mcq-026`, `at1-2-1-mcq-007`, `at1-4-2-mcq-024`,
+  `cs4-1-3-mcq-019`, `cs4-2-3-mcq-021`, `cs4-3-3-mcq-024`, `cy1-4-1-mcq-005`, `cy1-4-1-mcq-025`, and the part text of
+  `cy1-4-3-config-001`). A sweep of every bank but `aplus2` for letters and "first/second option" finds no others.
+- Tasks 2 and 3, `e0146bf`: SOT-001 is 843 items (693 MCQ + 150 PBQ) and 96 lessons. 26 new PBQs bring every template to
+  10 (terminal 10, diagram 10, hotspot 10; the three exceptions are gone). 11 MCQs and 3 lessons cover IEC 62443 (zones,
+  conduits, security levels), NIST SP 800-82 and the Purdue model (2.3, 4.5, 4.1). The "exactly 26 per objective" test
+  became "26 plus `EXTRA_ITEMS`" (exact per objective and in total; nothing loosened); `describeShippedLessons` has
+  `extraPerObjective`. Plan doc and `docs/sources/SOT-001.md` updated. Community acronyms added for SOT-001: IACS, SL,
+  SP, CN, GMT, ID, PID, UTC. The new items had no blind review (no agents allowed): the facts were read through by hand
+  (IEC 62443 parts, security levels target/capability/achieved, SP 800-82 as OT guidance with an overlay, Purdue
+  levels 0 to 5 with the IDMZ at 3.5). The terminal commands (`nft`, `tshark`, `cryptsetup`, `mokutil`) were not run.
+  **Not run: `BOUNDS_EXAM=SOT-001 npm run check-bounds`** (Playwright, owner's rule); the new hotspot labels (44 to 45
+  characters) and the box-drawing `lsblk` output in `so1-4-3-terminal-001` are the likeliest to fail it.
+- Task 7, fetched: the Security+ V8 objectives PDF downloads from comptia.org without a sign-up
+  (`https://lecbyo.files.cmp.optimizely.com/download/77f3bd3223ac11f180820e495f189928`, "Document Version 2.0", 2025). It is
+  NOT committed: `docs/sources` keeps notes only because CompTIA prohibits redistribution (the owner's wording said
+  "save it in docs/sources the way the other objectives are kept"; that is the note, which `docs/sources/SY0-801.md` now
+  updates). Text is at `content-drafts/content-gaps-tools/pdf-text/SY0-801-objectives-v2.0.txt` (git-ignored, main
+  checkout); the SecOT+ one is beside it. A second copy of the V8 PDF is in `_WorkingData/SecPlus/` (not read).
+
+**Left, in this order:**
+1. **Task 4, DataSys+ lessons (60).** Three read-only reviewers found problems in nearly every lesson; nothing is applied
+   yet. Fix the LESSON, never the question (swap a check id for another approved MCQ of the objective when the lesson
+   cannot teach it). Kinds, worst first: (a) example or rule wrong or contradicting its table or a check: `ds3-1-3-when-work-
+   cannot-finish` (intro 05:00 vs table 03:00), `ds2-1-deploy-test-validate` (step 2 says the regression test proves the
+   data kept while the table shows nulls), `ds2-1-service-levels` (an average used as a per-incident target),
+   `ds2-2-schema-logical-physical` (logical vs physical types, `book_author` row), `ds1-3-shell-text-and-exit-status`
+   (`for db in $DBS` fix: array expanded quoted), `ds1-3-where-the-code-runs` (client-side wording, procedure vs
+   constraint), `ds5-2-testing-and-keeping-the-plan-current` (nine hours vs 6 h 05 table), `ds5-1-physical-logical-snapshot-
+   and-point-in-time` (stop time 14:04, not 14:00), `ds5-2-dr-sites-and-standby-modes` (log shipping: data loss is what never
+   shipped), `ds4-1-three-states-of-data` and `ds4-1-few-rights-and-a-clean-end` (control that does not fix the finding),
+   `ds4-3-certificates-and-clocks` (a bad certificate fails the connection, it does not stop the service),
+   `ds3-3-2-indexes-the-optimizer-can-use` (`upper()` vs lower-case literal), `ds3-3-3-what-a-session-can-see` (MySQL default
+   is repeatable read), `ds6-2-schema-drift-and-bad-values` (an added column cannot raise a key error), `ds6-2-bytes-and-
+   file-integrity` (cut transfer changes size), `ds5-3-ha-aims-and-single-points-of-failure` (step 3 adds no second
+   database server), `ds1-2-joins-and-set-operations` (`SUM` ignores nulls), `ds2-3-name-to-session` (test 4 follows an
+   auth failure), `ds1-2-statements-by-family` (DDL commit is engine-dependent), `ds1-4-measure-then-prove-the-change`
+   (121 statements for 40 rows vs the 1+N pattern), `ds1-4-indexes-and-the-shape-of-a-filter` (caption, plan-cache claim);
+   (b) a linked check whose key the lesson never teaches (add one sentence or swap the check): `ds1-1-data-types-and-what-they-
+   promise` (structured/unstructured; swap mcq-009 to -019, -017 to -008), `ds2-2-workload-and-consistency` (OLTP/OLAP),
+   `ds1-1-choosing-a-database-type` (mcq-022), `ds2-1-requirements-capacity` (gap analysis), `ds2-3-spread-load` (mcq-028),
+   `ds1-3-interpreter-paths-and-secrets` (mcq-021), `ds4-1-hide-or-break-the-link` (generalizing), `ds5-1-operating-and-
+   proving-backups` (compression trade-off), `ds3-3-1-normal-forms` (fixed historical snapshot), `ds4-2-classify-before-you-
+   handle` (swap mcq-024 to -015), `ds3-2-1-patch-with-a-way-back` (staged rollout), `ds4-4-patch-and-prove` (allow-listing;
+   swap mcq-020 to -015), `ds6-1-shape-before-load` (rule 1 states the ELT case; swap mcq-012 to -014), `ds1-4-round-trips-
+   and-query-per-row`, `ds5-3-replication-sync-async-and-lag`; (c) the example repeats a linked check's scenario or numbers
+   (breaks the docs rule "not a question that restates the lesson's own example"), in about 35 lessons: change the
+   scenario and numbers in the lesson example, not in the check. Re-run reviewers or read each lesson against its checks
+   once more after the fixes; run `npx vitest run src/banks/datasys` via the gate.
+2. **Task 1, multi-answer key bias (not started beyond measuring).** Today (position share = most common authored
+   position of a key; longest = key is the strictly longest option; tests want both at most 0.6): AutoOps+ 91 multis,
+   position 0.73, longest 0.44 (only the position exception); DataSys+ 80, 0.81 / 0.65; SOT-001 127, 0.79 / 0.73;
+   Security+ 108, 0.86 / 0.68. Answer counts are 2 keys in 80 to 96 percent (SOT 122 of 127); the tests do not measure
+   counts, so only change them where a real third true option exists. Plan: a seeded shuffle of every multi item's options
+   in those four banks (re-letter ids a to f in the new order, remap `answer.correct`; skip an item whose options refer to
+   each other), aiming at 0.40 to 0.50 per position; then lengthen the longest distractor (or tighten the key) in the
+   items where the key is the longest, until the longest tell is at most 0.55 (about 23 SOT, 8 DS, 14 SY8 items); then
+   delete `multiBias` from the four `bank.test.ts` files (the test also fails if a stale exception stays). Check
+   explanations that point at a position first (task 5 removed them from every bank but `aplus2`). Tooling that keeps each
+   item's own formatting (three styles in SOT files): `content-drafts/content-gaps-tools/itemfile.cjs` and `lib.cjs`
+   (`applyEdits`), `stats.cjs` prints the measures; a git diff must show only the changed items.
+3. **Task 6, spelled-out acronym sweep** (one-off, no test): for each non-A+ bank list stems and options that spell out a
+   term the table `src/acronyms/masterData.ts` holds where the exam's own wording is the acronym (official terms), and the
+   reverse; fix real cases only (a stem that mixes the two for one idea). Not started.
+4. **Task 7, verify Security+ objectives 2.1, 5.4 and 5.5** items (`sy8-2-1-*`, `sy8-5-4-*`, `sy8-5-5-*`, 30 each, plus
+   their lessons) against `pdf-text/SY0-801-objectives-v2.0.txt`; the topic lists are summarized in `docs/sources/
+   SY0-801.md`. Fix items outside the printed scope or wrong; note any wording that moved from the 2026-12-11 read.
+5. Finish: `npm run check:quick` through the gate, a short report per task (counts, tests, what could not be done), and
+   leave the merge to the owner (`git -C C:/repo/testingUtility merge content-gaps`); the live bank changes will show in the
+   deploy changed-id list (SOT additions are new ids; the option shuffle of task 1 changes live items).
+
+How to resume: `cd C:/repo/testingUtility-content && git log --oneline main..content-gaps`, then work down the list above.
+
 # NEXT: A+ Core 2 near-duplicate sweep, blind review and lessons (936 items drafted and audited, not deployed)
 
 **State (2026-12-12, branch `main`; none of the audit work is pushed or deployed):**
