@@ -1,4 +1,21 @@
-# NEXT (2026-12-12 evening): leftovers on the exams already in the app — start here
+# NEXT (2026-12-12, later): leftovers 1 to 4 are done; start at item 5
+
+**Done this session** (on `main`, not pushed, not deployed):
+- Item 1, `d1d8e62`: the nine diagrams pass the field-to-box rule.
+- Item 2, `0ec4cf7`: A+ 1.6 and 1.7 hotspots and the 2.4 data chart fit. `BOUNDS_EXAM=220-1202` 8 passed;
+  `BOUNDS_EXAM=SOT-001` 8 passed (the suspected SOT labels were fine).
+- Item 3, `a2f61fb`: DataSys+ lessons corrected, lessons only; `npx vitest run src/banks/datasys` 27 passed. Not done:
+  a second full read of the lessons against their checks after the edits. One question flaw seen and left alone:
+  `ds2-3-3-mcq-022` compares `upper(last_name) = 'smith'`, which can match nothing.
+- Item 4: multi-answer keys rebalanced and all four `multiBias` exceptions removed; `check:quick` 1540 passed. A+ still
+  has its own `multiBias`. The changed items will show in the deploy changed-id list.
+
+**Left:** items 5, 6, 7, 8 and 9 of the list below. The rules below still apply. Tools from this session are in
+`content-drafts/leftovers/` (`ld.cjs <bank> <objective>` shows lessons with their checks, `le.cjs` edits lessons and
+keeps their formatting, `long.cjs` measures the multi-answer tells). Keep the three worktrees until item 8 is done
+(the A+ review files live only in `C:/repo/testingUtility-aplus/content-drafts/`).
+
+# (the list, written before this session) leftovers on the exams already in the app
 
 **Owner's rules for this work:** no sub-agents at all; work natively in one session, and when context fills write this
 section and start a fresh session. Every test or build goes through
