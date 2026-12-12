@@ -1,4 +1,17 @@
-# NEXT (2026-12-11): SOT-001 (SecOT+) started; SY0-801 is live. START HERE
+# SOT-001 (SecOT+) is live (release 57d528a9440e); SY0-801 is live too
+
+**SOT-001 shipped (2026-12-12):** 806 items and 93 lessons, deployed to gh-pages `6ae3162`.
+- Checks: `npm run check` in stages, all green: lint, `tsc --noEmit`, build:check, build:single, 1391/1391 vitest,
+  build:e2e, 140/140 Playwright. `BOUNDS_EXAM=SOT-001 npm run check-bounds`: 8/8.
+- The machine was at full load during the first runs, so three heavy axe walks timed out at 30 seconds. They pass in
+  about 40 seconds with `test.slow()` (`tests/e2e/exam.spec.ts`, `tests/e2e/responsive.spec.ts`). Five SOT-001 tips
+  were added, because the tip test wants 5 to 10 for each shipped exam.
+- Live check: the home card reads `CompTIA SecOT+ (SOT-001) Stock: 806 questions`, and the Learn screen lists 93
+  lessons across the six domains. A cached service worker showed the old build first; a reload after clearing it
+  showed the release.
+- Next: no open task for SOT-001. The plan `docs/superpowers/plans/2026-12-11-sot-001-bank.md` is complete.
+
+## (history) SOT-001 build steps
 
 **SOT-001 build started (2026-12-11).** SecOT+ launched 2026-12-08 (SOT-001 V1, 95 questions, 90 minutes, pass 750,
 objectives document version 2.1). Registered as the seventh exam:
