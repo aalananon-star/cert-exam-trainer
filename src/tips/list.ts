@@ -764,7 +764,7 @@ export const TIPS: readonly Tip[] = [
     id: 'sy-change-control',
     group: 'study',
     exam: 'SY0-801',
-    text: 'Learn the change management steps in order: request, review, approve at the change advisory board, test, then roll out with a rollback plan. Questions often ask what happens before a change goes live.',
+    text: 'Learn the change management steps in order: request with an impact analysis, test, review and approve with the test result and a backout plan in hand, then deploy in the maintenance window and record it. Questions often ask what comes before go-live.',
   },
   {
     id: 'sy-scan-versus-exploit',
@@ -782,7 +782,7 @@ export const TIPS: readonly Tip[] = [
     id: 'sy-pace-security-plus',
     group: 'test-room',
     exam: 'SY0-801',
-    text: 'You have {minutes} minutes for up to {maxQuestions} questions, and you need a scaled score of at least {passingScore} to pass. Give each question about a minute and bank the rest for the hands-on tasks.',
+    text: 'You have {minutes} minutes for up to {maxQuestions} questions, and you need a scaled score of at least {passingScore} to pass. A minute a question is only the average: answer the quick ones fast to bank time for the hands-on tasks, and flag a long scenario to come back to.',
   },
   {
     id: 'so1-safety-first',
@@ -818,13 +818,13 @@ export const TIPS: readonly Tip[] = [
     id: 'a2-command-tool-match',
     group: 'study',
     exam: '220-1202',
-    text: 'Learn each command with the job it does: ipconfig for the address, ping for reach, nslookup for a name, sfc for a system file, gpupdate for policy. The exam asks which tool to reach for, not what each switch does.',
+    text: 'Learn each command with the job it does: ipconfig for the address, ping for reach, nslookup for a name, sfc for a system file, gpupdate for policy. Many questions ask which tool to reach for first, and a hands-on task can ask you to type the command with its common switch.',
   },
   {
     id: 'a2-order-before-you-run',
     group: 'test-room',
     exam: '220-1202',
-    text: 'On a sequence task, find the step that protects data or the user first, and the step that only makes sense last, such as testing or telling the user. Those two ends settle most of the order.',
+    text: 'On a sequence task, find the step that protects data or the user first, and the step that only makes sense last, such as testing or telling the user. Placing those two ends first narrows what is left in the middle.',
   },
   {
     id: 'a2-say-what-the-symptom-proves',
@@ -842,6 +842,6 @@ export const TIPS: readonly Tip[] = [
     id: 'a2-pace-core-two',
     group: 'test-room',
     exam: '220-1202',
-    text: 'You have {minutes} minutes for up to {maxQuestions} questions, and you need a scaled score of at least {passingScore} to pass. About a minute a question leaves room for the hands-on tasks, so do not sit on one long scenario.',
+    text: 'You have {minutes} minutes for up to {maxQuestions} questions, and you need a scaled score of at least {passingScore} to pass. A minute a question is only the average: answer the quick ones fast to bank time, and do not sit on one long scenario.',
   },
 ];
