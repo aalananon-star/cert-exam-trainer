@@ -9,18 +9,18 @@ Passing scores are on the 100 to 900 scale. "VERIFY" marks a figure with one sou
 
 | Certification | Exam code | Questions (max) | Minutes | Passing score | Status |
 | --- | --- | --- | --- | --- | --- |
-| A+ Core 1 | 220-1201 (V15) | 90 | 90 | 675 | Current |
-| A+ Core 2 | 220-1202 (V15) | 90 | 90 | 700 | Current |
+| A+ Core 1 | 220-1201 (V15) | 90 | 90 | 675 | Current; launched 2025-03-25; V14 retired 2025-09-25 |
+| A+ Core 2 | 220-1202 (V15) | 90 | 90 | 700 | Current; launched 2025-03-25 |
 | Tech+ | FC0-U71 | 70 or 75 (VERIFY) | 60 | 650 | Current |
-| Network+ | N10-009 | 90 | 90 | 720 | Current |
+| Network+ | N10-009 | 90 | 90 | 720 | Current; launched 2024-06-20. V10 (N10-010) due 2027-04 to 2027-06, so build V10 |
 | Security+ | SY0-701 | 90 | 90 | 750 | Retires 2027-06-11 (English), 2027-08-13 (other languages) |
 | Security+ | SY0-801 (V8) | 90 | 90 | 750 | Current; launched 2026-11-17. Verified 2026-12-11: `docs/sources/SY0-801.md` |
-| Linux+ | XK0-006 (V8) | 90 | 90 | 720 (VERIFY) | Current; launched 2025-07-15 |
-| Server+ | SK0-005 | 90 | 90 | 750 | Current; SK0-006 exists as a draft (copyright 2026) |
-| Cloud+ | CV0-004 | 90 | 90 | 750 | Current |
+| Linux+ | XK0-006 (V8) | 90 | 90 | 720 | Current; launched 2025-07-15 (CompTIA page, 2026-12-12) |
+| Server+ | SK0-005 | 90 | 90 | 750 | Current; launched 2021-05-18. V6 (SK0-006) beta runs to 2027-02-04 and launches Summer 2027, so hold |
+| Cloud+ | CV0-004 | 90 | 90 | 750 | Current; launched 2024-09-24. V5 (CV0-005) due 2027-07 to 2027-09 |
 | DataSys+ | DS0-002 (V2) | 90 | 90 | 700 | Current; launched 2026-10-13; DS0-001 retires 2027-04-16. Verified 2026-12-11: `docs/sources/DS0-002.md` |
 | CySA+ | CS0-004 (V4) | 85 | 165 | 750 | Current; launched 2026-06-23; CS0-003 retires 2026-12-22 |
-| PenTest+ | PT0-003 | 90 | 165 (VERIFY) | 750 | Current |
+| PenTest+ | PT0-003 | 90 | 165 | 750 | Current; launched 2024-12-17; PT0-002 retired 2025-06-17. V4 (PT0-004) due 2027-10 to 2027-12 |
 | SecurityX (was CASP+) | CAS-005 | 90 | VERIFY | VERIFY (CASP+ was pass/fail) | Current |
 | CloudNetX | CNX-001 | 90 | 165 | Pass/fail, no scaled score | Current; launched 2025-02-18 |
 | DataAI (was DataX) | DY0-001 | VERIFY | VERIFY | VERIFY | Renamed 2026-01-21 |

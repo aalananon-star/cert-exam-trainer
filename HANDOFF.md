@@ -1,3 +1,12 @@
+# NEXT: the seven-exam queue (A+, Linux+, PenTest+, Cloud+, Network+, Server+)
+
+**Queue written 2026-12-12:** `docs/superpowers/plans/2026-12-12-next-exams-queue.md`. Versions checked against
+CompTIA's pages that day: A+ 220-1201 and 220-1202 (V15, 2025-03-25), Linux+ XK0-006 (V8), PenTest+ PT0-003 (V3),
+Cloud+ CV0-004, Server+ SK0-005. Network+ N10-009 and Server+ SK0-005 are held because their successors (N10-010 in
+2027-04 to 2027-06, SK0-006 in Summer 2027) arrive before a build could be worth much. Build order: A+ Core 2, A+
+Core 1, Linux+, PenTest+, Cloud+, then Network+ and Server+ on their new versions. Nothing is registered yet; each
+build needs its objectives PDF in `_WorkingData/<cert>/` first.
+
 # SOT-001 (SecOT+) is live (release 57d528a9440e); SY0-801 is live too
 
 **SOT-001 shipped (2026-12-12):** 806 items and 93 lessons, deployed to gh-pages `6ae3162`.
