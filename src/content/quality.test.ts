@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Question } from '../domain/types';
-import { answerBalance, listPositionTokens, longestOptionTell, nearDuplicates } from './quality';
+import { answerBalance, diagramFieldProblems, listPositionTokens, longestOptionTell, multiKeyBalance, multiLongestTell, nearDuplicates } from './quality';
 
 describe('listPositionTokens', () => {
   const withStem = (stem: string): Question => ({ ...mcq('q', ['a']), stem });
@@ -57,5 +57,76 @@ describe('longestOptionTell', () => {
       mcq('4', ['c'], ['a', 'b', 'the longest', 'd']),
     ];
     expect(longestOptionTell(qs)).toBe(0.5);
+  });
+});
+
+describe('diagramFieldProblems', () => {
+  const box = (id: string, x: number, text?: string) => ({ id, x, y: 20, w: 100, h: 50, ...(text ? { text } : {}) });
+  const diagram = (nodes: ReturnType<typeof box>[], zones: { id: string; name: string; x: number; y?: number }[]): Question =>
+    ({
+      id: 'd1',
+      type: 'pbq-diagram',
+      stem: 's',
+      payload: { width: 600, height: 220, nodes, edges: [], zones: zones.map((z) => ({ y: 120, ...z })), labels: [] },
+    }) as unknown as Question;
+
+  it('accepts fields under their boxes, and ignores other question types', () => {
+    const ok = diagram([box('n1', 10, 'Stage 1'), box('n2', 160, 'Stage 2')], [{ id: 'z1', name: 'Needs only source', x: 10 }, { id: 'z2', name: 'Checks behaviour', x: 160 }]);
+    expect(diagramFieldProblems(ok)).toEqual([]);
+    expect(diagramFieldProblems(mcq('m', ['a']))).toEqual([]);
+  });
+
+  it('treats a name like "2.4 hotfix" as text, not as the number 2', () => {
+    const q = diagram([box('n1', 10)], [{ id: 'z1', name: 'Branch for 2.4 hotfix', x: 10 }, { id: 'z2', name: '2.4 hotfix', x: 60 }]);
+    expect(diagramFieldProblems(q)).toEqual([]);
+  });
+
+  it('finds a field numbered out of order, a field far from every box, and a numbered box with the wrong field nearest', () => {
+    const q = diagram(
+      [box('n1', 10, 'Stage 1'), box('n2', 400, 'Stage 2')],
+      [{ id: 'z1', name: 'Stage 2', x: 10 }, { id: 'z2', name: 'Stray', x: 10, y: 600 }, { id: 'z3', name: 'Other', x: 400 }],
+    );
+    expect(diagramFieldProblems(q)).toEqual([
+      'd1: field "Stage 2" is number 1 on the picture',
+      'd1: field "Stray" is far from every box',
+      'd1: the field nearest box "Stage 2" is not number 2',
+    ]);
+  });
+
+  it('finds two fields with the same name', () => {
+    const q = diagram([box('n1', 10)], [{ id: 'z1', name: 'Left', x: 10 }, { id: 'z2', name: 'left ', x: 60 }]);
+    expect(diagramFieldProblems(q)).toEqual(['d1: two fields share a name']);
+  });
+});
+
+describe('multiKeyBalance', () => {
+  it('gives, for each authored position, the share of multi-answer items whose keys include it', () => {
+    const qs = [mcq('1', ['a', 'b']), mcq('2', ['a', 'c']), mcq('3', ['a', 'd']), mcq('4', ['b', 'c']), mcq('5', ['a'])];
+    expect(multiKeyBalance(qs)).toEqual({ '0': 0.75, '1': 0.5, '2': 0.5, '3': 0.25, '4': 0, '5': 0 });
+  });
+
+  it('counts a position only among items that have it, and ignores single-answer items', () => {
+    const five = { ...mcq('m', ['a', 'e'], ['v', 'w', 'x', 'y', 'z']) };
+    (five.payload as { options: { id: string; text: string }[] }).options[4].id = 'e';
+    const four = mcq('n', ['a', 'b']);
+    expect(multiKeyBalance([five, four, mcq('s', ['a'])])['4']).toBe(1);
+    expect(multiKeyBalance([four])['4']).toBe(0);
+  });
+});
+
+describe('multiLongestTell', () => {
+  it('is 0 for no multi-answer items', () => {
+    expect(multiLongestTell([])).toBe(0);
+    expect(multiLongestTell([mcq('1', ['a'])])).toBe(0);
+  });
+
+  it('counts items whose single longest option is a key', () => {
+    const qs = [
+      mcq('1', ['a', 'b'], ['the longest one', 'bb', 'c', 'd']),
+      mcq('2', ['a', 'b'], ['aa', 'bb', 'the longest', 'd']),
+      mcq('3', ['b', 'c'], ['tie', 'tie', 'c', 'd']),
+      mcq('4', ['c', 'd'], ['a', 'b', 'cc', 'the longest']),
+    ];
+    expect(multiLongestTell(qs)).toBe(0.5);
   });
 });

@@ -1,5 +1,39 @@
 import { questionText } from '../acronyms/extract';
+import type { DiagramPayload } from '../domain/pbq';
 import type { McqAnswer, McqPayload, Question } from '../domain/types';
+
+const NUMBERED = /^(?:stage|step|phase)\s+(\d{1,2})$/i;
+/** How far, in picture units, a diagram field's anchor may sit from the nearest box. */
+const MAX_FIELD_GAP = 150;
+const boxGap = (z: { x: number; y: number }, n: { x: number; y: number; w: number; h: number }) =>
+  Math.hypot(Math.max(n.x - z.x, 0, z.x - (n.x + n.w)), Math.max(n.y - z.y, 0, z.y - (n.y + n.h)));
+
+/**
+ * Problems linking a diagram's fields to its picture; none for any other question type.
+ * A field is shown below the picture with a number, and the same number is drawn on the picture at the field's anchor
+ * (DiagramView). So the anchor must be near a box, the field's own name may not claim another number, and the field
+ * nearest a numbered box ("Stage 2") must be that number. Only "Stage 2", "Step 2" or "Phase 2" count as numbers:
+ * a name such as "2.4 hotfix" does not.
+ */
+export function diagramFieldProblems(q: Question): string[] {
+  if (q.type !== 'pbq-diagram') return [];
+  const d = q.payload as DiagramPayload;
+  const bad: string[] = [];
+  const names = d.zones.map((z) => z.name.trim().toLowerCase());
+  if (new Set(names).size !== names.length) bad.push(`${q.id}: two fields share a name`);
+  d.zones.forEach((z, i) => {
+    if (!d.nodes.some((n) => boxGap(z, n) <= MAX_FIELD_GAP)) bad.push(`${q.id}: field "${z.name}" is far from every box`);
+    const named = z.name.trim().match(NUMBERED);
+    if (named && Number(named[1]) !== i + 1) bad.push(`${q.id}: field "${z.name}" is number ${i + 1} on the picture`);
+  });
+  for (const n of d.nodes) {
+    const k = Number((n.text ?? '').trim().match(NUMBERED)?.[1]);
+    if (!Number.isFinite(k)) continue;
+    const nearest = d.zones.map((z, i) => ({ i, gap: boxGap(z, n) })).sort((a, b) => a.gap - b.gap)[0];
+    if (!nearest || nearest.i !== k - 1) bad.push(`${q.id}: the field nearest box "${n.text}" is not number ${k}`);
+  }
+  return bad;
+}
 
 /** Numbered list positions such as LLM01, ML05 or A03:, which go stale when a list is revised. */
 export function listPositionTokens(q: Question): string[] {
@@ -12,6 +46,11 @@ export const CONTENT_TARGETS = {
   perPbqType: 10,
   maxPositionShare: 0.35,
   maxLongestShare: 0.4,
+  /** Multi-answer items: any authored position may hold a key in at most this share of items (random is about 0.4). */
+  maxMultiPositionShare: 0.6,
+  /** Multi-answer items: the single longest option may be a key in at most this share of items (random is about 0.41). */
+  maxMultiLongestShare: 0.6,
+  minMultisForBias: 40,
   minLongestShare: 0.1,
   minSinglesForLongest: 20,
   dupThreshold: 0.6,
@@ -60,6 +99,34 @@ export function answerBalance(questions: Question[]): Record<string, number> {
   }
   for (const k of Object.keys(out)) out[k] = s.length ? out[k] / s.length : 0;
   return out;
+}
+
+function multis(questions: Question[]): { options: McqPayload['options']; keys: string[] }[] {
+  return questions
+    .filter((q) => q.type === 'mcq-multi')
+    .map((q) => ({ options: (q.payload as McqPayload).options, keys: (q.answer as McqAnswer).correct }));
+}
+
+/** Of the multi-answer MCQs that have an option at each authored position '0'..'5', the share whose keys include it. */
+export function multiKeyBalance(questions: Question[]): Record<string, number> {
+  const m = multis(questions);
+  const out: Record<string, number> = {};
+  for (let pos = 0; pos < 6; pos++) {
+    const having = m.filter(({ options }) => options.length > pos);
+    out[String(pos)] = having.length ? having.filter(({ options, keys }) => keys.includes(options[pos].id)).length / having.length : 0;
+  }
+  return out;
+}
+
+/** Share of multi-answer MCQs whose single longest option is one of the keys. */
+export function multiLongestTell(questions: Question[]): number {
+  const m = multis(questions);
+  if (m.length === 0) return 0;
+  const tells = m.filter(({ options, keys }) => {
+    const longest = options.reduce((a, b) => (b.text.length > a.text.length ? b : a));
+    return keys.includes(longest.id) && options.every((o) => o.id === longest.id || o.text.length < longest.text.length);
+  });
+  return tells.length / m.length;
 }
 
 /** Share of single-answer MCQs whose key is strictly the longest option. */
