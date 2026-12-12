@@ -1,0 +1,201 @@
+[
+  {
+    "id": "a2-1-boot-methods",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Ways to start an installation",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "meaning": [
+      "To install an operating system, the computer must first start from something that holds the installer. The boot method is where that installer comes from."
+    ],
+    "rule": [
+      "A Universal Serial Bus (USB) flash drive or an external solid-state drive is the common choice for one computer. Select it in the firmware boot menu.",
+      "A network boot downloads a small start program from a server. It needs a network adapter and firmware that can start from the network, and it suits many computers with no drive to plug in.",
+      "An internet-based installation downloads the system from the vendor. It needs no prepared media, but it needs a working connection and time.",
+      "A partition on the internal drive can hold an installer or a second system. This is how multiboot works: each system has its own partition, and a menu picks one at start.",
+      "An external or hot-swappable drive can hold a whole system that starts only when the drive is attached and selected.",
+      "A recovery partition holds a copy of the system that the computer maker or Windows put aside. It restores the computer without outside media, but it is lost if the disk fails."
+    ],
+    "example": {
+      "intro": "A technician prepares three jobs in one morning.",
+      "table": {
+        "caption": "Job and boot method",
+        "head": [
+          "Job",
+          "What is available",
+          "Method"
+        ],
+        "rows": [
+          [
+            "One kiosk, no network nearby",
+            "A blank flash drive and another computer",
+            "USB flash drive"
+          ],
+          [
+            "A classroom of identical computers",
+            "A deployment server on the same network",
+            "Network boot"
+          ],
+          [
+            "A home user who has no spare media",
+            "A fast internet connection",
+            "Internet-based installation"
+          ]
+        ]
+      },
+      "steps": [
+        "The kiosk has no network, so the installer must travel on a drive.",
+        "The classroom has a server, so starting each computer from the network saves handling media.",
+        "The home user can download the system, which removes the need to make a drive."
+      ]
+    },
+    "trap": {
+      "wrong": "A recovery partition is a backup of the user's files.",
+      "why": "It holds a copy of the system for restoring the computer. User files need their own backup, stored somewhere else."
+    },
+    "checkIds": [
+      "a2-1-2-mcq-001",
+      "a2-1-2-mcq-002",
+      "a2-1-2-mcq-012",
+      "a2-1-2-mcq-015",
+      "a2-1-2-mcq-016"
+    ]
+  },
+  {
+    "id": "a2-1-install-types",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Choosing the installation type",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "meaning": [
+      "Installing can mean wiping the computer, moving to a newer release, or repairing the system that is already there. The difference is what stays on the disk afterwards."
+    ],
+    "rule": [
+      "A clean install puts a fresh system on an empty or formatted partition. Old programs, settings and files on that partition are gone, so back up first.",
+      "An in-place upgrade installs a newer release over the old one. It keeps files, settings and most programs.",
+      "A repair installation reinstalls the same release over itself. It replaces damaged system files and keeps the user's programs and data.",
+      "An image deployment copies a prepared system, with programs and settings, to many computers. It gives the same result on each one and takes less time than separate installs.",
+      "A remote network installation runs from a server over the network. A zero-touch deployment goes further: the device configures itself from a company service when the user first signs in.",
+      "Multiboot keeps two or more systems on one computer, each in its own partition.",
+      "Choose by two questions: what must survive, and how many computers need the same result."
+    ],
+    "example": {
+      "intro": "A small firm has three requests.",
+      "table": {
+        "caption": "Request and type",
+        "head": [
+          "Request",
+          "Must survive",
+          "Type"
+        ],
+        "rows": [
+          [
+            "A damaged system on the owner's laptop",
+            "Programs and data",
+            "Repair installation"
+          ],
+          [
+            "A computer passed to a new employee",
+            "Nothing from the old user",
+            "Clean install"
+          ],
+          [
+            "Twelve new computers for a new office",
+            "Nothing, but all must match",
+            "Image deployment"
+          ]
+        ]
+      },
+      "steps": [
+        "The owner wants the same programs afterwards, so the repair installation fits.",
+        "The reused computer must not carry the old user's data, so it is wiped.",
+        "Twelve matching computers are quicker from one image than from twelve separate installs."
+      ]
+    },
+    "trap": {
+      "wrong": "A repair installation is the same as a clean install with a new name.",
+      "why": "A repair installation keeps programs and files and replaces only the system. A clean install removes what was on the partition."
+    },
+    "checkIds": [
+      "a2-1-2-mcq-003",
+      "a2-1-2-mcq-004",
+      "a2-1-2-mcq-011",
+      "a2-1-2-mcq-013",
+      "a2-1-2-mcq-021"
+    ]
+  },
+  {
+    "id": "a2-1-install-prep",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Preparing the disk and the upgrade",
+    "objectiveIds": [
+      "1.2"
+    ],
+    "meaning": [
+      "Before an installation, the technician checks the hardware, the programs and the disk layout, and saves what the user cannot lose."
+    ],
+    "rule": [
+      "GPT (GUID Partition Table, where GUID means Globally Unique Identifier) is the current partition style. It handles very large disks and many partitions, and Windows needs it to start from a disk in UEFI (Unified Extensible Firmware Interface) mode.",
+      "MBR (Master Boot Record) is the older style. It allows four primary partitions and cannot use the space beyond about 2 terabytes.",
+      "Formatting writes a new file system to a partition and removes the existing files from view. Treat it as data loss.",
+      "Back up user files and preferences before any upgrade or install. Note the installed programs and their licence keys.",
+      "Check hardware compatibility against the requirements of the new release, and check that each program and driver supports it. An old program may need the older system.",
+      "If setup cannot see the storage drive, the installer lacks a driver. Load the maker's third-party driver during setup.",
+      "Feature updates add functions to Windows and follow the product life cycle. A release that is no longer supported gets no more of them."
+    ],
+    "example": {
+      "intro": "A technician plans an upgrade for a design workstation and writes down four checks.",
+      "table": {
+        "caption": "Checks before the upgrade",
+        "head": [
+          "Check",
+          "Finding",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Firmware and security chip",
+            "Both meet the new release",
+            "Continue"
+          ],
+          [
+            "Plotter driver",
+            "Maker offers a driver for the new release",
+            "Download it first"
+          ],
+          [
+            "Licence keys",
+            "Stored only on the computer",
+            "Record them"
+          ],
+          [
+            "User files",
+            "On the system partition",
+            "Back up to a server"
+          ]
+        ]
+      },
+      "steps": [
+        "The hardware check comes first, because a failed requirement stops the whole plan.",
+        "The driver is downloaded in advance so the plotter works on the first day.",
+        "The keys and files are copied off the computer before setup starts."
+      ]
+    },
+    "trap": {
+      "wrong": "An in-place upgrade keeps files, so a backup is not needed.",
+      "why": "An upgrade can fail or lose data if power or hardware fails during the change. The backup is the way back."
+    },
+    "checkIds": [
+      "a2-1-2-mcq-005",
+      "a2-1-2-mcq-006",
+      "a2-1-2-mcq-008",
+      "a2-1-2-mcq-010",
+      "a2-1-2-mcq-017"
+    ]
+  }
+]

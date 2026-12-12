@@ -1,0 +1,189 @@
+[
+  {
+    "id": "a2-1-windows-editions",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Windows editions and their limits",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "meaning": [
+      "Windows is sold in editions. They look alike, but they differ in business features and in how much hardware they can use. A technician checks the edition before promising a feature."
+    ],
+    "rule": [
+      "Home is for personal use. Pro adds business features such as domain joining and BitLocker. Enterprise adds more management and security features and is bought through volume licensing.",
+      "Pro for Workstations is a Pro edition for very powerful computers. It supports more processors and memory, ReFS volumes and persistent memory.",
+      "Random-access memory (RAM) has a limit for each edition. Home uses at most 128 gigabytes. Pro allows 2 terabytes, and the workstation and Enterprise editions allow more.",
+      "An N edition is sold in the European Union and ships without the media player and related media functions. The Media Feature Pack adds them again.",
+      "Windows 11 is a 64-bit system only. Windows 10 was also sold in 32-bit form.",
+      "Windows 10 and Windows 11 differ on the screen. Windows 11 centers the taskbar icons by default and its Start menu has pinned icons in place of live tiles."
+    ],
+    "example": {
+      "intro": "A buyer lists what two users need before ordering.",
+      "table": {
+        "caption": "Need and lowest edition",
+        "head": [
+          "User",
+          "Need",
+          "Edition"
+        ],
+        "rows": [
+          [
+            "Family member",
+            "Web, mail and games",
+            "Home"
+          ],
+          [
+            "Engineer",
+            "Join the office domain and encrypt the drive",
+            "Pro"
+          ]
+        ]
+      },
+      "steps": [
+        "The family computer uses no business feature, so Home is enough.",
+        "The engineer needs two features that Home does not offer, so Pro is the lowest edition that works.",
+        "A larger organisation with volume licensing would compare Enterprise instead."
+      ]
+    },
+    "trap": {
+      "wrong": "Every Windows edition can use all the memory the motherboard holds.",
+      "why": "Each edition has its own memory limit. On a computer with more memory than the limit, the extra memory is not used."
+    },
+    "checkIds": [
+      "a2-1-3-mcq-005",
+      "a2-1-3-mcq-006",
+      "a2-1-3-mcq-011",
+      "a2-1-3-mcq-012",
+      "a2-1-3-mcq-016"
+    ]
+  },
+  {
+    "id": "a2-1-business-features",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Domains, workgroups and Pro features",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "meaning": [
+      "The features that separate Home from Pro are mostly about running computers in a business: who keeps the accounts, who sets the rules and who can reach the computer from far away."
+    ],
+    "rule": [
+      "In a workgroup, each computer keeps its own list of accounts. A user needs a matching account on every computer they sign in to. This is the default for a new computer.",
+      "In a domain, a server keeps the accounts and rules for all joined computers. One account works on any of them. Home cannot join a domain.",
+      "The Remote Desktop Protocol (RDP) lets a user control a computer from another one. Every edition can start a connection, but only Pro and higher can accept one.",
+      "BitLocker encrypts whole drives and is in Pro and higher. Some Home computers have a simpler function called device encryption.",
+      "The Group Policy Editor, `gpedit.msc`, changes local rules. It is part of Pro and higher, not Home.",
+      "A Home computer that needs one of these features is moved to Pro with an upgrade licence. Files and programs stay."
+    ],
+    "example": {
+      "intro": "A four-person office grows to twenty people and asks what changes.",
+      "table": {
+        "caption": "Before and after",
+        "head": [
+          "Topic",
+          "Workgroup",
+          "Domain"
+        ],
+        "rows": [
+          [
+            "Where accounts live",
+            "On each computer",
+            "On a central server"
+          ],
+          [
+            "New employee",
+            "Add an account on every shared computer",
+            "Add one account"
+          ],
+          [
+            "Rules such as password length",
+            "Set on each computer",
+            "Set once for all"
+          ]
+        ]
+      },
+      "steps": [
+        "With four computers, repeating an account is a small job.",
+        "With twenty, a forgotten computer or an old password becomes common.",
+        "A domain needs a server and Pro or Enterprise on the computers, so the office checks editions first."
+      ]
+    },
+    "trap": {
+      "wrong": "A Home computer cannot use Remote Desktop at all.",
+      "why": "A Home computer can connect out to another computer. It cannot act as the computer that accepts the session."
+    },
+    "checkIds": [
+      "a2-1-3-mcq-002",
+      "a2-1-3-mcq-003",
+      "a2-1-3-mcq-004",
+      "a2-1-3-mcq-014",
+      "a2-1-3-mcq-015"
+    ]
+  },
+  {
+    "id": "a2-1-windows-upgrades",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Upgrade paths and Windows 11 requirements",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "meaning": [
+      "An upgrade path is a supported route from one Windows release or edition to another. Windows 11 also sets hardware rules that an older computer may not meet."
+    ],
+    "rule": [
+      "An in-place upgrade keeps files, settings and programs. It works along matching paths, such as Home to Home or Pro to Pro, and from Home up to Pro with a Pro licence.",
+      "A move to a lower edition, or from a 32-bit system to a 64-bit one, needs a clean install.",
+      "A clean install is also the better choice when the old system is damaged or full of software that nobody wants. Back up first.",
+      "Windows 11 needs a 64-bit processor on the supported list, at least 4 gigabytes of memory and at least 64 gigabytes of storage.",
+      "It needs a Trusted Platform Module (TPM) version 2.0. A TPM is a chip or firmware function that keeps security keys. Many computers have it turned off in firmware.",
+      "It needs UEFI (Unified Extensible Firmware Interface) firmware that can use Secure Boot. An old disk with a Master Boot Record must be converted before the computer can start in this mode."
+    ],
+    "example": {
+      "intro": "A technician runs a readiness check on a three-year-old computer and it fails.",
+      "table": {
+        "caption": "Failed items and fixes",
+        "head": [
+          "Item",
+          "Found",
+          "Fix"
+        ],
+        "rows": [
+          [
+            "Security chip",
+            "Not detected",
+            "Turn on the firmware TPM setting"
+          ],
+          [
+            "Secure Boot",
+            "Not available in legacy mode",
+            "Convert the disk and switch to UEFI"
+          ],
+          [
+            "Memory",
+            "8 gigabytes",
+            "None needed"
+          ]
+        ]
+      },
+      "steps": [
+        "The two failed items are firmware settings, so the computer may need no new parts.",
+        "The disk is converted and the files are backed up before the firmware mode changes.",
+        "The check is run again before the upgrade starts."
+      ]
+    },
+    "trap": {
+      "wrong": "A computer with enough memory and storage can always take Windows 11.",
+      "why": "The processor, the Trusted Platform Module and the firmware mode are also checked. A fast computer can fail on any one of them."
+    },
+    "checkIds": [
+      "a2-1-3-mcq-007",
+      "a2-1-3-mcq-009",
+      "a2-1-3-mcq-010",
+      "a2-1-3-mcq-013",
+      "a2-1-3-mcq-018"
+    ]
+  }
+]

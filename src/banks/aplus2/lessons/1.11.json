@@ -1,0 +1,186 @@
+[
+  {
+    "id": "a2-1-cloud-mail-collaboration",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Cloud email and collaboration tools",
+    "objectiveIds": [
+      "1.11"
+    ],
+    "meaning": [
+      "Cloud productivity suites give users mail, documents and meetings from a browser or app. The technician connects the client and solves everyday faults."
+    ],
+    "rule": [
+      "Internet Mail Access Protocol (IMAP) keeps mail on the server, so every device shows the same folders and read state.",
+      "Simple Mail Transfer Protocol (SMTP) sends mail. A client that receives but cannot send has a problem on the sending side.",
+      "A full mailbox rejects new mail. Archive or delete old mail, or raise the quota.",
+      "Word processing, spreadsheet and presentation tools can be edited by several people at once, with changes shown live and saved automatically.",
+      "Videoconferencing needs the right microphone, speaker and camera chosen and allowed. A headset prevents echo.",
+      "Instant messaging shows presence, a hint of whether a person can answer."
+    ],
+    "example": {
+      "intro": "A user has two mail complaints and one meeting complaint.",
+      "table": {
+        "caption": "Complaint and first check",
+        "head": [
+          "Complaint",
+          "First check"
+        ],
+        "rows": [
+          [
+            "Sent messages stay in the outbox",
+            "Outgoing server settings"
+          ],
+          [
+            "Folders differ between phone and computer",
+            "The phone uses IMAP and not a download-only setting"
+          ],
+          [
+            "Colleagues hear an echo",
+            "Whether someone uses open speakers"
+          ]
+        ]
+      },
+      "steps": [
+        "The outgoing server settings are compared with the provider's values.",
+        "The phone account is set to IMAP so that it keeps the server's folders.",
+        "The participant switches to a headset."
+      ]
+    },
+    "trap": {
+      "wrong": "If mail arrives, the whole mail setup is correct.",
+      "why": "Receiving and sending use different protocols and settings. One can work while the other fails."
+    },
+    "checkIds": [
+      "a2-1-11-mcq-001",
+      "a2-1-11-mcq-002",
+      "a2-1-11-mcq-011",
+      "a2-1-11-mcq-014",
+      "a2-1-11-mcq-018"
+    ]
+  },
+  {
+    "id": "a2-1-cloud-storage-sync",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Cloud storage, sync and sharing",
+    "objectiveIds": [
+      "1.11"
+    ],
+    "meaning": [
+      "Cloud storage keeps files on a provider's servers and syncs them to devices. Settings decide what is stored locally and who can open it."
+    ],
+    "rule": [
+      "A sync client copies changes in both directions. Edits made offline upload later.",
+      "If two people change the same file apart from each other, a good client keeps both and marks a conflict copy.",
+      "Online-only files show in the folder but download when opened, which saves disk space.",
+      "Share with named people and give the least access that works: view, comment or edit. A link for anyone is harder to control.",
+      "Company policy may block sharing outside the organisation.",
+      "On a metered connection, pause or limit sync to protect the data allowance."
+    ],
+    "example": {
+      "intro": "A marketing assistant has a small laptop and a large shared library.",
+      "table": {
+        "caption": "Need and setting",
+        "head": [
+          "Need",
+          "Setting"
+        ],
+        "rows": [
+          [
+            "See all folders without filling the disk",
+            "Online-only files"
+          ],
+          [
+            "Work on a train on two chosen files",
+            "Make those files available offline"
+          ],
+          [
+            "Let a printer read one poster",
+            "Share that file with view access"
+          ]
+        ]
+      },
+      "steps": [
+        "The library appears in full but uses little disk space.",
+        "The two files are kept on the device before the journey.",
+        "Only the poster is shared, and the access is removed after printing."
+      ]
+    },
+    "trap": {
+      "wrong": "Syncing a folder to the cloud is the same as a backup.",
+      "why": "Sync copies deletions and damaged files to every device. A backup keeps separate versions that you can restore."
+    },
+    "checkIds": [
+      "a2-1-11-mcq-003",
+      "a2-1-11-mcq-004",
+      "a2-1-11-mcq-005",
+      "a2-1-11-mcq-015",
+      "a2-1-11-mcq-016"
+    ]
+  },
+  {
+    "id": "a2-1-cloud-identity-licensing",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Identity synchronization and licences",
+    "objectiveIds": [
+      "1.11"
+    ],
+    "meaning": [
+      "A cloud tenant needs to know who the users are and what each may use. Accounts, sign-in and licences are managed together."
+    ],
+    "rule": [
+      "Identity synchronization copies accounts from the company directory to the cloud. A change such as disabling an account reaches the cloud at the next sync.",
+      "Single sign-on (SSO) lets one sign-in open several applications.",
+      "A second sign-in step protects the account. When the device for it is lost, verify the person before resetting the method.",
+      "A licence is assigned to a user. A user without one can sign in but cannot use the apps. Licences can be moved when people leave.",
+      "Before deleting an account, keep the files and mail: transfer ownership or export them.",
+      "Company phones may need to be enrolled in mobile device management (MDM) before cloud apps work."
+    ],
+    "example": {
+      "intro": "An employee leaves and a replacement starts on the same day.",
+      "table": {
+        "caption": "Order of work",
+        "head": [
+          "Step",
+          "Action"
+        ],
+        "rows": [
+          [
+            "1",
+            "Disable the leaver's sign-in"
+          ],
+          [
+            "2",
+            "Move ownership of files and keep the mailbox"
+          ],
+          [
+            "3",
+            "Remove the leaver's licence"
+          ],
+          [
+            "4",
+            "Create the new account and assign the licence"
+          ]
+        ]
+      },
+      "steps": [
+        "Access stops first.",
+        "Data is secured before anything is deleted.",
+        "The freed licence is assigned to the new person, so none has to be bought."
+      ]
+    },
+    "trap": {
+      "wrong": "Deleting an account is the quickest safe way to handle a leaver.",
+      "why": "Deletion can remove files and mail that the team still needs. Disable first and transfer the data."
+    },
+    "checkIds": [
+      "a2-1-11-mcq-006",
+      "a2-1-11-mcq-007",
+      "a2-1-11-mcq-008",
+      "a2-1-11-mcq-009",
+      "a2-1-11-mcq-010"
+    ]
+  }
+]

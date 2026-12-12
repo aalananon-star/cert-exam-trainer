@@ -1,0 +1,186 @@
+[
+  {
+    "id": "a2-1-mac-apps",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Installing and removing macOS apps",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "meaning": [
+      "Apps reach a Mac from the App Store or as a file from a vendor. The file type tells the user what to do with it."
+    ],
+    "rule": [
+      "A `.dmg` file is a disk image. Opening it mounts it like a drive, and the user often drags the app into `/Applications`.",
+      "A `.pkg` file is an installer package. It can place files in several folders and asks for an administrator name and password.",
+      "A `.app` is the program itself. It looks like one file but is a folder that holds the program and its resources.",
+      "App Store apps are installed and updated through the store, and can be downloaded again later from the purchase list.",
+      "A company profile on the device can restrict which apps may be installed, and macOS warns about software it cannot check.",
+      "Dragging an app to the Trash removes the app but can leave settings and data in the Library folders. Some vendors supply an uninstaller."
+    ],
+    "example": {
+      "intro": "A designer needs three tools on a new Mac.",
+      "table": {
+        "caption": "Source and action",
+        "head": [
+          "Source",
+          "Action"
+        ],
+        "rows": [
+          [
+            "Disk image from the vendor's site",
+            "Open it and drag the app to `/Applications`"
+          ],
+          [
+            "Installer package for a font manager",
+            "Run it and enter an administrator password"
+          ],
+          [
+            "Free app in the App Store",
+            "Sign in and get it"
+          ]
+        ]
+      },
+      "steps": [
+        "The image is ejected after the copy, because it is only the carrier.",
+        "The package needs administrator rights because it writes to shared folders.",
+        "The store app will later update through the same store."
+      ]
+    },
+    "trap": {
+      "wrong": "Ejecting a disk image uninstalls the app that came in it.",
+      "why": "The image only delivers the app. Once the app is copied to the computer it stays."
+    },
+    "checkIds": [
+      "a2-1-8-mcq-001",
+      "a2-1-8-mcq-002",
+      "a2-1-8-mcq-003",
+      "a2-1-8-mcq-015",
+      "a2-1-8-mcq-017"
+    ]
+  },
+  {
+    "id": "a2-1-mac-folders-tools",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "System folders and maintenance tools",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "meaning": [
+      "macOS keeps system files, shared files and personal files in separate folders. It also includes tools that repair, protect and back up."
+    ],
+    "rule": [
+      "`/Applications` holds apps for all users, `/Users` holds the home folders and `/System` holds the operating system itself.",
+      "`/Library` holds support files and settings for every account. The Library folder inside a user's home holds settings for that user only.",
+      "Disk Utility checks, repairs, erases and partitions drives.",
+      "FileVault encrypts the startup disk, so a stolen laptop does not give up its files.",
+      "Time Machine backs up to another disk and keeps older versions. When the backup disk fills, it removes the oldest backups.",
+      "Keep the system and apps updated. A Rapid Security Response (RSR) is a small, fast security fix between full updates. Use antivirus software where company policy calls for it."
+    ],
+    "example": {
+      "intro": "A user's laptop is being prepared for travel.",
+      "table": {
+        "caption": "Risk and protection",
+        "head": [
+          "Risk",
+          "Protection"
+        ],
+        "rows": [
+          [
+            "Laptop is stolen",
+            "FileVault"
+          ],
+          [
+            "A file is deleted by mistake",
+            "Time Machine backup"
+          ],
+          [
+            "A known weakness is exploited",
+            "Current system and security updates"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician turns on disk encryption and stores the recovery key safely.",
+        "A backup is made and one file is restored as a test.",
+        "Pending updates are installed before the user leaves."
+      ]
+    },
+    "trap": {
+      "wrong": "A Time Machine backup protects the data on a stolen laptop from being read.",
+      "why": "A backup gets the data back. Encryption, such as FileVault, stops others from reading it."
+    },
+    "checkIds": [
+      "a2-1-8-mcq-005",
+      "a2-1-8-mcq-006",
+      "a2-1-8-mcq-007",
+      "a2-1-8-mcq-008",
+      "a2-1-8-mcq-009"
+    ]
+  },
+  {
+    "id": "a2-1-mac-features",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Daily features of the macOS desktop",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "meaning": [
+      "macOS has its own names for the tools a user touches all day. A support technician needs those names to guide a user."
+    ],
+    "rule": [
+      "Finder manages files. The Dock holds frequently used apps and shows which are open.",
+      "Spotlight searches the Mac from the keyboard. Mission Control shows all open windows and desktops at once, and multiple desktops separate kinds of work.",
+      "Force Quit closes a program that has stopped responding. Activity Monitor lists processes and their use of the computer.",
+      "Keychain stores passwords, keys and certificates.",
+      "Terminal gives a command line. System Preferences, called System Settings in newer releases, holds displays, networks, printers, privacy and accessibility.",
+      "iCloud keeps files and settings in step between a person's Apple devices. iMessage, FaceTime and Continuity let phone and computer work together. Gestures on the trackpad move between windows and desktops."
+    ],
+    "example": {
+      "intro": "A new Mac user asks how to do four things.",
+      "table": {
+        "caption": "Goal and feature",
+        "head": [
+          "Goal",
+          "Feature"
+        ],
+        "rows": [
+          [
+            "Find a file by name",
+            "Spotlight"
+          ],
+          [
+            "See every open window",
+            "Mission Control"
+          ],
+          [
+            "Keep work and personal windows apart",
+            "Multiple desktops"
+          ],
+          [
+            "Close a frozen app",
+            "Force Quit"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician shows the keyboard search first, because it replaces browsing folders.",
+        "Mission Control then shows the windows, and a second desktop is added from the same view.",
+        "Force Quit is kept for apps that no longer respond, since unsaved work is lost."
+      ]
+    },
+    "trap": {
+      "wrong": "Force Quit is the normal way to close an app.",
+      "why": "Force Quit ends an app without letting it save. Use it only when the normal Quit command does not work."
+    },
+    "checkIds": [
+      "a2-1-8-mcq-011",
+      "a2-1-8-mcq-012",
+      "a2-1-8-mcq-013",
+      "a2-1-8-mcq-014",
+      "a2-1-8-mcq-016"
+    ]
+  }
+]

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "a2-1-desktop-mobile-os",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Desktop and mobile operating systems",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "meaning": [
+      "An operating system (OS) manages the hardware of a device and gives programs a place to run. A technician picks or supports an OS by the hardware it runs on and the software it must run.",
+      "Desktop systems run on laptops and tower computers. Mobile systems run on phones and tablets."
+    ],
+    "rule": [
+      "Windows is made by Microsoft and runs on hardware from many makers. Most business line-of-business software is written for it, and Pro and Enterprise editions join a company domain.",
+      "macOS is made by Apple and runs only on Apple computers. Its programs come as application bundles or from the Apple store.",
+      "Linux is open source. Anyone may change it and rebuild it, and many releases cost nothing for each device. It runs on servers, desktops and small appliances.",
+      "Chrome OS is made by Google. The work happens mostly in a browser and in web applications, and an administrator manages the devices from a web console.",
+      "iOS runs only on Apple phones, and iPadOS runs only on Apple tablets. Android is used by many phone and tablet makers, and each maker can add its own changes.",
+      "Start from the program the user must run. A program built for one system does not run natively on another, so the software often decides the choice before the price does."
+    ],
+    "example": {
+      "intro": "A charity buys devices for three groups of workers. The table matches each need to a system.",
+      "table": {
+        "caption": "Three needs, three choices",
+        "head": [
+          "Need",
+          "Deciding fact",
+          "System"
+        ],
+        "rows": [
+          [
+            "Accounting package sold only for Windows",
+            "The program has no other version",
+            "Windows"
+          ],
+          [
+            "Old desktops reused as free information screens",
+            "No licence fee and open to change",
+            "Linux"
+          ],
+          [
+            "Volunteers who only use web mail and web forms",
+            "A browser is enough and setup is central",
+            "Chrome OS"
+          ]
+        ]
+      },
+      "steps": [
+        "The accounting package settles the first choice, because the program runs on one system.",
+        "The information screens need no licence fee and may need changes to the system, so Linux fits.",
+        "The volunteers need only a browser, so a managed web-first system keeps support small."
+      ]
+    },
+    "trap": {
+      "wrong": "Any tablet can run iPadOS if the user installs it.",
+      "why": "Apple supplies iPadOS only for its own tablets. A tablet from another maker ships with a different system, usually Android, and cannot be changed to iPadOS."
+    },
+    "checkIds": [
+      "a2-1-1-mcq-001",
+      "a2-1-1-mcq-002",
+      "a2-1-1-mcq-003",
+      "a2-1-1-mcq-016",
+      "a2-1-1-mcq-017"
+    ]
+  },
+  {
+    "id": "a2-1-file-systems",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "File systems and what each one can hold",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "meaning": [
+      "A file system is the method a volume uses to name, place and find files. The choice decides which computers can use a drive, how large one file may be and whether files can carry permissions."
+    ],
+    "rule": [
+      "NTFS (New Technology File System) is the normal file system for a Windows system volume. It keeps permissions for each user, supports encryption and keeps a journal. macOS reads it but cannot write to it without extra software.",
+      "ReFS (Resilient File System) is a Windows file system for servers and large storage. It checks its data for damage and can repair it from a good copy.",
+      "FAT32 (32-bit File Allocation Table) works on almost every device. One file may not be larger than 4 gigabytes, and there are no file permissions.",
+      "exFAT (Extended File Allocation Table) is made for flash drives that move between systems. Windows and macOS both read and write it, and large files fit. It has no file permissions.",
+      "ext4 (Fourth Extended File System) is the usual default on Linux. XFS (Extended File System) is also used on Linux, mostly for very large files and many parallel reads and writes.",
+      "APFS (Apple File System) is the file system of current Apple computers and is designed for solid-state storage.",
+      "A journal is a short record of changes that are about to happen. After a power cut, the system reads it and returns the volume to a consistent state."
+    ],
+    "example": {
+      "intro": "A photographer asks which format to use for three different volumes.",
+      "table": {
+        "caption": "Volume and format",
+        "head": [
+          "Volume",
+          "Requirement",
+          "Format"
+        ],
+        "rows": [
+          [
+            "Windows 11 system disk",
+            "Permissions and encryption",
+            "NTFS"
+          ],
+          [
+            "Memory stick shared with a print shop that uses a Mac",
+            "Both systems write, large image files",
+            "exFAT"
+          ],
+          [
+            "Storage disk in a Linux server",
+            "The distribution default is enough",
+            "ext4"
+          ]
+        ]
+      },
+      "steps": [
+        "The system disk needs permissions, so a format without them is ruled out.",
+        "The memory stick must be written by two systems and hold large files, which points to exFAT and away from FAT32.",
+        "The Linux disk has no special demand, so the default format is the simple choice."
+      ]
+    },
+    "trap": {
+      "wrong": "A drive that a Mac can open is a drive the Mac can also save to.",
+      "why": "Reading and writing are separate abilities. macOS opens files on an NTFS volume but cannot save changes to it without extra software."
+    },
+    "checkIds": [
+      "a2-1-1-mcq-004",
+      "a2-1-1-mcq-005",
+      "a2-1-1-mcq-007",
+      "a2-1-1-mcq-008",
+      "a2-1-1-mcq-010"
+    ]
+  },
+  {
+    "id": "a2-1-os-life-cycle",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Vendor life cycle and compatibility",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "meaning": [
+      "Every operating system release has a life cycle. The vendor releases it, supports it for a time, and then ends support. After the end-of-life (EOL) date the system still starts, but the vendor no longer fixes it.",
+      "Compatibility is the question of whether a given program, device or file works on a given system."
+    ],
+    "rule": [
+      "After the end-of-life date no more security updates arrive. A newly found weakness stays open, so the risk grows with time.",
+      "Software makers follow the system vendor. A new browser or business program may refuse to install on a release that is no longer supported.",
+      "Hardware can set its own limit. A maker may stop writing drivers for an older model, and a phone or laptop model can stop receiving new releases while newer models continue.",
+      "A Chrome OS device has a date, set by its maker, after which it gets no more updates. Android updates depend on the device maker and sometimes the mobile carrier.",
+      "Programs and drivers are built for one system. Moving from Windows to macOS or Linux can mean a different program, a virtual machine or new hardware.",
+      "Files move more easily than programs. Common formats for pictures, text and documents open on several systems, but a disk format may not be writable everywhere.",
+      "Plan the replacement before the date arrives. List the devices, note which release each one runs and check what each user's software needs."
+    ],
+    "example": {
+      "intro": "A clinic reviews three computers before it renews its support contract.",
+      "table": {
+        "caption": "Review of three computers",
+        "head": [
+          "Computer",
+          "Finding",
+          "Action"
+        ],
+        "rows": [
+          [
+            "Front desk",
+            "Release is past its end date",
+            "Upgrade or replace"
+          ],
+          [
+            "Imaging station",
+            "Scanner maker has no driver for the next release",
+            "Check with the maker before upgrading"
+          ],
+          [
+            "Manager laptop",
+            "Release is supported",
+            "Keep and update"
+          ]
+        ]
+      },
+      "steps": [
+        "The front desk computer gets no more fixes, so it is the most urgent.",
+        "The imaging station could lose its scanner after an upgrade, so the driver question comes first.",
+        "The laptop needs only its normal updates."
+      ]
+    },
+    "trap": {
+      "wrong": "An old system is safe as long as it still works and has antivirus software.",
+      "why": "Antivirus software does not repair weaknesses in the system itself. Without vendor updates those weaknesses stay open."
+    },
+    "checkIds": [
+      "a2-1-1-mcq-013",
+      "a2-1-1-mcq-014",
+      "a2-1-1-mcq-015",
+      "a2-1-1-mcq-018",
+      "a2-1-1-mcq-019"
+    ]
+  }
+]

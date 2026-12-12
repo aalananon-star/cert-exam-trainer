@@ -1,0 +1,186 @@
+[
+  {
+    "id": "a2-1-linux-files",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Linux file commands and permissions",
+    "objectiveIds": [
+      "1.9"
+    ],
+    "meaning": [
+      "On Linux, most support work can be done in a terminal. A small set of commands finds, reads, moves and protects files."
+    ],
+    "rule": [
+      "`pwd` prints the current folder and `ls` lists its contents. `cp` copies, `mv` moves or renames and `rm` removes. A removed file does not go to a trash folder.",
+      "`cat` prints a file and `nano` edits it. `man` shows the manual page of a command.",
+      "`grep` searches inside files for text. `find` searches the folder tree for files by name, size or age.",
+      "`chmod` changes what may be done with a file: read, write and execute. A script needs execute permission before it can be run directly.",
+      "`chown` changes which user and group own a file. It normally needs root rights.",
+      "A permission denied message is a reason to check the owner and permissions first, not to run everything as root."
+    ],
+    "example": {
+      "intro": "A new team member cannot save changes to a shared notes file.",
+      "table": {
+        "caption": "Checks in order",
+        "head": [
+          "Step",
+          "Command",
+          "What it tells"
+        ],
+        "rows": [
+          [
+            "See owner and permissions",
+            "`ls -l notes.txt`",
+            "Owned by another user, read only for others"
+          ],
+          [
+            "Fix the group",
+            "`sudo chown lee:team notes.txt`",
+            "The team group now owns it"
+          ],
+          [
+            "Allow group writing",
+            "`sudo chmod g+w notes.txt`",
+            "Members can save"
+          ]
+        ]
+      },
+      "steps": [
+        "The listing shows that the user has only read permission.",
+        "Ownership is given to the team group, and the group gets write permission.",
+        "The user saves the file to confirm the fix."
+      ]
+    },
+    "trap": {
+      "wrong": "`chmod` changes who owns a file.",
+      "why": "`chmod` changes permissions. `chown` changes the owner and group."
+    },
+    "checkIds": [
+      "a2-1-9-mcq-001",
+      "a2-1-9-mcq-004",
+      "a2-1-9-mcq-005",
+      "a2-1-9-mcq-006",
+      "a2-1-9-mcq-007"
+    ]
+  },
+  {
+    "id": "a2-1-linux-admin-storage",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Root rights, packages and storage",
+    "objectiveIds": [
+      "1.9"
+    ],
+    "meaning": [
+      "The root account may do anything on a Linux system. Technicians use its power one command at a time and manage software and disks with it."
+    ],
+    "rule": [
+      "`sudo` runs one command with root rights and records it. `su` switches to another account, often root, until you leave it.",
+      "Debian-based releases install software with `apt`. Red Hat based releases use `dnf`. Both fetch packages and what they depend on from repositories.",
+      "`df` shows free space on each mounted file system. `du` shows how much space a folder uses.",
+      "`mount` attaches a file system to a folder so that its files can be used.",
+      "`fsck` checks and repairs a file system. Run it on a file system that is not mounted.",
+      "`ps` takes a snapshot of processes, and `top` shows them live."
+    ],
+    "example": {
+      "intro": "A technician adds a second disk that already holds data to a workstation.",
+      "table": {
+        "caption": "Task and command",
+        "head": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "Make the folder to attach it to",
+            "`sudo mkdir /srv/data`"
+          ],
+          [
+            "Attach the file system",
+            "`sudo mount /dev/sdc1 /srv/data`"
+          ],
+          [
+            "Check the free space",
+            "`df -h /srv/data`"
+          ]
+        ]
+      },
+      "steps": [
+        "The folder is the place where the disk will appear.",
+        "The mount lasts until the next restart, so it is added to the configuration if it must be permanent.",
+        "The free space report confirms that the right disk is attached."
+      ]
+    },
+    "trap": {
+      "wrong": "It is safest to work as root all day so that nothing is refused.",
+      "why": "A mistake as root can change or delete anything. Use `sudo` only for the commands that need it."
+    },
+    "checkIds": [
+      "a2-1-9-mcq-002",
+      "a2-1-9-mcq-003",
+      "a2-1-9-mcq-009",
+      "a2-1-9-mcq-010",
+      "a2-1-9-mcq-017"
+    ]
+  },
+  {
+    "id": "a2-1-linux-config-components",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Configuration files, network tools and components",
+    "objectiveIds": [
+      "1.9"
+    ],
+    "meaning": [
+      "Linux keeps its settings in text files and is built from parts that start in order. Knowing the parts shows where to look when something fails."
+    ],
+    "rule": [
+      "`/etc/passwd` lists accounts. `/etc/shadow` holds the password hashes and only root can read it.",
+      "`/etc/hosts` maps names to addresses on this computer. `/etc/resolv.conf` names the Domain Name System (DNS) servers. `/etc/fstab` lists file systems to mount at start-up.",
+      "`ip` shows and sets addresses and routes. `ping` tests reachability, `traceroute` shows the path, `dig` queries DNS and `curl` requests a web address.",
+      "The kernel is the core that controls the hardware.",
+      "The bootloader starts first and loads a chosen kernel.",
+      "`systemd` starts and supervises services after the kernel. A failed service is inspected through it."
+    ],
+    "example": {
+      "intro": "A desktop started, but one network folder is missing and web names fail.",
+      "table": {
+        "caption": "Symptom and file",
+        "head": [
+          "Symptom",
+          "Where to look"
+        ],
+        "rows": [
+          [
+            "Folder missing after restart",
+            "`/etc/fstab`"
+          ],
+          [
+            "Names fail but addresses work",
+            "`/etc/resolv.conf`"
+          ],
+          [
+            "One name goes to the wrong address",
+            "`/etc/hosts`"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician reads the mount list and finds no entry for the folder.",
+        "The name server line is checked and corrected.",
+        "An old manual entry for a server name is removed."
+      ]
+    },
+    "trap": {
+      "wrong": "Password hashes are stored in `/etc/passwd`, where any user can read them.",
+      "why": "On current systems the hashes are in `/etc/shadow`, which ordinary users cannot read."
+    },
+    "checkIds": [
+      "a2-1-9-mcq-012",
+      "a2-1-9-mcq-013",
+      "a2-1-9-mcq-014",
+      "a2-1-9-mcq-015",
+      "a2-1-9-mcq-018"
+    ]
+  }
+]

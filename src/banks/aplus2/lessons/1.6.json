@@ -1,0 +1,188 @@
+[
+  {
+    "id": "a2-1-network-security-settings",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Internet, mail and user settings",
+    "objectiveIds": [
+      "1.6"
+    ],
+    "meaning": [
+      "Control Panel and Settings hold the options a technician changes most often. Knowing where each option lives saves time on a support call."
+    ],
+    "rule": [
+      "Internet Options holds the browser and connection settings of Windows, including the security zones and the trusted sites list.",
+      "Mail holds the profiles of the desktop mail program. A damaged profile is replaced here.",
+      "Programs and Features lists desktop programs to uninstall and can turn optional Windows features on or off.",
+      "System > Advanced system settings holds performance options such as the paging file, and remote settings.",
+      "Devices and Printers shows attached hardware and printer queues, and sets the default printer.",
+      "The Sound page chooses the default playback and recording devices.",
+      "Administrative Tools is a folder of shortcuts to management consoles. Windows 11 names it Windows Tools."
+    ],
+    "example": {
+      "intro": "A user has three complaints after moving desks.",
+      "table": {
+        "caption": "Complaint and page",
+        "head": [
+          "Complaint",
+          "Page"
+        ],
+        "rows": [
+          [
+            "Documents print on the old floor",
+            "Devices and Printers"
+          ],
+          [
+            "Music plays from the wrong speakers",
+            "Sound"
+          ],
+          [
+            "An internal site is blocked by the browser zone",
+            "Internet Options"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician sets the nearby printer as the default.",
+        "The correct speakers are set as the default playback device.",
+        "The internal site is added to the trusted sites only after it is confirmed to be a company site."
+      ]
+    },
+    "trap": {
+      "wrong": "Every Windows setting now lives only in the Settings app.",
+      "why": "Many options still open in Control Panel, and some pages of the Settings app link back to it."
+    },
+    "checkIds": [
+      "a2-1-6-mcq-005",
+      "a2-1-6-mcq-006",
+      "a2-1-6-mcq-007",
+      "a2-1-6-mcq-010",
+      "a2-1-6-mcq-013"
+    ]
+  },
+  {
+    "id": "a2-1-files-and-power",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "File Explorer, indexing and power options",
+    "objectiveIds": [
+      "1.6"
+    ],
+    "meaning": [
+      "These settings change what the user sees in folders, how search works and how the computer saves power."
+    ],
+    "rule": [
+      "File Explorer Options can show hidden files and folders, and show or hide the extensions of known file types. Showing extensions helps a user spot a file that only looks like a document.",
+      "Indexing Options chooses which folders Windows indexes. Search is fast in indexed places and slow or incomplete elsewhere.",
+      "Sleep keeps the work in memory and wakes quickly but uses a little power. Hibernate writes memory to disk and uses none. Standby is another name for a low-power state.",
+      "Power Options chooses a power plan and what the buttons and the lid do.",
+      "Fast startup saves part of the system to disk at shutdown, so the next start is quicker. A restart does not use it.",
+      "Universal Serial Bus (USB) selective suspend powers down an idle port to save battery. It can make a device disappear until it is plugged in again."
+    ],
+    "example": {
+      "intro": "A presenter needs a laptop to behave well in a meeting room.",
+      "table": {
+        "caption": "Need and setting",
+        "head": [
+          "Need",
+          "Setting"
+        ],
+        "rows": [
+          [
+            "Keep running with the lid closed",
+            "Choose what closing the lid does"
+          ],
+          [
+            "Do not blank the screen during a talk",
+            "Display and sleep timeouts in the power plan"
+          ],
+          [
+            "Keep the work if the battery runs out overnight",
+            "Hibernate"
+          ]
+        ]
+      },
+      "steps": [
+        "The lid action is set to do nothing while on external power.",
+        "The timeouts are lengthened for the plan in use.",
+        "Hibernate is used instead of sleep when the laptop is left unplugged for a long time."
+      ]
+    },
+    "trap": {
+      "wrong": "Sleep and hibernate are the same thing.",
+      "why": "Sleep keeps the work in powered memory. Hibernate writes it to disk, so it survives a flat battery."
+    },
+    "checkIds": [
+      "a2-1-6-mcq-001",
+      "a2-1-6-mcq-002",
+      "a2-1-6-mcq-003",
+      "a2-1-6-mcq-004",
+      "a2-1-6-mcq-008"
+    ]
+  },
+  {
+    "id": "a2-1-settings-app",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "The Settings app categories",
+    "objectiveIds": [
+      "1.6"
+    ],
+    "meaning": [
+      "The Settings app groups options by topic. The category name usually says where to look."
+    ],
+    "rule": [
+      "System covers display, notifications, storage and power. Devices covers printers, Bluetooth and the mouse.",
+      "Network and Internet covers connections, proxy and virtual private network (VPN) settings.",
+      "Personalization covers the background, colors, themes and the desktop icons. Apps covers installed apps and default programs. Accounts covers sign-in options.",
+      "Time and Language sets the time zone, region and keyboard. The clock and the time zone can each be set automatically.",
+      "Ease of Access, called Accessibility in Windows 11, enlarges text, adds contrast and offers a narrator.",
+      "Privacy controls which apps may use the camera, the microphone and the location.",
+      "Update and Security holds Windows Update, including pausing updates, and recovery options. Gaming holds the Game Bar."
+    ],
+    "example": {
+      "intro": "A new employee asks for four changes on the first day.",
+      "table": {
+        "caption": "Request and category",
+        "head": [
+          "Request",
+          "Category"
+        ],
+        "rows": [
+          [
+            "Bigger text",
+            "Ease of Access"
+          ],
+          [
+            "A company picture on the desktop",
+            "Personalization"
+          ],
+          [
+            "The meeting app may use the microphone",
+            "Privacy"
+          ],
+          [
+            "A second keyboard language",
+            "Time and Language"
+          ]
+        ]
+      },
+      "steps": [
+        "Text size changes without lowering the screen resolution.",
+        "The background is set in the personalization pages.",
+        "The microphone switch is checked for all apps and for the meeting app."
+      ]
+    },
+    "trap": {
+      "wrong": "If an app cannot see the camera, the camera driver is broken.",
+      "why": "The privacy switch can block one app while the camera works in others. Check the permission before changing drivers."
+    },
+    "checkIds": [
+      "a2-1-6-mcq-009",
+      "a2-1-6-mcq-014",
+      "a2-1-6-mcq-015",
+      "a2-1-6-mcq-016",
+      "a2-1-6-mcq-017"
+    ]
+  }
+]

@@ -1,0 +1,189 @@
+[
+  {
+    "id": "a2-1-workgroup-shares",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Workgroups, domains and shared resources",
+    "objectiveIds": [
+      "1.7"
+    ],
+    "meaning": [
+      "Computers on a network share folders and printers. How sign-in works depends on whether the computers form a workgroup or belong to a domain."
+    ],
+    "rule": [
+      "A workgroup has no central server. Each computer keeps its own accounts, so a share asks for an account that exists on the computer that offers it.",
+      "A domain has a server that keeps the accounts. A computer joins it with an account that is allowed to join, and it must be able to find the domain through the right name servers.",
+      "A file server offers shared folders to many users. The network path has the form of two backslashes, the server name and the share name.",
+      "A mapped drive gives a share a drive letter, which suits programs and habits that expect one. A full network path can also be typed in the File Explorer address bar without a letter.",
+      "A shared printer is added by browsing to the computer or print server that shares it, or by typing its network path.",
+      "Permissions on the share and on the files decide what a user can do after connecting."
+    ],
+    "example": {
+      "intro": "An office shares a folder of drawings from one workstation.",
+      "table": {
+        "caption": "What a second user needs",
+        "head": [
+          "Need",
+          "Workgroup",
+          "Domain"
+        ],
+        "rows": [
+          [
+            "An account",
+            "One on the sharing computer",
+            "The domain account"
+          ],
+          [
+            "A way to open the folder",
+            "Network path or mapped drive",
+            "Network path or mapped drive"
+          ],
+          [
+            "Permission",
+            "Set on the sharing computer",
+            "Given to a domain group"
+          ]
+        ]
+      },
+      "steps": [
+        "In the workgroup, the sharing computer must know the second user's account.",
+        "The user opens the path, or maps it so that it appears with a letter.",
+        "In a domain, adding the user to the group is enough."
+      ]
+    },
+    "trap": {
+      "wrong": "Putting computers in the same workgroup gives their users one shared set of accounts.",
+      "why": "A workgroup only groups computers for browsing. Each computer still checks sign-in against its own accounts."
+    },
+    "checkIds": [
+      "a2-1-7-mcq-001",
+      "a2-1-7-mcq-010",
+      "a2-1-7-mcq-013",
+      "a2-1-7-mcq-016"
+    ]
+  },
+  {
+    "id": "a2-1-client-addressing",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Client addressing and name settings",
+    "objectiveIds": [
+      "1.7"
+    ],
+    "meaning": [
+      "A computer needs an Internet Protocol (IP) address that fits its network. Most get one automatically, and some are set by hand."
+    ],
+    "rule": [
+      "A dynamic address comes from a Dynamic Host Configuration Protocol (DHCP) server. A static address is typed in and stays until someone changes it.",
+      "The address identifies the computer. The subnet mask says which other addresses are on the same network. The default gateway is the router that leads to other networks.",
+      "The Domain Name System (DNS) server turns names into addresses. With a wrong one, addresses work and names fail.",
+      "An address that starts with 169.254 is an Automatic Private Internet Protocol Addressing (APIPA) address. The computer gave it to itself because no DHCP server answered.",
+      "A static address belongs to one network. A computer moved to another network with its old settings cannot communicate.",
+      "Use static addresses, or reservations, for servers and printers that others must find. Use dynamic addresses for ordinary workstations."
+    ],
+    "example": {
+      "intro": "A label printer must keep the same address on the office network.",
+      "table": {
+        "caption": "Values to enter",
+        "head": [
+          "Setting",
+          "Example value"
+        ],
+        "rows": [
+          [
+            "Address",
+            "192.168.20.40"
+          ],
+          [
+            "Subnet mask",
+            "255.255.255.0"
+          ],
+          [
+            "Default gateway",
+            "192.168.20.1"
+          ],
+          [
+            "DNS server",
+            "192.168.20.10"
+          ]
+        ]
+      },
+      "steps": [
+        "The address is chosen outside the range that the server hands out, so it is not given twice.",
+        "The mask and gateway match the other computers on the network.",
+        "The technician tests by address first and then by name."
+      ]
+    },
+    "trap": {
+      "wrong": "A 169.254 address means the network cable is unplugged.",
+      "why": "It means no address server answered. An unplugged cable is one cause, but a stopped server or a wrong network port gives the same result."
+    },
+    "checkIds": [
+      "a2-1-7-mcq-004",
+      "a2-1-7-mcq-005",
+      "a2-1-7-mcq-006",
+      "a2-1-7-mcq-007",
+      "a2-1-7-mcq-017"
+    ]
+  },
+  {
+    "id": "a2-1-profiles-firewall-connections",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Profiles, firewall, proxy and connection types",
+    "objectiveIds": [
+      "1.7"
+    ],
+    "meaning": [
+      "Windows changes its behavior with the kind of network. A technician sets the profile, the firewall rules and the connection that fit the place."
+    ],
+    "rule": [
+      "A Private profile is for a trusted network and can allow discovery and sharing. A Public profile hides the computer and blocks incoming sharing.",
+      "The Windows Defender Firewall blocks unwanted incoming connections. A program that must be reached gets an exception, which is safer than turning the firewall off.",
+      "A proxy server passes web traffic on for clients. It is set by hand or by a setup script that the company can change in one place.",
+      "A virtual private network (VPN) makes an encrypted path over the internet to the office, so office resources work from outside.",
+      "A wired connection uses a cable. A wireless connection needs the network name and key, and a hidden network needs the name typed in. A wireless wide area network (WWAN) uses a cellular modem.",
+      "Marking a connection as metered makes Windows hold back large downloads."
+    ],
+    "example": {
+      "intro": "A consultant moves through one working day.",
+      "table": {
+        "caption": "Place and setting",
+        "head": [
+          "Place",
+          "Setting"
+        ],
+        "rows": [
+          [
+            "Airport wireless",
+            "Public profile, then the VPN"
+          ],
+          [
+            "Train with only a phone signal",
+            "Phone tethering marked as metered"
+          ],
+          [
+            "Home office",
+            "Private profile if other home devices must be shared with"
+          ]
+        ]
+      },
+      "steps": [
+        "At the airport, the profile protects the laptop from other users of the network.",
+        "The metered setting protects the data allowance on the train.",
+        "At home, sharing is allowed only because the network is trusted."
+      ]
+    },
+    "trap": {
+      "wrong": "Turning off the firewall is the normal fix when a program cannot be reached.",
+      "why": "That removes protection from every port. Allow only the program or port that needs incoming connections."
+    },
+    "checkIds": [
+      "a2-1-7-mcq-002",
+      "a2-1-7-mcq-003",
+      "a2-1-7-mcq-008",
+      "a2-1-7-mcq-009",
+      "a2-1-7-mcq-012"
+    ]
+  }
+]

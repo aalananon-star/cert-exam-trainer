@@ -1,0 +1,187 @@
+[
+  {
+    "id": "a2-1-task-manager",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Task Manager",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "meaning": [
+      "Task Manager shows what is running right now and how busy the computer is. It is the first tool to open when a computer is slow or a program stops responding."
+    ],
+    "rule": [
+      "Open it with Ctrl+Shift+Esc.",
+      "The Processes tab lists programs and background processes with their use of processor, memory, disk and network. Select a stuck program and choose End task. Unsaved work in that program is lost.",
+      "The Performance tab draws live graphs for the processor, memory, disks and network adapters.",
+      "The Startup tab lists programs that start at sign-in and rates their effect on start time. Disable the ones the user does not need. Disabling does not remove the program.",
+      "The Users tab shows who is signed in. A session can be disconnected, which keeps the programs running, or signed off, which closes them.",
+      "The Services tab lists background services and lets the technician start, stop or restart one.",
+      "Task Manager shows the present moment. It does not keep a long history."
+    ],
+    "example": {
+      "intro": "A user says the computer became slow ten minutes ago.",
+      "table": {
+        "caption": "What to read first",
+        "head": [
+          "Question",
+          "Tab",
+          "What it shows"
+        ],
+        "rows": [
+          [
+            "Which program is using the processor",
+            "Processes",
+            "Use for each program"
+          ],
+          [
+            "Is memory nearly full",
+            "Performance",
+            "Memory in use against the total"
+          ],
+          [
+            "Is another person still signed in",
+            "Users",
+            "Sessions and their load"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician sorts the processes by processor use and finds one program at the top.",
+        "The performance graph confirms that memory is not the problem.",
+        "The technician asks the user to save work, then ends the stuck program."
+      ]
+    },
+    "trap": {
+      "wrong": "Disabling a program on the Startup tab uninstalls it.",
+      "why": "It only stops the program from starting by itself at sign-in. The user can still open it."
+    },
+    "checkIds": [
+      "a2-1-4-mcq-001",
+      "a2-1-4-mcq-002",
+      "a2-1-4-mcq-003",
+      "a2-1-4-mcq-019",
+      "a2-1-4-mcq-022"
+    ]
+  },
+  {
+    "id": "a2-1-admin-consoles",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Management consoles and snap-ins",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "meaning": [
+      "The Microsoft Management Console (MMC) is an empty frame that holds management tools called snap-ins. Each snap-in manages one part of Windows, and several can be saved together in one console."
+    ],
+    "rule": [
+      "Event Viewer, `eventvwr.msc`, holds the logs of the system and applications. Read it to learn what failed and when.",
+      "Disk Management, `diskmgmt.msc`, creates, formats, extends and shrinks volumes and changes drive letters.",
+      "Device Manager, `devmgmt.msc`, lists hardware and updates, rolls back or disables drivers.",
+      "Task Scheduler, `taskschd.msc`, runs a program at a set time or when an event happens.",
+      "Certificate Manager, `certmgr.msc`, shows the certificates of the current user. Local Users and Groups, `lusrmgr.msc`, manages local accounts.",
+      "Performance Monitor, `perfmon.msc`, records counters over hours or days. Group Policy Editor, `gpedit.msc`, changes local policy rules on Pro and higher."
+    ],
+    "example": {
+      "intro": "A technician investigates a computer that restarted by itself overnight.",
+      "table": {
+        "caption": "Question and snap-in",
+        "head": [
+          "Question",
+          "Snap-in"
+        ],
+        "rows": [
+          [
+            "What was recorded just before the restart",
+            "Event Viewer"
+          ],
+          [
+            "Did a scheduled job start at that time",
+            "Task Scheduler"
+          ],
+          [
+            "Is one driver marked with a warning",
+            "Device Manager"
+          ]
+        ]
+      },
+      "steps": [
+        "The logs give the time and the source of the fault.",
+        "The schedule shows whether a job ran at that time.",
+        "The device list shows whether a driver needs to be updated or rolled back."
+      ]
+    },
+    "trap": {
+      "wrong": "Event Viewer repairs the errors that it lists.",
+      "why": "It only records and shows events. The technician uses the details to choose a fix with another tool."
+    },
+    "checkIds": [
+      "a2-1-4-mcq-012",
+      "a2-1-4-mcq-013",
+      "a2-1-4-mcq-014",
+      "a2-1-4-mcq-015",
+      "a2-1-4-mcq-018"
+    ]
+  },
+  {
+    "id": "a2-1-system-utilities",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Utility tools for diagnosis and cleanup",
+    "objectiveIds": [
+      "1.4"
+    ],
+    "meaning": [
+      "Windows also has separate programs for reading system details, finding what uses resources, controlling start-up and tidying disks."
+    ],
+    "rule": [
+      "System Information, `msinfo32.exe`, gives one report of the edition, build, firmware, memory and hardware.",
+      "Resource Monitor, `resmon.exe`, shows live processor, memory, disk and network use for each process, with filtering by process.",
+      "System Configuration, `msconfig.exe`, sets how the computer starts. A safe boot option or turning off third-party services helps isolate a fault. Undo the change after the test.",
+      "Disk Cleanup, `cleanmgr.exe`, removes temporary files and old update files to free space.",
+      "Disk Defragment, `dfrgui.exe`, rearranges the pieces of files on a spinning disk. For a solid-state drive Windows sends a different maintenance command instead.",
+      "Registry Editor, `regedit.exe`, changes the settings database of Windows. A wrong change can stop Windows from working, so export the key before editing."
+    ],
+    "example": {
+      "intro": "A technician works through a slow, nearly full computer.",
+      "table": {
+        "caption": "Symptom and tool",
+        "head": [
+          "Symptom",
+          "Tool"
+        ],
+        "rows": [
+          [
+            "Very little free space",
+            "Disk Cleanup"
+          ],
+          [
+            "Unknown process writing to the disk all day",
+            "Resource Monitor"
+          ],
+          [
+            "Fault that may come from an added service",
+            "System Configuration"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician frees space first so that updates can run.",
+        "Resource Monitor names the process and the files it is writing.",
+        "A test start without third-party services shows whether an added service is the cause."
+      ]
+    },
+    "trap": {
+      "wrong": "Defragmenting makes a solid-state drive much faster.",
+      "why": "A solid-state drive reads any block in about the same time, so moving file pieces gives no real gain and adds wear."
+    },
+    "checkIds": [
+      "a2-1-4-mcq-006",
+      "a2-1-4-mcq-007",
+      "a2-1-4-mcq-009",
+      "a2-1-4-mcq-010",
+      "a2-1-4-mcq-017"
+    ]
+  }
+]

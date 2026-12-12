@@ -1,0 +1,200 @@
+[
+  {
+    "id": "a2-1-app-hardware-requirements",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Reading hardware requirements",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "meaning": [
+      "A vendor lists what a computer needs to run an application. Compare the list with the computer before installing, item by item."
+    ],
+    "rule": [
+      "The central processing unit (CPU) line names a minimum speed, number of cores or generation.",
+      "Random-access memory (RAM) holds the running program and its open data. A minimum lets the program start. A recommended amount lets it work well.",
+      "Storage must cover the install itself, the program data and temporary files.",
+      "Integrated graphics share the main memory. A dedicated graphics card has its own video random-access memory (VRAM). Design, video and game software often names a VRAM minimum.",
+      "Some licensed software needs an external hardware token, a small device that must be plugged in. It needs a free port and a driver.",
+      "If one item fails, the computer does not meet the requirement, whatever the other items show."
+    ],
+    "example": {
+      "intro": "A surveying program is to be installed on an older laptop.",
+      "table": {
+        "caption": "Requirement check",
+        "head": [
+          "Item",
+          "Vendor asks",
+          "Laptop has",
+          "Pass"
+        ],
+        "rows": [
+          [
+            "Cores",
+            "4",
+            "4",
+            "Yes"
+          ],
+          [
+            "Memory",
+            "16 gigabytes",
+            "8 gigabytes",
+            "No"
+          ],
+          [
+            "Free storage",
+            "20 gigabytes",
+            "90 gigabytes",
+            "Yes"
+          ],
+          [
+            "Dedicated video memory",
+            "2 gigabytes",
+            "None",
+            "No"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician checks each line, not only the processor.",
+        "Memory can perhaps be added to this laptop, but a graphics card usually cannot.",
+        "The user is offered a computer that meets all four lines."
+      ]
+    },
+    "trap": {
+      "wrong": "A computer with a fast processor can run any application.",
+      "why": "Memory, storage and graphics are separate requirements. A shortage in one of them can stop the program or make it unusable."
+    },
+    "checkIds": [
+      "a2-1-10-mcq-002",
+      "a2-1-10-mcq-003",
+      "a2-1-10-mcq-006",
+      "a2-1-10-mcq-010",
+      "a2-1-10-mcq-015"
+    ]
+  },
+  {
+    "id": "a2-1-app-compatibility-distribution",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Compatibility and ways to distribute",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "meaning": [
+      "Beyond hardware, an application must suit the operating system (OS). Then the technician chooses how to get it onto the computers."
+    ],
+    "rule": [
+      "A 64-bit system can run most 32-bit applications. A 32-bit system cannot run a 64-bit one.",
+      "Check the OS versions the vendor supports. An unsupported version may fail now or after an update.",
+      "Physical media such as a disc needs a drive and a visit to each computer.",
+      "An ISO file is a disc image, named after a standard of the International Organization for Standardization. Windows can mount it as a drive and run the installer from it.",
+      "A downloadable package comes from the vendor or a store. Get the one that matches the OS version and processor type, from the vendor's own site.",
+      "Image deployment puts the application into the standard system image, so every new computer arrives with it."
+    ],
+    "example": {
+      "intro": "Three installs call for three methods.",
+      "table": {
+        "caption": "Situation and method",
+        "head": [
+          "Situation",
+          "Method"
+        ],
+        "rows": [
+          [
+            "One remote user with good internet",
+            "Downloadable package"
+          ],
+          [
+            "An isolated computer with no network",
+            "Physical media"
+          ],
+          [
+            "Eighty new computers next month",
+            "Add to the standard image"
+          ]
+        ]
+      },
+      "steps": [
+        "The remote user downloads the package from the vendor.",
+        "The isolated computer gets the software on media that was checked first.",
+        "The image saves eighty separate installs."
+      ]
+    },
+    "trap": {
+      "wrong": "An ISO file must be written to a disc before it can be used.",
+      "why": "Current systems mount an ISO file directly, so no disc is needed."
+    },
+    "checkIds": [
+      "a2-1-10-mcq-001",
+      "a2-1-10-mcq-004",
+      "a2-1-10-mcq-008",
+      "a2-1-10-mcq-011",
+      "a2-1-10-mcq-013"
+    ]
+  },
+  {
+    "id": "a2-1-app-impact",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Impact of a new application",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "meaning": [
+      "A new application changes more than the computer it is installed on. Think about the effect on devices, the network, daily operation and the business before rollout."
+    ],
+    "rule": [
+      "Device impact: the program may use storage, memory or battery, or conflict with software already installed.",
+      "Network impact: cloud sync, updates and video can use a large share of a slow link.",
+      "Operation impact: a new program can change backup times, maintenance windows and support load.",
+      "Business impact: licences, training, and the cost of downtime if the program fails.",
+      "Test on a small group first, then roll out.",
+      "Keep a way back: know how to remove the program or restore the previous state."
+    ],
+    "example": {
+      "intro": "An office plans a new document system for all staff.",
+      "table": {
+        "caption": "Questions before rollout",
+        "head": [
+          "Area",
+          "Question"
+        ],
+        "rows": [
+          [
+            "Device",
+            "Does it run with the current antivirus software"
+          ],
+          [
+            "Network",
+            "How much will the first upload use"
+          ],
+          [
+            "Operation",
+            "Will the nightly backup still finish"
+          ],
+          [
+            "Business",
+            "Who needs training and when"
+          ]
+        ]
+      },
+      "steps": [
+        "A pilot group installs it first and reports problems.",
+        "The first large upload is scheduled outside working hours.",
+        "The rollout continues only after the backup time is checked."
+      ]
+    },
+    "trap": {
+      "wrong": "If the computer meets the requirements, the install has no further impact.",
+      "why": "Requirements only say the program can run. It can still load the network, lengthen backups or add cost."
+    },
+    "checkIds": [
+      "a2-1-10-mcq-007",
+      "a2-1-10-mcq-012",
+      "a2-1-10-mcq-014",
+      "a2-1-10-mcq-016",
+      "a2-1-10-mcq-009"
+    ]
+  }
+]

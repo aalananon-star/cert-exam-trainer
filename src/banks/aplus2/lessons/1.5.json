@@ -1,0 +1,188 @@
+[
+  {
+    "id": "a2-1-network-commands",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Network commands",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "meaning": [
+      "Windows includes commands that test a network step by step. Each one answers a different question: what is my setup, can I reach the other side, which way does the traffic go and who is talking to whom."
+    ],
+    "rule": [
+      "`ipconfig` shows the address, mask and gateway. `ipconfig /all` adds the name servers. `/release` and `/renew` ask for a new address, and `/flushdns` empties the saved name answers.",
+      "`ping` sends a test packet and reports whether a reply comes back. The address 127.0.0.1 is the computer itself.",
+      "`nslookup` asks a Domain Name System (DNS) server for the address of a name. It separates a name problem from a connection problem.",
+      "`tracert` lists the routers on the way to a destination. `pathping` takes longer and reports the packet loss at each of them.",
+      "`netstat` lists connections and listening ports. With `-ano` it adds the process identifier (ID) of the program that owns each one.",
+      "`net use` connects a drive letter to a shared folder and removes it again."
+    ],
+    "example": {
+      "intro": "A user cannot open the internal payroll site. The technician works from the computer outward.",
+      "table": {
+        "caption": "Test order",
+        "head": [
+          "Question",
+          "Command",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Does the computer have a sensible address",
+            "`ipconfig /all`",
+            "Yes"
+          ],
+          [
+            "Can it reach the gateway",
+            "`ping 192.0.2.1`",
+            "Replies"
+          ],
+          [
+            "Does the site name resolve",
+            "`nslookup payroll.example.internal`",
+            "No answer"
+          ]
+        ]
+      },
+      "steps": [
+        "The address and the gateway reply, so the local connection works.",
+        "The name lookup fails, which points to the name service and not to the cable.",
+        "The technician checks which name server the computer uses."
+      ]
+    },
+    "trap": {
+      "wrong": "If `ping` to a server fails, the server is switched off.",
+      "why": "A firewall can drop ping packets while the server works normally. Test the real service or use another command before deciding."
+    },
+    "checkIds": [
+      "a2-1-5-mcq-001",
+      "a2-1-5-mcq-002",
+      "a2-1-5-mcq-004",
+      "a2-1-5-mcq-005",
+      "a2-1-5-mcq-006"
+    ]
+  },
+  {
+    "id": "a2-1-disk-file-commands",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Disk and file commands",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "meaning": [
+      "The command line can check, prepare and fill disks. These commands change data, so read the drive letter twice before pressing Enter."
+    ],
+    "rule": [
+      "`chkdsk` checks a volume for file system errors. `chkdsk /f` repairs them, and on a volume in use it waits for the next restart.",
+      "`format` writes a new file system to a volume and removes its files. The `/fs:` switch names the file system.",
+      "`diskpart` manages disks and partitions: it creates, deletes, extends and assigns drive letters. It acts on whatever disk is selected.",
+      "`cd` changes the current folder and `dir` lists its contents. `dir /a` includes hidden and system files.",
+      "`md` makes a folder and `rmdir` removes one. `rmdir /s` also removes everything inside it.",
+      "`robocopy` copies folder trees and can retry, log and continue after errors. `/mir` mirrors the source, so it also deletes files at the destination that the source no longer has.",
+      "Add `/?` after a command to see its switches."
+    ],
+    "example": {
+      "intro": "A technician moves a department folder to a new disk.",
+      "table": {
+        "caption": "Commands in order",
+        "head": [
+          "Task",
+          "Command"
+        ],
+        "rows": [
+          [
+            "Prepare the new disk",
+            "`diskpart`"
+          ],
+          [
+            "Copy the folder and write a log",
+            "`robocopy D:\\Sales E:\\Sales /e /log:copy.txt`"
+          ],
+          [
+            "Check the old volume that reported errors",
+            "`chkdsk D: /f`"
+          ]
+        ]
+      },
+      "steps": [
+        "The new disk gets a partition and a letter before anything is copied.",
+        "The copy includes empty subfolders and records each failure in the log.",
+        "The technician reads the log before removing anything from the old disk."
+      ]
+    },
+    "trap": {
+      "wrong": "`robocopy /mir` only adds new files to the destination.",
+      "why": "Mirroring makes the destination match the source. Files that exist only at the destination are deleted."
+    },
+    "checkIds": [
+      "a2-1-5-mcq-008",
+      "a2-1-5-mcq-009",
+      "a2-1-5-mcq-010",
+      "a2-1-5-mcq-017",
+      "a2-1-5-mcq-018"
+    ]
+  },
+  {
+    "id": "a2-1-system-info-commands",
+    "exam": "220-1202",
+    "area": "1",
+    "title": "Commands for the system, users and policy",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "meaning": [
+      "A second group of commands reports who and what a computer is, repairs protected files and applies policy."
+    ],
+    "rule": [
+      "`hostname` prints the computer name, and `whoami` prints the account that the window runs as.",
+      "`winver` opens a small window with the Windows edition, version and build.",
+      "`net user` lists local accounts and can change them from an elevated prompt.",
+      "`sfc /scannow` checks the protected system files and replaces damaged ones. It needs an elevated prompt.",
+      "`gpupdate` fetches and applies policy now. `gpupdate /force` applies all settings again, not only the changed ones.",
+      "`gpresult /r` shows which policy objects applied to the computer and user, and which were filtered out.",
+      "Some commands need an elevated prompt. An access denied message is often the sign."
+    ],
+    "example": {
+      "intro": "A user says a new desktop rule has not arrived on a computer.",
+      "table": {
+        "caption": "Checks and commands",
+        "head": [
+          "Check",
+          "Command"
+        ],
+        "rows": [
+          [
+            "Which account is signed in here",
+            "`whoami`"
+          ],
+          [
+            "Fetch policy now",
+            "`gpupdate`"
+          ],
+          [
+            "See what applied and what was denied",
+            "`gpresult /r`"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician confirms the account, because policy can differ by user.",
+        "Policy is fetched without waiting for the next refresh.",
+        "The report shows whether the rule applied or was filtered out."
+      ]
+    },
+    "trap": {
+      "wrong": "`gpupdate` shows which policies are applied.",
+      "why": "`gpupdate` applies policy. `gpresult` reports what was applied."
+    },
+    "checkIds": [
+      "a2-1-5-mcq-011",
+      "a2-1-5-mcq-012",
+      "a2-1-5-mcq-013",
+      "a2-1-5-mcq-014",
+      "a2-1-5-mcq-016"
+    ]
+  }
+]
