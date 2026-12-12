@@ -127,5 +127,53 @@
       "why": "A test shows what one path reaches on one day. It does not rank failures, it does not describe the design that allowed the reach, and it says nothing about an isolated asset with no route in. Use it with the other methods, for the question it answers."
     },
     "checkIds": ["so1-2-3-mcq-005", "so1-2-3-mcq-006", "so1-2-3-mcq-008", "so1-2-3-mcq-010", "so1-2-3-mcq-011"]
+  },
+  {
+    "id": "so1-2-ot-security-standards",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "IEC 62443 and NIST SP 800-82 in a risk assessment",
+    "objectiveIds": ["2.3"],
+    "meaning": [
+      "A risk assessment works better when it follows published sources, so that the method repeats and the words are shared. For operational technology (OT), two sources come up often: the ISA/IEC 62443 series and NIST SP 800-82.",
+      "They do different jobs. One gives requirements and graded targets that owners, integrators and suppliers can be held to. The other guides the owner's program and shows how to fit familiar controls to a plant."
+    ],
+    "rule": [
+      "The International Society of Automation (ISA) and the International Electrotechnical Commission (IEC) publish the 62443 series, a family of standards for securing industrial automation and control systems. Its parts cover general concepts, policies and procedures, requirements for systems, and requirements for components. It speaks to the asset owner who runs the plant, the service provider who builds or maintains it, and the maker of the products.",
+      "Its working method is zones and conduits with security levels. The team splits the plant into zones, joins them with conduits, rates the risk for each, and sets a target security level for each zone and conduit. The series then gives requirements for reaching that level, so an owner can ask a supplier for a component that meets a stated level and can test the finished plant against its targets.",
+      "The National Institute of Standards and Technology (NIST) publishes Special Publication (SP) 800-82, guidance for securing OT. It weighs the usual security controls against the safety, availability and timing needs of OT, and it adapts the NIST control catalog to OT through an overlay. Use it when a team already works from the NIST catalog and needs to know which controls change and which could disturb a process.",
+      "Choose by the question. If the owner needs a requirement set with security levels that can go into zone designs and supplier contracts, use the ISA/IEC series. If the owner needs to tailor controls for its OT program, use NIST SP 800-82. Many programs use both, and neither replaces the assessment of this plant.",
+      "A standard is a source of requirements and method, not a certificate for the plant and not one fixed checklist. Some products and supplier processes can be assessed against parts of the series, and that evidence covers that product or process only. The plant's own design and operation need their own assessment, and each requirement or control is judged against this plant's risk, safety needs and timing, with a record of what was used and what was left out."
+    ],
+    "example": {
+      "intro": "An asset owner plans a new filling line and a security program for the whole site.",
+      "table": {
+        "caption": "Questions and the source that answers each",
+        "head": ["Question", "Source", "What the team takes from it"],
+        "rows": [
+          [
+            "Which target level should the line control zone carry, and what must the supplier meet?",
+            "ISA/IEC 62443 series",
+            "A target for each zone and conduit, and requirements for components"
+          ],
+          [
+            "Which of our office controls must change for OT?",
+            "NIST SP 800-82",
+            "The OT overlay and the notes on safety and timing"
+          ],
+          ["Which risk do we fix first?", "The team's own assessment", "Likelihood and consequence scored for this plant"]
+        ]
+      },
+      "steps": [
+        "The team scopes the new line and lists its assets, network paths and threat surface.",
+        "It splits the line into zones and rates each zone and conduit. The 62443 series is the source for the target levels it takes to supplier talks.",
+        "For the site program it uses NIST SP 800-82 and its overlay as the starting list of tailored controls. Its own scores of likelihood and consequence set the order of work."
+      ]
+    },
+    "trap": {
+      "wrong": "Meeting the ISA/IEC 62443 series means buying certified products and ticking the list, so the plant is secure and the assessment is done.",
+      "why": "A certificate or report covers one product or one process at a stated level. The zones, conduits, settings and daily operation of the plant decide what level the installation reaches. Each source is also a method to apply with judgment, not a fixed checklist: the team judges every requirement against this plant's risk, safety needs and timing."
+    },
+    "checkIds": ["so1-2-3-mcq-023", "so1-2-3-mcq-024", "so1-2-3-mcq-025", "so1-2-3-mcq-001", "so1-2-3-mcq-015"]
   }
 ]

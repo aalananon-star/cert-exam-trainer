@@ -1287,5 +1287,206 @@
     "acronyms": [],
     "searchTerm": "recovery log timeline minutes",
     "status": "approved"
+  },
+  {
+    "id": "so1-6-6-diagram-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "An engineering workstation in a plant's supervisory zone is infected, and the process must stay safe and running. For fields 1 to 5, choose the containment or recovery action that belongs at each numbered point of the network.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 5,
+          "y": 10,
+          "w": 125,
+          "h": 60,
+          "text": "Engineering workstation (infected)"
+        },
+        {
+          "id": "n2",
+          "x": 160,
+          "y": 10,
+          "w": 125,
+          "h": 60,
+          "text": "Supervisory switch"
+        },
+        {
+          "id": "n3",
+          "x": 315,
+          "y": 10,
+          "w": 125,
+          "h": 60,
+          "text": "Zone firewall (conduit)"
+        },
+        {
+          "id": "n4",
+          "x": 470,
+          "y": 10,
+          "w": 125,
+          "h": 60,
+          "text": "Controller zone (PLCs)"
+        },
+        {
+          "id": "n5",
+          "x": 5,
+          "y": 150,
+          "w": 125,
+          "h": 60,
+          "text": "Backup server (offline copies)"
+        },
+        {
+          "id": "n6",
+          "x": 160,
+          "y": 150,
+          "w": 125,
+          "h": 60,
+          "text": "Industrial DMZ jump host"
+        },
+        {
+          "id": "n7",
+          "x": 315,
+          "y": 150,
+          "w": 125,
+          "h": 60,
+          "text": "Business network"
+        },
+        {
+          "id": "n8",
+          "x": 470,
+          "y": 150,
+          "w": 125,
+          "h": 60,
+          "text": "Local operator panel"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n2",
+          "to": "n6"
+        },
+        {
+          "from": "n5",
+          "to": "n6"
+        },
+        {
+          "from": "n6",
+          "to": "n7"
+        },
+        {
+          "from": "n4",
+          "to": "n8"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 162,
+          "y": 72,
+          "name": "Supervisory switch: the port of the infected host"
+        },
+        {
+          "id": "z2",
+          "x": 317,
+          "y": 72,
+          "name": "Zone firewall: the conduit into the controllers"
+        },
+        {
+          "id": "z3",
+          "x": 472,
+          "y": 72,
+          "name": "Controller zone: the process while that conduit is shut"
+        },
+        {
+          "id": "z4",
+          "x": 7,
+          "y": 212,
+          "name": "Backup server: getting the workstation's files back"
+        },
+        {
+          "id": "z5",
+          "x": 162,
+          "y": 212,
+          "name": "Industrial DMZ jump host: the accounts that reach the plant"
+        }
+      ],
+      "labels": [
+        {
+          "id": "poweroff",
+          "text": "Power off every controller in the zone"
+        },
+        {
+          "id": "restore",
+          "text": "Restore from the verified offline copy"
+        },
+        {
+          "id": "block",
+          "text": "Block the supervisory zone's traffic at the firewall"
+        },
+        {
+          "id": "unplug",
+          "text": "Unplug the whole supervisory switch"
+        },
+        {
+          "id": "suspend",
+          "text": "Suspend the accounts that use the jump host"
+        },
+        {
+          "id": "manual",
+          "text": "Run the process on manual at the local panel"
+        },
+        {
+          "id": "isolate",
+          "text": "Disable the port and leave the host powered on"
+        },
+        {
+          "id": "newest",
+          "text": "Restore from the newest copy on the plant network"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "isolate",
+        "z2": "block",
+        "z3": "manual",
+        "z4": "restore",
+        "z5": "suspend"
+      }
+    },
+    "explanation": "Containment stops the spread while the process stays safe. Disabling the infected host's port isolates only that machine and keeps its memory for evidence, whereas unplugging the whole switch would blind the operators. A block at the zone firewall closes the conduit, and the controllers run on manual at the local panel instead of being powered off, which would upset the process. Suspending the jump host accounts removes a path back in. Recovery comes later and starts from a verified offline copy, because the newest copy on the plant network may already carry the malware.",
+    "partExplanations": {
+      "z1": "Disabling the port isolates only the infected host and leaves it powered on so its memory can be examined.",
+      "z2": "A block at the zone firewall closes the conduit that the infected host could use to reach the controllers.",
+      "z3": "With the conduit shut, operators hold the process on manual at the local panel, so it stays safe and running.",
+      "z4": "A verified offline copy was out of the malware's reach, so it is a safe source for recovery.",
+      "z5": "Suspending the accounts that use the jump host removes a way back in for stolen credentials."
+    },
+    "acronyms": [
+      "DMZ",
+      "PLC"
+    ],
+    "searchTerm": "contain and recover infected workstation",
+    "status": "approved"
   }
 ]

@@ -666,5 +666,251 @@
     "acronyms": [],
     "searchTerm": "asset register table questions",
     "status": "approved"
+  },
+  {
+    "id": "so1-5-1-hotspot-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "5.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A plant keeps one inventory row per device, with columns for the asset, its owner, firmware version, location and support status. A row is flawed when a field is blank, unknown or not assessed, or names a person who has left. Select all flawed rows.",
+    "payload": {
+      "width": 480,
+      "height": 360,
+      "nodes": [
+        {
+          "id": "legend",
+          "x": 10,
+          "y": 10,
+          "w": 460,
+          "h": 40,
+          "text": "Asset | Owner | Firmware | Location | Support"
+        },
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "text": "PLC-9 | Diaz (left) | 3.0 | Panel B1 | Active"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "text": "Fan VFD-2 | Eng | 2.0 | Panel C1 | Active"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "text": "VFD-5 | Eng | 2.0 | (blank) | Active"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "text": "Pump PLC-14 | Ops | 3.2 | Panel C2 | Active"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "text": "RTU-12 | Water | 4.1 | Site 3 | Not assessed"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "text": "PLC-30 | Maint | 1.1 | Panel B3 | EOL 2025"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "text": "Tank HMI-3 | Ops | 7.2 | Panel A1 | Active"
+        },
+        {
+          "id": "n8",
+          "x": 250,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "text": "RTU-15 | Water | 4.1 | Pump site 5 | Active"
+        },
+        {
+          "id": "n9",
+          "x": 10,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "text": "RTU-7 | Maint | unknown | Site 3 | Active"
+        },
+        {
+          "id": "n10",
+          "x": 250,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "text": "Historian 1 | Ops | 5.4 | Rack 2 | Active"
+        },
+        {
+          "id": "n11",
+          "x": 10,
+          "y": 310,
+          "w": 220,
+          "h": 40,
+          "text": "Switch 11 | Net | 6.0 | Panel B2 | EOL 2026"
+        },
+        {
+          "id": "n12",
+          "x": 250,
+          "y": 310,
+          "w": 220,
+          "h": 40,
+          "text": "PLC-21 | (blank) | 2.8 | Panel D1 | Active"
+        }
+      ],
+      "spots": [
+        {
+          "id": "a09",
+          "x": 10,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "name": "PLC-9 | Diaz (left) | 3.0 | Panel B1 | Active"
+        },
+        {
+          "id": "a02",
+          "x": 250,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "name": "Fan VFD-2 | Eng | 2.0 | Panel C1 | Active"
+        },
+        {
+          "id": "a05",
+          "x": 10,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "name": "VFD-5 | Eng | 2.0 | (blank) | Active"
+        },
+        {
+          "id": "a14",
+          "x": 250,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "name": "Pump PLC-14 | Ops | 3.2 | Panel C2 | Active"
+        },
+        {
+          "id": "a12",
+          "x": 10,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "name": "RTU-12 | Water | 4.1 | Site 3 | Not assessed"
+        },
+        {
+          "id": "a30",
+          "x": 250,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "name": "PLC-30 | Maint | 1.1 | Panel B3 | EOL 2025"
+        },
+        {
+          "id": "a03",
+          "x": 10,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "name": "Tank HMI-3 | Ops | 7.2 | Panel A1 | Active"
+        },
+        {
+          "id": "a15",
+          "x": 250,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "name": "RTU-15 | Water | 4.1 | Pump site 5 | Active"
+        },
+        {
+          "id": "a07",
+          "x": 10,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "name": "RTU-7 | Maint | unknown | Site 3 | Active"
+        },
+        {
+          "id": "hist1",
+          "x": 250,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "name": "Historian 1 | Ops | 5.4 | Rack 2 | Active"
+        },
+        {
+          "id": "sw11",
+          "x": 10,
+          "y": 310,
+          "w": 220,
+          "h": 40,
+          "name": "Switch 11 | Net | 6.0 | Panel B2 | EOL 2026"
+        },
+        {
+          "id": "a21",
+          "x": 250,
+          "y": 310,
+          "w": 220,
+          "h": 40,
+          "name": "PLC-21 | (blank) | 2.8 | Panel D1 | Active"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "a09",
+        "a05",
+        "a12",
+        "a07",
+        "a21"
+      ]
+    },
+    "explanation": "A complete inventory row names an owner, a firmware version, a location and a support status, and each value must still be true. The rows with a blank owner, an unknown version, a blank location or a support status never assessed are missing an attribute, and the row whose owner has left is stale. Rows with an end-of-life date are complete: the device is obsolete, but its obsolescence is recorded, and an old version number that is written down is still a recorded attribute.",
+    "partExplanations": {
+      "a21": "A blank owner means no one is accountable for the device.",
+      "a07": "An unknown firmware version blocks any check of the device against an advisory.",
+      "a05": "A blank location leaves a technician hunting for the device on the plant floor.",
+      "a09": "An owner who has left the company is a stale entry with no one behind it.",
+      "a12": "A support status that was never assessed leaves the obsolescence risk unrecorded."
+    },
+    "acronyms": [
+      "EOL",
+      "HMI",
+      "PLC",
+      "RTU",
+      "VFD"
+    ],
+    "searchTerm": "asset inventory missing stale attributes",
+    "status": "approved"
   }
 ]

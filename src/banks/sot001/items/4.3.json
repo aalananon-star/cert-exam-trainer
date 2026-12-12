@@ -1351,5 +1351,399 @@
     "acronyms": [],
     "searchTerm": "firmware backup review table",
     "status": "approved"
+  },
+  {
+    "id": "so1-4-3-hotspot-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "A pump station controller will run unattended for six months. Program changes are made only on planned visits, so no one should be able to change the program or the mode from the panel or the network in between, and unused interfaces should be closed. Select all settings that meet this goal.",
+    "payload": {
+      "width": 480,
+      "height": 360,
+      "nodes": [
+        {
+          "id": "legend",
+          "x": 10,
+          "y": 10,
+          "w": 460,
+          "h": 40,
+          "text": "Controller front panel: possible settings"
+        },
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "text": "Front USB port: locked blocker fitted"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "text": "Memory card slot: card left in, open"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "text": "Serial service port: disabled in settings"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "text": "Key switch set to Remote"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "text": "Spare Ethernet port 2: disabled in settings"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "text": "Memory card slot: locked cover fitted"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "text": "Spare Ethernet port 2: enabled, no cable"
+        },
+        {
+          "id": "n8",
+          "x": 250,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "text": "Key switch set to Run"
+        },
+        {
+          "id": "n9",
+          "x": 10,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "text": "Front USB port: open for field laptops"
+        },
+        {
+          "id": "n10",
+          "x": 250,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "text": "Control network port 1: disabled"
+        },
+        {
+          "id": "n11",
+          "x": 10,
+          "y": 310,
+          "w": 220,
+          "h": 40,
+          "text": "Key switch set to Program"
+        },
+        {
+          "id": "n12",
+          "x": 250,
+          "y": 310,
+          "w": 220,
+          "h": 40,
+          "text": "Serial service port: enabled, no password"
+        }
+      ],
+      "spots": [
+        {
+          "id": "usb_lock",
+          "x": 10,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "name": "Front USB port: locked blocker fitted"
+        },
+        {
+          "id": "card_open",
+          "x": 250,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "name": "Memory card slot: card left in, open"
+        },
+        {
+          "id": "ser_off",
+          "x": 10,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "name": "Serial service port: disabled in settings"
+        },
+        {
+          "id": "remote",
+          "x": 250,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "name": "Key switch set to Remote"
+        },
+        {
+          "id": "eth2_off",
+          "x": 10,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "name": "Spare Ethernet port 2: disabled in settings"
+        },
+        {
+          "id": "card_lock",
+          "x": 250,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "name": "Memory card slot: locked cover fitted"
+        },
+        {
+          "id": "eth2_on",
+          "x": 10,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "name": "Spare Ethernet port 2: enabled, no cable"
+        },
+        {
+          "id": "run",
+          "x": 250,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "name": "Key switch set to Run"
+        },
+        {
+          "id": "usb_open",
+          "x": 10,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "name": "Front USB port: open for field laptops"
+        },
+        {
+          "id": "eth1_off",
+          "x": 250,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "name": "Control network port 1: disabled"
+        },
+        {
+          "id": "prog",
+          "x": 10,
+          "y": 310,
+          "w": 220,
+          "h": 40,
+          "name": "Key switch set to Program"
+        },
+        {
+          "id": "ser_on",
+          "x": 250,
+          "y": 310,
+          "w": 220,
+          "h": 40,
+          "name": "Serial service port: enabled, no password"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "usb_lock",
+        "ser_off",
+        "eth2_off",
+        "card_lock",
+        "run"
+      ]
+    },
+    "explanation": "A controller that runs unattended belongs in the Run position, where it executes its program and refuses mode changes and program edits from the panel and the network. Program stops execution for edits, and Remote lets software change the mode and send a program. Unused interfaces should be closed: locked blockers on the USB port and the memory card slot, and the spare Ethernet and serial service ports disabled. Leaving them open invites tampering, and disabling the control network port would stop the controller from doing its job.",
+    "partExplanations": {
+      "run": "Run keeps the program executing and blocks mode and program changes until someone with the key visits.",
+      "usb_lock": "A locked blocker stops a stranger from plugging a drive into the front USB port.",
+      "eth2_off": "A spare network port that is disabled cannot be used to reach the controller.",
+      "card_lock": "A locked cover keeps anyone from swapping the memory card that holds the program.",
+      "ser_off": "Disabling the serial service port removes an unneeded way to read or change the controller."
+    },
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "PLC key switch run mode hardening",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-terminal-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "An engineering workstation at a water plant is in its yearly hardware security review. The engineering project files live under `/srv/projects`. The technician has run two commands, shown below. Review the terminal, then complete each step.",
+    "payload": {
+      "output": [
+        "tech@eng-ws03:~$ mokutil --sb-state",
+        "SecureBoot disabled",
+        "tech@eng-ws03:~$ lsblk -n -o name,type,fstype,mountpoints",
+        "nvme0n1                  disk",
+        "├─nvme0n1p1              part vfat        /boot/efi",
+        "├─nvme0n1p2              part ext4        /boot",
+        "├─nvme0n1p3              part crypto_LUKS",
+        "│ └─cryptroot            crypt ext4       /",
+        "└─nvme0n1p4              part ext4        /srv/projects"
+      ],
+      "steps": [
+        {
+          "id": "boot",
+          "label": "What does the first command show about boot protection?",
+          "options": [
+            {
+              "id": "on",
+              "text": "Secure Boot is on, so the firmware starts only boot code that carries a trusted signature"
+            },
+            {
+              "id": "legacy",
+              "text": "The firmware runs in legacy mode, so no Secure Boot state can be read from this command"
+            },
+            {
+              "id": "off",
+              "text": "Secure Boot is off, so the firmware starts a boot loader without checking its signature"
+            },
+            {
+              "id": "expired",
+              "text": "Secure Boot is on, but its keys have expired, so the boot loader goes unchecked"
+            }
+          ]
+        },
+        {
+          "id": "volume",
+          "label": "Which volume holds the project files without encryption?",
+          "options": [
+            {
+              "id": "root",
+              "text": "The volume named cryptroot, mounted at the root of the file system"
+            },
+            {
+              "id": "projects",
+              "text": "The partition nvme0n1p4, mounted at /srv/projects for the project files"
+            },
+            {
+              "id": "efi",
+              "text": "The partition nvme0n1p1, mounted at /boot/efi for the boot loader"
+            },
+            {
+              "id": "none",
+              "text": "No volume, because every partition on the drive shows an encrypted file system type"
+            }
+          ]
+        },
+        {
+          "id": "cipher",
+          "label": "Type a command that shows the cipher and key size of the open encrypted volume named cryptroot"
+        },
+        {
+          "id": "fix",
+          "label": "Choose the best set of changes for this workstation",
+          "options": [
+            {
+              "id": "bootonly",
+              "text": "Encrypt the small boot partition and keep Secure Boot off so that updates still install"
+            },
+            {
+              "id": "cleartpm",
+              "text": "Clear the TPM so that the disk key is no longer stored on the workstation"
+            },
+            {
+              "id": "leave",
+              "text": "Leave both settings alone, because encryption on the root volume covers the project files"
+            },
+            {
+              "id": "both",
+              "text": "Turn Secure Boot on, set a firmware setup password, and encrypt the project partition"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "boot": [
+          "off"
+        ],
+        "volume": [
+          "projects"
+        ],
+        "cipher": [
+          "cryptsetup status cryptroot",
+          "cryptsetup -v status cryptroot",
+          "cryptsetup --verbose status cryptroot",
+          "cryptsetup status /dev/mapper/cryptroot",
+          "cryptsetup -v status /dev/mapper/cryptroot",
+          "cryptsetup --verbose status /dev/mapper/cryptroot",
+          "cryptsetup luksDump /dev/nvme0n1p3",
+          "/usr/sbin/cryptsetup status cryptroot",
+          "/usr/sbin/cryptsetup -v status cryptroot",
+          "/usr/sbin/cryptsetup --verbose status cryptroot",
+          "/usr/sbin/cryptsetup status /dev/mapper/cryptroot",
+          "/usr/sbin/cryptsetup -v status /dev/mapper/cryptroot",
+          "/usr/sbin/cryptsetup --verbose status /dev/mapper/cryptroot",
+          "/usr/sbin/cryptsetup luksDump /dev/nvme0n1p3",
+          "sudo cryptsetup status cryptroot",
+          "sudo cryptsetup -v status cryptroot",
+          "sudo cryptsetup --verbose status cryptroot",
+          "sudo cryptsetup status /dev/mapper/cryptroot",
+          "sudo cryptsetup -v status /dev/mapper/cryptroot",
+          "sudo cryptsetup --verbose status /dev/mapper/cryptroot",
+          "sudo cryptsetup luksDump /dev/nvme0n1p3",
+          "sudo /usr/sbin/cryptsetup status cryptroot",
+          "sudo /usr/sbin/cryptsetup -v status cryptroot",
+          "sudo /usr/sbin/cryptsetup --verbose status cryptroot",
+          "sudo /usr/sbin/cryptsetup status /dev/mapper/cryptroot",
+          "sudo /usr/sbin/cryptsetup -v status /dev/mapper/cryptroot",
+          "sudo /usr/sbin/cryptsetup --verbose status /dev/mapper/cryptroot",
+          "sudo /usr/sbin/cryptsetup luksDump /dev/nvme0n1p3"
+        ],
+        "fix": [
+          "both"
+        ]
+      }
+    },
+    "explanation": "`SecureBoot disabled` means the firmware starts a boot loader without checking its signature, so tampered boot code could run before the operating system. `lsblk` shows that the root volume `cryptroot` sits on a `crypto_LUKS` partition, but the project files live on `nvme0n1p4`, plain `ext4`, so anyone who removes the drive can read them; the small boot partitions are left clear so that the firmware can read them and hold no project files. `cryptsetup status cryptroot` prints the cipher, key size and backing device of the open volume. The fix is to turn Secure Boot on, protect firmware setup with a password and encrypt the project partition; encrypting only the boot partition, clearing the TPM or trusting root encryption alone each leaves a gap, and a legacy-mode reading does not fit this output.",
+    "partExplanations": {
+      "boot": "`SecureBoot disabled` means boot code is not checked against a trusted signature.",
+      "volume": "Only the root volume sits on a `crypto_LUKS` partition; `nvme0n1p4` is plain `ext4`.",
+      "cipher": "`cryptsetup status` with the mapped name prints the cipher, key size and device of an open volume.",
+      "fix": "Secure Boot, a firmware password and encryption of the project partition close both gaps."
+    },
+    "acronyms": [
+      "TPM"
+    ],
+    "searchTerm": "secure boot and disk encryption check",
+    "status": "approved"
   }
 ]

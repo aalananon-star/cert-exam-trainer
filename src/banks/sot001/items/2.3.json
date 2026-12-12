@@ -1312,5 +1312,349 @@
     "acronyms": [],
     "searchTerm": "risk treatment choice",
     "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-023",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "A plant owner is told that the ISA/IEC 62443 series applies to its control systems. What is the series?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A catalog of attacker techniques used to model threats to controllers"
+        },
+        {
+          "id": "b",
+          "text": "A product certificate that a plant buys once to cover every controller it owns"
+        },
+        {
+          "id": "c",
+          "text": "A family of standards for securing industrial automation and control systems"
+        },
+        {
+          "id": "d",
+          "text": "A law that fines any plant that skips a fixed list of network controls"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The ISA/IEC 62443 series is a family of standards for securing industrial automation and control systems. Its parts cover general concepts, policies and procedures, system requirements and component requirements, and they speak to asset owners, service providers and product makers. A catalog of attacker techniques describes threats, not security requirements. A certificate can cover one product or one process, so it cannot stand in for the plant's own design and operation, and the series is a set of standards, not a law with fines.",
+    "acronyms": [
+      "IEC",
+      "ISA"
+    ],
+    "searchTerm": "ISA IEC 62443 standards series",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-024",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "A team starts an OT security program and finds NIST SP 800-82 on its reading list. What is that publication?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Guidance that tailors the NIST controls to OT, given its safety and timing needs"
+        },
+        {
+          "id": "b",
+          "text": "A scale that sets a protection grade for each zone, from casual misuse to determined attack"
+        },
+        {
+          "id": "c",
+          "text": "A list of approved vendors whose controllers may join a plant network"
+        },
+        {
+          "id": "d",
+          "text": "A test report that rates how well each controller resists attack"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "NIST SP 800-82 is guidance for securing operational technology. It weighs the usual security controls against the safety, availability and timing needs of OT, and it adapts the NIST control catalog to OT through an overlay. A graded protection scale for zones belongs to the IEC 62443 series, not to this guide. The publication does not approve vendors, and it is not a test report on any product.",
+    "acronyms": [
+      "IEC",
+      "NIST",
+      "OT",
+      "SP"
+    ],
+    "searchTerm": "NIST SP 800-82 OT guide",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-mcq-025",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "A plant owner plans two documents. Document one sets the security level each zone must reach and binds the integrator and the suppliers. Document two guides the owner's own OT program by tailoring the NIST controls. Which pairing of source to document is right?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "NIST SP 800-82 for document one and the IEC 62443 series for document two"
+        },
+        {
+          "id": "b",
+          "text": "NIST SP 800-82 for both documents, because it is the guide written for operational technology"
+        },
+        {
+          "id": "c",
+          "text": "The IEC 62443 series for both documents, because it is the series written for control systems"
+        },
+        {
+          "id": "d",
+          "text": "The IEC 62443 series for document one and NIST SP 800-82 for document two"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The IEC 62443 series gives requirement sets and security levels for zones, conduits, systems and components, so an owner can write them into contracts with integrators and suppliers. NIST SP 800-82 is a guide: it tailors the NIST controls to OT through an overlay, which suits the owner's own program. The swapped pairing fails because the guide is not the graded requirement set, and the series does not adapt the NIST control catalog. Using either source alone for both documents leaves one need unmet.",
+    "acronyms": [
+      "IEC",
+      "NIST",
+      "OT",
+      "SP"
+    ],
+    "searchTerm": "choose IEC 62443 or NIST 800-82",
+    "status": "approved"
+  },
+  {
+    "id": "so1-2-3-hotspot-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A plant team rates each risk for likelihood and impact on the scales shown. Its policy calls a risk High only when likelihood is Likely or Frequent and impact is Major or Severe. Select all register rows that are rated High.",
+    "payload": {
+      "width": 480,
+      "height": 310,
+      "nodes": [
+        {
+          "id": "legend",
+          "x": 10,
+          "y": 10,
+          "w": 460,
+          "h": 40,
+          "text": "Likelihood: Rare, Unlikely, Possible, Likely, Frequent. Impact: Minor, Moderate, Major, Severe."
+        },
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "text": "R6 Expired certificate: Possible, Moderate"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "text": "R7 Rogue USB on an HMI: Frequent, Major"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "text": "R10 Setpoint error: Frequent, Severe"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "text": "R8 Flooded relay room: Rare, Severe"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "text": "R2 Open vendor session: Likely, Major"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "text": "R9 Weak Wi-Fi key: Possible, Major"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "text": "R5 Unlabeled ports: Frequent, Moderate"
+        },
+        {
+          "id": "n8",
+          "x": 250,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "text": "R1 Stale badge list: Frequent, Minor"
+        },
+        {
+          "id": "n9",
+          "x": 10,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "text": "R4 SCADA ransomware: Likely, Severe"
+        },
+        {
+          "id": "n10",
+          "x": 250,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "text": "R3 Spare PLC theft: Unlikely, Major"
+        }
+      ],
+      "spots": [
+        {
+          "id": "r6",
+          "x": 10,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "name": "R6 Expired certificate: Possible, Moderate"
+        },
+        {
+          "id": "r7",
+          "x": 250,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "name": "R7 Rogue USB on an HMI: Frequent, Major"
+        },
+        {
+          "id": "r10",
+          "x": 10,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "name": "R10 Setpoint error: Frequent, Severe"
+        },
+        {
+          "id": "r8",
+          "x": 250,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "name": "R8 Flooded relay room: Rare, Severe"
+        },
+        {
+          "id": "r2",
+          "x": 10,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "name": "R2 Open vendor session: Likely, Major"
+        },
+        {
+          "id": "r9",
+          "x": 250,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "name": "R9 Weak Wi-Fi key: Possible, Major"
+        },
+        {
+          "id": "r5",
+          "x": 10,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "name": "R5 Unlabeled ports: Frequent, Moderate"
+        },
+        {
+          "id": "r1",
+          "x": 250,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "name": "R1 Stale badge list: Frequent, Minor"
+        },
+        {
+          "id": "r4",
+          "x": 10,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "name": "R4 SCADA ransomware: Likely, Severe"
+        },
+        {
+          "id": "r3",
+          "x": 250,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "name": "R3 Spare PLC theft: Unlikely, Major"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "r7",
+        "r10",
+        "r2",
+        "r4"
+      ]
+    },
+    "explanation": "Under this policy a risk is High only when both variables are high: likelihood Likely or Frequent and impact Major or Severe. The four rows that meet both tests are High. A frequent risk with a minor or moderate impact, a severe risk that is rare, and a major risk that is only Possible or Unlikely each miss one test, so a big value on one scale does not make the risk High.",
+    "partExplanations": {
+      "r2": "Likely meets the likelihood test and Major meets the impact test.",
+      "r4": "Likely and Severe both clear the policy bars.",
+      "r7": "Frequent and Major both clear the policy bars.",
+      "r10": "Frequent and Severe are the top of both scales."
+    },
+    "acronyms": [
+      "HMI",
+      "PLC",
+      "SCADA",
+      "USB"
+    ],
+    "searchTerm": "qualitative risk matrix likelihood impact",
+    "status": "approved"
   }
 ]

@@ -1388,5 +1388,213 @@
     ],
     "searchTerm": "choose feed or format situation",
     "status": "approved"
+  },
+  {
+    "id": "so1-3-4-terminal-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "An ISAC sent an advisory about a remote-access tool aimed at plant engineering workstations. The analyst saved the advisory's IOCs, one per line, in `advisory-1412.txt`, and exported the night's DMZ firewall connection log as `conn.log`. Review the terminal, then complete each step.",
+    "payload": {
+      "output": [
+        "analyst@sec-ws01:~/triage$ ls",
+        "advisory-1412.txt  conn.log",
+        "analyst@sec-ws01:~/triage$ cat advisory-1412.txt",
+        "203.0.113.45",
+        "198.51.100.77",
+        "update-cdn.example.net",
+        "analyst@sec-ws01:~/triage$ cat conn.log",
+        "2026-12-03T01:52:10Z eng-ws03.plant.example 10.20.4.15 -> 10.20.2.40:44818 tcp allow",
+        "2026-12-03T02:14:07Z eng-ws03.plant.example 10.20.4.15 -> 203.0.113.45:443 tcp allow",
+        "2026-12-03T02:20:31Z hist-01.plant.example 10.20.2.10 -> 10.30.1.5:123 udp allow",
+        "2026-12-03T02:44:08Z eng-ws03.plant.example 10.20.4.15 -> 203.0.113.45:443 tcp allow",
+        "2026-12-03T03:10:55Z hmi-02.plant.example 10.20.3.22 -> 10.20.2.10:1433 tcp allow",
+        "2026-12-03T03:14:09Z eng-ws03.plant.example 10.20.4.15 -> 203.0.113.45:443 tcp allow",
+        "2026-12-03T03:31:40Z hist-01.plant.example 10.20.2.10 -> 198.51.100.200:443 tcp allow"
+      ],
+      "steps": [
+        {
+          "id": "find",
+          "label": "Type a command that prints the lines of conn.log that contain any entry from advisory-1412.txt, treating each entry as plain text and not as a pattern"
+        },
+        {
+          "id": "reading",
+          "label": "Which statement do the matching lines support?",
+          "options": [
+            {
+              "id": "nomatch",
+              "text": "No host matched, because the listed domain name is missing from the log"
+            },
+            {
+              "id": "onehost",
+              "text": "Only eng-ws03 reached a listed address, three times about 30 minutes apart"
+            },
+            {
+              "id": "twohosts",
+              "text": "Both eng-ws03 and hist-01 reached listed addresses, so two hosts are suspect"
+            },
+            {
+              "id": "normal",
+              "text": "The firewall allowed every contact, so the matches are normal traffic"
+            }
+          ]
+        },
+        {
+          "id": "domain",
+          "label": "The advisory also lists a domain name. Which log would show a host looking it up?",
+          "options": [
+            {
+              "id": "changes",
+              "text": "The change history of the firewall rule set"
+            },
+            {
+              "id": "tags",
+              "text": "The tag archive kept on the plant historian"
+            },
+            {
+              "id": "ports",
+              "text": "The port counters kept on the plant switches"
+            },
+            {
+              "id": "resolver",
+              "text": "The query log of the plant DNS resolver"
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "label": "Choose the best action",
+          "options": [
+            {
+              "id": "contain",
+              "text": "Block the address, isolate eng-ws03 but keep it powered on, and begin incident response"
+            },
+            {
+              "id": "reimage",
+              "text": "Power eng-ws03 off now and reimage it at once, before anyone can examine its disk or memory"
+            },
+            {
+              "id": "closecase",
+              "text": "Block the address at the firewall and close the case, because the three contacts have already ended"
+            },
+            {
+              "id": "wait",
+              "text": "Wait for a second advisory to confirm the address, and take no action until it arrives"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "find": [
+          "grep -F -f advisory-1412.txt conn.log",
+          "grep -F -f advisory-1412.txt ./conn.log",
+          "cat conn.log | grep -F -f advisory-1412.txt",
+          "grep -F -f advisory-1412.txt < conn.log",
+          "grep -f advisory-1412.txt -F conn.log",
+          "grep -f advisory-1412.txt -F ./conn.log",
+          "cat conn.log | grep -f advisory-1412.txt -F",
+          "grep -f advisory-1412.txt -F < conn.log",
+          "grep -Ff advisory-1412.txt conn.log",
+          "grep -Ff advisory-1412.txt ./conn.log",
+          "cat conn.log | grep -Ff advisory-1412.txt",
+          "grep -Ff advisory-1412.txt < conn.log",
+          "grep -F --file=advisory-1412.txt conn.log",
+          "grep -F --file=advisory-1412.txt ./conn.log",
+          "cat conn.log | grep -F --file=advisory-1412.txt",
+          "grep -F --file=advisory-1412.txt < conn.log",
+          "grep --fixed-strings -f advisory-1412.txt conn.log",
+          "grep --fixed-strings -f advisory-1412.txt ./conn.log",
+          "cat conn.log | grep --fixed-strings -f advisory-1412.txt",
+          "grep --fixed-strings -f advisory-1412.txt < conn.log",
+          "grep --fixed-strings --file=advisory-1412.txt conn.log",
+          "grep --fixed-strings --file=advisory-1412.txt ./conn.log",
+          "cat conn.log | grep --fixed-strings --file=advisory-1412.txt",
+          "grep --fixed-strings --file=advisory-1412.txt < conn.log",
+          "grep --file=advisory-1412.txt --fixed-strings conn.log",
+          "grep --file=advisory-1412.txt --fixed-strings ./conn.log",
+          "cat conn.log | grep --file=advisory-1412.txt --fixed-strings",
+          "grep --file=advisory-1412.txt --fixed-strings < conn.log",
+          "grep -f advisory-1412.txt --fixed-strings conn.log",
+          "grep -f advisory-1412.txt --fixed-strings ./conn.log",
+          "cat conn.log | grep -f advisory-1412.txt --fixed-strings",
+          "grep -f advisory-1412.txt --fixed-strings < conn.log",
+          "grep -F --file advisory-1412.txt conn.log",
+          "grep -F --file advisory-1412.txt ./conn.log",
+          "cat conn.log | grep -F --file advisory-1412.txt",
+          "grep -F --file advisory-1412.txt < conn.log",
+          "grep --fixed-strings --file advisory-1412.txt conn.log",
+          "grep --fixed-strings --file advisory-1412.txt ./conn.log",
+          "cat conn.log | grep --fixed-strings --file advisory-1412.txt",
+          "grep --fixed-strings --file advisory-1412.txt < conn.log",
+          "grep -n -F -f advisory-1412.txt conn.log",
+          "grep -n -F -f advisory-1412.txt ./conn.log",
+          "cat conn.log | grep -n -F -f advisory-1412.txt",
+          "grep -n -F -f advisory-1412.txt < conn.log",
+          "grep -nF -f advisory-1412.txt conn.log",
+          "grep -nF -f advisory-1412.txt ./conn.log",
+          "cat conn.log | grep -nF -f advisory-1412.txt",
+          "grep -nF -f advisory-1412.txt < conn.log",
+          "grep -nFf advisory-1412.txt conn.log",
+          "grep -nFf advisory-1412.txt ./conn.log",
+          "cat conn.log | grep -nFf advisory-1412.txt",
+          "grep -nFf advisory-1412.txt < conn.log",
+          "grep -F -n -f advisory-1412.txt conn.log",
+          "grep -F -n -f advisory-1412.txt ./conn.log",
+          "cat conn.log | grep -F -n -f advisory-1412.txt",
+          "grep -F -n -f advisory-1412.txt < conn.log",
+          "grep -Fn -f advisory-1412.txt conn.log",
+          "grep -Fn -f advisory-1412.txt ./conn.log",
+          "cat conn.log | grep -Fn -f advisory-1412.txt",
+          "grep -Fn -f advisory-1412.txt < conn.log",
+          "grep -F -f advisory-1412.txt -n conn.log",
+          "grep -F -f advisory-1412.txt -n ./conn.log",
+          "cat conn.log | grep -F -f advisory-1412.txt -n",
+          "grep -F -f advisory-1412.txt -n < conn.log",
+          "grep -F -f ./advisory-1412.txt conn.log",
+          "grep -F -f ./advisory-1412.txt ./conn.log",
+          "grep -Ff ./advisory-1412.txt conn.log",
+          "fgrep -f advisory-1412.txt conn.log",
+          "cat conn.log | fgrep -f advisory-1412.txt",
+          "fgrep -f advisory-1412.txt < conn.log",
+          "fgrep -n -f advisory-1412.txt conn.log",
+          "cat conn.log | fgrep -n -f advisory-1412.txt",
+          "fgrep -n -f advisory-1412.txt < conn.log",
+          "fgrep -nf advisory-1412.txt conn.log",
+          "cat conn.log | fgrep -nf advisory-1412.txt",
+          "fgrep -nf advisory-1412.txt < conn.log"
+        ],
+        "reading": [
+          "onehost"
+        ],
+        "domain": [
+          "resolver"
+        ],
+        "action": [
+          "contain"
+        ]
+      }
+    },
+    "explanation": "`grep -F -f advisory-1412.txt conn.log` reads each line of the advisory file as plain text and prints every log line that contains one; `-F` keeps the dots in an address from acting as wildcards. Only `203.0.113.45` matches, and only from `eng-ws03`, at 30-minute intervals that look like beaconing; `198.51.100.200` is a near miss that does not equal `198.51.100.77`, so `hist-01` is not implicated. A domain indicator cannot match a log that records only addresses, so the DNS resolver query log is the place to look for it. The right response is to block the address, isolate the workstation while it stays powered so that memory and disk keep their evidence, and start incident response; powering off and reimaging destroys evidence, closing the case ignores a host that is probably compromised, and waiting leaves the beacon running.",
+    "partExplanations": {
+      "find": "`grep -F -f` takes its search strings from the advisory file and matches them as plain text.",
+      "reading": "Only `203.0.113.45` is listed, and only `eng-ws03` contacted it, at 30-minute intervals.",
+      "domain": "A host resolves a name before it connects, so the resolver query log records the lookup.",
+      "action": "Cut the outside path and keep the host powered so evidence survives, then run incident response."
+    },
+    "acronyms": [
+      "DMZ",
+      "DNS",
+      "IOC",
+      "ISAC"
+    ],
+    "searchTerm": "grep indicators against connection log",
+    "status": "approved"
   }
 ]

@@ -227,6 +227,8 @@ export interface ShippedLessonsOptions {
   count?: number;
   /** Every objective has exactly this many lessons, when that is the plan. */
   perObjective?: number;
+  /** Objectives that carry more lessons than `perObjective`: how many more, so the totals stay exact. A lesson counts for every objective it names. */
+  extraPerObjective?: Record<string, number>;
   /** Lessons here teach with a rule and words only: no formula and no diagram. */
   noDiagrams?: boolean;
 }
@@ -242,7 +244,8 @@ export function describeShippedLessons(meta: ExamMeta, items: Question[], lesson
         if (opts.perObjective !== undefined) {
           const counts = new Map<string, number>();
           for (const l of lessons) for (const o of l.objectiveIds) counts.set(o, (counts.get(o) ?? 0) + 1);
-          expect(meta.objectives.filter((o) => counts.get(o.id) !== opts.perObjective).map((o) => `${o.id}: ${counts.get(o.id) ?? 0}`)).toEqual([]);
+          const want = (id: string) => opts.perObjective! + (opts.extraPerObjective?.[id] ?? 0);
+          expect(meta.objectives.filter((o) => counts.get(o.id) !== want(o.id)).map((o) => `${o.id}: ${counts.get(o.id) ?? 0}, want ${want(o.id)}`)).toEqual([]);
         }
         if (opts.count !== undefined) expect(lessons).toHaveLength(opts.count);
       });
