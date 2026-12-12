@@ -1,11 +1,28 @@
-# NEXT: the seven-exam queue (A+, Linux+, PenTest+, Cloud+, Network+, Server+)
+# NEXT: draft the 220-1202 objectives (A+ Core 2 is registered, bank empty)
+
+**A+ Core 2 registered (2026-12-12):** the eighth exam is in the app with an empty bank, not deployed. Do not deploy
+until it has items, because the card would show 0 questions.
+- `docs/sources/220-1202.md` holds the facts, the 36 objectives, the domain scope, the 200 printed acronyms and the two
+  notes (Windows 10/11 in scope; 2.6 is a printed ten-step order).
+- `src/banks/aplus2/` holds `meta.ts` (four domains 28/28/23/21, 36 objectives, 200 printed acronyms), `meta.test.ts`,
+  `fixture.ts` (four Core 2 questions), `items.ts`, `questions.ts`, `bank.test.ts` and 36 empty item files.
+- Registered in `paths.ts` (`220-1202` -> `aplus2`/`a2`), `metas.ts`, `index.ts`, `paths.test.ts`,
+  `tests/e2e/bounds.spec.ts` and `scripts/hashes-lib.test.ts`; five `a2-` tips in `src/tips/list.ts`.
+- Plan: `docs/superpowers/plans/2026-12-12-aplus-core2-bank.md`. Quota 26 per objective (22 MCQ + 4 PBQ), 936 items,
+  108 lessons (three per objective).
+- Green: `npx vitest run src/banks/aplus2 src/banks/paths.test.ts src/banks/registry.test.ts src/tips
+  scripts/hashes-lib.test.ts` (75 passed, 2 skipped), `tsc --noEmit`, `npm run lint`.
+- Next: Task 3, domain 1 (1.1–1.11, 286 items), one agent per objective, `check-drafts` after each objective and
+  `npx vitest run src/banks/aplus2` after the domain.
+
+## (history) the seven-exam queue (A+, Linux+, PenTest+, Cloud+, Network+, Server+)
 
 **Queue written 2026-12-12:** `docs/superpowers/plans/2026-12-12-next-exams-queue.md`. Versions checked against
 CompTIA's pages that day: A+ 220-1201 and 220-1202 (V15, 2025-03-25), Linux+ XK0-006 (V8), PenTest+ PT0-003 (V3),
 Cloud+ CV0-004, Server+ SK0-005. Network+ N10-009 and Server+ SK0-005 are held because their successors (N10-010 in
 2027-04 to 2027-06, SK0-006 in Summer 2027) arrive before a build could be worth much. Build order: A+ Core 2, A+
-Core 1, Linux+, PenTest+, Cloud+, then Network+ and Server+ on their new versions. Nothing is registered yet; each
-build needs its objectives PDF in `_WorkingData/<cert>/` first.
+Core 1, Linux+, PenTest+, Cloud+, then Network+ and Server+ on their new versions. A+ Core 2 is now registered and
+empty; each further build needs its objectives PDF in `_WorkingData/<cert>/` first.
 
 # SOT-001 (SecOT+) is live (release 57d528a9440e); SY0-801 is live too
 

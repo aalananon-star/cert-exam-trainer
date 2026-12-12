@@ -10,6 +10,7 @@ describe('bank paths', () => {
     expect(BANKS['DS0-002']).toEqual({ dir: 'datasys', idPrefix: 'ds2' });
     expect(BANKS['SY0-801']).toEqual({ dir: 'sy801', idPrefix: 'sy8' });
     expect(BANKS['SOT-001']).toEqual({ dir: 'sot001', idPrefix: 'so1' });
+    expect(BANKS['220-1202']).toEqual({ dir: 'aplus2', idPrefix: 'a2' });
   });
 
   it('builds item id prefixes from exam, objective and type', () => {
@@ -20,6 +21,7 @@ describe('bank paths', () => {
     expect(itemIdPrefix('DS0-002', '6.2', 'mcq-single')).toBe('ds2-6-2-mcq-');
     expect(itemIdPrefix('SY0-801', '2.6', 'pbq-order')).toBe('sy8-2-6-order-');
     expect(itemIdPrefix('SOT-001', '4.5', 'pbq-config')).toBe('so1-4-5-config-');
+    expect(itemIdPrefix('220-1202', '1.10', 'mcq-single')).toBe('a2-1-10-mcq-');
   });
 
   it('throws on an unknown exam', () => {

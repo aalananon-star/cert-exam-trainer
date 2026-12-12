@@ -10,6 +10,7 @@ export const BANKS: Record<string, { dir: string; idPrefix: string }> = {
   'DS0-002': { dir: 'datasys', idPrefix: 'ds2' },
   'SY0-801': { dir: 'sy801', idPrefix: 'sy8' },
   'SOT-001': { dir: 'sot001', idPrefix: 'so1' },
+  '220-1202': { dir: 'aplus2', idPrefix: 'a2' },
 };
 
 export function bankFor(code: string): { dir: string; idPrefix: string } {

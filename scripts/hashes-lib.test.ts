@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { listExams } from '../src/banks';
+import { aplus2Items } from '../src/banks/aplus2/items';
 import { autoOpsItems } from '../src/banks/autoops/items';
 import { cysaItems } from '../src/banks/cysa/items';
 import { dataSysItems } from '../src/banks/datasys/items';
@@ -21,7 +22,7 @@ import { localHashes } from '../src/integrity/local';
 import { HASHES_BRANCH, HASHES_FILE, nextManifest, type ExamDiff, type Manifest } from '../src/integrity/manifest';
 import { describeChanges, publishHashes, readPublished, releaseHashes, shippedHashes, waitForPublished, type ReleaseOptions } from './hashes-lib';
 
-const ITEMS: Record<string, Question[]> = { 'DA0-002': dataPlusItems, 'CY0-001': secAiItems, 'AT0-001': autoOpsItems, 'CS0-004': cysaItems, 'DS0-002': dataSysItems, 'SY0-801': sy801Items, 'SOT-001': sot001Items };
+const ITEMS: Record<string, Question[]> = { 'DA0-002': dataPlusItems, 'CY0-001': secAiItems, 'AT0-001': autoOpsItems, 'CS0-004': cysaItems, 'DS0-002': dataSysItems, 'SY0-801': sy801Items, 'SOT-001': sot001Items, '220-1202': aplus2Items };
 
 describe('shippedHashes', { timeout: 60_000 }, () => {
   const fromDisk = shippedHashes(process.cwd());

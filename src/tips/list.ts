@@ -814,4 +814,34 @@ export const TIPS: readonly Tip[] = [
     exam: 'SOT-001',
     text: 'Read what the process is doing in the stem before you read the options: running, stopped for a shutdown, or already unsafe. The process state removes half the wrong options.',
   },
+  {
+    id: 'a2-command-tool-match',
+    group: 'study',
+    exam: '220-1202',
+    text: 'Learn each command with the job it does: ipconfig for the address, ping for reach, nslookup for a name, sfc for a system file, gpupdate for policy. The exam asks which tool to reach for, not what each switch does.',
+  },
+  {
+    id: 'a2-order-before-you-run',
+    group: 'test-room',
+    exam: '220-1202',
+    text: 'On a sequence task, find the step that protects data or the user first, and the step that only makes sense last, such as testing or telling the user. Those two ends settle most of the order.',
+  },
+  {
+    id: 'a2-say-what-the-symptom-proves',
+    group: 'study',
+    exam: '220-1202',
+    text: 'Turn each symptom into the cause it points at. Random pop-ups and a changed home page fit a browser hijack, while slow boot and disk errors fit a failing drive. Name the cause before you read the options.',
+  },
+  {
+    id: 'a2-standard-versus-emergency',
+    group: 'study',
+    exam: '220-1202',
+    text: 'Sort a change by its risk, not its size. A repeated, pre-approved task is a standard change. A fix that must run tonight, outside the window and without a test, is an emergency change that still needs a rollback plan.',
+  },
+  {
+    id: 'a2-pace-core-two',
+    group: 'test-room',
+    exam: '220-1202',
+    text: 'You have {minutes} minutes for up to {maxQuestions} questions, and you need a scaled score of at least {passingScore} to pass. About a minute a question leaves room for the hands-on tasks, so do not sit on one long scenario.',
+  },
 ];
