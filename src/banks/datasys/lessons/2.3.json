@@ -85,7 +85,7 @@
       "Put the database in a private subnet. It has no route from the internet, and only the hosts that need it can reach it.",
       "Allow one port from one source. A rule that permits the database port only from the application subnet enforces the design; a rule that permits it from any address does not.",
       "Reach the database yourself through a controlled path: a virtual private network (VPN) or a jump host on a management subnet. Do not open the database port to the internet so that an administrator can work from home.",
-      "A cloud region can span more than one zone. Copies in two zones survive the loss of one data centre, and the provider copies the data between them, so the service stays up without a wider rule."
+      "A cloud region can span more than one zone. Copies in two zones can survive the loss of one data centre. A managed service can keep the second copy in step when you choose that option, and the rules do not have to get wider."
     ],
     "example": {
       "intro": "A team writes the rules for the subnet of a payroll database. The payroll servers sit in their own subnet and the administrators work from a management subnet.",

@@ -13,7 +13,7 @@
     ],
     "rule": [
       "Prompt engineering changes the request, not the model: the instructions, the examples, the output format and the role the assistant should take. It is the cheapest control and the first one to try.",
-      "Sampling settings decide how much variation a reply has. A temperature above zero gives different answers to the same prompt. For extraction and other repeatable work, set it to zero so the same input gives the same output.",
+      "Sampling settings decide how much variation a reply has. A temperature above zero gives different answers to the same prompt. For extraction and other repeatable work, set it to zero so that the same input gives the same or nearly the same output.",
       "The context window is the fixed amount of text a request can hold. In a long chat the oldest turns fall out of it, which is why a detail from the first message is lost. Restate the key facts or summarize the earlier turns.",
       "An ungrounded answer invents detail that fits the pattern. A precise figure that appears in no supplied document is the classic sign. Ask for quotes from the source text and check each claim against it.",
       "Generated code and `SQL` need the same review. The model may name tables or columns that do not exist, so validate against the live schema and run the code against a copy before it touches production."
@@ -49,7 +49,7 @@
     },
     "trap": {
       "wrong": "Setting the temperature to zero makes the answers correct.",
-      "why": "A low setting makes the reply repeatable, not true. The same wrong column or invented figure comes back every time, which can look like confidence. Correctness comes from grounding the answer in supplied text and checking it."
+      "why": "A low setting makes the reply more repeatable, not true. The same wrong column or invented figure comes back every time, which can look like confidence. Correctness comes from grounding the answer in supplied text and checking it."
     },
     "checkIds": [
       "ds2-6-3-mcq-009",

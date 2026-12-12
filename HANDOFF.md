@@ -15,8 +15,9 @@ Playwright tests, including the bounds checks of every exam at 360 and 1280 px.
 independent reviewer. The lessons passed the structure, checkId, acronym and bounds tests, and a word-overlap check for
 examples that restate a linked question, but had no second full read and no check against outside sources.
 
-**Still open:** DataSys+ lessons had no second full read after the edits; `ds2-3-3-mcq-022` compares
-`upper(last_name) = 'smith'`, which can match nothing. The three worktrees can be removed once the owner agrees.
+**Open items closed (2026-12-12, later):** `ds2-3-3-mcq-022` now compares `lower(last_name)`; all 60 DataSys+ lessons had
+a second full read (small fixes in 1.3, 2.3, 4.2 and 6.3); the three worktrees are removed (their branches stay, and the
+A+ drafts are in `content-drafts/aplus-finish/`). Nothing is open except the weak spots above.
 
 **Tools** (git-ignored, `content-drafts/lessons/aplus2/`): `tool.mts keys|acr|check`, `overlap.cjs`. The lesson JSON is
 the source of truth: `drop.cjs` edited the linked checks after `build.cjs`, so do not rebuild from the `src-*.cjs` files.
