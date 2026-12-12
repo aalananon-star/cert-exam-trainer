@@ -1,0 +1,186 @@
+[
+  {
+    "id": "a2-4-incident-evidence",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Incident response and evidence",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "meaning": [
+      "When a computer may hold evidence of a crime or a serious policy breach, the way it is handled decides whether the evidence can be trusted."
+    ],
+    "rule": [
+      "Report through the company process. Management, with legal advice, decides about law enforcement.",
+      "Chain of custody records every person who held an item, when and why.",
+      "Order of volatility: collect what disappears first, such as memory contents, before what stays on disk.",
+      "Copy a drive through a write blocker and compare hashes of the original and the copy. Work on the copy.",
+      "Document each action with time and name.",
+      "Do not browse the suspect system more than needed, because it changes the data."
+    ],
+    "example": {
+      "intro": "A manager hands a technician a company phone and says it may have been used to leak files.",
+      "table": {
+        "caption": "Handling record",
+        "head": [
+          "Time",
+          "Person",
+          "Action"
+        ],
+        "rows": [
+          [
+            "09:05",
+            "Manager",
+            "Hands over the phone"
+          ],
+          [
+            "09:07",
+            "Technician",
+            "Bags and labels it"
+          ],
+          [
+            "09:30",
+            "Security officer",
+            "Signs for the sealed bag"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician records the handover before doing anything else.",
+        "The phone is not explored.",
+        "Each new holder signs the record."
+      ]
+    },
+    "trap": {
+      "wrong": "The technician should investigate first and tell management when sure.",
+      "why": "Early exploring can change evidence. Report first and follow the process."
+    },
+    "checkIds": [
+      "a2-4-6-mcq-001",
+      "a2-4-6-mcq-002",
+      "a2-4-6-mcq-003",
+      "a2-4-6-mcq-004",
+      "a2-4-6-mcq-005"
+    ]
+  },
+  {
+    "id": "a2-4-licensing-drm",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Licences and digital rights",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "meaning": [
+      "Software and media come with terms. Using them outside those terms is a legal risk."
+    ],
+    "rule": [
+      "An End-user License Agreement (EULA) sets the terms that a user accepts to use software.",
+      "A perpetual licence lets you use a version with no end date. A subscription ends unless renewed.",
+      "A personal-use licence does not cover company use. A corporate licence does.",
+      "Open-source licences allow use and change under stated conditions. Check them before you redistribute.",
+      "Digital rights management (DRM) technically limits copying or playback.",
+      "Unlicensed software found on a company computer is reported through the company process."
+    ],
+    "example": {
+      "intro": "A small firm wants to install a photo editor on three computers.",
+      "table": {
+        "caption": "Licence check",
+        "head": [
+          "Question",
+          "Answer needed"
+        ],
+        "rows": [
+          [
+            "Is business use allowed",
+            "Yes"
+          ],
+          [
+            "How many devices",
+            "At least three"
+          ],
+          [
+            "Does it end",
+            "Note the renewal date"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician reads the terms before installing.",
+        "The licence count and keys are recorded with the assets.",
+        "The renewal date is added to the calendar."
+      ]
+    },
+    "trap": {
+      "wrong": "Free software can be used anywhere without reading the terms.",
+      "why": "Free of charge can still mean personal use only, or conditions on sharing."
+    },
+    "checkIds": [
+      "a2-4-6-mcq-006",
+      "a2-4-6-mcq-007",
+      "a2-4-6-mcq-008",
+      "a2-4-6-mcq-009",
+      "a2-4-6-mcq-010"
+    ]
+  },
+  {
+    "id": "a2-4-data-policy",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Regulated data and company policy",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "meaning": [
+      "Some data is protected by law or contract. Policies tell staff how to handle it and the systems."
+    ],
+    "rule": [
+      "Personally identifiable information (PII) identifies a person, such as a name with an address or a government number.",
+      "Card payment data and healthcare data are regulated. Keep only what is needed and protect it.",
+      "Retention rules say how long data is kept and when it is destroyed.",
+      "A non-disclosure agreement (NDA) keeps information confidential. A Mutual Non-Disclosure Agreement (MNDA) binds both sides.",
+      "An acceptable use policy (AUP) states what users may do with company systems.",
+      "A splash screen at sign-in shows the rules and records that the user accepted them."
+    ],
+    "example": {
+      "intro": "A clinic reviews a shared laptop.",
+      "table": {
+        "caption": "Data and rule",
+        "head": [
+          "Data",
+          "Rule"
+        ],
+        "rows": [
+          [
+            "Patient notes",
+            "Regulated, retention period applies"
+          ],
+          [
+            "Staff passport scans",
+            "Personal identifiers, restrict access"
+          ],
+          [
+            "Public leaflet",
+            "No restriction"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician labels what is sensitive.",
+        "Access is limited to those who need it.",
+        "Old records are removed only as the retention rule allows."
+      ]
+    },
+    "trap": {
+      "wrong": "Deleting data early is always the safest way to protect privacy.",
+      "why": "Retention rules may require keeping it. Delete only when the policy allows."
+    },
+    "checkIds": [
+      "a2-4-6-mcq-011",
+      "a2-4-6-mcq-012",
+      "a2-4-6-mcq-013",
+      "a2-4-6-mcq-014",
+      "a2-4-6-mcq-015"
+    ]
+  }
+]

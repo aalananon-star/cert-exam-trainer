@@ -1,0 +1,194 @@
+[
+  {
+    "id": "a2-4-change-request",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "The change request and risk",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "meaning": [
+      "Change management stops well-meant changes from causing outages. A request describes the change before it happens."
+    ],
+    "rule": [
+      "The request states the purpose and the scope: what will change and what will not.",
+      "It names the affected systems and the impact on users.",
+      "Risk analysis considers what could go wrong and gives a risk level.",
+      "It names the responsible people and the planned date and time.",
+      "A documented business process says who asks, approves and tests.",
+      "A clear request lets the change board judge the need and the risk."
+    ],
+    "example": {
+      "intro": "A technician wants to replace an old network switch.",
+      "table": {
+        "caption": "Request fields",
+        "head": [
+          "Field",
+          "Content"
+        ],
+        "rows": [
+          [
+            "Purpose",
+            "The old switch drops connections"
+          ],
+          [
+            "Scope",
+            "One switch in the reception cabinet"
+          ],
+          [
+            "Impact",
+            "Reception offline for about twenty minutes"
+          ],
+          [
+            "Risk",
+            "Low, with a spare kept"
+          ]
+        ]
+      },
+      "steps": [
+        "The affected users are listed.",
+        "A time outside opening hours is proposed.",
+        "The request goes to the board with the rollback steps."
+      ]
+    },
+    "trap": {
+      "wrong": "A small change needs no written record.",
+      "why": "Small changes can still cause outages. Records show what changed when something breaks."
+    },
+    "checkIds": [
+      "a2-4-2-mcq-012",
+      "a2-4-2-mcq-013",
+      "a2-4-2-mcq-014",
+      "a2-4-2-mcq-015",
+      "a2-4-2-mcq-019"
+    ]
+  },
+  {
+    "id": "a2-4-change-types-approval",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Change types, approval and timing",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "meaning": [
+      "Not every change takes the same route. The type decides how it is approved and when it is done."
+    ],
+    "rule": [
+      "A standard change is common, low risk and approved in advance.",
+      "A normal change goes to the change board for approval.",
+      "An emergency change fixes an urgent problem. It is approved quickly and still recorded.",
+      "A maintenance window is a planned time when changes are least disruptive.",
+      "A change freeze blocks non-urgent changes during busy or risky periods.",
+      "A large change may be split into smaller ones with their own dates."
+    ],
+    "example": {
+      "intro": "Four requests arrive in one week.",
+      "table": {
+        "caption": "Request and type",
+        "head": [
+          "Request",
+          "Type"
+        ],
+        "rows": [
+          [
+            "Add a user to a mail group, a routine task",
+            "Standard"
+          ],
+          [
+            "Upgrade the accounting server",
+            "Normal"
+          ],
+          [
+            "Patch a flaw under active attack",
+            "Emergency"
+          ],
+          [
+            "Rename a printer during a freeze",
+            "Waits until the freeze ends"
+          ]
+        ]
+      },
+      "steps": [
+        "The routine task follows its approved steps.",
+        "The server upgrade waits for the board and a window.",
+        "The urgent patch is approved outside the normal meeting and documented."
+      ]
+    },
+    "trap": {
+      "wrong": "An emergency change needs no documentation because it is urgent.",
+      "why": "It still needs a record and a way back. Paperwork can be completed quickly but not skipped."
+    },
+    "checkIds": [
+      "a2-4-2-mcq-004",
+      "a2-4-2-mcq-005",
+      "a2-4-2-mcq-006",
+      "a2-4-2-mcq-007",
+      "a2-4-2-mcq-008"
+    ]
+  },
+  {
+    "id": "a2-4-change-test-rollback",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Testing, rollback and closing a change",
+    "objectiveIds": [
+      "4.2"
+    ],
+    "meaning": [
+      "Before a change reaches live systems, the team prepares to test it and to undo it."
+    ],
+    "rule": [
+      "Test in a sandbox or on a spare system that cannot harm live work.",
+      "A backup plan copies the data and settings first.",
+      "A rollback plan says how to return to the old state, step by step.",
+      "Peer review lets another technician check the steps.",
+      "After the change, the end users confirm that their work is possible: user acceptance.",
+      "Record the result and close the change, whether it succeeded or was rolled back."
+    ],
+    "example": {
+      "intro": "A team plans a new version of the booking software.",
+      "table": {
+        "caption": "Order of work",
+        "head": [
+          "Step",
+          "Action"
+        ],
+        "rows": [
+          [
+            "1",
+            "Install on a test computer"
+          ],
+          [
+            "2",
+            "Back up the live database"
+          ],
+          [
+            "3",
+            "Write the rollback steps and have them reviewed"
+          ],
+          [
+            "4",
+            "Change, then ask reception to book a test visit"
+          ]
+        ]
+      },
+      "steps": [
+        "The test finds a report that no longer prints, and it is fixed first.",
+        "The backup is checked before the window starts.",
+        "Reception confirms the booking works, and the change is closed."
+      ]
+    },
+    "trap": {
+      "wrong": "A backup and a rollback plan are the same thing.",
+      "why": "A backup is a copy of data or settings. A rollback plan is the set of steps that restores the old state."
+    },
+    "checkIds": [
+      "a2-4-2-mcq-001",
+      "a2-4-2-mcq-002",
+      "a2-4-2-mcq-009",
+      "a2-4-2-mcq-010",
+      "a2-4-2-mcq-011"
+    ]
+  }
+]

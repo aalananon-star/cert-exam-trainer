@@ -1,0 +1,169 @@
+[
+  {
+    "id": "a2-4-backup-types",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Full, incremental, differential and synthetic backups",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "meaning": [
+      "The backup type decides how long a backup takes, how much space it uses and how many sets a restore needs."
+    ],
+    "rule": [
+      "A full backup copies all selected data. It is the largest and the easiest to restore.",
+      "An incremental backup copies what changed since the previous backup of any type. It is small, but a restore needs the full and every incremental after it.",
+      "A differential backup copies what changed since the last full. It grows each day, but a restore needs only the full and the latest differential.",
+      "A synthetic full is built by the backup server from the last full and the later incrementals, without reading the source again.",
+      "An image backup captures the whole disk, including the operating system and applications."
+    ],
+    "example": {
+      "intro": "A studio runs a full backup each Saturday and then another type each weekday. A file must be restored on Wednesday evening.",
+      "table": {
+        "caption": "Sets needed",
+        "head": [
+          "Weekday type",
+          "Sets to load"
+        ],
+        "rows": [
+          [
+            "Incremental",
+            "Saturday full, then every set since, in order"
+          ],
+          [
+            "Differential",
+            "Saturday full and Wednesday's set only"
+          ]
+        ]
+      },
+      "steps": [
+        "With incrementals, the backups are quick but the restore has more steps.",
+        "With differentials, each night takes longer but the restore is short.",
+        "The studio chooses by which time matters more."
+      ]
+    },
+    "trap": {
+      "wrong": "A differential holds only the changes since yesterday.",
+      "why": "It holds every change since the last full. The incremental is the one that holds changes since the previous backup."
+    },
+    "checkIds": [
+      "a2-4-3-mcq-001",
+      "a2-4-3-mcq-004",
+      "a2-4-3-mcq-014",
+      "a2-4-3-mcq-022"
+    ]
+  },
+  {
+    "id": "a2-4-backup-restore-testing",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Restoring and testing backups",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "meaning": [
+      "A backup is only useful if it can be restored. Plan where the restore goes and test it."
+    ],
+    "rule": [
+      "An in-place restore overwrites the current data with the backup. Use it to return a failed system to its earlier state.",
+      "A restore to another location keeps the current files and puts the old ones beside them.",
+      "Test restores on a schedule and after changes to the backup job or software.",
+      "Open the restored files to prove that they are readable and complete.",
+      "For an incremental restore, load the full first, then each incremental in date order."
+    ],
+    "example": {
+      "intro": "A user wants last month's budget sheet but has since edited the current one.",
+      "table": {
+        "caption": "Choices",
+        "head": [
+          "Restore type",
+          "Effect"
+        ],
+        "rows": [
+          [
+            "In place",
+            "The current sheet is replaced"
+          ],
+          [
+            "Alternative location",
+            "Both versions are kept"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician restores to a separate folder.",
+        "The user compares the two sheets.",
+        "Only the needed figures are copied across."
+      ]
+    },
+    "trap": {
+      "wrong": "If the backup job reports success, no test is needed.",
+      "why": "A job can report success while files are missing or cannot be read. A test restore proves it."
+    },
+    "checkIds": [
+      "a2-4-3-mcq-006",
+      "a2-4-3-mcq-007",
+      "a2-4-3-mcq-008",
+      "a2-4-3-mcq-009",
+      "a2-4-3-mcq-015"
+    ]
+  },
+  {
+    "id": "a2-4-backup-rotation-placement",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Rotation schemes and where copies live",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "meaning": [
+      "Keeping several versions in several places protects against both mistakes and disasters."
+    ],
+    "rule": [
+      "The 3-2-1 rule: three copies of the data, on two kinds of media, with one offsite.",
+      "Grandfather-Father-Son (GFS) keeps daily, weekly and monthly sets for different lengths of time.",
+      "An onsite copy restores quickly. An offsite copy survives a fire, flood or theft at the site.",
+      "A cloud or remote copy counts as offsite.",
+      "Ransomware can encrypt any copy that the computer can reach. Keep one copy that it cannot reach.",
+      "Back up mobile computers when they connect, so that travel does not leave gaps."
+    ],
+    "example": {
+      "intro": "An accountant's office designs its protection.",
+      "table": {
+        "caption": "Copy and purpose",
+        "head": [
+          "Copy",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "Live data on the server",
+            "Daily work"
+          ],
+          [
+            "Nightly set on a local device",
+            "Fast restore"
+          ],
+          [
+            "Weekly set kept at another site, offline",
+            "Survives fire and ransomware"
+          ]
+        ]
+      },
+      "steps": [
+        "The office counts three copies on two kinds of media.",
+        "One set leaves the building each week.",
+        "Monthly sets are kept longer for old records."
+      ]
+    },
+    "trap": {
+      "wrong": "A second copy on a drive beside the server protects against fire.",
+      "why": "Both can burn or flood together. One copy must be somewhere else."
+    },
+    "checkIds": [
+      "a2-4-3-mcq-010",
+      "a2-4-3-mcq-013",
+      "a2-4-3-mcq-018"
+    ]
+  }
+]

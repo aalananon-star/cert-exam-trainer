@@ -1,0 +1,181 @@
+[
+  {
+    "id": "a2-4-remote-desktop-shell",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Remote desktop and command access",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "meaning": [
+      "Remote access lets a technician work on a computer from elsewhere. Choose by the system and by whether you need a screen or a command line."
+    ],
+    "rule": [
+      "Remote Desktop Protocol (RDP) gives the full Windows desktop. The computer that accepts the session needs Pro or higher.",
+      "Secure Shell (SSH) gives an encrypted command line, common on Linux.",
+      "Virtual Network Computer (VNC) shares a screen across many operating systems. Basic versions may not encrypt.",
+      "Simple Protocol for Independent Computing Environments (SPICE) is used to reach the console of virtual machines.",
+      "Windows Remote Management (WinRM) runs commands on Windows computers and is used by management tools.",
+      "A virtual private network (VPN) creates the secure path into the office network first."
+    ],
+    "example": {
+      "intro": "A technician at home supports three office systems.",
+      "table": {
+        "caption": "Target and tool",
+        "head": [
+          "Target",
+          "Tool"
+        ],
+        "rows": [
+          [
+            "Windows desktop with a graphical setting",
+            "VPN, then remote desktop"
+          ],
+          [
+            "Linux web server",
+            "Secure shell"
+          ],
+          [
+            "Console of a new virtual machine",
+            "The console protocol of the host"
+          ]
+        ]
+      },
+      "steps": [
+        "The secure path is opened first.",
+        "The tool matches the system.",
+        "Each session is ended and the computer left locked."
+      ]
+    },
+    "trap": {
+      "wrong": "Every computer with Windows can accept a remote desktop session.",
+      "why": "Home editions cannot host one. Check the edition."
+    },
+    "checkIds": [
+      "a2-4-9-mcq-003",
+      "a2-4-9-mcq-005",
+      "a2-4-9-mcq-006"
+    ]
+  },
+  {
+    "id": "a2-4-remote-management-tools",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Management, sharing and file transfer tools",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "meaning": [
+      "Other tools manage many computers, share a screen with a person or move files."
+    ],
+    "rule": [
+      "Remote monitoring and management (RMM) watches and patches many computers from one console.",
+      "Desktop management software deploys applications and settings across computers.",
+      "Screen-sharing software lets a helper see the user's screen live.",
+      "Videoconferencing software can show a screen in a meeting. Admit only the invited people.",
+      "File transfer software moves large files and can resume after a break.",
+      "A management agent with high rights is a valuable target. Protect its console strongly."
+    ],
+    "example": {
+      "intro": "A service company chooses tools for three jobs.",
+      "table": {
+        "caption": "Job and tool",
+        "head": [
+          "Job",
+          "Tool"
+        ],
+        "rows": [
+          [
+            "Patch 300 computers",
+            "Monitoring and management platform"
+          ],
+          [
+            "Show a user how to use a form",
+            "Screen sharing"
+          ],
+          [
+            "Send a large log file",
+            "File transfer"
+          ]
+        ]
+      },
+      "steps": [
+        "Each tool is approved before use.",
+        "Sharing sessions start only with the user's consent.",
+        "Management accounts have their own sign-in protection."
+      ]
+    },
+    "trap": {
+      "wrong": "Screen sharing and unattended remote control are the same thing.",
+      "why": "Sharing needs a person to start it and shows the whole screen. Unattended access can connect with nobody there, so it needs stronger control."
+    },
+    "checkIds": [
+      "a2-4-9-mcq-004",
+      "a2-4-9-mcq-007",
+      "a2-4-9-mcq-008",
+      "a2-4-9-mcq-009",
+      "a2-4-9-mcq-017"
+    ]
+  },
+  {
+    "id": "a2-4-remote-access-security",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Securing remote access",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "meaning": [
+      "A remote door into a network attracts attackers. Close it to everyone who does not need it."
+    ],
+    "rule": [
+      "Do not expose remote desktop straight to the internet. Put it behind a virtual private network (VPN).",
+      "Require multifactor authentication (MFA).",
+      "Give each technician a named account, so that actions can be traced.",
+      "For Secure Shell (SSH), use key-based sign-in and turn off password sign-in.",
+      "Tunnel an unencrypted protocol through an encrypted one.",
+      "Lock or sign off the remote computer when done.",
+      "Split tunneling sends some traffic outside the company's filters and logs. Know the policy."
+    ],
+    "example": {
+      "intro": "A firm tightens access for a support contractor.",
+      "table": {
+        "caption": "Weakness and fix",
+        "head": [
+          "Weakness",
+          "Fix"
+        ],
+        "rows": [
+          [
+            "One shared account",
+            "Named accounts"
+          ],
+          [
+            "Password only",
+            "Second factor"
+          ],
+          [
+            "Desktop service open to the internet",
+            "Access through the private network"
+          ]
+        ]
+      },
+      "steps": [
+        "The open service is closed first.",
+        "Accounts are created for each person.",
+        "Logs are reviewed after the change."
+      ]
+    },
+    "trap": {
+      "wrong": "Changing the port number of remote desktop secures it.",
+      "why": "Scanners find services on other ports. Use a secure path and strong sign-in."
+    },
+    "checkIds": [
+      "a2-4-9-mcq-010",
+      "a2-4-9-mcq-011",
+      "a2-4-9-mcq-012",
+      "a2-4-9-mcq-013",
+      "a2-4-9-mcq-018"
+    ]
+  }
+]

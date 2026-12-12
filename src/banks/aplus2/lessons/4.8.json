@@ -1,0 +1,185 @@
+[
+  {
+    "id": "a2-4-script-types",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Script files and their interpreters",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "meaning": [
+      "A script is a plain text list of commands that an interpreter runs. The file extension shows which interpreter is meant."
+    ],
+    "rule": [
+      "`.bat` is a Windows batch file for the command prompt.",
+      "`.ps1` is a PowerShell script. Double-clicking often opens it in an editor, so run it from PowerShell.",
+      "`.vbs` is VBScript, found in older Windows logon scripts.",
+      "`.sh` is a shell script for Linux and macOS.",
+      "`.js` is JavaScript, run by a browser or a JavaScript runtime.",
+      "`.py` is Python, which needs a Python interpreter installed.",
+      "Different systems often need separate scripts, because their shells differ."
+    ],
+    "example": {
+      "intro": "A technician chooses a file type for three tasks.",
+      "table": {
+        "caption": "Task and type",
+        "head": [
+          "Task",
+          "Type"
+        ],
+        "rows": [
+          [
+            "Map drives on office Windows computers",
+            "`.ps1` or `.bat`"
+          ],
+          [
+            "Rotate logs on a Linux server",
+            "`.sh`"
+          ],
+          [
+            "Process data on any system that has the interpreter",
+            "`.py`"
+          ]
+        ]
+      },
+      "steps": [
+        "The system decides the shell.",
+        "The interpreter is checked before the script is sent out.",
+        "Each script gets a comment that says what it does."
+      ]
+    },
+    "trap": {
+      "wrong": "A script file runs on any computer that can open it.",
+      "why": "The computer needs the right interpreter, and the commands must exist on that system."
+    },
+    "checkIds": [
+      "a2-4-8-mcq-001",
+      "a2-4-8-mcq-004",
+      "a2-4-8-mcq-005",
+      "a2-4-8-mcq-016"
+    ]
+  },
+  {
+    "id": "a2-4-script-uses",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Common uses of scripts",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "meaning": [
+      "Scripts save time and make repeated work consistent."
+    ],
+    "rule": [
+      "Map network drives when a user signs in.",
+      "Install applications without prompts on many computers.",
+      "Collect information such as names, disk space and updates into one file.",
+      "Restart computers or start updates on a schedule. A scheduled task runs a script at a set time.",
+      "Copy files to a backup location each night.",
+      "Start with a small test group before running on everything."
+    ],
+    "example": {
+      "intro": "A school has sixty computers to prepare each term.",
+      "table": {
+        "caption": "Task and script",
+        "head": [
+          "Task",
+          "How"
+        ],
+        "rows": [
+          [
+            "Install the reading software",
+            "Silent installer call"
+          ],
+          [
+            "Check free space",
+            "Write results to one report"
+          ],
+          [
+            "Restart overnight",
+            "Scheduled task"
+          ]
+        ]
+      },
+      "steps": [
+        "One computer is used as a test.",
+        "Results and errors are written to a log.",
+        "The script runs on the rest after the log is checked."
+      ]
+    },
+    "trap": {
+      "wrong": "A script runs by itself at a set time just because it was saved.",
+      "why": "Something must start it, such as a scheduled task or a sign-in event."
+    },
+    "checkIds": [
+      "a2-4-8-mcq-006",
+      "a2-4-8-mcq-007",
+      "a2-4-8-mcq-008",
+      "a2-4-8-mcq-009"
+    ]
+  },
+  {
+    "id": "a2-4-script-risks",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Risks of running scripts",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "meaning": [
+      "A script runs with the rights of the account that starts it, so a mistake or a hidden action has real effects."
+    ],
+    "rule": [
+      "A script from an unknown source can install malware or change settings. Read it first.",
+      "A wrong filter can delete current files. Test on a copy.",
+      "A loop without an end can use all the processor time and make the computer crash.",
+      "Do not store passwords in plain text inside a script.",
+      "Use paths that every intended user can reach.",
+      "Run scripts with no more rights than they need."
+    ],
+    "example": {
+      "intro": "A technician reviews a cleanup script before use.",
+      "table": {
+        "caption": "Review points",
+        "head": [
+          "Check",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "What does it delete",
+            "Avoid data loss"
+          ],
+          [
+            "How does the loop stop",
+            "Avoid a hung computer"
+          ],
+          [
+            "Is there a password inside",
+            "Avoid leaking it"
+          ],
+          [
+            "Which account runs it",
+            "Limit the damage"
+          ]
+        ]
+      },
+      "steps": [
+        "The script is read line by line.",
+        "It is run on sample folders.",
+        "Only then does it run on the server."
+      ]
+    },
+    "trap": {
+      "wrong": "A script that worked for the administrator will work for every user.",
+      "why": "Users have fewer rights and may not reach the same paths. Test as a normal user."
+    },
+    "checkIds": [
+      "a2-4-8-mcq-010",
+      "a2-4-8-mcq-011",
+      "a2-4-8-mcq-012",
+      "a2-4-8-mcq-013",
+      "a2-4-8-mcq-015"
+    ]
+  }
+]

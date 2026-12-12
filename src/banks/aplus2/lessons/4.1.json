@@ -1,0 +1,187 @@
+[
+  {
+    "id": "a2-4-ticketing",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Support tickets",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "meaning": [
+      "A ticket is the record of one support request. It lets a team route the work, share what was tried and see what keeps going wrong."
+    ],
+    "rule": [
+      "Record the user, the device and a clear description of the issue: what happens, since when and with what message.",
+      "The category says what kind of problem it is and sends it to the right team.",
+      "Severity says how much the fault affects the business. It helps to order the work.",
+      "Escalate when the fault needs rights or skills that you do not have.",
+      "Write progress notes as you work, so that the next person does not repeat steps.",
+      "Close with the resolution, in short plain sentences."
+    ],
+    "example": {
+      "intro": "A caller reports that the label printer prints blank labels.",
+      "table": {
+        "caption": "Ticket fields",
+        "head": [
+          "Field",
+          "Entry"
+        ],
+        "rows": [
+          [
+            "User and device",
+            "Caller name and printer asset tag"
+          ],
+          [
+            "Description",
+            "Blank labels since this morning, after a new roll"
+          ],
+          [
+            "Category",
+            "Printer"
+          ],
+          [
+            "Severity",
+            "Shipping is stopped"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician asks what changed and records it.",
+        "The severity is set high because orders cannot leave.",
+        "The notes show that the roll was checked before anything else."
+      ]
+    },
+    "trap": {
+      "wrong": "A short note such as printer broken is enough, because the technician can ask later.",
+      "why": "The next person may not reach the user. The ticket must carry the facts."
+    },
+    "checkIds": [
+      "a2-4-1-mcq-001",
+      "a2-4-1-mcq-002",
+      "a2-4-1-mcq-003",
+      "a2-4-1-mcq-004",
+      "a2-4-1-mcq-005"
+    ]
+  },
+  {
+    "id": "a2-4-asset-management",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Asset records and life cycle",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "meaning": [
+      "Asset management answers what the company owns, where it is, who has it and what support it still has."
+    ],
+    "rule": [
+      "An inventory list records each device. An asset tag or identifier (ID) ties the physical item to its record.",
+      "A configuration management database (CMDB) also records how items relate, such as which server runs which service.",
+      "Record the assigned user and change it when the device moves.",
+      "Keep warranty dates and software licences. They decide the cost of a repair and whether use is allowed.",
+      "Follow the procurement life cycle: request, buy, deploy, maintain and dispose. Update the record at each step."
+    ],
+    "example": {
+      "intro": "A technician receives a box of new monitors.",
+      "table": {
+        "caption": "Record at each stage",
+        "head": [
+          "Stage",
+          "Record"
+        ],
+        "rows": [
+          [
+            "Received",
+            "Serial number and purchase date"
+          ],
+          [
+            "Tagged",
+            "Asset tag"
+          ],
+          [
+            "Deployed",
+            "User and location"
+          ],
+          [
+            "Retired",
+            "Disposal method and date"
+          ]
+        ]
+      },
+      "steps": [
+        "Each monitor gets a tag before it leaves the store room.",
+        "The warranty end date is entered from the invoice.",
+        "A move later updates the location."
+      ]
+    },
+    "trap": {
+      "wrong": "The inventory only needs updating once a year.",
+      "why": "A record that is out of date gives wrong answers when a device is lost or repaired. Update it when the change happens."
+    },
+    "checkIds": [
+      "a2-4-1-mcq-006",
+      "a2-4-1-mcq-007",
+      "a2-4-1-mcq-008",
+      "a2-4-1-mcq-009",
+      "a2-4-1-mcq-010"
+    ]
+  },
+  {
+    "id": "a2-4-support-documents",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Procedures, reports and service agreements",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "meaning": [
+      "Written documents let different people do the same job the same way and show what was agreed."
+    ],
+    "rule": [
+      "A standard operating procedure (SOP) lists the steps for a repeated task, such as a custom software installation.",
+      "Onboarding and off-boarding checklists cover accounts, devices and access when people join or leave.",
+      "An incident report records what happened, the effect and what was done.",
+      "A service-level agreement (SLA) sets response and fix times. It may be internal or with an outside provider.",
+      "A knowledge base holds articles with known causes and fixes.",
+      "Review documents when the process changes."
+    ],
+    "example": {
+      "intro": "A small team has one technician who knows how to set up the till software.",
+      "table": {
+        "caption": "What to write",
+        "head": [
+          "Need",
+          "Document"
+        ],
+        "rows": [
+          [
+            "Others can install the till software",
+            "Procedure with steps"
+          ],
+          [
+            "Same fault returns",
+            "Knowledge base article"
+          ],
+          [
+            "A leaver keeps no access",
+            "Off-boarding checklist"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician writes the steps while doing an install.",
+        "A colleague follows them and reports gaps.",
+        "The document is stored where the team can find it."
+      ]
+    },
+    "trap": {
+      "wrong": "A service-level agreement is only used between two companies.",
+      "why": "Teams inside one company can also agree response times with each other."
+    },
+    "checkIds": [
+      "a2-4-1-mcq-012",
+      "a2-4-1-mcq-013",
+      "a2-4-1-mcq-014"
+    ]
+  }
+]

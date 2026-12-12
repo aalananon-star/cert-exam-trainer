@@ -1,0 +1,181 @@
+[
+  {
+    "id": "a2-4-ai-integration-use",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "AI in everyday tools and appropriate use",
+    "objectiveIds": [
+      "4.10"
+    ],
+    "meaning": [
+      "Artificial Intelligence (AI) assistants are now built into many programs. Support staff need to know what they can do and what the rules are."
+    ],
+    "rule": [
+      "Application integration means the assistant works inside another tool, such as reading an open ticket and drafting a reply.",
+      "It can only use the data it has been connected to and what it learned before its training ended.",
+      "Good uses are drafts and summaries that a person then checks.",
+      "A company policy says which tools and data are allowed and who reviews output.",
+      "Presenting generated text as your own work can be plagiarism.",
+      "A person stays responsible for what is sent."
+    ],
+    "example": {
+      "intro": "A help desk adds an assistant to its ticket system.",
+      "table": {
+        "caption": "Rules for use",
+        "head": [
+          "Use",
+          "Rule"
+        ],
+        "rows": [
+          [
+            "Draft a reply",
+            "Technician reads and edits before sending"
+          ],
+          [
+            "Summarize a long thread",
+            "Check names and dates"
+          ],
+          [
+            "Suggest a fix",
+            "Verify against the knowledge base"
+          ]
+        ]
+      },
+      "steps": [
+        "The team writes a short policy.",
+        "Staff learn which data may not be entered.",
+        "Drafts are checked before they leave."
+      ]
+    },
+    "trap": {
+      "wrong": "An assistant built into a company tool knows everything the company knows.",
+      "why": "It knows what it has been given access to. Other information is missing or guessed."
+    },
+    "checkIds": [
+      "a2-4-10-mcq-002",
+      "a2-4-10-mcq-009",
+      "a2-4-10-mcq-011",
+      "a2-4-10-mcq-016"
+    ]
+  },
+  {
+    "id": "a2-4-ai-limitations",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Limits: hallucinations, bias and accuracy",
+    "objectiveIds": [
+      "4.10"
+    ],
+    "meaning": [
+      "An assistant produces likely text. Likely is not the same as true."
+    ],
+    "rule": [
+      "A hallucination is an invented fact, name or reference that looks real.",
+      "Bias in training data can make results unfair to some people.",
+      "The same question can give different answers.",
+      "Knowledge has a date limit, so recent changes may be missing.",
+      "Summaries can leave out important points.",
+      "Check every important answer against a trusted source."
+    ],
+    "example": {
+      "intro": "A technician asks an assistant how to reset a product.",
+      "table": {
+        "caption": "Checking the answer",
+        "head": [
+          "Claim",
+          "Check"
+        ],
+        "rows": [
+          [
+            "A menu name",
+            "Look in the product"
+          ],
+          [
+            "A command",
+            "Read the vendor's documentation"
+          ],
+          [
+            "A version limit",
+            "Check the release notes"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician treats the answer as a starting point.",
+        "One claim does not match the documentation and is dropped.",
+        "The confirmed steps go into the ticket."
+      ]
+    },
+    "trap": {
+      "wrong": "A confident and detailed answer is probably correct.",
+      "why": "Style says nothing about truth. Invented details can be very specific."
+    },
+    "checkIds": [
+      "a2-4-10-mcq-003",
+      "a2-4-10-mcq-004",
+      "a2-4-10-mcq-005",
+      "a2-4-10-mcq-010",
+      "a2-4-10-mcq-013"
+    ]
+  },
+  {
+    "id": "a2-4-ai-data-privacy",
+    "exam": "220-1202",
+    "area": "4",
+    "title": "Public and private AI and data",
+    "objectiveIds": [
+      "4.10"
+    ],
+    "meaning": [
+      "Where prompts go decides what may be put in them."
+    ],
+    "rule": [
+      "A public assistant is run by a provider, who may store and read prompts.",
+      "A private Artificial Intelligence (AI) model runs where the company controls the data.",
+      "Do not paste personal, customer or secret data into a public tool.",
+      "Use company accounts and approved tools, not personal ones.",
+      "Remove names and numbers when the question does not need them.",
+      "The data source matters: the answers are only as good as what the tool reads."
+    ],
+    "example": {
+      "intro": "A technician wants help writing a difficult reply about an overdue bill.",
+      "table": {
+        "caption": "Safe and unsafe prompts",
+        "head": [
+          "Prompt content",
+          "Verdict"
+        ],
+        "rows": [
+          [
+            "Customer name and account number",
+            "Remove"
+          ],
+          [
+            "General description of an overdue bill",
+            "Acceptable"
+          ],
+          [
+            "Company price list not yet published",
+            "Keep out of public tools"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician rewrites the question without identifiers.",
+        "The approved tool is used.",
+        "The names are added back in the company system."
+      ]
+    },
+    "trap": {
+      "wrong": "A free assistant is private if no one else is using your computer.",
+      "why": "The text is sent to the provider's servers, whatever computer you use."
+    },
+    "checkIds": [
+      "a2-4-10-mcq-006",
+      "a2-4-10-mcq-007",
+      "a2-4-10-mcq-008",
+      "a2-4-10-mcq-014",
+      "a2-4-10-mcq-015"
+    ]
+  }
+]

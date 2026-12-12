@@ -25,9 +25,8 @@ describeShippedBank(aplus2Meta, aplus2Items, {
 // weighted quota for every objective. Domain 3 (23% of the exam) is weighted above domains 1, 2 and 4, so each of 3.1 to 3.4
 // holds 29 MCQs and 5 PBQs (see the plan quota test below).
 describeBankTargets(aplus2Meta, aplus2Items);
-// The plan (Task 5) ships three lessons per objective, 108 in all, with no formula and no diagram: switch on
-// `perObjective: 3, count: 108` when they land.
-describeShippedLessons(aplus2Meta, aplus2Items, lessons, { prefix: 'a2-', noDiagrams: true });
+// The plan (Task 5) ships three lessons per objective, 108 in all, with no formula and no diagram.
+describeShippedLessons(aplus2Meta, aplus2Items, lessons, { prefix: 'a2-', noDiagrams: true, perObjective: 3, count: 108 });
 
 describe('220-1202 bank plan', () => {
   it('keeps only approved items', () => {
