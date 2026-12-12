@@ -1,4 +1,27 @@
-# NEXT (2026-12-12, later): leftovers 1 to 4 are done; start at item 5
+# NEXT (2026-12-12, evening): leftovers 1 to 9 are done; ask the owner what is next
+
+**Done** (on `main`, not pushed, not deployed). `check:full` passed at `7a622b812`: 142 unit files, 1541 tests; 143
+Playwright tests, including the bounds checks of every exam at 360 and 1280 px.
+
+- Item 5, `b86e36e`: six items that mixed an acronym with its expansion now use one form. The sweep covers only mixed
+  cases of official terms.
+- Item 6, `cad7642`: Security+ 2.1, 5.4 and 5.5 checked against the V8 text; two lessons adjusted, no item changed.
+- Item 7: A+ blind review parts 2 to 9, fixes in `d065ab3`, `0858e4f`, `0d86a0e`, `0b0fa0e`; the two questions that
+  repeated the FAT32 limit were rewritten in `5cf3e57`.
+- Item 8: 108 A+ lessons (`4ac834f`, `a78eec9`, `9550a63`, `7a622b8`), and `perObjective: 3, count: 108` is on.
+  The A+ bank may now be deployed, when the owner says so.
+
+**Weak spots, for the owner to judge:** the blind review and the lessons were done by one model in one session, with no
+independent reviewer. The lessons passed the structure, checkId, acronym and bounds tests, and a word-overlap check for
+examples that restate a linked question, but had no second full read and no check against outside sources.
+
+**Still open:** DataSys+ lessons had no second full read after the edits; `ds2-3-3-mcq-022` compares
+`upper(last_name) = 'smith'`, which can match nothing. The three worktrees can be removed once the owner agrees.
+
+**Tools** (git-ignored, `content-drafts/lessons/aplus2/`): `tool.mts keys|acr|check`, `overlap.cjs`. The lesson JSON is
+the source of truth: `drop.cjs` edited the linked checks after `build.cjs`, so do not rebuild from the `src-*.cjs` files.
+
+# (earlier) 2026-12-12: leftovers 1 to 4
 
 **Done this session** (on `main`, not pushed, not deployed):
 - Item 1, `d1d8e62`: the nine diagrams pass the field-to-box rule.
