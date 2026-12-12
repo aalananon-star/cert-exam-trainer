@@ -14,7 +14,7 @@
   an exam whose printed objectives word it differently, a `form` (A+ CAC, WISP, NAS, RADIUS stay as printed, flagged).
   `src/acronyms/master.test.ts` guards it; how to add a term is in `docs/acronyms.md` ("The central table").
 - **Build:** `scripts/pwa-budget.ts` (`bankChunk`) gives each bank its own chunk in the hosted build; the main bundle is
-  0.72 MiB (budget 1 MiB) and a bank chunk may use 0.75 of the 3 MiB precache limit (`src/content/pwa-build.test.ts`).
+  0.69 MiB (717,891 B; budget 1 MiB; the largest bank chunk, SOT-001, is 1.08 MiB) and a bank chunk may use 0.75 of the 3 MiB precache limit (`src/content/pwa-build.test.ts`).
   All chunks still load at start (the bank API is synchronous), so this is a size guard, not lazy loading.
 - **Diagrams:** fields are numbered on the picture and beside each field (`DiagramView.tsx`); `diagramFieldProblems` in
   `src/content/quality.ts` checks every diagram item's stem against that.
