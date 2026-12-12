@@ -988,90 +988,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-4-10-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": [
-      "4.10"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each action into the group that fits a typical appropriate-use policy.",
-    "payload": {
-      "buckets": [
-        {
-          "id": "b1",
-          "text": "Allowed"
-        },
-        {
-          "id": "b2",
-          "text": "Not allowed"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "Draft a customer reply, then check every fact"
-        },
-        {
-          "id": "i2",
-          "text": "Paste a customer's full account record into a free public tool"
-        },
-        {
-          "id": "i3",
-          "text": "Summarize a public web page for a report"
-        },
-        {
-          "id": "i4",
-          "text": "Send a generated paragraph as your own work without a check"
-        },
-        {
-          "id": "i5",
-          "text": "Use the company private model for an internal draft"
-        },
-        {
-          "id": "i6",
-          "text": "Ask the tool to approve a supplier payment"
-        },
-        {
-          "id": "i7",
-          "text": "Remove names before asking about a complaint"
-        },
-        {
-          "id": "i8",
-          "text": "Keep a personal account for work documents"
-        }
-      ]
-    },
-    "answer": {
-      "placements": {
-        "i1": "b1",
-        "i2": "b2",
-        "i3": "b1",
-        "i4": "b2",
-        "i5": "b1",
-        "i6": "b2",
-        "i7": "b1",
-        "i8": "b2"
-      }
-    },
-    "explanation": "A checked draft, a public page, the company's own private model and a prompt with the names removed all fit a typical policy. A full customer record in a public tool, uncredited generated text, a payment approval and a personal account for work data do not.",
-    "partExplanations": {
-      "i1": "A draft with a fact check is the usual approved use.",
-      "i2": "A full customer record must not go to a public tool.",
-      "i3": "A public page holds no company or customer data.",
-      "i4": "Uncredited generated text is plagiarism.",
-      "i5": "The private model keeps the data inside the company.",
-      "i6": "A payment approval is a person's decision.",
-      "i7": "Removing the names protects the customer.",
-      "i8": "A personal account puts work data outside company control."
-    },
-    "acronyms": [],
-    "searchTerm": "assistant allowed actions policy",
-    "status": "approved"
-  },
-  {
     "id": "a2-4-10-config-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1238,5 +1154,188 @@
     "acronyms": [],
     "searchTerm": "assistant reply safe steps",
     "status": "approved"
+  },
+  {
+    "id": "a2-4-10-data-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "status": "approved",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "4.10"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "A company allows artificial intelligence (AI) assistants under two rules: customer data may go only to the company private tool, and any text that reaches a customer must be checked by a person first. Use the usage log to answer each question.",
+    "payload": {
+      "caption": "Assistant usage log, one day",
+      "columns": [
+        "Request",
+        "What was asked",
+        "Tool",
+        "Customer data in the prompt",
+        "Text sent to a customer",
+        "Checked by a person"
+      ],
+      "rows": [
+        [
+          "R1",
+          "Summarize a complaint email",
+          "Public",
+          "Yes",
+          "No",
+          "No"
+        ],
+        [
+          "R2",
+          "Draft a refund reply",
+          "Private",
+          "Yes",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "R3",
+          "Draft a delivery notice",
+          "Private",
+          "Yes",
+          "Yes",
+          "No"
+        ],
+        [
+          "R4",
+          "Explain an error message",
+          "Public",
+          "No",
+          "No",
+          "No"
+        ],
+        [
+          "R5",
+          "Write a product notice",
+          "Public",
+          "No",
+          "Yes",
+          "No"
+        ],
+        [
+          "R6",
+          "Translate a user guide",
+          "Private",
+          "No",
+          "Yes",
+          "Yes"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "count",
+          "label": "How many requests break at least one rule?",
+          "options": [
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            },
+            {
+              "id": "four",
+              "text": "4"
+            },
+            {
+              "id": "five",
+              "text": "5"
+            }
+          ]
+        },
+        {
+          "id": "privacy",
+          "label": "Which request shows the data privacy risk?",
+          "options": [
+            {
+              "id": "r2",
+              "text": "R2"
+            },
+            {
+              "id": "r1",
+              "text": "R1"
+            },
+            {
+              "id": "r3",
+              "text": "R3"
+            },
+            {
+              "id": "r5",
+              "text": "R5"
+            }
+          ]
+        },
+        {
+          "id": "private",
+          "label": "Which request shows that a private tool still needs a check, because an invented fact could reach a customer?",
+          "options": [
+            {
+              "id": "r3",
+              "text": "R3"
+            },
+            {
+              "id": "r2",
+              "text": "R2"
+            },
+            {
+              "id": "r5",
+              "text": "R5"
+            },
+            {
+              "id": "r6",
+              "text": "R6"
+            }
+          ]
+        },
+        {
+          "id": "fix",
+          "label": "Which single change would fix the most breaches in this log?",
+          "options": [
+            {
+              "id": "move",
+              "text": "Every request is moved to the company private tool"
+            },
+            {
+              "id": "strip",
+              "text": "Customer data is removed from every prompt that has it"
+            },
+            {
+              "id": "check",
+              "text": "A person checks every text sent to a customer"
+            },
+            {
+              "id": "delete",
+              "text": "Every answer is deleted from the log after one day"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "count": "three",
+        "privacy": "r1",
+        "private": "r3",
+        "fix": "check"
+      }
+    },
+    "explanation": "R1 sends customer data to a public tool, and R3 and R5 send unchecked text to a customer, so three requests break a rule; R4 stays inside the rules because nothing in it reaches a customer. R1 is the privacy risk, and R3 shows that a private tool does not remove the need for a check, since an invented fact could still reach the customer. A check on every customer text fixes two breaches, while moving to the private tool or removing customer data fixes only R1.",
+    "partExplanations": {
+      "count": "R1 breaks the data rule, and R3 and R5 break the check rule, so 3; R4 is unchecked but never reaches a customer.",
+      "privacy": "R1 puts customer data into a public tool, so private data leaves the company.",
+      "private": "R3 uses the private tool but sends unchecked text to a customer, so a hallucination could reach them.",
+      "fix": "A check on customer text fixes R3 and R5 (2 breaches); the other changes fix only R1 or none."
+    },
+    "acronyms": [
+      "AI"
+    ],
+    "searchTerm": "assistant usage policy audit"
   }
 ]

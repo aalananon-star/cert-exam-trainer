@@ -1110,90 +1110,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-4-1-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": [
-      "4.1"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each detail into the record that holds it.",
-    "payload": {
-      "buckets": [
-        {
-          "id": "b1",
-          "text": "The support ticket"
-        },
-        {
-          "id": "b2",
-          "text": "The asset record"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "The error text the user saw"
-        },
-        {
-          "id": "i2",
-          "text": "The steps that reproduce the fault"
-        },
-        {
-          "id": "i3",
-          "text": "The support tier that now owns the work"
-        },
-        {
-          "id": "i4",
-          "text": "A note of what the night shift tried"
-        },
-        {
-          "id": "i5",
-          "text": "The sticker number on the case"
-        },
-        {
-          "id": "i6",
-          "text": "The staff member who signed for the device"
-        },
-        {
-          "id": "i7",
-          "text": "The date when free repair by the maker ends"
-        },
-        {
-          "id": "i8",
-          "text": "The date when the software licence must be renewed"
-        }
-      ]
-    },
-    "answer": {
-      "placements": {
-        "i1": "b1",
-        "i2": "b1",
-        "i3": "b1",
-        "i4": "b1",
-        "i5": "b2",
-        "i6": "b2",
-        "i7": "b2",
-        "i8": "b2"
-      }
-    },
-    "explanation": "The ticket carries the fault itself: the error text, the steps to reproduce it, the owning tier and the notes from the last shift. The asset record carries what the company owns and how long it is covered: the sticker number, the holder, the warranty end and the licence renewal date.",
-    "partExplanations": {
-      "i1": "The error text describes the fault, so it goes on the ticket.",
-      "i2": "The steps that reproduce the fault go on the ticket.",
-      "i3": "The owning support tier is tracked on the ticket.",
-      "i4": "The note of work already tried goes on the ticket.",
-      "i5": "The sticker number identifies the device, so it goes in the asset record.",
-      "i6": "The person who signed for the device is recorded in the asset record.",
-      "i7": "The warranty end date belongs to the device record.",
-      "i8": "The licence renewal date belongs to the device record."
-    },
-    "acronyms": [],
-    "searchTerm": "ticket or asset record",
-    "status": "approved"
-  },
-  {
     "id": "a2-4-1-order-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1253,6 +1169,188 @@
     },
     "acronyms": [],
     "searchTerm": "new hire laptop setup order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-diagram-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A support ticket moves through the six stages shown. For each stage, choose the entry the technician makes in the ticket there.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 14,
+          "w": 160,
+          "h": 60,
+          "text": "1 User reports the fault"
+        },
+        {
+          "id": "n2",
+          "x": 220,
+          "y": 14,
+          "w": 160,
+          "h": 60,
+          "text": "2 Tier 1 sorts the ticket"
+        },
+        {
+          "id": "n3",
+          "x": 420,
+          "y": 14,
+          "w": 160,
+          "h": 60,
+          "text": "3 Tier 1 works on the fault"
+        },
+        {
+          "id": "n4",
+          "x": 420,
+          "y": 135,
+          "w": 160,
+          "h": 60,
+          "text": "4 Tier 1 cannot solve it"
+        },
+        {
+          "id": "n5",
+          "x": 220,
+          "y": 135,
+          "w": 160,
+          "h": 60,
+          "text": "5 Fix confirmed with the user"
+        },
+        {
+          "id": "n6",
+          "x": 20,
+          "y": 135,
+          "w": 160,
+          "h": 60,
+          "text": "6 After the ticket is closed"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "from": "n5",
+          "to": "n6"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 30,
+          "y": 84,
+          "name": "Stage 1: user reports"
+        },
+        {
+          "id": "z2",
+          "x": 230,
+          "y": 84,
+          "name": "Stage 2: tier 1 sorts"
+        },
+        {
+          "id": "z3",
+          "x": 430,
+          "y": 84,
+          "name": "Stage 3: tier 1 works"
+        },
+        {
+          "id": "z4",
+          "x": 430,
+          "y": 205,
+          "name": "Stage 4: tier 1 stuck"
+        },
+        {
+          "id": "z5",
+          "x": 230,
+          "y": 205,
+          "name": "Stage 5: fix confirmed"
+        },
+        {
+          "id": "z6",
+          "x": 30,
+          "y": 205,
+          "name": "Stage 6: after closing"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "Knowledge base article written"
+        },
+        {
+          "id": "l2",
+          "text": "Category and severity set"
+        },
+        {
+          "id": "l3",
+          "text": "Resolution recorded with the result"
+        },
+        {
+          "id": "l4",
+          "text": "Off-boarding checklist completed"
+        },
+        {
+          "id": "l5",
+          "text": "Description, user and device recorded"
+        },
+        {
+          "id": "l6",
+          "text": "Escalation level raised, tier 2 named"
+        },
+        {
+          "id": "l7",
+          "text": "Warranty end date changed on the asset record"
+        },
+        {
+          "id": "l8",
+          "text": "Progress note for each step tried"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l5",
+        "z2": "l2",
+        "z3": "l8",
+        "z4": "l6",
+        "z5": "l3",
+        "z6": "l1"
+      }
+    },
+    "explanation": "The ticket starts with what the user reports: the description, the user and the device. Tier 1 sorts it by category and severity and adds a progress note for each step it tries; when tier 1 cannot solve it, the escalation level is raised and tier 2 takes over. After the user confirms the fix the resolution is recorded, and a knowledge base article keeps the fix for later. The checklist and the warranty date belong to other records, not to this ticket.",
+    "partExplanations": {
+      "z1": "The description, user and device come from the report, so they are written down first.",
+      "z2": "Sorting means choosing the category, which routes the ticket, and the severity, which ranks it.",
+      "z3": "Each step tried goes into a progress note so the next technician does not repeat it.",
+      "z4": "When tier 1 cannot solve the fault, raising the escalation level hands it to the next tier.",
+      "z5": "The resolution is written once the user confirms that the fix works.",
+      "z6": "A knowledge base article, written after the ticket closes, keeps the fix for the next technician."
+    },
+    "acronyms": [],
+    "searchTerm": "support ticket stages entries",
     "status": "approved"
   }
 ]

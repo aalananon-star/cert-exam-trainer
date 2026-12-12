@@ -101,7 +101,7 @@
         },
         {
           "id": "c",
-          "text": "Personal files altered by ransomware"
+          "text": "Personal files locked or altered by ransomware"
         },
         {
           "id": "d",
@@ -1275,6 +1275,453 @@
       "OS"
     ],
     "searchTerm": "first action for each report",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-diagram-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A user presses Enter on `https://portal.example.com`. The request passes five numbered stages before the page appears. The computer looks at its own settings before it asks any server for help, and the web server must answer before the browser can judge its certificate. Place each description at the stage where it happens. Not every description belongs to this request.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 40,
+          "y": 20,
+          "w": 130,
+          "h": 60,
+          "text": "1"
+        },
+        {
+          "id": "n2",
+          "x": 235,
+          "y": 20,
+          "w": 130,
+          "h": 60,
+          "text": "2"
+        },
+        {
+          "id": "n3",
+          "x": 430,
+          "y": 20,
+          "w": 130,
+          "h": 60,
+          "text": "3"
+        },
+        {
+          "id": "n4",
+          "x": 430,
+          "y": 140,
+          "w": 130,
+          "h": 60,
+          "text": "4"
+        },
+        {
+          "id": "n5",
+          "x": 235,
+          "y": 140,
+          "w": 130,
+          "h": 60,
+          "text": "5"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 44,
+          "y": 84,
+          "name": "Stage 1"
+        },
+        {
+          "id": "z2",
+          "x": 239,
+          "y": 84,
+          "name": "Stage 2"
+        },
+        {
+          "id": "z3",
+          "x": 434,
+          "y": 84,
+          "name": "Stage 3"
+        },
+        {
+          "id": "z4",
+          "x": 434,
+          "y": 204,
+          "name": "Stage 4"
+        },
+        {
+          "id": "z5",
+          "x": 239,
+          "y": 204,
+          "name": "Stage 5"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l1",
+          "text": "The browser takes the typed address and starts the request"
+        },
+        {
+          "id": "l2",
+          "text": "A hosts file entry or a proxy setting can send the name elsewhere"
+        },
+        {
+          "id": "l3",
+          "text": "A name server turns the site name into an address"
+        },
+        {
+          "id": "l4",
+          "text": "The web server answers and presents its certificate"
+        },
+        {
+          "id": "l5",
+          "text": "The browser tests the certificate and warns if it fails"
+        },
+        {
+          "id": "l6",
+          "text": "The site owner renews the domain name registration"
+        },
+        {
+          "id": "l7",
+          "text": "The operating system installs a browser update"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3",
+        "z4": "l4",
+        "z5": "l5"
+      }
+    },
+    "explanation": "The request starts in the browser, then the computer's own hosts file and proxy settings are read before any server is asked, so a changed entry there sends the user to another site without any network fault. A name server then supplies the address, the web server answers with its certificate, and only then does the browser test that certificate, which is the stage where a warning appears. Renewing a domain and updating the browser are not steps of a single request.",
+    "partExplanations": {
+      "z1": "The browser starts every request from the address that the user typed or clicked.",
+      "z2": "Local settings come before any server, so a hosts entry or proxy here can redirect the name.",
+      "z3": "A name server supplies the address, and a false answer here also sends the user to the wrong site.",
+      "z4": "The web server must answer with its certificate before the browser can judge it.",
+      "z5": "The browser tests the certificate in this last stage, so a warning appears here."
+    },
+    "acronyms": [],
+    "searchTerm": "request path redirect certificate warning",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-023",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "After sitting unplugged in a drawer for a year, a laptop shows a certificate warning on every secure site. The same sites open normally on other computers on the same network. What should the technician check first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The list of extensions installed in the browser"
+        },
+        {
+          "id": "b",
+          "text": "The date, time and time zone currently set on the laptop"
+        },
+        {
+          "id": "c",
+          "text": "The size of the browser's saved page cache"
+        },
+        {
+          "id": "d",
+          "text": "The strength of the wireless signal in the room"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A clock that was reset while the battery was empty makes every certificate look expired or not yet valid, so the browser warns on every secure site even though the sites are fine. Extensions and the page cache do not change how a certificate is judged, and wireless signal strength affects speed, not certificates.",
+    "acronyms": [],
+    "searchTerm": "certificate warning every site wrong clock",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-024",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 3,
+    "stem": "The antivirus console on a computer shows that real-time protection is off. Each time the technician turns it on, it switches itself off again within minutes, and no policy explains it. What is the best next step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Update the antivirus definitions and check the status again tomorrow"
+        },
+        {
+          "id": "b",
+          "text": "Install a second antivirus product and run both at the same time"
+        },
+        {
+          "id": "c",
+          "text": "Run an offline scan from trusted media to find what keeps switching it off"
+        },
+        {
+          "id": "d",
+          "text": "Turn it on again each time it stops and keep working in between"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A product that turns itself off again with no policy behind it is being stopped by something, and malware does this to hide, so an offline scan from trusted media runs outside the infected system and can find it. Updating definitions does not stop whatever is switching it off, two antivirus products on one computer conflict with each other, and turning protection on each time leaves the cause running.",
+    "acronyms": [],
+    "searchTerm": "antivirus keeps turning itself off",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-025",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A user plugs a flash drive into a computer and finds that its folders are gone. Shortcut files with the old folder names sit in their place, and the drive still reports the same used space. What should the technician do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Open each shortcut to check that the files are still inside"
+        },
+        {
+          "id": "b",
+          "text": "Format the drive to remove the shortcuts, then look for the folders"
+        },
+        {
+          "id": "c",
+          "text": "Copy the shortcut files to the computer so they can be searched"
+        },
+        {
+          "id": "d",
+          "text": "Scan the drive with antivirus without opening any shortcut"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Folders that vanish while the used space stays the same, with shortcuts in their place, point to malware that hid the real folders and made shortcuts that start it, so the drive must be scanned before any shortcut is opened. Opening a shortcut or copying it to the computer runs the malware, and formatting destroys the hidden folders that still hold the user's files. Once the drive is clean, the hidden folders can be shown again.",
+    "acronyms": [],
+    "searchTerm": "flash drive folders replaced by shortcuts",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-026",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A computer fails the same operating system (OS) update every night. Free space and the clock are correct and the update troubleshooter finds nothing, but the update log reports damaged system files. Which command should the technician run next from an elevated prompt?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`sfc /scannow`, which scans and replaces corrupt protected files"
+        },
+        {
+          "id": "b",
+          "text": "`ipconfig /flushdns`, which clears the stored name lookups"
+        },
+        {
+          "id": "c",
+          "text": "`gpupdate /force`, which reapplies the group policy settings"
+        },
+        {
+          "id": "d",
+          "text": "`ping 127.0.0.1`, which tests the network card of the computer"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The System File Checker scans the protected operating system files and replaces any that are corrupt, which is the repair that the update log calls for. Flushing the name cache, reapplying group policy and testing the network card are real troubleshooting commands, but none of them touches the damaged files that block the update.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "os update fails damaged system files",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-027",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 1,
+    "stem": "A user complains that banner notices keep appearing in the corner of the screen. Each one comes from a news program that the user installed on purpose, and an antivirus scan is clean. What should the technician do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reinstall the operating system (OS) to stop the banners"
+        },
+        {
+          "id": "b",
+          "text": "Limit that program's notices in the notification settings"
+        },
+        {
+          "id": "c",
+          "text": "Disable the antivirus until the banners stop"
+        },
+        {
+          "id": "d",
+          "text": "Add a rule in the host firewall that blocks the program"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The banners come from a program the user chose to install and the scan is clean, so this is a notification setting and not an infection; limiting that program's notices in the settings ends them. Reinstalling the operating system is far too much for a clean computer, turning off the antivirus removes protection without controlling banners, and a firewall rule blocks network traffic rather than notices.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "unwanted notifications from installed program",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-028",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A user runs the installer for a free file converter. A blue Windows window says it prevented an unrecognized app from starting and offers a small Run anyway link. What should the user do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Select Run anyway, because most new installers trigger this window"
+        },
+        {
+          "id": "b",
+          "text": "Turn the warning feature off so the installer can finish"
+        },
+        {
+          "id": "c",
+          "text": "Rename the installer file so the warning no longer matches it"
+        },
+        {
+          "id": "d",
+          "text": "Stop and ask the service desk to check where the file came from"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The window is a warning from the operating system that nothing is known about the file, so the safe move is to stop and have the source checked before anything runs. Choosing Run anyway starts a file nobody has vetted, turning the feature off removes the protection for every later download, and renaming the file does not change what the system knows about it.",
+    "acronyms": [],
+    "searchTerm": "unrecognized app warning installer",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-029",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 3,
+    "stem": "A user says web pages load slowly in one browser. Which TWO findings point to the browser itself and not the network?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A second computer on the same network loads the same pages slowly"
+        },
+        {
+          "id": "b",
+          "text": "A second browser on the same computer loads the pages quickly"
+        },
+        {
+          "id": "c",
+          "text": "A speed test run outside the browser shows a low download rate"
+        },
+        {
+          "id": "d",
+          "text": "The wireless signal indicator shows only one bar"
+        },
+        {
+          "id": "e",
+          "text": "A private window without extensions loads the pages quickly"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "e"
+      ]
+    },
+    "explanation": "A second browser that is quick on the same computer and a private window with extensions off that is quick both show that the network and the computer are fine, so the slowdown sits in this browser's extensions, cache or settings. A slow second computer, a low speed test and a weak wireless signal all point to the network instead, because they would slow every program.",
+    "acronyms": [],
+    "searchTerm": "slow browser or slow network",
     "status": "approved"
   }
 ]

@@ -922,97 +922,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-4-5-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "4.5"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each item in a small office to the job it does for the environment or the power supply.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "Lists the hazards and disposal steps for a battery"
-        },
-        {
-          "id": "p2",
-          "text": "Carries the load for a few minutes when the mains drops"
-        },
-        {
-          "id": "p3",
-          "text": "Clips a voltage spike before it reaches the device"
-        },
-        {
-          "id": "p4",
-          "text": "Lifts toner and paper dust out of the air"
-        },
-        {
-          "id": "p5",
-          "text": "Takes old laptops and issues a certificate afterwards"
-        },
-        {
-          "id": "p6",
-          "text": "Moves heat out of a closed wiring closet"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Exhaust fan"
-        },
-        {
-          "id": "c2",
-          "text": "Safety data sheet (SDS)"
-        },
-        {
-          "id": "c3",
-          "text": "Certified recycler"
-        },
-        {
-          "id": "c4",
-          "text": "Uninterruptible power supply (UPS)"
-        },
-        {
-          "id": "c5",
-          "text": "Filtered vacuum"
-        },
-        {
-          "id": "c6",
-          "text": "Surge suppressor"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c2",
-        "p2": "c4",
-        "p3": "c6",
-        "p4": "c5",
-        "p5": "c3",
-        "p6": "c1"
-      }
-    },
-    "explanation": "Each control answers one environmental or power need: the safety data sheet gives the handling rules, the uninterruptible power supply holds a battery, the surge suppressor clips spikes, the filtered vacuum removes fine dust, the certified recycler takes the waste and documents it, and the exhaust fan moves heat out of the closet.",
-    "partExplanations": {
-      "p1": "The safety data sheet lists the hazards and the disposal steps.",
-      "p2": "The uninterruptible power supply runs on its battery when the mains drops.",
-      "p3": "The surge suppressor absorbs a spike before it reaches the device.",
-      "p4": "A filtered vacuum traps toner and paper dust.",
-      "p5": "A certified recycler takes the units and issues a certificate.",
-      "p6": "An exhaust fan moves the hot air out of the closet."
-    },
-    "acronyms": [
-      "SDS",
-      "UPS"
-    ],
-    "searchTerm": "environment control match office",
-    "status": "approved"
-  },
-  {
     "id": "a2-4-5-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1270,6 +1179,174 @@
       "SDS"
     ],
     "searchTerm": "swollen battery safe steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-5-hotspot-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A technician notes eight conditions in a small server closet. Select the FOUR that put the equipment at risk. UPS stands for uninterruptible power supply.",
+    "payload": {
+      "width": 480,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "UPS on a low shelf, battery tested last month"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Rack sits in direct sun from a south window"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Server on a bare wall outlet, no UPS in line"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Humidity gauge reads 50 percent"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Cool air in at front, warm air out the back"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Fan grilles caked with dust, never cleaned"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "text": "Boxes stacked against the rack air vents"
+        },
+        {
+          "id": "n8",
+          "x": 250,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "text": "Rack intake filters cleaned this month"
+        }
+      ],
+      "spots": [
+        {
+          "id": "ups",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "UPS on a low shelf, battery tested last month"
+        },
+        {
+          "id": "sun",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Rack sits in direct sun from a south window"
+        },
+        {
+          "id": "bare",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Server on a bare wall outlet, no UPS in line"
+        },
+        {
+          "id": "humidity",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Humidity gauge reads 50 percent"
+        },
+        {
+          "id": "airflow",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Cool air in at front, warm air out the back"
+        },
+        {
+          "id": "dust",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Fan grilles caked with dust, never cleaned"
+        },
+        {
+          "id": "vents",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Boxes stacked against the rack air vents"
+        },
+        {
+          "id": "filters",
+          "x": 250,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Rack intake filters cleaned this month"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "sun",
+        "bare",
+        "dust",
+        "vents"
+      ]
+    },
+    "explanation": "Direct sun, blocked vents and dust-clogged fans all trap heat, which shortens the life of the equipment and can shut it down. A server on a bare wall outlet has no battery to ride out a blackout and nothing to absorb a surge. The tested UPS, the front-to-back airflow, 50 percent humidity and clean intake filters are all in good order.",
+    "partExplanations": {
+      "sun": "Sun on the rack adds heat the closet cannot remove.",
+      "bare": "With no UPS, a blackout stops the server and a surge reaches it unchecked.",
+      "dust": "Dust on fan grilles cuts airflow, so parts run hotter.",
+      "vents": "Blocked vents stop cool air from reaching the equipment and hot air from leaving."
+    },
+    "acronyms": [
+      "UPS"
+    ],
+    "searchTerm": "server closet environment risks",
     "status": "approved"
   }
 ]

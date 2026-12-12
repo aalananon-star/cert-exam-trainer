@@ -496,7 +496,7 @@
       "1.3"
     ],
     "difficulty": 3,
-    "stem": "A business owns 40 Windows 11 Home computers and buys Pro licences. What is the supported way to move each computer to Pro?",
+    "stem": "A business owns 40 Windows 11 Home computers and buys Pro licences. Every file and application must stay in place. What is the supported way to move each computer to Pro?",
     "payload": {
       "options": [
         {
@@ -709,7 +709,7 @@
         },
         {
           "id": "c",
-          "text": "The users keep their files on a network share"
+          "text": "Every computer already runs a fully patched and tidy Windows 10 build"
         },
         {
           "id": "d",
@@ -840,7 +840,7 @@
         },
         {
           "id": "b",
-          "text": "It exists mainly because of media law in some European markets"
+          "text": "It exists because of a European Union competition ruling about bundled media features"
         },
         {
           "id": "c",
@@ -867,7 +867,7 @@
         "c"
       ]
     },
-    "explanation": "The N marks a build without the media parts, sold for legal reasons in some European markets, and the Media Feature Pack restores them. N is not tied to domain join, it comes in the same 64-bit builds as the standard edition, and it is not a Home edition with extra features.",
+    "explanation": "The N marks a build without the media parts, sold in European markets because of a competition ruling, and the Media Feature Pack restores them. N is not tied to domain join, it comes in the same 64-bit builds as the standard edition, and it is not a Home edition with extra features.",
     "acronyms": [],
     "searchTerm": "N edition missing media pack",
     "status": "approved"
@@ -1016,7 +1016,7 @@
         },
         {
           "id": "p6",
-          "text": "Keep the edition when upgrading a Windows 10 Home laptop"
+          "text": "Host a Remote Desktop session on an office computer"
         }
       ],
       "choices": [
@@ -1049,104 +1049,20 @@
         "p3": "c5",
         "p4": "c4",
         "p5": "c1",
-        "p6": "c1"
+        "p6": "c2"
       }
     },
-    "explanation": "Domain join starts at Pro. Persistent memory and four processors need Pro for Workstations, the N build suits the market without media features, and volume licensing for a large fleet is Enterprise. A single home computer needs only Home, and a Windows 10 Home laptop upgrades to Home.",
+    "explanation": "Domain join starts at Pro. Persistent memory and four processors need Pro for Workstations, the N build suits the market without media features, and volume licensing for a large fleet is Enterprise. A single home computer needs only Home, and hosting Remote Desktop also starts at Pro.",
     "partExplanations": {
       "p1": "Domain join is a Pro feature.",
       "p2": "Only Pro for Workstations lists persistent memory and four processors.",
       "p3": "The N build leaves out the media playback parts.",
       "p4": "Enterprise is the volume-licensing edition for large fleets.",
       "p5": "A browser and email need only the base edition.",
-      "p6": "An in-place upgrade keeps the edition, so Home goes to Home."
+      "p6": "Hosting a Remote Desktop session is a Pro feature, so the lowest-cost edition is Pro."
     },
     "acronyms": [],
     "searchTerm": "Windows edition requirement match",
-    "status": "approved"
-  },
-  {
-    "id": "a2-1-3-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": [
-      "1.3"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each feature or limit into the lowest Windows 11 edition that provides it.",
-    "payload": {
-      "buckets": [
-        {
-          "id": "home",
-          "text": "Windows 11 Home"
-        },
-        {
-          "id": "pro",
-          "text": "Windows 11 Pro or higher"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "Device encryption"
-        },
-        {
-          "id": "i2",
-          "text": "BitLocker drive encryption"
-        },
-        {
-          "id": "i3",
-          "text": "Remote Desktop host"
-        },
-        {
-          "id": "i4",
-          "text": "Group Policy Editor"
-        },
-        {
-          "id": "i5",
-          "text": "Joining a workgroup"
-        },
-        {
-          "id": "i6",
-          "text": "More than 128 gigabytes of memory"
-        },
-        {
-          "id": "i7",
-          "text": "Joining a company domain"
-        },
-        {
-          "id": "i8",
-          "text": "Signing in with a Microsoft account"
-        }
-      ]
-    },
-    "answer": {
-      "placements": {
-        "i1": "home",
-        "i2": "pro",
-        "i3": "pro",
-        "i4": "pro",
-        "i5": "home",
-        "i6": "pro",
-        "i7": "pro",
-        "i8": "home"
-      }
-    },
-    "explanation": "Home keeps device encryption, workgroup membership and Microsoft account sign-in. BitLocker, the Remote Desktop host, the Group Policy Editor, domain join and memory above 128 gigabytes all start at Pro.",
-    "partExplanations": {
-      "i1": "Device encryption is the Home form of drive encryption.",
-      "i2": "BitLocker is a Pro feature.",
-      "i3": "Only Pro and higher can host a remote session.",
-      "i4": "The Group Policy Editor ships with Pro and higher.",
-      "i5": "Home computers can join a workgroup.",
-      "i6": "Home stops at 128 gigabytes of memory.",
-      "i7": "Domain join starts at Pro.",
-      "i8": "A Microsoft account works in every edition."
-    },
-    "acronyms": [],
-    "searchTerm": "Home versus Pro feature sort",
     "status": "approved"
   },
   {
@@ -1159,7 +1075,7 @@
     ],
     "difficulty": 2,
     "pbqWeight": 4,
-    "stem": "Choose the Windows 10 edition that fits each request.",
+    "stem": "Choose the lowest-cost Windows 10 edition that fits each request.",
     "payload": {
       "fields": [
         {
@@ -1257,6 +1173,202 @@
     },
     "acronyms": [],
     "searchTerm": "choose Windows edition request",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-data-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "An office plans its Windows computers and compares the editions in the table. Within each Windows version the editions run from lowest to highest, memory means random-access memory (RAM), and the last column says whether the edition needs a Trusted Platform Module (TPM) version 2.0 chip. Use the table to answer each question.",
+    "payload": {
+      "caption": "Windows edition comparison, 64-bit editions",
+      "columns": [
+        "Edition",
+        "Join a domain",
+        "Host Remote Desktop",
+        "BitLocker",
+        "gpedit.msc",
+        "Maximum RAM",
+        "TPM 2.0 needed"
+      ],
+      "rows": [
+        [
+          "Windows 10 Home",
+          "No",
+          "No",
+          "No",
+          "No",
+          "128 gigabytes",
+          "No"
+        ],
+        [
+          "Windows 10 Pro",
+          "Yes",
+          "Yes",
+          "Yes",
+          "Yes",
+          "2 terabytes",
+          "No"
+        ],
+        [
+          "Windows 10 Pro for Workstations",
+          "Yes",
+          "Yes",
+          "Yes",
+          "Yes",
+          "6 terabytes",
+          "No"
+        ],
+        [
+          "Windows 10 Enterprise",
+          "Yes",
+          "Yes",
+          "Yes",
+          "Yes",
+          "6 terabytes",
+          "No"
+        ],
+        [
+          "Windows 11 Home",
+          "No",
+          "No",
+          "No",
+          "No",
+          "128 gigabytes",
+          "Yes"
+        ],
+        [
+          "Windows 11 Pro",
+          "Yes",
+          "Yes",
+          "Yes",
+          "Yes",
+          "2 terabytes",
+          "Yes"
+        ],
+        [
+          "Windows 11 Enterprise",
+          "Yes",
+          "Yes",
+          "Yes",
+          "Yes",
+          "6 terabytes",
+          "Yes"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "w10",
+          "label": "A shop's older computers have no TPM, so they stay on Windows 10. Staff must join the domain and run gpedit.msc. Which is the lowest Windows 10 edition that fits?",
+          "options": [
+            {
+              "id": "home",
+              "text": "Windows 10 Home"
+            },
+            {
+              "id": "pro",
+              "text": "Windows 10 Pro"
+            },
+            {
+              "id": "workstations",
+              "text": "Windows 10 Pro for Workstations"
+            },
+            {
+              "id": "enterprise",
+              "text": "Windows 10 Enterprise"
+            }
+          ]
+        },
+        {
+          "id": "w11",
+          "label": "A render computer holds 4 terabytes of memory and must run Windows 11. Which Windows 11 edition in the table supports that much memory?",
+          "options": [
+            {
+              "id": "pro",
+              "text": "Windows 11 Pro"
+            },
+            {
+              "id": "w10ws",
+              "text": "Windows 10 Pro for Workstations"
+            },
+            {
+              "id": "enterprise",
+              "text": "Windows 11 Enterprise"
+            },
+            {
+              "id": "home",
+              "text": "Windows 11 Home"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "label": "How many editions in the table can host Remote Desktop and need no TPM 2.0?",
+          "options": [
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            },
+            {
+              "id": "four",
+              "text": "4"
+            }
+          ]
+        },
+        {
+          "id": "only",
+          "label": "Which edition can join a domain, host Remote Desktop and use BitLocker, supports less than 4 terabytes of memory, and needs a TPM 2.0?",
+          "options": [
+            {
+              "id": "pro11",
+              "text": "Windows 11 Pro"
+            },
+            {
+              "id": "ent11",
+              "text": "Windows 11 Enterprise"
+            },
+            {
+              "id": "pro10",
+              "text": "Windows 10 Pro"
+            },
+            {
+              "id": "home11",
+              "text": "Windows 11 Home"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "w10": "pro",
+        "w11": "enterprise",
+        "count": "three",
+        "only": "pro11"
+      }
+    },
+    "explanation": "Windows 10 Home has no domain join and no `gpedit.msc`, so Windows 10 Pro is the lowest edition that offers both. Pro stops at 2 terabytes of memory, and the only Windows 11 edition in the table that reaches 6 terabytes is Enterprise, because Pro for Workstations here is a Windows 10 row. Windows 10 Pro, Pro for Workstations and Enterprise are the three rows that host Remote Desktop with no TPM 2.0 needed. Windows 11 Pro is the one row that has the business features, stays under 4 terabytes and needs the TPM.",
+    "partExplanations": {
+      "w10": "Home shows No for domain join and gpedit.msc; Pro is the next row up and shows Yes for both.",
+      "w11": "Windows 11 Pro tops out at 2 terabytes and Home at 128 gigabytes, so only Enterprise reaches 6 terabytes; Pro for Workstations is a Windows 10 row.",
+      "count": "Windows 10 Pro, Pro for Workstations and Enterprise show Yes to hosting and No to the TPM; the Windows 11 rows all need the TPM and Home cannot host.",
+      "only": "Windows 11 Enterprise reaches 6 terabytes, Windows 10 Pro needs no TPM and Windows 11 Home has no domain join, which leaves Windows 11 Pro."
+    },
+    "acronyms": [
+      "RAM",
+      "TPM"
+    ],
+    "searchTerm": "windows edition comparison table",
     "status": "approved"
   }
 ]

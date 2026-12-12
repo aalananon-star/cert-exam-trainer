@@ -1254,5 +1254,431 @@
     "acronyms": [],
     "searchTerm": "first tool for windows fault",
     "status": "approved"
+  },
+  {
+    "id": "a2-3-1-terminal-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "A user at a branch office waits about four minutes for the desktop after signing in to a domain-joined Windows 11 computer, while staff at the main office sign in quickly. The user's Desktop and Documents folders hold several gigabytes. A technician collected the output below. Review it, then complete each step.",
+    "payload": {
+      "output": [
+        "[Scan of protected system files]",
+        "Beginning system scan.  This process will take some time.",
+        "Beginning verification phase of system scan.",
+        "Verification 100% complete.",
+        "Windows Resource Protection did not find any integrity violations.",
+        "",
+        "[Scan of drive C:]",
+        "The type of the file system is NTFS.",
+        "Stage 1: Examining basic file system structure ...",
+        "Stage 2: Examining file name linkage ...",
+        "Stage 3: Examining security descriptors ...",
+        "Windows has scanned the file system and found no problems.",
+        "No further action is required.",
+        "",
+        "[Group Policy results]",
+        "Results for hartley\\dana on desk-0412",
+        "",
+        "OS Configuration:            Member Workstation",
+        "OS Version:                  10.0.22631",
+        "Site Name:                   Branch-East",
+        "Roaming Profile:             \\\\fs01.example.internal\\profiles$\\dana",
+        "Local Profile:               C:\\Users\\dana",
+        "Connected over a slow link?: Yes",
+        "",
+        "Computer settings",
+        "    Group Policy was applied from:      dc01.example.internal",
+        "    Group Policy slow link threshold:   500 kbps",
+        "    Applied Group Policy Objects",
+        "        Default Domain Policy",
+        "        Workstation Baseline",
+        "",
+        "User settings",
+        "    Applied Group Policy Objects",
+        "        Default Domain Policy"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Type the command that prints a summary of the Group Policy results for this user and computer, as in the last block"
+        },
+        {
+          "id": "s2",
+          "label": "Choose the finding in the output that explains the slow sign-in",
+          "options": [
+            {
+              "id": "a",
+              "text": "The system file scan found damaged Windows files"
+            },
+            {
+              "id": "b",
+              "text": "The drive scan found file system errors on C:"
+            },
+            {
+              "id": "c",
+              "text": "The profile loads from a server over a slow link"
+            },
+            {
+              "id": "d",
+              "text": "No Group Policy reached the computer from the domain"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "label": "Choose the best fix for this user's slow sign-in",
+          "options": [
+            {
+              "id": "a",
+              "text": "Replace the system drive because it is failing"
+            },
+            {
+              "id": "b",
+              "text": "Redirect the large profile folders to the server"
+            },
+            {
+              "id": "c",
+              "text": "Reinstall Windows to replace damaged system files"
+            },
+            {
+              "id": "d",
+              "text": "Remove the computer from the domain to skip policy"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "label": "The administrator has now changed the policy to redirect those folders. Type the command that makes this computer apply every policy setting again now, changed or not"
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "s1": [
+          "gpresult /r",
+          "gpresult /R",
+          "gpresult/r",
+          "gpresult/R",
+          "gpresult.exe /r",
+          "gpresult.exe /R"
+        ],
+        "s2": [
+          "c"
+        ],
+        "s3": [
+          "b"
+        ],
+        "s4": [
+          "gpupdate /force",
+          "gpupdate /FORCE",
+          "gpupdate/force",
+          "gpupdate.exe /force"
+        ]
+      }
+    },
+    "explanation": "The system file scan found no integrity violations and the drive scan found no problems, so neither damaged files nor a failing volume explains the wait. The policy results show a roaming profile on a server and a connection over a slow link, so several gigabytes of Desktop and Documents data copy at every sign-in. Redirecting those folders keeps them on the server, and `gpupdate /force` makes the computer apply the changed policy now. Replacing the drive or reinstalling Windows fixes nothing the scans did not find, and policy did reach the computer, so leaving the domain would not help.",
+    "partExplanations": {
+      "s1": "`gpresult /r` prints the policies and profile settings that applied to the user and the computer.",
+      "s2": "The roaming profile sits on a server and the link is slow, while both scans came back clean.",
+      "s3": "Redirected folders stay on the server, so sign-in no longer copies several gigabytes over the slow link.",
+      "s4": "`gpupdate /force` reapplies every policy setting, not only the ones that changed."
+    },
+    "acronyms": [
+      "NTFS",
+      "OS"
+    ],
+    "searchTerm": "slow sign-in roaming profile",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-023",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A Windows 10 computer shows a blue screen for about a second and then restarts, over and over, before the stop code can be read. Which change lets the technician read the code?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Set the display to a lower resolution"
+        },
+        {
+          "id": "b",
+          "text": "Turn off fast startup in the power settings"
+        },
+        {
+          "id": "c",
+          "text": "Reset the firmware settings to their defaults"
+        },
+        {
+          "id": "d",
+          "text": "Disable automatic restart after a failure"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The code flashes by because Windows restarts on its own after a system failure, so disabling automatic restart keeps the blue screen in view. A lower display resolution only changes the picture size, fast startup changes how Windows shuts down and starts, and a firmware reset restores hardware defaults without changing what Windows does after a failure.",
+    "acronyms": [],
+    "searchTerm": "blue screen restarts before stop code",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-024",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "Over one week a Windows 10 desktop gained a new driver, two programs and a changed setting, and now it freezes several times a day. The technician cannot tell which change caused it. The computer still starts, and a restore point from before the week exists. What should the technician do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run System Restore to the earlier restore point"
+        },
+        {
+          "id": "b",
+          "text": "Roll back the new driver and leave the rest"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall Windows from the installation media"
+        },
+        {
+          "id": "d",
+          "text": "Run a startup repair from the recovery partition"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "System Restore returns drivers, installed programs and system settings to a saved restore point, which suits several unknown changes at once and leaves personal files alone. Rolling back one driver undoes only one of the changes, and a reinstall of Windows erases far more than this fault needs. A startup repair fixes a computer that cannot start, and this one starts.",
+    "acronyms": [],
+    "searchTerm": "freezing after several changes restore point",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-025",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A technician opens the Services console and finds a service that an application needs. Its status is stopped, its startup type is Disabled, and the Start command cannot be selected. What must the technician do before the service can start?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run `sfc /scannow` and then start it"
+        },
+        {
+          "id": "b",
+          "text": "Clear the Event Viewer log and try again"
+        },
+        {
+          "id": "c",
+          "text": "Set the startup type to Manual or Automatic"
+        },
+        {
+          "id": "d",
+          "text": "Copy the service program to the Startup folder"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A service with the Disabled startup type cannot be started by hand, by another service or at boot, so its startup type must change first. A system file scan checks protected files and leaves the startup type alone, and clearing a log removes the evidence and not the block. The Startup folder launches programs at sign-in but never starts a Windows service.",
+    "acronyms": [],
+    "searchTerm": "service disabled start unavailable",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-026",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "After a computer was upgraded to Windows 11, an older inventory program closes with an error each time it opens. Other programs work. The vendor wrote the program for Windows 10 and has no newer release. What should the technician try first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Test each memory module one at a time"
+        },
+        {
+          "id": "b",
+          "text": "Run it in compatibility mode for Windows 10"
+        },
+        {
+          "id": "c",
+          "text": "Replace the system drive with a solid-state one"
+        },
+        {
+          "id": "d",
+          "text": "Create a new user profile for each user"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Compatibility mode makes Windows present itself to the program as the older version, which is the usual fix for a program written for an earlier release. A memory test, a new drive and new user profiles address hardware and profile faults, but only this one program fails, and only since the upgrade.",
+    "acronyms": [],
+    "searchTerm": "older program crashes after upgrade",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-027",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "A computer runs well after each restart, but over a day it slows down and shows low memory warnings. Task Manager shows one program whose memory use climbs from 300 megabytes to 6 gigabytes and never falls, while the other programs stay steady. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A memory leak in that one program"
+        },
+        {
+          "id": "b",
+          "text": "A failing module on the main board"
+        },
+        {
+          "id": "c",
+          "text": "Too many programs running at startup"
+        },
+        {
+          "id": "d",
+          "text": "A damaged paging file on the disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Memory use that only climbs for one program, and starts again from a low level after a restart, is the pattern of a memory leak: the program never releases memory it no longer needs. A failing module would cause errors and restarts across several programs, not growth in one. Startup programs raise use at sign-in and then level off, and a damaged paging file would show disk errors rather than one program's rising use.",
+    "acronyms": [],
+    "searchTerm": "memory use climbs one program",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-028",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A Windows 11 computer has become slow, and Windows Update fails with a message about too little space. File Explorer shows 1 gigabyte free on a 256-gigabyte system drive. What should the technician do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a second memory module"
+        },
+        {
+          "id": "b",
+          "text": "Free space on the drive with Disk Cleanup"
+        },
+        {
+          "id": "c",
+          "text": "Replace the processor with a faster one"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the visual effects in Windows"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A system drive that is almost full leaves no room for updates, temporary files or the page file, so freeing space with Disk Cleanup or Storage Sense fixes both the slowness and the failed update. More memory, a faster processor and fewer visual effects do not create room on the drive.",
+    "acronyms": [],
+    "searchTerm": "system drive almost full slow",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-029",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A desktop shuts down at random without showing a blue screen. Which TWO findings point to overheating as the cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A browser extension that has not been updated"
+        },
+        {
+          "id": "b",
+          "text": "Dust clogging the processor fan and heat sink"
+        },
+        {
+          "id": "c",
+          "text": "An old printer driver listed in Device Manager"
+        },
+        {
+          "id": "d",
+          "text": "Shutdowns during heavy load, with a hot case"
+        },
+        {
+          "id": "e",
+          "text": "A large video file stored in the desktop folder"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "Dust on the fan and heat sink traps heat, and shutdowns that arrive under heavy load with a hot case are the protective cutoff for a high temperature, so both point to overheating. A browser extension, a printer driver and a stored file can slow software or sign-in but cannot make the hardware cut power.",
+    "acronyms": [],
+    "searchTerm": "shutdowns overheating signs",
+    "status": "approved"
   }
 ]

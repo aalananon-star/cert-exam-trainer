@@ -1034,94 +1034,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-2-7-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "2.7"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each hardening goal to the control that meets it.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "Keep a removed drive unreadable"
-        },
-        {
-          "id": "p2",
-          "text": "End an online guessing run"
-        },
-        {
-          "id": "p3",
-          "text": "Remove a contractor on a set date"
-        },
-        {
-          "id": "p4",
-          "text": "Close a session at an empty desk"
-        },
-        {
-          "id": "p5",
-          "text": "Remove a shared logon with no password"
-        },
-        {
-          "id": "p6",
-          "text": "Stop a stranger changing the boot order"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Firmware password for setup"
-        },
-        {
-          "id": "c2",
-          "text": "Screen lock after idle time"
-        },
-        {
-          "id": "c3",
-          "text": "Encryption at rest"
-        },
-        {
-          "id": "c4",
-          "text": "Account expiration date"
-        },
-        {
-          "id": "c5",
-          "text": "Disabling the guest account"
-        },
-        {
-          "id": "c6",
-          "text": "Failed attempt lockout threshold"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c3",
-        "p2": "c6",
-        "p3": "c4",
-        "p4": "c2",
-        "p5": "c5",
-        "p6": "c1"
-      }
-    },
-    "explanation": "Encryption at rest answers a drive that leaves the machine, and a lockout threshold answers a run of wrong passwords. An expiry date ends an account on a known day, and a screen lock answers a session left open. Disabling the guest account removes the no-password shared logon, and a firmware password guards setup and the boot order.",
-    "partExplanations": {
-      "p1": "The key is needed before the disk contents can be read.",
-      "p2": "The account locks after the set number of failures.",
-      "p3": "The account is disabled on the expiry date.",
-      "p4": "The idle timeout locks the session after the set time.",
-      "p5": "The guest account is turned off, so no open logon remains.",
-      "p6": "Setup asks for the firmware password first."
-    },
-    "acronyms": [],
-    "searchTerm": "hardening goal control match",
-    "status": "approved"
-  },
-  {
     "id": "a2-2-7-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1377,6 +1289,180 @@
     },
     "acronyms": [],
     "searchTerm": "security policy entry location",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-data-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "The table is an audit of one reception computer against the office hardening standard. Each required value is a limit, so a current value that beats the limit passes. Use the table to answer each question.",
+    "payload": {
+      "caption": "Hardening audit, reception computer",
+      "columns": [
+        "Setting",
+        "Current value",
+        "Required value"
+      ],
+      "rows": [
+        [
+          "Minimum password length",
+          "14 characters",
+          "At least 12 characters"
+        ],
+        [
+          "Password maximum age",
+          "120 days",
+          "At most 90 days"
+        ],
+        [
+          "Failed sign-in lockout",
+          "3 attempts",
+          "At most 5 attempts"
+        ],
+        [
+          "Idle screen lock",
+          "15 minutes",
+          "At most 10 minutes"
+        ],
+        [
+          "Guest account",
+          "Disabled",
+          "Disabled"
+        ],
+        [
+          "AutoRun for removable drives",
+          "Enabled",
+          "Disabled"
+        ],
+        [
+          "Firmware setup password",
+          "Set",
+          "Set"
+        ],
+        [
+          "Disk encryption",
+          "Off",
+          "On"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "failing",
+          "label": "How many rows fail their required value?",
+          "options": [
+            {
+              "id": "three",
+              "text": "3"
+            },
+            {
+              "id": "four",
+              "text": "4"
+            },
+            {
+              "id": "five",
+              "text": "5"
+            }
+          ]
+        },
+        {
+          "id": "theft",
+          "label": "Which failing row leaves the files readable to a thief who removes the drive?",
+          "options": [
+            {
+              "id": "age",
+              "text": "Password maximum age"
+            },
+            {
+              "id": "firmware",
+              "text": "Firmware setup password"
+            },
+            {
+              "id": "encryption",
+              "text": "Disk encryption"
+            }
+          ]
+        },
+        {
+          "id": "margin",
+          "label": "By how many days does the current password maximum age pass its limit?",
+          "options": [
+            {
+              "id": "thirty",
+              "text": "30 days"
+            },
+            {
+              "id": "ninety",
+              "text": "90 days"
+            },
+            {
+              "id": "onetwenty",
+              "text": "120 days"
+            }
+          ]
+        },
+        {
+          "id": "differs",
+          "label": "How many passing rows show a current value that differs from the required value?",
+          "options": [
+            {
+              "id": "zero",
+              "text": "0"
+            },
+            {
+              "id": "one",
+              "text": "1"
+            },
+            {
+              "id": "two",
+              "text": "2"
+            }
+          ]
+        },
+        {
+          "id": "fix",
+          "label": "Which control fixes the password maximum age row?",
+          "options": [
+            {
+              "id": "account",
+              "text": "Set an account expiration date 90 days out"
+            },
+            {
+              "id": "password",
+              "text": "Set the password to expire within 90 days"
+            },
+            {
+              "id": "length",
+              "text": "Lengthen the minimum password to 16 characters"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "failing": "four",
+        "theft": "encryption",
+        "margin": "thirty",
+        "differs": "two",
+        "fix": "password"
+      }
+    },
+    "explanation": "Four rows fail: the password age (120 days against a limit of 90), the idle screen lock (15 minutes against 10), AutoRun (enabled when it must be disabled) and disk encryption (off when it must be on). The minimum length of 14 and the lockout of 3 attempts differ from their required values but beat the limits, so they pass. Only disk encryption keeps files unreadable once the drive is removed, because the firmware setup password guards the boot settings.",
+    "partExplanations": {
+      "failing": "Password age (120 is over 90), idle lock (15 is over 10), AutoRun (Enabled, must be Disabled) and disk encryption (Off, must be On) fail, which makes 4.",
+      "theft": "Disk encryption is the row that fails and protects files at rest; the firmware setup password passes and only guards the boot settings.",
+      "margin": "The current age of 120 days minus the 90-day limit leaves 30 days over.",
+      "differs": "The length of 14 against 12 and the lockout of 3 against 5 differ but beat their limits; the guest account and firmware password match exactly.",
+      "fix": "Password expiration forces a new password at least every 90 days, while an account expiration date would switch the whole account off."
+    },
+    "acronyms": [],
+    "searchTerm": "hardening audit current versus required",
     "status": "approved"
   }
 ]

@@ -1065,92 +1065,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-4-4-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": [
-      "4.4"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each safety action by what it mainly protects: the technician or the equipment.",
-    "payload": {
-      "buckets": [
-        {
-          "id": "b1",
-          "text": "Protects people"
-        },
-        {
-          "id": "b2",
-          "text": "Protects equipment"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "Wear safety goggles when cutting a panel"
-        },
-        {
-          "id": "i2",
-          "text": "Wear a wrist strap clipped to bare metal"
-        },
-        {
-          "id": "i3",
-          "text": "Lift with the legs and keep the load close"
-        },
-        {
-          "id": "i4",
-          "text": "Store boards in antistatic bags"
-        },
-        {
-          "id": "i5",
-          "text": "Disconnect power before reaching into the case"
-        },
-        {
-          "id": "i6",
-          "text": "Connect the ESD mat to a known ground"
-        },
-        {
-          "id": "i7",
-          "text": "Route cables in a tray above the floor"
-        },
-        {
-          "id": "i8",
-          "text": "Keep drinks and loose screws off the bench"
-        }
-      ]
-    },
-    "answer": {
-      "placements": {
-        "i1": "b1",
-        "i2": "b2",
-        "i3": "b1",
-        "i4": "b2",
-        "i5": "b1",
-        "i6": "b2",
-        "i7": "b1",
-        "i8": "b2"
-      }
-    },
-    "explanation": "Goggles, lifting technique, unplugging before a repair and a cable tray all keep a person from injury. A strap, a grounded mat, antistatic bags and a clean bench keep charge, spills and loose metal away from the parts.",
-    "partExplanations": {
-      "i1": "Goggles keep debris out of the eyes.",
-      "i2": "A strap keeps body charge off the parts.",
-      "i3": "Lifting with the legs protects the back.",
-      "i4": "A bag shields a board from charge.",
-      "i5": "No power means no shock from live parts.",
-      "i6": "A grounded mat drains bench charge.",
-      "i7": "A tray removes the trip hazard.",
-      "i8": "A clean bench keeps spills and metal off the parts."
-    },
-    "acronyms": [
-      "ESD"
-    ],
-    "searchTerm": "sort actions people equipment safety",
-    "status": "approved"
-  },
-  {
     "id": "a2-4-4-config-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1254,6 +1168,172 @@
     },
     "acronyms": [],
     "searchTerm": "choose control for task safety",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-4-hotspot-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "An inspector lists eight observations from a computer repair bench. Select the FOUR that are safety problems.",
+    "payload": {
+      "width": 480,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Cables bundled in a tray along the wall"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Computer plug with its ground pin cut off"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Printer lifted with bent knees, load close"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Spare cards stacked bare, no antistatic bags"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Technician opens a power supply to repair it"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Antistatic mat lead clipped to a ground point"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "text": "Goggles and mask worn with compressed air"
+        },
+        {
+          "id": "n8",
+          "x": 250,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "text": "Fire extinguisher hidden behind stacked boxes"
+        }
+      ],
+      "spots": [
+        {
+          "id": "tray",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Cables bundled in a tray along the wall"
+        },
+        {
+          "id": "ground",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Computer plug with its ground pin cut off"
+        },
+        {
+          "id": "lift",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Printer lifted with bent knees, load close"
+        },
+        {
+          "id": "cards",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Spare cards stacked bare, no antistatic bags"
+        },
+        {
+          "id": "psu",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Technician opens a power supply to repair it"
+        },
+        {
+          "id": "mat",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Antistatic mat lead clipped to a ground point"
+        },
+        {
+          "id": "ppe",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Goggles and mask worn with compressed air"
+        },
+        {
+          "id": "extinguisher",
+          "x": 250,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Fire extinguisher hidden behind stacked boxes"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "ground",
+        "cards",
+        "psu",
+        "extinguisher"
+      ]
+    },
+    "explanation": "A plug with its ground pin cut off removes the path that carries a fault away, so a metal case can become live. Loose cards without antistatic bags are open to static damage, a blocked extinguisher cannot be used in a fire, and a power supply keeps a dangerous charge even when it is unplugged, so it is replaced and never opened. The cable tray, the knee lift, the grounded mat lead and the goggles with a mask are all correct practice.",
+    "partExplanations": {
+      "ground": "The ground pin carries a fault current away; without it the case can become live.",
+      "cards": "Bare cards need antistatic bags to protect them from static.",
+      "psu": "A power supply stores charge in its capacitors even when unplugged, so it is replaced, not opened.",
+      "extinguisher": "An extinguisher must be reachable at once, so nothing may block it."
+    },
+    "acronyms": [],
+    "searchTerm": "repair bench safety problems",
     "status": "approved"
   }
 ]

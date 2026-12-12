@@ -918,94 +918,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-2-5-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "2.5"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each event to the social engineering attack that names it.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "A person at the next table watches a worker type a code into a laptop"
-        },
-        {
-          "id": "p2",
-          "text": "A caller claims to be from the bank and asks for the code that arrived by text"
-        },
-        {
-          "id": "p3",
-          "text": "A message to the finance director names a secret purchase and asks for a payment"
-        },
-        {
-          "id": "p4",
-          "text": "A text message offers a refund and links to a page that asks for a card number"
-        },
-        {
-          "id": "p5",
-          "text": "A visitor in a courier jacket follows a worker through the badge door"
-        },
-        {
-          "id": "p6",
-          "text": "A bidder searches the rubbish bin for printed diagrams and notes"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Vishing"
-        },
-        {
-          "id": "c2",
-          "text": "Tailgating"
-        },
-        {
-          "id": "c3",
-          "text": "Smishing"
-        },
-        {
-          "id": "c4",
-          "text": "Dumpster diving"
-        },
-        {
-          "id": "c5",
-          "text": "Whaling"
-        },
-        {
-          "id": "c6",
-          "text": "Shoulder surfing"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c6",
-        "p2": "c1",
-        "p3": "c5",
-        "p4": "c3",
-        "p5": "c2",
-        "p6": "c4"
-      }
-    },
-    "explanation": "Each event names the sense or channel the attack uses: watching hands is shoulder surfing, a phone call is vishing, a message to a director is whaling, a text message is smishing, a door follow is tailgating, and a search of waste is dumpster diving.",
-    "partExplanations": {
-      "p1": "Watching the keys at close range is shoulder surfing.",
-      "p2": "A phone call that asks for a code is vishing.",
-      "p3": "A payment request aimed at a senior leader is whaling.",
-      "p4": "A text message with a link is smishing.",
-      "p5": "Following a worker through a restricted door is tailgating.",
-      "p6": "Searching waste for papers is dumpster diving."
-    },
-    "acronyms": [],
-    "searchTerm": "social engineering attack names",
-    "status": "approved"
-  },
-  {
     "id": "a2-2-5-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1245,6 +1157,164 @@
       "XSS"
     ],
     "searchTerm": "choose attack from event",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-5-diagram-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A staff member gets an email that holds only a picture of a square barcode. A phone camera reads the code and opens the web address stored in it. The numbered boxes show how the attack runs from that email to the company mailbox. Place each description at the box where it happens. Two descriptions belong to other attacks.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 170,
+          "h": 60,
+          "text": "1 Email with a barcode picture"
+        },
+        {
+          "id": "n2",
+          "x": 215,
+          "y": 10,
+          "w": 170,
+          "h": 60,
+          "text": "2 Staff member's phone"
+        },
+        {
+          "id": "n3",
+          "x": 420,
+          "y": 10,
+          "w": 170,
+          "h": 60,
+          "text": "3 Page that copies the sign-in form"
+        },
+        {
+          "id": "n4",
+          "x": 420,
+          "y": 130,
+          "w": 170,
+          "h": 60,
+          "text": "4 Attacker's server"
+        },
+        {
+          "id": "n5",
+          "x": 215,
+          "y": 130,
+          "w": 170,
+          "h": 60,
+          "text": "5 Company mailbox"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 10,
+          "y": 78,
+          "name": "Stage 1"
+        },
+        {
+          "id": "z2",
+          "x": 215,
+          "y": 78,
+          "name": "Stage 2"
+        },
+        {
+          "id": "z3",
+          "x": 420,
+          "y": 78,
+          "name": "Stage 3"
+        },
+        {
+          "id": "z4",
+          "x": 420,
+          "y": 198,
+          "name": "Stage 4"
+        },
+        {
+          "id": "z5",
+          "x": 215,
+          "y": 198,
+          "name": "Stage 5"
+        }
+      ],
+      "labels": [
+        {
+          "id": "collect",
+          "text": "Receives the username and password as soon as the form is sent"
+        },
+        {
+          "id": "shoulder",
+          "text": "Reads the password over the user's shoulder as it is typed"
+        },
+        {
+          "id": "hidden",
+          "text": "Holds the web address only as a picture, so a filter that checks text links finds nothing"
+        },
+        {
+          "id": "mailbox",
+          "text": "Is opened by the attacker, who signs in with the stolen password"
+        },
+        {
+          "id": "form",
+          "text": "Shows a copy of the real sign-in form and asks for a username and password"
+        },
+        {
+          "id": "call",
+          "text": "Calls the user and asks for the code that arrived by text message"
+        },
+        {
+          "id": "scan",
+          "text": "Reads the barcode and opens the hidden web address in a browser"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "hidden",
+        "z2": "scan",
+        "z3": "form",
+        "z4": "collect",
+        "z5": "mailbox"
+      }
+    },
+    "explanation": "The email carries the web address only inside a barcode picture, so a filter that checks text links finds nothing to block. The phone reads the barcode and opens the address, which shows a page that copies the real sign-in form, and the typed username and password go straight to the attacker's server. The attacker then signs in to the real mailbox with the stolen password. Reading a password over a shoulder and calling for a text message code are other attacks and fit no box on this path.",
+    "partExplanations": {
+      "z1": "The message is the lure, and the barcode picture hides the address from a link filter.",
+      "z2": "The phone camera reads the barcode and opens the address, so the user reaches the attacker's page.",
+      "z3": "The look-alike page copies the sign-in form so the user types real credentials into it.",
+      "z4": "The form sends what the user typed to the attacker's server, which stores it.",
+      "z5": "The last stage is the real account, which the attacker now opens with the stolen password."
+    },
+    "acronyms": [],
+    "searchTerm": "barcode phishing attack path",
     "status": "approved"
   }
 ]

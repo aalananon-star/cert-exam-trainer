@@ -1131,78 +1131,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-1-7-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": [
-      "1.7"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each statement into the network model it describes.",
-    "payload": {
-      "buckets": [
-        {
-          "id": "domain",
-          "text": "Domain"
-        },
-        {
-          "id": "workgroup",
-          "text": "Workgroup"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "A server checks every sign-in"
-        },
-        {
-          "id": "i2",
-          "text": "Each computer holds its own local accounts"
-        },
-        {
-          "id": "i3",
-          "text": "Group Policy can set options for every computer at once"
-        },
-        {
-          "id": "i4",
-          "text": "A user needs an account on each computer that they use"
-        },
-        {
-          "id": "i5",
-          "text": "Shared printers can be found through the directory"
-        },
-        {
-          "id": "i6",
-          "text": "The workgroup name must match before computers can browse each other"
-        }
-      ]
-    },
-    "answer": {
-      "placements": {
-        "i1": "domain",
-        "i2": "workgroup",
-        "i3": "domain",
-        "i4": "workgroup",
-        "i5": "domain",
-        "i6": "workgroup"
-      }
-    },
-    "explanation": "A domain puts accounts, policy and the directory on servers, so one set of credentials and one set of rules cover every computer. A workgroup is peer to peer, so every computer keeps its own accounts and the shared name is all that links them.",
-    "partExplanations": {
-      "i1": "A domain controller checks the credentials.",
-      "i2": "In a workgroup, the account database is on the computer itself.",
-      "i3": "Group Policy is applied from the domain.",
-      "i4": "With no shared account store, each computer needs its own account.",
-      "i5": "The directory lists shared printers for domain members.",
-      "i6": "The workgroup name is what groups the peers together."
-    },
-    "acronyms": [],
-    "searchTerm": "domain versus workgroup sort",
-    "status": "approved"
-  },
-  {
     "id": "a2-1-7-hotspot-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1366,6 +1294,192 @@
       "VPN"
     ],
     "searchTerm": "network settings row for task",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-7-terminal-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "1.7"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "A Windows 11 personal computer (PC) at a branch office cannot open the file server `fs01` at `10.20.40.25`, although web pages open. The site plan lists the branch network `10.20.30.0` and the file server network `10.20.40.0`, both with mask `255.255.255.0`, the router `10.20.30.1`, and the Domain Name System (DNS) server `10.20.30.5`. Review the session, then complete each step.",
+    "payload": {
+      "output": [
+        "C:\\Users\\mkim> ipconfig /all",
+        "Ethernet adapter Ethernet:",
+        "",
+        "   Connection-specific DNS Suffix  . : example.internal",
+        "   DHCP Enabled. . . . . . . . . . . : No",
+        "   IPv4 Address. . . . . . . . . . . : 10.20.30.57(Preferred)",
+        "   Subnet Mask . . . . . . . . . . . : 255.255.0.0",
+        "   Default Gateway . . . . . . . . . : 10.20.30.1",
+        "   DNS Servers . . . . . . . . . . . : 10.20.30.5",
+        "",
+        "C:\\Users\\mkim> ping 10.20.30.1",
+        "Reply from 10.20.30.1: bytes=32 time<1ms TTL=64",
+        "",
+        "C:\\Users\\mkim> ping 203.0.113.10",
+        "Reply from 203.0.113.10: bytes=32 time=18ms TTL=56",
+        "",
+        "C:\\Users\\mkim> ping 10.20.40.25",
+        "Reply from 10.20.30.57: Destination host unreachable.",
+        "",
+        "C:\\Users\\mkim> tracert 10.20.40.25",
+        "Tracing route to 10.20.40.25 over a maximum of 30 hops",
+        "",
+        "  1  wks-114.example.internal [10.20.30.57]  reports: Destination host unreachable.",
+        "",
+        "Trace complete."
+      ],
+      "steps": [
+        {
+          "id": "read",
+          "label": "What does the reply from 10.20.30.57 to the ping of 10.20.40.25 show?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The router at 10.20.30.1 refused to pass the packets on"
+            },
+            {
+              "id": "b",
+              "text": "The file server is switched off or has no network cable"
+            },
+            {
+              "id": "c",
+              "text": "The PC treats the server as part of its own network"
+            },
+            {
+              "id": "d",
+              "text": "The name server returned the wrong address for the file server"
+            }
+          ]
+        },
+        {
+          "id": "fix",
+          "label": "Choose the change that fixes the failure",
+          "options": [
+            {
+              "id": "a",
+              "text": "Run ipconfig /renew to get a new lease"
+            },
+            {
+              "id": "b",
+              "text": "Set the subnet mask to 255.255.255.0"
+            },
+            {
+              "id": "c",
+              "text": "Change the default gateway to 10.20.40.1"
+            },
+            {
+              "id": "d",
+              "text": "Set the DNS server to 10.20.40.25"
+            }
+          ]
+        },
+        {
+          "id": "trace",
+          "label": "After the fix, type the command that lists each router hop between this PC and 10.20.40.25"
+        },
+        {
+          "id": "lookup",
+          "label": "Type the command that asks the DNS server for the address of fs01.example.internal"
+        },
+        {
+          "id": "map",
+          "label": "Type the command that maps drive S: to the share projects on fs01"
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "read": [
+          "c"
+        ],
+        "fix": [
+          "b"
+        ],
+        "trace": [
+          "tracert 10.20.40.25",
+          "tracert -d 10.20.40.25",
+          "tracert -4 10.20.40.25",
+          "tracert -d -4 10.20.40.25",
+          "tracert -4 -d 10.20.40.25",
+          "pathping 10.20.40.25",
+          "pathping -n 10.20.40.25",
+          "pathping -4 10.20.40.25",
+          "pathping -n -4 10.20.40.25",
+          "pathping -4 -n 10.20.40.25"
+        ],
+        "lookup": [
+          "nslookup fs01.example.internal",
+          "nslookup fs01.example.internal 10.20.30.5",
+          "nslookup -type=A fs01.example.internal",
+          "nslookup -type=A fs01.example.internal 10.20.30.5",
+          "nslookup -type=a fs01.example.internal",
+          "nslookup -type=a fs01.example.internal 10.20.30.5",
+          "nslookup -q=A fs01.example.internal",
+          "nslookup -q=A fs01.example.internal 10.20.30.5",
+          "nslookup -q=a fs01.example.internal",
+          "nslookup -q=a fs01.example.internal 10.20.30.5",
+          "nslookup -querytype=A fs01.example.internal",
+          "nslookup -querytype=A fs01.example.internal 10.20.30.5",
+          "nslookup -querytype=a fs01.example.internal",
+          "nslookup -querytype=a fs01.example.internal 10.20.30.5"
+        ],
+        "map": [
+          "net use S: \\\\fs01\\projects",
+          "net use S: \\\\fs01\\projects /persistent:yes",
+          "net use S: \\\\fs01\\projects /persistent:no",
+          "net use S: \\\\fs01\\projects /p:yes",
+          "net use S: \\\\fs01\\projects /p:no",
+          "net use s: \\\\fs01\\projects",
+          "net use s: \\\\fs01\\projects /persistent:yes",
+          "net use s: \\\\fs01\\projects /persistent:no",
+          "net use s: \\\\fs01\\projects /p:yes",
+          "net use s: \\\\fs01\\projects /p:no",
+          "net use S: \\\\fs01.example.internal\\projects",
+          "net use S: \\\\fs01.example.internal\\projects /persistent:yes",
+          "net use S: \\\\fs01.example.internal\\projects /persistent:no",
+          "net use S: \\\\fs01.example.internal\\projects /p:yes",
+          "net use S: \\\\fs01.example.internal\\projects /p:no",
+          "net use s: \\\\fs01.example.internal\\projects",
+          "net use s: \\\\fs01.example.internal\\projects /persistent:yes",
+          "net use s: \\\\fs01.example.internal\\projects /persistent:no",
+          "net use s: \\\\fs01.example.internal\\projects /p:yes",
+          "net use s: \\\\fs01.example.internal\\projects /p:no",
+          "net use S: \\\\10.20.40.25\\projects",
+          "net use S: \\\\10.20.40.25\\projects /persistent:yes",
+          "net use S: \\\\10.20.40.25\\projects /persistent:no",
+          "net use S: \\\\10.20.40.25\\projects /p:yes",
+          "net use S: \\\\10.20.40.25\\projects /p:no",
+          "net use s: \\\\10.20.40.25\\projects",
+          "net use s: \\\\10.20.40.25\\projects /persistent:yes",
+          "net use s: \\\\10.20.40.25\\projects /persistent:no",
+          "net use s: \\\\10.20.40.25\\projects /p:yes",
+          "net use s: \\\\10.20.40.25\\projects /p:no"
+        ]
+      }
+    },
+    "explanation": "The PC holds the mask `255.255.0.0` where the plan says `255.255.255.0`, so it treats every address from `10.20.0.1` to `10.20.255.254`, including the file server at `10.20.40.25`, as part of its own network. It asks for the server directly instead of sending the traffic to the router, nobody answers, and the failure is reported from its own address. The gateway, the internet and the name server all work, so only the mask is wrong, and `DHCP Enabled: No` shows a fixed address, so a new lease would change nothing. A switched-off server or a router refusal would be reported from the router, not from the PC itself.",
+    "partExplanations": {
+      "read": "A reply from the PC's own address means the packets never left it: the PC believes 10.20.40.25 is on its own network.",
+      "fix": "The plan says the mask is 255.255.255.0, and the PC holds 255.255.0.0, which makes the other network look local.",
+      "trace": "`tracert 10.20.40.25` lists each router hop, and after the fix hop 1 is the router at 10.20.30.1.",
+      "lookup": "`nslookup fs01.example.internal` asks the DNS server for the address that the name resolves to.",
+      "map": "`net use S: \\\\fs01\\projects` gives the share the drive letter S:."
+    },
+    "acronyms": [
+      "DHCP",
+      "DNS",
+      "IPv4",
+      "PC",
+      "TTL"
+    ],
+    "searchTerm": "wrong subnet mask unreachable server",
     "status": "approved"
   }
 ]

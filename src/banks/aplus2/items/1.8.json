@@ -958,94 +958,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-1-8-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "1.8"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each task to the macOS tool or feature that does it.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "Find a file whose name the user has forgotten"
-        },
-        {
-          "id": "p2",
-          "text": "See every open window and every desktop at once"
-        },
-        {
-          "id": "p3",
-          "text": "Store the passwords and certificates for the user"
-        },
-        {
-          "id": "p4",
-          "text": "Mount a volume that does not appear on the desktop"
-        },
-        {
-          "id": "p5",
-          "text": "End one app that has stopped responding"
-        },
-        {
-          "id": "p6",
-          "text": "Keep hourly copies of the files for the last day"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Spotlight"
-        },
-        {
-          "id": "c2",
-          "text": "Mission Control"
-        },
-        {
-          "id": "c3",
-          "text": "Keychain"
-        },
-        {
-          "id": "c4",
-          "text": "Disk Utility"
-        },
-        {
-          "id": "c5",
-          "text": "Force Quit"
-        },
-        {
-          "id": "c6",
-          "text": "Time Machine"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c1",
-        "p2": "c2",
-        "p3": "c3",
-        "p4": "c4",
-        "p5": "c5",
-        "p6": "c6"
-      }
-    },
-    "explanation": "Each task names one need, and each need has its own tool: search, window overview, saved secrets, volume repair and mounting, closing a stuck app, and automatic copies.",
-    "partExplanations": {
-      "p1": "Spotlight searches the Mac by name and content.",
-      "p2": "Mission Control shows all windows and desktops.",
-      "p3": "Keychain holds passwords and certificates.",
-      "p4": "Disk Utility lists and mounts volumes.",
-      "p5": "Force Quit closes one app without a restart.",
-      "p6": "Time Machine keeps the copies on a schedule."
-    },
-    "acronyms": [],
-    "searchTerm": "macOS tools match task",
-    "status": "approved"
-  },
-  {
     "id": "a2-1-8-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1257,6 +1169,185 @@
     },
     "acronyms": [],
     "searchTerm": "macOS feature choose request",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-data-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "On 12 December a technician reviews four company Macs. The company rule is that every Mac has a backup that is 7 days old or newer, and that every Mac that leaves the office has FileVault turned on. Use the table to answer each question.",
+    "payload": {
+      "caption": "Company Mac review, 12 December",
+      "columns": [
+        "Mac",
+        "Where it works",
+        "Backup disk",
+        "Last Time Machine backup",
+        "FileVault",
+        "Update waiting"
+      ],
+      "rows": [
+        [
+          "design-01",
+          "Client sites",
+          "Attached",
+          "11 December",
+          "Off",
+          "None"
+        ],
+        [
+          "sales-02",
+          "Client sites",
+          "None",
+          "Never",
+          "On",
+          "Rapid Security Response (RSR)"
+        ],
+        [
+          "front-03",
+          "Office desk",
+          "Attached",
+          "8 December",
+          "Off",
+          "None"
+        ],
+        [
+          "fin-04",
+          "Client sites",
+          "Attached",
+          "2 December",
+          "On",
+          "macOS update"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "late",
+          "label": "Which Mac with a backup disk breaks the 7-day backup rule?",
+          "options": [
+            {
+              "id": "front",
+              "text": "front-03"
+            },
+            {
+              "id": "fin",
+              "text": "fin-04"
+            },
+            {
+              "id": "design",
+              "text": "design-01"
+            }
+          ]
+        },
+        {
+          "id": "recent",
+          "label": "How many Macs have a backup that is 7 days old or newer?",
+          "options": [
+            {
+              "id": "one",
+              "text": "1"
+            },
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            },
+            {
+              "id": "four",
+              "text": "4"
+            }
+          ]
+        },
+        {
+          "id": "encrypt",
+          "label": "Which Mac that works at client sites has FileVault turned off?",
+          "options": [
+            {
+              "id": "front",
+              "text": "front-03"
+            },
+            {
+              "id": "sales",
+              "text": "sales-02"
+            },
+            {
+              "id": "fin",
+              "text": "fin-04"
+            },
+            {
+              "id": "design",
+              "text": "design-01"
+            }
+          ]
+        },
+        {
+          "id": "setup",
+          "label": "What must the technician set up on sales-02 so that its files can be restored?",
+          "options": [
+            {
+              "id": "tm",
+              "text": "Time Machine with a backup disk"
+            },
+            {
+              "id": "fv",
+              "text": "FileVault on the startup disk"
+            },
+            {
+              "id": "kc",
+              "text": "A new Keychain for the user"
+            }
+          ]
+        },
+        {
+          "id": "patch",
+          "label": "Which Mac waits for a security fix that installs without a full macOS update?",
+          "options": [
+            {
+              "id": "fin",
+              "text": "fin-04"
+            },
+            {
+              "id": "design",
+              "text": "design-01"
+            },
+            {
+              "id": "sales",
+              "text": "sales-02"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "late": "fin",
+        "recent": "two",
+        "encrypt": "design",
+        "setup": "tm",
+        "patch": "sales"
+      }
+    },
+    "explanation": "Counting from 12 December, fin-04 was last backed up 10 days ago, which is past the 7-day rule, while design-01 (1 day) and front-03 (4 days) meet it, so two Macs are current and sales-02 has never been backed up. Only design-01 both travels to client sites and has FileVault off; front-03 stays at the desk, so the rule does not require it. A Mac with no backup disk needs Time Machine and a disk, and the small security fix that does not need a full macOS update is the Rapid Security Response on sales-02.",
+    "partExplanations": {
+      "late": "12 December minus 2 December is 10 days for fin-04; design-01 is 1 day and front-03 is 4 days.",
+      "recent": "design-01 (1 day) and front-03 (4 days) are within 7 days; fin-04 is 10 days and sales-02 has no backup, so 2 Macs.",
+      "encrypt": "design-01 works at client sites and shows FileVault Off; front-03 is also Off but never leaves the office desk.",
+      "setup": "sales-02 has no backup disk and no backup, so it needs Time Machine pointed at a backup disk.",
+      "patch": "A Rapid Security Response is a small security fix that installs without a full macOS update, and sales-02 is the Mac waiting for one."
+    },
+    "acronyms": [
+      "RSR"
+    ],
+    "searchTerm": "mac backup filevault update review",
     "status": "approved"
   }
 ]

@@ -98,7 +98,10 @@
     "payload": {
       "options": [
         { "id": "a", "text": "The screen is off, so no app can use the mobile data" },
-        { "id": "b", "text": "An installed app is sending data out in the background" },
+        {
+          "id": "b",
+          "text": "An installed app keeps sending data out over the mobile network in the background"
+        },
         { "id": "c", "text": "The carrier counts the data that the phone never sends" },
         { "id": "d", "text": "The phone is updating the time from the mobile network" }
       ]
@@ -231,7 +234,10 @@
       "options": [
         { "id": "a", "text": "Reset the phone at once, before any evidence is collected" },
         { "id": "b", "text": "Delete the app silently so the user does not worry" },
-        { "id": "c", "text": "Report it to the security team and follow their isolation step" },
+        {
+          "id": "c",
+          "text": "Report it to the security team and follow their steps to isolate the phone"
+        },
         { "id": "d", "text": "Move the user to a new phone and leave the old one in a drawer" }
       ]
     },
@@ -664,6 +670,304 @@
     },
     "acronyms": [],
     "searchTerm": "first action phone security problem",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-hotspot-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": ["3.3"],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "A user installed a game called Lucky Spin from a web page on an Android phone, and ads now appear outside the browser. A phone security screen lists eight items with their current state. Select the FOUR items that raise a security concern.",
+    "payload": {
+      "width": 480,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Install unknown apps: Browser allowed"
+        },
+        { "id": "n2", "x": 250, "y": 10, "w": 220, "h": 40, "text": "Developer options: Off" },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Device admin apps: Lucky Spin active"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Location: Maps app, only while in use"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Display over other apps: Lucky Spin on"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Screen lock: 6-digit passcode"
+        },
+        { "id": "n7", "x": 10, "y": 190, "w": 220, "h": 40, "text": "Root access: Detected" },
+        { "id": "n8", "x": 250, "y": 190, "w": 220, "h": 40, "text": "Scan apps for threats: On" }
+      ],
+      "spots": [
+        {
+          "id": "unknown",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Install unknown apps: Browser allowed"
+        },
+        { "id": "devopt", "x": 250, "y": 10, "w": 220, "h": 40, "name": "Developer options: Off" },
+        {
+          "id": "admin",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Device admin apps: Lucky Spin active"
+        },
+        {
+          "id": "location",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Location: Maps app, only while in use"
+        },
+        {
+          "id": "overlay",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Display over other apps: Lucky Spin on"
+        },
+        {
+          "id": "lock",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Screen lock: 6-digit passcode"
+        },
+        { "id": "root", "x": 10, "y": 190, "w": 220, "h": 40, "name": "Root access: Detected" },
+        {
+          "id": "scan",
+          "x": 250,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Scan apps for threats: On"
+        }
+      ]
+    },
+    "answer": { "selected": ["unknown", "admin", "overlay", "root"] },
+    "explanation": "Letting the browser install unknown apps is how Lucky Spin got onto the phone, administrator rights can make a game hard to remove, permission to display over other apps lets it draw ads and fake screens on top of other apps, and detected root access means apps can act as the system. The other four items show safe states: developer options are off, the lock is a passcode, location is limited to one app while in use, and app scanning is on.",
+    "partExplanations": {
+      "unknown": "The browser may install apps from any web page, which is the way the game arrived and the way the next one will.",
+      "admin": "A game has no need for device administrator rights, and an app that holds them can resist removal.",
+      "overlay": "Drawing over other apps lets the game show ads and fake screens on top of apps that the user trusts.",
+      "root": "Root access removes the limits that keep apps apart, so any app can act as the system."
+    },
+    "acronyms": [],
+    "searchTerm": "phone settings that raise security concern",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-023",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "Alerts that say \"Virus found, tap to clean\" keep appearing in the notification shade while no app is open, and each one opens a store page for a paid cleaner. The user once tapped Allow on a prompt from a web page. What should the technician do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Install the cleaner that the alerts offer, then run a scan with it" },
+        { "id": "b", "text": "Reset the carrier settings, since the carrier sends system notices" },
+        {
+          "id": "c",
+          "text": "Revoke the notification permission given to that site in the browser"
+        },
+        {
+          "id": "d",
+          "text": "Clear the list of recent apps and restart the phone to end the alerts"
+        }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A web page that was allowed to send notifications can push fake virus alerts into the shade even when no app is open, so revoking that permission in the browser settings ends them. The cleaner that the alerts offer is the scam itself, and a carrier does not send virus warnings as notifications. Clearing recent apps and restarting does not remove a permission that the browser keeps stored.",
+    "acronyms": [],
+    "searchTerm": "fake virus alerts site notification permission",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-024",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A user searches the official store for a bank's app and finds two with the same logo. One was published last week by an unfamiliar name, has few downloads and has reviews that mention missing money. What should the user do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Use the app link on the bank's own website, then report the copy" },
+        { "id": "b", "text": "Install both and keep the one that asks for fewer permissions" },
+        { "id": "c", "text": "Install the newer one, since the store reviews every app it lists" },
+        { "id": "d", "text": "Wait a week and install the newer one if its reviews improve" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The bank's own website is the one source that confirms which listing is the real app, and reporting the copy protects other users. Installing both puts the spoof on the phone, and a store listing is not proof that an app is genuine because copies sometimes pass review. Reviews can be posted by anyone, so waiting for them to improve does not show that the newer app is safe.",
+    "acronyms": [],
+    "searchTerm": "spoofed bank app store listing",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-025",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 3,
+    "stem": "A user charges a phone at a public kiosk. Developer options and Universal Serial Bus (USB) debugging were left on, and the phone asks whether to allow USB debugging from this computer. What should the user do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Allow it once, since a one-time choice leaves nothing on the phone" },
+        {
+          "id": "b",
+          "text": "Trust this computer from now on, so the phone charges at full speed"
+        },
+        { "id": "c", "text": "Allow it only if the kiosk screen shows a company logo" },
+        { "id": "d", "text": "Deny it, unplug the phone and turn USB debugging off" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A debugging prompt from an unknown computer asks for command-level access to the phone, so the safe response is to deny it, unplug the phone and turn debugging off. Allowing it even once lets that computer read data and install apps during the session, and trusting it extends the same access to every later connection. A logo on the kiosk screen says nothing about who controls the attached computer, and charging speed does not depend on the prompt.",
+    "acronyms": ["USB"],
+    "searchTerm": "usb debugging prompt public charger",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-026",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "The bill for a phone lists dozens of premium-rate text messages that the user never wrote. They began the day a free ringtone app was installed from a web page. Which app permission most likely allowed this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Permission to take photos with the camera" },
+        { "id": "b", "text": "Permission to send and view text messages on the user's behalf" },
+        { "id": "c", "text": "Permission to read the calendar entries" },
+        { "id": "d", "text": "Permission to use the fingerprint sensor" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Premium-rate messages are sent through the phone's text service, so an app that holds permission to send text messages can run up charges without the user knowing. The camera, calendar and fingerprint permissions give access to photos, appointments or the lock method, and none of them can send a message that is billed to the account.",
+    "acronyms": [],
+    "searchTerm": "app permission premium text charges",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-027",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 3,
+    "stem": "A user's contacts keep getting emails that the user never wrote. The technician has removed an app that came from an unofficial store, and a scan of the phone is now clean. What should the technician do next?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Ask the contacts to delete the emails and then close the ticket" },
+        { "id": "b", "text": "Turn off mobile data on the phone until the next billing cycle" },
+        { "id": "c", "text": "Change the account passwords and review the signed-in devices" },
+        { "id": "d", "text": "Keep the passwords, because removing the app ended its access" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The app may have copied saved sign-ins before it was removed, so the passwords must change and the signed-in devices must be reviewed to end any access that is still held. Removal stops new theft but does not undo what was already taken. Asking the contacts to delete the emails does nothing for the account, and turning off mobile data blocks one path that the attacker no longer needs once the passwords are known.",
+    "acronyms": [],
+    "searchTerm": "leaked account after malicious app removal",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-028",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 1,
+    "stem": "Which action is called sideloading?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Moving an installed app to a memory card to free internal storage" },
+        {
+          "id": "b",
+          "text": "Installing an app from a file or web page instead of the official app store"
+        },
+        { "id": "c", "text": "Updating an installed app over mobile data rather than wireless" },
+        { "id": "d", "text": "Running an installed app inside a second profile on the phone" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Sideloading means installing an app from a file or web page instead of the platform's official store, which skips the review that the store performs. Moving an app to a memory card changes where it is stored, updating over mobile data changes the connection used, and a second profile separates users, so none of these changes where the app came from.",
+    "acronyms": [],
+    "searchTerm": "what sideloading means",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-029",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["3.3"],
+    "difficulty": 3,
+    "stem": "A user says nobody has changed the phone's software, yet the technician suspects root access. Which TWO findings support that?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The phone restarts on its own when the battery falls below ten percent"
+        },
+        { "id": "b", "text": "A banking app closes at launch and reports a failed device check" },
+        {
+          "id": "c",
+          "text": "Mobile data use for the month is higher than it was the month before"
+        },
+        {
+          "id": "d",
+          "text": "The camera app saves photos at a lower resolution than it did before"
+        },
+        { "id": "e", "text": "An app for granting superuser rights shows up in the app list" }
+      ]
+    },
+    "answer": { "correct": ["b", "e"] },
+    "explanation": "A banking app that fails its device check and an app that grants superuser rights both show that apps on this phone can act as the system, which is what root access allows. A restart at low battery, higher data use and a lower photo resolution have ordinary causes and do not show that the phone's limits were removed.",
+    "acronyms": [],
+    "searchTerm": "signs of root access on phone",
     "status": "approved"
   }
 ]

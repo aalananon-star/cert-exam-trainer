@@ -32,7 +32,7 @@
     "payload": {
       "options": [
         { "id": "a", "text": "Open the app again from the home screen" },
-        { "id": "b", "text": "Force stop the app in its settings page" },
+        { "id": "b", "text": "Force stop the app from its page in the phone's settings" },
         { "id": "c", "text": "Remove the app shortcut" },
         { "id": "d", "text": "Turn off background data for the app" }
       ]
@@ -78,7 +78,7 @@
         { "id": "a", "text": "Clear the store cache and try the install again" },
         { "id": "b", "text": "Install the app from a web page instead of the store" },
         { "id": "c", "text": "Free storage on the phone before the install" },
-        { "id": "d", "text": "Use a newer phone that runs the needed OS version" }
+        { "id": "d", "text": "Move to a newer phone model that can run the needed OS version" }
       ]
     },
     "answer": { "correct": ["d"] },
@@ -671,6 +671,247 @@
     },
     "acronyms": ["OS", "SIM"],
     "searchTerm": "choose first fix mobile issue",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-data-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A user reports that the battery falls overnight and that one app closes as soon as it opens since the phone's operating system (OS) update on 2026-12-02. Use the 24-hour report below to answer each question.",
+    "payload": {
+      "caption": "Battery report, last 24 hours",
+      "columns": [
+        "App",
+        "Screen on (%)",
+        "Screen off (%)",
+        "Location access",
+        "Version",
+        "Last updated"
+      ],
+      "rows": [
+        ["ChatLoop", "8", "4", "While in use", "6.1.0", "2026-12-04"],
+        ["TrailMap", "24", "2", "While in use", "9.4.2", "2026-12-06"],
+        ["PhotoRoll", "3", "18", "Always", "4.0.1", "2026-05-20"],
+        ["PayBridge", "2", "0", "Off", "2.3.0", "2026-11-20"],
+        ["StreamBox", "16", "1", "Off", "12.7.0", "2026-12-05"],
+        ["FitTrack", "5", "6", "Always", "5.5.3", "2026-12-01"]
+      ],
+      "fields": [
+        {
+          "id": "overnight",
+          "label": "Which app best explains a battery that loses charge overnight while the phone sits idle?",
+          "options": [
+            { "id": "trail", "text": "TrailMap" },
+            { "id": "stream", "text": "StreamBox" },
+            { "id": "photo", "text": "PhotoRoll" },
+            { "id": "fit", "text": "FitTrack" }
+          ]
+        },
+        {
+          "id": "location",
+          "label": "Which location access setting do the two apps with the most screen-off use share?",
+          "options": [
+            { "id": "inuse", "text": "While in use" },
+            { "id": "ask", "text": "Ask every time" },
+            { "id": "off", "text": "Off" },
+            { "id": "always", "text": "Always" }
+          ]
+        },
+        {
+          "id": "closes",
+          "label": "One app has closed at launch since the OS update, and its maker says versions below 3.0 cannot run on the new OS. Which app is it?",
+          "options": [
+            { "id": "photo", "text": "PhotoRoll" },
+            { "id": "pay", "text": "PayBridge" },
+            { "id": "fit", "text": "FitTrack" },
+            { "id": "chat", "text": "ChatLoop" }
+          ]
+        },
+        {
+          "id": "older",
+          "label": "How many apps were last updated before the OS update on 2026-12-02?",
+          "options": [
+            { "id": "two", "text": "2" },
+            { "id": "three", "text": "3" },
+            { "id": "four", "text": "4" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": { "overnight": "photo", "location": "always", "closes": "pay", "older": "three" }
+    },
+    "explanation": "Battery used with the screen off shows what an idle phone loses, so PhotoRoll (18 percent) explains the overnight fall even though TrailMap uses the most overall, and only while the screen is on. The two apps with the most screen-off use both have location access set to Always, which lets them use location in the background. PayBridge is the only app below version 3.0, and three apps were last updated before the OS update.",
+    "partExplanations": {
+      "overnight": "PhotoRoll used 18 percent with the screen off, the most of any app; TrailMap leads overall (24 + 2 = 26) but only 2 percent with the screen off.",
+      "location": "PhotoRoll (18) and FitTrack (6) lead the screen-off column and both show Always; the next app, ChatLoop (4), shows While in use.",
+      "closes": "PayBridge runs version 2.3.0, the only one below 3.0; the others run 4.0.1 or higher.",
+      "older": "PhotoRoll (2026-05-20), PayBridge (2026-11-20) and FitTrack (2026-12-01) are dated before 2026-12-02, so three."
+    },
+    "acronyms": ["OS"],
+    "searchTerm": "battery report app screen off",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-023",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A user on a train taps Install on a new app, and the store shows Waiting for Wi-Fi. The phone has a strong mobile data signal and plenty of free storage. What should the technician change?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Clear the stored data of the store app and sign in again" },
+        { "id": "b", "text": "Allow mobile data downloads in the store settings" },
+        { "id": "c", "text": "Restart the phone in safe mode and try again" },
+        { "id": "d", "text": "Sign in to the store with a different account" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The Waiting for Wi-Fi message says the store is set to download only over Wi-Fi, so allowing mobile data downloads lets the install start on the signal the phone already has. Clearing the store's data, safe mode and a different account address faults that would show other messages, and storage and signal are already fine.",
+    "acronyms": [],
+    "searchTerm": "app install waiting for wi-fi",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-024",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A user starts a video call in a messaging app. The call connects and the sound works, but the user's own picture stays black. The phone's camera app works. When the messaging app first asked for camera access, the user chose Don't allow. What should the technician do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Clear the cache of the phone's camera app" },
+        { "id": "b", "text": "Replace the front camera of the phone" },
+        { "id": "c", "text": "Reset all network settings on the phone" },
+        { "id": "d", "text": "Allow camera access for the messaging app in the phone's settings" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The call connects and the camera app works, so the phone and its camera are fine and the messaging app was simply denied access to the camera. Allowing camera access in the app's settings restores the picture. Clearing the camera app's cache, replacing the camera and resetting network settings address faults that do not match a denied permission.",
+    "acronyms": [],
+    "searchTerm": "app camera permission denied",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-025",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A phone has run for six weeks without a restart and now responds slowly, and apps stutter. Half of the storage is free, no single app stands out in the battery list, and the battery is healthy. What should the technician try first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Restart the phone and test it again" },
+        { "id": "b", "text": "Reset the phone to its factory settings" },
+        { "id": "c", "text": "Replace the phone battery with a new one" },
+        { "id": "d", "text": "Clear the data of every installed app" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A restart is the least disruptive step: it clears memory and background processes that build up over weeks of uptime. A factory reset and clearing app data destroy user data for a fault that does not need it, and a new battery is pointless when the battery is healthy.",
+    "acronyms": [],
+    "searchTerm": "phone slow after weeks without restart",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-026",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A user hands in a two-year-old phone whose screen is lifting at one edge and whose back cover is bulging. The phone feels warm even when idle. What should the technician do first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Charge it fully and let it drain to recalibrate the battery" },
+        { "id": "b", "text": "Lower the brightness and turn on battery saver mode" },
+        { "id": "c", "text": "Power it off, stop charging, and replace the battery" },
+        { "id": "d", "text": "Update the system software and check the battery again" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A bulging cover and a lifting screen show a swollen battery, which can leak or catch fire, so the phone is switched off, kept off the charger and its battery replaced safely. A recalibration cycle, battery saver and a software update all keep the damaged battery in use or charging, and none of them reduces the swelling.",
+    "acronyms": [],
+    "searchTerm": "swollen phone battery bulging",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-027",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A user cannot find a new Bluetooth speaker in the phone's list of nearby devices. Bluetooth is on, and the speaker is charged, powered on and a foot from the phone. Its light is steady, and its guide says a flashing light means it is open for pairing. What should the technician do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Turn off Wi-Fi on the phone and scan again" },
+        { "id": "b", "text": "Reset all network settings on the phone" },
+        {
+          "id": "c",
+          "text": "Put the speaker into pairing mode until its light flashes, then scan again"
+        },
+        { "id": "d", "text": "Clear the cache of the phone's Bluetooth service" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The guide says a flashing light means pairing, and this speaker's light is steady, so it is not open for pairing and does not appear in the scan. Putting it into pairing mode makes it visible. Turning off Wi-Fi, clearing the Bluetooth cache and resetting network settings change the phone, which is already scanning correctly.",
+    "acronyms": [],
+    "searchTerm": "bluetooth speaker not listed pairing mode",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-028",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 3,
+    "stem": "A phone shows Connected for a hotel's guest Wi-Fi, but no web page or app loads. The front desk says guests must accept the terms on a sign-in page. What should the technician do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Forget the network and add it to the list again" },
+        { "id": "b", "text": "Open a browser and complete the sign-in page" },
+        { "id": "c", "text": "Reset all network settings on the phone" },
+        { "id": "d", "text": "Turn airplane mode on, and then turn it off" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Guest networks often hold traffic until the user accepts terms on a sign-in page that opens in a browser, so the phone is joined to the network yet cannot reach the internet. Completing that page releases the connection. Forgetting the network, a network reset and an airplane mode cycle rejoin the same network and leave the sign-in page unfinished.",
+    "acronyms": [],
+    "searchTerm": "guest wi-fi connected no internet",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-029",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["3.2"],
+    "difficulty": 3,
+    "stem": "A phone's contactless payments fail at a store terminal, although near-field communication (NFC) is on and the screen is unlocked. Which TWO checks could find the cause?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Whether Wi-Fi is turned on" },
+        { "id": "b", "text": "Whether the phone is paired by Bluetooth with the terminal" },
+        { "id": "c", "text": "Whether a thick or metal case sits behind the phone" },
+        { "id": "d", "text": "Whether the display brightness is above half" },
+        { "id": "e", "text": "Whether the payment app is the default for tap payments" }
+      ]
+    },
+    "answer": { "correct": ["c", "e"] },
+    "explanation": "A thick or metal case blocks the short-range signal between the phone and the terminal, and a phone with no default payment app set may not answer the terminal at all. A tap payment does not use Wi-Fi, a terminal needs no Bluetooth pairing, and display brightness has no effect on the NFC radio.",
+    "acronyms": ["NFC"],
+    "searchTerm": "contactless payment fails nfc on",
     "status": "approved"
   }
 ]

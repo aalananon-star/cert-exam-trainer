@@ -1108,78 +1108,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-2-8-buckets-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-buckets",
-    "objectiveIds": [
-      "2.8"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Sort each mobile control by where the support team sets it up.",
-    "payload": {
-      "buckets": [
-        {
-          "id": "b1",
-          "text": "Set on the phone itself"
-        },
-        {
-          "id": "b2",
-          "text": "Sent from the management console"
-        }
-      ],
-      "items": [
-        {
-          "id": "i1",
-          "text": "Set a six-digit code on the lock screen"
-        },
-        {
-          "id": "i2",
-          "text": "Erase a phone that was reported stolen"
-        },
-        {
-          "id": "i3",
-          "text": "Turn on device encryption during setup"
-        },
-        {
-          "id": "i4",
-          "text": "Apply the company configuration profile"
-        },
-        {
-          "id": "i5",
-          "text": "Choose the pattern for the lock screen"
-        },
-        {
-          "id": "i6",
-          "text": "Block the camera through a device policy"
-        }
-      ]
-    },
-    "answer": {
-      "placements": {
-        "i1": "b1",
-        "i2": "b2",
-        "i3": "b1",
-        "i4": "b2",
-        "i5": "b1",
-        "i6": "b2"
-      }
-    },
-    "explanation": "The code, the encryption and the pattern are chosen on the device during setup. The erase, the configuration profile and the camera block are sent from the console, which reaches the phone over the network.",
-    "partExplanations": {
-      "i1": "The user sets the lock code on the phone.",
-      "i2": "The erase is sent from the console.",
-      "i3": "Encryption is turned on during device setup.",
-      "i4": "The profile is delivered from the console.",
-      "i5": "The pattern is drawn and saved on the phone.",
-      "i6": "A device policy from the console blocks the camera."
-    },
-    "acronyms": [],
-    "searchTerm": "sort mobile control setup place",
-    "status": "approved"
-  },
-  {
     "id": "a2-2-8-order-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1233,6 +1161,166 @@
     },
     "acronyms": [],
     "searchTerm": "prepare company phone steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-8-diagram-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "2.8"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A company phone is already enrolled in a mobile device management (MDM) server. Five numbered stages show how one security rule reaches the phone and what happens when the phone does not meet it. Rules: a rule must exist before it is sent, the user has no say before the profile is applied, the server can judge a phone only by what the phone reports, and a failed check blocks access but never erases the phone. Label each stage.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 20,
+          "y": 20,
+          "w": 130,
+          "h": 60,
+          "text": "1"
+        },
+        {
+          "id": "n2",
+          "x": 235,
+          "y": 20,
+          "w": 130,
+          "h": 60,
+          "text": "2"
+        },
+        {
+          "id": "n3",
+          "x": 450,
+          "y": 20,
+          "w": 130,
+          "h": 60,
+          "text": "3"
+        },
+        {
+          "id": "n4",
+          "x": 450,
+          "y": 150,
+          "w": 130,
+          "h": 60,
+          "text": "4"
+        },
+        {
+          "id": "n5",
+          "x": 235,
+          "y": 150,
+          "w": 130,
+          "h": 60,
+          "text": "5"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 20,
+          "y": 88,
+          "name": "Stage 1"
+        },
+        {
+          "id": "z2",
+          "x": 235,
+          "y": 88,
+          "name": "Stage 2"
+        },
+        {
+          "id": "z3",
+          "x": 450,
+          "y": 88,
+          "name": "Stage 3"
+        },
+        {
+          "id": "z4",
+          "x": 450,
+          "y": 218,
+          "name": "Stage 4"
+        },
+        {
+          "id": "z5",
+          "x": 235,
+          "y": 218,
+          "name": "Stage 5"
+        }
+      ],
+      "labels": [
+        {
+          "id": "l4",
+          "text": "The phone reports its settings and the server checks them"
+        },
+        {
+          "id": "l1",
+          "text": "The administrator writes the lock and encryption rules"
+        },
+        {
+          "id": "d1",
+          "text": "The server erases the whole phone and its photos"
+        },
+        {
+          "id": "l3",
+          "text": "The phone installs the profile and the user cannot change it"
+        },
+        {
+          "id": "l5",
+          "text": "The failing phone is cut off from company mail"
+        },
+        {
+          "id": "d2",
+          "text": "The user chooses which of the rules to accept"
+        },
+        {
+          "id": "l2",
+          "text": "The server sends the configuration profile to the phone"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "l1",
+        "z2": "l2",
+        "z3": "l3",
+        "z4": "l4",
+        "z5": "l5"
+      }
+    },
+    "explanation": "The administrator writes the rule first, the server sends it as a configuration profile, and the phone installs the profile so the user cannot change it. The phone then reports its settings, since the server can judge it only by those reports, and a phone that fails the check is cut off from company mail until it is fixed. Erasing a phone is a response to loss or theft, not to a failed check, and letting the user pick the rules would defeat the profile.",
+    "partExplanations": {
+      "z1": "The rule must exist in the console before anything can be sent.",
+      "z2": "The server delivers the rule to the enrolled phone as a configuration profile.",
+      "z3": "The phone installs the profile, and the user cannot change what it sets.",
+      "z4": "The server can judge a phone only by what the phone reports back.",
+      "z5": "A failed check blocks company mail until the phone is fixed; it does not erase the phone."
+    },
+    "acronyms": [
+      "MDM"
+    ],
+    "searchTerm": "mobile management profile compliance stages",
     "status": "approved"
   }
 ]

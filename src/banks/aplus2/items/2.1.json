@@ -488,49 +488,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-2-1-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": ["2.1"],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each security measure to what it does.",
-    "payload": {
-      "prompts": [
-        { "id": "p1", "text": "Badge reader on the staff door" },
-        { "id": "p2", "text": "Motion sensor in the closed store room" },
-        { "id": "p3", "text": "Bollards in front of the wall" },
-        { "id": "p4", "text": "Magnetometer at the visitor gate" },
-        { "id": "p5", "text": "Video camera over the loading bay" },
-        { "id": "p6", "text": "Smart card at the computer log-in" }
-      ],
-      "choices": [
-        { "id": "c1", "text": "Detects movement in a closed area" },
-        { "id": "c2", "text": "Stops a vehicle from reaching the wall" },
-        { "id": "c3", "text": "Records events for a later review" },
-        { "id": "c4", "text": "Checks a badge before the door opens" },
-        { "id": "c5", "text": "Proves identity with a chip and a secret number" },
-        { "id": "c6", "text": "Finds hidden metal on a person" }
-      ]
-    },
-    "answer": {
-      "pairs": { "p1": "c4", "p2": "c1", "p3": "c2", "p4": "c6", "p5": "c3", "p6": "c5" }
-    },
-    "explanation": "Each measure answers one job. A badge reader checks who may pass, a motion sensor notices movement, and bollards keep a vehicle away. A magnetometer finds metal on a visitor, a camera keeps a record, and a smart card shows who is at the computer.",
-    "partExplanations": {
-      "p1": "The reader checks the badge and then releases the lock.",
-      "p2": "The sensor notices movement and starts an alert.",
-      "p3": "The posts stop a vehicle before it reaches the wall.",
-      "p4": "The frame finds metal that a visitor carries.",
-      "p5": "The camera keeps a record that staff review later.",
-      "p6": "The chip and the secret number prove who sits at the computer."
-    },
-    "acronyms": [],
-    "searchTerm": "security measure purpose match",
-    "status": "approved"
-  },
-  {
     "id": "a2-2-1-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -583,7 +540,7 @@
     "type": "pbq-config",
     "objectiveIds": ["2.1"],
     "difficulty": 2,
-    "pbqWeight": 6,
+    "pbqWeight": 4,
     "stem": "Choose the security measure that fits each request.",
     "payload": {
       "fields": [
@@ -650,7 +607,7 @@
     "type": "pbq-order",
     "objectiveIds": ["2.1"],
     "difficulty": 2,
-    "pbqWeight": 4,
+    "pbqWeight": 5,
     "stem": "Put the physical controls in the order a visitor meets them on the way from the street to the server rack.",
     "payload": {
       "steps": [
@@ -672,6 +629,163 @@
     },
     "acronyms": [],
     "searchTerm": "physical controls entry order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-1-hotspot-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": ["2.1"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A headquarters building will get four access control vestibules. Each one goes at a door where a person could follow an employee into a room that holds sensitive equipment or records. Select the FOUR doors on this plan where a vestibule belongs.",
+    "payload": {
+      "width": 480,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Server room door, from the staff corridor"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "text": "Visitor cafe door, from the lobby"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Payroll records room door, from the lobby"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "text": "Main entrance doors, from the street"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Prototype lab door, from the parking lot"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "text": "Fire exit door that opens outward only"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "text": "Backup store door, from the loading dock"
+        },
+        {
+          "id": "n8",
+          "x": 250,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "text": "Meeting room door, from the lobby"
+        }
+      ],
+      "spots": [
+        {
+          "id": "server",
+          "x": 10,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Server room door, from the staff corridor"
+        },
+        {
+          "id": "cafe",
+          "x": 250,
+          "y": 10,
+          "w": 220,
+          "h": 40,
+          "name": "Visitor cafe door, from the lobby"
+        },
+        {
+          "id": "payroll",
+          "x": 10,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Payroll records room door, from the lobby"
+        },
+        {
+          "id": "entrance",
+          "x": 250,
+          "y": 70,
+          "w": 220,
+          "h": 40,
+          "name": "Main entrance doors, from the street"
+        },
+        {
+          "id": "lab",
+          "x": 10,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Prototype lab door, from the parking lot"
+        },
+        {
+          "id": "fire",
+          "x": 250,
+          "y": 130,
+          "w": 220,
+          "h": 40,
+          "name": "Fire exit door that opens outward only"
+        },
+        {
+          "id": "backup",
+          "x": 10,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Backup store door, from the loading dock"
+        },
+        {
+          "id": "meeting",
+          "x": 250,
+          "y": 190,
+          "w": 220,
+          "h": 40,
+          "name": "Meeting room door, from the lobby"
+        }
+      ]
+    },
+    "answer": { "selected": ["server", "payroll", "lab", "backup"] },
+    "explanation": "An access control vestibule lets one person through at a time and keeps a second person from slipping in behind the first, so it belongs at a door that leads into a room with sensitive equipment or records: the server room, the payroll records room, the prototype lab and the backup store. The main entrance, the cafe and the meeting room open onto areas that visitors may use, so a follower gains nothing there. Nobody enters through the fire exit from outside, so it needs no vestibule.",
+    "partExplanations": {
+      "server": "The server room holds the equipment that runs the company, so a follower must not get in behind an employee.",
+      "payroll": "The payroll records room holds personal and financial files that only a few staff may open.",
+      "lab": "The prototype lab holds unreleased hardware, and the door is reachable from outside the building.",
+      "backup": "The backup store holds copies of company data, and the dock door is used by many delivery people."
+    },
+    "acronyms": [],
+    "searchTerm": "where to place a vestibule",
     "status": "approved"
   }
 ]

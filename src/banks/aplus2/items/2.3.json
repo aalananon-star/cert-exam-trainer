@@ -948,100 +948,6 @@
     "status": "approved"
   },
   {
-    "id": "a2-2-3-match-001",
-    "exam": "220-1202",
-    "source": "ours",
-    "type": "pbq-match",
-    "objectiveIds": [
-      "2.3"
-    ],
-    "difficulty": 2,
-    "pbqWeight": 6,
-    "stem": "Match each wireless security description to the protocol or service it names.",
-    "payload": {
-      "prompts": [
-        {
-          "id": "p1",
-          "text": "The first improvement over the broken static-key protocol, built on the same cipher with a new key-mixing step"
-        },
-        {
-          "id": "p2",
-          "text": "Makes Advanced Encryption Standard (AES) mandatory and runs with one shared passphrase or a central server"
-        },
-        {
-          "id": "p3",
-          "text": "Requires protected management frames and adds a handshake that resists an offline guess"
-        },
-        {
-          "id": "p4",
-          "text": "One static key for every device, recoverable from captured traffic"
-        },
-        {
-          "id": "p5",
-          "text": "Keeps the three sign-in tasks separate and encrypts the whole packet body for device administration"
-        },
-        {
-          "id": "p6",
-          "text": "Checks credentials for an 802.1X wireless network and returns an accept or a reject to the access point"
-        }
-      ],
-      "choices": [
-        {
-          "id": "c1",
-          "text": "Remote Authentication Dial-in User Server (RADIUS)"
-        },
-        {
-          "id": "c2",
-          "text": "Wi-Fi Protected Access (WPA) version 3"
-        },
-        {
-          "id": "c3",
-          "text": "Wired Equivalent Privacy (WEP)"
-        },
-        {
-          "id": "c4",
-          "text": "Terminal Access Controller Access-Control System (TACACS+)"
-        },
-        {
-          "id": "c5",
-          "text": "Wi-Fi Protected Access (WPA), first version"
-        },
-        {
-          "id": "c6",
-          "text": "Wi-Fi Protected Access (WPA) version 2"
-        }
-      ]
-    },
-    "answer": {
-      "pairs": {
-        "p1": "c5",
-        "p2": "c6",
-        "p3": "c2",
-        "p4": "c3",
-        "p5": "c4",
-        "p6": "c1"
-      }
-    },
-    "explanation": "The first WPA kept the older cipher and added key mixing, version 2 moved the standard to AES with two modes, and version 3 added the newer handshake and protected management frames. WEP is the static-key protocol, TACACS+ encrypts the whole packet body for device logins, and RADIUS answers the access point in an 802.1X network.",
-    "partExplanations": {
-      "p1": "The first version ran on older hardware with a key-mixing step over the same cipher.",
-      "p2": "Version 2 made AES mandatory and kept both the personal and enterprise modes.",
-      "p3": "Version 3 requires protected management frames and uses a handshake that resists offline guessing.",
-      "p4": "A WEP key is static and can be recovered from a short capture.",
-      "p5": "TACACS+ separates the three tasks and encrypts the whole packet body.",
-      "p6": "RADIUS is the authentication server that answers the access point."
-    },
-    "acronyms": [
-      "AES",
-      "WPA",
-      "WEP",
-      "RADIUS",
-      "TACACS"
-    ],
-    "searchTerm": "match wireless security protocols",
-    "status": "approved"
-  },
-  {
     "id": "a2-2-3-buckets-001",
     "exam": "220-1202",
     "source": "ours",
@@ -1289,6 +1195,142 @@
       "AES"
     ],
     "searchTerm": "802.1X enterprise sign-in order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-diagram-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "An office wireless network uses enterprise sign-in. A laptop asks an access point to let it join, the access point passes the request to the one authentication server, a Remote Authentication Dial-in User Server (RADIUS), and the server checks the account in a directory that holds the account records. The office has many laptops and two access points. Place each symptom at the stage whose fault would cause it. Two symptoms belong to no stage.",
+    "payload": {
+      "width": 600,
+      "height": 200,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 30,
+          "w": 130,
+          "h": 80,
+          "text": "1 Laptop (one of many)"
+        },
+        {
+          "id": "n2",
+          "x": 160,
+          "y": 30,
+          "w": 130,
+          "h": 80,
+          "text": "2 Access point (one of two)"
+        },
+        {
+          "id": "n3",
+          "x": 310,
+          "y": 30,
+          "w": 130,
+          "h": 80,
+          "text": "3 Authentication server (RADIUS)"
+        },
+        {
+          "id": "n4",
+          "x": 460,
+          "y": 30,
+          "w": 130,
+          "h": 80,
+          "text": "4 Directory (account records)"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 10,
+          "y": 122,
+          "name": "Stage 1"
+        },
+        {
+          "id": "z2",
+          "x": 160,
+          "y": 122,
+          "name": "Stage 2"
+        },
+        {
+          "id": "z3",
+          "x": 310,
+          "y": 122,
+          "name": "Stage 3"
+        },
+        {
+          "id": "z4",
+          "x": 460,
+          "y": 122,
+          "name": "Stage 4"
+        }
+      ],
+      "labels": [
+        {
+          "id": "ap",
+          "text": "Everyone who uses one access point fails, while the other access point works"
+        },
+        {
+          "id": "printer",
+          "text": "Sign-in works, but a wired printer cannot be found"
+        },
+        {
+          "id": "dir",
+          "text": "One account fails on every laptop, while other accounts work"
+        },
+        {
+          "id": "laptop",
+          "text": "Every account fails on one laptop, while other laptops work"
+        },
+        {
+          "id": "slow",
+          "text": "Sign-in works, but web pages load slowly all day"
+        },
+        {
+          "id": "server",
+          "text": "Every account fails on both access points, and the server log shows no requests"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "laptop",
+        "z2": "ap",
+        "z3": "server",
+        "z4": "dir"
+      }
+    },
+    "explanation": "The spread of a failure points at the stage at fault. One laptop failing for every account is a laptop problem, everyone on one access point failing is that access point's problem, and both access points failing with no request reaching the server is a server problem. One account failing everywhere is a problem with its record in the directory, such as a lock or an expired password. Slow pages and a missing wired printer are not sign-in faults, so no stage explains them.",
+    "partExplanations": {
+      "z1": "Only this laptop fails, whichever account is used, so the fault is on the laptop.",
+      "z2": "The failure follows one access point and the other access point works, so the fault is on that access point.",
+      "z3": "Both access points fail and no request reaches the server, so the server is at fault.",
+      "z4": "The failure follows one account on every laptop, so the account record in the directory is at fault."
+    },
+    "acronyms": [
+      "RADIUS"
+    ],
+    "searchTerm": "enterprise wireless sign-in fault location",
     "status": "approved"
   }
 ]

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ship CompTIA A+ Core 2 (220-1202 V15) as the eighth exam: 936 approved items across the 36 objectives, 108 lessons, and a deployed release that passes `npm run check` and the bounds check.
+**Goal:** Ship CompTIA A+ Core 2 (220-1202 V15) as the eighth exam: 968 approved items across the 36 objectives, 108 lessons, and a deployed release that passes `npm run check:full` and the bounds check.
 
 **Architecture:** Same shape as SOT-001 (`src/banks/aplus2/`): one folder with `meta.ts`, `items/<objective>.json`,
 `lessons/<objective>.json`, `fixture.ts`, `bank.test.ts` and `meta.test.ts`. Registration is data-only in
@@ -28,15 +28,26 @@ the 2.6 step order). Drafting rules: `docs/content-drafting.md` and `docs/pbq-au
 
 ## Quota
 
-26 items for each of the 36 objectives: 22 multiple-choice (18 `mcq-single`, 4 `mcq-multi`) and 4 PBQs.
-Total **936 items = 792 MCQ + 144 PBQ**.
+The real targets (`describeBankTargets`: 500 MCQs, 80 PBQs, 10 of each PBQ template, and each total split by domain weight
+over the domain's objectives, rounded up) set the numbers. Domains 1, 2 and 4 hold 22 multiple-choice items (18
+`mcq-single`, 4 `mcq-multi`) and 4 PBQs per objective, 26 items. Domain 3 carries 23% of the exam, so its four objectives
+need 29 MCQs and 5 PBQs each (24 `mcq-single`, 5 `mcq-multi`), 34 items. The first draft used a flat 26 for domain 3 and
+recorded the shortfall as an exception; the exception is gone and the numbers below are the plan.
+Total **968 items = 820 MCQ + 148 PBQ**.
 
 | Domain | Objectives | Items |
 | --- | --- | --- |
 | 1.0 Operating Systems | 11 | 286 |
 | 2.0 Security | 11 | 286 |
-| 3.0 Software Troubleshooting | 4 | 104 |
+| 3.0 Software Troubleshooting | 4 | 136 |
 | 4.0 Operational Procedures | 10 | 260 |
+
+PBQ templates (148): order 34, config 33, buckets 22, match 19, and 10 each of data, diagram, hotspot and terminal. The
+first draft made every PBQ a match, order, config or buckets item (144) and fell 35 short of ten diagram, data, hotspot
+and terminal items. 35 objectives (every one except 2.6, whose two order PBQs follow the printed ten steps) now carry one
+of those four; in domains 1, 2 and 4 it replaced that objective's match, buckets or config PBQ (31 replaced, kept at 4
+PBQs), in domain 3 it was added (3.1 terminal, 3.2 data, 3.3 hotspot, 3.4 diagram). The map is in
+`docs/content-drafting.md` (A+ PBQ plan).
 
 ## Review Focus
 
@@ -86,9 +97,11 @@ Total **936 items = 792 MCQ + 144 PBQ**.
 
 ### Task 4: Near-duplicate sweep and blind review
 
-- [ ] Near-duplicate sweep at 0.35 plus the same-objective answer-overlap check, as for SOT-001. Fix every pair that
-  repeats a fact or a key.
-- [ ] Blind review: answer-free copies, one reviewer per domain, compare with a script.
+- [x] Near-duplicate sweep at 0.35 plus the same-objective answer-overlap check, as for SOT-001. Fix every pair that
+  repeats a fact or a key. (2026-12-12: 0 pairs at 0.35; 23 repeated facts rewritten, 9 PBQ stems reworded; the PBQ
+  re-templating below replaced a further 8 same-fact PBQ siblings.)
+- [ ] Blind review: answer-free copies, nine parts of about 105 items (`content-drafts/review/aplus2/`, git-ignored),
+  compare with a script. Part 1 answered (not yet compared); parts 2 to 9 not started.
 - [ ] Fix every mismatch and every item a reviewer could not answer from the stem alone; rerun the bank tests.
 
 ### Task 5: Lessons
