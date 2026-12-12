@@ -5,6 +5,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 import { VitePWA } from 'vite-plugin-pwa';
 import { readFileSync } from 'node:fs';
 import { reviewPlugin } from './scripts/review-plugin';
+import { PRECACHE_LIMIT_BYTES, bankChunk } from './scripts/pwa-budget';
 
 const single = process.env.SINGLE === '1';
 const version = (JSON.parse(readFileSync('package.json', 'utf8')) as { version: string }).version;
@@ -34,8 +35,8 @@ const pwa = VitePWA({
     globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
     navigateFallback: 'index.html',
     cleanupOutdatedCaches: true,
-    // Six banks in one bundle pass the old 5 MiB limit (about 5.4 MiB at 3,394 items).
-    maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+    // A limit per file. Every bank has its own chunk (bankChunk below), so more banks add files, not size to one.
+    maximumFileSizeToCacheInBytes: PRECACHE_LIMIT_BYTES,
   },
 });
 
@@ -48,7 +49,11 @@ export default defineConfig(({ command }) => ({
     __PWA__: JSON.stringify(command === 'build' && !single),
   },
   plugins: [react(), reviewPlugin(), ...(single ? [viteSingleFile()] : [pwa])],
-  build: { outDir: process.env.VITE_BANK === 'fixture' ? 'dist-e2e' : single ? 'dist-single' : 'dist' },
+  build: {
+    outDir: process.env.VITE_BANK === 'fixture' ? 'dist-e2e' : single ? 'dist-single' : 'dist',
+    // The hosted build gets one chunk per bank. The single file inlines everything, so it takes no chunk rules.
+    rollupOptions: single ? {} : { output: { manualChunks: bankChunk } },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
