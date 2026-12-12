@@ -22,8 +22,9 @@ objectives document version 2.1). Registered as the seventh exam:
   Fixes: 5.2 rewritten to its official title (analyze data for security operations) because its first draft repeated
   5.3 and 5.4; five order PBQs showed steps in the answer order; MCC, RBAC and TACACS+ were removed as tokens
   because they are not on the SOT-001 acronym list.
-- Next: near-duplicate sweep over all 806 items, blind review, 93 lessons with the checkId fit audit, then ship
-  (Tasks 3–6).
+- **Near-duplicate sweep done:** 7 stem pairs at 0.35 and 1 same-objective key pair; all fixed (PBQ template stems
+  reworded, `so1-6-2-mcq-014` rewritten to a failed strap continuity test). Both sweeps now report 0 pairs.
+- Next: blind review of all 806 items, then 93 lessons with the checkId fit audit, then ship (Tasks 4–6).
 
 # (history) SY0-801 is live (release 436d027fa011)
 
