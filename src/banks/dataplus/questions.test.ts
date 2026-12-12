@@ -1,18 +1,17 @@
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { dataPlusItems } from './items';
+import { questionSource, shippedItems } from '../sources';
 import { dataPlusFixtureQuestions } from './fixture';
-import { dataPlusQuestions } from './questions';
 
 const dir = path.resolve(__dirname, 'items');
 
 describe('Data+ bank files', () => {
-  it('loads every item file', () => {
+  it('loads every item file', async () => {
     const total = readdirSync(dir)
       .filter((f) => f.endsWith('.json'))
       .reduce((n, f) => n + (JSON.parse(readFileSync(path.join(dir, f), 'utf8')) as unknown[]).length, 0);
-    expect(dataPlusItems).toHaveLength(total);
+    expect(await shippedItems('dataplus')).toHaveLength(total);
   });
 
   it('keeps the fixture set', () => {
@@ -32,7 +31,7 @@ describe('Data+ bank files', () => {
     ]);
   });
 
-  it('unit tests run against the fixture bank', () => {
-    expect(dataPlusQuestions).toBe(dataPlusFixtureQuestions);
+  it('unit tests run against the fixture bank', async () => {
+    expect(await questionSource('DA0-002')()).toBe(dataPlusFixtureQuestions);
   });
 });

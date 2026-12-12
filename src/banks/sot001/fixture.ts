@@ -121,3 +121,5 @@ export const sot001FixtureQuestions: Question[] = [
     status: 'approved',
   },
 ];
+
+export default sot001FixtureQuestions;

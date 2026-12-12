@@ -14,7 +14,7 @@ import { QUESTION_TYPES, questionSchema } from '../../domain/schema';
 import type { Question } from '../../domain/types';
 import type { ItemResponse } from '../../exam/scoring';
 import { ItemReview } from '../exam/ItemReview';
-import { metaFor, pct, QuestionView, Table, useFocusHeading } from '../kit';
+import { Loading, metaFor, pct, QuestionView, Table, useFocusHeading, useLoad } from '../kit';
 
 const STATUSES = ['approved', 'reviewed', 'draft', 'all'] as const;
 
@@ -66,15 +66,26 @@ function BankChecks({ examCode, questions }: { examCode: string; questions: Ques
 /** Dev-only: approve, edit or reject bundled items. Writes go to the bank JSON files via the review plugin. */
 export function ReviewScreen({
   examCode,
-  questions: initial,
+  questions,
 }: {
   examCode: string;
-  /** Defaults to every bundled item, drafts included. */
+  /** Defaults to every bundled item, drafts included, fetched on opening. */
   questions?: Question[];
 }) {
+  return questions ? <ReviewItems examCode={examCode} initial={questions} /> : <ReviewLoader examCode={examCode} />;
+}
+
+function ReviewLoader({ examCode }: { examCode: string }) {
+  const [loaded] = useLoad(() => getBundledQuestions(examCode, { includeDrafts: true }), [examCode]);
+  if (loaded === undefined) return <Loading />;
+  if (loaded === null) return <p role="alert">Could not load the bank.</p>;
+  return <ReviewItems examCode={examCode} initial={loaded} />;
+}
+
+function ReviewItems({ examCode, initial }: { examCode: string; initial: Question[] }) {
   const meta = metaFor(examCode);
   const headingRef = useFocusHeading();
-  const [questions, setQuestions] = useState<Question[]>(() => initial ?? getBundledQuestions(examCode, { includeDrafts: true }));
+  const [questions, setQuestions] = useState<Question[]>(initial);
   const [status, setStatus] = useState<(typeof STATUSES)[number]>('approved');
   const [objective, setObjective] = useState('all');
   const [type, setType] = useState('all');

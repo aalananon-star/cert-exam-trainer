@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { acronymCovered, extractAcronyms } from '../acronyms/extract';
 // Unit tests otherwise run on the fixture bank (VITE_BANK=fixture), so read the shipped banks directly.
-import { autoOpsItems } from '../banks/autoops/items';
 import { autoOpsMeta } from '../banks/autoops/meta';
-import { dataPlusItems } from '../banks/dataplus/items';
 import { dataPlusMeta } from '../banks/dataplus/meta';
-import { secAiItems } from '../banks/secai/items';
 import { secAiMeta } from '../banks/secai/meta';
+import { shippedItems } from '../banks/sources';
 import { primerText } from '../domain/primer';
 import { PRIMER_TOPICS } from './topics';
+
+const [dataPlusItems, secAiItems, autoOpsItems] = await Promise.all(['dataplus', 'secai', 'autoops'].map(shippedItems));
 
 // Accepted answers that are bare command vocabulary: no file, service or pattern from the question's own
 // scenario, so teaching them gives nothing away. Each reviewed. Wildcard answers (`sort * | uniq -d`) are

@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { VitePWA } from 'vite-plugin-pwa';
 import { readFileSync } from 'node:fs';
+import { bankStatsPlugin } from './scripts/bank-stats';
 import { reviewPlugin } from './scripts/review-plugin';
 import { PRECACHE_LIMIT_BYTES, bankChunk } from './scripts/pwa-budget';
 
@@ -35,7 +36,9 @@ const pwa = VitePWA({
     globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
     navigateFallback: 'index.html',
     cleanupOutdatedCaches: true,
-    // A limit per file. Every bank has its own chunk (bankChunk below), so more banks add files, not size to one.
+    // A limit per file. Every bank has its own chunks (bankChunk below), so more banks add files, not size to one.
+    // The bank chunks are loaded on demand but still precached: the service worker fetches them after the page is up,
+    // so every exam works offline even if it was never opened online, and a deploy re-fetches only the banks that changed.
     maximumFileSizeToCacheInBytes: PRECACHE_LIMIT_BYTES,
   },
 });
@@ -48,10 +51,11 @@ export default defineConfig(({ command }) => ({
     __APP_VERSION__: JSON.stringify(version),
     __PWA__: JSON.stringify(command === 'build' && !single),
   },
-  plugins: [react(), reviewPlugin(), ...(single ? [viteSingleFile()] : [pwa])],
+  plugins: [react(), reviewPlugin(), bankStatsPlugin(), ...(single ? [viteSingleFile()] : [pwa])],
   build: {
     outDir: process.env.VITE_BANK === 'fixture' ? 'dist-e2e' : single ? 'dist-single' : 'dist',
-    // The hosted build gets one chunk per bank. The single file inlines everything, so it takes no chunk rules.
+    // The hosted build gets a chunk of items and a chunk of lessons per bank, fetched when an exam is opened. The single
+    // file inlines everything (it has to run from file://), so it takes no chunk rules.
     rollupOptions: single ? {} : { output: { manualChunks: bankChunk } },
   },
   test: {

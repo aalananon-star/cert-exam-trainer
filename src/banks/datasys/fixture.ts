@@ -100,3 +100,5 @@ export const dataSysFixtureQuestions: Question[] = [
     status: 'approved',
   },
 ];
+
+export default dataSysFixtureQuestions;

@@ -7,7 +7,7 @@ export type CheckResult = Verdict | { kind: 'error' };
 
 /** Compares this copy's stock content with the official list. Sends no data: it fetches one public file. */
 export async function checkContent(
-  deps: { fetchFn?: typeof fetch; local?: () => Record<string, ExamHashes>; timeoutMs?: number } = {},
+  deps: { fetchFn?: typeof fetch; local?: () => Record<string, ExamHashes> | Promise<Record<string, ExamHashes>>; timeoutMs?: number } = {},
 ): Promise<CheckResult> {
   const { fetchFn = fetch, local = localHashes, timeoutMs = 10_000 } = deps;
   const stop = new AbortController();
@@ -17,7 +17,7 @@ export async function checkContent(
     const res = await fetchFn(`${HASHES_URL}?t=${Date.now()}`, { cache: 'no-store', signal: stop.signal });
     if (!res.ok) return { kind: 'error' };
     const manifest = manifestSchema.safeParse(await res.json());
-    return manifest.success ? verdict(local(), manifest.data) : { kind: 'error' };
+    return manifest.success ? verdict(await local(), manifest.data) : { kind: 'error' };
   } catch {
     return { kind: 'error' };
   } finally {

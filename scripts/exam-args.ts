@@ -26,12 +26,18 @@ export function parseArgs(argv: string[]): ScriptArgs {
   return { flags, positional };
 }
 
-/** The exam named by --exam, with its metadata and every shipped item (drafts included). */
-export function examFromArgs(args: ScriptArgs): { meta: ExamMeta; items: Question[] } {
+/** The exam named by --exam: its metadata only, so a tool that does not read the bank does not fetch it. */
+export function examMetaFromArgs(args: ScriptArgs): ExamMeta {
   const code = args.flags.exam;
   if (!code) throw new Error('missing --exam <code>, for example --exam CY0-001');
   bankFor(code);
   const meta = metaFor(code);
   if (!meta) throw new Error(`unknown exam "${code}"`);
-  return { meta, items: getBundledQuestions(code, { includeDrafts: true }) };
+  return meta;
+}
+
+/** The exam named by --exam, with its metadata and every shipped item (drafts included). */
+export async function examFromArgs(args: ScriptArgs): Promise<{ meta: ExamMeta; items: Question[] }> {
+  const meta = examMetaFromArgs(args);
+  return { meta, items: await getBundledQuestions(meta.code, { includeDrafts: true }) };
 }

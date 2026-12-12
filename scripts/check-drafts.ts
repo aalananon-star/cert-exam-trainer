@@ -12,7 +12,7 @@ import { bankWithoutDrafts } from './check-drafts-lib';
 import { examFromArgs, parseArgs } from './exam-args';
 
 const args = parseArgs(process.argv.slice(2));
-const { meta, items: bankItems } = examFromArgs(args);
+const { meta, items: bankItems } = await examFromArgs(args);
 const files = args.positional;
 // --ref <dir>: reference notes (every .txt in the folder) that no item may share an 8-word run with.
 const refs = args.flags.ref

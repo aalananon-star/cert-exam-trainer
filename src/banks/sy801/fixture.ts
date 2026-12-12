@@ -121,3 +121,5 @@ export const sy801FixtureQuestions: Question[] = [
     status: 'approved',
   },
 ];
+
+export default sy801FixtureQuestions;

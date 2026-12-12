@@ -131,9 +131,9 @@ describe('Command help', () => {
 });
 
 describe('PrimerScreen', () => {
-  it('lists Shell basics first, then the exam groups', () => {
+  it('lists Shell basics first, then the exam groups', async () => {
     render(<PrimerScreen examCode="DA0-002" />);
-    expect(screen.getByRole('heading', { level: 2, name: 'Command primer: DA0-002' })).toHaveFocus();
+    expect(await screen.findByRole('heading', { level: 2, name: 'Command primer: DA0-002' })).toHaveFocus();
     const h3 = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
     expect(h3).toEqual(['Practice safely', 'Shell basics', 'Working with text']);
     expect(screen.getByRole('heading', { level: 4, name: 'terminal' })).toBeInTheDocument();
@@ -143,7 +143,7 @@ describe('PrimerScreen', () => {
 
   it('Show all topics adds topics this exam does not use', async () => {
     render(<PrimerScreen examCode="DA0-002" />);
-    const toggle = screen.getByRole('button', { name: 'Show all topics' });
+    const toggle = await screen.findByRole('button', { name: 'Show all topics' });
     expect(toggle).toHaveAttribute('aria-pressed', 'false');
     await userEvent.click(toggle);
     expect(toggle).toHaveAttribute('aria-pressed', 'true');
@@ -155,14 +155,14 @@ describe('PrimerScreen', () => {
 
   it('a contents button moves focus to the topic heading', async () => {
     render(<PrimerScreen examCode="DA0-002" />);
-    const contents = screen.getByRole('navigation', { name: 'Topics on this page' });
+    const contents = await screen.findByRole('navigation', { name: 'Topics on this page' });
     await userEvent.click(within(contents).getByRole('button', { name: 'grep' }));
     expect(screen.getByRole('heading', { level: 4, name: 'grep' })).toHaveFocus();
   });
 
-  it('practice links are external', () => {
+  it('practice links are external', async () => {
     render(<PrimerScreen examCode="DA0-002" />);
-    const link = screen.getByRole('link', { name: /Try Linux/ });
+    const link = await screen.findByRole('link', { name: /Try Linux/ });
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     expect(screen.getByText('A whole system in your browser.', { exact: false })).toBeInTheDocument();

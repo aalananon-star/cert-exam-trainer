@@ -4,10 +4,11 @@ import { primerText } from '../../domain/primer';
 import { shownTopics } from '../../primer/match';
 import { shippedLessons } from '../lessons';
 import { describeBankTargets, describeShippedBank, describeShippedLessons } from '../shippedChecks';
-import { sy801Items } from './items';
+import { shippedItems } from '../sources';
 import { sy801Meta } from './meta';
 
-const lessons = shippedLessons.filter((l) => l.exam === sy801Meta.code);
+const sy801Items = await shippedItems('sy801');
+const lessons = await shippedLessons(sy801Meta.code);
 
 // Checks on the shipped SY0-801 bank, including the locked content targets.
 // The command primer topics shown for this bank must pass its acronym list too, and so must the lessons.

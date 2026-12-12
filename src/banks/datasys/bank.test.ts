@@ -3,10 +3,11 @@ import { primerText } from '../../domain/primer';
 import { shownTopics } from '../../primer/match';
 import { shippedLessons } from '../lessons';
 import { describeBankTargets, describeShippedBank, describeShippedLessons } from '../shippedChecks';
-import { dataSysItems } from './items';
+import { shippedItems } from '../sources';
 import { dataSysMeta } from './meta';
 
-const lessons = shippedLessons.filter((l) => l.exam === dataSysMeta.code);
+const dataSysItems = await shippedItems('datasys');
+const lessons = await shippedLessons(dataSysMeta.code);
 
 // Checks on the shipped DS0-002 bank, including the locked content targets.
 // The command primer topics shown for this bank must pass its acronym list too, and so must the lessons.

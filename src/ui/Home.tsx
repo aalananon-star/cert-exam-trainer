@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { getBundledQuestions, listExams } from '../banks';
+import { listExams } from '../banks';
+import { stockCount } from '../banks/stats';
 import type { Repo } from '../storage';
 import { useFocusHeading } from './kit';
 import { StorageBanner } from './StorageBanner';
@@ -28,7 +29,7 @@ export function Home({ repo, persistent, onNavigate }: { repo: Repo; persistent:
           <li key={e.code}>
             <button type="button" className="exam-card" onClick={() => onNavigate?.({ name: 'exam', exam: e.code })}>
               <strong>{`${e.name} (${e.code})`}</strong>
-              <span>{`Stock: ${questions(getBundledQuestions(e.code).length)}`}</span>
+              <span>{`Stock: ${questions(stockCount(e.code))}`}</span>
               <span>{`Custom: ${questions(mine[e.code] ?? 0)}`}</span>
             </button>
           </li>

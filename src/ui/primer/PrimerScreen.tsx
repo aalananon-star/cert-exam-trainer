@@ -1,19 +1,26 @@
-import { useMemo, useState } from 'react';
-import { GROUP_TITLES, PRIMER_GROUPS } from '../../domain/primer';
+import { useState } from 'react';
+import { GROUP_TITLES, PRIMER_GROUPS, type PrimerTopic } from '../../domain/primer';
 import { basicsTopics, examTopics } from '../../primer/match';
 import { PRACTICE_LINKS, PRIMER_TOPICS } from '../../primer/topics';
-import { useFocusHeading } from '../kit';
+import { Loading, useFocusHeading, useLoad } from '../kit';
+import { BankLoadError } from '../study/LoadError';
 import { ExternalLink, LINKS_NOTE } from './ExternalLink';
 import { TopicView } from './TopicView';
 import './primer.css';
 
 const headingId = (id: string) => `primer-topic-${id}`;
 
-/** The standalone primer for one exam: Shell basics, then the exam's own topics by group. */
+/** The standalone primer for one exam: Shell basics, then the exam's own topics by group. Which topics are the exam's own depends on its questions, so this fetches them first. */
 export function PrimerScreen({ examCode }: { examCode: string }) {
+  const [topics, reload] = useLoad(() => examTopics(examCode, PRIMER_TOPICS), [examCode]);
+  if (topics === undefined) return <Loading />;
+  if (topics === null) return <BankLoadError onRetry={() => void reload(true)} />;
+  return <PrimerBody examCode={examCode} own={topics.filter((t) => t.group !== 'basics')} />;
+}
+
+function PrimerBody({ examCode, own }: { examCode: string; own: PrimerTopic[] }) {
   const headingRef = useFocusHeading();
   const [all, setAll] = useState(false);
-  const own = useMemo(() => examTopics(examCode, PRIMER_TOPICS).filter((t) => t.group !== 'basics'), [examCode]);
   const basics = basicsTopics(PRIMER_TOPICS);
   const shown = all ? PRIMER_TOPICS.filter((t) => t.group !== 'basics') : own;
   const groups = PRIMER_GROUPS.filter((g) => g !== 'basics')

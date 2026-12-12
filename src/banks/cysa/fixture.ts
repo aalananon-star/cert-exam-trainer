@@ -78,3 +78,5 @@ export const cysaFixtureQuestions: Question[] = [
     status: 'approved',
   },
 ];
+
+export default cysaFixtureQuestions;

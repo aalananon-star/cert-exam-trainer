@@ -4,16 +4,16 @@ import type { NumericAnswer } from '../../domain/types';
 import { lessonText } from '../../domain/lesson';
 import { primerText } from '../../domain/primer';
 import { shownTopics } from '../../primer/match';
-import { shippedLessons as allLessons } from '../lessons';
+import { shippedLessons as loadLessons } from '../lessons';
 import { describeBankTargets, describeShippedBank } from '../shippedChecks';
 import { NUMERIC_CHECKS } from './numericChecks';
-import { dataPlusItems } from './items';
+import { shippedItems } from '../sources';
 import { dataPlusMeta } from './meta';
 
-const shippedLessons = allLessons.filter((l) => l.exam === 'DA0-002');
+const shippedLessons = await loadLessons('DA0-002');
 
 // Checks on the shipped bank. Unit tests otherwise run against the fixture bank (VITE_BANK=fixture).
-const items = dataPlusItems;
+const items = await shippedItems('dataplus');
 const byIdType = (id: string) => items.find((q) => q.id === id)?.type;
 
 // Ids written before the <prefix>-<objective>-<type>-nnn scheme. Saved results and reviews refer to them, so they stay.

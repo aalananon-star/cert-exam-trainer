@@ -1,8 +1,10 @@
 import { primerText } from '../../domain/primer';
 import { shownTopics } from '../../primer/match';
 import { describeBankTargets, describeShippedBank } from '../shippedChecks';
-import { autoOpsItems } from './items';
+import { shippedItems } from '../sources';
 import { autoOpsMeta } from './meta';
+
+const autoOpsItems = await shippedItems('autoops');
 
 // Checks on the shipped AT0-001 bank, plus the locked content targets (plan Task 4).
 // The command primer topics shown for this bank must pass its acronym list too.

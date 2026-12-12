@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getBundledQuestions } from '../../banks';
 import { getLessons } from '../../banks/lessons';
+import type { Lesson } from '../../domain/lesson';
+import type { Question } from '../../domain/types';
 import { itemFor, type AssembledExam } from '../../exam/assemble';
 import { mulberry32, newSeed } from '../../exam/rng';
 import { scoreExam } from '../../exam/scoring';
@@ -11,7 +13,7 @@ import { ResultsScreen } from '../exam/ResultsScreen';
 import { finishAttempt, type Finished } from '../exam/saveAttempt';
 import { Loading, metaFor, useLoad } from '../kit';
 import { useNavUp } from '../nav';
-import { LoadError } from '../study/LoadError';
+import { BankLoadError, LoadError } from '../study/LoadError';
 import { StudyRunner } from '../study/StudyRunner';
 import { LessonList } from './LessonList';
 import { LessonView } from './LessonView';
@@ -23,9 +25,9 @@ type View =
   | { kind: 'check'; id: string; startedAt: Date; seed: number }
   | { kind: 'result'; id: string; done: Finished; fraction: number };
 
-/** A lesson's check items, in lesson order, from the approved bundled questions; `seed` shuffles MCQ options, a new one per check. */
-export function checkExam(examCode: string, checkIds: string[], seed: number): AssembledExam {
-  const byId = new Map(getBundledQuestions(examCode).map((q) => [q.id, q]));
+/** A lesson's check items, in lesson order, from the exam's bundled questions; `seed` shuffles MCQ options, a new one per check. */
+export function checkExam(bank: Question[], examCode: string, checkIds: string[], seed: number): AssembledExam {
+  const byId = new Map(bank.map((q) => [q.id, q]));
   const rng = mulberry32(seed);
   const items = checkIds.flatMap((id) => {
     const q = byId.get(id);
@@ -34,14 +36,21 @@ export function checkExam(examCode: string, checkIds: string[], seed: number): A
   return onlySeen({ exam: examCode, seed, items, mcqCount: 0, pbqWeightSum: 0 }, items.map((i) => i.question.id));
 }
 
+/** The lessons and the questions their checks draw on are fetched together (this exam's two bank chunks), then the screen opens. */
 export function LearnFlow({ repo, examCode, lessonId }: { repo: Repo; examCode: string; lessonId?: string }) {
+  const [content, reload] = useLoad(async () => ({ lessons: await getLessons(examCode), bank: await getBundledQuestions(examCode) }), [examCode]);
+  if (content === undefined) return <Loading />;
+  if (content === null) return <BankLoadError onRetry={() => void reload(true)} />;
+  return <LessonScreens repo={repo} examCode={examCode} lessonId={lessonId} lessons={content.lessons} bank={content.bank} />;
+}
+
+function LessonScreens({ repo, examCode, lessonId, lessons, bank }: { repo: Repo; examCode: string; lessonId?: string; lessons: Lesson[]; bank: Question[] }) {
   const meta = metaFor(examCode);
-  const lessons = useMemo(() => getLessons(examCode), [examCode]);
   const [view, setView] = useState<View>(lessonId ? { kind: 'lesson', id: lessonId } : { kind: 'list' });
   const [status, reload] = useLoad(() => loadLessonStatus(repo, examCode), [repo, examCode]);
   const lesson = view.kind === 'list' ? undefined : lessons.find((l) => l.id === view.id);
   const seed = view.kind === 'check' ? view.seed : 0;
-  const exam = useMemo(() => (lesson ? checkExam(examCode, lesson.checkIds, seed) : undefined), [examCode, lesson, seed]);
+  const exam = useMemo(() => (lesson ? checkExam(bank, examCode, lesson.checkIds, seed) : undefined), [bank, examCode, lesson, seed]);
 
   const openId = view.kind === 'lesson' && lesson ? lesson.id : undefined;
   useEffect(() => {

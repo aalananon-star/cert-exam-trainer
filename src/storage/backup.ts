@@ -70,7 +70,7 @@ export async function importBackup(repo: Repo, json: string, mode: 'merge' | 're
   }
   const file = parsed.data;
 
-  const { toWrite, skipped } = validateUserQuestions(file.userQuestions);
+  const { toWrite, skipped } = await validateUserQuestions(file.userQuestions);
 
   const previous = await exportBackup(repo);
   try {
@@ -101,15 +101,17 @@ async function write(
  * Checks incoming user questions; throws ImportError on the first invalid one.
  * Non-user questions and ids taken by bundled questions are skipped.
  */
-export function validateUserQuestions(raw: unknown[]): { toWrite: Question[]; skipped: ImportResult['skipped'] } {
+export async function validateUserQuestions(raw: unknown[]): Promise<{ toWrite: Question[]; skipped: ImportResult['skipped'] }> {
   const toWrite: Question[] = [];
   const skipped: ImportResult['skipped'] = [];
   const seen = new Set<string>();
-  raw.forEach((rawQ, i) => {
+  // The ids each exam's bundled bank uses, fetched the first time a question for that exam needs them.
+  const bundledIds = new Map<string, Set<string>>();
+  for (const [i, rawQ] of raw.entries()) {
     const r = rawQ as { id?: unknown; source?: unknown } | null;
     if (r && typeof r === 'object' && r.source !== undefined && r.source !== 'user') {
       skipped.push({ id: String(r.id ?? `#${i + 1}`), reason: 'bundled questions cannot be imported' });
-      return;
+      continue;
     }
     const label = `Question ${i + 1}${r && typeof r === 'object' && typeof r.id === 'string' ? ` (${r.id})` : ''}`;
     let q: Question;
@@ -126,12 +128,13 @@ export function validateUserQuestions(raw: unknown[]): { toWrite: Question[]; sk
     if (unknown) throw new ImportError(`${label} references unknown objective "${unknown}" for ${q.exam}.`);
     if (seen.has(q.id)) throw new ImportError(`${label} repeats an id used earlier in the file.`);
     seen.add(q.id);
-    if (getBundledQuestions(q.exam, { includeDrafts: true }).some((b) => b.id === q.id)) {
+    if (!bundledIds.has(q.exam)) bundledIds.set(q.exam, new Set((await getBundledQuestions(q.exam, { includeDrafts: true })).map((b) => b.id)));
+    if (bundledIds.get(q.exam)!.has(q.id)) {
       skipped.push({ id: q.id, reason: 'id is already used by a bundled question' });
-      return;
+      continue;
     }
     toWrite.push(q);
-  });
+  }
   return { toWrite, skipped };
 }
 

@@ -5,10 +5,10 @@ import path from 'node:path';
 import { itemIdPrefix } from '../src/banks/paths';
 import { exampleItem, topicsFor } from './draft-ollama-lib';
 import { questionSchema } from '../src/domain/schema';
-import { examFromArgs, parseArgs } from './exam-args';
+import { examMetaFromArgs, parseArgs } from './exam-args';
 
 const args = parseArgs(process.argv.slice(2));
-const { meta: exam } = examFromArgs(args);
+const exam = examMetaFromArgs(args);
 
 function arg(name: string, fallback?: string): string {
   const v = args.flags[name] ?? fallback;

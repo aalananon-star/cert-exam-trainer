@@ -97,3 +97,5 @@ export const autoOpsFixtureQuestions: Question[] = [
     status: 'approved',
   },
 ];
+
+export default autoOpsFixtureQuestions;

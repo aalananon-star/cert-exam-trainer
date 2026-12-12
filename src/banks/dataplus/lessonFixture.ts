@@ -24,3 +24,5 @@ export const dataPlusLessonFixture: unknown[] = [
     checkIds: ['da2-fx-num-001', 'da2-seed-001', 'da2-seed-002'],
   },
 ];
+
+export default dataPlusLessonFixture;

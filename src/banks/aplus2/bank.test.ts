@@ -4,10 +4,11 @@ import { primerText } from '../../domain/primer';
 import { shownTopics } from '../../primer/match';
 import { shippedLessons } from '../lessons';
 import { describeBankTargets, describeShippedBank, describeShippedLessons } from '../shippedChecks';
-import { aplus2Items } from './items';
+import { shippedItems } from '../sources';
 import { aplus2Meta } from './meta';
 
-const lessons = shippedLessons.filter((l) => l.exam === aplus2Meta.code);
+const aplus2Items = await shippedItems('aplus2');
+const lessons = await shippedLessons(aplus2Meta.code);
 
 // Checks on the shipped 220-1202 bank, including the locked content targets.
 // The lesson text and the command primer topics shown for this bank must pass the acronym list too.

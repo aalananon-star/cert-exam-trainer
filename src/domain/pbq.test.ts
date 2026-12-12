@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { questionSchema } from './schema';
 import { acceptedText, correctParts, elementIds, HOTSPOT_ON, hotspotLayout, optionLists, type HotspotPayload, matchesPattern, partCorrect, partIds, partLabel, PBQ_TEMPLATES, valueText } from './pbq';
 import type { Question } from './types';
-import { dataPlusQuestions } from '../banks/dataplus/questions';
+import { dataPlusFixtureQuestions } from '../banks/dataplus/fixture';
 import { fixtures, items } from './pbqFixtures';
 
 const ok = (x: unknown) => questionSchema.safeParse(x).success;
@@ -135,7 +135,7 @@ describe('templates 5-8', () => {
   });
 
   it('accepts common equivalent forms in the bundled terminal question', () => {
-    const t = dataPlusQuestions.find((x) => x.id === 'da2-pbq-terminal-001')!;
+    const t = dataPlusFixtureQuestions.find((x) => x.id === 'da2-pbq-terminal-001')!;
     for (const cmd of ["grep 'ERROR' load_orders.log", 'grep ERROR ./load_orders.log', 'grep -n ERROR load_orders.log', 'cat load_orders.log | grep ERROR']) {
       expect(partCorrect(t, 'find', { find: cmd }), cmd).toBe(true);
     }

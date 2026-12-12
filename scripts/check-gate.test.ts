@@ -23,7 +23,7 @@ import {
 
 describe('what counts as a major change', () => {
   it('dependencies and build or test configs are config changes', () => {
-    for (const f of ['package.json', 'package-lock.json', 'tsconfig.json', 'tsconfig.node.json', 'vite.config.ts', 'eslint.config.js', 'playwright.config.ts', 'playwright.dev.config.ts', 'src/test-setup.ts', 'scripts/pwa-budget.ts', 'index.html', '.env.production']) {
+    for (const f of ['package.json', 'package-lock.json', 'tsconfig.json', 'tsconfig.node.json', 'vite.config.ts', 'eslint.config.js', 'playwright.config.ts', 'playwright.dev.config.ts', 'src/test-setup.ts', 'scripts/pwa-budget.ts', 'scripts/bank-stats.ts', 'index.html', '.env.production']) {
       expect(isConfigPath(f), f).toBe(true);
       expect(isMajorPath(f), f).toBe(true);
     }
@@ -40,7 +40,7 @@ describe('what counts as a major change', () => {
 
   it('bank content is not major, but the registry files in src/banks/ are', () => {
     for (const f of ['src/banks/aplus2/items/1.1.json', 'src/banks/aplus2/lessons/1.1.json', 'src/banks/sot001/meta.ts', 'src/banks/sot001/bank.test.ts']) expect(isMajorPath(f), f).toBe(false);
-    for (const f of ['src/banks/paths.ts', 'src/banks/metas.ts', 'src/banks/registry.ts', 'src/banks/loadItems.ts']) expect(isMajorPath(f), f).toBe(true);
+    for (const f of ['src/banks/paths.ts', 'src/banks/metas.ts', 'src/banks/registry.ts', 'src/banks/sources.ts', 'src/banks/stats.ts']) expect(isMajorPath(f), f).toBe(true);
     expect(isMajorPath('src/banks/shippedChecks.ts')).toBe(false);
     expect(isMajorPath('src/banks/registration.test.ts')).toBe(false);
   });

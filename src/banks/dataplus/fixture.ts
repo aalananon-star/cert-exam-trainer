@@ -386,3 +386,5 @@ export const dataPlusFixtureQuestions: Question[] = [
     status: 'draft',
   },
 ];
+
+export default dataPlusFixtureQuestions;
