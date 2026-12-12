@@ -17,7 +17,13 @@ objectives document version 2.1). Registered as the seventh exam:
 - **Domains 2 and 3 drafted:** 234 more items (2.1–2.5 and 3.1–3.4, 26 each), so the bank holds 364 items across 14
   objectives. `check-drafts` prints `364 items ... no problems`; `npx vitest run src/banks/sot001` 21/21.
   `so1-2-3-order-001` was flagged for showing its steps in the answer order; the display order changed, the answer did not.
-- Next: draft domains 4 to 6 (17 objectives, 442 items), then the sweep, review, lessons and ship (Tasks 3–6).
+- **Domains 4, 5 and 6 drafted:** 442 more items (4.1–4.6, 5.1–5.5, 6.1–6.6, 26 each). The bank now holds all 806
+  items across 31 objectives. `check-drafts` prints `806 items ... no problems`; `npx vitest run src/banks/sot001` 21/21.
+  Fixes: 5.2 rewritten to its official title (analyze data for security operations) because its first draft repeated
+  5.3 and 5.4; five order PBQs showed steps in the answer order; MCC, RBAC and TACACS+ were removed as tokens
+  because they are not on the SOT-001 acronym list.
+- Next: near-duplicate sweep over all 806 items, blind review, 93 lessons with the checkId fit audit, then ship
+  (Tasks 3–6).
 
 # (history) SY0-801 is live (release 436d027fa011)
 

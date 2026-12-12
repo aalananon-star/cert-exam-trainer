@@ -1,1 +1,670 @@
-[]
+[
+  {
+    "id": "so1-5-1-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 1,
+    "stem": "A plant manager asks why the security team spends time on an asset inventory. Which reason is the strongest?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It shows which assets need a control, and who answers for each one" },
+        { "id": "b", "text": "It removes the need to patch any asset that appears on the list" },
+        { "id": "c", "text": "It proves on its own that the plant meets every legal duty placed on it" },
+        { "id": "d", "text": "It lets the team skip a risk assessment for every known asset in the plant" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The inventory names each asset and its owner, so the team knows what to protect and who answers for it. A list does not patch anything, does not by itself prove legal compliance, and does not replace a risk assessment.",
+    "acronyms": [],
+    "searchTerm": "purpose of asset inventory plant",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "stem": "A passive discovery tool runs on a plant network and reports 40 devices. The team knows of 52. What does the gap most likely show?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The tool has a license limit of 40 devices" },
+        { "id": "b", "text": "The plant has more subnets than the tool can scan" },
+        { "id": "c", "text": "Some devices do not talk enough for the tool to see them" },
+        { "id": "d", "text": "The missing devices are all powered off and cannot answer" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Passive discovery only sees what crosses the network, so a quiet or serial-only device can stay hidden. A license limit and the subnet count are guesses with no evidence, and nothing shows that the 12 missing devices are off.",
+    "acronyms": [],
+    "searchTerm": "passive discovery misses quiet devices",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "stem": "A team must find every device on a plant floor, including controllers that sit on serial links. Which method fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A network scan of the office range only" },
+        { "id": "b", "text": "A manual walkdown with the plant drawings" },
+        { "id": "c", "text": "A review of the vendor invoices" },
+        { "id": "d", "text": "A search for the model names on the public internet" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A manual walkdown finds devices that send no network traffic, such as controllers on serial links, and the drawings guide the route. A scan of the office range never reaches them, and invoices or an internet search cannot show what is installed on the floor.",
+    "acronyms": [],
+    "searchTerm": "manual walkdown serial devices discovery",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 3,
+    "stem": "An engineer proposes an active scan of a 20-year-old programmable logic controller (PLC) during a live batch. Why should the team refuse the scan at that time?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The PLC would send its whole program to the scanner" },
+        { "id": "b", "text": "The scan needs a software license that the plant does not currently hold" },
+        { "id": "c", "text": "The PLC is already on the inventory, so the scan adds nothing" },
+        { "id": "d", "text": "Probe traffic can stall a fragile controller and spoil the batch" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Old controllers can stall or fault when they receive unexpected probe traffic, so an active scan belongs in a planned window with the vendor's advice. A PLC does not send its program to a scanner, the license is a guess, and being listed does not make a scan safe.",
+    "acronyms": ["PLC"],
+    "searchTerm": "active scan fragile PLC live batch",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 1,
+    "stem": "Which record makes one person answer for the security of a single asset?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The asset serial number" },
+        { "id": "b", "text": "The named asset owner" },
+        { "id": "c", "text": "The rack position" },
+        { "id": "d", "text": "The purchase date" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A named owner gives one person the duty to keep the asset secure and to answer questions about it. The serial number, rack position and purchase date identify the asset but assign no duty to anyone.",
+    "acronyms": [],
+    "searchTerm": "asset owner accountability",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "stem": "A vendor advisory names a firmware build. The team can act on it within an hour. Which inventory attribute made this possible?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The room where each asset stands" },
+        { "id": "b", "text": "The cost centre that paid for the device" },
+        { "id": "c", "text": "The firmware version recorded for each asset" },
+        { "id": "d", "text": "The date of the last physical audit on the plant site" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A recorded firmware version lets the team match the advisory to the exact assets that carry the build. Room, cost centre and audit date are useful records, but none of them shows which device runs the affected firmware.",
+    "acronyms": [],
+    "searchTerm": "firmware version attribute advisory match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "stem": "The team must decide which of 200 devices to patch first. Which inventory field drives that order?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The criticality rating of each asset" },
+        { "id": "b", "text": "The purchase price of each asset" },
+        { "id": "c", "text": "The number of spare parts held in the plant store" },
+        { "id": "d", "text": "The name of the installer" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Criticality shows which assets matter most to safety and production, so the team fixes those first. Price, spare stock and the installer's name say nothing about the harm that a failure would cause.",
+    "acronyms": [],
+    "searchTerm": "criticality rating patch order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "stem": "An advisory names a library inside a vendor application on a human-machine interface (HMI). Which record lets the team confirm the plant is exposed?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The physical location of the HMI" },
+        { "id": "b", "text": "The software bill of materials (SBOM) for the application" },
+        { "id": "c", "text": "The shift roster of the operators" },
+        { "id": "d", "text": "The date on which the vendor warranty for the application expires" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A software bill of materials lists the libraries inside an application, so the team can confirm whether the affected one is present. Location, roster and warranty date are useful facts, but they do not list the software parts of the application.",
+    "acronyms": ["HMI", "SBOM"],
+    "searchTerm": "SBOM library advisory HMI",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 3,
+    "stem": "Before a change to a shared switch, an engineer checks which plant functions depend on it. Which record held that information?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The maintenance schedule" },
+        { "id": "b", "text": "The incident log" },
+        { "id": "c", "text": "The software bill of materials (SBOM) for the switch" },
+        { "id": "d", "text": "The configuration management database (CMDB)" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A configuration management database records the links between assets, so the team can see which functions sit behind one switch. A maintenance schedule lists jobs, an incident log lists past events, and an SBOM lists software parts, not the connections between assets.",
+    "acronyms": ["SBOM", "CMDB"],
+    "searchTerm": "CMDB dependency impact change switch",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 3,
+    "stem": "A team writes down which log sources it keeps, where each one goes and for how long. What is this plan called?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A collection management framework" },
+        { "id": "b", "text": "A disaster recovery plan for the plant data centre" },
+        { "id": "c", "text": "An asset disposal record for retired drives" },
+        { "id": "d", "text": "A network baseline of the plant traffic" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A collection management framework sets what the team collects, where it is stored and the retention time. A recovery plan restores service, a disposal record covers removal, and a baseline records a known good state of traffic.",
+    "acronyms": [],
+    "searchTerm": "collection management framework retention",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "stem": "A controller reaches the end of its life. Which task completes its record in the inventory?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Add the next firmware build to its entry in the register" },
+        { "id": "b", "text": "Raise its criticality to the top tier" },
+        { "id": "c", "text": "Move the entry to the retired list and close its access" },
+        { "id": "d", "text": "Copy its entry to a second row for backup" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A retired asset leaves the live list, and its accounts, certificates and network path are closed so they cannot be reused. Adding firmware or raising criticality describes an asset still in service, and a duplicate row creates a false record.",
+    "acronyms": [],
+    "searchTerm": "asset decommission retire record",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "stem": "A drive leaves a plant with an image that holds network drawings and saved credentials. What must happen before it leaves?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The drive gets a new label that shows the plant name" },
+        { "id": "b", "text": "The data is wiped by an approved method, or the drive is destroyed" },
+        { "id": "c", "text": "The whole image is copied to a spare drive in the plant store" },
+        { "id": "d", "text": "The drive is stored in the spare parts room until it is needed" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Secure disposal sanitizes the media with an approved method or destroys it, so the drawings and credentials cannot be read later. A new label, a copy or storage in a spare room leaves the data intact.",
+    "acronyms": [],
+    "searchTerm": "secure disposal sanitize drive credentials",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 3,
+    "stem": "A vendor hosts the plant historian in its own cloud. What must the inventory record that a local device does not need?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The rack unit and aisle where the server would stand" },
+        { "id": "b", "text": "The serial number of the network card in the server" },
+        { "id": "c", "text": "The patch cable length" },
+        { "id": "d", "text": "Which duties the vendor holds and which stay with the plant" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A hosted service splits the security duties between vendor and plant, so the inventory must say who patches, who watches logs and who reports an incident. Rack position, network card serial and cable length describe hardware in the plant, so they do not apply.",
+    "acronyms": [],
+    "searchTerm": "cloud hosted historian duty split inventory",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 3,
+    "stem": "An old mixer controller cannot take the current patch. The vendor will not support an upgrade. What does good asset management ask for?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A recorded exception with a compensating control and a review date" },
+        { "id": "b", "text": "Silence on the record until the next audit finds the gap" },
+        { "id": "c", "text": "A copy of the controller program on a shared drive for the team" },
+        { "id": "d", "text": "A higher criticality rating for the controller" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The exception stays visible, the compensating control limits the risk, and a review date forces another look. Hiding the gap fails the audit, a shared copy of the program adds exposure, and a new rating changes no fact about the controller.",
+    "acronyms": [],
+    "searchTerm": "unpatchable asset exception compensating control",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "stem": "An inventory still lists a pump that was removed two years ago. What harm does this stale entry cause?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It slows the plant network with extra traffic" },
+        { "id": "b", "text": "It sends work to an asset that no longer exists" },
+        { "id": "c", "text": "It raises the plant power use" },
+        { "id": "d", "text": "It changes the firmware on the pump that was removed" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A stale entry spends patch, audit and review effort on an asset that is gone, and it hides the real state of the plant. A record changes no traffic, power use or firmware, so the other answers describe effects a list cannot have.",
+    "acronyms": [],
+    "searchTerm": "stale inventory entry removed asset",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 3,
+    "stem": "A monitoring tool flags a device on the plant network that is not in the inventory. What is the first step?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Add the device to the inventory and close the alert" },
+        { "id": "b", "text": "Block the port it uses and tell the plant manager" },
+        { "id": "c", "text": "Find out what the device is and who put it there" },
+        { "id": "d", "text": "Wait for the next audit to report it" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "An unknown device may be a rogue access point or a legitimate device that nobody recorded, so the team identifies it and its installer first. Listing it at once hides a possible attack, a block may stop a needed function, and waiting leaves the gap open.",
+    "acronyms": [],
+    "searchTerm": "unknown device plant network investigate",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "stem": "An incident affects a valve controller. Which inventory fact helps the response team most in the first hour?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The paint colour of the cabinet that holds it" },
+        { "id": "b", "text": "Its owner, its function and the systems that depend on it" },
+        { "id": "c", "text": "The name of the clerk who typed the entry into the register" },
+        { "id": "d", "text": "The number of pages in its printed user manual" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Owner, function and dependencies tell the team whom to call, what the device does and which other systems are at risk. Cabinet colour, typist and manual length do not help to scope the incident or to reach the right person.",
+    "acronyms": [],
+    "searchTerm": "incident response asset owner dependency",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["5.1"],
+    "difficulty": 1,
+    "stem": "Which pair of records forms the core of an asset inventory entry?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The asset identity and its owner" },
+        { "id": "b", "text": "The invoice and the delivery note" },
+        { "id": "c", "text": "The room plan and the fire exit route" },
+        { "id": "d", "text": "The shift pattern and the break times" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The entry needs a clear identity for the asset and a named owner who answers for it, and other attributes build on that pair. Invoices, room plans and shift times are plant records, but they do not identify an asset or name its owner.",
+    "acronyms": [],
+    "searchTerm": "asset identity owner core record",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "stem": "Which TWO facts must an inventory hold before the team can judge a firmware advisory?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The firmware version on each device" },
+        { "id": "b", "text": "The colour of the device label" },
+        { "id": "c", "text": "The device model" },
+        { "id": "d", "text": "The number of operators on each shift" },
+        { "id": "e", "text": "The delivery date of the spare parts" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "The advisory names a model and a firmware version, so the team needs both records to find the devices at risk. Label colour, operator count and spare delivery date do not say which device runs the affected software.",
+    "acronyms": [],
+    "searchTerm": "inventory firmware model advisory",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "stem": "Which TWO methods suit discovery on a plant with mixed modern and serial-only devices?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Passive capture of a copy of the plant traffic" },
+        { "id": "b", "text": "A manual walkdown with the plant drawings" },
+        { "id": "c", "text": "A scan of the public internet" },
+        { "id": "d", "text": "A count of the vendor invoices" },
+        { "id": "e", "text": "A survey of the office print queue" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "Passive capture finds the devices that talk on the network, and a walkdown finds the ones that do not, so together they cover the plant. An internet scan, a count of invoices and a print queue survey reach none of the serial-only devices.",
+    "acronyms": [],
+    "searchTerm": "discovery methods mixed plant devices",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["5.1"],
+    "difficulty": 3,
+    "stem": "Which TWO results follow from a poor inventory on an operational technology (OT) site?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The control loop gains a shorter cycle time" },
+        { "id": "b", "text": "A patch misses a device that nobody recorded" },
+        { "id": "c", "text": "The plant uses less electrical power" },
+        { "id": "d", "text": "The incident team cannot say which systems are affected" },
+        { "id": "e", "text": "The vendor stops charging for support" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "A device that no one recorded gets no patch, and without a map of assets the team cannot scope an incident. A short list changes no cycle time, power use or support fee, so those results do not follow from a poor inventory.",
+    "acronyms": ["OT"],
+    "searchTerm": "poor inventory missed device incident scope",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["5.1"],
+    "difficulty": 3,
+    "stem": "A remote terminal unit (RTU) leaves the plant. Which THREE tasks close its record safely?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Wipe or destroy its storage by an approved method" },
+        { "id": "b", "text": "Remove or disable its accounts and certificates" },
+        { "id": "c", "text": "Mark it retired and take it off the live list" },
+        { "id": "d", "text": "Keep its network address open for a future use" },
+        { "id": "e", "text": "Leave its owner name in place without change" }
+      ]
+    },
+    "answer": { "correct": ["a", "b", "c"] },
+    "explanation": "Disposal wipes the media, closes the accounts and certificates, and moves the entry to the retired list, so nothing is left to reuse. An address left open or an owner left in place keeps a live thread to a device that no longer exists.",
+    "acronyms": ["RTU"],
+    "searchTerm": "RTU decommission close record",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each asset management task to the purpose it serves.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "Read a copy of the plant traffic to find devices" },
+        { "id": "p2", "text": "Record the model and firmware build of each device" },
+        { "id": "p3", "text": "Walk the floor each quarter and check every entry" },
+        { "id": "p4", "text": "Name the person who answers for each asset" },
+        { "id": "p5", "text": "List the software parts inside each application" },
+        { "id": "p6", "text": "Wipe the media before a device leaves the plant" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "Discovery" },
+        { "id": "c2", "text": "Attributes" },
+        { "id": "c3", "text": "Validation" },
+        { "id": "c4", "text": "Ownership" },
+        { "id": "c5", "text": "Software inventory" },
+        { "id": "c6", "text": "Secure disposal" }
+      ]
+    },
+    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5", "p6": "c6" } },
+    "explanation": "Reading traffic finds devices, recorded model and build are attributes, a quarterly walk is validation, a named person is ownership, a list of software parts is the software inventory, and a wipe is secure disposal.",
+    "partExplanations": {
+      "p1": "A copy of the traffic shows which devices are present.",
+      "p2": "Model and build are attributes that a patch decision needs.",
+      "p3": "The walk confirms the record matches the floor.",
+      "p4": "A named person answers for the asset.",
+      "p5": "The software parts let the team match an advisory to a library.",
+      "p6": "A wipe keeps plant data from leaving with the device."
+    },
+    "acronyms": [],
+    "searchTerm": "asset management task purpose match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["5.1"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each discovery activity into the method it uses.",
+    "payload": {
+      "buckets": [
+        { "id": "b1", "text": "Passive" },
+        { "id": "b2", "text": "Active" },
+        { "id": "b3", "text": "Manual" }
+      ],
+      "items": [
+        { "id": "i1", "text": "Watch a copy of the switch traffic for new addresses" },
+        { "id": "i2", "text": "Send a query to each address in a planned window" },
+        { "id": "i3", "text": "Walk the line with the drawings and read the nameplates" },
+        { "id": "i4", "text": "Map the talkers from the span port overnight" },
+        { "id": "i5", "text": "Ask the vendor tool to poll one subnet at a time" },
+        { "id": "i6", "text": "Open each cabinet and compare the tag to the list" }
+      ]
+    },
+    "answer": { "placements": { "i1": "b1", "i2": "b2", "i3": "b3", "i4": "b1", "i5": "b2", "i6": "b3" } },
+    "explanation": "A span port and overnight mapping only watch traffic, so they are passive. A query or a poll sends traffic to the devices, so it is active. A walk with nameplates or a cabinet check uses eyes on the hardware, so it is manual.",
+    "partExplanations": {
+      "i1": "A copy of the traffic is watched and nothing is sent.",
+      "i2": "A query sends packets to the device, which makes it active.",
+      "i3": "The nameplates are read on foot, so no network traffic is used.",
+      "i4": "The span port feeds a copy, and the mapping is passive.",
+      "i5": "The poll sends traffic to each address in the subnet.",
+      "i6": "The tag is checked against the list by hand."
+    },
+    "acronyms": [],
+    "searchTerm": "passive active manual discovery sort",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["5.1"],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "Put the steps for taking a new pump controller from delivery to service in the order they should run.",
+    "payload": {
+      "steps": [
+        { "id": "s1", "text": "Record the asset with its model, build and location" },
+        { "id": "s2", "text": "Name an owner and set the criticality rating" },
+        { "id": "s3", "text": "Address the device on the plant network and test it" },
+        { "id": "s4", "text": "Give the account a sponsor and a review date" },
+        { "id": "s5", "text": "Add the device to the patch and audit plan" }
+      ]
+    },
+    "answer": { "order": ["s2", "s1", "s3", "s5", "s4"] },
+    "explanation": "The owner and criticality are set before the record, because the owner decides how the asset is handled. The team then writes the attributes, connects and tests the device, adds it to the patch and audit plan, and sets a review for the new account.",
+    "partExplanations": {
+      "0": "The owner and criticality are named before the record is written.",
+      "1": "The model, build and location are recorded.",
+      "2": "The device is addressed on the plant network and tested.",
+      "3": "The patch and audit plan now includes the new device.",
+      "4": "The account gets a sponsor and a review date."
+    },
+    "acronyms": [],
+    "searchTerm": "new controller inventory steps order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-1-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": ["5.1"],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "Use the asset register to answer each question about the plant.",
+    "payload": {
+      "caption": "Asset register, packing plant",
+      "columns": ["Ref", "Asset", "Build", "Owner", "Tier"],
+      "rows": [
+        ["A-101", "Intake pump controller", "24", "Maintenance", "1"],
+        ["A-102", "Boiler screen", "31", "Operations", "2"],
+        ["A-103", "Packager drive", "24", "Maintenance", "3"],
+        ["A-104", "Historian server", "50", "Business systems", "2"],
+        ["A-105", "Safety relay", "19", "Operations", "1"]
+      ],
+      "fields": [
+        {
+          "id": "old",
+          "label": "Number of assets on build 24",
+          "options": [
+            { "id": "one", "text": "1" },
+            { "id": "two", "text": "2" },
+            { "id": "three", "text": "3" }
+          ]
+        },
+        {
+          "id": "tier1",
+          "label": "Tier 1 asset with the older build",
+          "options": [
+            { "id": "pump", "text": "Intake pump controller" },
+            { "id": "relay", "text": "Safety relay" },
+            { "id": "both", "text": "They share the same build" }
+          ]
+        },
+        {
+          "id": "maint",
+          "label": "Number of assets owned by Maintenance",
+          "options": [
+            { "id": "one", "text": "1" },
+            { "id": "two", "text": "2" },
+            { "id": "three", "text": "3" }
+          ]
+        },
+        {
+          "id": "first",
+          "label": "Asset to patch first, if build 19 has a known flaw",
+          "options": [
+            { "id": "drive", "text": "A-103 Packager drive" },
+            { "id": "hist", "text": "A-104 Historian server" },
+            { "id": "relay", "text": "A-105 Safety relay" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "old": "two", "tier1": "relay", "maint": "two", "first": "relay" } },
+    "explanation": "Two rows show build 24, the intake pump and the packager drive. Of the two Tier 1 assets, the pump is on build 24 and the relay on build 19, so the relay is older. Maintenance owns the pump and the drive. Only the relay runs build 19, and it is Tier 1, so it goes first.",
+    "partExplanations": {
+      "old": "A-101 and A-103 show build 24, so the count is two.",
+      "tier1": "The pump is build 24 and the relay build 19, so the relay is older.",
+      "maint": "A-101 and A-103 list Maintenance as the owner.",
+      "first": "Only A-105 runs build 19, and it is a Tier 1 asset."
+    },
+    "acronyms": [],
+    "searchTerm": "asset register table questions",
+    "status": "approved"
+  }
+]

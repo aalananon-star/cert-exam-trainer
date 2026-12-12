@@ -1,1 +1,1318 @@
-[]
+[
+  {
+    "id": "so1-5-4-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 1,
+    "stem": "An analyst maps the services that a plant's remote-access gateway offers to the public internet. Which activity is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Internal identification from inside the control network"
+        },
+        {
+          "id": "b",
+          "text": "Derived identification from the asset records"
+        },
+        {
+          "id": "c",
+          "text": "External identification from outside the boundary"
+        },
+        {
+          "id": "d",
+          "text": "Passive identification from a mirror port"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "External identification looks at the plant from the outside, so the gateway services that the internet can reach are its result. Internal identification stays inside the control network, derived identification works from existing records, and passive identification reads traffic that is already flowing; none of them looks in from the outside.",
+    "acronyms": [],
+    "searchTerm": "external identification public gateway services",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "A tap copies plant traffic to a monitor, and the team reads firmware versions from the replies. Which identification method is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Active probing"
+        },
+        {
+          "id": "b",
+          "text": "Passive monitoring"
+        },
+        {
+          "id": "c",
+          "text": "Derived identification"
+        },
+        {
+          "id": "d",
+          "text": "External scanning"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Passive monitoring learns about devices from traffic that is already on the wire, so the replies on the tap give the versions without a new packet. Active probing sends its own packets, derived identification works from records rather than traffic, and external scanning probes from outside the plant.",
+    "acronyms": [],
+    "searchTerm": "passive monitoring firmware version replies",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "A team wants to scan a 2004 controller for missing updates. What is the main risk of an active scan on that device?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The probe can halt or reboot a fragile controller"
+        },
+        {
+          "id": "b",
+          "text": "The scan finishes too quickly for the team to read the report"
+        },
+        {
+          "id": "c",
+          "text": "The report lists too many device names to sort"
+        },
+        {
+          "id": "d",
+          "text": "The tool needs a licence that the plant does not own"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Old controllers often handle unexpected packets badly, so a probe can stop the process or reboot the device. A fast scan, a long report and a licence are inconveniences, and none of them puts the process at risk. Test the probe on a spare device first, or use passive methods.",
+    "acronyms": [],
+    "searchTerm": "active scan legacy controller halt risk",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "A team has no capture tool and cannot scan. It compares the asset list with vendor end-of-support dates to find exposed devices. Which method is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Passive monitoring of the plant traffic on a tap"
+        },
+        {
+          "id": "b",
+          "text": "Active probing of each device in turn"
+        },
+        {
+          "id": "c",
+          "text": "External scanning from the internet"
+        },
+        {
+          "id": "d",
+          "text": "Derived identification from existing data"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Derived identification works from data the plant already holds, such as the asset list and support dates, and infers which devices are at risk. It sends no probe and reads no traffic, so passive monitoring, active probing and external scanning all describe something else.",
+    "acronyms": [],
+    "searchTerm": "derived identification asset list support dates",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 1,
+    "stem": "A vendor ships a new version of its control software with a component list. What does that list let the plant team do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Prove that the software has no defects in the plant"
+        },
+        {
+          "id": "b",
+          "text": "See the third-party libraries inside the package"
+        },
+        {
+          "id": "c",
+          "text": "Remove the need for a maintenance window this year"
+        },
+        {
+          "id": "d",
+          "text": "Track which operator signs in to the server daily"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A component list names the libraries and versions that the package carries, so the team can match them against advisories. It cannot prove the software is free of defects, it does not change how updates are installed, and it says nothing about sign-ins.",
+    "acronyms": [],
+    "searchTerm": "software component list third-party libraries",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 1,
+    "stem": "A controller runs a proprietary firmware image. Where does the plant team confirm that a fixed version exists?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "In a generic scanner plug-in list for servers"
+        },
+        {
+          "id": "b",
+          "text": "In a public vulnerability feed on its own"
+        },
+        {
+          "id": "c",
+          "text": "In the vendor's own security advisory"
+        },
+        {
+          "id": "d",
+          "text": "In a forum post from another plant"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The vendor builds the firmware, so its advisory names the fixed version and the models it covers. A scan plug-in, a public feed and a forum post may mention the problem, but none of them can confirm a fixed image for this model.",
+    "acronyms": [],
+    "searchTerm": "vendor advisory fixed firmware version",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "Two assets have the same finding and the same score. One is reachable from the office network and the other has no remote path. Which does the team work first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The asset that was installed first"
+        },
+        {
+          "id": "b",
+          "text": "The asset with a path that reaches it"
+        },
+        {
+          "id": "c",
+          "text": "The asset with the shorter name"
+        },
+        {
+          "id": "d",
+          "text": "The asset in the newest building on the site"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Exposure decides the order when scores match, and a reachable path means an attacker can act on the flaw. Name, age and location do not change what an attacker can reach, so they cannot set priority.",
+    "acronyms": [],
+    "searchTerm": "exposure reachable path triage order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 3,
+    "stem": "A scan reports a vulnerable library in a package, but the plant's build never loads the affected function. What is the correct first step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Close the finding as a false positive before the next scan"
+        },
+        {
+          "id": "b",
+          "text": "Patch the package during the morning production shift"
+        },
+        {
+          "id": "c",
+          "text": "Raise the score to match the reputation of the library"
+        },
+        {
+          "id": "d",
+          "text": "Record that the code is unused and keep the finding open"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The library is present and the flaw is real, so the finding stays open with a note that the affected code is not reachable, and the team rechecks it after any change to the build. Closing it as a false positive hides a real flaw, patching at once ignores the maintenance window, and raising the score has no basis.",
+    "acronyms": [],
+    "searchTerm": "relevance library function not used",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which fact raises a finding's priority most for a plant asset?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A proof of concept exists for a similar web application server"
+        },
+        {
+          "id": "b",
+          "text": "The score is high in a public vulnerability database"
+        },
+        {
+          "id": "c",
+          "text": "The identifier is known exploited and the path is open"
+        },
+        {
+          "id": "d",
+          "text": "The vendor published a long advisory about the flaw"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A finding that attackers already use, on a path that reaches the device, is the one to work first. A proof of concept for a different product, a score alone and a long advisory give less proof that this plant can be attacked today.",
+    "acronyms": [],
+    "searchTerm": "known exploited path priority",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 3,
+    "stem": "A historian server scores 9.8 and a dosing controller scores 6.5. A path reaches both. Which reasoning sets the order?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The higher score always comes first in the queue"
+        },
+        {
+          "id": "b",
+          "text": "The controller leads, because a dosing fault harms people"
+        },
+        {
+          "id": "c",
+          "text": "The historian leads because servers hold more data"
+        },
+        {
+          "id": "d",
+          "text": "Both wait for the yearly outage, since scores are close"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Impact on the process decides in a plant, and a dosing fault can injure people or spoil the water, so that asset leads. A score alone does not rank OT risk, data volume is not the main concern here, and the scores are not close.",
+    "acronyms": [
+      "OT"
+    ],
+    "searchTerm": "score versus plant impact dosing controller",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "A scan reports an old service on a plant server. Before raising a ticket, how does the analyst verify it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Trust the scanner report as it stands and open the ticket"
+        },
+        {
+          "id": "b",
+          "text": "Ask the vendor to confirm the version by phone call"
+        },
+        {
+          "id": "c",
+          "text": "Run the same scan again next month and compare"
+        },
+        {
+          "id": "d",
+          "text": "Read the running version and capture the service traffic"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Verification checks the device itself, so the running version and the traffic on the wire prove the finding. Trusting the report leaves a possible error in place, a vendor call does not show this server, and a later scan just repeats the claim.",
+    "acronyms": [],
+    "searchTerm": "verify finding running version capture",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "A scanner flags a port as open, but the firewall between the scanner and the device blocks it. What is the finding?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Not reachable from that path, so not a live exposure"
+        },
+        {
+          "id": "b",
+          "text": "Critical, because the port still exists on the device"
+        },
+        {
+          "id": "c",
+          "text": "A reason to close every finding on that device"
+        },
+        {
+          "id": "d",
+          "text": "A licence problem with the scanner that ran"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A port that no allowed path reaches cannot be used from there, so the finding is recorded as blocked on that path and rechecked if the rules change. The port still needs care if another zone can reach it, but it is not critical from this path, and it says nothing about other findings or the licence.",
+    "acronyms": [],
+    "searchTerm": "blocked path false exposure firewall",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "A team must scan plant servers with a login to see installed software. Which credential choice fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A domain administrator account for the whole site"
+        },
+        {
+          "id": "b",
+          "text": "The plant engineer's own named account"
+        },
+        {
+          "id": "c",
+          "text": "One shared local administrator account for the team"
+        },
+        {
+          "id": "d",
+          "text": "A temporary read-only account for the scan window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A scan needs only to read, so a temporary account that can read and expires after the window limits the risk and keeps a record of its use. A domain administrator, an engineer's account and a shared account all give more rights than the scan needs, and the shared one hides who used it.",
+    "acronyms": [],
+    "searchTerm": "scan credentials read-only temporary account",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 1,
+    "stem": "When should an active scan of a live control network run?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "During the morning shift, so the staff can watch it"
+        },
+        {
+          "id": "b",
+          "text": "As soon as the request is approved by the team"
+        },
+        {
+          "id": "c",
+          "text": "In a booked window, with the plant owner present"
+        },
+        {
+          "id": "d",
+          "text": "Overnight, when nobody is on site to react"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A scan can upset a process, so it belongs in a window that the plant owner agrees to, with someone ready to stop it. The morning shift can be the busiest time, an immediate start skips the plant's needs, and an empty site removes the person who can react.",
+    "acronyms": [],
+    "searchTerm": "scan window plant owner present",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "A 1990s remote terminal unit cannot spare processor time for a scan. How does the team still identify its software?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run a full scan in the background at low priority"
+        },
+        {
+          "id": "b",
+          "text": "Read the replies it already sends on the network"
+        },
+        {
+          "id": "c",
+          "text": "Replace it before the review starts"
+        },
+        {
+          "id": "d",
+          "text": "Ask the operator to type in its version"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Passive reading uses traffic the device already sends, so the unit spends no extra time and the team still learns its identity and version. A background scan still consumes cycles, replacement is a project rather than an identification step, and an operator reading a label may not know the running build.",
+    "acronyms": [],
+    "searchTerm": "passive identification fragile remote unit",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 3,
+    "stem": "A nameplate says firmware 4.2, but the device answers with an older build. Which version does the team record?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The build the device reports at runtime"
+        },
+        {
+          "id": "b",
+          "text": "The value printed on the nameplate"
+        },
+        {
+          "id": "c",
+          "text": "The version named in the purchase order"
+        },
+        {
+          "id": "d",
+          "text": "The newest version the vendor sells today"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Advisories match the code that runs, so the runtime build is the version to record and to check. A nameplate, a purchase order or a catalogue entry describes what was expected or bought, and the gap between them and the running build is itself worth a note.",
+    "acronyms": [],
+    "searchTerm": "runtime firmware versus nameplate version",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "A small plant has no capture tool and no scanner. How does the team start its vulnerability identification?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait for a vendor to publish a warning about the model"
+        },
+        {
+          "id": "b",
+          "text": "Scan the office network only and reuse the results"
+        },
+        {
+          "id": "c",
+          "text": "Read the internet-facing scan results for the site"
+        },
+        {
+          "id": "d",
+          "text": "Walk the plant with the records and list each device"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A walk with the records gives a first internal list of devices and versions, and the team can match that list against advisories. Waiting leaves the plant blind, and the office or internet view does not show what runs on the plant floor.",
+    "acronyms": [],
+    "searchTerm": "manual internal identification walk records",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "A contractor brings software on a laptop for a service visit. Which check belongs to vulnerability management?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare the laptop software list with approved versions"
+        },
+        {
+          "id": "b",
+          "text": "Check the laptop after the visit, when the risk has passed"
+        },
+        {
+          "id": "c",
+          "text": "Scan the laptop during the visit, while it controls a process"
+        },
+        {
+          "id": "d",
+          "text": "Skip the check, because the laptop is the vendor's own asset"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The laptop joins the plant network, so its software is checked against approved versions before it connects. A check after the visit is too late, a scan during live work can disturb the process, and ownership does not remove the risk to the plant.",
+    "acronyms": [],
+    "searchTerm": "contractor laptop software check before visit",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO questions can passive detection answer about a plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Which devices talk to each other right now"
+        },
+        {
+          "id": "b",
+          "text": "Which updates each device is missing"
+        },
+        {
+          "id": "c",
+          "text": "Which protocols cross a given link"
+        },
+        {
+          "id": "d",
+          "text": "Which accounts have weak passwords"
+        },
+        {
+          "id": "e",
+          "text": "Which software runs on a powered-off device"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A passive tap sees the conversations and the protocols that are already in use, so it answers those two questions. It sends no probe, so it cannot list missing updates or test passwords, and it sees nothing from a device that is powered off.",
+    "acronyms": [],
+    "searchTerm": "passive detection questions protocols",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 3,
+    "stem": "Which THREE steps make an active scan of a live plant safer?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Test the scan on an identical spare device first"
+        },
+        {
+          "id": "b",
+          "text": "Scan during peak production to see real traffic"
+        },
+        {
+          "id": "c",
+          "text": "Book the window with the plant owner"
+        },
+        {
+          "id": "d",
+          "text": "Use a permanent administrator login for every device"
+        },
+        {
+          "id": "e",
+          "text": "Keep a known good program and settings copy ready"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c",
+        "e"
+      ]
+    },
+    "explanation": "A spare device shows how the probe behaves without risk, the agreed window puts the plant in control, and a known good copy allows a quick restore. Peak production is the worst time to add load, and a permanent administrator login gives the scan more rights than it needs.",
+    "acronyms": [],
+    "searchTerm": "safe active scan spare device window",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO facts raise how exploitable a finding is on a plant asset?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The vendor has published a fixed version"
+        },
+        {
+          "id": "b",
+          "text": "The identifier appears on the known exploited list"
+        },
+        {
+          "id": "c",
+          "text": "The asset runs the affected version on a path that is open"
+        },
+        {
+          "id": "d",
+          "text": "The score for the finding is below 4"
+        },
+        {
+          "id": "e",
+          "text": "The asset is powered off for the season"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "c"
+      ]
+    },
+    "explanation": "A flaw that attackers already use, on a device that runs the affected build behind an open path, is exploitable here and now. A fix being ready is good news, a low score lowers urgency, and a device that is off has no live exposure.",
+    "acronyms": [],
+    "searchTerm": "exploitability known exploited open path",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO steps verify that a reported vulnerability is real on one controller?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the running firmware version on the device"
+        },
+        {
+          "id": "b",
+          "text": "Accept the scanner output as it stands"
+        },
+        {
+          "id": "c",
+          "text": "Check that the path the attack needs is open"
+        },
+        {
+          "id": "d",
+          "text": "Ask another plant what it did"
+        },
+        {
+          "id": "e",
+          "text": "Wait for the next annual audit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The finding is real when the device runs the affected version and an attacker has a path to it, so those two checks confirm it. The scanner output is the claim under test, another plant's action is not evidence, and an annual audit is far too slow.",
+    "acronyms": [],
+    "searchTerm": "verify vulnerability controller version path",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "Use the vulnerability register to answer each question.",
+    "payload": {
+      "caption": "Vulnerability register, water treatment plant",
+      "columns": [
+        "Ref",
+        "Asset",
+        "Score",
+        "Path to asset",
+        "Known exploited",
+        "Effect of a fault"
+      ],
+      "rows": [
+        [
+          "V-01",
+          "Boiler control screen",
+          "7.5",
+          "Office allow list",
+          "Yes",
+          "Screen only"
+        ],
+        [
+          "V-02",
+          "Chlorine dosing controller",
+          "8.1",
+          "Direct vendor link",
+          "Yes",
+          "Loss of dosing control"
+        ],
+        [
+          "V-03",
+          "Historian server",
+          "9.8",
+          "Office network only",
+          "No",
+          "No process change"
+        ],
+        [
+          "V-04",
+          "Packaging controller",
+          "6.5",
+          "Stand-alone, no remote path",
+          "No",
+          "One line stops"
+        ],
+        [
+          "V-05",
+          "Wastewater unit",
+          "5.3",
+          "Radio link from plant",
+          "No",
+          "Alarm loss"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "kev",
+          "label": "Number of rows marked as known exploited",
+          "options": [
+            {
+              "id": "one",
+              "text": "1"
+            },
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            }
+          ]
+        },
+        {
+          "id": "first",
+          "label": "Row to work first",
+          "options": [
+            {
+              "id": "v1",
+              "text": "V-01"
+            },
+            {
+              "id": "v2",
+              "text": "V-02"
+            },
+            {
+              "id": "v3",
+              "text": "V-03"
+            }
+          ]
+        },
+        {
+          "id": "mislead",
+          "label": "Row whose score alone would give the wrong order",
+          "options": [
+            {
+              "id": "v3",
+              "text": "V-03"
+            },
+            {
+              "id": "v4",
+              "text": "V-04"
+            },
+            {
+              "id": "v5",
+              "text": "V-05"
+            }
+          ]
+        },
+        {
+          "id": "standalone",
+          "label": "Row with no reachable path from another zone",
+          "options": [
+            {
+              "id": "v1",
+              "text": "V-01"
+            },
+            {
+              "id": "v4",
+              "text": "V-04"
+            },
+            {
+              "id": "v5",
+              "text": "V-05"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "kev": "two",
+        "first": "v2",
+        "mislead": "v3",
+        "standalone": "v4"
+      }
+    },
+    "explanation": "V-01 and V-02 are marked as known exploited, so two rows are. V-02 is used in the plant already, has a direct path and can stop dosing control, so it comes first. V-03 has the highest score but no path from the plant and no effect on the process. V-04 says in its path column that it is stand-alone.",
+    "partExplanations": {
+      "kev": "V-01 and V-02 carry the known exploited mark; the other three do not.",
+      "first": "V-02 combines a used flaw, a direct path and a safety effect, so it outranks V-01.",
+      "mislead": "V-03 scores 9.8 but is reachable only from the office and does not change the process.",
+      "standalone": "V-04 has no remote path, so no other zone can reach it."
+    },
+    "acronyms": [],
+    "searchTerm": "vulnerability register triage data",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "Put the vulnerability management steps for one plant asset in the order they should run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Decide whether the affected code is used on the device"
+        },
+        {
+          "id": "s6",
+          "text": "Recheck the device after the fix and record the result"
+        },
+        {
+          "id": "s1",
+          "text": "Confirm the asset and the software version in the inventory"
+        },
+        {
+          "id": "s4",
+          "text": "Check whether a path an attacker needs can reach the device"
+        },
+        {
+          "id": "s2",
+          "text": "Compare the installed software with the vendor advisory and its component list"
+        },
+        {
+          "id": "s5",
+          "text": "Rate the finding by plant impact, then assign an owner and a date"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The team starts from a known asset and version, matches it with the advisory and the component list, then judges relevance and exposure before it rates the finding and names an owner. The last step confirms the fix on the device and writes the result down.",
+    "partExplanations": {
+      "0": "Identification starts with the asset and its running version.",
+      "1": "The advisory and component list show which flaws apply to that version.",
+      "2": "Relevance asks whether the plant build uses the affected code.",
+      "3": "Exposure asks whether an attacker has a path to the device.",
+      "4": "Impact sets the rating, and the finding gets an owner and a date.",
+      "5": "Verification rechecks the device and records the outcome."
+    },
+    "acronyms": [],
+    "searchTerm": "vulnerability management steps order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each task to the identification method it uses.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Watch a mirror port to learn which builds answer on the plant network"
+        },
+        {
+          "id": "p2",
+          "text": "Send a query to a lab copy of a controller to read its version"
+        },
+        {
+          "id": "p3",
+          "text": "Compare the asset list with vendor end-of-support dates"
+        },
+        {
+          "id": "p4",
+          "text": "Probe the remote-access gateway from the public internet"
+        },
+        {
+          "id": "p5",
+          "text": "Ask the plant team for the software list of a machine it runs"
+        },
+        {
+          "id": "p6",
+          "text": "Read the component list that came with the vendor package"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Passive identification"
+        },
+        {
+          "id": "c2",
+          "text": "Active identification"
+        },
+        {
+          "id": "c3",
+          "text": "Derived identification"
+        },
+        {
+          "id": "c4",
+          "text": "External identification"
+        },
+        {
+          "id": "c5",
+          "text": "Internal identification"
+        },
+        {
+          "id": "c6",
+          "text": "Component list review"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5",
+        "p6": "c6"
+      }
+    },
+    "explanation": "A mirror port is passive, a query to a device is active, a comparison of records is derived, and a probe from the internet is external. A list from the plant team is internal knowledge, and the package component list is a review of the vendor's own inventory.",
+    "partExplanations": {
+      "p1": "The team reads traffic that is already flowing and sends nothing.",
+      "p2": "A query to the device makes it answer, so the method is active.",
+      "p3": "Two records are compared, so the result is derived rather than observed.",
+      "p4": "The probe starts outside the plant boundary.",
+      "p5": "The source is the plant's own knowledge of its machines.",
+      "p6": "The vendor's list names the libraries inside the package."
+    },
+    "acronyms": [],
+    "searchTerm": "identification methods match tasks",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-4-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the best source for each vulnerability management need.",
+    "payload": {
+      "fields": [
+        {
+          "id": "libraries",
+          "label": "Learn every library inside a vendor's control software package",
+          "options": [
+            {
+              "id": "sbom",
+              "text": "Component list"
+            },
+            {
+              "id": "adv",
+              "text": "Vendor advisory"
+            },
+            {
+              "id": "nvd",
+              "text": "Public vulnerability database"
+            }
+          ]
+        },
+        {
+          "id": "fix",
+          "label": "Confirm that a fixed version exists for a proprietary controller",
+          "options": [
+            {
+              "id": "sbom",
+              "text": "Component list"
+            },
+            {
+              "id": "adv",
+              "text": "Vendor advisory"
+            },
+            {
+              "id": "nvd",
+              "text": "Public vulnerability database"
+            }
+          ]
+        },
+        {
+          "id": "describe",
+          "label": "Read the standard description and score for one public identifier",
+          "options": [
+            {
+              "id": "sbom",
+              "text": "Component list"
+            },
+            {
+              "id": "adv",
+              "text": "Vendor advisory"
+            },
+            {
+              "id": "nvd",
+              "text": "Public vulnerability database"
+            }
+          ]
+        },
+        {
+          "id": "used",
+          "label": "See which identifiers attackers already use in the field",
+          "options": [
+            {
+              "id": "sbom",
+              "text": "Component list"
+            },
+            {
+              "id": "adv",
+              "text": "Vendor advisory"
+            },
+            {
+              "id": "kev",
+              "text": "Known exploited list"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "libraries": "sbom",
+        "fix": "adv",
+        "describe": "nvd",
+        "used": "kev"
+      }
+    },
+    "explanation": "The component list names the libraries and builds inside a package, so it answers the first need. Only the vendor can confirm a fixed image for its own controller. A public database holds the standard description and score, and the known exploited list shows what attackers are using now.",
+    "partExplanations": {
+      "libraries": "The component list is an inventory of the parts in the package.",
+      "fix": "The vendor builds the firmware, so its advisory names the fixed version.",
+      "describe": "The public database holds the shared description and score.",
+      "used": "The known exploited list tracks identifiers seen in real attacks."
+    },
+    "acronyms": [],
+    "searchTerm": "source for vulnerability need choose",
+    "status": "approved"
+  }
+]

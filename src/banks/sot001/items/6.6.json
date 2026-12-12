@@ -1,1 +1,1291 @@
-[]
+[
+  {
+    "id": "so1-6-6-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "An attacker on an engineering workstation is sending commands into a second control zone. The plant must keep running. Which containment step protects the zone without stopping the process?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Block the path between the two zones at the firewall"
+        },
+        {
+          "id": "b",
+          "text": "Power off the controller that runs the second zone"
+        },
+        {
+          "id": "c",
+          "text": "Restore the historian server from its last backup"
+        },
+        {
+          "id": "d",
+          "text": "Reload the control program on the engineering station"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A rule at the zone boundary stops the commands and leaves the process running, so the plant keeps its production and its view of the process. Powering off the controller also stops the spread, but it halts the zone and can leave the process unsafe. The historian restore is recovery work and does not stop the traffic. Reloading the station program is eradication, which comes after the spread is stopped.",
+    "acronyms": [],
+    "searchTerm": "containment block zone firewall keep running",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "A responder wants to cut power to a controller as the first containment action. Why is this a poor first step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It erases the controller program and every backup copy"
+        },
+        {
+          "id": "b",
+          "text": "The vendor contract does not allow a power cycle"
+        },
+        {
+          "id": "c",
+          "text": "It removes view and control of a live process"
+        },
+        {
+          "id": "d",
+          "text": "It costs more than a firewall rule and needs a separate budget line for the outage"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "With the controller dark, the operators cannot see or steer the process, and a live process can move to an unsafe state in seconds. The program and the backups stay intact, because they sit on other media. A vendor contract may set terms for a power cycle, but that is not the safety reason. Cost matters, yet the loss of view and control is the risk that makes this a bad first step.",
+    "acronyms": [],
+    "searchTerm": "power off controller containment unsafe",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 1,
+    "stem": "The team contains an event by blocking traffic at the zone boundary. Which system must stay fully working during this step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The backup server in the business network"
+        },
+        {
+          "id": "b",
+          "text": "The engineering workstation that was compromised"
+        },
+        {
+          "id": "c",
+          "text": "The safety instrumented system"
+        },
+        {
+          "id": "d",
+          "text": "The badge reader at the control room door"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The safety system must keep its power to act if the process moves to a dangerous state, so containment never touches it. The compromised workstation is isolated, not kept in service. The backup server serves recovery, not containment. The badge reader is a physical control and plays no part in stopping network traffic.",
+    "acronyms": [],
+    "searchTerm": "containment safety system stays working",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "The cause of an event is not yet known, and the team must stop the spread now. What should it do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait until the root cause is confirmed by the vendor"
+        },
+        {
+          "id": "b",
+          "text": "Apply a block now and record it for a later fix"
+        },
+        {
+          "id": "c",
+          "text": "Rebuild every host in the zone as the first action"
+        },
+        {
+          "id": "d",
+          "text": "Ask the vendor to approve a rule change first"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Containment acts on the spread, not on the cause, so a temporary block goes in now and goes on the list for a permanent rule. Waiting for the root cause gives the attacker more time. A rebuild of every host is eradication work that comes later. Vendor approval can follow, but the plant does not wait for it while traffic moves.",
+    "acronyms": [],
+    "searchTerm": "temporary block unknown cause record",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 1,
+    "stem": "The team finds unapproved logic in a controller. It deletes the logic and reloads the verified program. Which process is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Containment"
+        },
+        {
+          "id": "b",
+          "text": "Eradication"
+        },
+        {
+          "id": "c",
+          "text": "Recovery"
+        },
+        {
+          "id": "d",
+          "text": "Lessons learned"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Eradication removes the cause from the asset, and the delete and reload of a verified program do that. Containment only limits the spread and leaves the cause in place. Recovery returns the asset to service and checks it. Lessons learned reviews the event after service returns.",
+    "acronyms": [],
+    "searchTerm": "eradication delete logic reload program",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "A compromised engineering workstation holds no trusted data. What is the correct eradication step for that host?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Restore it from a backup taken after the compromise"
+        },
+        {
+          "id": "b",
+          "text": "Leave it online and watch its traffic for a week"
+        },
+        {
+          "id": "c",
+          "text": "Wipe it and rebuild it from a known good image"
+        },
+        {
+          "id": "d",
+          "text": "Move it to another zone where it cannot spread"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A wipe and a rebuild from a trusted image remove every trace of the intruder, which is the goal of eradication. A backup from after the compromise may carry the intruder back. Watching the traffic is monitoring, and the host stays compromised. Moving the host changes where it sits but not what it holds.",
+    "acronyms": [],
+    "searchTerm": "eradication wipe rebuild workstation image",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 3,
+    "stem": "Shared local accounts were used on the hosts that the attacker reached. Which step completes eradication before recovery starts?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the shared accounts and keep one for the vendor"
+        },
+        {
+          "id": "b",
+          "text": "Add the shared accounts to the monitoring watch list"
+        },
+        {
+          "id": "c",
+          "text": "Rename the shared accounts so the attacker loses the name"
+        },
+        {
+          "id": "d",
+          "text": "Change every shared password and check for other copies"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A copied credential is a way back in, so every shared password changes and the team looks for other copies such as scripts and notes. Watching the accounts leaves the attacker able to log in. A rename keeps the same password, which the attacker still holds. Deleting accounts breaks plant use, and the one kept for the vendor keeps the hole open.",
+    "acronyms": [],
+    "searchTerm": "eradication shared account credential change",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "What is the risk of starting recovery before eradication is confirmed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The restore takes longer than the plan allows"
+        },
+        {
+          "id": "b",
+          "text": "The team must report the event twice to the regulator"
+        },
+        {
+          "id": "c",
+          "text": "The backup media may not hold the newest data"
+        },
+        {
+          "id": "d",
+          "text": "The restored system meets the cause again and is lost"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A cause that is still present infects the asset as soon as it returns, so the team loses the work and may face a second outage. A slow restore is a planning issue, not a risk of the order. The law sets the report, not a second one for a restart. The age of the backup is a separate question from the order of the two stages.",
+    "acronyms": [],
+    "searchTerm": "recovery before eradication cause returns",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "Two backups exist: one from before the event and one from during it. Which does the team restore?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The newest backup, because it holds the latest process tags and set points"
+        },
+        {
+          "id": "b",
+          "text": "The backup from before the event, after a check of its integrity"
+        },
+        {
+          "id": "c",
+          "text": "The one that the vendor supplies on request"
+        },
+        {
+          "id": "d",
+          "text": "The one that sits on the engineering workstation disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A backup from before the event cannot hold whatever the attacker planted, and the integrity check proves that it is sound. The newest copy may carry the malicious logic back into the plant. The origin of a backup does not make it clean; the vendor copy needs the same check. A copy on the compromised workstation is the least trustworthy of all.",
+    "acronyms": [],
+    "searchTerm": "restore backup before event integrity",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "A process line is restored from backup. What must the team check before it hands the line back to the operators?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "That the restore finished inside the maintenance window"
+        },
+        {
+          "id": "b",
+          "text": "That the vendor has closed its support ticket"
+        },
+        {
+          "id": "c",
+          "text": "That live values match the expected values for the line"
+        },
+        {
+          "id": "d",
+          "text": "That the backup media are stored off site from now on"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Recovery is done only when the process behaves as it should, and a match of live values to expected values proves it. A restore that fits the window still needs the value check. A closed ticket records the vendor's work, not the state of the plant. Off-site storage is good practice for the next event, but it does not validate this line.",
+    "acronyms": [],
+    "searchTerm": "recovery validate values expected handback",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "After the plant returns to service, what monitoring step does the recovery plan call for?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A weekly scan of the business network only"
+        },
+        {
+          "id": "b",
+          "text": "A return to normal logging at once on the next shift"
+        },
+        {
+          "id": "c",
+          "text": "No change, because the event is closed at that point"
+        },
+        {
+          "id": "d",
+          "text": "A set watch period with closer logging before normal cover"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A watch period with closer logging catches a return of the cause while staff still have the event fresh. A quick return to normal cover lowers the chance of spotting it. An event is not closed while the plant has just restarted. A business network scan does not watch the control zone that was hit.",
+    "acronyms": [],
+    "searchTerm": "recovery watch period logging",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "How should a plant restart a process after a cyber event?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "In stages, with operators and safety staff present"
+        },
+        {
+          "id": "b",
+          "text": "All at once, so the operators see the full picture quickly"
+        },
+        {
+          "id": "c",
+          "text": "At the next shift change, when the fewest staff are on site"
+        },
+        {
+          "id": "d",
+          "text": "Under vendor control, without the plant staff at the screens"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A staged restart lets the team check each part before the next one moves, and the process experts watch for a fault. A full restart in one step hides which part failed. A restart with few staff takes away the people who know the process. The vendor does not own the process or its safety limits.",
+    "acronyms": [],
+    "searchTerm": "restart process stages safety present",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 1,
+    "stem": "A lessons learned review follows a recovery. Who should attend it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the responders who worked the whole case from the call"
+        },
+        {
+          "id": "b",
+          "text": "Only the plant manager and the legal team"
+        },
+        {
+          "id": "c",
+          "text": "Every group in the response, plus the process owners"
+        },
+        {
+          "id": "d",
+          "text": "The vendor alone, because it holds the logs"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Every group saw a part of the event, and the process owners judge what the plant needs, so the review takes them all. A room of responders misses the production view. A manager and a lawyer miss the technical detail. The vendor holds one part of the record and cannot speak for the plant.",
+    "acronyms": [],
+    "searchTerm": "lessons learned attendees process owners",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 3,
+    "stem": "The event is contained but the plant is still down. When does the legal reporting clock start?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "When the plant returns to full service"
+        },
+        {
+          "id": "b",
+          "text": "At confirmation of the event, inside the legal window"
+        },
+        {
+          "id": "c",
+          "text": "When the insurer asks for a copy of the event report"
+        },
+        {
+          "id": "d",
+          "text": "When the lessons learned review is complete"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The duty starts when the plant confirms a reportable event, and the clock runs while the response continues, so a report may go out before recovery ends. Waiting for full service can break the legal limit. The insurer is not the regulator. Lessons learned comes after recovery and cannot hold the report.",
+    "acronyms": [],
+    "searchTerm": "reporting clock start confirmed event",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "A plant must notify its regulator of a reportable event. Which role makes that report?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The legal or compliance contact, with manager approval"
+        },
+        {
+          "id": "b",
+          "text": "The engineer who first found the malicious control logic"
+        },
+        {
+          "id": "c",
+          "text": "The vendor support engineer who is on the case"
+        },
+        {
+          "id": "d",
+          "text": "Any responder who holds the running incident log at the time"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The report carries legal weight, so a named contact sends it with management approval and keeps a copy. The engineer who found the logic supplies facts, not the formal notice. The vendor has no standing to report for the plant. The holder of the log may not know what the law requires or what the plant may say.",
+    "acronyms": [],
+    "searchTerm": "who reports regulator legal contact",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "Which set of recipients is usual for a reportable plant cyber event?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The regulator, the sector sharing center and law enforcement"
+        },
+        {
+          "id": "b",
+          "text": "The plant staff, the security guard and the on-site vendor"
+        },
+        {
+          "id": "c",
+          "text": "The plant bank, its insurer and the local newspaper"
+        },
+        {
+          "id": "d",
+          "text": "The staff union, the fire marshal and the utility board"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A reportable event goes to the regulator that oversees the sector, to the sharing center for the sector and, where the law or the event calls for it, to law enforcement. Internal staff learn through the response, not a legal notice. The bank and the newspaper are not reporting bodies. A union and a fire marshal have their own channels and are not the usual set.",
+    "acronyms": [],
+    "searchTerm": "report recipients regulator sharing center",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 3,
+    "stem": "Containment is not holding and the process may harm staff. What does the pre-approved decision matrix call for?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer containment window with more firewall rules"
+        },
+        {
+          "id": "b",
+          "text": "A wait for the vendor to confirm the risk"
+        },
+        {
+          "id": "c",
+          "text": "A vote of the response team at the next briefing"
+        },
+        {
+          "id": "d",
+          "text": "An emergency shutdown call by the named authority"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The matrix names who calls an emergency shutdown and the conditions for it, and a risk to people meets those conditions. More rules take time that the plant does not have. A vote at a later briefing delays the call. Vendor confirmation is not needed to protect staff from a known hazard.",
+    "acronyms": [],
+    "searchTerm": "decision matrix emergency shutdown authority",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "A temporary block has stopped the spread, and full removal will take days. What should the team do with the block?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove it at the end of the shift to avoid a change record"
+        },
+        {
+          "id": "b",
+          "text": "Keep it, track it and replace it with a permanent rule"
+        },
+        {
+          "id": "c",
+          "text": "Keep it without a record, because it works"
+        },
+        {
+          "id": "d",
+          "text": "Move it to the business firewall for a wider block"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A stopgap that stays must be tracked, owned and turned into a permanent rule, or it becomes an unknown hole in the zone. Removing it at the shift end lets the attacker back in. An unrecorded rule is lost at the next change. A wider block on the business firewall does not replace the rule at the control zone boundary.",
+    "acronyms": [],
+    "searchTerm": "temporary block track permanent rule",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are containment actions?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Blocking a zone boundary at the firewall"
+        },
+        {
+          "id": "b",
+          "text": "Reloading the verified control program"
+        },
+        {
+          "id": "c",
+          "text": "Resetting the shared local account passwords"
+        },
+        {
+          "id": "d",
+          "text": "Pulling the network cable from a suspect switch port"
+        },
+        {
+          "id": "e",
+          "text": "Restoring the line from a known good backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "Containment cuts the paths that an event uses, and both the zone rule and the pulled cable do that. A program reload removes the cause, which is eradication. A password reset closes a way back in, which is eradication work. A restore brings service back, which is recovery.",
+    "acronyms": [],
+    "searchTerm": "containment actions firewall cable",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are eradication actions?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Deleting unapproved logic from a controller"
+        },
+        {
+          "id": "b",
+          "text": "Blocking traffic between two control zones"
+        },
+        {
+          "id": "c",
+          "text": "Removing a persistence entry and confirming it is gone"
+        },
+        {
+          "id": "d",
+          "text": "Comparing live process values with expected values"
+        },
+        {
+          "id": "e",
+          "text": "Reviewing the event with the process owners"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Eradication removes the cause and any way to bring it back, so the logic delete and the confirmed removal of the persistence entry both count. A zone block limits the spread, which is containment. A value comparison is recovery validation. The review with the owners is lessons learned.",
+    "acronyms": [],
+    "searchTerm": "eradication actions delete persistence",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO must be true before recovery starts?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The cause is removed and its removal is checked"
+        },
+        {
+          "id": "b",
+          "text": "The regulator has published the event"
+        },
+        {
+          "id": "c",
+          "text": "A known good backup is available and tested"
+        },
+        {
+          "id": "d",
+          "text": "The lessons learned report is signed"
+        },
+        {
+          "id": "e",
+          "text": "The vendor has left the site"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Recovery needs a clean asset to restore and a sound copy to restore from, or the work is wasted. Publication by a regulator is not a step in the response and may come much later. The lessons learned report follows recovery. The vendor's presence on site is a staffing detail, not a condition.",
+    "acronyms": [],
+    "searchTerm": "before recovery cause removed backup tested",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO items belong to the lessons learned review?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A timeline of what worked and what slowed the team"
+        },
+        {
+          "id": "b",
+          "text": "A change to the call tree that named a former manager"
+        },
+        {
+          "id": "c",
+          "text": "The restore of the operator screens from backup"
+        },
+        {
+          "id": "d",
+          "text": "A firewall rule that blocks a zone boundary"
+        },
+        {
+          "id": "e",
+          "text": "The erase of unapproved logic from a controller"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The review rebuilds the timeline and turns each weak point into a change, such as a corrected call tree. The restore belongs to recovery. The firewall rule belongs to containment. The erase of the logic belongs to eradication.",
+    "acronyms": [],
+    "searchTerm": "lessons learned timeline call tree change",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of a plant response in the order they should run, from containment to recovery.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Delete the unapproved logic and reload the verified program"
+        },
+        {
+          "id": "s6",
+          "text": "Compare live process values with the expected values"
+        },
+        {
+          "id": "s1",
+          "text": "Block the path from the engineering station to the second zone"
+        },
+        {
+          "id": "s4",
+          "text": "Change the shared credentials that the attacker could copy"
+        },
+        {
+          "id": "s2",
+          "text": "Watch zone traffic to confirm that the block holds"
+        },
+        {
+          "id": "s5",
+          "text": "Restore the operator screens from the known good backup"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The block goes in first and is then checked, so containment is proved before any other work. The logic is removed and the credentials change, which finishes eradication. The screens come back from a sound backup, and the value check proves that the line is ready.",
+    "partExplanations": {
+      "0": "The zone rule stops the spread and is the first containment step.",
+      "1": "Watching the traffic proves that the block actually holds.",
+      "2": "Removing the unapproved logic is the first eradication step.",
+      "3": "New credentials close the way back in and finish eradication.",
+      "4": "The restore brings the operator screens back into service.",
+      "5": "The value comparison proves that the process is correct again."
+    },
+    "acronyms": [],
+    "searchTerm": "containment eradication recovery step order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each item into the process it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Containment"
+        },
+        {
+          "id": "b2",
+          "text": "Eradication"
+        },
+        {
+          "id": "b3",
+          "text": "Recovery"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Block a zone boundary at the firewall"
+        },
+        {
+          "id": "i2",
+          "text": "Wipe a workstation and rebuild it from a good image"
+        },
+        {
+          "id": "i3",
+          "text": "Restore the line from the backup taken before the event"
+        },
+        {
+          "id": "i4",
+          "text": "Change every shared credential on the hosts that were reached"
+        },
+        {
+          "id": "i5",
+          "text": "Watch the plant with closer logging for a set period"
+        },
+        {
+          "id": "i6",
+          "text": "Pull the cable from a suspect switch port"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b3",
+        "i4": "b2",
+        "i5": "b3",
+        "i6": "b1"
+      }
+    },
+    "explanation": "Containment cuts the paths an event uses, so the firewall rule and the pulled cable belong there. Eradication removes the cause and any way back, so the rebuilt workstation and the new credentials belong there. Recovery brings service back and watches it, so the restore and the closer logging belong there.",
+    "partExplanations": {
+      "i1": "A zone rule stops the spread and leaves the process running.",
+      "i2": "A wipe and rebuild removes every trace of the intruder.",
+      "i3": "A restore from before the event returns the line to service.",
+      "i4": "New shared credentials close the way back in.",
+      "i5": "A watch period catches a return of the cause.",
+      "i6": "The pulled cable cuts one path of the spread."
+    },
+    "acronyms": [],
+    "searchTerm": "sort item containment eradication recovery",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the next action for each situation.",
+    "payload": {
+      "fields": [
+        {
+          "id": "spread",
+          "label": "Traffic is still moving from one control zone to another",
+          "options": [
+            {
+              "id": "block",
+              "text": "Block the boundary and watch the traffic"
+            },
+            {
+              "id": "rebuild",
+              "text": "Rebuild every host in the zone"
+            },
+            {
+              "id": "restore",
+              "text": "Restore the line from a backup"
+            }
+          ]
+        },
+        {
+          "id": "cause",
+          "label": "The spread has stopped and the malicious logic is still in the controller",
+          "options": [
+            {
+              "id": "remove",
+              "text": "Delete the logic and reload the verified program"
+            },
+            {
+              "id": "watch",
+              "text": "Watch the controller for a week"
+            },
+            {
+              "id": "restart",
+              "text": "Restart the line in stages"
+            }
+          ]
+        },
+        {
+          "id": "handback",
+          "label": "The line is restored and the team wants to return it to the operators",
+          "options": [
+            {
+              "id": "values",
+              "text": "Compare live values with the expected values"
+            },
+            {
+              "id": "ticket",
+              "text": "Ask the vendor to close its ticket"
+            },
+            {
+              "id": "log",
+              "text": "Reset the logging level to normal"
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "label": "The plant confirms a reportable event and the plant is still down",
+          "options": [
+            {
+              "id": "now",
+              "text": "Report inside the legal window, before recovery ends"
+            },
+            {
+              "id": "after",
+              "text": "Report after the lessons learned review"
+            },
+            {
+              "id": "never",
+              "text": "Report only if the regulator asks"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "spread": "block",
+        "cause": "remove",
+        "handback": "values",
+        "report": "now"
+      }
+    },
+    "explanation": "A path that is still open calls for a block and a check that it holds. A cause still in place calls for removal, not a watch. A restored line is proved by its values. A reportable event starts the legal clock at confirmation, so the report does not wait for the review.",
+    "partExplanations": {
+      "spread": "Containment cuts the open path and proves the block holds.",
+      "cause": "Eradication removes the logic and reloads the verified program.",
+      "handback": "Recovery is complete when the values match expectations.",
+      "report": "The clock starts when the event is confirmed, not at the end."
+    },
+    "acronyms": [],
+    "searchTerm": "next action containment eradication recovery",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-6-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "6.6"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Review the recovery log for Line 2 and answer the questions.",
+    "payload": {
+      "caption": "Line 2 recovery log, 06:10 to 07:52",
+      "columns": [
+        "Start",
+        "Step",
+        "Minutes",
+        "End"
+      ],
+      "rows": [
+        [
+          "06:10",
+          "Block the zone path at the firewall",
+          "12",
+          "06:22"
+        ],
+        [
+          "06:22",
+          "Delete the unapproved logic",
+          "20",
+          "06:42"
+        ],
+        [
+          "06:42",
+          "Reload the verified program",
+          "15",
+          "06:57"
+        ],
+        [
+          "06:57",
+          "Restore the operator screens",
+          "25",
+          "07:22"
+        ],
+        [
+          "07:22",
+          "Compare live values with expected",
+          "30",
+          "07:52"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "first",
+          "label": "Which step is the containment step?",
+          "options": [
+            {
+              "id": "row1",
+              "text": "The block of the zone path"
+            },
+            {
+              "id": "row2",
+              "text": "The delete of the unapproved logic"
+            },
+            {
+              "id": "row4",
+              "text": "The restore of the operator screens"
+            }
+          ]
+        },
+        {
+          "id": "erad",
+          "label": "Which step completes eradication?",
+          "options": [
+            {
+              "id": "row2",
+              "text": "The delete of the unapproved logic"
+            },
+            {
+              "id": "row3",
+              "text": "The reload of the verified program"
+            },
+            {
+              "id": "row5",
+              "text": "The comparison of live values"
+            }
+          ]
+        },
+        {
+          "id": "time",
+          "label": "How many minutes pass from the block to the end of the restore?",
+          "options": [
+            {
+              "id": "m62",
+              "text": "62 minutes"
+            },
+            {
+              "id": "m72",
+              "text": "72 minutes"
+            },
+            {
+              "id": "m92",
+              "text": "92 minutes"
+            }
+          ]
+        },
+        {
+          "id": "proof",
+          "label": "What does the last row prove before the team hands the line back?",
+          "options": [
+            {
+              "id": "data",
+              "text": "That the process data match the expected values"
+            },
+            {
+              "id": "clean",
+              "text": "That the malicious logic is gone"
+            },
+            {
+              "id": "backup",
+              "text": "That the backup copy is sound"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "first": "row1",
+        "erad": "row3",
+        "time": "m72",
+        "proof": "data"
+      }
+    },
+    "explanation": "The firewall block cuts the path first, so it is the containment step. Eradication is complete when the verified program is back in the controller, which the reload does after the delete. The block starts at 06:10 and the restore ends at 07:22, which is 72 minutes. The value comparison is the test that the line is fit to run.",
+    "partExplanations": {
+      "first": "The zone block stops the spread and is the first step in the log.",
+      "erad": "The reload of the verified program finishes the removal of the cause.",
+      "time": "06:10 to 07:22 is 72 minutes, from the block to the end of the restore.",
+      "proof": "The last row compares live values with the expected values."
+    },
+    "acronyms": [],
+    "searchTerm": "recovery log timeline minutes",
+    "status": "approved"
+  }
+]

@@ -1,1 +1,1302 @@
-[]
+[
+  {
+    "id": "so1-6-5-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "A responder must learn which network zones a controller serves and which paths reach it, before any data is pulled. Which document answers this first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The vendor price list for replacement controllers"
+        },
+        {
+          "id": "b",
+          "text": "The as-built zone diagram with its conduit paths"
+        },
+        {
+          "id": "c",
+          "text": "The operator shift roster for the past month"
+        },
+        {
+          "id": "d",
+          "text": "The spare parts stock list for the plant store"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The as-built drawing shows the zones and the approved paths between them, which is the map the responder needs. A price list, a roster and a stock list say nothing about network reach. Check the drawing against a walkdown, because plant changes often leave it stale.",
+    "acronyms": [],
+    "searchTerm": "as-built zone diagram first",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "An analyst wants to know whether a controller program changed since commissioning. Which comparison gives the answer?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The program read from the device against the approved backup"
+        },
+        {
+          "id": "b",
+          "text": "The alarm list against the printed operator shift report"
+        },
+        {
+          "id": "c",
+          "text": "The device serial number against the purchase order"
+        },
+        {
+          "id": "d",
+          "text": "The cabinet key log against the yearly maintenance plan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A program read from the device and compared with the approved copy shows any difference in logic. The alarm list records process events, not logic. A serial number and a key log show identity and access, not program content.",
+    "acronyms": [],
+    "searchTerm": "program read against approved backup",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 1,
+    "stem": "A compromised engineering workstation is still powered on. Which data must an analyst collect before the machine is shut down or imaged?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The full disk image of the workstation drive"
+        },
+        {
+          "id": "b",
+          "text": "The list of installed applications and their versions"
+        },
+        {
+          "id": "c",
+          "text": "The running processes and open network sessions"
+        },
+        {
+          "id": "d",
+          "text": "The saved copy of the last planned maintenance report"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Memory holds running processes, open sessions and keys that vanish at power-off, so it is collected first. A disk image keeps the files but not the live state, so it comes after. Application lists and reports stay on disk and can wait.",
+    "acronyms": [],
+    "searchTerm": "volatile data first live workstation",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 3,
+    "stem": "A plant keeps no packet capture on its control network. Which record still shows that a workstation opened a session to the historian at 02:00?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The printed shift handover sheet for the night crew"
+        },
+        {
+          "id": "b",
+          "text": "The list of approved change requests for the week"
+        },
+        {
+          "id": "c",
+          "text": "The spare drive inventory held in the plant store"
+        },
+        {
+          "id": "d",
+          "text": "The firewall log and the historian session record"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The firewall records the connection, and the historian keeps its own session record with the host name and the time. Those records survive where no capture runs. A handover sheet, a change list and a stock count hold no network session detail.",
+    "acronyms": [],
+    "searchTerm": "no capture historian session log",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "A disk image shows a file written at 02:03. The sign-in log for the same event shows 03:10. What should the analyst check first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The time source and the clock offset of each device"
+        },
+        {
+          "id": "b",
+          "text": "The size of the file that was written on the drive"
+        },
+        {
+          "id": "c",
+          "text": "The name of the folder that holds the file"
+        },
+        {
+          "id": "d",
+          "text": "The patch level of the workstation operating system"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Two clocks that disagree make one event look like two. Record each device's time source and offset before you build a timeline. File size, folder name and patch level do not explain the hour of difference.",
+    "acronyms": [],
+    "searchTerm": "clock offset before timeline",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 3,
+    "stem": "An incident team has no current map of the control network. An engineer offers to run a discovery scan at once. Why is a scan the wrong first move?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A scan takes longer than reading the old drawing"
+        },
+        {
+          "id": "b",
+          "text": "A scan needs a signed change request and the process owner before it can run"
+        },
+        {
+          "id": "c",
+          "text": "A scan writes its results into the device memory of the controller"
+        },
+        {
+          "id": "d",
+          "text": "A scan can disturb an old controller and stop the process"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Older controllers can stall or drop their link when they meet an unexpected probe, and the process can stop. Start from the drawings and the existing logs, then scan only in an approved window. A scan does not write results into the device, and speed is not the reason to avoid it.",
+    "acronyms": [],
+    "searchTerm": "avoid scan fragile controller",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which host artifact shows that a program starts each time a user signs in to an engineering workstation?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The event log entry for a successful sign-in by that user"
+        },
+        {
+          "id": "b",
+          "text": "A registry key in the start-up list of the machine"
+        },
+        {
+          "id": "c",
+          "text": "The swap file kept on the system drive"
+        },
+        {
+          "id": "d",
+          "text": "The list of mapped network drives for the user"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A start-up entry in the registry launches a program at every sign-in, which is a common way to keep a tool running. A sign-in event records access, not the launch. A swap file and mapped drives carry no start-up instruction.",
+    "acronyms": [],
+    "searchTerm": "registry start-up entry at logon",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "A responder needs the expected firmware version for each controller before comparing what is installed. Which record should hold this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The plant electrical single-line drawing"
+        },
+        {
+          "id": "b",
+          "text": "The operator shift handover notes"
+        },
+        {
+          "id": "c",
+          "text": "The asset list with its firmware column"
+        },
+        {
+          "id": "d",
+          "text": "The incident log kept by the site guard"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An asset list built for maintenance records the approved firmware for each device, so a mismatch stands out at once. The single-line drawing shows power paths. Handover notes and a guard's log carry no firmware detail.",
+    "acronyms": [],
+    "searchTerm": "asset list firmware column",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "An analyst must find who loaded a new program into a controller. Where does the record most likely sit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The engineering workstation audit log and the change ticket"
+        },
+        {
+          "id": "b",
+          "text": "The alarm history kept by the plant operator screens"
+        },
+        {
+          "id": "c",
+          "text": "The spare parts list held by the site plant store"
+        },
+        {
+          "id": "d",
+          "text": "The controller serial number plate and the vendor label on the door"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The program is loaded from a workstation, so its audit log shows the tool, the time and the account. The change ticket ties that action to an approval. The controller records process values, not who typed. A serial plate and a parts list show supply, not activity.",
+    "acronyms": [],
+    "searchTerm": "who loaded program workstation log",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 3,
+    "stem": "A capture shows a write to a set point in a control protocol, sent from 10.20.4.9. What does this evidence prove?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The operator at that console intended the change"
+        },
+        {
+          "id": "b",
+          "text": "The set point change was approved by the plant"
+        },
+        {
+          "id": "c",
+          "text": "A host at that address sent the write at that time"
+        },
+        {
+          "id": "d",
+          "text": "The change was made by a member of plant staff"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The capture ties the command to an address and a time, and nothing more. It cannot show who sat at the console or whether the change was approved. The address can also belong to a shared or spoofed host, so match it to the asset list and the sign-in records.",
+    "acronyms": [],
+    "searchTerm": "capture write set point proves",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "An analyst needs the name of a file that was deleted from a workstation before the disk was imaged. Where is that name most likely to remain?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "In the registry start-up list of the machine"
+        },
+        {
+          "id": "b",
+          "text": "In the device driver folder of the system"
+        },
+        {
+          "id": "c",
+          "text": "In the print queue history of the user"
+        },
+        {
+          "id": "d",
+          "text": "In the file system index of the disk image"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The file system index keeps an entry for a deleted file until that space is reused, and an image preserves it. The start-up list, the driver folder and the print queue hold no general file names.",
+    "acronyms": [],
+    "searchTerm": "deleted file name in index",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "A set point moved from 42 to 55 degrees. The analyst must judge whether this was normal for the process. Which document gives the normal range?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The network zone diagram for the plant"
+        },
+        {
+          "id": "b",
+          "text": "The control narrative with its set-point table"
+        },
+        {
+          "id": "c",
+          "text": "The cabinet key register for the site"
+        },
+        {
+          "id": "d",
+          "text": "The vendor contact list for the site"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The control narrative states how the process should run and lists the approved set points, so the analyst can judge the change. The zone diagram shows paths, not process values. The key register and the contact list hold no process data.",
+    "acronyms": [],
+    "searchTerm": "control narrative normal set point",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "After a restore, how does the team show that the controller holds the approved logic?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Match the restored program hash to the baseline hash"
+        },
+        {
+          "id": "b",
+          "text": "Compare the clock on the controller with the site clock"
+        },
+        {
+          "id": "c",
+          "text": "Compare the cabinet temperature with the maintenance log"
+        },
+        {
+          "id": "d",
+          "text": "Compare the number of spare modules with the stock list"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A hash of the restored program that matches the approved baseline proves the logic is the same. A clock, a temperature and a spare count say nothing about logic content.",
+    "acronyms": [],
+    "searchTerm": "restored program hash baseline",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 1,
+    "stem": "Why does the team keep the original disk image and work only on a copy?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A copy loads faster on the analyst machine"
+        },
+        {
+          "id": "b",
+          "text": "A copy takes less space on the evidence drive"
+        },
+        {
+          "id": "c",
+          "text": "A copy removes the need for a chain of custody"
+        },
+        {
+          "id": "d",
+          "text": "A copy keeps the original fit to show as evidence"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Working on a copy leaves the original untouched, so it can still be shown and hashed in a hearing. A copy is not faster or smaller in any useful way. It never removes the chain of custody; the record of who held the original still applies.",
+    "acronyms": [],
+    "searchTerm": "original image copy evidence",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 3,
+    "stem": "A site keeps no full packet capture but needs a timeline of movement between zones. Which record serves best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The list of installed software on each server"
+        },
+        {
+          "id": "b",
+          "text": "The print log kept by the site print server"
+        },
+        {
+          "id": "c",
+          "text": "The flow records from the switches and firewalls"
+        },
+        {
+          "id": "d",
+          "text": "The visitor book kept at the main gate"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Flow records hold the source, the destination, the port and the time of each session, which builds a movement timeline. Installed software and a print log show activity on one host. A visitor book shows people, not network paths.",
+    "acronyms": [],
+    "searchTerm": "flow records movement timeline",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "An analyst suspects a removable drive carried a file into a plant. Which host record shows that a drive was connected?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The scheduled task list on the workstation"
+        },
+        {
+          "id": "b",
+          "text": "The device connection history in the registry"
+        },
+        {
+          "id": "c",
+          "text": "The last antivirus report from the workstation"
+        },
+        {
+          "id": "d",
+          "text": "The list of mapped printers on the machine"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The registry keeps a record of devices that were attached, with a first and a last time. Scheduled tasks, a scan report and printer mappings do not list attached drives.",
+    "acronyms": [],
+    "searchTerm": "device connection history registry",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 3,
+    "stem": "An analyst needs to know whether a safety function was bypassed during the event. Which data set should be read first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The safety system diagnostics and bypass log"
+        },
+        {
+          "id": "b",
+          "text": "The business network firewall rules and router config"
+        },
+        {
+          "id": "c",
+          "text": "The building access control records and visitor log"
+        },
+        {
+          "id": "d",
+          "text": "The plant purchasing records"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A safety system keeps its own diagnostics and a record of bypasses and overrides, apart from the control system. Firewall rules, door records and purchasing records cannot show a bypass.",
+    "acronyms": [],
+    "searchTerm": "safety system bypass log first",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 3,
+    "stem": "A drawing shows a cable path that was removed last year. What should the analyst do before trusting the rest of the document?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Accept the drawing because it is the only map held"
+        },
+        {
+          "id": "b",
+          "text": "Ignore the drawing and scan the network at once"
+        },
+        {
+          "id": "c",
+          "text": "Ask the vendor to send a new drawing by post"
+        },
+        {
+          "id": "d",
+          "text": "Walk the plant with the drawing and mark the gaps"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A drawing that is known to be out of date needs a walkdown, so the analyst can mark what changed and trust the rest. Accepting it repeats the error. A scan risks the process. A new drawing from the vendor still needs a check at the site.",
+    "acronyms": [],
+    "searchTerm": "stale drawing walkdown before use",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO records are network data collected during an incident?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The firewall session log"
+        },
+        {
+          "id": "b",
+          "text": "The switch flow records"
+        },
+        {
+          "id": "c",
+          "text": "The disk image of a workstation"
+        },
+        {
+          "id": "d",
+          "text": "The saved program backup from a controller"
+        },
+        {
+          "id": "e",
+          "text": "The printed alarm sheet from the operator desk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Session and flow records describe traffic between hosts, so they count as network data. A disk image is host data. A program backup holds logic, not traffic. A printed alarm sheet records process events.",
+    "acronyms": [],
+    "searchTerm": "network data records incident",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO items belong in the system documentation set for incident response (IR)?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The zone diagram and its conduit list"
+        },
+        {
+          "id": "b",
+          "text": "The asset list with firmware versions"
+        },
+        {
+          "id": "c",
+          "text": "The memory capture from a workstation"
+        },
+        {
+          "id": "d",
+          "text": "The packet capture from a mirror port"
+        },
+        {
+          "id": "e",
+          "text": "The file timeline from a disk image"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The zone diagram and the asset list describe the plant as designed, so the team knows what should be there. A memory capture, a packet capture and a file timeline are evidence taken during the event, not documents that describe the design.",
+    "acronyms": [
+      "IR"
+    ],
+    "searchTerm": "documentation set for incident response",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO host artifacts help place a program change in time?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The file timestamps on the engineering project"
+        },
+        {
+          "id": "b",
+          "text": "The system event log around the change"
+        },
+        {
+          "id": "c",
+          "text": "The switch flow records for the zone"
+        },
+        {
+          "id": "d",
+          "text": "The zone diagram from last year"
+        },
+        {
+          "id": "e",
+          "text": "The printed shift plan from the operator desk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "File timestamps show when the project file was last written, and the event log shows which tool ran around that time. Flow records and a drawing show paths, not the moment of a disk write. A shift plan is not a host record.",
+    "acronyms": [],
+    "searchTerm": "host artifacts program change time",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 3,
+    "stem": "Which THREE limits apply when an analyst reads a program from a live programmable logic controller (PLC) during an incident?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The upload can be refused when the logic is protected"
+        },
+        {
+          "id": "b",
+          "text": "The read can cause a brief pause on some models"
+        },
+        {
+          "id": "c",
+          "text": "The upload rewrites the program in the device"
+        },
+        {
+          "id": "d",
+          "text": "The process owner must approve the time window"
+        },
+        {
+          "id": "e",
+          "text": "The read proves which person made the last change"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "An upload can be blocked by logic protection, can pause a controller for a moment, and needs a window that the process owner approves. It does not write to the device. It also cannot name the person who made the change, so use the workstation log for that.",
+    "acronyms": [
+      "PLC"
+    ],
+    "searchTerm": "read program live controller limits",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of the data analysis for this pump station event in the order the team should run them.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Match device clocks and build one timeline"
+        },
+        {
+          "id": "s1",
+          "text": "Read the zone diagram and the approved program copy"
+        },
+        {
+          "id": "s6",
+          "text": "Write the findings and hand the evidence to the case file"
+        },
+        {
+          "id": "s2",
+          "text": "Capture traffic and pull flow records from the zone"
+        },
+        {
+          "id": "s5",
+          "text": "Compare the program and the settings with the baseline"
+        },
+        {
+          "id": "s3",
+          "text": "Image the workstation disk and collect live memory"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The team reads the drawings first so it knows what should be there, then takes the network and host evidence, matches the clocks, compares the result with the baseline, and writes the findings. Evidence that is collected before the drawings is hard to interpret.",
+    "partExplanations": {
+      "0": "The drawings and the approved copy set what normal looks like.",
+      "1": "The network evidence comes next, while sessions may still be live.",
+      "2": "The disk image and memory keep the host state.",
+      "3": "One timeline needs clocks that are matched to a common source.",
+      "4": "The comparison with the baseline finds the difference.",
+      "5": "The findings and the evidence close the analysis."
+    },
+    "acronyms": [],
+    "searchTerm": "analysis steps pump station order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each question to the data set that answers it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Which zones can reach this controller?"
+        },
+        {
+          "id": "p2",
+          "text": "Which host sent a write to the controller?"
+        },
+        {
+          "id": "p3",
+          "text": "Which account ran the program upload tool?"
+        },
+        {
+          "id": "p4",
+          "text": "When was a file first written to the drive?"
+        },
+        {
+          "id": "p5",
+          "text": "Is the installed firmware the approved version?"
+        },
+        {
+          "id": "p6",
+          "text": "Was a safety function bypassed?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Engineering workstation audit log"
+        },
+        {
+          "id": "c2",
+          "text": "Asset list with the firmware column"
+        },
+        {
+          "id": "c3",
+          "text": "As-built zone diagram"
+        },
+        {
+          "id": "c4",
+          "text": "Safety system bypass log"
+        },
+        {
+          "id": "c5",
+          "text": "Switch flow records"
+        },
+        {
+          "id": "c6",
+          "text": "File system timeline"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c3",
+        "p2": "c5",
+        "p3": "c1",
+        "p4": "c6",
+        "p5": "c2",
+        "p6": "c4"
+      }
+    },
+    "explanation": "The zone diagram shows reach. Flow records show which host opened the session. The workstation audit log names the account and the tool. The file system timeline gives the first write time. The asset list holds the approved firmware. The safety system keeps its own bypass record.",
+    "partExplanations": {
+      "p1": "Paths and zones come from the drawing.",
+      "p2": "Flow records carry the source address and the time.",
+      "p3": "The upload tool runs on the workstation, so its log has the account.",
+      "p4": "The file system timeline shows the first write.",
+      "p5": "The asset list states the approved firmware per device.",
+      "p6": "A safety system logs its own bypasses."
+    },
+    "acronyms": [],
+    "searchTerm": "question to data set match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each item into the data set it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "System documentation"
+        },
+        {
+          "id": "b2",
+          "text": "Network data"
+        },
+        {
+          "id": "b3",
+          "text": "Host disk data"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "As-built zone diagram"
+        },
+        {
+          "id": "i2",
+          "text": "Approved program backup"
+        },
+        {
+          "id": "i3",
+          "text": "Switch flow records"
+        },
+        {
+          "id": "i4",
+          "text": "Firewall session log"
+        },
+        {
+          "id": "i5",
+          "text": "Disk image of a workstation"
+        },
+        {
+          "id": "i6",
+          "text": "Registry device history"
+        },
+        {
+          "id": "i7",
+          "text": "Vendor manual for the controller"
+        },
+        {
+          "id": "i8",
+          "text": "Mirror port packet capture"
+        },
+        {
+          "id": "i9",
+          "text": "File system index of the drive"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b1",
+        "i3": "b2",
+        "i4": "b2",
+        "i5": "b3",
+        "i6": "b3",
+        "i7": "b1",
+        "i8": "b2",
+        "i9": "b3"
+      }
+    },
+    "explanation": "The drawing, the approved backup and the vendor manual describe the plant as designed. Flow records, a session log and a mirror port capture describe traffic. A disk image, a registry history and a file system index come from the host drive.",
+    "partExplanations": {
+      "i1": "The drawing is a design document.",
+      "i2": "The approved copy states the intended logic.",
+      "i3": "Flow records describe traffic between hosts.",
+      "i4": "The session log records connections.",
+      "i5": "An image is taken from the host drive.",
+      "i6": "The registry sits on the host disk.",
+      "i7": "A vendor manual is a design document.",
+      "i8": "A capture records traffic.",
+      "i9": "The index is part of the host file system."
+    },
+    "acronyms": [],
+    "searchTerm": "data set sort documentation network host",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-5-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "6.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Use the artifact table to answer each question about this pump station event.",
+    "payload": {
+      "caption": "Artifacts held for the pump station case",
+      "columns": [
+        "Artifact",
+        "Kind",
+        "Where held",
+        "Age"
+      ],
+      "rows": [
+        [
+          "Program read from controller C4",
+          "Controller logic",
+          "Case share",
+          "1 day"
+        ],
+        [
+          "Approved backup for controller C4",
+          "Controller logic",
+          "Document library",
+          "3 months"
+        ],
+        [
+          "Switch flow records for zone 2",
+          "Network",
+          "Log server",
+          "6 hours"
+        ],
+        [
+          "Firewall session log at the plant edge",
+          "Network",
+          "Log server",
+          "2 hours"
+        ],
+        [
+          "Registry device history of laptop 11",
+          "Host",
+          "Disk image",
+          "4 days"
+        ],
+        [
+          "File system timeline of laptop 11",
+          "Host",
+          "Disk image",
+          "4 days"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "logic",
+          "label": "Which two records must be compared to prove a logic change?",
+          "options": [
+            {
+              "id": "programs",
+              "text": "The program read from C4 and the approved backup"
+            },
+            {
+              "id": "network",
+              "text": "The flow records and the firewall session log"
+            },
+            {
+              "id": "host",
+              "text": "The registry history and the file system timeline"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "label": "How many artifacts are network data?",
+          "options": [
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            },
+            {
+              "id": "four",
+              "text": "4"
+            }
+          ]
+        },
+        {
+          "id": "drive",
+          "label": "Which artifact shows that a removable drive was attached to laptop 11?",
+          "options": [
+            {
+              "id": "reg",
+              "text": "The registry device history"
+            },
+            {
+              "id": "flow",
+              "text": "The switch flow records"
+            },
+            {
+              "id": "backup",
+              "text": "The approved backup"
+            }
+          ]
+        },
+        {
+          "id": "window",
+          "label": "Which artifact needs an approved maintenance window to collect?",
+          "options": [
+            {
+              "id": "read",
+              "text": "The program read from C4"
+            },
+            {
+              "id": "session",
+              "text": "The firewall session log"
+            },
+            {
+              "id": "timeline",
+              "text": "The file system timeline"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "logic": "programs",
+        "count": "two",
+        "drive": "reg",
+        "window": "read"
+      }
+    },
+    "explanation": "The read program and the approved backup are the two logic records, so their difference is the change. Only the flow records and the session log are network data. The registry holds device history. A program read from a running controller needs a window that the process owner approves.",
+    "partExplanations": {
+      "logic": "The difference between the read program and the approved backup is the change.",
+      "count": "The flow records and the session log are the only network rows.",
+      "drive": "The registry keeps attached device history with a first and last time.",
+      "window": "A read from a live controller needs approval and a safe time."
+    },
+    "acronyms": [],
+    "searchTerm": "artifact table pump station questions",
+    "status": "approved"
+  }
+]

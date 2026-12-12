@@ -1,1 +1,1288 @@
-[]
+[
+  {
+    "id": "so1-5-5-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 1,
+    "stem": "A vendor brings a laptop to update a plant workstation. Which practice limits the risk from this portable device?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Connect it to the plant switch and check the logs later"
+        },
+        {
+          "id": "b",
+          "text": "Copy the files straight to the controller memory card"
+        },
+        {
+          "id": "c",
+          "text": "Scan it at the kiosk, then use a plant laptop"
+        },
+        {
+          "id": "d",
+          "text": "Let it join the plant wireless network for the visit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The kiosk scans the vendor laptop outside the control zone, and the update moves to a device the plant controls. Joining the plant switch or wireless network brings the laptop inside the zone, and a direct copy to the controller skips every check.",
+    "acronyms": [],
+    "searchTerm": "vendor laptop scan kiosk update",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 1,
+    "stem": "Which control stops a USB drive from writing to a controller port?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A port mirror"
+        },
+        {
+          "id": "b",
+          "text": "A port blocker"
+        },
+        {
+          "id": "c",
+          "text": "An access control list"
+        },
+        {
+          "id": "d",
+          "text": "A logical segment"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A port blocker is a physical insert that stops a plug from reaching the port, so a drive cannot connect. A port mirror copies traffic, an access control list filters network packets, and a logical segment separates network paths; none of them stops a plug.",
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "USB port blocker controller",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 1,
+    "stem": "Why do plants keep a scanning kiosk outside the control network?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To check removable media before it can enter a zone"
+        },
+        {
+          "id": "b",
+          "text": "To host the operator training software for each shift"
+        },
+        {
+          "id": "c",
+          "text": "To stage every firmware update for the plant"
+        },
+        {
+          "id": "d",
+          "text": "To share shift files with the business network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The kiosk sits between the outside world and the plant, so a drive is scanned before anything reads it inside a zone. Training software, firmware staging and file sharing are other jobs that add risk if they run on the kiosk.",
+    "acronyms": [],
+    "searchTerm": "scanning kiosk removable media zone",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "A plant cannot patch a controller. Which control on removable media still lowers the risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the default password on the port"
+        },
+        {
+          "id": "b",
+          "text": "Segment the plant network from the office"
+        },
+        {
+          "id": "c",
+          "text": "Turn off the debug port on the board"
+        },
+        {
+          "id": "d",
+          "text": "Allow only media a manager signs for"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "When the patch cannot go in, the plant limits what media may touch the controller and records who approved each drive. A port password, a network segment and a closed debug port help elsewhere but do not control what a plugged-in drive carries.",
+    "acronyms": [],
+    "searchTerm": "approved media manager authorization",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which measure shows whether the media rules are followed at a plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Media scanned versus media signed in"
+        },
+        {
+          "id": "b",
+          "text": "Patches installed on each controller"
+        },
+        {
+          "id": "c",
+          "text": "Firewall rules added each month"
+        },
+        {
+          "id": "d",
+          "text": "Operators trained on the safety review"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The sign-in log says how many drives entered, and the kiosk log says how many were scanned, so a gap between the two shows a drive that skipped the check. Patch counts, firewall changes and training records measure other parts of the program.",
+    "acronyms": [],
+    "searchTerm": "media scan sign-in comparison",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "A calibration laptop holds a copy of the plant tag list. Which control protects the data if the laptop is lost?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A port blocker on the cabinet"
+        },
+        {
+          "id": "b",
+          "text": "A cable lock at the bench"
+        },
+        {
+          "id": "c",
+          "text": "Full-disk encryption on the drive"
+        },
+        {
+          "id": "d",
+          "text": "A screen filter on the display"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "If the drive is encrypted, a lost laptop gives up no readable data. A cabinet blocker, a cable lock and a screen filter stop theft or shoulder surfing, but they do not protect the data once the device is gone.",
+    "acronyms": [],
+    "searchTerm": "calibration laptop full-disk encryption",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 1,
+    "stem": "Which record makes a drive traceable from the plant gate to the control room?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Its label color and the shift it arrived"
+        },
+        {
+          "id": "b",
+          "text": "Its size and the files it holds"
+        },
+        {
+          "id": "c",
+          "text": "Its scan result and the kiosk clock"
+        },
+        {
+          "id": "d",
+          "text": "Its serial number and who signed it in"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The serial number identifies the exact item, and the named person ties it to an owner and a time. Color, size, files and scan time help, but none of them proves who brought the drive into the plant.",
+    "acronyms": [],
+    "searchTerm": "media serial number sign-in log",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "A team must read a disk taken from a failed historian. Which tool prevents any change to the source?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A checksum tool"
+        },
+        {
+          "id": "b",
+          "text": "A write blocker"
+        },
+        {
+          "id": "c",
+          "text": "A port blocker"
+        },
+        {
+          "id": "d",
+          "text": "A patch cable"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A write blocker lets the team read the disk and refuses every write, so the source stays as it was found. A checksum shows that data did not change but cannot stop a write, a port blocker guards a socket, and a patch cable only makes the link.",
+    "acronyms": [],
+    "searchTerm": "write blocker historian disk",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 1,
+    "stem": "Why sanitize a portable drive before it moves to another zone?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To make its reads faster"
+        },
+        {
+          "id": "b",
+          "text": "To lower its power draw from the plant port"
+        },
+        {
+          "id": "c",
+          "text": "To remove the data left on the drive"
+        },
+        {
+          "id": "d",
+          "text": "To extend its service life"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Sanitization removes old data, so the drive cannot carry a file from one zone into a stricter one. Speed, power and life are not the goal of the process.",
+    "acronyms": [],
+    "searchTerm": "sanitize portable drive zone",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 1,
+    "stem": "Which document tells a technician how to handle calibration devices at a plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A calibration procedure"
+        },
+        {
+          "id": "b",
+          "text": "A patch schedule for the control room"
+        },
+        {
+          "id": "c",
+          "text": "A firewall rule set for the plant zones"
+        },
+        {
+          "id": "d",
+          "text": "An access control list for the plant gate"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A procedure gives the steps for one task, so it covers how to scan, move and store a calibration device. An access list, a firewall rule set and a patch schedule control other things and do not describe the task.",
+    "acronyms": [],
+    "searchTerm": "calibration device procedure",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "A plant bans removable media, but a shift must move a small recipe file to a controller. Which choice keeps the ban?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Copy it to a USB drive from the office"
+        },
+        {
+          "id": "b",
+          "text": "Send it through the historian's approved folder"
+        },
+        {
+          "id": "c",
+          "text": "Write it on a laptop and carry the laptop in"
+        },
+        {
+          "id": "d",
+          "text": "Print it and type it at the panel"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The approved transfer folder moves the file without a removable drive, so the ban stays in force. A USB drive breaks the ban, a carried laptop is a portable device with the same risk, and typing the file by hand adds errors.",
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "approved transfer folder recipe file",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which check shows a plant tablet meets the rules before it joins the plant wireless network?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A lookup of its serial number in the plant inventory"
+        },
+        {
+          "id": "b",
+          "text": "A review of its screen lock"
+        },
+        {
+          "id": "c",
+          "text": "A scan of its memory card"
+        },
+        {
+          "id": "d",
+          "text": "A check of its patch level and its security app"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A posture check reads the device before it connects and asks for the current patch level and a working security app. A serial number, a screen lock and a card scan each cover one small part of the posture.",
+    "acronyms": [],
+    "searchTerm": "tablet posture check wireless",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 1,
+    "stem": "Why keep approved media in a locked cabinet in the control room?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To control access and track each item"
+        },
+        {
+          "id": "b",
+          "text": "To raise their write speed"
+        },
+        {
+          "id": "c",
+          "text": "To prevent static damage"
+        },
+        {
+          "id": "d",
+          "text": "To hold them at a steady temperature"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The cabinet limits who can take a drive and gives one place to keep the sign-out record. Speed, static and temperature are not the reason for a lock.",
+    "acronyms": [],
+    "searchTerm": "locked cabinet approved media",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 1,
+    "stem": "Which step comes first in the approved media workflow at a plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Copy the files to the drive"
+        },
+        {
+          "id": "b",
+          "text": "Scan the drive at the kiosk"
+        },
+        {
+          "id": "c",
+          "text": "Plug the drive into the controller"
+        },
+        {
+          "id": "d",
+          "text": "Label the drive with its owner"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The scan happens before anything reads the drive, so a bad file never reaches the plant. Copying, plugging in and labelling come after the scan or describe the drive itself.",
+    "acronyms": [],
+    "searchTerm": "media workflow scan first",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "A worker finds an unlabelled drive in a plant cabinet. What is the first action?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Plug it into a workstation to read the files"
+        },
+        {
+          "id": "b",
+          "text": "Format it on the closest controller"
+        },
+        {
+          "id": "c",
+          "text": "Give it to security and scan it off site"
+        },
+        {
+          "id": "d",
+          "text": "Destroy it at once at the bench"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An unknown drive is quarantined and checked away from plant equipment, so the team keeps the evidence and learns where it came from. Reading it on a plant workstation, formatting it on a controller or destroying it at once either adds risk or loses the record.",
+    "acronyms": [],
+    "searchTerm": "unlabelled drive quarantine",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which log shows a file copy to a USB drive from an engineering workstation?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Firewall deny records"
+        },
+        {
+          "id": "b",
+          "text": "Router configuration backups"
+        },
+        {
+          "id": "c",
+          "text": "DNS query records"
+        },
+        {
+          "id": "d",
+          "text": "Endpoint agent USB events"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The endpoint agent sits on the workstation and records the drive that connected and the file that moved. Firewall denies, name lookups and router backups describe network traffic, not a local copy.",
+    "acronyms": [
+      "USB",
+      "DNS"
+    ],
+    "searchTerm": "endpoint agent USB copy log",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "Why disable autorun on engineering workstations?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It saves memory on each engineering workstation"
+        },
+        {
+          "id": "b",
+          "text": "It stops a planted file from starting"
+        },
+        {
+          "id": "c",
+          "text": "It shortens the boot time of each workstation"
+        },
+        {
+          "id": "d",
+          "text": "It lowers the cable count at the bench"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "With autorun off, a drive cannot start a program by itself when it is plugged in. Memory, boot time and cabling are not the reason for the setting.",
+    "acronyms": [],
+    "searchTerm": "disable autorun engineering workstation",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 3,
+    "stem": "A contractor's calibration tool must touch a sensor. Which control keeps the plant safe?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a plant device that holds only that tool"
+        },
+        {
+          "id": "b",
+          "text": "Run the tool from a USB drive on the HMI"
+        },
+        {
+          "id": "c",
+          "text": "Let the tool join the plant wireless network"
+        },
+        {
+          "id": "d",
+          "text": "Copy the tool to the plant file server first"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A plant-owned device with only the tool on it keeps the contractor software out of the rest of the plant and lets the plant control the build. Running it from a drive on the HMI, joining the plant wireless network or staging it on a shared server all spread the software and its risk.",
+    "acronyms": [
+      "USB",
+      "HMI"
+    ],
+    "searchTerm": "contractor calibration tool plant device",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO controls stop data from leaving a plant on a USB drive?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An endpoint agent that blocks unapproved drives"
+        },
+        {
+          "id": "b",
+          "text": "A screen lock on the HMI"
+        },
+        {
+          "id": "c",
+          "text": "A device allow list kept by serial number"
+        },
+        {
+          "id": "d",
+          "text": "A longer patch window each quarter"
+        },
+        {
+          "id": "e",
+          "text": "A weekly firewall rule review"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The agent blocks a drive it does not know, and the serial allow list states which drives may connect at all. A screen lock protects the display, a patch window plans updates, and a firewall review covers network rules; none of them controls a drive.",
+    "acronyms": [
+      "USB",
+      "HMI"
+    ],
+    "searchTerm": "block unapproved USB drive allow list",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO reasons make calibration equipment a risk at a plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It often runs an old operating system"
+        },
+        {
+          "id": "b",
+          "text": "It is always encrypted at rest"
+        },
+        {
+          "id": "c",
+          "text": "The vendor controls when it is updated"
+        },
+        {
+          "id": "d",
+          "text": "It stays in the control room all year"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Old software on a device that the plant cannot patch on its own schedule leaves known holes open. Encryption lowers risk, and a device that never leaves the room sees fewer threats, so neither is a reason for concern.",
+    "acronyms": [],
+    "searchTerm": "calibration equipment old software vendor updates",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO tasks belong to the media custodian at a plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the sign-in log up to date"
+        },
+        {
+          "id": "b",
+          "text": "Approve changes to the firewall rules"
+        },
+        {
+          "id": "c",
+          "text": "Sanitize drives when they come back"
+        },
+        {
+          "id": "d",
+          "text": "Patch the controllers each month"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The custodian owns the drives, so the log and the cleaning of returned media are that person's work. Firewall approval and controller patching belong to the network and control teams.",
+    "acronyms": [],
+    "searchTerm": "media custodian sign-in log sanitize",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO signs show that the media rules at a plant need a review?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Many drives fail the kiosk scan"
+        },
+        {
+          "id": "b",
+          "text": "Fewer patches are installed this year"
+        },
+        {
+          "id": "c",
+          "text": "Drives turn up in cabinets with no label"
+        },
+        {
+          "id": "d",
+          "text": "Patch windows are shorter than last year"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A high failure rate and unlabelled drives both show that the rules are not working in practice. Patch counts and window length belong to the patch program, not to media handling.",
+    "acronyms": [],
+    "searchTerm": "media rules review failed scans",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "Put the steps for moving a vendor update into a plant on removable media in the order they should run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Test the update on a lab copy of the controller"
+        },
+        {
+          "id": "s1",
+          "text": "Sign the drive in at the gate and log its serial number"
+        },
+        {
+          "id": "s2",
+          "text": "Scan it at the kiosk outside the control zone"
+        },
+        {
+          "id": "s5",
+          "text": "Apply it in the change window and check the result"
+        },
+        {
+          "id": "s3",
+          "text": "Copy the update to a plant-owned drive in staging"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The drive is logged at the gate, scanned outside the zone, copied to plant-owned media, tested on a lab unit, and only then applied in a change window. Each step keeps the untested file further from the running plant.",
+    "partExplanations": {
+      "0": "The serial number and the time are recorded before the drive goes further.",
+      "1": "The scan happens outside the control zone, so a bad file never enters.",
+      "2": "The update moves to a drive the plant owns and can wipe.",
+      "3": "A lab copy shows whether the update breaks the logic.",
+      "4": "The change window is when the tested update may reach the plant."
+    },
+    "acronyms": [],
+    "searchTerm": "vendor update removable media steps",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each portable device situation to the control that fits it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "A vendor laptop offered for a firmware update"
+        },
+        {
+          "id": "p2",
+          "text": "A visitor's phone at the plant gate"
+        },
+        {
+          "id": "p3",
+          "text": "A calibration tool that must touch a sensor"
+        },
+        {
+          "id": "p4",
+          "text": "A USB drive found with no label"
+        },
+        {
+          "id": "p5",
+          "text": "A backup drive kept in the control room"
+        },
+        {
+          "id": "p6",
+          "text": "A workstation with a live debug port"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Use a plant device that holds only the tool"
+        },
+        {
+          "id": "c2",
+          "text": "Keep it in a locked cabinet with a sign-out log"
+        },
+        {
+          "id": "c3",
+          "text": "Scan it at the kiosk, then use a plant laptop"
+        },
+        {
+          "id": "c4",
+          "text": "Disable the port and record the change"
+        },
+        {
+          "id": "c5",
+          "text": "Deny entry and give no plant access"
+        },
+        {
+          "id": "c6",
+          "text": "Quarantine it and investigate"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c3",
+        "p2": "c5",
+        "p3": "c1",
+        "p4": "c6",
+        "p5": "c2",
+        "p6": "c4"
+      }
+    },
+    "explanation": "The vendor laptop is scanned, then its update moves to a plant laptop; the visitor's phone is refused entry; the calibration tool runs on a plant device built for it; the unlabelled drive is quarantined; the backup drive lives in a locked cabinet with a log; and the debug port is closed.",
+    "partExplanations": {
+      "p1": "The scan happens before the laptop is trusted, and the plant keeps control of the device that runs the update.",
+      "p2": "A personal phone gets no route into the plant network.",
+      "p3": "A dedicated device limits what the tool can reach.",
+      "p4": "An unknown drive is held and checked before anyone reads it.",
+      "p5": "The cabinet and the log control who takes the drive.",
+      "p6": "A closed debug port removes a path into the board."
+    },
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "portable device control match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each portable device case into how the plant policy treats it.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Allowed by policy"
+        },
+        {
+          "id": "b2",
+          "text": "Blocked by policy"
+        },
+        {
+          "id": "b3",
+          "text": "Allowed only with approval"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "A plant-owned USB drive with a label, scanned at the kiosk"
+        },
+        {
+          "id": "i2",
+          "text": "A personal phone plugged into an HMI port"
+        },
+        {
+          "id": "i3",
+          "text": "A vendor laptop used to run diagnostics on a controller"
+        },
+        {
+          "id": "i4",
+          "text": "An unlabelled drive brought by a subcontractor"
+        },
+        {
+          "id": "i5",
+          "text": "An approved calibration tool used on a sensor"
+        },
+        {
+          "id": "i6",
+          "text": "A drive from a partner site, to load a recipe file"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b3",
+        "i4": "b2",
+        "i5": "b1",
+        "i6": "b3"
+      }
+    },
+    "explanation": "A labelled plant drive that passed the kiosk and an approved calibration tool are normal work. A personal phone at an HMI port and an unlabelled drive are refused. A vendor laptop and a partner drive may be used, but only after an approval is recorded.",
+    "partExplanations": {
+      "i1": "The drive belongs to the plant and passed the scan.",
+      "i2": "A personal device may not touch a plant port.",
+      "i3": "A vendor device needs a recorded approval before it runs.",
+      "i4": "No label and no owner means no entry.",
+      "i5": "The tool is on the approved list for calibration work.",
+      "i6": "A partner drive needs an approval for that file."
+    },
+    "acronyms": [
+      "USB",
+      "HMI"
+    ],
+    "searchTerm": "portable device policy buckets",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-5-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "5.5"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "A plant keeps a log of every drive that arrives at the gate. Use the table to answer each part.",
+    "payload": {
+      "caption": "Removable media sign-in log, one week",
+      "columns": [
+        "Drive",
+        "Owner",
+        "Kiosk scan",
+        "Approval",
+        "Use"
+      ],
+      "rows": [
+        [
+          "D-101",
+          "Plant engineering",
+          "Clean",
+          "None needed",
+          "Recipe copy"
+        ],
+        [
+          "D-102",
+          "Subcontractor",
+          "Two alerts",
+          "None",
+          "Firmware load"
+        ],
+        [
+          "D-103",
+          "Vendor",
+          "Clean",
+          "Signed by plant owner",
+          "Diagnostics"
+        ],
+        [
+          "D-104",
+          "Unknown",
+          "Not scanned",
+          "None",
+          "Left in cabinet"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "first",
+          "label": "Drive to hold for investigation first",
+          "options": [
+            {
+              "id": "d101",
+              "text": "D-101"
+            },
+            {
+              "id": "d102",
+              "text": "D-102"
+            },
+            {
+              "id": "d103",
+              "text": "D-103"
+            },
+            {
+              "id": "d104",
+              "text": "D-104"
+            }
+          ]
+        },
+        {
+          "id": "blocked",
+          "label": "Drive that must not load firmware this week",
+          "options": [
+            {
+              "id": "b101",
+              "text": "D-101"
+            },
+            {
+              "id": "b102",
+              "text": "D-102"
+            },
+            {
+              "id": "b103",
+              "text": "D-103"
+            },
+            {
+              "id": "b104",
+              "text": "D-104"
+            }
+          ]
+        },
+        {
+          "id": "approved",
+          "label": "Drive with a recorded owner approval",
+          "options": [
+            {
+              "id": "a101",
+              "text": "D-101"
+            },
+            {
+              "id": "a102",
+              "text": "D-102"
+            },
+            {
+              "id": "a103",
+              "text": "D-103"
+            },
+            {
+              "id": "a104",
+              "text": "D-104"
+            }
+          ]
+        },
+        {
+          "id": "gap",
+          "label": "Drive that shows the gate check was skipped",
+          "options": [
+            {
+              "id": "g101",
+              "text": "D-101"
+            },
+            {
+              "id": "g102",
+              "text": "D-102"
+            },
+            {
+              "id": "g103",
+              "text": "D-103"
+            },
+            {
+              "id": "g104",
+              "text": "D-104"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "first": "d104",
+        "blocked": "b102",
+        "approved": "a103",
+        "gap": "g104"
+      }
+    },
+    "explanation": "D-104 was never scanned and has no owner, so it is the unknown item to hold first. D-102 raised two alerts and has no approval, so its firmware load must wait. D-103 is the only row with a signature, and D-104 is the only row with no scan result.",
+    "partExplanations": {
+      "first": "An unscanned drive with no owner is the unknown item, so it is held before the others.",
+      "blocked": "D-102 had two alerts and no approval, so the firmware load is refused.",
+      "approved": "D-103 names the plant owner as the approver.",
+      "gap": "D-104 shows no scan, so the gate check was skipped."
+    },
+    "acronyms": [],
+    "searchTerm": "media sign-in log table",
+    "status": "approved"
+  }
+]

@@ -1,1 +1,1318 @@
-[]
+[
+  {
+    "id": "so1-5-3-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A plant runs a controller on a fixed two-week production cycle. The vendor releases a firmware update that closes a known flaw. The security lead does not install it the same day. Why not?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The vendor update is only for units that are still under the manufacturer's warranty period"
+        },
+        {
+          "id": "b",
+          "text": "The plant has no network path to the vendor, so no update could ever reach this controller"
+        },
+        {
+          "id": "c",
+          "text": "The flaw is not real until the vendor names an attacker who has used it against a plant"
+        },
+        {
+          "id": "d",
+          "text": "The update must be tested and given a window, because a failed change stops production"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "An untested change to a controller can halt the process, so the fix waits for a lab test and an agreed window. Warranty has no bearing on a security update, the plant does reach the vendor for updates, and a flaw is real before anyone is named for using it.",
+    "acronyms": [],
+    "searchTerm": "firmware update production cycle wait",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A controller version is not certified by the vendor for the new firmware that closes a remote-access flaw. What should the team do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Install the firmware anyway, because the flaw can be reached remotely from the business network"
+        },
+        {
+          "id": "b",
+          "text": "Block the remote path with a compensating control until the vendor certifies the fix"
+        },
+        {
+          "id": "c",
+          "text": "Wait for the next hardware refresh and record no action in the meantime"
+        },
+        {
+          "id": "d",
+          "text": "Ask the operators to log out of the engineering session more often"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An uncertified firmware can void the support and safety case for the line, so the team blocks the remote path and watches it until the vendor certifies the release. Installing uncertified firmware takes a support risk, waiting years leaves the flaw open, and a log-out habit does not close a reachable service.",
+    "acronyms": [],
+    "searchTerm": "uncertified firmware remotely reachable flaw",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 1,
+    "stem": "A plant cannot patch a field device. The team adds a boundary rule that blocks the vulnerable service and a monitor that alerts on exploit traffic. What is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A compensating control"
+        },
+        {
+          "id": "b",
+          "text": "A rollback plan that returns the device to its previous firmware"
+        },
+        {
+          "id": "c",
+          "text": "A version freeze that holds the current software until the next release"
+        },
+        {
+          "id": "d",
+          "text": "A validation test that compares a batch with the lab result"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A compensating control reduces the risk in another way when the real fix cannot be applied, so a blocked path plus monitoring fits. A rollback plan returns a changed device to its old state, a version freeze only holds the current software, and a validation test checks that a change worked.",
+    "acronyms": [],
+    "searchTerm": "cannot patch field device boundary rule",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 1,
+    "stem": "Why does the asset inventory need the firmware and software version of each device?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The vendor charges a support fee for each version that stays listed in the record"
+        },
+        {
+          "id": "b",
+          "text": "The version field sets the device address on the control network segment"
+        },
+        {
+          "id": "c",
+          "text": "A new vendor advisory can be matched to the exact units it affects"
+        },
+        {
+          "id": "d",
+          "text": "Version data removes the need to keep configuration backups of each unit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An advisory names product versions, so the inventory must hold the same detail to show which units need the fix. Vendors do not charge by recorded version, an address is set by configuration, and a version record never replaces a backup.",
+    "acronyms": [],
+    "searchTerm": "inventory firmware version match advisory",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A patch needs a shutdown of a line that runs 20 hours a day. Who must agree the window and accept the lost production?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The security team alone, because it owns the flaw and the record"
+        },
+        {
+          "id": "b",
+          "text": "The plant or production manager with the asset owner"
+        },
+        {
+          "id": "c",
+          "text": "The vendor, because it wrote the patch and knows the release"
+        },
+        {
+          "id": "d",
+          "text": "The service desk, because it takes the call from the plant"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The production manager and the asset owner carry the output and the safety risk, so they set the window. Security cannot stop a line alone, a vendor has no authority over plant output, and a service desk has no part in the decision.",
+    "acronyms": [],
+    "searchTerm": "patch shutdown window production manager",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "Before a firmware patch goes to a live controller, where should the team prove that it works?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "On a lab replica of the controller and its process"
+        },
+        {
+          "id": "b",
+          "text": "On the spare parts shelf, with the unit powered off"
+        },
+        {
+          "id": "c",
+          "text": "On the operator's office laptop, with a simulation file"
+        },
+        {
+          "id": "d",
+          "text": "On the historian, which already holds the trend data"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A replica runs the same logic and the same process so the test shows how the patch behaves under load. A powered-off spare proves nothing, a laptop simulation misses the real timing, and a historian only records data.",
+    "acronyms": [],
+    "searchTerm": "test patch lab replica controller",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "How does the team know that a controller patch worked?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The installer finished with no error message, so the firmware files copied to the unit"
+        },
+        {
+          "id": "b",
+          "text": "The vendor advisory is marked as resolved on the manufacturer's public support page"
+        },
+        {
+          "id": "c",
+          "text": "The work ticket is changed to closed by the engineer who ran the install on the unit"
+        },
+        {
+          "id": "d",
+          "text": "The version string is correct and the process values match the tested run"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Validation checks the new version and a real process run against the lab result, which proves both the software and the plant. A clean installer only says the files copied, an advisory says nothing about this unit, and a closed ticket is paperwork.",
+    "acronyms": [],
+    "searchTerm": "validate controller patch process values",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 1,
+    "stem": "What must exist before a patch is applied to a controller?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A second quote from a different vendor for the same firmware"
+        },
+        {
+          "id": "b",
+          "text": "A copy of the vendor's price list for the current year"
+        },
+        {
+          "id": "c",
+          "text": "A tested way to restore the previous version"
+        },
+        {
+          "id": "d",
+          "text": "A new operator account for the shift that runs the line"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A rollback path returns the unit to its old version if validation fails, so the plant is never left with a broken change. Price records and new accounts do not protect the process, and a second quote is a purchasing matter.",
+    "acronyms": [],
+    "searchTerm": "rollback before controller patch",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "Why does a plant keep a spare controller loaded with the approved version?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It removes the need to test the patch on a lab replica before the change"
+        },
+        {
+          "id": "b",
+          "text": "It restores service quickly if a patch fails on the running unit"
+        },
+        {
+          "id": "c",
+          "text": "It lets the vendor skip certification of the new firmware release"
+        },
+        {
+          "id": "d",
+          "text": "It doubles the network speed between the two control zones on the plant floor"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A spare at the known-good version is a fast path back to service when a change goes wrong. It does not replace the lab test, cannot waive vendor certification, and has no effect on network speed.",
+    "acronyms": [],
+    "searchTerm": "spare controller approved version recovery",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 1,
+    "stem": "What should the team take from a controller before the change window opens?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An export of the program and the configuration"
+        },
+        {
+          "id": "b",
+          "text": "The operator's shift notes for the week of the change"
+        },
+        {
+          "id": "c",
+          "text": "A photo of the cabinet door and the cable labels"
+        },
+        {
+          "id": "d",
+          "text": "The vendor's website address and support phone number"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A program and configuration export is the copy that rebuilds the unit if the patch fails or wipes a setting. Shift notes, a cabinet photo and a web address do not hold the logic or the settings.",
+    "acronyms": [],
+    "searchTerm": "backup program configuration before patch window",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "stem": "A flaw scores high, but the fix needs an eight-hour shutdown of a water plant. What does the team do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Patch now and accept an unplanned outage of the plant during the busiest part of the demand cycle"
+        },
+        {
+          "id": "b",
+          "text": "Ignore the flaw, because the plant has run for many years without an incident"
+        },
+        {
+          "id": "c",
+          "text": "Weigh the lost service and safety risk against the flaw, then pick the window with the least impact"
+        },
+        {
+          "id": "d",
+          "text": "Patch every asset in the plant at the same time, day or night, in one window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Remediation weighs the flaw against the cost of the fix, so the team compares both risks and finds a low-demand window. An unplanned outage can harm customers, age is not a control, and a plant-wide change raises the chance of a common failure.",
+    "acronyms": [],
+    "searchTerm": "high score long shutdown weigh risk",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "stem": "A flaw in the sector is under active attack. The vendor fix is ready, but the next planned window is six weeks away. What is the right step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait for the window and take no other action until the fix is installed by the vendor team"
+        },
+        {
+          "id": "b",
+          "text": "Skip the lab test, because the case is urgent and the vendor has already tested it"
+        },
+        {
+          "id": "c",
+          "text": "Disconnect the plant from every network for the six weeks until the planned window opens"
+        },
+        {
+          "id": "d",
+          "text": "Use the emergency change path, with the same test and rollback guard, sooner"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "An active attack moves the fix to the emergency path, which keeps the test and the rollback but shortens the wait. Waiting leaves a known attack path open, skipping the test trades one outage for another, and a full disconnect may stop the plant.",
+    "acronyms": [],
+    "searchTerm": "active attack emergency change patch",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "After a patch closes a flaw, a temporary boundary rule that blocked the exploit path remains in place. What should happen next?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Review it and remove it if the patch makes it unnecessary"
+        },
+        {
+          "id": "b",
+          "text": "Keep every temporary rule, because rules cost nothing to leave in place"
+        },
+        {
+          "id": "c",
+          "text": "Add a second rule that copies the first one for the same path"
+        },
+        {
+          "id": "d",
+          "text": "Remove it before the patch is validated and the process is checked"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A compensating rule that is no longer needed becomes clutter that hides real traffic and slows future changes, so it is reviewed after validation. Keeping or copying it adds risk, and removing it early reopens the path.",
+    "acronyms": [],
+    "searchTerm": "temporary rule after patch review remove",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A signature on an intrusion prevention system blocks exploit traffic to a controller that cannot take the vendor fix. What is this approach called?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Version rollback"
+        },
+        {
+          "id": "b",
+          "text": "Firmware signing"
+        },
+        {
+          "id": "c",
+          "text": "Virtual patching"
+        },
+        {
+          "id": "d",
+          "text": "Cold spare replacement"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Virtual patching stops the exploit path in the network while the real patch waits, which buys time without a plant change. It does not change the device software, as a rollback or a signing check would, and it does not swap hardware.",
+    "acronyms": [],
+    "searchTerm": "virtual patching intrusion prevention signature",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "stem": "A safety instrumented system has a vendor patch. Which rule applies to the install?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Patch it in the same step as the control system, to save one shutdown window"
+        },
+        {
+          "id": "b",
+          "text": "Give it its own validation and a window that keeps its protection in place"
+        },
+        {
+          "id": "c",
+          "text": "Skip validation, because the vendor already tested the release on its own bench"
+        },
+        {
+          "id": "d",
+          "text": "Disable the safety function for the full length of the install and the test run"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The safety layer keeps its independence and its proof of function, so it gets a separate validation and a window where protection stays up. Sharing a step with the control system couples the layers, skipping validation removes the proof, and disabling protection removes the barrier.",
+    "acronyms": [],
+    "searchTerm": "safety instrumented system patch validation",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 1,
+    "stem": "Which record shows that a patch was allowed before it was installed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The vendor's release note alone, sent to the plant security mailbox"
+        },
+        {
+          "id": "b",
+          "text": "A chat message from the operator who is on shift"
+        },
+        {
+          "id": "c",
+          "text": "The installer log, written after the event by the tool"
+        },
+        {
+          "id": "d",
+          "text": "An approved change record with the test result and the window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The change record carries the approval, the lab result and the agreed window before work starts. A release note comes from the vendor, a chat message is not an approval, and an installer log is evidence after the fact.",
+    "acronyms": [],
+    "searchTerm": "change approval before patch install",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which update cadence fits a Windows-based engineering workstation?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Once at install, then never again unless the vendor places a support call"
+        },
+        {
+          "id": "b",
+          "text": "Only when the vendor places a call to the plant help desk about a flaw"
+        },
+        {
+          "id": "c",
+          "text": "A regular monthly cycle, plus an emergency path for a critical flaw"
+        },
+        {
+          "id": "d",
+          "text": "Every day, with no lab test and no tested rollback plan for the plant"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A workstation runs general software that receives frequent updates, so a monthly cycle with an emergency lane keeps it current without a surprise. A one-time update leaves the host stale, waiting for a call leaves it exposed, and daily untested changes risk the plant.",
+    "acronyms": [],
+    "searchTerm": "workstation patch cadence monthly",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "A certified production line cannot take the vendor fix. The risk owner accepts the risk. What must the acceptance carry?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An owner, a reason, and a review date"
+        },
+        {
+          "id": "b",
+          "text": "A promise to patch next year, with no date"
+        },
+        {
+          "id": "c",
+          "text": "The name of the last operator who ran the line"
+        },
+        {
+          "id": "d",
+          "text": "A second copy of the vendor advisory"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An accepted risk needs a person who carries it, a stated reason such as certification, and a date to look again. A vague promise has no trigger, an operator name is not an owner, and a second advisory copy changes nothing.",
+    "acronyms": [],
+    "searchTerm": "accepted risk owner review date",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO records must stay with a controller after a patch?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The version before and after the change"
+        },
+        {
+          "id": "b",
+          "text": "The vendor's sales contact for the region"
+        },
+        {
+          "id": "c",
+          "text": "The operator's break schedule for the shift"
+        },
+        {
+          "id": "d",
+          "text": "The validation result from the process run"
+        },
+        {
+          "id": "e",
+          "text": "The price of the software licence"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "The before and after versions show what changed, and the validation result shows the change held under a real process run. A sales contact, a break schedule and a licence price say nothing about the state of the device.",
+    "acronyms": [],
+    "searchTerm": "records after controller patch version validation",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO conditions can make a plant defer a vendor patch?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The patch is small and easy to copy to a test unit"
+        },
+        {
+          "id": "b",
+          "text": "No tested rollback path exists for the controller"
+        },
+        {
+          "id": "c",
+          "text": "The vendor issued the release on a Friday"
+        },
+        {
+          "id": "d",
+          "text": "The patch is free of charge to the plant"
+        },
+        {
+          "id": "e",
+          "text": "The patch would void a certification the line depends on"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "e"
+      ]
+    },
+    "explanation": "No way back and a lost certification are real reasons to hold the fix while the team finds another control. A small patch, the day of release and a free licence do not raise the risk of the change.",
+    "acronyms": [],
+    "searchTerm": "defer vendor patch rollback certification",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are mitigating controls for a controller that cannot be patched this month?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Block the vulnerable port at the boundary firewall"
+        },
+        {
+          "id": "b",
+          "text": "Turn off the plant historian for the month"
+        },
+        {
+          "id": "c",
+          "text": "Alert on exploit traffic with a signature"
+        },
+        {
+          "id": "d",
+          "text": "Give every operator administrator rights"
+        },
+        {
+          "id": "e",
+          "text": "Remove the asset from the inventory"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Closing the path and watching for the exploit reduce the risk while the fix waits. Stopping the historian loses evidence, wider rights widen the attack path, and hiding the asset from the inventory only hides the risk.",
+    "acronyms": [],
+    "searchTerm": "mitigating control unpatched controller month",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO checks lower the chance that a patch stops production?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Patch every controller in the plant at the same time"
+        },
+        {
+          "id": "b",
+          "text": "Run a full process cycle on a replica and compare the result"
+        },
+        {
+          "id": "c",
+          "text": "Skip the vendor release note to save time"
+        },
+        {
+          "id": "d",
+          "text": "Keep the previous image ready to restore"
+        },
+        {
+          "id": "e",
+          "text": "Apply the patch during peak demand"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "A replica run shows the patch under the real process, and a ready image limits the damage if the change fails. A plant-wide change, an unread release note and peak-hour work all raise the chance of a stop.",
+    "acronyms": [],
+    "searchTerm": "patch production stop replica rollback",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "Put the steps that close a firmware flaw on one controller in the order they should run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Test the firmware on the lab replica of the process"
+        },
+        {
+          "id": "s5",
+          "text": "Apply the firmware, then run and compare a process cycle"
+        },
+        {
+          "id": "s1",
+          "text": "Confirm the model and version match the vendor advisory"
+        },
+        {
+          "id": "s6",
+          "text": "Restore the previous image if the validation fails"
+        },
+        {
+          "id": "s2",
+          "text": "Rate the risk and get the asset owner's approval"
+        },
+        {
+          "id": "s4",
+          "text": "Book the window and export the program and configuration"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The team confirms the unit is affected, rates the risk with the owner, proves the fix on a replica, books the window with a backup, applies and validates it, and keeps a restore as the last guard. The restore is planned from the start but only runs if validation fails.",
+    "partExplanations": {
+      "0": "The advisory is matched to the model and version before any work.",
+      "1": "The owner approves the risk and the plan.",
+      "2": "The replica proves the firmware under the real process.",
+      "3": "The window is booked and the program is exported.",
+      "4": "The fix is applied and a process cycle is compared with the test.",
+      "5": "A failed validation returns the unit to the old image."
+    },
+    "acronyms": [],
+    "searchTerm": "firmware flaw steps order controller",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each remediation action to the term it shows.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Install the certified fix during the booked shutdown"
+        },
+        {
+          "id": "p2",
+          "text": "Block the vulnerable port until the fix is certified"
+        },
+        {
+          "id": "p3",
+          "text": "Run a batch on the replica and compare it with the plant"
+        },
+        {
+          "id": "p4",
+          "text": "Put the previous firmware back after a failed check"
+        },
+        {
+          "id": "p5",
+          "text": "Swap in a standby unit at the approved version"
+        },
+        {
+          "id": "p6",
+          "text": "Book Sunday night with production for the work"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Patch"
+        },
+        {
+          "id": "c2",
+          "text": "Compensating control"
+        },
+        {
+          "id": "c3",
+          "text": "Validation"
+        },
+        {
+          "id": "c4",
+          "text": "Rollback"
+        },
+        {
+          "id": "c5",
+          "text": "Spare unit"
+        },
+        {
+          "id": "c6",
+          "text": "Change window"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5",
+        "p6": "c6"
+      }
+    },
+    "explanation": "Each action names one part of remediation: the certified fix is the patch, the blocked port stands in for it, the replica run is validation, the old image is a rollback, the standby unit is a spare, and the booked night is the window.",
+    "partExplanations": {
+      "p1": "The vendor fix itself is the patch.",
+      "p2": "A block that stands in for the fix is a compensating control.",
+      "p3": "The comparison proves the change worked.",
+      "p4": "The old image returns the unit to its prior state.",
+      "p5": "A standby unit at the known-good version restores service.",
+      "p6": "Production agrees the time for the work."
+    },
+    "acronyms": [],
+    "searchTerm": "remediation action term match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "Choose the first remediation action for each situation.",
+    "payload": {
+      "fields": [
+        {
+          "id": "lab",
+          "label": "A certified fix is ready and the line has a booked shutdown in two weeks",
+          "options": [
+            {
+              "id": "patch",
+              "text": "Patch in the window after a lab test"
+            },
+            {
+              "id": "comp",
+              "text": "Block the port and never patch"
+            },
+            {
+              "id": "accept",
+              "text": "Accept the risk with no review date"
+            }
+          ]
+        },
+        {
+          "id": "exploit",
+          "label": "A flaw in the same sector is attacked now and no fix passes the lab test yet",
+          "options": [
+            {
+              "id": "patch",
+              "text": "Patch in the window after a lab test"
+            },
+            {
+              "id": "comp",
+              "text": "Add a compensating control and watch for exploit traffic"
+            },
+            {
+              "id": "accept",
+              "text": "Accept the risk with no review date"
+            }
+          ]
+        },
+        {
+          "id": "certified",
+          "label": "The line keeps a certification that a firmware change would void",
+          "options": [
+            {
+              "id": "patch",
+              "text": "Patch in the window after a lab test"
+            },
+            {
+              "id": "comp",
+              "text": "Add a compensating control and watch for exploit traffic"
+            },
+            {
+              "id": "accept",
+              "text": "Record a time-limited acceptance with monitoring and a review date"
+            }
+          ]
+        },
+        {
+          "id": "unsupported",
+          "label": "The vendor no longer supports the device and no firmware will come",
+          "options": [
+            {
+              "id": "patch",
+              "text": "Patch in the window after a lab test"
+            },
+            {
+              "id": "replace",
+              "text": "Plan a replacement and limit the reach of the device until then"
+            },
+            {
+              "id": "accept",
+              "text": "Accept the risk with no review date"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "lab": "patch",
+        "exploit": "comp",
+        "certified": "accept",
+        "unsupported": "replace"
+      }
+    },
+    "explanation": "A certified fix with a booked window goes in after the lab test. An active attack with no tested fix needs a control in the network now. A certification block calls for a recorded, time-limited acceptance with a review date. A device with no further support needs a replacement plan and a smaller attack surface in the meantime.",
+    "partExplanations": {
+      "lab": "The fix is available and the window is agreed, so the patch follows the test.",
+      "exploit": "With no tested fix, the team cuts the path and watches for the exploit.",
+      "certified": "The block is recorded, limited in time and reviewed.",
+      "unsupported": "No fix will arrive, so the device is replaced and its reach is cut."
+    },
+    "acronyms": [],
+    "searchTerm": "first remediation action situation config",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-3-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "5.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "A plant keeps one remediation table for four devices. Use the table to answer each part.",
+    "payload": {
+      "caption": "Remediation table, four devices",
+      "columns": [
+        "Device",
+        "Flaw",
+        "Attacked now",
+        "Shutdown needed",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Pump controller",
+          "A-104",
+          "Yes",
+          "4 hours",
+          "Emergency patch"
+        ],
+        [
+          "Mixer controller",
+          "A-207",
+          "No",
+          "8 hours",
+          "Next window"
+        ],
+        [
+          "Packing terminal",
+          "B-311",
+          "Yes",
+          "1 hour",
+          "Emergency patch"
+        ],
+        [
+          "Lab analyzer",
+          "C-118",
+          "No",
+          "None allowed",
+          "Acceptance"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "first",
+          "label": "Device the team fixes first when one hour of shutdown is free",
+          "options": [
+            {
+              "id": "pump",
+              "text": "Pump controller"
+            },
+            {
+              "id": "pack",
+              "text": "Packing terminal"
+            },
+            {
+              "id": "mix",
+              "text": "Mixer controller"
+            },
+            {
+              "id": "lab",
+              "text": "Lab analyzer"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "label": "Number of devices with an attack in progress today",
+          "options": [
+            {
+              "id": "one",
+              "text": "One"
+            },
+            {
+              "id": "two",
+              "text": "Two"
+            },
+            {
+              "id": "three",
+              "text": "Three"
+            },
+            {
+              "id": "four",
+              "text": "Four"
+            }
+          ]
+        },
+        {
+          "id": "longest",
+          "label": "Device under attack that needs the longest shutdown",
+          "options": [
+            {
+              "id": "pump2",
+              "text": "Pump controller"
+            },
+            {
+              "id": "pack2",
+              "text": "Packing terminal"
+            },
+            {
+              "id": "mix2",
+              "text": "Mixer controller"
+            },
+            {
+              "id": "lab2",
+              "text": "Lab analyzer"
+            }
+          ]
+        },
+        {
+          "id": "decision",
+          "label": "Decision recorded for the device that cannot take a shutdown",
+          "options": [
+            {
+              "id": "emerg",
+              "text": "Emergency patch"
+            },
+            {
+              "id": "next",
+              "text": "Next window"
+            },
+            {
+              "id": "accept2",
+              "text": "Acceptance"
+            },
+            {
+              "id": "rollback",
+              "text": "Rollback"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "first": "pack",
+        "count": "two",
+        "longest": "pump2",
+        "decision": "accept2"
+      }
+    },
+    "explanation": "Only the packing terminal is attacked and fits a one-hour shutdown. Two devices show an attack in progress. Of those two, the pump controller needs the longer stop, at four hours. The lab analyzer allows no shutdown, so its row records an acceptance.",
+    "partExplanations": {
+      "first": "Packing terminal is attacked and needs one hour, which fits the free hour.",
+      "count": "Pump controller and packing terminal both read Yes under attack now.",
+      "longest": "Pump controller needs four hours against the packing terminal's one hour.",
+      "decision": "The lab analyzer row reads Acceptance, because no shutdown is allowed."
+    },
+    "acronyms": [],
+    "searchTerm": "remediation table shutdown decision analyze",
+    "status": "approved"
+  }
+]

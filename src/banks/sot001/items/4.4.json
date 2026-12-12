@@ -1,1 +1,1247 @@
-[]
+[
+  {
+    "id": "so1-4-4-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A plant network is flat, so any office laptop can reach a controller. The team adds a host firewall rule on the controller that allows only the engineering workstation. What does the rule do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It encrypts the traffic between the controller and the workstation"
+        },
+        {
+          "id": "b",
+          "text": "It cuts the paths to the controller down to one approved host"
+        },
+        {
+          "id": "c",
+          "text": "It records every packet that reaches the controller for later review"
+        },
+        {
+          "id": "d",
+          "text": "It checks the workstation for malware before the session starts"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A host firewall allows or blocks traffic by address and port, so the controller answers one host and drops the rest. It does not encrypt traffic, keep a packet record or scan the client, which are jobs for other controls.",
+    "acronyms": [],
+    "searchTerm": "host firewall controller allow",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A file on a controller host changes between maintenance visits. Which control is most likely to record the change and raise an alert?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A network intrusion detection system on the plant switch"
+        },
+        {
+          "id": "b",
+          "text": "The host firewall on the controller"
+        },
+        {
+          "id": "c",
+          "text": "A host-based intrusion detection system on the controller"
+        },
+        {
+          "id": "d",
+          "text": "An endpoint protection platform that only blocks known malware"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A host-based intrusion detection system (HIDS) watches files, processes and logs on the device itself, so it sees a local change that never crosses the network. A network sensor sees traffic only, the host firewall filters connections, and a block-only agent does not report file history.",
+    "acronyms": [
+      "HIDS"
+    ],
+    "searchTerm": "HIDS file change alert",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which statement separates an endpoint protection platform (EPP) from endpoint detection and response (EDR)?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "EPP blocks known threats at the host, while EDR keeps host history for investigation and response"
+        },
+        {
+          "id": "b",
+          "text": "EPP runs only in the cloud, while EDR must run on the host itself"
+        },
+        {
+          "id": "c",
+          "text": "EPP records every process, while EDR only blocks files by their hash"
+        },
+        {
+          "id": "d",
+          "text": "EPP replaces the host firewall, while EDR replaces the operating system"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An EPP is built to stop known bad files and activity at the endpoint. An EDR goes further: it records what happened on the host and gives an analyst the data and actions to investigate and contain it. Neither replaces the host firewall or the operating system.",
+    "acronyms": [
+      "EPP",
+      "EDR"
+    ],
+    "searchTerm": "EPP versus EDR host",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Operators keep local administrator rights so they can install vendor tools. The team deploys endpoint privilege management (EPM). What changes?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Operators lose the ability to run any vendor tool on the workstation"
+        },
+        {
+          "id": "b",
+          "text": "Every operator action needs a second person to approve it"
+        },
+        {
+          "id": "c",
+          "text": "The vendor tools are moved to a separate plant network segment"
+        },
+        {
+          "id": "d",
+          "text": "Administrator rights are granted only for the task and time that need them"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Endpoint privilege management removes standing administrator rights and lifts them for a named task, a set time or an approved tool. Operators keep the tools they need. It does not block all vendor tools, require a second person for every action, or move traffic between segments.",
+    "acronyms": [
+      "EPM"
+    ],
+    "searchTerm": "endpoint privilege management standing rights",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A vendor releases a fix for a controller programming tool. Why does the team test it on a spare workstation first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The spare workstation has a faster processor than the plant units"
+        },
+        {
+          "id": "b",
+          "text": "The fix can change how the tool talks to the controller"
+        },
+        {
+          "id": "c",
+          "text": "The vendor requires a second installation for the licence to stay valid"
+        },
+        {
+          "id": "d",
+          "text": "Testing removes the need to keep a rollback copy of the tool"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A tool update can alter the protocol, the project format or the way the tool writes to a controller, so it is tested where a failure costs nothing. Processor speed, licence terms and rollback rules are not the reason, and a tested patch still needs a rollback path.",
+    "acronyms": [],
+    "searchTerm": "test controller tool patch spare",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A plant runs three shifts and cannot stop the process for an office-hours update. When should the control workstation patch be applied?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "During the day shift, while the most staff are there to watch it"
+        },
+        {
+          "id": "b",
+          "text": "At midnight, because the office network is quiet then"
+        },
+        {
+          "id": "c",
+          "text": "In a planned production window agreed with the process owner"
+        },
+        {
+          "id": "d",
+          "text": "As soon as the vendor publishes the fix, on every workstation at once"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The safe time is set by the process, not by office hours: the process owner names a window when the line can stop or run without the workstation. A day shift is busy, midnight may still be a production shift, and a same-day fleet-wide push removes any chance to test.",
+    "acronyms": [],
+    "searchTerm": "OT patch window process owner",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 1,
+    "stem": "A technician moves from the boiler house to the water plant. What should role-based access control do with the technician's rights?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove the boiler role and grant the water plant role for the new job"
+        },
+        {
+          "id": "b",
+          "text": "Keep both roles, so the technician can help the old team when needed"
+        },
+        {
+          "id": "c",
+          "text": "Grant no role until the technician asks for each system by name"
+        },
+        {
+          "id": "d",
+          "text": "Grant the water plant role but leave the boiler role for ninety days"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Role-based access control grants rights through the job role, so a move replaces the old role with the new one. Keeping the old role creates privilege creep and an account that reaches systems the job no longer needs. Asking per system is request-based, not role-based.",
+    "acronyms": [],
+    "searchTerm": "role change removes old access",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A policy lets a contractor change set points only on the night shift and only from a plant network address. Which access control model does this policy use?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Discretionary access control, set by the file owner"
+        },
+        {
+          "id": "b",
+          "text": "Role-based access control, set by the job title alone"
+        },
+        {
+          "id": "c",
+          "text": "Just-in-time access, granted for one session"
+        },
+        {
+          "id": "d",
+          "text": "Attribute-based access control, set by several conditions"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The decision uses more than one attribute: the shift, the network address and the contractor status. Attribute-based access control (ABAC) combines such conditions in one policy. A file owner, a job title alone or a single session grant each uses fewer signals than the rule does.",
+    "acronyms": [
+      "ABAC"
+    ],
+    "searchTerm": "ABAC shift and address policy",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "An operating system enforces a label and a clearance on every file, and even the file owner cannot widen access. Which model is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Discretionary access control"
+        },
+        {
+          "id": "b",
+          "text": "Mandatory access control"
+        },
+        {
+          "id": "c",
+          "text": "Role-based access control"
+        },
+        {
+          "id": "d",
+          "text": "Just-in-time access"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "In mandatory access control the system, not the owner, compares the object label with the subject clearance, so no user can pass the rule. Discretionary control lets the owner decide, role-based control keys on the job, and just-in-time access is a time-limited grant.",
+    "acronyms": [],
+    "searchTerm": "mandatory access control labels clearance",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Before installing a vendor update, the team checks its code signature. What does a valid signature prove?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The update contains no vulnerability that attackers could use"
+        },
+        {
+          "id": "b",
+          "text": "The update has been tested on this exact controller model"
+        },
+        {
+          "id": "c",
+          "text": "The file came from the signer and has not changed since it was signed"
+        },
+        {
+          "id": "d",
+          "text": "The update is the newest version the vendor has published"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A signature ties the file to the signing key and detects any change made after signing. It says nothing about flaws in the code, the test record on a model or whether a newer release exists; those need the advisory, the test bench and the release list.",
+    "acronyms": [],
+    "searchTerm": "code signature proves origin unchanged",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A USB drive arrives with a firmware file for a programmable logic controller (PLC). The file has no signature and no vendor reference. What is the best action?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Do not install it; get the file and its hash from the vendor"
+        },
+        {
+          "id": "b",
+          "text": "Install it on one controller and watch for a change in behaviour"
+        },
+        {
+          "id": "c",
+          "text": "Scan the drive with the office anti-malware tool, then install it"
+        },
+        {
+          "id": "d",
+          "text": "Install it only on the controller that is already out of support"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An unsigned file with no vendor reference cannot be tied to the maker, and firmware runs with full control of the device. The vendor copy and its hash are the only safe source. A trial on one controller risks the process, an office scan cannot judge firmware, and an unsupported controller still runs the plant.",
+    "acronyms": [
+      "USB",
+      "PLC"
+    ],
+    "searchTerm": "unsigned PLC firmware USB",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 1,
+    "stem": "The team applies a Center for Internet Security (CIS) benchmark to an engineering workstation operating system. What does the benchmark give?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A list of every application the vendor supports on the platform"
+        },
+        {
+          "id": "b",
+          "text": "A backup schedule sized to the size of the disk"
+        },
+        {
+          "id": "c",
+          "text": "A test plan for the process that the workstation controls"
+        },
+        {
+          "id": "d",
+          "text": "A tested set of secure settings for that operating system version"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A CIS benchmark is a published baseline of secure settings for a named platform and version. It is not an application list, a backup plan or a process test plan, though it can feed a configuration baseline and an audit.",
+    "acronyms": [
+      "CIS"
+    ],
+    "searchTerm": "CIS benchmark secure settings",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "After an application update, an engineering workstation no longer matches its security baseline. What should the team do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reimage the workstation at once, before anything else happens"
+        },
+        {
+          "id": "b",
+          "text": "Find which settings changed and why before restoring them"
+        },
+        {
+          "id": "c",
+          "text": "Widen the baseline to include the new settings"
+        },
+        {
+          "id": "d",
+          "text": "Ignore the difference, because an update caused it"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A baseline difference can be a legitimate setting that the update needs, or a change no one asked for. Finding the cause first avoids breaking the tool and avoids hiding a real change. Reimaging is disruptive, widening the baseline accepts the change unseen, and ignoring it loses the signal.",
+    "acronyms": [],
+    "searchTerm": "baseline drift after update",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A historian export is compared with its stored hash each night. One morning the values differ. What does that show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The export has grown because more process data was added"
+        },
+        {
+          "id": "b",
+          "text": "The hash function is too old for a file of this size"
+        },
+        {
+          "id": "c",
+          "text": "The file changed after the hash was taken"
+        },
+        {
+          "id": "d",
+          "text": "The storage disk is about to fail"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A hash changes when the content changes, which is why it guards integrity. A new export is hashed after it is written, a hash does not lose strength with file size, and a failing disk can corrupt data but the hash alone does not show the cause.",
+    "acronyms": [],
+    "searchTerm": "hash mismatch file changed",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 3,
+    "stem": "An engineering workstation shipped with the factory test header `JTAG` still enabled. Why should it be disabled in the plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives direct access to the board that bypasses the operating system controls"
+        },
+        {
+          "id": "b",
+          "text": "It slows the workstation down while the plant process is running"
+        },
+        {
+          "id": "c",
+          "text": "It blocks the vendor tool from reading the controller project"
+        },
+        {
+          "id": "d",
+          "text": "It stops the workstation from joining the plant domain"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A debug header lets a person with physical access read memory, halt the processor or change firmware without signing in. The operating system and its access rules are out of the path. The header does not affect speed, the vendor tool or domain join.",
+    "acronyms": [
+      "JTAG"
+    ],
+    "searchTerm": "JTAG debug header disabled",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "The share that holds controller image backups is mounted read-only for the operators. Why?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Read-only access makes the images load faster after a failure"
+        },
+        {
+          "id": "b",
+          "text": "Read-only access removes the need to keep a second copy of the images"
+        },
+        {
+          "id": "c",
+          "text": "Read-only access proves the images match the running controllers"
+        },
+        {
+          "id": "d",
+          "text": "It stops a mistake or malware from changing the backup images"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Rights that allow only reading keep the images as they were when the backup was taken, so a recovery uses a known copy. Saving the files may still work from a read-only share, speed is not the aim, and one copy is never enough. Read-only rights also do not prove the images match the plant.",
+    "acronyms": [],
+    "searchTerm": "read-only backup share images",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 1,
+    "stem": "A controller must talk only to one historian. Which host firewall setting fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Block the historian port and allow every other port"
+        },
+        {
+          "id": "b",
+          "text": "Allow the historian address and port, then deny everything else"
+        },
+        {
+          "id": "c",
+          "text": "Allow every address on the plant network but log the sessions"
+        },
+        {
+          "id": "d",
+          "text": "Turn the firewall off and rely on the plant switch"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An allow list names the one flow the controller needs and denies the rest, which limits both the historian and anything else that tries to connect. Blocking the historian breaks the data path, a plant-wide allow is too broad, and turning the firewall off removes the control.",
+    "acronyms": [],
+    "searchTerm": "host firewall historian allow list",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Why do many teams not install a full endpoint agent on a programmable logic controller (PLC)?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The controller already runs a full operating system with spare capacity"
+        },
+        {
+          "id": "b",
+          "text": "The agent licence is too costly for a device at this price"
+        },
+        {
+          "id": "c",
+          "text": "The agent can disturb the scan cycle, and the platform may not support it"
+        },
+        {
+          "id": "d",
+          "text": "The agent would block the plant network's own intrusion sensor"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A PLC runs a small real-time loop, and an agent that scans files or takes processor time can break the timing the process depends on. Many controllers also cannot host the agent at all. Cost and sensor conflict are not the reason, and a PLC does not have spare capacity like a server.",
+    "acronyms": [
+      "PLC"
+    ],
+    "searchTerm": "no endpoint agent on PLC",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are real risks of installing a full endpoint agent on a legacy controller?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The agent's scan can delay the control loop past its cycle time"
+        },
+        {
+          "id": "b",
+          "text": "The agent can change the controller's network address"
+        },
+        {
+          "id": "c",
+          "text": "The controller platform may not run the agent at all"
+        },
+        {
+          "id": "d",
+          "text": "The agent stops the controller from reading its inputs"
+        },
+        {
+          "id": "e",
+          "text": "The agent removes the need for a host firewall"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The two real limits are timing and support: a heavy scan can break the control loop, and a legacy platform may have no compatible agent. An agent does not reassign addresses, does not stop the input path by design, and never replaces a host firewall.",
+    "acronyms": [],
+    "searchTerm": "endpoint agent legacy controller risk",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "A vendor laptop will connect to the plant network for one support task. Which TWO host controls reduce the risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Restrict the laptop with a host firewall to the one device it supports"
+        },
+        {
+          "id": "b",
+          "text": "Give the laptop a static address in the controller subnet"
+        },
+        {
+          "id": "c",
+          "text": "Scan the laptop with the plant anti-malware before it connects"
+        },
+        {
+          "id": "d",
+          "text": "Let the laptop keep its own unrestricted remote access tool"
+        },
+        {
+          "id": "e",
+          "text": "Add the laptop to the controller's administrator group for the visit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A narrow host firewall limits where the laptop can go, and a scan before connection catches known malware on a machine the plant does not manage. A static address widens reach, a personal remote tool bypasses plant controls, and permanent administrator rights outlast the visit.",
+    "acronyms": [],
+    "searchTerm": "vendor laptop plant host controls",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO signs suggest an engineering workstation was tampered with?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A new unsigned service starts with the operating system"
+        },
+        {
+          "id": "b",
+          "text": "The workstation clock drifts by a few seconds a week"
+        },
+        {
+          "id": "c",
+          "text": "Hardening settings no longer match the approved baseline"
+        },
+        {
+          "id": "d",
+          "text": "The vendor tool takes longer to open a large project"
+        },
+        {
+          "id": "e",
+          "text": "The mouse pointer speed was changed by the operator"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "An unsigned service that starts with the operating system, and settings that have moved away from the baseline, both show a change that no approved process explains. Clock drift, a slow project load and pointer speed are normal use or hardware effects.",
+    "acronyms": [],
+    "searchTerm": "workstation tamper signs baseline",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO jobs belong to endpoint privilege management (EPM) on a control network?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove standing local administrator rights from operator accounts"
+        },
+        {
+          "id": "b",
+          "text": "Block every application that is not on the vendor list"
+        },
+        {
+          "id": "c",
+          "text": "Grant administrator rights for a named task and a set time"
+        },
+        {
+          "id": "d",
+          "text": "Record the network flows between the workstation and the controller"
+        },
+        {
+          "id": "e",
+          "text": "Patch the operating system during a production window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "EPM controls who holds administrator rights and for how long, so it removes standing rights and lifts them for a named task. An application allow list, flow records and patch scheduling are separate controls, though they often work alongside EPM.",
+    "acronyms": [
+      "EPM"
+    ],
+    "searchTerm": "EPM tasks control network",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "Put the steps for patching a control workstation in the order they should run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Agree a production window with the process owner"
+        },
+        {
+          "id": "s1",
+          "text": "Read the vendor advisory and confirm the patch applies to this tool version"
+        },
+        {
+          "id": "s6",
+          "text": "Keep the rollback image ready until the next shift confirms the process"
+        },
+        {
+          "id": "s2",
+          "text": "Back up the workstation configuration and the tool project files"
+        },
+        {
+          "id": "s5",
+          "text": "Apply the patch and confirm the tool still reaches the controller"
+        },
+        {
+          "id": "s3",
+          "text": "Test the patch on a spare workstation with the same tool version"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The advisory first shows whether the patch is even needed for this version. A backup and a test on a spare come before any plant change, the window is agreed with the owner, and the patch is applied with a check that the tool still reaches the controller. The rollback image stays ready until a shift proves the process is sound.",
+    "partExplanations": {
+      "0": "The advisory confirms the flaw and the affected versions before work starts.",
+      "1": "The configuration and project files are saved so the change can be undone.",
+      "2": "The spare proves the patch on the same tool version without touching the plant.",
+      "3": "The process owner names a window when the line can run without the workstation.",
+      "4": "The patch is applied and the controller connection is checked at once.",
+      "5": "The rollback image stays until a full shift confirms the process."
+    },
+    "acronyms": [],
+    "searchTerm": "patch control workstation order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each host control to the job it does.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Host firewall on a controller"
+        },
+        {
+          "id": "p2",
+          "text": "Host-based intrusion detection system"
+        },
+        {
+          "id": "p3",
+          "text": "Endpoint protection platform"
+        },
+        {
+          "id": "p4",
+          "text": "Endpoint detection and response"
+        },
+        {
+          "id": "p5",
+          "text": "Endpoint privilege management"
+        },
+        {
+          "id": "p6",
+          "text": "Operating system benchmark"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Keeps host history for investigation and response actions"
+        },
+        {
+          "id": "c2",
+          "text": "Blocks known malicious files from running on the host"
+        },
+        {
+          "id": "c3",
+          "text": "Limits which addresses and ports may reach the device"
+        },
+        {
+          "id": "c4",
+          "text": "Sets tested secure values for a named platform version"
+        },
+        {
+          "id": "c5",
+          "text": "Records file and process changes on the device itself"
+        },
+        {
+          "id": "c6",
+          "text": "Lifts administrator rights only for a named task"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c3",
+        "p2": "c5",
+        "p3": "c2",
+        "p4": "c1",
+        "p5": "c6",
+        "p6": "c4"
+      }
+    },
+    "explanation": "Each control answers a different question: who may connect, what changed on the host, what is blocked, what history exists, who holds admin rights, and which settings are approved. Confusing monitoring with blocking, or admin control with settings, gives the wrong pairing.",
+    "partExplanations": {
+      "p1": "A host firewall filters connections by address and port.",
+      "p2": "A HIDS watches local files, processes and logs for change.",
+      "p3": "An EPP stops known bad files at the endpoint.",
+      "p4": "An EDR keeps the history an analyst needs and supports response.",
+      "p5": "EPM controls when administrator rights are held.",
+      "p6": "A benchmark supplies the approved settings for the platform."
+    },
+    "acronyms": [
+      "HIDS",
+      "EPP",
+      "EDR",
+      "EPM"
+    ],
+    "searchTerm": "host control job match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "Choose the host setting that fits each situation on the control network.",
+    "payload": {
+      "fields": [
+        {
+          "id": "unsigned",
+          "label": "A vendor update arrives without a valid signature",
+          "options": [
+            {
+              "id": "block",
+              "text": "Block the install until the vendor file is verified"
+            },
+            {
+              "id": "install",
+              "text": "Install it and watch the process for a day"
+            }
+          ]
+        },
+        {
+          "id": "debug",
+          "label": "A running workstation still has its factory debug header open",
+          "options": [
+            {
+              "id": "disable",
+              "text": "Disable the header in firmware settings"
+            },
+            {
+              "id": "leave",
+              "text": "Leave it open for future vendor support"
+            }
+          ]
+        },
+        {
+          "id": "images",
+          "label": "Operators need to read controller images but must not change them",
+          "options": [
+            {
+              "id": "readonly",
+              "text": "Mount the share read-only for the operators"
+            },
+            {
+              "id": "write",
+              "text": "Give the operators write access and audit the share"
+            }
+          ]
+        },
+        {
+          "id": "agent",
+          "label": "A legacy controller cannot run a full endpoint agent",
+          "options": [
+            {
+              "id": "compensate",
+              "text": "Compensate with a host firewall and strict change control"
+            },
+            {
+              "id": "force",
+              "text": "Force the agent install and accept the timing risk"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "unsigned": "block",
+        "debug": "disable",
+        "images": "readonly",
+        "agent": "compensate"
+      }
+    },
+    "explanation": "Unverified code waits, a debug header is closed once the device is in service, backup images stay read-only for the people who only read them, and a device that cannot take an agent gets another control instead of a forced install. The other choice in each field accepts a known risk for convenience.",
+    "partExplanations": {
+      "unsigned": "A file without a valid signature cannot be tied to the vendor.",
+      "debug": "An open debug header bypasses the operating system on a live device.",
+      "images": "Read-only rights keep the backup images as they were captured.",
+      "agent": "A host firewall and change control cover a device that cannot take an agent."
+    },
+    "acronyms": [],
+    "searchTerm": "host hardening setting choice",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-4-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each practice into the host control family it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Access control"
+        },
+        {
+          "id": "b2",
+          "text": "Integrity"
+        },
+        {
+          "id": "b3",
+          "text": "Monitoring"
+        },
+        {
+          "id": "b4",
+          "text": "Hardening"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Grant rights by job title and remove the old role on a move"
+        },
+        {
+          "id": "i2",
+          "text": "Require a label and a clearance before a file is opened"
+        },
+        {
+          "id": "i3",
+          "text": "Compare a nightly export with its stored hash"
+        },
+        {
+          "id": "i4",
+          "text": "Sign a maintenance script before it may run"
+        },
+        {
+          "id": "i5",
+          "text": "Alert when a new local account appears on a workstation"
+        },
+        {
+          "id": "i6",
+          "text": "Remove unused services from the workstation image"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b1",
+        "i3": "b2",
+        "i4": "b2",
+        "i5": "b3",
+        "i6": "b4"
+      }
+    },
+    "explanation": "Rights by role and label checks decide who may act, so they are access control. A hash comparison and a signature prove that content is unchanged, so they are integrity. An alert on a new account is monitoring, and removing unused services reduces the attack surface, which is hardening.",
+    "partExplanations": {
+      "i1": "Role-based rights decide who may act.",
+      "i2": "Labels and clearances gate access to a file.",
+      "i3": "A matching hash shows the file did not change.",
+      "i4": "A signature proves the script came from its signer unchanged.",
+      "i5": "An alert about a new account is detection.",
+      "i6": "Fewer services mean a smaller attack surface."
+    },
+    "acronyms": [],
+    "searchTerm": "host control family sort",
+    "status": "approved"
+  }
+]

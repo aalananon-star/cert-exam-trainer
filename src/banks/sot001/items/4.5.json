@@ -1,1 +1,1286 @@
-[]
+[
+  {
+    "id": "so1-4-5-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A plant edge firewall lists a broad permit for the vendor subnet above a specific deny for one host. A packet from that host reaches the plant. Why?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The deny rule is disabled whenever a permit matches its subnet"
+        },
+        {
+          "id": "b",
+          "text": "The packet matched the permit first, because the firewall stops at the first match"
+        },
+        {
+          "id": "c",
+          "text": "The firewall checks every rule and applies the strictest result"
+        },
+        {
+          "id": "d",
+          "text": "The host address is outside the vendor subnet, so no rule applies to it"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An access control list (ACL) is read from the top, and the first rule that matches decides the packet. A broad permit above a narrow deny hides the deny, so the specific rule must come first. Firewalls do not apply the strictest rule and do not disable a deny because a permit exists.",
+    "acronyms": [
+      "ACL"
+    ],
+    "searchTerm": "ACL first match order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 1,
+    "stem": "A team replaces a legacy rule that permitted any traffic between the plant and the business network. Which starting posture gives the least exposure?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Permit everything, then log the traffic that looks unusual"
+        },
+        {
+          "id": "b",
+          "text": "Permit the whole business subnet and deny only other sources"
+        },
+        {
+          "id": "c",
+          "text": "Deny everything, then permit only the flows the plant needs"
+        },
+        {
+          "id": "d",
+          "text": "Deny only the traffic that matches a known attack signature"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A default deny policy closes every path that no one has justified, which suits a plant where each flow should be known. Permitting a whole subnet or only known attacks leaves unknown paths open, and logging alone does not stop a packet. The explicit rules that follow the deny are the only way in.",
+    "acronyms": [],
+    "searchTerm": "default deny between zones",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A plant workstation opens a connection to an address that no one has seen before. The edge firewall holds a block list of known malicious addresses. Why does the connection still pass?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Block lists are checked only once a day, so new entries arrive late"
+        },
+        {
+          "id": "b",
+          "text": "The firewall inspects inbound traffic only, never outbound"
+        },
+        {
+          "id": "c",
+          "text": "The workstation encrypts the address, so the firewall cannot read it"
+        },
+        {
+          "id": "d",
+          "text": "The address is not on the list, and a block list cannot name an address no one has reported"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A block list can stop only what it already names, and the first contact with a new address is exactly what it cannot name. An allow list works the other way: traffic is denied unless the destination is approved. The address is visible in the packet header, so encryption does not hide it, and a firewall does inspect outbound flows.",
+    "acronyms": [],
+    "searchTerm": "block list unknown address",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 1,
+    "stem": "An engineering workstation runs a file service that no one uses, and the service listens on a network port. Which change removes that path first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Disable the service and close the port"
+        },
+        {
+          "id": "b",
+          "text": "Add a firewall rule that logs traffic to the port"
+        },
+        {
+          "id": "c",
+          "text": "Move the workstation to a different virtual local area network (VLAN)"
+        },
+        {
+          "id": "d",
+          "text": "Change the password on the file service account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A service that no one needs is attack surface, so the first fix is to turn it off and close the port it used. Logging records the traffic but leaves the path open, a different VLAN still carries the service, and a new password leaves the listener reachable. Remove the service before you tune the rules around it.",
+    "acronyms": [
+      "VLAN"
+    ],
+    "searchTerm": "disable unused service port",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A plant uses network access control (NAC) that admits any device whose media access control (MAC) address is on a list. A contractor plugs in a laptop that copies an approved address. Why did the control fail?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The switch port was set to the wrong virtual local area network (VLAN)"
+        },
+        {
+          "id": "b",
+          "text": "The approved list was stored on the contractor laptop"
+        },
+        {
+          "id": "c",
+          "text": "A device can set its own MAC address, so a copied address is accepted"
+        },
+        {
+          "id": "d",
+          "text": "NAC checks a device only after it has reached a plant server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The MAC address is supplied by the device and can be changed in software, so a list of addresses proves nothing about the hardware behind them. A VLAN setting, the place the list is stored, and a later server check do not explain the admission. Certificate-based NAC binds the device to a key it cannot copy as easily.",
+    "acronyms": [
+      "NAC",
+      "MAC",
+      "VLAN"
+    ],
+    "searchTerm": "MAC address NAC spoof",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "Vendor laptops must join the plant network. Which NAC method proves that a laptop is the one the vendor enrolled, rather than a copy of its address?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A list of the media access control (MAC) addresses the vendor sent"
+        },
+        {
+          "id": "b",
+          "text": "One shared password that every vendor laptop uses"
+        },
+        {
+          "id": "c",
+          "text": "The laptop host name, matched to an address reservation"
+        },
+        {
+          "id": "d",
+          "text": "A client certificate that was issued to that laptop"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A certificate carries a private key that stays on the enrolled device, so a copy of the address or the name cannot pass the check. An address list is spoofable, a shared password says nothing about which laptop holds it, and a host name is chosen by the device. Use certificate-based NAC for vendor equipment.",
+    "acronyms": [
+      "NAC",
+      "MAC"
+    ],
+    "searchTerm": "certificate based NAC vendor",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "Contractors need access to a test cell for one afternoon. Which NAC method fits a single short visit best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A token that is issued for the visit and expires after it"
+        },
+        {
+          "id": "b",
+          "text": "A permanent entry in the media access control (MAC) address list"
+        },
+        {
+          "id": "c",
+          "text": "A client certificate that lasts for one year"
+        },
+        {
+          "id": "d",
+          "text": "The plant password, given to the contractor by phone"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A token gives access for the visit and stops working when the visit ends, which matches the need. A permanent address entry and a year-long certificate both outlive the work and must be cleaned up later, and a shared plant password cannot be tied to one contractor. Time-limited access fits short tasks.",
+    "acronyms": [
+      "NAC",
+      "MAC"
+    ],
+    "searchTerm": "token NAC short visit",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "stem": "A safety instrumented system (SIS) shares one switch with office users on a separate virtual local area network (VLAN). Why is the VLAN alone a weak boundary for the SIS?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A VLAN cannot carry the SIS protocol at all"
+        },
+        {
+          "id": "b",
+          "text": "The two networks share the switch, so one configuration error can bridge them"
+        },
+        {
+          "id": "c",
+          "text": "A VLAN slows the SIS traffic below its scan time"
+        },
+        {
+          "id": "d",
+          "text": "The SIS cannot add a VLAN tag to its frames"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A VLAN is a logical split inside one switch, and a trunk or an access port set to the wrong VLAN can join the two networks again. Safety systems are usually kept on separate hardware for that reason. VLANs do carry the traffic and do not add a scan-time delay, and the switch adds the tag, not the SIS.",
+    "acronyms": [
+      "SIS",
+      "VLAN"
+    ],
+    "searchTerm": "VLAN boundary safety system",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "The control zone has three possible paths to the historian. Which design choice enforces one controlled path?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Permit every path and log the ones that are not used"
+        },
+        {
+          "id": "b",
+          "text": "Move the historian into the control zone and remove the boundary"
+        },
+        {
+          "id": "c",
+          "text": "Permit only the historian replication flow and deny all other cross-zone traffic"
+        },
+        {
+          "id": "d",
+          "text": "Put every device on one flat network so the paths no longer matter"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Data flow enforcement means one named flow is allowed and everything else is refused, so the team can watch and defend a single path. Logging extra paths leaves them open, moving the historian breaks the boundary, and a flat network removes the control. Fewer paths make the allowed flow easier to monitor.",
+    "acronyms": [],
+    "searchTerm": "data flow enforcement historian",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A legacy controller cannot run transport layer security (TLS). Where should TLS end so the traffic is still protected on the plant backbone?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "On the controller, after a software upgrade"
+        },
+        {
+          "id": "b",
+          "text": "In the browser of each operator console, and nowhere else"
+        },
+        {
+          "id": "c",
+          "text": "Nowhere, because the plant backbone is a trusted network"
+        },
+        {
+          "id": "d",
+          "text": "At a gateway or proxy placed in front of the controller"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A gateway can hold the certificate and end the protected session close to the controller, so the link across the backbone stays encrypted. A controller that cannot run TLS cannot be upgraded by wish, a console browser protects only its own leg, and no network inside a plant should be called trusted. Put the encryption where the device can support it.",
+    "acronyms": [
+      "TLS"
+    ],
+    "searchTerm": "TLS termination legacy controller",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "stem": "Vendors must download firmware from their support site and bring it to the plant. Which control keeps the download away from the control zone?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Fetch it through a proxy in the industrial demilitarized zone (IDMZ) and scan it there"
+        },
+        {
+          "id": "b",
+          "text": "Allow the engineering workstation direct access to the internet"
+        },
+        {
+          "id": "c",
+          "text": "Copy the file with a personal universal serial bus (USB) drive"
+        },
+        {
+          "id": "d",
+          "text": "Email the file to an operator and open it on the plant network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The industrial demilitarized zone is the buffer between the plant and the outside world, and a proxy there can scan a download before anyone carries it in. Direct internet access puts the workstation on the attacker path, and a personal drive or an email attachment skips every check. The file should pass one controlled inspection point.",
+    "acronyms": [
+      "IDMZ",
+      "USB"
+    ],
+    "searchTerm": "IDMZ proxy firmware download",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "Plant telemetry must reach a business dashboard, and nothing may flow back to the plant. Which control fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A stateful firewall with one outbound permit"
+        },
+        {
+          "id": "b",
+          "text": "A unidirectional gateway, also called a data diode"
+        },
+        {
+          "id": "c",
+          "text": "A virtual private network (VPN) tunnel with split routing"
+        },
+        {
+          "id": "d",
+          "text": "A proxy that allows both directions"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A data diode carries traffic in one direction only, so there is no return path to configure or to attack. A firewall and a VPN both allow a return path by design, and a two-way proxy is the opposite of the requirement. Use the diode where the rule is strictly one way.",
+    "acronyms": [
+      "VPN"
+    ],
+    "searchTerm": "data diode one way telemetry",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A signature sensor on the plant network stays quiet while an attacker writes new set points to a controller. What does an OT-aware intrusion detection system (IDS) add?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It encrypts the traffic between the controller and the console"
+        },
+        {
+          "id": "b",
+          "text": "It replaces the firewall at the zone boundary"
+        },
+        {
+          "id": "c",
+          "text": "It reads the industrial protocol and can flag a write command to a controller"
+        },
+        {
+          "id": "d",
+          "text": "It blocks every packet that comes from the business network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An OT-aware sensor parses the industrial protocol, so it can tell a normal read from a write to a set point even when the bytes match no known signature. It does not encrypt traffic, replace a firewall or act as a blanket block. Detection of a protocol action is the added value.",
+    "acronyms": [
+      "OT",
+      "IDS"
+    ],
+    "searchTerm": "OT IDS set point write",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A rogue access point appears near the plant, and a tablet on the plant wireless starts to associate with it. Which control finds and removes the rogue device?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A stronger pre-shared key on the plant wireless network"
+        },
+        {
+          "id": "b",
+          "text": "Hiding the plant network name from the tablet"
+        },
+        {
+          "id": "c",
+          "text": "A longer password on the tablet"
+        },
+        {
+          "id": "d",
+          "text": "Wireless monitoring that detects and locates the rogue access point"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Wireless monitoring compares what it hears with the approved access points and can locate a device that should not be there. A stronger key protects the plant network but does not stop a tablet from joining a different one, hiding the name is easily defeated, and the tablet password says nothing about the rogue device. Find the device, then remove it.",
+    "acronyms": [],
+    "searchTerm": "rogue access point wireless monitoring",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "Three weeks after commissioning, a plant network shows a new flow from an engineering workstation to an outside address at 02:00 each night. Which practice makes this visible?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A documented traffic baseline for each zone"
+        },
+        {
+          "id": "b",
+          "text": "A longer retention period for the switch logs"
+        },
+        {
+          "id": "c",
+          "text": "A password change every 90 days"
+        },
+        {
+          "id": "d",
+          "text": "A larger throughput license for the firewall"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A baseline records the flows each zone should carry, so a new nightly flow stands out against it. Longer log retention keeps the evidence but does not define normal, a password schedule does not watch traffic, and more throughput changes no behavior. Build the baseline while the plant is known to be healthy.",
+    "acronyms": [],
+    "searchTerm": "traffic baseline new flow",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "stem": "A plant resolver logs every query. Which pattern best shows a controller sending data out through the domain name system (DNS)?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A large resolver cache that fills during the shift"
+        },
+        {
+          "id": "b",
+          "text": "Repeated queries for long random names from one controller"
+        },
+        {
+          "id": "c",
+          "text": "A short list of root hints on the resolver"
+        },
+        {
+          "id": "d",
+          "text": "A resolver uptime measured in months"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A hidden tunnel encodes data in the queried name, so one host asks for many long, random-looking names in a steady pattern. Cache size, root hints and uptime describe the resolver itself, not a host that is sending data out. Review query logs for the host, and restrict which hosts may query outside.",
+    "acronyms": [
+      "DNS"
+    ],
+    "searchTerm": "DNS tunnel query pattern",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "During an incident, the team needs to reach a switch that sits on the production plant network. Which control keeps that administrative path available when the production path fails?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A shared administrator account for the plant"
+        },
+        {
+          "id": "b",
+          "text": "A remote desktop service on the operator console"
+        },
+        {
+          "id": "c",
+          "text": "An out-of-band (OOB) management network"
+        },
+        {
+          "id": "d",
+          "text": "A wireless link from the business network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An out-of-band network is a separate path for management, so it does not depend on the production links that failed. A shared account and a remote desktop on a plant host both ride the broken path, and a wireless bridge from the business side crosses the boundary. Keep management traffic on its own network.",
+    "acronyms": [
+      "OOB"
+    ],
+    "searchTerm": "out of band management path",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A plant is split into zones, and each link between two zones becomes a conduit. What does the conduit rule decide?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Which staff may enter the plant floor"
+        },
+        {
+          "id": "b",
+          "text": "How long the switch keeps its logs"
+        },
+        {
+          "id": "c",
+          "text": "Which patch level each controller must run"
+        },
+        {
+          "id": "d",
+          "text": "Which flows may pass between the two zones, and how they are protected"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A zones-and-conduits model groups assets by function and then controls every link between the groups, naming the allowed flows and the protection on that link. Physical entry, log retention and patch level are separate controls. The conduit is the rule for traffic that crosses a zone boundary.",
+    "acronyms": [],
+    "searchTerm": "zones and conduits rule",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO controls most reduce the chance that a compromised office computer reaches a controller?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A firewall between the zones that permits only the named flows"
+        },
+        {
+          "id": "b",
+          "text": "A longer password on the office computer"
+        },
+        {
+          "id": "c",
+          "text": "A second antivirus product on the office computer"
+        },
+        {
+          "id": "d",
+          "text": "One shared administrator account for both zones"
+        },
+        {
+          "id": "e",
+          "text": "A jump host in the industrial demilitarized zone (IDMZ) for every administrative path"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "e"
+      ]
+    },
+    "explanation": "A zone firewall and a single brokered administrative path both break the direct route from office to controller. A longer password and a second antivirus help the office host a little but leave the path intact, and one shared account makes the crossing easier to abuse. The goal is to remove the direct path, not to harden one end of it.",
+    "acronyms": [
+      "IDMZ"
+    ],
+    "searchTerm": "reduce IT to OT path",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO signs suggest that a media access control (MAC) address allow list for network access control (NAC) is being bypassed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The switch logs show every expected port in use"
+        },
+        {
+          "id": "b",
+          "text": "Two different hosts present the same MAC address on different ports"
+        },
+        {
+          "id": "c",
+          "text": "The approved list has not changed for a month"
+        },
+        {
+          "id": "d",
+          "text": "A device appears with an address that belongs to an approved printer"
+        },
+        {
+          "id": "e",
+          "text": "The NAC server was restarted last week"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "One address in two places, or an address used by a device that is not the enrolled one, both show that the address is being copied. A stable list, a server restart and normal port use are ordinary and prove nothing about a copy. Move those devices to certificate-based checks and investigate the duplicate.",
+    "acronyms": [
+      "MAC",
+      "NAC"
+    ],
+    "searchTerm": "duplicate MAC bypass NAC",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO reasons support a data diode for a one-way telemetry feed rather than a stateful firewall?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It has no return path that a misconfiguration could open"
+        },
+        {
+          "id": "b",
+          "text": "It costs less than every firewall on the market"
+        },
+        {
+          "id": "c",
+          "text": "It enforces the direction in hardware, not in a rule set"
+        },
+        {
+          "id": "d",
+          "text": "It can be managed from the business network without a second link"
+        },
+        {
+          "id": "e",
+          "text": "It inspects application content more deeply than a firewall"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A diode has no return path and enforces direction physically, so a rule mistake cannot turn it around. Price is not the reason, management usually needs its own path, and a diode inspects less content than a firewall, not more. Choose it when the requirement is strictly one direction.",
+    "acronyms": [],
+    "searchTerm": "data diode versus firewall",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO jobs does an OT-aware intrusion prevention system (IPS) do that a plain signature sensor does not?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It encrypts every packet between the plant and the business network"
+        },
+        {
+          "id": "b",
+          "text": "It parses the industrial protocol and recognizes a write to a controller"
+        },
+        {
+          "id": "c",
+          "text": "It replaces the zone firewall for all allowed flows"
+        },
+        {
+          "id": "d",
+          "text": "It stores a year of packet captures for every zone"
+        },
+        {
+          "id": "e",
+          "text": "It can drop a command that falls outside the allowed function codes"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "e"
+      ]
+    },
+    "explanation": "Protocol awareness lets the device understand a controller write, and prevention lets it drop a command outside the approved set. It does not encrypt traffic, replace the firewall, or promise a year of captures. Only the combination of protocol parsing and an enforced rule is new here.",
+    "acronyms": [
+      "OT",
+      "IPS"
+    ],
+    "searchTerm": "OT aware IPS function codes",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each network security job to the control that does it best.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Prove that a vendor laptop is the enrolled device"
+        },
+        {
+          "id": "p2",
+          "text": "Fetch a vendor firmware file without exposing a controller"
+        },
+        {
+          "id": "p3",
+          "text": "Send plant telemetry out with no return path"
+        },
+        {
+          "id": "p4",
+          "text": "Reach a switch when the production path has failed"
+        },
+        {
+          "id": "p5",
+          "text": "Allow only named flows between two zones"
+        },
+        {
+          "id": "p6",
+          "text": "Recognize a write to a controller set point"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Explicit zone firewall policy"
+        },
+        {
+          "id": "c2",
+          "text": "Client certificate check at the network access control (NAC) point"
+        },
+        {
+          "id": "c3",
+          "text": "Unidirectional gateway"
+        },
+        {
+          "id": "c4",
+          "text": "Proxy in the industrial demilitarized zone (IDMZ)"
+        },
+        {
+          "id": "c5",
+          "text": "Out-of-band (OOB) management network"
+        },
+        {
+          "id": "c6",
+          "text": "OT-aware intrusion detection system (IDS)"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c4",
+        "p3": "c3",
+        "p4": "c5",
+        "p5": "c1",
+        "p6": "c6"
+      }
+    },
+    "explanation": "Each job names the property that only one control provides: a key held by the device, a scanned buffer zone, a physical one-way path, a separate management link, a rule set for zone traffic, and protocol-aware detection.",
+    "partExplanations": {
+      "p1": "A client certificate binds the laptop to a key it can prove it holds.",
+      "p2": "The IDMZ proxy downloads and scans the file before the plant sees it.",
+      "p3": "A unidirectional gateway has no return path.",
+      "p4": "Out-of-band management does not use the production links.",
+      "p5": "An explicit firewall policy names the allowed flows and denies the rest.",
+      "p6": "An OT-aware sensor reads the protocol and sees the write command."
+    },
+    "acronyms": [
+      "NAC",
+      "IDMZ",
+      "OOB",
+      "OT",
+      "IDS"
+    ],
+    "searchTerm": "network control to job match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each asset into the zone where it belongs.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "control",
+          "text": "Control zone"
+        },
+        {
+          "id": "idmz",
+          "text": "Industrial demilitarized zone (IDMZ)"
+        },
+        {
+          "id": "business",
+          "text": "Business zone"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "A safety instrumented system (SIS) that trips a compressor"
+        },
+        {
+          "id": "i2",
+          "text": "The operator station that runs the plant mimic"
+        },
+        {
+          "id": "i3",
+          "text": "A proxy that vendors use to fetch update files"
+        },
+        {
+          "id": "i4",
+          "text": "A jump host for administrative sessions into the plant"
+        },
+        {
+          "id": "i5",
+          "text": "The company email server"
+        },
+        {
+          "id": "i6",
+          "text": "The data center backup server that stores finished reports"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "control",
+        "i2": "control",
+        "i3": "idmz",
+        "i4": "idmz",
+        "i5": "business",
+        "i6": "business"
+      }
+    },
+    "explanation": "The control zone holds the systems that run the process, the industrial demilitarized zone holds the few services that must face both sides, and the business zone holds ordinary office systems. Each asset is placed by the traffic it must carry, not by who owns it.",
+    "partExplanations": {
+      "i1": "A safety system acts on the process, so it sits in the control zone.",
+      "i2": "The operator station is part of running the plant.",
+      "i3": "A vendor-facing proxy is the buffer between outside and control.",
+      "i4": "A jump host is a controlled entry point, so it sits in the buffer zone.",
+      "i5": "Email serves the office and has no place in the plant.",
+      "i6": "Finished reports belong with the business systems."
+    },
+    "acronyms": [
+      "IDMZ",
+      "SIS"
+    ],
+    "searchTerm": "assets to zone placement",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of segmenting a plant network in the order they should run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Define each conduit and the flows it may carry"
+        },
+        {
+          "id": "s1",
+          "text": "Inventory every asset and the flows it needs"
+        },
+        {
+          "id": "s5",
+          "text": "Record a traffic baseline and alert on new flows"
+        },
+        {
+          "id": "s2",
+          "text": "Group the assets into zones by function and criticality"
+        },
+        {
+          "id": "s6",
+          "text": "Review the design at each change and after an incident"
+        },
+        {
+          "id": "s4",
+          "text": "Place the firewalls and the industrial demilitarized zone (IDMZ) on the conduits"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "You cannot group assets before you know what they are, and you cannot place a firewall before you know which flows cross it. The baseline follows the design so normal traffic is measured with the controls in place, and the review keeps the design true as the plant changes.",
+    "partExplanations": {
+      "0": "The inventory names the assets and the flows that must keep working.",
+      "1": "Assets are grouped by function and criticality into zones.",
+      "2": "Each link between zones becomes a conduit with a named flow set.",
+      "3": "The firewalls and the IDMZ sit on the conduits that need them.",
+      "4": "A baseline of the new design makes a later change visible.",
+      "5": "The design is reviewed at each change and after an incident."
+    },
+    "acronyms": [
+      "IDMZ"
+    ],
+    "searchTerm": "plant segmentation design order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Set each situation to the network control that fits it best.",
+    "payload": {
+      "fields": [
+        {
+          "id": "vendor",
+          "label": "A vendor laptop must join the plant network for a service visit",
+          "options": [
+            {
+              "id": "cert",
+              "text": "Check a client certificate issued to that laptop"
+            },
+            {
+              "id": "maclist",
+              "text": "Check the laptop against an address list"
+            },
+            {
+              "id": "psk",
+              "text": "Give the laptop the plant wireless key"
+            }
+          ]
+        },
+        {
+          "id": "legacy",
+          "label": "A controller cannot run transport layer security (TLS) itself",
+          "options": [
+            {
+              "id": "clear",
+              "text": "Leave the controller link unencrypted"
+            },
+            {
+              "id": "gw",
+              "text": "End TLS at a gateway next to the controller"
+            },
+            {
+              "id": "console",
+              "text": "Rely on the browser session on the operator console"
+            }
+          ]
+        },
+        {
+          "id": "admin",
+          "label": "Administrators need a path to plant switches during an outage",
+          "options": [
+            {
+              "id": "prod",
+              "text": "Use a remote desktop on a plant server"
+            },
+            {
+              "id": "oob",
+              "text": "Use a separate out-of-band management network"
+            },
+            {
+              "id": "wifi",
+              "text": "Bridge in from the office wireless network"
+            }
+          ]
+        },
+        {
+          "id": "oneway",
+          "label": "Telemetry must go out to the business zone and nothing may return",
+          "options": [
+            {
+              "id": "diode",
+              "text": "A unidirectional gateway"
+            },
+            {
+              "id": "fw",
+              "text": "A firewall rule that permits outbound traffic"
+            },
+            {
+              "id": "proxy",
+              "text": "A two-way proxy in the buffer zone"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "vendor": "cert",
+        "legacy": "gw",
+        "admin": "oob",
+        "oneway": "diode"
+      }
+    },
+    "explanation": "Each field describes a property that only one option provides: a key held by the enrolled device, encryption that ends near a device that cannot run it, a management path separate from production, and a link that physically allows one direction.",
+    "partExplanations": {
+      "vendor": "A certificate proves the laptop holds the enrolled key.",
+      "legacy": "A gateway can run TLS on behalf of the controller.",
+      "admin": "Out-of-band management does not depend on the production network.",
+      "oneway": "A unidirectional gateway has no return path."
+    },
+    "acronyms": [
+      "TLS"
+    ],
+    "searchTerm": "network control per situation",
+    "status": "approved"
+  }
+]

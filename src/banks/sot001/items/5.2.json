@@ -1,1 +1,1313 @@
-[]
+[
+  {
+    "id": "so1-5-2-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 1,
+    "stem": "A technician reports that a pump behaves differently after a maintenance visit. Which record shows directly that the controller program was rewritten?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The historian trend of the pump flow across the whole shift"
+        },
+        {
+          "id": "b",
+          "text": "The function code log from the engineering workstation"
+        },
+        {
+          "id": "c",
+          "text": "The firewall session log at the plant edge for that hour"
+        },
+        {
+          "id": "d",
+          "text": "The HMI alarm log for the pump during the visit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The function code log records each download to a controller, with the time, the host and the version written. A trend shows the result on the process, not the cause. A firewall log shows that a session happened, not what it carried. An alarm log shows the symptom the operator saw.",
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "function code log program rewrite",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "At 02:14 the plant edge firewall logs an outbound session from a control-zone address to an outside host. The work-order system has no entry for it. What should the analyst do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Block every outbound session from the control zone at once"
+        },
+        {
+          "id": "b",
+          "text": "Reboot the switch that carries the session"
+        },
+        {
+          "id": "c",
+          "text": "Find the asset behind the address and check its change record"
+        },
+        {
+          "id": "d",
+          "text": "Wait for the next shift and ask the operator then"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The analyst must know which device opened the session and why before acting; an approved vendor update also opens outbound sessions, and the change record settles it. A blanket block can cut a control path the plant still needs. A reboot disturbs the process with no evidence. To wait leaves an unknown session open.",
+    "acronyms": [],
+    "searchTerm": "outbound session control zone triage",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A signature fires at every shift change, about 30 times a day, and each hit is the operator's own reporting tool. What is the right fix?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the reporting tool to the rule exceptions and test it"
+        },
+        {
+          "id": "b",
+          "text": "Turn the rule off and rely on the plant edge firewall"
+        },
+        {
+          "id": "c",
+          "text": "Raise the sensor threshold until the rule no longer fires"
+        },
+        {
+          "id": "d",
+          "text": "Block the reporting tool's address on the network sensor"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A narrow exception for one known tool cuts the noise and keeps the rule on every other write. Turning the rule off removes the detection with the noise. A threshold change hides low-volume attacks as well. Blocking the operator's tool stops the shift report and does not touch the cause.",
+    "acronyms": [],
+    "searchTerm": "tune signature shift change noise",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "Two weeks after a false alarm, an analyst disabled a signature that watched writes from the business network to the control zone. What did the plant lose?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The ability to block the write at the firewall"
+        },
+        {
+          "id": "b",
+          "text": "The packet capture of that path"
+        },
+        {
+          "id": "c",
+          "text": "The record of who signed in to the sensor"
+        },
+        {
+          "id": "d",
+          "text": "Warning of real writes along that path"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A disabled signature still sees traffic, so its only job, the warning, is gone. Firewall rules are a separate control and were not changed. Packet capture runs on the tap, not on the signature. Sign-in records come from the identity system, not from the rule.",
+    "acronyms": [],
+    "searchTerm": "disabled signature loss of warning",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "Switch logs and controller logs for the same event differ by 90 minutes. The team builds a timeline. What goes wrong?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The logs lose the address of the sender"
+        },
+        {
+          "id": "b",
+          "text": "Events fall in the wrong order"
+        },
+        {
+          "id": "c",
+          "text": "The records fail to load in the tool"
+        },
+        {
+          "id": "d",
+          "text": "The timestamps turn into text"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Two clocks that disagree put one event before another when it ran after. Addresses, loading and data types do not depend on the clock. The team corrects the offset before it compares the sources.",
+    "acronyms": [],
+    "searchTerm": "clock skew timeline wrong order",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "An analyst must read the values inside a write to a controller. Flow records are not enough. Which data does the analyst need?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The syslog feed from the control-zone sensor during that hour"
+        },
+        {
+          "id": "b",
+          "text": "The sign-in log of the jump host for the same shift"
+        },
+        {
+          "id": "c",
+          "text": "A full packet capture taken from a mirror port"
+        },
+        {
+          "id": "d",
+          "text": "The alarm count for the loop during the same shift"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Only a full packet capture keeps the payload, so the written values can be read. A flow record gives addresses, ports and byte counts but no content. Syslog and sign-in data show that something happened, not the values sent. An alarm count shows only the effect.",
+    "acronyms": [],
+    "searchTerm": "packet capture read written values",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A twenty-year-old controller cannot carry an endpoint agent, and the plant still must see attacks against it. What should the team use?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Passive monitoring on a tap, plus the switch and firewall logs"
+        },
+        {
+          "id": "b",
+          "text": "A host-based agent installed on the controller at the next shutdown"
+        },
+        {
+          "id": "c",
+          "text": "A weekly scan of the control zone launched from the business network"
+        },
+        {
+          "id": "d",
+          "text": "A new signature pack loaded on the controller"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A tap sees the traffic without touching the device, and the switch and firewall logs add the path and the session. No host agent can run on this device, and an install attempt is a change with its own risk. A business-to-control scan is exactly what the plant must not do. A controller cannot load a signature pack.",
+    "acronyms": [],
+    "searchTerm": "legacy controller passive monitoring tap",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 1,
+    "stem": "The plant must show which named person opened a session on a jump host. Which log answers that?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The historian archive"
+        },
+        {
+          "id": "b",
+          "text": "The AAA log for the jump host"
+        },
+        {
+          "id": "c",
+          "text": "The switch port counters"
+        },
+        {
+          "id": "d",
+          "text": "The controller program record"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The authentication, authorization and accounting (AAA) log ties each session to the account that signed in. The historian holds process values, not sessions. Port counters hold traffic volume. A program record holds logic versions, not people.",
+    "acronyms": [
+      "AAA"
+    ],
+    "searchTerm": "AAA log named session jump host",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "stem": "A security information and event management (SIEM) system raises 40 alerts at once. Which one does the analyst open first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The one with the highest count of repeated hits"
+        },
+        {
+          "id": "b",
+          "text": "The one from the newest sensor"
+        },
+        {
+          "id": "c",
+          "text": "The one with the longest description"
+        },
+        {
+          "id": "d",
+          "text": "The one about a write to a safety system"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A safety system holds the last barrier before harm, so an alert on it comes first. A high count can be noise from one rule. The age of a sensor and the length of a description say nothing about impact.",
+    "acronyms": [
+      "SIEM"
+    ],
+    "searchTerm": "SIEM alert triage safety first",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A team wants a playbook to block a suspicious address with no one at the screen. Where must the playbook stop and ask a person?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Before it writes the new alert into the case file on the server"
+        },
+        {
+          "id": "b",
+          "text": "Before it sends the alert to the shift lead by message"
+        },
+        {
+          "id": "c",
+          "text": "Before any step that changes a controller or a set point"
+        },
+        {
+          "id": "d",
+          "text": "Before it stores the collected evidence in the case share"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A write to a controller can move a valve or stop a pump, so the plant operator approves that step. A case note, a message and a stored file change nothing on the plant. Automation is safe up to the point where the process moves.",
+    "acronyms": [],
+    "searchTerm": "playbook stop before process write",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "The engineering workstation logs a service account sign-in at 03:00. No maintenance window is open. What is the analyst's next step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Check its session and endpoint records, then ask the owner"
+        },
+        {
+          "id": "b",
+          "text": "Disable the account and close the alert"
+        },
+        {
+          "id": "c",
+          "text": "Restart the workstation before the shift starts"
+        },
+        {
+          "id": "d",
+          "text": "Ignore it, because service accounts often sign in at night for backups"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The analyst gathers evidence and asks the owner, who knows whether a vendor task was booked. Disabling the account can stop a needed backup job and hides the cause. A restart destroys memory evidence. Service accounts do run at night, so the time alone is not a reason to close the alert.",
+    "acronyms": [],
+    "searchTerm": "service account night sign-in",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A switch in the control zone logs a new media access control (MAC) address on a port that should hold one device. What does the log show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A cable fault on that port"
+        },
+        {
+          "id": "b",
+          "text": "An unknown device joined the zone"
+        },
+        {
+          "id": "c",
+          "text": "A power loss in the cabinet"
+        },
+        {
+          "id": "d",
+          "text": "A firmware update on the switch"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A second hardware address on a single-device port means another device is now connected. A cable fault shows as a port that goes down and up with no new address. A power loss takes the whole cabinet down. A firmware update shows in the switch's own change record.",
+    "acronyms": [
+      "MAC"
+    ],
+    "searchTerm": "unexpected MAC address control port",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "stem": "The historian shows a set point change at 09:12. The operator says nobody touched the screen. What should the analyst compare?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The pump curve compared with the valve position"
+        },
+        {
+          "id": "b",
+          "text": "The alarm count compared with the shift report"
+        },
+        {
+          "id": "c",
+          "text": "The session log and the code log for that minute"
+        },
+        {
+          "id": "d",
+          "text": "The network map compared with the current asset list"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A change with no screen action came from a session or from logic, so the session log and the code log show which. A pump curve and an alarm count show the effect. The network map and the asset list name devices but do not record a write.",
+    "acronyms": [],
+    "searchTerm": "set point change no operator",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 1,
+    "stem": "Which finding is a hunting artifact rather than an alert?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A signature that fires on every known scan of the control zone"
+        },
+        {
+          "id": "b",
+          "text": "A firewall deny that the rule expected"
+        },
+        {
+          "id": "c",
+          "text": "A patch notice from the controller vendor"
+        },
+        {
+          "id": "d",
+          "text": "A scheduled task on a workstation that no work order explains"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A hunting artifact is a detail found by a person who went looking, and it has no rule behind it. A signature hit, an expected deny and a vendor notice all arrive as alerts or bulletins. The unexplained task is the finding the hunter must explain.",
+    "acronyms": [],
+    "searchTerm": "hunting artifact scheduled task",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 1,
+    "stem": "Why does the plant keep twelve months of firewall and sign-in logs when storage costs money?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An event may be found months after it happened"
+        },
+        {
+          "id": "b",
+          "text": "The logs make the plant run faster"
+        },
+        {
+          "id": "c",
+          "text": "The regulator reads them every morning"
+        },
+        {
+          "id": "d",
+          "text": "The logs replace the backup of the controller"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The plant often learns of an intrusion long after it started, and the old records are the only timeline left. Logs do not touch process speed. A regulator checks on request, not daily. A log is not a program backup.",
+    "acronyms": [],
+    "searchTerm": "log retention long timeline",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "The network performance monitor shows a steady traffic volume for each shift. How should the team use that baseline?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Set one alarm level for the whole plant"
+        },
+        {
+          "id": "b",
+          "text": "Alert when a shift departs from its own normal volume"
+        },
+        {
+          "id": "c",
+          "text": "Delete the baseline after each shift change"
+        },
+        {
+          "id": "d",
+          "text": "Compare the volume with the vendor's office network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Each shift has its own pattern, so a departure from that pattern is the signal. One level for the plant hides the quiet shifts and drowns the busy ones. A deleted baseline cannot be compared. A vendor office network has different work and different volume.",
+    "acronyms": [],
+    "searchTerm": "baseline shift traffic departure",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "Three operators use one shared sign-in for the HMI. The log shows actions but not names. What is the effect?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The log is too large to store"
+        },
+        {
+          "id": "b",
+          "text": "The screen updates more slowly"
+        },
+        {
+          "id": "c",
+          "text": "The plant loses the alarm history"
+        },
+        {
+          "id": "d",
+          "text": "No action can be tied to one person"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A shared account gives every action the same name, so an investigation cannot name a person. Log size, screen speed and alarm history are separate from who signed in. Named accounts fix the gap.",
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "shared account attribution loss",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "stem": "The alarm log shows the same low-level alarm 200 times a shift. Operators now silence the whole alarm group. What should the analyst do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Find the source of the repeat and remove it"
+        },
+        {
+          "id": "b",
+          "text": "Set the group to silent in the configuration"
+        },
+        {
+          "id": "c",
+          "text": "Tell the operators to read the log each shift"
+        },
+        {
+          "id": "d",
+          "text": "Move the alarm to a separate screen for the shift"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A repeat alarm that carries no action trains staff to ignore the group, so the cause must go. Silencing the group in configuration makes the habit permanent. Reading the log by hand does not fix the noise. A separate screen is still ignored when the cause stays.",
+    "acronyms": [],
+    "searchTerm": "alarm flood nuisance silencing",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A controller holds a new program with no approved change. Which TWO records show that a laptop sent it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The function code log on the engineering workstation"
+        },
+        {
+          "id": "b",
+          "text": "The program version record inside the controller"
+        },
+        {
+          "id": "c",
+          "text": "The historian trend for the pump"
+        },
+        {
+          "id": "d",
+          "text": "The HMI alarm history"
+        },
+        {
+          "id": "e",
+          "text": "The firewall deny count for the zone"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The workstation log names the download and the host; the controller record shows the version it now holds. The trend and the alarm history show the effect on the process. A deny count shows traffic that never arrived.",
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "prove program download two records",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "stem": "A control-zone signature fires on normal traffic. Which TWO actions tune it without losing coverage?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Disable the rule until the next quarterly review"
+        },
+        {
+          "id": "b",
+          "text": "Add the known reporting tool to the rule exceptions"
+        },
+        {
+          "id": "c",
+          "text": "Raise the sensor threshold to its maximum"
+        },
+        {
+          "id": "d",
+          "text": "Send a test write that must still fire the rule"
+        },
+        {
+          "id": "e",
+          "text": "Delete the other rules in the sensor set"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "A narrow exception removes the known noise, and a test write proves the rule still catches real ones. Disabling the rule loses the detection. A maximum threshold hides low-volume events. Deleting other rules throws away coverage.",
+    "acronyms": [],
+    "searchTerm": "tuning rule exception test",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "stem": "An auditor asks who moved a set point at 09:12. Which TWO logs are needed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The sign-in and session log for the engineering host"
+        },
+        {
+          "id": "b",
+          "text": "The firewall build log for the plant edge"
+        },
+        {
+          "id": "c",
+          "text": "The HMI audit trail for the operator screen"
+        },
+        {
+          "id": "d",
+          "text": "The historian trend of the flow value"
+        },
+        {
+          "id": "e",
+          "text": "The switch port counter for the zone"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The session log names the account that reached the host, and the screen audit trail shows whether the write came from the operator or from another path. The build log, the trend and the port counter show no person.",
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "who moved set point logs",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO findings show that the data from a sensor cannot be trusted?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The HMI screen shows the last value and no update time"
+        },
+        {
+          "id": "b",
+          "text": "The historian and the controller report the same value"
+        },
+        {
+          "id": "c",
+          "text": "The sensor clock runs 40 minutes behind the controller clock"
+        },
+        {
+          "id": "d",
+          "text": "The reading jumps each time the nearby motor starts"
+        },
+        {
+          "id": "e",
+          "text": "The sensor cable was replaced in the last shutdown"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c",
+        "d"
+      ]
+    },
+    "explanation": "A clock that disagrees puts the reading at the wrong moment in the timeline. A reading that moves with a motor shows electrical interference. Two sources that agree support trust. A frozen screen and a replaced cable need a look but show no bad value.",
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "sensor data untrusted signs",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each analysis task to the data source that answers it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Show that a controller program was rewritten"
+        },
+        {
+          "id": "p2",
+          "text": "Show who opened a session on a jump host"
+        },
+        {
+          "id": "p3",
+          "text": "Show what two hosts sent, byte for byte"
+        },
+        {
+          "id": "p4",
+          "text": "Show the volume of traffic to a vendor"
+        },
+        {
+          "id": "p5",
+          "text": "Show the value history of a flow loop"
+        },
+        {
+          "id": "p6",
+          "text": "Show that an endpoint started a new process"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Function code log"
+        },
+        {
+          "id": "c2",
+          "text": "Sign-in and accounting log"
+        },
+        {
+          "id": "c3",
+          "text": "Packet capture from a mirror port"
+        },
+        {
+          "id": "c4",
+          "text": "Flow records from the edge router"
+        },
+        {
+          "id": "c5",
+          "text": "Historian archive"
+        },
+        {
+          "id": "c6",
+          "text": "Endpoint detection log"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5",
+        "p6": "c6"
+      }
+    },
+    "explanation": "Each task needs the source that records that kind of fact. The code log holds downloads, the accounting log holds sessions, a capture holds content, flow records hold volume, the historian holds values, and the endpoint log holds processes.",
+    "partExplanations": {
+      "p1": "A download to a controller is written to the function code log.",
+      "p2": "The accounting log ties a session to an account.",
+      "p3": "Only a full capture keeps the payload.",
+      "p4": "Flow records count bytes and sessions by address.",
+      "p5": "The historian stores set points and measured values over time.",
+      "p6": "The endpoint log records the processes that start on a host."
+    },
+    "acronyms": [],
+    "searchTerm": "match task data source",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Use the log inventory to answer each question about this plant.",
+    "payload": {
+      "caption": "Log sources held by the plant",
+      "columns": [
+        "Source",
+        "Kind",
+        "Held for",
+        "Covers"
+      ],
+      "rows": [
+        [
+          "Plant edge firewall",
+          "Network",
+          "90 days",
+          "Sessions in and out of the plant"
+        ],
+        [
+          "Control-zone switch",
+          "Network",
+          "30 days",
+          "Port state and device addresses"
+        ],
+        [
+          "Historian",
+          "Process",
+          "5 years",
+          "Set points and measured values"
+        ],
+        [
+          "Engineering workstation code log",
+          "Process",
+          "1 year",
+          "Program writes to controllers"
+        ],
+        [
+          "Jump host sign-in log",
+          "Identity",
+          "1 year",
+          "Named sessions to control hosts"
+        ],
+        [
+          "Workstation disk image",
+          "Host",
+          "Case only",
+          "Files and start-up entries"
+        ]
+      ],
+      "fields": [
+        {
+          "id": "longest",
+          "label": "Which source holds the longest record of a set point?",
+          "options": [
+            {
+              "id": "hist",
+              "text": "The historian"
+            },
+            {
+              "id": "fw",
+              "text": "The plant edge firewall"
+            },
+            {
+              "id": "img",
+              "text": "The workstation disk image"
+            }
+          ]
+        },
+        {
+          "id": "network",
+          "label": "Which two sources hold network data?",
+          "options": [
+            {
+              "id": "fwsw",
+              "text": "The firewall and the switch"
+            },
+            {
+              "id": "histjh",
+              "text": "The historian and the jump host"
+            },
+            {
+              "id": "logimg",
+              "text": "The code log and the disk image"
+            }
+          ]
+        },
+        {
+          "id": "named",
+          "label": "Which source names the person who reached a controller?",
+          "options": [
+            {
+              "id": "jh",
+              "text": "The jump host sign-in log"
+            },
+            {
+              "id": "sw",
+              "text": "The control-zone switch"
+            },
+            {
+              "id": "code",
+              "text": "The code log"
+            }
+          ]
+        },
+        {
+          "id": "nine",
+          "label": "A change is found nine months later. Which two records can still show it?",
+          "options": [
+            {
+              "id": "codejh",
+              "text": "The code log and the jump host sign-in log"
+            },
+            {
+              "id": "fwhist",
+              "text": "The firewall and the historian"
+            },
+            {
+              "id": "swimg",
+              "text": "The switch and the disk image"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "longest": "hist",
+        "network": "fwsw",
+        "named": "jh",
+        "nine": "codejh"
+      }
+    },
+    "explanation": "The table shows the kind and the holding period of each source. Five years beats the others for a set point. Network data is the firewall and the switch. Only the sign-in log carries a name. At nine months the firewall (90 days), the switch (30 days) and a case-only image are gone, so the code log and the sign-in log remain.",
+    "partExplanations": {
+      "longest": "The historian holds process values for five years.",
+      "network": "Both the firewall and the switch are network sources.",
+      "named": "Only the sign-in log records the account behind a session.",
+      "nine": "Both records are held for a year, longer than nine months."
+    },
+    "acronyms": [],
+    "searchTerm": "log inventory retention questions",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Sort each record into the kind of data it holds.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Process data"
+        },
+        {
+          "id": "b2",
+          "text": "Network data"
+        },
+        {
+          "id": "b3",
+          "text": "Host data"
+        },
+        {
+          "id": "b4",
+          "text": "Identity data"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Function code log from the engineering workstation"
+        },
+        {
+          "id": "i2",
+          "text": "Historian trend for a flow loop"
+        },
+        {
+          "id": "i3",
+          "text": "Firewall session log at the plant edge"
+        },
+        {
+          "id": "i4",
+          "text": "Packet capture from a mirror port"
+        },
+        {
+          "id": "i5",
+          "text": "Start-up entries in the registry of the HMI computer"
+        },
+        {
+          "id": "i6",
+          "text": "File timeline from the workstation disk"
+        },
+        {
+          "id": "i7",
+          "text": "Sign-in log for the jump host"
+        },
+        {
+          "id": "i8",
+          "text": "Directory record of a service account"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b1",
+        "i3": "b2",
+        "i4": "b2",
+        "i5": "b3",
+        "i6": "b3",
+        "i7": "b4",
+        "i8": "b4"
+      }
+    },
+    "explanation": "Process data describes the plant and its logic. Network data describes traffic between hosts. Host data describes the state of a computer and its files. Identity data describes accounts and the people who use them.",
+    "partExplanations": {
+      "i1": "A program write is process data.",
+      "i2": "A historian trend is process data.",
+      "i3": "A firewall session is network data.",
+      "i4": "A capture is network data.",
+      "i5": "Registry start-up entries belong to the host.",
+      "i6": "A file timeline belongs to the host.",
+      "i7": "A sign-in record is identity data.",
+      "i8": "An account record is identity data."
+    },
+    "acronyms": [
+      "HMI"
+    ],
+    "searchTerm": "sort records by data kind",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of alert triage in the order an analyst should take them at this plant.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Decide to watch, escalate or contain, and record the reason"
+        },
+        {
+          "id": "s1",
+          "text": "Confirm that the alert is real and find the asset behind the address"
+        },
+        {
+          "id": "s6",
+          "text": "Close the alert with the evidence and tune the rule if it was noise"
+        },
+        {
+          "id": "s2",
+          "text": "Check whether a safety function or a live control loop is in the path"
+        },
+        {
+          "id": "s5",
+          "text": "Tell the plant operator before any action that changes the process"
+        },
+        {
+          "id": "s3",
+          "text": "Look at the session and change records for that asset"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The analyst confirms the alert and names the asset, then measures the safety impact, then reads the records before a decision. The decision is recorded, the operator is told before the plant changes, and the alert closes with evidence.",
+    "partExplanations": {
+      "0": "The asset behind the alert is the first fact to establish.",
+      "1": "A path to a safety function or a live loop raises the priority.",
+      "2": "Session and change records show whether the write was approved.",
+      "3": "The decision and its reason go on the record.",
+      "4": "The operator must know before anything moves on the plant.",
+      "5": "The alert closes with evidence, and a noisy rule is tuned."
+    },
+    "acronyms": [],
+    "searchTerm": "alert triage steps order",
+    "status": "approved"
+  }
+]

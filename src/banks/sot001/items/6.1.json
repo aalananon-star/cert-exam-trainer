@@ -1,1 +1,1250 @@
-[]
+[
+  {
+    "id": "so1-6-1-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A plant owner, a control-system vendor and a city response team all answer the same incident call. Each group uses different words for the stages of the response. What does one shared incident framework give them?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "One set of stage names that all three groups report against"
+        },
+        {
+          "id": "b",
+          "text": "A promise that the plant is back in service within one day"
+        },
+        {
+          "id": "c",
+          "text": "A list of the malware families that started the event"
+        },
+        {
+          "id": "d",
+          "text": "A rule that the vendor leads every technical decision"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A framework fixes the stage names, so status reports and handoffs mean the same thing to every group. It cannot promise a recovery time, because the damage sets that. It does not name malware, and it does not give leadership to the vendor; the plant keeps command.",
+    "acronyms": [],
+    "searchTerm": "shared incident framework stage names",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "Malicious traffic from a compromised engineering workstation is reaching a second control zone. The team changes a firewall rule to stop that path while it keeps looking for the cause. Which stage of the response is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Preparation"
+        },
+        {
+          "id": "b",
+          "text": "Containment"
+        },
+        {
+          "id": "c",
+          "text": "Eradication"
+        },
+        {
+          "id": "d",
+          "text": "Recovery"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Containment stops the spread of an event that is still active, and a firewall rule that cuts the path does exactly that. Preparation happens before the event. Eradication removes the cause, which the team has not found yet. Recovery puts service back, which is not the goal here.",
+    "acronyms": [],
+    "searchTerm": "containment stop spread firewall rule",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 1,
+    "stem": "The malware is gone from a historian server. The team restores its last known good image and confirms that trend data flows to the operator screens again. Which stage of the response is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Identification"
+        },
+        {
+          "id": "b",
+          "text": "Eradication"
+        },
+        {
+          "id": "c",
+          "text": "Recovery"
+        },
+        {
+          "id": "d",
+          "text": "Lessons learned"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Recovery returns the asset to service and proves that it works, which is the restore and the check on the trend data. Identification is the earlier work of confirming what happened. Eradication was the removal of the malware. Lessons learned looks back at the event after service returns.",
+    "acronyms": [],
+    "searchTerm": "recovery restore image confirm service",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A week after an incident, the team finds that the call tree named a manager who had left the company. The team adds a call-tree review to the yearly exercise. Which stage produces this change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Containment"
+        },
+        {
+          "id": "b",
+          "text": "Identification"
+        },
+        {
+          "id": "c",
+          "text": "Recovery"
+        },
+        {
+          "id": "d",
+          "text": "Lessons learned"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Lessons learned reviews the response and feeds the fixes back into preparation, and the new exercise step is that fix. Containment and identification are stages inside the event itself. Recovery restores service; it does not rewrite the call tree.",
+    "acronyms": [],
+    "searchTerm": "lessons learned call tree review",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "An operator reports that a pump started with no command. The team checks the log, the batch schedule and the maintenance ticket, and confirms that an attacker sent the command. Which stage of the response is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Containment"
+        },
+        {
+          "id": "b",
+          "text": "Identification"
+        },
+        {
+          "id": "c",
+          "text": "Recovery"
+        },
+        {
+          "id": "d",
+          "text": "Preparation"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Identification confirms that an event is real, scopes it and rules out an innocent cause, and the check of the logs and tickets does that. Containment would act to stop the spread. Recovery comes after the cause is removed. Preparation is the work done before any alert.",
+    "acronyms": [],
+    "searchTerm": "identification confirm real event scope",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "The team removes a malicious function block from a controller and reloads the verified program. Which stage of the response is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Containment"
+        },
+        {
+          "id": "b",
+          "text": "Recovery"
+        },
+        {
+          "id": "c",
+          "text": "Eradication"
+        },
+        {
+          "id": "d",
+          "text": "Preparation"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Eradication removes the cause, and deleting the malicious logic and reloading a clean program does that. Containment only limits the spread. Recovery returns the asset to normal service and watches it. Preparation is the earlier work of building the plan and the tools.",
+    "acronyms": [],
+    "searchTerm": "eradication remove malicious logic reload",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "What is the main purpose of the incident command structure in a response?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "One leader sets the objectives and each person has a defined role"
+        },
+        {
+          "id": "b",
+          "text": "Every responder reports to the plant manager and the vendor at once"
+        },
+        {
+          "id": "c",
+          "text": "The team writes a separate plan for each responder group"
+        },
+        {
+          "id": "d",
+          "text": "The technical staff decide who speaks to the public"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The command structure gives one leader, clear objectives and defined roles, so actions do not collide. Two bosses for each responder breaks unity of command. Separate plans per group lose the single set of objectives. Public messages belong to a named role, not to whoever is at the console.",
+    "acronyms": [],
+    "searchTerm": "incident command purpose roles objectives",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 3,
+    "stem": "A response step would open a cabinet next to a live 480-volt bus. Which command role reviews that step before anyone starts it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Liaison officer"
+        },
+        {
+          "id": "b",
+          "text": "Planning section chief"
+        },
+        {
+          "id": "c",
+          "text": "Finance section chief"
+        },
+        {
+          "id": "d",
+          "text": "Safety officer"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The safety officer watches the hazards of the work and can stop an action that puts people at risk, and the live bus is that risk. The liaison officer handles contact with outside groups. Planning writes the next plan, and finance tracks cost; none of them judges a work hazard.",
+    "acronyms": [],
+    "searchTerm": "safety officer review hazard live bus",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A regulator and an outside response team both need one contact inside the plant command. Which role is that?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Safety officer"
+        },
+        {
+          "id": "b",
+          "text": "Liaison officer"
+        },
+        {
+          "id": "c",
+          "text": "Operations section chief"
+        },
+        {
+          "id": "d",
+          "text": "Logistics section chief"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The liaison officer is the single point of contact for other organizations, so each outside group has one door into the command. The safety officer covers hazards, operations runs the hands-on work, and logistics supplies people and equipment.",
+    "acronyms": [],
+    "searchTerm": "liaison officer outside agency contact",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 1,
+    "stem": "Which command role carries out the hands-on response actions, such as isolating a switch port?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Planning section"
+        },
+        {
+          "id": "b",
+          "text": "Logistics section"
+        },
+        {
+          "id": "c",
+          "text": "Operations section"
+        },
+        {
+          "id": "d",
+          "text": "Finance and administration section"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The operations section does the tactical work, which includes isolating a port. Planning collects status and writes the next plan. Logistics brings people, parts and equipment. Finance and administration tracks cost and contracts.",
+    "acronyms": [],
+    "searchTerm": "operations section hands-on actions",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which command role collects the status from each zone and writes the plan for the next period?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Planning section"
+        },
+        {
+          "id": "b",
+          "text": "Operations section"
+        },
+        {
+          "id": "c",
+          "text": "Liaison officer"
+        },
+        {
+          "id": "d",
+          "text": "Safety officer"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Planning gathers the situation reports and turns them into the plan for the next period. Operations executes that plan. The liaison officer speaks to outside groups, and the safety officer judges hazards; neither writes the plan.",
+    "acronyms": [],
+    "searchTerm": "planning section status next plan",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "Strike teams are tired and the spare drives are gone. Which command role handles relief staff and new equipment?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Planning section"
+        },
+        {
+          "id": "b",
+          "text": "Finance and administration section"
+        },
+        {
+          "id": "c",
+          "text": "Operations section"
+        },
+        {
+          "id": "d",
+          "text": "Logistics section"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Logistics provides people, equipment and supplies, so it orders the drives and arranges the relief crews. Planning writes the plan. Finance pays the bills but does not source the parts. Operations uses the drives and the staff but does not procure them.",
+    "acronyms": [],
+    "searchTerm": "logistics relief staff spare equipment",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which command role tracks responder hours, vendor contracts and the cost of the event?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Logistics section"
+        },
+        {
+          "id": "b",
+          "text": "Finance and administration section"
+        },
+        {
+          "id": "c",
+          "text": "Planning section"
+        },
+        {
+          "id": "d",
+          "text": "Liaison officer"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Finance and administration keeps the cost record: hours, contracts and claims. Logistics moves the people and the supplies that the cost record describes. Planning tracks the incident status, and the liaison officer keeps contact with outside groups.",
+    "acronyms": [],
+    "searchTerm": "finance administration cost contracts hours",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 3,
+    "stem": "A plant, a city water department and a national agency all hold authority at one incident. They agree on one set of objectives and each keeps its own authority. Which command arrangement is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "One incident commander taken from the agency"
+        },
+        {
+          "id": "b",
+          "text": "A separate command post for each group"
+        },
+        {
+          "id": "c",
+          "text": "Unified command"
+        },
+        {
+          "id": "d",
+          "text": "A liaison officer who leads the response"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Unified command lets organizations with authority set shared objectives while each keeps its own power. One commander taken from the agency would remove the authority of the other two. Separate posts lose the shared objectives. A liaison officer makes contact; the role does not lead.",
+    "acronyms": [],
+    "searchTerm": "unified command shared authority objectives",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A plant adopts ICS4ICS for its operational technology (OT) incidents. What does this framework add?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A command structure with common roles for plant staff and cyber responders"
+        },
+        {
+          "id": "b",
+          "text": "A list of approved security products for a plant network"
+        },
+        {
+          "id": "c",
+          "text": "A fixed limit of four hours for the containment stage"
+        },
+        {
+          "id": "d",
+          "text": "A rule that only the vendor may speak to the press"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "ICS4ICS applies the emergency command model to an industrial cyber incident, so plant staff and outside responders share roles and terms. It is a structure, not a product list. It sets no clock for containment, because the process and the damage set the pace. Press contact stays with the command role that owns it.",
+    "acronyms": [
+      "ICS4ICS",
+      "OT"
+    ],
+    "searchTerm": "ICS4ICS shared roles industrial incident",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 3,
+    "stem": "A commander now directs eleven team leaders at once and misses two status reports. What does the command model advise?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Give every team leader a second commander to report to"
+        },
+        {
+          "id": "b",
+          "text": "Hold one long meeting at the start of each hour"
+        },
+        {
+          "id": "c",
+          "text": "Drop the status reports from the next plan"
+        },
+        {
+          "id": "d",
+          "text": "Add a layer so each leader directs a smaller group"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The model keeps the span of control small, about three to seven people under one leader, so the commander adds a layer and each new leader takes a group. A second commander for each leader breaks unity of command. Longer meetings do not reduce the number of reports. Dropping reports hides the problem.",
+    "acronyms": [],
+    "searchTerm": "span of control add layer",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 3,
+    "stem": "One framework gives containment, eradication and recovery their own stages. Another puts all three under a single stage. Which framework uses the single stage?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Preparation, Identification, Containment, Eradication, Recovery, and Lessons Learned (PICERL)"
+        },
+        {
+          "id": "b",
+          "text": "NIST Special Publication 800-61"
+        },
+        {
+          "id": "c",
+          "text": "The incident command structure"
+        },
+        {
+          "id": "d",
+          "text": "ICS4ICS"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "NIST Special Publication 800-61 groups containment, eradication and recovery as one stage after detection and analysis. PICERL keeps them apart as separate stages. The command structure and ICS4ICS set roles and terms; they are not phase models, so they do not group the stages either.",
+    "acronyms": [
+      "NIST",
+      "PICERL",
+      "ICS4ICS"
+    ],
+    "searchTerm": "NIST 800-61 containment eradication one stage",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "A new commander takes over at the start of a shift. What must the handover cover?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the list of open vendor tickets"
+        },
+        {
+          "id": "b",
+          "text": "The final cost estimate for the event"
+        },
+        {
+          "id": "c",
+          "text": "The objectives, the current status and the open safety issues"
+        },
+        {
+          "id": "d",
+          "text": "A new plan written from the first alert"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A transfer of command briefs the objectives, the situation and the safety issues, so the next commander starts from the same picture. Vendor tickets are one part of the status, not the whole. The cost estimate is not a command handover. A plan from the first alert is stale.",
+    "acronyms": [],
+    "searchTerm": "transfer of command briefing objectives safety",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO are principles of the incident command structure?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Each responder reports to one leader"
+        },
+        {
+          "id": "b",
+          "text": "Every group keeps its own stage names"
+        },
+        {
+          "id": "c",
+          "text": "A leader directs only a small number of people"
+        },
+        {
+          "id": "d",
+          "text": "The commander also leads the technical work"
+        },
+        {
+          "id": "e",
+          "text": "The plan is rewritten at every handover"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Unity of command gives each responder one leader, and a small span of control keeps that leader able to direct the work. Separate stage names defeat the shared language. A commander who also works the consoles cannot watch the whole event. A new plan at each handover loses the objectives already set.",
+    "acronyms": [],
+    "searchTerm": "incident command principles unity span",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO describe ICS4ICS?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives plant staff and outside cyber teams a shared command"
+        },
+        {
+          "id": "b",
+          "text": "It sets the maximum time allowed for containment"
+        },
+        {
+          "id": "c",
+          "text": "It uses roles and terms that responders know from emergencies"
+        },
+        {
+          "id": "d",
+          "text": "It replaces the plant safety rules during a response"
+        },
+        {
+          "id": "e",
+          "text": "It limits a response to one company"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "ICS4ICS puts plant staff and outside cyber teams under one command and borrows the roles and terms of emergency response, so a new team can join without a new vocabulary. It sets no time limit for a stage. Safety rules always stand, and the structure exists to bring more organizations in, not fewer.",
+    "acronyms": [
+      "ICS4ICS"
+    ],
+    "searchTerm": "ICS4ICS common roles emergencies",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about the PICERL stages are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Preparation comes before an incident starts"
+        },
+        {
+          "id": "b",
+          "text": "Containment and eradication are one stage"
+        },
+        {
+          "id": "c",
+          "text": "Lessons learned follows recovery"
+        },
+        {
+          "id": "d",
+          "text": "Identification is skipped when the cause is known"
+        },
+        {
+          "id": "e",
+          "text": "Recovery means the malware is removed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Preparation is the work done before an alert, and lessons learned looks back after recovery and feeds the next preparation. PICERL separates containment from eradication. A known cause still needs identification to set the scope. Removing malware is eradication, while recovery restores and confirms service.",
+    "acronyms": [
+      "PICERL"
+    ],
+    "searchTerm": "PICERL stages preparation lessons learned",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO describe the difference between an incident framework and a playbook?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The framework gives the stages and the roles"
+        },
+        {
+          "id": "b",
+          "text": "The playbook gives the exact steps for one scenario"
+        },
+        {
+          "id": "c",
+          "text": "The framework lists the phone number of each vendor"
+        },
+        {
+          "id": "d",
+          "text": "The playbook names the commander for every event"
+        },
+        {
+          "id": "e",
+          "text": "The framework removes the need for exercises"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The framework supplies the stages and the roles that every event shares, and a playbook adds the exact steps for one scenario such as a ransomware event on a historian. Contact lists live in the plan and the call tree. A commander is named at the time of the event. Frameworks still need exercises.",
+    "acronyms": [],
+    "searchTerm": "framework versus playbook stages steps",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the response to a wastewater plant incident in the order of the PICERL stages. The team already built its plan last year.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Remove the malicious logic and reload the verified program"
+        },
+        {
+          "id": "s1",
+          "text": "Write the call tree and the playbook, then exercise them"
+        },
+        {
+          "id": "s6",
+          "text": "Review the event and add the missing contact to the call tree"
+        },
+        {
+          "id": "s2",
+          "text": "Confirm that the odd valve movement is an attack and scope the zones it touched"
+        },
+        {
+          "id": "s5",
+          "text": "Restore the operator screens and confirm that the process data is correct"
+        },
+        {
+          "id": "s3",
+          "text": "Block the path from the engineering workstation to the second control zone"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The response follows the stages. Preparation writes and exercises the plan. Identification confirms the event and sets its scope. Containment blocks the path. Eradication removes the cause. Recovery restores the screens and checks the data. Lessons learned changes the plan for next time.",
+    "partExplanations": {
+      "0": "The plan and the call tree are the preparation stage.",
+      "1": "The team confirms the event and finds which zones it reached.",
+      "2": "The firewall change stops the spread while the cause is still present.",
+      "3": "The malicious logic is removed from the controller.",
+      "4": "Service returns and the team proves that the data is correct.",
+      "5": "The review feeds the missing contact back into preparation."
+    },
+    "acronyms": [
+      "PICERL"
+    ],
+    "searchTerm": "PICERL order wastewater response",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each task in the response to the command role that owns it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Sets the objectives for the next period and approves the plan"
+        },
+        {
+          "id": "p2",
+          "text": "Checks that a step will not expose staff to a plant hazard"
+        },
+        {
+          "id": "p3",
+          "text": "Keeps contact with the regulator and the outside response team"
+        },
+        {
+          "id": "p4",
+          "text": "Pulls the cable and isolates the switch port"
+        },
+        {
+          "id": "p5",
+          "text": "Collects the status of each zone and writes the next plan"
+        },
+        {
+          "id": "p6",
+          "text": "Orders replacement drives and arranges relief for the crews"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Incident commander"
+        },
+        {
+          "id": "c2",
+          "text": "Safety officer"
+        },
+        {
+          "id": "c3",
+          "text": "Liaison officer"
+        },
+        {
+          "id": "c4",
+          "text": "Operations section"
+        },
+        {
+          "id": "c5",
+          "text": "Planning section"
+        },
+        {
+          "id": "c6",
+          "text": "Logistics section"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5",
+        "p6": "c6"
+      }
+    },
+    "explanation": "The incident commander sets the objectives. The safety officer judges hazards. The liaison officer is the door to outside groups. Operations does the hands-on work. Planning writes the next plan. Logistics supplies people and equipment.",
+    "partExplanations": {
+      "p1": "Objectives and plan approval belong to the incident commander.",
+      "p2": "A hazard review is the safety officer's task.",
+      "p3": "Outside contact runs through the liaison officer.",
+      "p4": "Isolating a port is a tactical action for operations.",
+      "p5": "The next plan comes from the planning section.",
+      "p6": "Drives and relief crews are logistics."
+    },
+    "acronyms": [],
+    "searchTerm": "command roles match tasks",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each feature into the framework that provides it.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "PICERL"
+        },
+        {
+          "id": "b2",
+          "text": "Incident command structure"
+        },
+        {
+          "id": "b3",
+          "text": "ICS4ICS"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Six stages from preparation to lessons learned"
+        },
+        {
+          "id": "i2",
+          "text": "A safety officer and a liaison officer in the command"
+        },
+        {
+          "id": "i3",
+          "text": "A seat in the command for an outside cyber team"
+        },
+        {
+          "id": "i4",
+          "text": "Eradication as a stage of its own"
+        },
+        {
+          "id": "i5",
+          "text": "Each responder reports to one leader"
+        },
+        {
+          "id": "i6",
+          "text": "Terms that plant staff and responders share in an industrial event"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b3",
+        "i4": "b1",
+        "i5": "b2",
+        "i6": "b3"
+      }
+    },
+    "explanation": "PICERL is the stage model, so the six stages and a separate eradication stage belong to it. The command structure supplies the roles and the unity of command. ICS4ICS puts an outside cyber team into that command and gives plant staff and responders shared terms.",
+    "partExplanations": {
+      "i1": "The six stages are the PICERL model.",
+      "i2": "Both officers are command roles.",
+      "i3": "ICS4ICS brings an outside cyber team into the command.",
+      "i4": "PICERL keeps eradication apart from containment and recovery.",
+      "i5": "Unity of command is a command rule.",
+      "i6": "Shared terms for an industrial event are the ICS4ICS addition."
+    },
+    "acronyms": [
+      "PICERL",
+      "ICS4ICS"
+    ],
+    "searchTerm": "framework feature sort PICERL command ICS4ICS",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-1-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the framework element that fits each situation.",
+    "payload": {
+      "fields": [
+        {
+          "id": "authority",
+          "label": "Three organizations hold authority at one incident",
+          "options": [
+            {
+              "id": "unified",
+              "text": "Unified command"
+            },
+            {
+              "id": "city",
+              "text": "One commander from the city"
+            },
+            {
+              "id": "posts",
+              "text": "A separate command post for each group"
+            }
+          ]
+        },
+        {
+          "id": "stage",
+          "label": "A task asks for the stage name where the malicious logic is removed",
+          "options": [
+            {
+              "id": "erad",
+              "text": "Eradication"
+            },
+            {
+              "id": "rec",
+              "text": "Recovery"
+            },
+            {
+              "id": "prep",
+              "text": "Preparation"
+            }
+          ]
+        },
+        {
+          "id": "objectives",
+          "label": "A responder asks who sets the objectives for the next twelve hours",
+          "options": [
+            {
+              "id": "ic",
+              "text": "The incident commander"
+            },
+            {
+              "id": "liaison",
+              "text": "The liaison officer"
+            },
+            {
+              "id": "logistics",
+              "text": "The logistics section"
+            }
+          ]
+        },
+        {
+          "id": "secondplant",
+          "label": "A second plant joins the response next year",
+          "options": [
+            {
+              "id": "shared",
+              "text": "Both plants use one command structure with common roles"
+            },
+            {
+              "id": "regulator",
+              "text": "Both plants wait for the regulator to name a leader"
+            },
+            {
+              "id": "names",
+              "text": "Each plant keeps its own stage names"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "authority": "unified",
+        "stage": "erad",
+        "objectives": "ic",
+        "secondplant": "shared"
+      }
+    },
+    "explanation": "Shared authority calls for unified command. Removing the cause is eradication. The commander sets the objectives for each period. A second plant joins smoothly only through one structure with common roles and terms.",
+    "partExplanations": {
+      "authority": "Unified command keeps each agency's authority and sets shared objectives.",
+      "stage": "Eradication is the stage that removes the malicious logic.",
+      "objectives": "The incident commander sets the objectives and approves the plan.",
+      "secondplant": "A shared structure with common roles lets a second plant join without new terms."
+    },
+    "acronyms": [],
+    "searchTerm": "framework element choose situation",
+    "status": "approved"
+  }
+]

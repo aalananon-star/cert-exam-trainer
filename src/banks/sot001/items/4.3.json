@@ -1,1 +1,704 @@
-[]
+[
+  {
+    "id": "so1-4-3-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 1,
+    "stem": "A programmable logic controller (PLC) has a key switch with `RUN` and `PROGRAM` positions, and the key stays with the shift supervisor. What does the switch stop?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The controller from reporting faults to the operator screen" },
+        { "id": "b", "text": "A program change while the process is running" },
+        { "id": "c", "text": "The controller from restarting after a power loss" },
+        { "id": "d", "text": "The key from being copied by a visitor" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The key switch keeps the controller out of program mode unless a person with the key selects it, so logic cannot be edited while the process runs. Fault reporting and restart still work in run mode, and a key can be copied only if someone has it.",
+    "acronyms": ["PLC"],
+    "searchTerm": "PLC key switch run program",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 1,
+    "stem": "A controller cabinet has an unused Ethernet port that no task needs. The team fits a keyed port blocker. What does the blocker add?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Physical prevention of a cable going into that port" },
+        { "id": "b", "text": "Encryption of every frame that reaches the port" },
+        { "id": "c", "text": "A record of each connection attempt on the port" },
+        { "id": "d", "text": "A longer cable reach for the maintenance laptop" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A port blocker fills the socket so a cable cannot be inserted without the key. It does not encrypt traffic, log attempts or extend reach, because it has no electrical or software function.",
+    "acronyms": [],
+    "searchTerm": "port blocker unused port",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A panel computer boots from the first storage device it finds. Which setting stops an attacker from booting a removable copy of an operating system on it?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A setup password on the basic input/output system (BIOS) screen" },
+        { "id": "b", "text": "Full-disk encryption on the built-in drive" },
+        { "id": "c", "text": "Secure Boot with signed boot files" },
+        { "id": "d", "text": "A screen lock after two minutes of no activity" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Secure Boot checks the signature of each boot file against trusted keys, so unsigned code from a removable device will not start. A setup password only guards the settings menu, disk encryption protects the built-in drive, and a screen lock acts after the system has already booted.",
+    "acronyms": ["BIOS"],
+    "searchTerm": "secure boot removable media",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A controller must prove that its boot files are the ones the vendor shipped before it joins the plant network. Which hardware root supports that proof?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A second disk that holds a weekly copy of the system" },
+        { "id": "b", "text": "A locked cover over the network socket" },
+        { "id": "c", "text": "An antivirus agent on the engineering laptop" },
+        { "id": "d", "text": "A trusted platform module (TPM) that measures the boot files" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A trusted platform module stores measurements of the boot files in hardware, so the device can show that they match the expected values. A second disk, a socket cover and antivirus on another host do not measure this device's boot chain.",
+    "acronyms": ["TPM"],
+    "searchTerm": "TPM boot measurement root of trust",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A tamper seal on a controller cabinet door is found cut, but the door is closed and the plant runs normally. What should the team conclude?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Nothing, because the process is still running" },
+        { "id": "b", "text": "Someone opened the cabinet, so its settings need a check" },
+        { "id": "c", "text": "The seal failed because of its age alone" },
+        { "id": "d", "text": "A network scan cut the seal" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A cut seal is evidence that the cabinet was opened outside the procedure, and an attacker can change settings that still let the process run. Normal operation does not clear the finding, and a network scan cannot cut a physical seal.",
+    "acronyms": [],
+    "searchTerm": "tamper seal cabinet check",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A vendor ships a firmware update for a programmable logic controller (PLC) that controls a continuous process. What is the safest first step?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Install it on the production controller at the next shift change" },
+        { "id": "b", "text": "Install it on every controller of that model in the plant at once" },
+        { "id": "c", "text": "Test it on a spare controller of the same model, and keep a rollback path" },
+        { "id": "d", "text": "Ignore it, because the controller is working" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A spare unit of the same model shows whether the update runs the program and the process without risk to production, and a rollback path covers a failed update. Installing at scale or on the production unit first puts the process at risk, and ignoring the update leaves a known flaw in place.",
+    "acronyms": ["PLC"],
+    "searchTerm": "PLC firmware update test spare",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 1,
+    "stem": "An engineering workstation is stolen from a site office. Which control keeps its project files from being read on another machine?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Full-disk encryption with keys held outside the disk" },
+        { "id": "b", "text": "A setup password on the boot screen" },
+        { "id": "c", "text": "A cable lock through the desk" },
+        { "id": "d", "text": "A screen lock that starts after five minutes" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "With full-disk encryption the files stay unreadable when the disk is moved to another machine, unless the key is available. A setup password, a cable lock and a screen lock all deter use of the laptop itself but leave the disk readable once it is removed.",
+    "acronyms": [],
+    "searchTerm": "engineering laptop disk encryption theft",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "stem": "A controller fails and its replacement cannot be loaded with the original program and settings. Which practice would have prevented the delay?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A longer warranty on the failed controller" },
+        { "id": "b", "text": "A spare cable kept inside the cabinet" },
+        { "id": "c", "text": "A daily network scan of the controller" },
+        { "id": "d", "text": "A tested backup of the program and settings, stored off the device" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A tested backup gives the team a known-good program and settings to load onto the replacement, and the test proves the restore works. Warranty, a spare cable and a scan do not preserve the configuration.",
+    "acronyms": [],
+    "searchTerm": "controller configuration backup restore",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A controller offers a vendor debug service on a network port that no plant task uses. Which action closes the exposure at the device?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Block the port at the plant firewall only" },
+        { "id": "b", "text": "Change the password on the debug service" },
+        { "id": "c", "text": "Disable the service and fit a port blocker on the socket" },
+        { "id": "d", "text": "Watch the port with an intrusion detection system (IDS)" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Turning the service off removes the listener, and the blocker stops a cable from reaching the socket, so the exposure is closed on both layers. A firewall rule and an IDS leave the service alive for anyone inside the zone, and a password still leaves an open service.",
+    "acronyms": ["IDS"],
+    "searchTerm": "disable debug service port blocker",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "stem": "A technician downloads a new program and leaves the controller in `PROGRAM` mode. What is the main risk while the mode stays?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The controller runs the new program faster than before" },
+        { "id": "b", "text": "The process stops following its control logic" },
+        { "id": "c", "text": "The controller loses its network address" },
+        { "id": "d", "text": "The operator screen shows older alarms" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "In program mode the controller does not execute the process logic, so outputs stay where they are and the process no longer follows its control loop. Speed, addressing and alarm history are not changed by the mode.",
+    "acronyms": [],
+    "searchTerm": "PLC left in program mode risk",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "Which control best protects a controller cabinet in a busy production hall?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A locked cabinet with access limited to named maintenance staff" },
+        { "id": "b", "text": "A camera pointed along the aisle" },
+        { "id": "c", "text": "A sign on the door that asks people to keep out" },
+        { "id": "d", "text": "A weekly walkdown by the safety team" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A lock with a named access list stops unauthorised hands from reaching the controller at all. A camera and a walkdown detect or deter but still allow access, and a sign has no control over the door.",
+    "acronyms": [],
+    "searchTerm": "cabinet lock named access",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "stem": "A vendor must copy logs from an isolated controller to a laptop. Which practice keeps the controller safe?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Use any spare drive from the site office drawer" },
+        { "id": "b", "text": "Copy the logs onto the vendor's phone by cable" },
+        { "id": "c", "text": "Join the laptop to the plant network for the copy" },
+        { "id": "d", "text": "Use a dedicated, scanned and encrypted removable drive" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A drive that is dedicated to this job, scanned before use and encrypted in transit limits both the chance of bringing malware in and the harm of losing the logs. A loose spare drive or a phone is uncontrolled, and joining the plant network breaks the isolation.",
+    "acronyms": [],
+    "searchTerm": "removable media isolated controller logs",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 1,
+    "stem": "Which hardware setting stops the program in a controller's flash memory from being rewritten during normal operation?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The watchdog timer value" },
+        { "id": "b", "text": "The scan time limit" },
+        { "id": "c", "text": "The write-protect switch or key" },
+        { "id": "d", "text": "The brightness of the display" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A write-protect switch or key makes the memory read-only until someone with physical access changes it. The watchdog and scan time govern how the program runs, and display brightness has no effect on memory.",
+    "acronyms": [],
+    "searchTerm": "write protect switch flash memory",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "Before a controller accepts a firmware file, it checks a signature against a key stored in hardware. What does this check prove?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "That the file is smaller than the last one" },
+        { "id": "b", "text": "That the file came from the vendor and was not changed" },
+        { "id": "c", "text": "That the file will run faster on the controller" },
+        { "id": "d", "text": "That the file needs no testing before use" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A valid signature ties the file to the vendor key and shows that its contents match what the vendor signed. Size, speed and test effort are separate questions, and a signed file still needs a test on a spare unit before it reaches production.",
+    "acronyms": [],
+    "searchTerm": "signed firmware vendor key check",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "stem": "A plant takes a full image of each controller once a year. What is the main gap in that strategy?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The images are too large to store" },
+        { "id": "b", "text": "The images are encrypted" },
+        { "id": "c", "text": "The images sit on the controller they copy" },
+        { "id": "d", "text": "Changes made since the image are not covered" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A yearly image restores the plant to its state a year ago, so every set point, program change and tuning made since then is lost. Image size, encryption and location are separate design choices, not the gap this schedule creates.",
+    "acronyms": [],
+    "searchTerm": "backup schedule controller image gap",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "A contractor needs to open a controller cabinet for a scheduled task. Which control keeps that access limited and recorded?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A badge reader on the cabinet that is valid for the contractor's visit only" },
+        { "id": "b", "text": "A key kept in an open drawer beside the cabinet" },
+        { "id": "c", "text": "A camera in the corridor outside the hall" },
+        { "id": "d", "text": "A written promise from the contractor" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A badge reader tied to the visit grants access for that period and logs each opening. An open key, a distant camera and a promise do not limit who can open the cabinet or show when it was opened.",
+    "acronyms": [],
+    "searchTerm": "cabinet badge reader contractor access",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "An audit asks which controllers run firmware with a known flaw. Which record answers it?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The network diagram" },
+        { "id": "b", "text": "The alarm history" },
+        { "id": "c", "text": "A firmware and model inventory for each controller" },
+        { "id": "d", "text": "The maintenance shift rota" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The firmware and model inventory ties each device to the version it runs, which is what the flaw list needs. A network diagram shows paths, alarm history shows events, and a rota shows people, so none of them names the firmware.",
+    "acronyms": [],
+    "searchTerm": "firmware inventory audit model version",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["4.3"],
+    "difficulty": 1,
+    "stem": "Before a new panel is handed over, the integrator leaves the vendor debug header enabled. What should the plant do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Leave it, because the vendor may need it later" },
+        { "id": "b", "text": "Disable the debug interface or block it physically after commissioning" },
+        { "id": "c", "text": "Cover the header with tape and note it in the log" },
+        { "id": "d", "text": "Move the panel to a less used room" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A live debug interface lets anyone with physical access read or change the device without normal controls, so it is closed once commissioning ends. Leaving it active keeps the exposure, a note or tape does not stop a cable, and moving the panel only changes who can reach it.",
+    "acronyms": [],
+    "searchTerm": "debug interface disable commissioning",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "Which TWO controls protect a controller's boot process from tampering?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Secure Boot that checks signed boot files" },
+        { "id": "b", "text": "A longer patch cable to the cabinet switch" },
+        { "id": "c", "text": "A trusted platform module (TPM) that measures the boot files" },
+        { "id": "d", "text": "A spare power supply in the cabinet" },
+        { "id": "e", "text": "A screen lock on the operator console" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "Secure Boot blocks unsigned boot code, and a trusted platform module records measurements that show whether the boot files changed. Cable length, a spare supply and a screen lock do not act on the boot chain.",
+    "acronyms": ["TPM"],
+    "searchTerm": "boot integrity secure boot TPM",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "stem": "Which TWO practices make a controller backup usable after a failure?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Keep the only copy on the controller itself" },
+        { "id": "b", "text": "Store a copy away from the plant" },
+        { "id": "c", "text": "Take one backup at commissioning and never again" },
+        { "id": "d", "text": "Test the restore on a spare unit" },
+        { "id": "e", "text": "Delete older copies to save space" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "A copy held away from the plant survives a fire or a lost cabinet, and a test restore proves the files load and run. A copy on the failed device, a backup that never changes and deleted history all leave the team without a usable copy.",
+    "acronyms": [],
+    "searchTerm": "controller backup offsite test restore",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.3"],
+    "difficulty": 1,
+    "stem": "Which TWO jobs does a keyed port blocker do on an unused network port?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Encrypt the traffic that reaches the port" },
+        { "id": "b", "text": "Record every connection attempt on the port" },
+        { "id": "c", "text": "Block a cable from being inserted into the socket" },
+        { "id": "d", "text": "Raise the link speed of the port for maintenance" },
+        { "id": "e", "text": "Show that the port is deliberately out of use" }
+      ]
+    },
+    "answer": { "correct": ["c", "e"] },
+    "explanation": "The blocker fills the socket so a cable cannot enter without the key, and its presence marks the port as intentionally closed. It has no electrical or software function, so it cannot encrypt, log or change speed.",
+    "acronyms": [],
+    "searchTerm": "port blocker jobs unused socket",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "stem": "Which TWO settings reduce what a stolen engineering laptop reveals?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Full-disk encryption on the internal drive" },
+        { "id": "b", "text": "A company wallpaper on the desktop" },
+        { "id": "c", "text": "A longer power cable in the travel bag" },
+        { "id": "d", "text": "A firmware password that blocks boot from another device" },
+        { "id": "e", "text": "A louder alarm on the office door" }
+      ]
+    },
+    "answer": { "correct": ["a", "d"] },
+    "explanation": "Disk encryption keeps the files unreadable off the device, and a firmware password stops a boot from another disk or drive. A wallpaper, a cable and an office alarm do not protect the data once the laptop is gone.",
+    "acronyms": [],
+    "searchTerm": "stolen laptop encryption firmware password",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the hardware setting or control that fits each situation.",
+    "payload": {
+      "fields": [
+        {
+          "id": "mode",
+          "label": "Key switch position for a controller that must run the process now",
+          "options": [
+            { "id": "run", "text": "Run" },
+            { "id": "program", "text": "Program" },
+            { "id": "remote", "text": "Remote program" }
+          ]
+        },
+        {
+          "id": "unused",
+          "label": "Control for an unused network socket in a cabinet",
+          "options": [
+            { "id": "locker", "text": "Keyed port locker" },
+            { "id": "mirror", "text": "Mirror port" },
+            { "id": "trunk", "text": "Trunk port" }
+          ]
+        },
+        {
+          "id": "boot",
+          "label": "Setting that lets the panel computer start only vendor-signed files",
+          "options": [
+            { "id": "on", "text": "Secure Boot on" },
+            { "id": "off", "text": "Secure Boot off" },
+            { "id": "legacy", "text": "Legacy boot on" }
+          ]
+        },
+        {
+          "id": "firmware",
+          "label": "Device to use first for a new firmware release",
+          "options": [
+            { "id": "spare", "text": "A spare controller of the same model" },
+            { "id": "prod", "text": "The production controller in the shift change" },
+            { "id": "all", "text": "Every controller of that model at once" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "mode": "run", "unused": "locker", "boot": "on", "firmware": "spare" } },
+    "explanation": "A running process needs the controller in run mode, an unused socket needs a keyed blocker, signed boot files need Secure Boot, and a new firmware release goes to a spare unit before production.",
+    "partExplanations": {
+      "mode": "Run mode executes the control logic, which is what a live process needs.",
+      "unused": "A keyed locker blocks the unused socket until someone with the key needs it.",
+      "boot": "Secure Boot checks signatures, so only vendor-signed files start.",
+      "firmware": "A spare unit of the same model shows whether the release works without risking production."
+    },
+    "acronyms": [],
+    "searchTerm": "hardware setting scenarios config",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each risk at a controller cabinet to the hardware control that reduces it.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "A visitor plugs a laptop into an unused network socket" },
+        { "id": "p2", "text": "A cabinet door is opened between inspections and no one notices" },
+        { "id": "p3", "text": "A boot file is replaced with a modified copy" },
+        { "id": "p4", "text": "A technician changes controller logic during a live process" },
+        { "id": "p5", "text": "A controller is replaced and the program must be restored" },
+        { "id": "p6", "text": "A contractor opens the cabinet outside the agreed visit" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "Keyed port blocker" },
+        { "id": "c2", "text": "Tamper-evident seal" },
+        { "id": "c3", "text": "Secure Boot with a trusted platform module (TPM)" },
+        { "id": "c4", "text": "Key switch kept by the supervisor" },
+        { "id": "c5", "text": "Tested backup of program and settings" },
+        { "id": "c6", "text": "Badge reader on the cabinet door" }
+      ]
+    },
+    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5", "p6": "c6" } },
+    "explanation": "Each control acts on one risk: a filled socket, a seal that shows an opening, signed boot files, a key that gates mode changes, a saved copy and a reader that limits and records entry.",
+    "partExplanations": {
+      "p1": "The blocker stops the cable at the socket.",
+      "p2": "A cut seal shows that the door was opened.",
+      "p3": "Secure Boot with measured boot files rejects the modified copy.",
+      "p4": "Without the key the switch cannot leave run mode.",
+      "p5": "A tested backup gives the replacement its program and settings.",
+      "p6": "The badge reader allows the visit period and records each opening."
+    },
+    "acronyms": ["TPM"],
+    "searchTerm": "hardware control risk match",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["4.3"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each control into the hardware job it does.",
+    "payload": {
+      "buckets": [
+        { "id": "port", "text": "Physical interface protection" },
+        { "id": "boot", "text": "Boot integrity" },
+        { "id": "backup", "text": "Backup and media" },
+        { "id": "tamper", "text": "Tamper detection" }
+      ],
+      "items": [
+        { "id": "i1", "text": "A keyed blocker in an unused network socket" },
+        { "id": "i2", "text": "A seal that shows a cut when the cabinet opens" },
+        { "id": "i3", "text": "A firmware file signed by the vendor" },
+        { "id": "i4", "text": "A weekly copy of controller settings kept off site" },
+        { "id": "i5", "text": "A debug header disabled after commissioning" },
+        { "id": "i6", "text": "A chassis switch that logs when the cover is removed" }
+      ]
+    },
+    "answer": { "placements": { "i1": "port", "i2": "tamper", "i3": "boot", "i4": "backup", "i5": "port", "i6": "tamper" } },
+    "explanation": "The blocker and the closed debug header act on physical interfaces. The seal and the chassis switch report an opening, so they detect tampering. The signed file protects what the device boots, and the off-site copy is backup.",
+    "partExplanations": {
+      "i1": "The blocker closes an unused socket.",
+      "i2": "A seal shows that someone opened the cabinet.",
+      "i3": "A signature is checked during boot.",
+      "i4": "An off-site copy is a backup of settings.",
+      "i5": "A disabled header closes a physical path into the device.",
+      "i6": "A chassis switch reports that the cover was opened."
+    },
+    "acronyms": [],
+    "searchTerm": "hardware control jobs sort",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-3-data-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-data",
+    "objectiveIds": ["4.3"],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "A plant reviews the firmware and backup state of four controllers. Use the table to answer each part.",
+    "payload": {
+      "caption": "Controller firmware and backup review",
+      "columns": ["Controller", "Model", "Firmware", "Approved", "Last backup", "Backup copy"],
+      "rows": [
+        ["C-01", "Acme 300", "4.2.1", "4.2.1", "2 days ago", "Off site"],
+        ["C-02", "Acme 300", "4.0.9", "4.2.1", "40 days ago", "Off site"],
+        ["C-03", "Beta 7", "3.8.0", "3.8.0", "9 days ago", "On the controller only"],
+        ["C-04", "Beta 7", "3.8.1", "3.8.0", "1 day ago", "Off site"]
+      ],
+      "fields": [
+        {
+          "id": "behind",
+          "label": "Controller whose firmware is behind the approved version",
+          "options": [
+            { "id": "c1", "text": "C-01" },
+            { "id": "c2", "text": "C-02" },
+            { "id": "c3", "text": "C-03" },
+            { "id": "c4", "text": "C-04" }
+          ]
+        },
+        {
+          "id": "oldest",
+          "label": "Controller with the oldest backup",
+          "options": [
+            { "id": "c1", "text": "C-01" },
+            { "id": "c2", "text": "C-02" },
+            { "id": "c3", "text": "C-03" },
+            { "id": "c4", "text": "C-04" }
+          ]
+        },
+        {
+          "id": "only",
+          "label": "Controller whose only backup sits on the device",
+          "options": [
+            { "id": "c1", "text": "C-01" },
+            { "id": "c2", "text": "C-02" },
+            { "id": "c3", "text": "C-03" },
+            { "id": "c4", "text": "C-04" }
+          ]
+        },
+        {
+          "id": "action",
+          "label": "Best next step for C-02",
+          "options": [
+            { "id": "now", "text": "Update the firmware during the current shift" },
+            { "id": "plan", "text": "Test the approved firmware on a spare, then update in a planned window" },
+            { "id": "backup", "text": "Take a new backup and leave the firmware as it is" },
+            { "id": "none", "text": "Record that the controller is already current" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "behind": "c2", "oldest": "c2", "only": "c3", "action": "plan" } },
+    "explanation": "C-02 runs 4.0.9 while 4.2.1 is approved, and its backup is the oldest at 40 days. C-03 keeps its only copy on the controller, so a device failure would lose it. C-02 needs a tested update in a planned window, not a same-shift change.",
+    "partExplanations": {
+      "behind": "C-02 runs 4.0.9 against the approved 4.2.1; C-04 runs a later build, not an earlier one.",
+      "oldest": "Forty days is longer than 9, 2 or 1 day.",
+      "only": "C-03 lists its backup as on the controller only.",
+      "action": "The update is tested on a spare first and then run in a planned window."
+    },
+    "acronyms": [],
+    "searchTerm": "firmware backup review table",
+    "status": "approved"
+  }
+]

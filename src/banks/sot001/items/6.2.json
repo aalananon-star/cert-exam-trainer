@@ -1,1 +1,1248 @@
-[]
+[
+  {
+    "id": "so1-6-2-mcq-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "stem": "An odd valve movement follows a network alert from a control-zone switch. Who must work the event?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The cyber team alone, because the alert came from a network device"
+        },
+        {
+          "id": "b",
+          "text": "The plant operators alone, because the valve is plant equipment"
+        },
+        {
+          "id": "c",
+          "text": "Both the plant operators and the cyber team, in one response"
+        },
+        {
+          "id": "d",
+          "text": "The vendor that built the valve, under its support contract"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A cyber event in a plant is also a physical event, because a wrong valve command can hurt people or the process. The two teams must work one response, not two. The cyber team cannot judge the process, and the operators cannot read the network. The vendor holds the equipment knowledge but not the response.",
+    "acronyms": [],
+    "searchTerm": "cyber and physical response one team",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 1,
+    "stem": "A responder must pull a card from a controller cabinet during an incident. Which precaution protects the card from electrostatic discharge?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A grounded wrist strap and a grounded mat"
+        },
+        {
+          "id": "b",
+          "text": "Insulated gloves that are rated for line voltage"
+        },
+        {
+          "id": "c",
+          "text": "An open cabinet door to let the heat out"
+        },
+        {
+          "id": "d",
+          "text": "A magnet held against the card edge"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A grounded wrist strap and mat carry a static charge away from the card before it can damage the circuits. Voltage-rated gloves protect a person from shock, not the card from static. An open door changes the airflow and adds dust. A magnet erases data and damages the card.",
+    "acronyms": [
+      "ESD"
+    ],
+    "searchTerm": "electrostatic discharge wrist strap card",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-003",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A plant confirms a compromise in its water treatment control system. The executive crisis team meets. Which decision belongs to that team and not to the incident commander?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Which switch port carries the malicious traffic"
+        },
+        {
+          "id": "b",
+          "text": "Whether to stop supply to the city for a day"
+        },
+        {
+          "id": "c",
+          "text": "Which log shows the first sign of the event"
+        },
+        {
+          "id": "d",
+          "text": "How to remove the loader from the controller"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Stopping supply is a business and public decision, so the crisis team owns it and the incident commander advises. Finding a switch port, reading a log and removing a loader are technical tasks inside the response. The commander runs those tasks and does not set the supply policy.",
+    "acronyms": [],
+    "searchTerm": "crisis team business decision stop supply",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-004",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "During an incident, the control room loses its normal power feed. Who confirms that the backup supply and the room cooling are working?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The cyber analyst who owns the firewall rules"
+        },
+        {
+          "id": "b",
+          "text": "The plant manager who owns the production plan"
+        },
+        {
+          "id": "c",
+          "text": "The vendor who owns the controller firmware"
+        },
+        {
+          "id": "d",
+          "text": "The engineer who owns the building systems"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Power feeds, cooling and generators sit with the facilities role, so that engineer checks them and reports to the response. The cyber analyst works the network, the plant manager owns output, and the vendor supports the controller. None of them owns the building plant.",
+    "acronyms": [],
+    "searchTerm": "facilities role backup power control room",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-005",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "The security operations center wants to block a port that feeds an operator screen. What must happen before the block?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The block runs at once, before the spread grows"
+        },
+        {
+          "id": "b",
+          "text": "The vendor must approve the block in writing"
+        },
+        {
+          "id": "c",
+          "text": "Plant owner approval, with a rollback plan"
+        },
+        {
+          "id": "d",
+          "text": "The block waits for the next scheduled audit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The block can blind an operator and stop a process, so the plant owner approves it and the team keeps a way back. A fast block with no plant view can cause the outage it tries to prevent. The vendor has no say over the plant network, and an audit is far too late.",
+    "acronyms": [
+      "SOC"
+    ],
+    "searchTerm": "SOC block port plant owner approval",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-006",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 1,
+    "stem": "Two neighboring utilities sign an agreement to lend each other operators and spare parts. What does this agreement give during an incident?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Help that is arranged before the event"
+        },
+        {
+          "id": "b",
+          "text": "A guarantee that no incident will spread"
+        },
+        {
+          "id": "c",
+          "text": "A rule that both plants share one network"
+        },
+        {
+          "id": "d",
+          "text": "A lower price for replacement controllers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A mutual aid agreement sets the terms before anyone needs them, so help arrives without a new contract. It cannot stop an incident from spreading and does not merge the two networks, which would add risk. It is not a buying contract for controllers.",
+    "acronyms": [],
+    "searchTerm": "mutual aid agreement neighboring utility",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-007",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A water sector body sends an early warning about a campaign against pumping stations. What makes that warning useful to a plant?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It names the group behind the campaign"
+        },
+        {
+          "id": "b",
+          "text": "It comes from a trusted sector source"
+        },
+        {
+          "id": "c",
+          "text": "It replaces the plant incident plan"
+        },
+        {
+          "id": "d",
+          "text": "It proves the plant is already hit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A sector sharing group knows the equipment and the operators, so its warning is trusted and fits the plant. The name of a group adds little to a defence decision. A warning never replaces a plan, and it does not prove that this plant is compromised.",
+    "acronyms": [
+      "ISAC"
+    ],
+    "searchTerm": "sector sharing body early warning",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-008",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "What does an incident response retainer buy before an event?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A promise the plant never pays for recovery"
+        },
+        {
+          "id": "b",
+          "text": "A license to run any tool on the control network"
+        },
+        {
+          "id": "c",
+          "text": "A named team, a response time and plant access"
+        },
+        {
+          "id": "d",
+          "text": "A guarantee the regulator waives its report"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A retainer names the team, agrees how fast it arrives, and does the plant onboarding while the plant is calm. It does not pay for the recovery, and its tools still need plant approval. No contract can waive a regulator's report.",
+    "acronyms": [],
+    "searchTerm": "incident response retainer team response time",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-009",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "stem": "An operator sees the mouse pointer move on a control screen while no one sits at the desk. What is the first step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reboot the operator workstation right away"
+        },
+        {
+          "id": "b",
+          "text": "Wait for a second sign before any report"
+        },
+        {
+          "id": "c",
+          "text": "Email the vendor support desk"
+        },
+        {
+          "id": "d",
+          "text": "Tell the supervisor and start the call tree"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The pointer can mean a remote intruder, so the supervisor hears it at once and the call tree brings the right people. A reboot destroys the evidence and may not remove the access. Waiting risks a process command, and an email is far too slow.",
+    "acronyms": [],
+    "searchTerm": "escalation first step pointer moving",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-010",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A confirmed compromise stops a plant for six hours. Which notification does the plant's operating permit require?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Report it to the regulator in the set time"
+        },
+        {
+          "id": "b",
+          "text": "Report it to the neighboring plant"
+        },
+        {
+          "id": "c",
+          "text": "Report it to the software vendor support desk"
+        },
+        {
+          "id": "d",
+          "text": "Report it to the trade press"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The permit sets a report to the regulator, with a deadline that starts when the plant confirms the event. A neighbor, a vendor or a newspaper may hear of it later, but none of them is the permit duty. Missing the regulator's deadline is a violation of its own.",
+    "acronyms": [],
+    "searchTerm": "mandatory report regulator permit deadline",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-011",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "Police ask for the compromised controller as evidence. What should the plant do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Power the controller down and hand it over"
+        },
+        {
+          "id": "b",
+          "text": "Copy memory and program, log the custody chain"
+        },
+        {
+          "id": "c",
+          "text": "Wipe the controller so no malicious code leaves"
+        },
+        {
+          "id": "d",
+          "text": "Reflash the controller to the vendor version"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A copy of memory and program gives the police usable evidence and the plant a record of what it held. A chain of custody log shows who handled what. Powering down, wiping or reflashing destroys the very data the case needs, and a wipe also removes the proof for the plant.",
+    "acronyms": [],
+    "searchTerm": "chain of custody controller evidence copy",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-012",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 1,
+    "stem": "A cabinet door at a substation is found forced open, with no sign of a network event. What response fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A site check and a review of reachable ports"
+        },
+        {
+          "id": "b",
+          "text": "A restart of every device in the cabinet, one by one"
+        },
+        {
+          "id": "c",
+          "text": "A malware scan of the historian server"
+        },
+        {
+          "id": "d",
+          "text": "No action until a network alert appears"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A forced door is a physical event, so the team checks the site and works out which ports and devices the person could reach. A restart hides what changed and can fail a process. The historian is not the target, and waiting for a network alert ignores the physical sign.",
+    "acronyms": [],
+    "searchTerm": "forced cabinet door physical response",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-013",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "stem": "The incident commander wants to keep the plant running, and the crisis team wants to stop it. Who decides?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The incident commander, who owns the response"
+        },
+        {
+          "id": "b",
+          "text": "The vendor, which knows the equipment"
+        },
+        {
+          "id": "c",
+          "text": "The crisis team, which owns the business call"
+        },
+        {
+          "id": "d",
+          "text": "The regulator, which owns the permit"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Production stops are a business decision, so the crisis team sets the call and the commander carries it out. The commander runs the response inside that call. The vendor and the regulator have no authority over the plant's output.",
+    "acronyms": [],
+    "searchTerm": "crisis team versus incident commander decision",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-014",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "Before a technician touches an input/output card in a panel, what does the technician connect?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A spare card for the same slot"
+        },
+        {
+          "id": "b",
+          "text": "A laptop connected to the controller port"
+        },
+        {
+          "id": "c",
+          "text": "A meter across the card supply"
+        },
+        {
+          "id": "d",
+          "text": "A wrist strap on a grounded point"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The wrist strap on a grounded panel point takes static charge off the technician before it reaches the card. A spare card is equipment, not protection. A laptop can carry its own risk, and a meter reads voltage but does not remove static.",
+    "acronyms": [
+      "ESD"
+    ],
+    "searchTerm": "ESD card swap grounded wrist strap",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-015",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A cyber team and a plant team work the same incident. Which arrangement keeps the handoffs clear?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Two bridges, one per team, with hourly email updates"
+        },
+        {
+          "id": "b",
+          "text": "One bridge with both teams and a shared log"
+        },
+        {
+          "id": "c",
+          "text": "One bridge led by the outside response firm"
+        },
+        {
+          "id": "d",
+          "text": "A chat channel that only the cyber team reads"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "One bridge with a shared event log gives every decision a time and an owner, and both teams hear it. Two bridges split the facts, and hourly email is too slow for a live process. An outside firm can advise but not lead the plant, and a channel read by one side is not a handoff.",
+    "acronyms": [],
+    "searchTerm": "joint bridge shared log handoff",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-016",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "stem": "The plant must replace two damaged controllers. Why does the property insurer want notice before the repair?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The policy may set the repair and the cover"
+        },
+        {
+          "id": "b",
+          "text": "The insurer owns the controller firmware"
+        },
+        {
+          "id": "c",
+          "text": "The insurer must approve the network design"
+        },
+        {
+          "id": "d",
+          "text": "The insurer reports the event to the regulator"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The policy can name the accepted repair method and what it pays, so early notice keeps the claim valid. The insurer does not own the firmware, design the network or report for the plant. Those duties stay with the vendor and the plant.",
+    "acronyms": [],
+    "searchTerm": "property insurer notice before repair",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-017",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 1,
+    "stem": "A peer utility sends two operators under a mutual aid agreement. What do they need first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Full admin rights on the control network"
+        },
+        {
+          "id": "b",
+          "text": "A copy of the plant's insurance policy"
+        },
+        {
+          "id": "c",
+          "text": "A briefing and a local buddy for each one"
+        },
+        {
+          "id": "d",
+          "text": "A signed change request for the plant"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The visitors know their own plant, not this one, so a briefing and a buddy keep them safe and useful. Full admin rights hand an outsider more power than the job needs. The insurance policy and a change request matter, but not before the briefing.",
+    "acronyms": [],
+    "searchTerm": "mutual aid visiting operators briefing buddy",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-018",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "Before a plant sends its indicators to the sector sharing body, what should it remove?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The date and time of each event"
+        },
+        {
+          "id": "b",
+          "text": "The file hashes of the malware"
+        },
+        {
+          "id": "c",
+          "text": "The names of the protocols in use"
+        },
+        {
+          "id": "d",
+          "text": "Plant and customer identifiers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Names, addresses and account details can identify the plant or its customers, so they come out before a share. Dates, hashes and protocol names help other plants and carry little risk. The sharing rules of the sector body decide what else stays private.",
+    "acronyms": [
+      "ISAC"
+    ],
+    "searchTerm": "sanitize indicators before sharing sector",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-019",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO duties belong to the crisis management team during a plant incident?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Decide whether to stop supply to customers"
+        },
+        {
+          "id": "b",
+          "text": "Analyze the memory image of a controller"
+        },
+        {
+          "id": "c",
+          "text": "Approve public statements about the event"
+        },
+        {
+          "id": "d",
+          "text": "Pull the cable from the infected switch port"
+        },
+        {
+          "id": "e",
+          "text": "Write the detection rule for the loader"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The crisis team owns the business and public side: supply to customers and the words the company uses. Memory analysis, cable pulls and detection rules are technical work for the response team. Mixing the two slows both.",
+    "acronyms": [],
+    "searchTerm": "crisis team duties supply statements",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-020",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO steps make a joint cyber and physical response work on a plant site?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Give the cyber team a safety briefing before it enters"
+        },
+        {
+          "id": "b",
+          "text": "Keep the site guards out of the incident bridge"
+        },
+        {
+          "id": "c",
+          "text": "Put one commander over the cyber and physical tasks"
+        },
+        {
+          "id": "d",
+          "text": "Let each team keep its own separate event log"
+        },
+        {
+          "id": "e",
+          "text": "Treat the site event as unrelated to the network alert"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A safety briefing keeps the cyber team from a hazard it cannot see, and one commander keeps the two halves of the response in step. Guards bring what they saw to the bridge. Two logs and two stories lose a fact that links the events.",
+    "acronyms": [],
+    "searchTerm": "joint cyber physical response safety commander",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-021",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO reasons support a contract with an outside incident response firm?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The team is cleared for the plant and its rules"
+        },
+        {
+          "id": "b",
+          "text": "The plant can skip writing its own plan"
+        },
+        {
+          "id": "c",
+          "text": "The arrival time is agreed before the event"
+        },
+        {
+          "id": "d",
+          "text": "The firm takes command of the plant during an event"
+        },
+        {
+          "id": "e",
+          "text": "The contract removes the duty to notify the regulator"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The firm arrives already cleared, briefed and timed, which saves the slowest hours of an event. The plant still writes its own plan, because the firm does not know the process. The firm advises; the plant keeps command. No contract removes a regulator duty.",
+    "acronyms": [],
+    "searchTerm": "outside response firm retainer reasons",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-mcq-022",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "stem": "A confirmed compromise stops a plant. Which TWO notifications usually go outside the company?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The sector regulator, as the permit requires"
+        },
+        {
+          "id": "b",
+          "text": "The plant's own night shift"
+        },
+        {
+          "id": "c",
+          "text": "The property insurer or owner, under the policy"
+        },
+        {
+          "id": "d",
+          "text": "The control room internal chat channel"
+        },
+        {
+          "id": "e",
+          "text": "The controller vendor's marketing team"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The regulator hears it under the permit, and the insurer or owner hears it under the policy, so both calls leave the company. The night shift and the room chat are internal. A vendor marketing team has no need to know.",
+    "acronyms": [],
+    "searchTerm": "outside notifications regulator insurer confirmed",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-order-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the first hour of a plant response in order after an operator reports an odd valve movement.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Block the path into the control zone and keep a copy of the logs"
+        },
+        {
+          "id": "s1",
+          "text": "The operator tells the shift supervisor, who logs the time"
+        },
+        {
+          "id": "s6",
+          "text": "The review adds the contact that the call tree missed"
+        },
+        {
+          "id": "s2",
+          "text": "The supervisor calls the incident commander and the cyber team"
+        },
+        {
+          "id": "s5",
+          "text": "The plant, the owner and the regulator hear of it as the plan sets"
+        },
+        {
+          "id": "s3",
+          "text": "The team checks the safety impact before any response work"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The report comes from the operator, the call tree brings the team, and a safety check must clear the work before anyone touches the plant. Containment follows, then the outside calls that the plan lists. The review closes the loop back into the call tree.",
+    "partExplanations": {
+      "0": "The operator reports to the supervisor, and the log starts the timeline.",
+      "1": "The supervisor starts the call tree with the commander and the cyber team.",
+      "2": "A safety check comes before any response task near a live process.",
+      "3": "Containment stops the path, and the logs are kept as evidence.",
+      "4": "Outside calls follow containment, in the order the plan sets.",
+      "5": "The review finds the missed contact and fixes the call tree."
+    },
+    "acronyms": [],
+    "searchTerm": "first hour response order valve report",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-match-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each need at a plant incident to the consideration that answers it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "A responder must open a cabinet in a dry plant room"
+        },
+        {
+          "id": "p2",
+          "text": "The city must decide whether to keep the pumps running"
+        },
+        {
+          "id": "p3",
+          "text": "The control room loses its cooling during the event"
+        },
+        {
+          "id": "p4",
+          "text": "The plant wants a warning before a campaign reaches its sector"
+        },
+        {
+          "id": "p5",
+          "text": "The plant needs more analysts within four hours"
+        },
+        {
+          "id": "p6",
+          "text": "A neighboring utility can lend operators and a generator"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Crisis management team"
+        },
+        {
+          "id": "c2",
+          "text": "Incident response retainer"
+        },
+        {
+          "id": "c3",
+          "text": "Electrostatic discharge control"
+        },
+        {
+          "id": "c4",
+          "text": "Mutual aid agreement"
+        },
+        {
+          "id": "c5",
+          "text": "Facilities role"
+        },
+        {
+          "id": "c6",
+          "text": "Sector sharing body"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c3",
+        "p2": "c1",
+        "p3": "c5",
+        "p4": "c6",
+        "p5": "c2",
+        "p6": "c4"
+      }
+    },
+    "explanation": "Opening a cabinet risks static damage, so the discharge control applies. Supply to the city is a crisis team call. Cooling is a building system, so facilities owns it. Early sector warning comes from the sharing body. Extra analysts come under the retainer, and the neighbor acts under mutual aid.",
+    "partExplanations": {
+      "p1": "A grounded strap and mat control static in a dry room.",
+      "p2": "The crisis team owns the stop-or-run business call.",
+      "p3": "The facilities engineer owns power and cooling.",
+      "p4": "The sector sharing body passes early warnings.",
+      "p5": "The retainer sets a response time for extra staff.",
+      "p6": "Mutual aid covers the loan of people and equipment."
+    },
+    "acronyms": [],
+    "searchTerm": "considerations match need plant incident",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-buckets-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each task into the group that owns it at a plant incident.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Plant operations"
+        },
+        {
+          "id": "b2",
+          "text": "Corporate crisis team"
+        },
+        {
+          "id": "b3",
+          "text": "Outside organization"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Clear the response work against plant hazards"
+        },
+        {
+          "id": "i2",
+          "text": "Decide whether to stop supply to the city"
+        },
+        {
+          "id": "i3",
+          "text": "Send an early warning about a sector campaign"
+        },
+        {
+          "id": "i4",
+          "text": "Confirm that the backup generator carries the control room"
+        },
+        {
+          "id": "i5",
+          "text": "Approve the public statement about the event"
+        },
+        {
+          "id": "i6",
+          "text": "Supply a response team under a retainer"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b3",
+        "i4": "b1",
+        "i5": "b2",
+        "i6": "b3"
+      }
+    },
+    "explanation": "Plant operations clears the work and checks its own power and cooling. The crisis team owns the supply decision and the words to the public. A sector body and a retained response firm are outside organizations.",
+    "partExplanations": {
+      "i1": "A hazard check on response work is a plant task.",
+      "i2": "Supply to customers is a business call for the crisis team.",
+      "i3": "A sector body passes warnings from outside the company.",
+      "i4": "Backup power for the control room is a plant facilities task.",
+      "i5": "Public statements are approved by the crisis team.",
+      "i6": "A retained firm is an outside organization."
+    },
+    "acronyms": [],
+    "searchTerm": "task owner sort plant crisis outside",
+    "status": "approved"
+  },
+  {
+    "id": "so1-6-2-config-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "6.2"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "Choose the incident management consideration for each plant situation.",
+    "payload": {
+      "fields": [
+        {
+          "id": "dry",
+          "label": "A responder must open a panel in a dry room",
+          "options": [
+            {
+              "id": "esd",
+              "text": "Electrostatic discharge control"
+            },
+            {
+              "id": "loto",
+              "text": "Lockout and tagout"
+            },
+            {
+              "id": "ppe",
+              "text": "Personal protective equipment"
+            }
+          ]
+        },
+        {
+          "id": "pointer",
+          "label": "An operator reports a moving pointer at an empty desk",
+          "options": [
+            {
+              "id": "escalate",
+              "text": "Escalation to the shift supervisor"
+            },
+            {
+              "id": "reboot",
+              "text": "A restart of the workstation"
+            },
+            {
+              "id": "email",
+              "text": "An email to the vendor help desk"
+            }
+          ]
+        },
+        {
+          "id": "warning",
+          "label": "The plant wants early warning of a sector campaign",
+          "options": [
+            {
+              "id": "retainer",
+              "text": "An incident response retainer"
+            },
+            {
+              "id": "sector",
+              "text": "A sector sharing body"
+            },
+            {
+              "id": "mutual",
+              "text": "A mutual aid agreement"
+            }
+          ]
+        },
+        {
+          "id": "team",
+          "label": "The plant wants a studied team on call at a known time",
+          "options": [
+            {
+              "id": "retainer2",
+              "text": "An incident response retainer"
+            },
+            {
+              "id": "sector2",
+              "text": "A sector sharing body"
+            },
+            {
+              "id": "aid2",
+              "text": "A mutual aid agreement"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "dry": "esd",
+        "pointer": "escalate",
+        "warning": "sector",
+        "team": "retainer2"
+      }
+    },
+    "explanation": "Static control fits a dry room and a bare card. A moving pointer is an active sign, so the operator escalates at once. Early sector warning comes from a sharing body, and a studied team on call is what a retainer names.",
+    "partExplanations": {
+      "dry": "Electrostatic discharge control protects the card from static.",
+      "pointer": "Escalation brings the supervisor and the call tree at once.",
+      "warning": "A sector sharing body passes early warnings to its members.",
+      "team": "A retainer names the team and its response time."
+    },
+    "acronyms": [
+      "ESD",
+      "LOTO",
+      "PPE"
+    ],
+    "searchTerm": "consideration choice plant situation",
+    "status": "approved"
+  }
+]
