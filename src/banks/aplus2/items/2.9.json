@@ -1,1 +1,1264 @@
-[]
+[
+  {
+    "id": "a2-2-9-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "stem": "A technician places a solid-state drive (SSD) from a retired laptop into a degausser, then connects the drive to a test computer. What does the technician find?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The files are still on the drive, because a degausser changes only magnetic media"
+        },
+        {
+          "id": "b",
+          "text": "The drive is blank, because the degausser erased every flash chip inside it"
+        },
+        {
+          "id": "c",
+          "text": "The drive reports a fault, because the degausser erased its controller firmware"
+        },
+        {
+          "id": "d",
+          "text": "The folder tree stays on the drive, but every file inside the folders comes back empty"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A degausser uses a strong magnetic field, which changes the platters of a hard disk drive (HDD). Flash memory stores data as electrical charge, so the field does not touch it and the files stay. The controller firmware and the folder tree are also left as they were, so a blank drive, a fault and empty folders are all wrong.",
+    "acronyms": [
+      "SSD",
+      "HDD"
+    ],
+    "searchTerm": "degausser solid state drive no effect",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "stem": "A working desktop moves to another department next week, and its drive holds old personnel files. The drive stays in the computer. Which action removes the files so that the new user cannot recover them?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the user profiles from the computer and then empty the Recycle Bin on the drive before the handover"
+        },
+        {
+          "id": "b",
+          "text": "Format the drive with the quick option before the handover"
+        },
+        {
+          "id": "c",
+          "text": "Wipe the drive by overwriting every sector, then install a clean operating system (OS)"
+        },
+        {
+          "id": "d",
+          "text": "Set the folder permissions to deny the new user any access"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A wipe writes new data over every sector, so the old file content is gone, and the clean install gives the new user a system with no leftovers. Deleting profiles and emptying the bin remove only the directory entries, and a quick format does the same. Denying permissions hides the files from one account but leaves the data on the drive for anyone who takes it out.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "wipe drive before handover",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "stem": "A technician runs a quick format on a hard disk drive (HDD) before it goes to a supplier. Why is this step not enough?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A quick format writes zeros over every sector of the drive"
+        },
+        {
+          "id": "b",
+          "text": "A quick format clears the file table but leaves the file content in place"
+        },
+        {
+          "id": "c",
+          "text": "A quick format sets the drive to read-only for the next owner"
+        },
+        {
+          "id": "d",
+          "text": "A quick format moves the files to a hidden partition that the next owner cannot see"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A quick format resets the file table, which points at the data, but the sectors themselves still hold the old content, so recovery tools can read it. It does not zero the sectors, change the drive to read-only, or move files to a partition. A wipe or a physical destruction step is needed instead.",
+    "acronyms": [
+      "HDD"
+    ],
+    "searchTerm": "quick format data recovery risk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 1,
+    "stem": "A company sends 200 laptop hard drives to a disposal vendor. The auditor asks for the document that proves each drive was destroyed. Which document does the vendor supply?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A warranty transfer form for the drives"
+        },
+        {
+          "id": "b",
+          "text": "A software license receipt for the wiping tool"
+        },
+        {
+          "id": "c",
+          "text": "An asset tag list from the company store room"
+        },
+        {
+          "id": "d",
+          "text": "A certificate of destruction for the drives"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A certificate of destruction names the drives, the method used and the date, and it is the record an auditor accepts as proof. A warranty transfer covers repairs, a license receipt covers software, and an asset tag list shows what the company owned, not what happened to it.",
+    "acronyms": [],
+    "searchTerm": "certificate of destruction evidence",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "stem": "A drive has failed and holds patient records. The data must never be read again, and the drive will not be repaired. Which method meets the requirement?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Overwrite the drive with a wiping tool on a test bench"
+        },
+        {
+          "id": "b",
+          "text": "Run a standard format on the drive twice in a row"
+        },
+        {
+          "id": "c",
+          "text": "Shred the drive so the platters are cut into pieces"
+        },
+        {
+          "id": "d",
+          "text": "Move the files to a hidden folder and delete that folder"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A failed drive often cannot be read or written, so software methods cannot reach the data, and shredding the platters removes it for good. A wiping tool and a standard format need a working drive, and moving files to a hidden folder changes nothing on the platters.",
+    "acronyms": [],
+    "searchTerm": "destroy failed drive patient records",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "stem": "An office clears out 40 old desktop computers. The drives work, and a charity will reuse the computers. What must happen before the computers leave the building?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Every drive is wiped, and the wipe is recorded against the asset"
+        },
+        {
+          "id": "b",
+          "text": "Every drive is degaussed, then sent to the charity with the computer"
+        },
+        {
+          "id": "c",
+          "text": "The drive serial numbers are removed from the asset list"
+        },
+        {
+          "id": "d",
+          "text": "The computers are stored for one year before they go out"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Reuse keeps the drives in service, so a wipe that removes the company data and a record of that wipe are what the handover needs. Degaussing usually makes a drive unusable, which defeats the reuse. Removing the serial numbers hides the asset, and waiting a year deletes nothing.",
+    "acronyms": [],
+    "searchTerm": "wipe before donating computers",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 1,
+    "stem": "Which statement about degaussing a hard disk drive (HDD) is true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It erases the data and leaves the drive ready to reuse"
+        },
+        {
+          "id": "b",
+          "text": "It erases the data and usually leaves the drive unusable"
+        },
+        {
+          "id": "c",
+          "text": "It works only on solid-state drives and flash cards"
+        },
+        {
+          "id": "d",
+          "text": "It keeps the platters readable but hides the file table from the next owner"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A degausser removes the magnetic pattern that holds the data, and the drive usually needs a factory format before it works again, so it counts as a destruction method. Flash storage and file tables are not affected by the field, so the other statements are wrong.",
+    "acronyms": [
+      "HDD"
+    ],
+    "searchTerm": "degaussing hard drive result",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 3,
+    "stem": "A company recycles 30 office printers that staff used to scan identity documents. A technician removes the storage from each printer and wipes it. Which risk did this step remove?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Toner dust escaping from the cartridges in the store room"
+        },
+        {
+          "id": "b",
+          "text": "The print head wearing out before the pickup date"
+        },
+        {
+          "id": "c",
+          "text": "The network address of each printer staying on the network"
+        },
+        {
+          "id": "d",
+          "text": "Copies of scanned documents left in the printer memory"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Multifunction printers keep scanned pages on an internal drive, so wiping that storage removes copies of the identity documents. Toner dust and print head wear are hardware issues, and a network address is a setting that leaves with the device.",
+    "acronyms": [],
+    "searchTerm": "printer storage wipe disposal",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "stem": "An office replaces its printers and must throw away the used toner cartridges and the batteries from the uninterruptible power supplies. Which rule applies?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Follow the local hazardous waste rules and the safety data sheet (SDS) for each item"
+        },
+        {
+          "id": "b",
+          "text": "Place them in the general office waste with the paper, the packaging and the food waste"
+        },
+        {
+          "id": "c",
+          "text": "Store them outdoors in an open container until the yearly pickup"
+        },
+        {
+          "id": "d",
+          "text": "Send them to a landfill after the warning labels are removed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Toner and batteries carry chemicals that local law treats as hazardous waste, and the SDS gives the handling and disposal steps for each item. General office waste, an open outdoor container and a landfill all break those rules, and removing the labels hides the hazard.",
+    "acronyms": [
+      "SDS"
+    ],
+    "searchTerm": "toner battery hazardous waste rules",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 3,
+    "stem": "A storage array on a storage area network (SAN) is retired. The array holds eight drives in a redundant array of independent disks (RAID) set. A technician wipes only the logical volume that the servers used. Why is this step not enough?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The array controller keeps a copy of each block on its battery"
+        },
+        {
+          "id": "b",
+          "text": "Each member drive still holds its share of the old data"
+        },
+        {
+          "id": "c",
+          "text": "The servers keep a copy of the volume in their own memory"
+        },
+        {
+          "id": "d",
+          "text": "The wipe cannot reach a volume that sits on a SAN"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A RAID set spreads every block across the member drives, so the volume wipe must reach all of them before the drives leave. A controller battery does not store data blocks, server memory empties when the server restarts, and a wipe works over a SAN like any other path.",
+    "acronyms": [
+      "SAN",
+      "RAID"
+    ],
+    "searchTerm": "raid member drives wipe decommission",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 1,
+    "stem": "What does a low-level format do to a hard disk drive (HDD)?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It overwrites every file on the drive with a random pattern of bytes and numbers"
+        },
+        {
+          "id": "b",
+          "text": "It removes the folders and leaves the files on the drive"
+        },
+        {
+          "id": "c",
+          "text": "It writes the sector and track structure that the drive uses"
+        },
+        {
+          "id": "d",
+          "text": "It copies the stored files to a spare area of the drive"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A low-level format lays down the sector and track structure of the drive, and the factory does it before the drive ships, so it is not a data removal step. Overwriting with random bytes is a wipe, removing folders is a delete, and no format copies files to a spare area.",
+    "acronyms": [
+      "HDD"
+    ],
+    "searchTerm": "low level format definition",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "stem": "A company gives branded universal serial bus (USB) flash drives to visitors. At the end of the event it collects them back. Which step removes the files that visitors saved?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the visible files and empty the Recycle Bin on each drive"
+        },
+        {
+          "id": "b",
+          "text": "Run the collected drives through the office degausser before the next event opens"
+        },
+        {
+          "id": "c",
+          "text": "Rename each drive so the old folders no longer show"
+        },
+        {
+          "id": "d",
+          "text": "Wipe the whole flash device, including the unused and hidden areas"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Flash storage keeps old blocks in areas that the file listing does not show, so only a full-device wipe reaches all of it. Deleting files and renaming the drive change the listing only, and a degausser does nothing to flash memory.",
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "wipe usb flash device fully",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 3,
+    "stem": "A company hires an outside firm to collect and destroy its old drives. What should the company ask for before it signs the contract?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A copy of the firm's price list for each drive model that the company sends"
+        },
+        {
+          "id": "b",
+          "text": "Proof that the firm is certified for destruction and recycling"
+        },
+        {
+          "id": "c",
+          "text": "A list of the firm's other customers in the same industry"
+        },
+        {
+          "id": "d",
+          "text": "A promise that the drives stay in the country for one year"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A certified vendor follows a known process and can issue a certificate of destruction, which is what an audit needs. A price list says nothing about method, a customer list is confidential and unrelated, and a storage promise does not show that the drives were destroyed.",
+    "acronyms": [],
+    "searchTerm": "certified disposal vendor requirement",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "stem": "An employee keeps a company phone and sells the old one. The old phone holds work email and photos. Which step makes the stored data unreadable before the sale?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the factory reset, which removes the encryption key with the data"
+        },
+        {
+          "id": "b",
+          "text": "Delete the work account from the phone and sign out of the mail application first"
+        },
+        {
+          "id": "c",
+          "text": "Remove the subscriber identity module (SIM) card and keep it"
+        },
+        {
+          "id": "d",
+          "text": "Change the screen lock code to a new six-digit number"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A modern phone encrypts its storage, and the factory reset destroys the key, so the remaining blocks cannot be read. Signing out removes the account but leaves cached mail and photos, the SIM holds the carrier account rather than the files, and a new code protects only the lock screen.",
+    "acronyms": [
+      "SIM"
+    ],
+    "searchTerm": "factory reset phone before resale",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 1,
+    "stem": "What does the term data remanence mean?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The time a backup copy stays in the offsite vault"
+        },
+        {
+          "id": "b",
+          "text": "The rule that sets how long records must be kept"
+        },
+        {
+          "id": "c",
+          "text": "The traces of old data that stay on media after a delete or format"
+        },
+        {
+          "id": "d",
+          "text": "The copy of a file that the operating system keeps in memory while the file is open"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Remanence is the leftover magnetic or electrical trace of deleted data, which is why a delete or a quick format is not enough before disposal. Vault time and retention rules are policy terms, and the in-memory copy is a cache that empties when the computer restarts.",
+    "acronyms": [],
+    "searchTerm": "data remanence meaning",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "stem": "A drive must be erased, but the computer has no spare port and the technician cannot open the case. The drive supports the erase command in its own firmware. Which method works?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the drive maker's tool, which sends the firmware erase command"
+        },
+        {
+          "id": "b",
+          "text": "Run a standard format on the drive from the recovery menu of the computer"
+        },
+        {
+          "id": "c",
+          "text": "Delete the drive partition and create a new one"
+        },
+        {
+          "id": "d",
+          "text": "Move the drive to a second computer and delete the files"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A firmware erase command works through the existing connection and clears every block, so it fits the constraint. A standard format, a partition change and a delete all touch the structure only and leave the content in place.",
+    "acronyms": [],
+    "searchTerm": "firmware secure erase command",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 3,
+    "stem": "A company wants to send 500 broken monitors to a recycler in another country. Which step must come first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Check that the recycler accepts the brand of monitor that the company ships"
+        },
+        {
+          "id": "b",
+          "text": "Check the export and environmental rules for electronic waste in both countries"
+        },
+        {
+          "id": "c",
+          "text": "Check that the monitors still power on before the shipment"
+        },
+        {
+          "id": "d",
+          "text": "Check that the shipping cost is lower than the resale value"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Electronic waste crosses borders under export and environmental rules, and an illegal shipment can be refused or returned at the company's cost. The brand, the power state and the shipping price matter for a sale, not for the legal right to ship the waste.",
+    "acronyms": [],
+    "searchTerm": "e waste export rules",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 1,
+    "stem": "After a batch of drives is destroyed, what should the technician do with the asset records?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Update each record with the destruction date, so the drives are not counted as stock"
+        },
+        {
+          "id": "b",
+          "text": "Leave the records open until the next yearly audit at the end of the year"
+        },
+        {
+          "id": "c",
+          "text": "Copy the records to the new drives that replace the old ones"
+        },
+        {
+          "id": "d",
+          "text": "Delete the records, so no one can read the old serial numbers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The asset record must show what happened and when, so the stock count stays correct and the certificate can be matched to it. Leaving records open hides the loss, copying them to new drives gives false history, and deleting them removes the proof that the drives ever existed.",
+    "acronyms": [],
+    "searchTerm": "update asset record after disposal",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "stem": "A technician compares a degausser with a wiping tool. Which TWO statements are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The degausser removes data from magnetic media"
+        },
+        {
+          "id": "b",
+          "text": "The degausser removes data from flash memory"
+        },
+        {
+          "id": "c",
+          "text": "The degausser usually leaves the drive unusable"
+        },
+        {
+          "id": "d",
+          "text": "The wiping tool leaves the drive usable"
+        },
+        {
+          "id": "e",
+          "text": "The wiping tool must run after a degauss"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A degausser uses a magnetic field, so it works on the platters of a hard disk drive (HDD) and usually leaves the drive unfit for use without a factory format. Flash memory ignores the field, so the second statement is false, and a wiping tool leaves the drive usable, which the third and fourth statements get wrong. No wipe is needed after a degauss, so the fifth is wrong too.",
+    "acronyms": [
+      "HDD"
+    ],
+    "searchTerm": "degausser versus wiping tool",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 3,
+    "stem": "A company donates working laptops to a school. Each drive holds staff files. Which TWO steps are needed before a laptop leaves?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Drill through the platters of every drive"
+        },
+        {
+          "id": "b",
+          "text": "Wipe the drive, then install a clean operating system (OS)"
+        },
+        {
+          "id": "c",
+          "text": "Remove the drive from the asset record without a note"
+        },
+        {
+          "id": "d",
+          "text": "Record the wipe method and date against the laptop"
+        },
+        {
+          "id": "e",
+          "text": "Keep the old user accounts for the school to delete later"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "The laptops must still work, so the data goes through a wipe and a clean install, and the record of how and when proves the step was done. Drilling destroys the donation, an unexplained removal leaves the stock count wrong, and leaving old accounts hands the school the staff data.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "prepare laptop for donation steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "stem": "A batch of solid-state drives (SSDs) must be destroyed. Which TWO methods remove the data for good?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Shred the drives into small pieces"
+        },
+        {
+          "id": "b",
+          "text": "Run the drives through a degausser twice"
+        },
+        {
+          "id": "c",
+          "text": "Format each drive twice with the standard option"
+        },
+        {
+          "id": "d",
+          "text": "Incineration at a licensed facility"
+        },
+        {
+          "id": "e",
+          "text": "Delete the folders on each drive and empty the Recycle Bin"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "Flash chips hold their charge through a magnetic field, so a degausser leaves them readable, and the drive must be broken up or burned at a licensed site. Two standard formats and a folder delete change only the file table, which leaves every stored block in place.",
+    "acronyms": [
+      "SSD"
+    ],
+    "searchTerm": "destroy ssd data for good",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 3,
+    "stem": "A technician reviews the use of a standard format on a drive that will be reused. Which TWO statements are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It removes the file table entries that point at the data"
+        },
+        {
+          "id": "b",
+          "text": "It overwrites every sector with a random pattern of bytes"
+        },
+        {
+          "id": "c",
+          "text": "It changes the magnetic structure of the platters"
+        },
+        {
+          "id": "d",
+          "text": "It leaves the old file content open to recovery tools"
+        },
+        {
+          "id": "e",
+          "text": "It makes the drive unusable for the next owner"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "A standard format clears the table that points at the files, and the sectors keep their content, so a recovery tool can still read it. A random overwrite is a wipe, a change to the platters is a degauss, and the drive works normally afterwards for the next owner.",
+    "acronyms": [],
+    "searchTerm": "standard format leaves data recoverable",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A company retires a set of workstations. Put the disposal steps in the order they run. The records must be complete before any drive is wiped, and no drive may be wiped before the data that must be kept is copied off.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Choose reuse, wipe or destroy for each drive"
+        },
+        {
+          "id": "s1",
+          "text": "List the drives and match each serial number to the asset record"
+        },
+        {
+          "id": "s5",
+          "text": "File the certificate and close each asset record"
+        },
+        {
+          "id": "s2",
+          "text": "Copy off the data that the retention rule says to keep"
+        },
+        {
+          "id": "s4",
+          "text": "Wipe the drives that stay in use and destroy the rest"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The list of drives comes first, because every later step is recorded against a serial number. The copy comes next, since a wipe removes anything that was not saved. The method is chosen once the copy exists, because a full backup can make a wipe enough. The wipe or the destruction follows, and the certificate and the asset record close the job.",
+    "partExplanations": {
+      "0": "The drives are listed and matched to records before anything changes.",
+      "1": "The data to keep is copied off, because a wipe removes the rest.",
+      "2": "The method follows the copy, since a full backup can make a wipe enough.",
+      "3": "The chosen wipe or destruction runs, and each result is logged.",
+      "4": "The certificate and the closed record prove the job was done."
+    },
+    "acronyms": [],
+    "searchTerm": "workstation disposal steps order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each disposal situation to the method that fits it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "A failed solid-state drive (SSD) that holds customer records and will not be repaired"
+        },
+        {
+          "id": "p2",
+          "text": "Old payroll tapes that are no longer needed and will not be used again"
+        },
+        {
+          "id": "p3",
+          "text": "A leased drive that must still work when the owner takes it back"
+        },
+        {
+          "id": "p4",
+          "text": "A working drive that another team will use as a spare"
+        },
+        {
+          "id": "p5",
+          "text": "A small office with no staff and no equipment for disposal"
+        },
+        {
+          "id": "p6",
+          "text": "Media that must leave with no readable parts at all"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Degaussing with a strong magnetic field"
+        },
+        {
+          "id": "c2",
+          "text": "Shredding the drive into small pieces"
+        },
+        {
+          "id": "c3",
+          "text": "Wiping every sector with a software tool"
+        },
+        {
+          "id": "c4",
+          "text": "Incineration at a licensed site"
+        },
+        {
+          "id": "c5",
+          "text": "Firmware erase command from the maker's tool"
+        },
+        {
+          "id": "c6",
+          "text": "A certified third-party disposal vendor"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c1",
+        "p3": "c5",
+        "p4": "c3",
+        "p5": "c6",
+        "p6": "c4"
+      }
+    },
+    "explanation": "A failed flash drive cannot be written, so it is shredded. A magnetic tape gives up its data to a degausser. A leased drive must work on return, so the firmware erase is used. A drive that stays in service is wiped. A site with no staff sends the work to a certified vendor, and media that must leave no readable parts is incinerated.",
+    "partExplanations": {
+      "p1": "A failed drive cannot be overwritten, so it is broken up.",
+      "p2": "A degausser uses a magnetic field, which suits tape.",
+      "p3": "The firmware erase leaves the drive in working order.",
+      "p4": "A wipe removes the data and keeps the drive usable.",
+      "p5": "A certified vendor supplies the labor, the method and the record.",
+      "p6": "Incineration leaves no readable media behind."
+    },
+    "acronyms": [
+      "SSD"
+    ],
+    "searchTerm": "match disposal method situation",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Sort each action into the group it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "usable",
+          "text": "Leaves the drive usable"
+        },
+        {
+          "id": "destroyed",
+          "text": "Destroys the drive"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Overwrite every sector with a wiping tool"
+        },
+        {
+          "id": "i2",
+          "text": "Drill through the platters"
+        },
+        {
+          "id": "i3",
+          "text": "Send the firmware erase command"
+        },
+        {
+          "id": "i4",
+          "text": "Shred the drive into pieces"
+        },
+        {
+          "id": "i5",
+          "text": "Run the drive through a degausser"
+        },
+        {
+          "id": "i6",
+          "text": "Run a standard format on the drive"
+        },
+        {
+          "id": "i7",
+          "text": "Burn the drive at a licensed site"
+        },
+        {
+          "id": "i8",
+          "text": "Delete the files and empty the Recycle Bin"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "usable",
+        "i2": "destroyed",
+        "i3": "usable",
+        "i4": "destroyed",
+        "i5": "destroyed",
+        "i6": "usable",
+        "i7": "destroyed",
+        "i8": "usable"
+      }
+    },
+    "explanation": "A wipe, a firmware erase, a standard format and a file delete all leave the drive in working order, even if the last two do not remove the content. Drilling, shredding and burning break the drive, and a degauss leaves the platters without the magnetic pattern that the drive needs.",
+    "partExplanations": {
+      "i1": "A wipe writes over the data and the drive keeps working.",
+      "i2": "Drilling cuts the platters, so the drive is gone.",
+      "i3": "The firmware erase clears the blocks and the drive stays in use.",
+      "i4": "Shredding breaks the media into pieces.",
+      "i5": "A degauss removes the magnetic pattern and the drive needs a factory format.",
+      "i6": "A standard format leaves a working drive with the content in place.",
+      "i7": "Incineration leaves nothing readable.",
+      "i8": "A delete changes the file table and the drive works normally."
+    },
+    "acronyms": [],
+    "searchTerm": "sort disposal actions usable destroyed",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-9-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the disposal method that fits each request.",
+    "payload": {
+      "fields": [
+        {
+          "id": "charity",
+          "label": "A working laptop goes to a charity, and the drive stays in the computer",
+          "options": [
+            {
+              "id": "shred",
+              "text": "Shred the drive"
+            },
+            {
+              "id": "wipe",
+              "text": "Wipe the drive and record the wipe"
+            },
+            {
+              "id": "degauss",
+              "text": "Degauss the drive"
+            }
+          ]
+        },
+        {
+          "id": "failed",
+          "label": "A failed drive holds medical records and cannot be read or written",
+          "options": [
+            {
+              "id": "wipe",
+              "text": "Wipe the drive with a tool"
+            },
+            {
+              "id": "format",
+              "text": "Run a standard format twice"
+            },
+            {
+              "id": "shred",
+              "text": "Shred the platters"
+            }
+          ]
+        },
+        {
+          "id": "tapes",
+          "label": "Old backup tapes hold closed accounts and are no longer needed",
+          "options": [
+            {
+              "id": "degauss",
+              "text": "Degauss the tapes"
+            },
+            {
+              "id": "format",
+              "text": "Format the tapes in the drive"
+            },
+            {
+              "id": "delete",
+              "text": "Delete the backup jobs in the software"
+            }
+          ]
+        },
+        {
+          "id": "lease",
+          "label": "A leased drive must work when the owner takes it back",
+          "options": [
+            {
+              "id": "drill",
+              "text": "Drill through the drive"
+            },
+            {
+              "id": "erase",
+              "text": "Send the firmware erase command"
+            },
+            {
+              "id": "degauss",
+              "text": "Degauss the drive"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "charity": "wipe",
+        "failed": "shred",
+        "tapes": "degauss",
+        "lease": "erase"
+      }
+    },
+    "explanation": "The charity laptop must work, so a wipe with a record keeps it in use. A failed drive cannot be written, so the platters are shredded. A tape gives up its data to a degausser. The leased drive must work on return, so the firmware erase is the method that clears it and leaves it fit for use.",
+    "partExplanations": {
+      "charity": "A wipe removes the data and the laptop still works.",
+      "failed": "The drive cannot be written, so the platters are cut up.",
+      "tapes": "A magnetic field clears a tape in one pass.",
+      "lease": "The firmware erase clears the blocks and leaves a working drive."
+    },
+    "acronyms": [],
+    "searchTerm": "choose disposal method request",
+    "status": "approved"
+  }
+]

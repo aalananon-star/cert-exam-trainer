@@ -1,1 +1,1382 @@
-[]
+[
+  {
+    "id": "a2-2-7-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 1,
+    "stem": "A staff laptop is stolen from a cafe. Before the theft the whole disk was encrypted. What does that protection limit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A person who removes the drive cannot read its stored files"
+        },
+        {
+          "id": "b",
+          "text": "A person who takes the laptop cannot sell its parts for money"
+        },
+        {
+          "id": "c",
+          "text": "A person who finds the laptop cannot use its built-in network card"
+        },
+        {
+          "id": "d",
+          "text": "A person who opens the case cannot damage the memory chips inside"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Encryption at rest keeps the files unreadable without the key, so a removed drive or a second operating system gains nothing. It does not stop the sale of hardware, nor does it disable a network card or protect chips from physical damage.",
+    "acronyms": [],
+    "searchTerm": "stolen laptop disk encryption",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "stem": "Two rules are proposed for one account. One needs 12 characters of any kind; the other needs 8 characters that must include a symbol. Which rule resists guessing longer?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The 8-character rule, since symbols widen the character set"
+        },
+        {
+          "id": "b",
+          "text": "The 12-character rule, since length adds more guesses"
+        },
+        {
+          "id": "c",
+          "text": "The 8-character rule, since symbols are hard to recall"
+        },
+        {
+          "id": "d",
+          "text": "Both rules resist guessing for the same time"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Each extra character multiplies the number of guesses an attacker must try, so four more characters add far more work than one symbol does. Symbols widen the set but cannot make up for a short length. Recall difficulty has no effect on a guessing attack, and the two rules do not carry the same strength.",
+    "acronyms": [],
+    "searchTerm": "password length versus complexity",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "stem": "An employee uses the same password on twelve web sites. One site reports a breach. Why is that password now a danger on the other eleven?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The breach changes the password on every other site"
+        },
+        {
+          "id": "b",
+          "text": "All twelve sites read from one central password store"
+        },
+        {
+          "id": "c",
+          "text": "Attackers try the leaked pair on the other sites"
+        },
+        {
+          "id": "d",
+          "text": "The password becomes weak only on the breached site"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "One leaked username and password pair is replayed against many services, which is why reuse turns one breach into many. Sites do not change each other's passwords and do not share a store. The leaked password is weak everywhere it is used, not only on the site that lost it.",
+    "acronyms": [],
+    "searchTerm": "password reuse after breach",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "stem": "One kiosk password is shared by rotating staff and has not changed in four years. Which password consideration closes that gap?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Length, so the shared password has many more characters in it"
+        },
+        {
+          "id": "b",
+          "text": "Complexity, so the shared password uses symbols and mixed case"
+        },
+        {
+          "id": "c",
+          "text": "Uniqueness, so the shared password is not used on other sites"
+        },
+        {
+          "id": "d",
+          "text": "Expiration, so the shared password is replaced on a schedule"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A person who left the team can keep using a shared password that never changes, so an expiry date retires it. Length and complexity make one password harder to guess but do not retire it. Uniqueness stops reuse across services, which is not the fault here.",
+    "acronyms": [],
+    "searchTerm": "shared password expiration kiosk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 1,
+    "stem": "Someone tries hundreds of passwords against a reception account at night. Which account control stops the guesses after a few failures?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A failed attempt lockout threshold"
+        },
+        {
+          "id": "b",
+          "text": "A restriction on the hours of sign-in"
+        },
+        {
+          "id": "c",
+          "text": "An account expiration date"
+        },
+        {
+          "id": "d",
+          "text": "A screen saver with a password"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A lockout threshold counts bad sign-ins and locks the account after a set number, which ends an online guessing run. Sign-in hours and an expiry date limit when the account works, not how many wrong tries are allowed. A screen saver protects an open session, not the logon screen.",
+    "acronyms": [],
+    "searchTerm": "account lockout threshold guesses",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "stem": "Ward workstations stay signed in when staff walk away, and patient records remain on screen. Which control closes the session while the desk is empty?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer minimum password length for all ward staff"
+        },
+        {
+          "id": "b",
+          "text": "A short idle period before the screen locks"
+        },
+        {
+          "id": "c",
+          "text": "A lockout after five failed sign-in attempts at the desk"
+        },
+        {
+          "id": "d",
+          "text": "A firmware password asked for at power-on"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An idle timeout locks the session after a set time with no input, so the record is no longer readable. Password length and lockout act at the logon screen, not on a session that is already open. A firmware password guards the boot process and leaves the open session alone.",
+    "acronyms": [],
+    "searchTerm": "idle screen lock workstation",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 1,
+    "stem": "A retail computer still has the built-in guest account turned on and it has no password. Which hardening action closes this gap?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Give the guest account a strong password"
+        },
+        {
+          "id": "b",
+          "text": "Put the guest account in the administrators group"
+        },
+        {
+          "id": "c",
+          "text": "Disable the guest account"
+        },
+        {
+          "id": "d",
+          "text": "Shorten the password age of the guest account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A shared account with no password gives anyone at the machine a session, so the account is turned off when no one needs it. A password still leaves one shared logon for all visitors. Adding administrator rights makes the risk larger, and a password age limit does nothing for an account that has no password.",
+    "acronyms": [],
+    "searchTerm": "disable guest account workstation",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "stem": "A night operator account must work only between 10 p.m. and 6 a.m. Which account setting enforces that?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An account expiration date"
+        },
+        {
+          "id": "b",
+          "text": "A shorter password age"
+        },
+        {
+          "id": "c",
+          "text": "A screen saver lock"
+        },
+        {
+          "id": "d",
+          "text": "Restricted log-in hours"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Log-in hours set the window in which an account may start a session, so a sign-in at noon is refused. An expiry date ends the account on one day and says nothing about the hour. Password age and a screen saver change sign-in habits and an open session, not the allowed hours.",
+    "acronyms": [],
+    "searchTerm": "restrict login hours account",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 1,
+    "stem": "A contractor finishes on 31 March. Which setting ends her access on that date without a manual step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An account expiration date"
+        },
+        {
+          "id": "b",
+          "text": "A password expiration date"
+        },
+        {
+          "id": "c",
+          "text": "An account lockout threshold"
+        },
+        {
+          "id": "d",
+          "text": "A restriction on log-in hours"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An account expiry date disables the account on the chosen day. A password expiry only forces a new password and leaves the account in use. A lockout threshold reacts to failed guesses, and log-in hours repeat each day rather than ending the account.",
+    "acronyms": [],
+    "searchTerm": "contractor account expiration date",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 3,
+    "stem": "A test finds many sign-in attempts aimed at the built-in administrator name, which no one uses. Which hardening step removes that easy target?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off the password complexity rule for every account"
+        },
+        {
+          "id": "b",
+          "text": "Rename the built-in administrator account"
+        },
+        {
+          "id": "c",
+          "text": "Shorten the screen lock timeout to five minutes"
+        },
+        {
+          "id": "d",
+          "text": "Turn on AutoRun for removable drives and media"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The built-in administrator name is the same on every Windows machine, so attackers try it first; a new name and a long password take that guess away. A complexity rule off makes accounts weaker. The screen lock and AutoRun govern an open session and removable media, not the logon name.",
+    "acronyms": [],
+    "searchTerm": "rename built-in administrator",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 1,
+    "stem": "A universal serial bus (USB) drive found in a lobby is plugged into a workstation and a program on it starts by itself. Which setting stops this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on the screen saver lock for the lobby workstation"
+        },
+        {
+          "id": "b",
+          "text": "Disable the built-in guest account on the workstation"
+        },
+        {
+          "id": "c",
+          "text": "Turn off AutoRun for removable drives"
+        },
+        {
+          "id": "d",
+          "text": "Set a firmware password at power-on"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "AutoRun starts media without a prompt, so turning it off means the drive opens as a folder and the user must act. The screen saver and guest account concern sign-in, and a firmware password guards setup and boot, so none of them stop the automatic start.",
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "disable autorun removable drive",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 3,
+    "stem": "A sales desk never prints, but its print spooler service still runs and has a known flaw. Which hardening step removes the risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Rename the built-in administrator account on the desk"
+        },
+        {
+          "id": "b",
+          "text": "Set an account expiration date for the sales team"
+        },
+        {
+          "id": "c",
+          "text": "Shorten the password expiration period to 30 days"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the services the desk does not use"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A service that runs but is not needed gives an attacker code that is already running, so unused services are stopped and set to manual. Renaming the administrator and the account date rules concern logon accounts. Shortening the password age cannot remove a flaw in a service.",
+    "acronyms": [],
+    "searchTerm": "disable unused services hardening",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "stem": "A thief with a stolen laptop starts the machine from a USB stick to reach the files. Which control blocks that path?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A firmware password at power-on"
+        },
+        {
+          "id": "b",
+          "text": "A screen saver lock after idle time"
+        },
+        {
+          "id": "c",
+          "text": "An account lockout threshold"
+        },
+        {
+          "id": "d",
+          "text": "An account expiration date"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A firmware password, also called a basic input/output system (BIOS) or Unified Extensible Firmware Interface (UEFI) password, is asked for before the boot device is chosen, so the USB stick cannot start. A screen saver protects a running session. The lockout and the expiry date act on a Windows account after the machine has started.",
+    "acronyms": [
+      "BIOS",
+      "UEFI",
+      "USB"
+    ],
+    "searchTerm": "firmware password boot order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 3,
+    "stem": "Staff must be able to start and use a laptop, but only the technician may change the boot order or clear the firmware password. Which arrangement does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A user firmware password handed out to every member of staff"
+        },
+        {
+          "id": "b",
+          "text": "A supervisor firmware password kept by the technician"
+        },
+        {
+          "id": "c",
+          "text": "No firmware password, and the Windows sign-in password only"
+        },
+        {
+          "id": "d",
+          "text": "An account lockout threshold applied to the laptop users"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A supervisor password is asked for before setup opens, and staff never see it, so they can start the laptop but cannot change the boot order. A user password shared with staff is typed at every start and still allows no setup change for the technician alone. No firmware password leaves setup open, and a lockout threshold has no effect on firmware.",
+    "acronyms": [],
+    "searchTerm": "supervisor firmware password setup",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 1,
+    "stem": "Office policy says staff must secure the session before lunch. Which end-user habit meets the policy?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Log off at the end of each working day before you leave"
+        },
+        {
+          "id": "b",
+          "text": "Turn off AutoRun for removable drives attached to the desk"
+        },
+        {
+          "id": "c",
+          "text": "Lock the session each time you leave the desk"
+        },
+        {
+          "id": "d",
+          "text": "Keep every password in a password manager vault"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A locked session keeps the work open for the user but stops anyone else from reading or changing it. Logging off at night leaves the lunch break uncovered. AutoRun and a password manager are good habits, but neither secures an open session.",
+    "acronyms": [],
+    "searchTerm": "lock session leaving desk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 1,
+    "stem": "A user must hold forty different long passwords for work sites. Which practice makes that practical without reuse?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Write the whole list in a paper notebook kept in a desk drawer"
+        },
+        {
+          "id": "b",
+          "text": "Use one long password on every one of the forty sites in the list"
+        },
+        {
+          "id": "c",
+          "text": "Reset each password every month to a short and simple one"
+        },
+        {
+          "id": "d",
+          "text": "Keep them in a password manager with one master password"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A password manager stores each unique password behind one strong master password, so the user memorises one secret. A notebook in a drawer is lost to anyone who walks past. One password on all sites turns one breach into many, and short monthly passwords are weak and hard to track.",
+    "acronyms": [],
+    "searchTerm": "password manager many accounts",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "stem": "Three shifts share one workstation. The evening shift finds the day shift's session still open with work on screen. Which end-user habit prevents this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Log off when you finish using the computer"
+        },
+        {
+          "id": "b",
+          "text": "Use a password manager for the shift accounts"
+        },
+        {
+          "id": "c",
+          "text": "Turn off AutoRun on the shared computer"
+        },
+        {
+          "id": "d",
+          "text": "Set a longer minimum password length"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A logoff ends the session, so the next shift starts from the sign-in screen with its own account. A screen lock would also hide the work, but a habit of logging off is what clears the session between people. Password tools and length rules do not close a session that is already open.",
+    "acronyms": [],
+    "searchTerm": "shared workstation log off",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 3,
+    "stem": "A time-clock kiosk must run one app and nothing else. Staff must not install software or change system settings on it. Which hardening action limits what they can do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Rename the built-in administrator account on every single kiosk"
+        },
+        {
+          "id": "b",
+          "text": "Apply a much shorter password expiration period to the kiosk"
+        },
+        {
+          "id": "c",
+          "text": "Give staff a standard account with restricted permissions"
+        },
+        {
+          "id": "d",
+          "text": "Set an account expiration date for the kiosk account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Restricted user permissions are what stop an install or a settings change, because the account lacks the right to make them. Renaming the administrator and the two date rules change names and dates, not what an account may do. An expiry date would even end the kiosk account.",
+    "acronyms": [],
+    "searchTerm": "kiosk restrict user permissions",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "stem": "A sales team travels with laptops that could be stolen. Which TWO controls protect the data on the disk if a laptop is taken?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Encrypt the whole disk so it needs a key to read"
+        },
+        {
+          "id": "b",
+          "text": "Require a strong sign-in password and a short screen lock"
+        },
+        {
+          "id": "c",
+          "text": "Turn off the print spooler on each laptop"
+        },
+        {
+          "id": "d",
+          "text": "Set an account expiration date for the user"
+        },
+        {
+          "id": "e",
+          "text": "Set a shorter password age for the user"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Encryption at rest makes the files unreadable without the key, and a strong sign-in password with a short idle lock keeps a running session closed. The print spooler is unused here and holds no data. An expiry date ends an account and a password age rule forces changes, but neither protects the files on a stolen disk.",
+    "acronyms": [],
+    "searchTerm": "stolen laptop data protection",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "stem": "Seasonal staff join for eight weeks and work only on weekday day shifts. Which TWO account settings fit that pattern?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A minimum password length of 14 characters"
+        },
+        {
+          "id": "b",
+          "text": "An account expiration date at the end of the season"
+        },
+        {
+          "id": "c",
+          "text": "A screen saver that starts after 10 minutes"
+        },
+        {
+          "id": "d",
+          "text": "Restricted log-in hours for the work window"
+        },
+        {
+          "id": "e",
+          "text": "AutoRun turned off for removable drives"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "An expiry date ends the account when the season closes without a manual step, and log-in hours keep sign-ins inside the shift. Password length, a screen saver and AutoRun are sound hardening steps, but none of them matches the short contract or the day-shift pattern.",
+    "acronyms": [],
+    "searchTerm": "seasonal staff account settings",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "stem": "A technician renames the built-in administrator account and gives it a long unique password. Which TWO risks does that step reduce?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An attacker guessing the well-known name first"
+        },
+        {
+          "id": "b",
+          "text": "A user installing a program from a USB drive"
+        },
+        {
+          "id": "c",
+          "text": "A session left open at an empty desk"
+        },
+        {
+          "id": "d",
+          "text": "An unused privileged account with an easy target"
+        },
+        {
+          "id": "e",
+          "text": "A drive that leaves the building unreadable"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "The default name is the same on every Windows computer, so attackers try it first, and the account is often unused but still privileged. AutoRun governs removable media, a screen lock governs an open session, and disk encryption governs a removed drive.",
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "rename administrator account risk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 3,
+    "stem": "A workshop computer runs one design program and never browses the web. Which TWO steps reduce what an attacker could use on it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Lengthen the minimum password from 8 to 10 characters"
+        },
+        {
+          "id": "b",
+          "text": "Set the screen saver to start after 5 minutes"
+        },
+        {
+          "id": "c",
+          "text": "Turn off the services the workshop does not need"
+        },
+        {
+          "id": "d",
+          "text": "Turn off AutoRun so inserted media does not run"
+        },
+        {
+          "id": "e",
+          "text": "Set an expiration date on the workshop account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c",
+        "d"
+      ]
+    },
+    "explanation": "A service that is not needed still runs code an attacker can reach, and AutoRun lets removable media start a program on its own. The password and screen saver changes harden sign-in, and an expiry date ends the account, but none of the three takes away a path an attacker can use.",
+    "acronyms": [],
+    "searchTerm": "reduce attack surface workstation",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Choose the control that meets each hardening request.",
+    "payload": {
+      "fields": [
+        {
+          "id": "drive",
+          "label": "A finance laptop must stay unreadable if its drive is removed",
+          "options": [
+            {
+              "id": "encrypt",
+              "text": "Encryption at rest for the whole disk"
+            },
+            {
+              "id": "lockout",
+              "text": "A failed attempt lockout threshold"
+            },
+            {
+              "id": "hours",
+              "text": "Restricted log-in hours"
+            }
+          ]
+        },
+        {
+          "id": "guessing",
+          "label": "The help desk account must stop accepting guesses after five bad tries",
+          "options": [
+            {
+              "id": "length",
+              "text": "A minimum password length"
+            },
+            {
+              "id": "lockout",
+              "text": "A failed attempt lockout threshold"
+            },
+            {
+              "id": "guest",
+              "text": "Disabling the guest account"
+            }
+          ]
+        },
+        {
+          "id": "idle",
+          "label": "A shared computer must close its session after ten idle minutes",
+          "options": [
+            {
+              "id": "expire",
+              "text": "An account expiration date"
+            },
+            {
+              "id": "age",
+              "text": "A password expiration period"
+            },
+            {
+              "id": "idle",
+              "text": "A screen lock after idle time"
+            }
+          ]
+        },
+        {
+          "id": "name",
+          "label": "The built-in administrator must stop matching a known target",
+          "options": [
+            {
+              "id": "rename",
+              "text": "Renaming the built-in administrator account"
+            },
+            {
+              "id": "complexity",
+              "text": "A password complexity rule"
+            },
+            {
+              "id": "autorun",
+              "text": "Turning off AutoRun"
+            }
+          ]
+        },
+        {
+          "id": "media",
+          "label": "A lobby computer must not start a program from inserted media",
+          "options": [
+            {
+              "id": "autorun",
+              "text": "Turning off AutoRun"
+            },
+            {
+              "id": "encrypt",
+              "text": "Encryption at rest"
+            },
+            {
+              "id": "lockout",
+              "text": "A failed attempt lockout threshold"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "drive": "encrypt",
+        "guessing": "lockout",
+        "idle": "idle",
+        "name": "rename",
+        "media": "autorun"
+      }
+    },
+    "explanation": "Each request names one hardening control. Encryption at rest answers a removed drive. A lockout threshold answers a guessing run. A screen lock after idle time answers an empty desk with a session open. A new name for the built-in administrator answers a known target. AutoRun off answers media that starts a program by itself. The other options change password rules, account dates or the guest logon, and none of them meets the named request.",
+    "partExplanations": {
+      "drive": "Encryption at rest keeps the files unreadable without the key.",
+      "guessing": "The lockout threshold counts the failures and stops the run.",
+      "idle": "The idle screen lock closes the session after the set time.",
+      "name": "A new account name removes the guess attackers start with.",
+      "media": "AutoRun off means inserted media does not start anything."
+    },
+    "acronyms": [],
+    "searchTerm": "workstation hardening control choice",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each hardening goal to the control that meets it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Keep a removed drive unreadable"
+        },
+        {
+          "id": "p2",
+          "text": "End an online guessing run"
+        },
+        {
+          "id": "p3",
+          "text": "Remove a contractor on a set date"
+        },
+        {
+          "id": "p4",
+          "text": "Close a session at an empty desk"
+        },
+        {
+          "id": "p5",
+          "text": "Remove a shared logon with no password"
+        },
+        {
+          "id": "p6",
+          "text": "Stop a stranger changing the boot order"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Firmware password for setup"
+        },
+        {
+          "id": "c2",
+          "text": "Screen lock after idle time"
+        },
+        {
+          "id": "c3",
+          "text": "Encryption at rest"
+        },
+        {
+          "id": "c4",
+          "text": "Account expiration date"
+        },
+        {
+          "id": "c5",
+          "text": "Disabling the guest account"
+        },
+        {
+          "id": "c6",
+          "text": "Failed attempt lockout threshold"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c3",
+        "p2": "c6",
+        "p3": "c4",
+        "p4": "c2",
+        "p5": "c5",
+        "p6": "c1"
+      }
+    },
+    "explanation": "Encryption at rest answers a drive that leaves the machine, and a lockout threshold answers a run of wrong passwords. An expiry date ends an account on a known day, and a screen lock answers a session left open. Disabling the guest account removes the no-password shared logon, and a firmware password guards setup and the boot order.",
+    "partExplanations": {
+      "p1": "The key is needed before the disk contents can be read.",
+      "p2": "The account locks after the set number of failures.",
+      "p3": "The account is disabled on the expiry date.",
+      "p4": "The idle timeout locks the session after the set time.",
+      "p5": "The guest account is turned off, so no open logon remains.",
+      "p6": "Setup asks for the firmware password first."
+    },
+    "acronyms": [],
+    "searchTerm": "hardening goal control match",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each measure into the group that sets it, or the person who does it.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "password",
+          "text": "Password policy"
+        },
+        {
+          "id": "account",
+          "text": "Account policy"
+        },
+        {
+          "id": "habit",
+          "text": "End-user habit"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Minimum length of 14 characters"
+        },
+        {
+          "id": "i2",
+          "text": "Lock the account after five failed sign-ins"
+        },
+        {
+          "id": "i3",
+          "text": "Lock the screen when leaving the desk"
+        },
+        {
+          "id": "i4",
+          "text": "Require upper case, lower case, a digit and a symbol"
+        },
+        {
+          "id": "i5",
+          "text": "Allow sign-in only between 6 a.m. and 8 p.m."
+        },
+        {
+          "id": "i6",
+          "text": "Keep unique passwords in a password manager"
+        },
+        {
+          "id": "i7",
+          "text": "Replace the shared password every 90 days"
+        },
+        {
+          "id": "i8",
+          "text": "Disable the guest account"
+        },
+        {
+          "id": "i9",
+          "text": "Log off at the end of a shared shift"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "password",
+        "i2": "account",
+        "i3": "habit",
+        "i4": "password",
+        "i5": "account",
+        "i6": "habit",
+        "i7": "password",
+        "i8": "account",
+        "i9": "habit"
+      }
+    },
+    "explanation": "The password policy sets length, character types and how often a password is replaced. The account policy covers lockout, allowed hours and which accounts exist. The end-user habits are the things a person does at the desk, which a policy cannot do for them.",
+    "partExplanations": {
+      "i1": "Password length is a password policy rule.",
+      "i2": "The lockout threshold sits in the account policy.",
+      "i3": "Locking the screen is something the user does.",
+      "i4": "Character types are a password policy rule.",
+      "i5": "Allowed sign-in hours are an account policy rule.",
+      "i6": "Using a password manager is a user habit.",
+      "i7": "Password age is a password policy rule.",
+      "i8": "The guest account is an account policy setting.",
+      "i9": "Logging off is something the user does."
+    },
+    "acronyms": [],
+    "searchTerm": "password account habit sort",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-7-hotspot-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "A technician sets three controls on one workstation: require a password of at least 14 characters, lock the account after five failed sign-ins, and lock the screen after ten idle minutes. Select the entry that sets each of those controls.",
+    "payload": {
+      "width": 480,
+      "height": 140,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 8,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "text": "Minimum length"
+        },
+        {
+          "id": "n2",
+          "x": 124,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "text": "Complexity rule"
+        },
+        {
+          "id": "n3",
+          "x": 240,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "text": "Password age"
+        },
+        {
+          "id": "n4",
+          "x": 356,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "text": "Lockout threshold"
+        },
+        {
+          "id": "n5",
+          "x": 8,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "text": "Lockout reset time"
+        },
+        {
+          "id": "n6",
+          "x": 124,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "text": "Idle screen limit"
+        },
+        {
+          "id": "n7",
+          "x": 240,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "text": "Guest account"
+        },
+        {
+          "id": "n8",
+          "x": 356,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "text": "AutoRun setting"
+        }
+      ],
+      "spots": [
+        {
+          "id": "s1",
+          "x": 8,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "name": "Minimum length"
+        },
+        {
+          "id": "s2",
+          "x": 124,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "name": "Complexity rule"
+        },
+        {
+          "id": "s3",
+          "x": 240,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "name": "Password age"
+        },
+        {
+          "id": "s4",
+          "x": 356,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "name": "Lockout threshold"
+        },
+        {
+          "id": "s5",
+          "x": 8,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "name": "Lockout reset time"
+        },
+        {
+          "id": "s6",
+          "x": 124,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "name": "Idle screen limit"
+        },
+        {
+          "id": "s7",
+          "x": 240,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "name": "Guest account"
+        },
+        {
+          "id": "s8",
+          "x": 356,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "name": "AutoRun setting"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "s1",
+        "s4",
+        "s6"
+      ]
+    },
+    "explanation": "Minimum length sets how many characters a password needs. The lockout threshold sets how many failed sign-ins are allowed before the account locks. The idle screen limit sets how long a session may sit with no input before it locks. The complexity rule and password age set character types and how often a password changes. The reset time and the guest account and AutoRun entries belong to other controls.",
+    "partExplanations": {
+      "s1": "Minimum length sets the 14-character requirement.",
+      "s4": "Lockout threshold sets the limit of five failed sign-ins.",
+      "s6": "Idle screen limit sets the ten-minute lock."
+    },
+    "acronyms": [],
+    "searchTerm": "security policy entry location",
+    "status": "approved"
+  }
+]

@@ -1,1 +1,1276 @@
-[]
+[
+  {
+    "id": "a2-2-10-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 1,
+    "stem": "A small office plugs in a new wireless router and signs in with the password printed on the label. Which change comes first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Set the network name to the company name"
+        },
+        {
+          "id": "b",
+          "text": "Stop the broadcast of the service set identifier (SSID)"
+        },
+        {
+          "id": "c",
+          "text": "Change the administrator password"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the guest network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The printed password is the same on every router of that model and appears in setup guides, so anyone who reaches the page can sign in. A company name in the SSID makes the network easier to find, hiding the SSID is a weak measure, and the guest network is usually off already.",
+    "acronyms": [
+      "SSID"
+    ],
+    "searchTerm": "change default router password",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 1,
+    "stem": "A home router ships with Universal Plug and Play (UPnP) turned on. A security review asks for it to be turned off. What does this stop?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The router from receiving firmware updates"
+        },
+        {
+          "id": "b",
+          "text": "A device from opening a router port without approval"
+        },
+        {
+          "id": "c",
+          "text": "Wireless clients from getting an address from the router"
+        },
+        {
+          "id": "d",
+          "text": "The router from using a port forward that an administrator adds by hand"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "UPnP lets any program on the local network ask the router to open a port, so harmful software can make its own path in. Firmware updates and address leases do not use it, and a forward added by hand still works with UPnP off.",
+    "acronyms": [
+      "UPnP"
+    ],
+    "searchTerm": "disable UPnP router port",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "A homeowner stops the broadcast of the service set identifier (SSID) and says the network is now hidden. A technician says this adds little protection. Why?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It turns off the encryption of the wireless traffic for every client"
+        },
+        {
+          "id": "b",
+          "text": "It stops the router from giving out addresses"
+        },
+        {
+          "id": "c",
+          "text": "It limits the connection to one device at a time"
+        },
+        {
+          "id": "d",
+          "text": "Frames from a client still carry the name, so a listener finds it"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A hidden network still answers the clients that know its name, and their frames carry that name, so anyone who listens finds it. The setting does not touch encryption or addressing, and it does not limit how many devices join.",
+    "acronyms": [
+      "SSID"
+    ],
+    "searchTerm": "disable SSID broadcast weak",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "A small office router accepts only the media access control (MAC) addresses on its list. A visitor's new laptop cannot join the wireless network. What is the quickest fix that keeps the list in force?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the laptop's address to the list"
+        },
+        {
+          "id": "b",
+          "text": "Change the wireless password"
+        },
+        {
+          "id": "c",
+          "text": "Restart the router"
+        },
+        {
+          "id": "d",
+          "text": "Stop the broadcast of the service set identifier (SSID)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The list is an allow list, so a device joins only after its address is added. A new password or a restart changes nothing for a device that is not on the list, and hiding the name does not grant access.",
+    "acronyms": [
+      "MAC",
+      "SSID"
+    ],
+    "searchTerm": "MAC allow list new laptop",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "A router still runs the firmware it shipped with three years ago, and the vendor has published several updates since. Why install the newest firmware?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It raises the speed of the wired ports on the router"
+        },
+        {
+          "id": "b",
+          "text": "It adds extra ports to the router"
+        },
+        {
+          "id": "c",
+          "text": "It closes flaws in the router's own software"
+        },
+        {
+          "id": "d",
+          "text": "It removes the need for a wireless password"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Firmware is the software the router itself runs, and updates carry fixes for flaws that an attacker can use against the device. Updates do not add physical ports or raise link speeds, and the wireless password is still needed.",
+    "acronyms": [],
+    "searchTerm": "router firmware update fixes",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 1,
+    "stem": "A parent wants every device in the house to block gambling and adult web sites. Which router feature does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Port forwarding"
+        },
+        {
+          "id": "b",
+          "text": "Content filtering"
+        },
+        {
+          "id": "c",
+          "text": "A guest network"
+        },
+        {
+          "id": "d",
+          "text": "A fixed address for each device"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Content filtering checks where a request is going against categories or a block list and refuses the match, for every device that uses the router. Port forwarding opens a path in from outside, a guest network separates visitors, and a fixed address only keeps a device's address stable.",
+    "acronyms": [],
+    "searchTerm": "router content filtering sites",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "The administrator page of a home router answers on the address that the internet provider gives it. What is the risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Anyone on the internet can try to sign in to the router"
+        },
+        {
+          "id": "b",
+          "text": "Wireless clients get a slower connection while the page is open"
+        },
+        {
+          "id": "c",
+          "text": "The provider can read the local file shares"
+        },
+        {
+          "id": "d",
+          "text": "Guest devices can reach the office computers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "When the page answers on the outside address, the sign-in form is open to the whole internet and automated attempts never stop. It does not slow wireless clients, it does not expose file shares by itself, and guest isolation is a separate setting.",
+    "acronyms": [],
+    "searchTerm": "router remote management risk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "An office lets visitors use the internet but must keep them away from the file server and the printers. Which arrangement does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A second network name that uses the same office password as staff"
+        },
+        {
+          "id": "b",
+          "text": "A guest network that is isolated from the local network"
+        },
+        {
+          "id": "c",
+          "text": "A guest network with encryption turned off"
+        },
+        {
+          "id": "d",
+          "text": "A hidden network name for the office"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A guest network puts visitors on their own segment, and isolation stops traffic from crossing into the office network. Sharing the office password gives full access, no encryption exposes the visitor traffic, and hiding a name does not separate the two groups.",
+    "acronyms": [],
+    "searchTerm": "guest network isolation visitors",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "A router offers three wireless security choices: Wired Equivalent Privacy (WEP), a version of Wi-Fi Protected Access (WPA) that uses Temporal Key Integrity Protocol (TKIP), and a version of WPA that uses Advanced Encryption Standard (AES). Which one should be selected?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "WEP, because every client in the office supports it already"
+        },
+        {
+          "id": "b",
+          "text": "WPA with TKIP, because it is faster"
+        },
+        {
+          "id": "c",
+          "text": "WPA with AES, because it is the strongest of the three"
+        },
+        {
+          "id": "d",
+          "text": "WEP with a long key, because length makes it safe"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "WEP is broken and can be cracked in minutes, and TKIP was retired for its own weaknesses, so the AES choice is the strongest. Speed is no reason to pick TKIP, and a longer WEP key does not repair the protocol.",
+    "acronyms": [
+      "WEP",
+      "WPA",
+      "TKIP",
+      "AES"
+    ],
+    "searchTerm": "choose wireless encryption setting",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "An indoor camera must be reachable from outside the office on one port. Which setting does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off the router firewall so that the camera answers from outside"
+        },
+        {
+          "id": "b",
+          "text": "Forward one outside port to the camera's local address"
+        },
+        {
+          "id": "c",
+          "text": "Turn on content filtering for the camera"
+        },
+        {
+          "id": "d",
+          "text": "Disable the guest network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A port forward maps one outside port to one inside address, so only that path is open. Turning off the firewall opens every port, content filtering has no effect on inbound traffic, and the guest network has nothing to do with the camera.",
+    "acronyms": [],
+    "searchTerm": "port forward camera one port",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 1,
+    "stem": "A router has services listening on ports that the office never uses. Why close those ports?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Fewer services are there for an attacker to reach"
+        },
+        {
+          "id": "b",
+          "text": "The router uses less power during the working day in the office"
+        },
+        {
+          "id": "c",
+          "text": "Wireless clients connect faster"
+        },
+        {
+          "id": "d",
+          "text": "The internet provider charges less"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Every open port is a service that answers requests, so an unused one adds exposure with no benefit. Closing a port does not change power draw or link speed, and providers do not bill by open port.",
+    "acronyms": [],
+    "searchTerm": "disable unused router ports",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "A small office runs a web server that the internet must reach, and the office computers must not be exposed with it. Where does the server go?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "On the office network, behind a port forward"
+        },
+        {
+          "id": "b",
+          "text": "On the guest wireless network"
+        },
+        {
+          "id": "c",
+          "text": "In a screened subnet of its own"
+        },
+        {
+          "id": "d",
+          "text": "On the network the router uses for management"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A screened subnet holds the hosts that the internet must reach and keeps them apart from the internal network, so harm there does not open the office. A forward on the office network exposes the office, the guest network is for visitors, and the management network is for the router.",
+    "acronyms": [],
+    "searchTerm": "screened subnet web server",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 1,
+    "stem": "A technician renames a new router's wireless network from the factory name to the office name. Why does this matter?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The new name makes the wireless signal stronger in the office"
+        },
+        {
+          "id": "b",
+          "text": "The new name removes the need for a password"
+        },
+        {
+          "id": "c",
+          "text": "The new name hides the network from every scan"
+        },
+        {
+          "id": "d",
+          "text": "The factory name tells an attacker the model and its flaws"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Factory names often carry the model, and a model with a published flaw is a target. A name does not change signal strength or encryption, and it does not hide the network from a scan.",
+    "acronyms": [],
+    "searchTerm": "change default SSID name",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "Where should the router of a small office sit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "On the reception desk, next to the window where visitors sign in"
+        },
+        {
+          "id": "b",
+          "text": "In a locked wiring cabinet near the middle of the office"
+        },
+        {
+          "id": "c",
+          "text": "In the kitchen, beside the microwave"
+        },
+        {
+          "id": "d",
+          "text": "On a shelf by the front door"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A locked cabinet keeps the reset button and the ports out of reach, and a central spot serves the office with the least signal outside the walls. A desk by a window spreads the signal outdoors, the kitchen adds interference, and a shelf by the door invites tampering.",
+    "acronyms": [],
+    "searchTerm": "router physical placement secure",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 3,
+    "stem": "A technician turns on the media access control (MAC) allow list on a home router. A neighbour still joins the network. Why?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The list works only on the wired ports of the router"
+        },
+        {
+          "id": "b",
+          "text": "The list must be copied to each client"
+        },
+        {
+          "id": "c",
+          "text": "An attacker can copy an allowed address"
+        },
+        {
+          "id": "d",
+          "text": "The list expires after one day"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A MAC address travels in the clear, so a listener can take an allowed one and use it. The list applies to wireless clients too, it lives on the router rather than on each client, and it does not expire.",
+    "acronyms": [
+      "MAC"
+    ],
+    "searchTerm": "MAC filtering spoofed address",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 3,
+    "stem": "The administrator page of a small office router loads over HTTP on the local network. A reviewer asks for a change. What is the concern?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The sign-in details cross the network in clear text"
+        },
+        {
+          "id": "b",
+          "text": "The page needs more memory than the router can give it"
+        },
+        {
+          "id": "c",
+          "text": "The page cannot show the wireless settings"
+        },
+        {
+          "id": "d",
+          "text": "The page stops working after a firmware update"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "HTTP carries no encryption, so anyone who can watch the local network reads the password as it is typed. The protocol does not limit memory or the settings the page shows, and a firmware update is unrelated to it.",
+    "acronyms": [
+      "HTTP"
+    ],
+    "searchTerm": "router admin page HTTP",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "A user finds a firmware file for the office router on a forum and installs it. Why is this a risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The file is always older than the installed one"
+        },
+        {
+          "id": "b",
+          "text": "The file removes the wireless settings from the router at once"
+        },
+        {
+          "id": "c",
+          "text": "The file works only on wired connections"
+        },
+        {
+          "id": "d",
+          "text": "It is not checked by the vendor and can carry hostile code"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Firmware runs with full control of the device, so a file from an unknown source can open a path for an attacker or break the router. Age is not the issue, and the risk is not limited to settings or to wired use.",
+    "acronyms": [],
+    "searchTerm": "firmware from untrusted source",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 3,
+    "stem": "The wireless signal of a small office reaches the car park and the street, and the office still needs full coverage inside. What is the best change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the transmit power so the signal covers the whole building"
+        },
+        {
+          "id": "b",
+          "text": "Move the device away from the outside wall and lower its power"
+        },
+        {
+          "id": "c",
+          "text": "Turn off encryption so clients reconnect faster"
+        },
+        {
+          "id": "d",
+          "text": "Add a second unit at the front window"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Moving the wireless device inward and lowering its power keeps coverage inside and shrinks the spill outside. More power or a second unit at the window both reach farther, and turning off encryption exposes the traffic.",
+    "acronyms": [],
+    "searchTerm": "wireless signal outside walls",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "A technician sets up a new small office router. Which TWO steps should be done before it carries traffic?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the administrator password"
+        },
+        {
+          "id": "b",
+          "text": "Install the newest firmware"
+        },
+        {
+          "id": "c",
+          "text": "Keep the network name from the factory"
+        },
+        {
+          "id": "d",
+          "text": "Leave Universal Plug and Play (UPnP) on"
+        },
+        {
+          "id": "e",
+          "text": "Turn off the firewall for the first week"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The default password is published and the shipped firmware is often out of date, so both are settled before the router is used. A factory name names the model, UPnP lets devices open ports without approval, and a firewall that is off for a week is exposure by design.",
+    "acronyms": [
+      "UPnP"
+    ],
+    "searchTerm": "new router first steps harden",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "A technician stops the broadcast of the service set identifier (SSID). Which TWO statements are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The name no longer appears in a scan list"
+        },
+        {
+          "id": "b",
+          "text": "A client that knows the name still joins"
+        },
+        {
+          "id": "c",
+          "text": "The wireless traffic is now encrypted"
+        },
+        {
+          "id": "d",
+          "text": "Only approved devices can join"
+        },
+        {
+          "id": "e",
+          "text": "The router stops giving out addresses"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Hiding the name keeps it off the list a scan shows, but the network still answers a client that asks for it by name. The setting does not encrypt traffic, does not approve devices, and does not stop address leases.",
+    "acronyms": [
+      "SSID"
+    ],
+    "searchTerm": "hidden SSID still joins",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 3,
+    "stem": "An office forwards one port to an indoor camera so staff can watch it from home. Which TWO risks does this add?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The camera answers requests from the whole internet"
+        },
+        {
+          "id": "b",
+          "text": "A default camera password can be tried by anyone who finds the port"
+        },
+        {
+          "id": "c",
+          "text": "The office loses its local addresses"
+        },
+        {
+          "id": "d",
+          "text": "The wireless encryption falls back to WEP"
+        },
+        {
+          "id": "e",
+          "text": "The camera stops using a fixed address"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A forward makes the camera reachable from anywhere, and cameras often ship with a known password that automated tools try. It does not affect office addressing, the wireless encryption, or the address the camera holds.",
+    "acronyms": [
+      "WEP"
+    ],
+    "searchTerm": "forwarded camera port risk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "stem": "A small office must let guests use the internet but keep them away from the file server. Which TWO settings are needed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A guest network on its own address range, with client isolation on"
+        },
+        {
+          "id": "b",
+          "text": "A firewall rule that blocks guest traffic from reaching the office network"
+        },
+        {
+          "id": "c",
+          "text": "A hidden network name for the office"
+        },
+        {
+          "id": "d",
+          "text": "The router firewall turned off"
+        },
+        {
+          "id": "e",
+          "text": "A forward of the file server port to the guest network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A separate guest range with isolation keeps guest devices apart from the office hosts, and a firewall rule enforces the block on the router. A hidden name does not separate traffic, a firewall that is off removes the control, and forwarding the file server to the guest network is the opposite of the goal.",
+    "acronyms": [],
+    "searchTerm": "guest network firewall rule",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the router setting that meets each request.",
+    "payload": {
+      "fields": [
+        {
+          "id": "guest",
+          "label": "Visitors need the internet, and must not reach the office computers",
+          "options": [
+            {
+              "id": "filter",
+              "text": "Content filtering"
+            },
+            {
+              "id": "isolation",
+              "text": "A guest network with client isolation"
+            },
+            {
+              "id": "forward",
+              "text": "A port forward to the office switch"
+            }
+          ]
+        },
+        {
+          "id": "remote",
+          "label": "The owner needs the administrator page from home, without opening it to the internet",
+          "options": [
+            {
+              "id": "open",
+              "text": "Turn on remote management on the outside address"
+            },
+            {
+              "id": "vpn",
+              "text": "Join a virtual private network (VPN), then open the page"
+            },
+            {
+              "id": "forward",
+              "text": "Forward the administrator port to the router"
+            }
+          ]
+        },
+        {
+          "id": "camera",
+          "label": "Staff must reach one camera from outside on one port only",
+          "options": [
+            {
+              "id": "upnp",
+              "text": "Turn on Universal Plug and Play (UPnP)"
+            },
+            {
+              "id": "off",
+              "text": "Turn off the router firewall"
+            },
+            {
+              "id": "forward",
+              "text": "Forward one outside port to the camera"
+            }
+          ]
+        },
+        {
+          "id": "firmware",
+          "label": "The router runs software from two years ago and the vendor has published fixes",
+          "options": [
+            {
+              "id": "ssid",
+              "text": "Change the network name"
+            },
+            {
+              "id": "update",
+              "text": "Install the newest firmware"
+            },
+            {
+              "id": "guest",
+              "text": "Turn off the guest network"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "guest": "isolation",
+        "remote": "vpn",
+        "camera": "forward",
+        "firmware": "update"
+      }
+    },
+    "explanation": "Guest isolation keeps visitors on their own segment, and a virtual private network (VPN) gives the owner an encrypted path to the local page instead of a port that the whole internet can reach. A single forward is the narrowest way to publish one camera, and firmware carries the vendor's fixes for the router itself.",
+    "partExplanations": {
+      "guest": "Client isolation stops guest traffic from crossing into the office network.",
+      "remote": "A virtual private network (VPN) puts the owner inside the local network without an open port.",
+      "camera": "One forward publishes one port to one inside address.",
+      "firmware": "The firmware update installs the vendor's fixes on the router."
+    },
+    "acronyms": [
+      "VPN",
+      "UPnP"
+    ],
+    "searchTerm": "choose router security setting",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each small office network term to what it does.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "The name a wireless client sees in its scan list"
+        },
+        {
+          "id": "p2",
+          "text": "The old wireless encryption that is easy to crack"
+        },
+        {
+          "id": "p3",
+          "text": "Lets a device ask the router to open a port without approval"
+        },
+        {
+          "id": "p4",
+          "text": "Sends one outside port to one device inside"
+        },
+        {
+          "id": "p5",
+          "text": "A separate zone for servers that the internet must reach"
+        },
+        {
+          "id": "p6",
+          "text": "Blocks groups of web sites by policy"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Universal Plug and Play (UPnP)"
+        },
+        {
+          "id": "c2",
+          "text": "Service set identifier (SSID)"
+        },
+        {
+          "id": "c3",
+          "text": "Screened subnet"
+        },
+        {
+          "id": "c4",
+          "text": "Wired Equivalent Privacy (WEP)"
+        },
+        {
+          "id": "c5",
+          "text": "Content filtering"
+        },
+        {
+          "id": "c6",
+          "text": "Port forwarding"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c4",
+        "p3": "c1",
+        "p4": "c6",
+        "p5": "c3",
+        "p6": "c5"
+      }
+    },
+    "explanation": "The name in the scan list is the service set identifier, and Wired Equivalent Privacy is the broken encryption. Universal Plug and Play lets a device open a port, a port forward maps one outside port to one inside device, a screened subnet holds the servers the internet must reach, and content filtering blocks sites by policy.",
+    "partExplanations": {
+      "p1": "The service set identifier is the name a client sees and joins.",
+      "p2": "Wired Equivalent Privacy is the old encryption that is easy to crack.",
+      "p3": "Universal Plug and Play lets a device open a router port without approval.",
+      "p4": "Port forwarding maps one outside port to one inside device.",
+      "p5": "A screened subnet keeps reachable servers apart from the office network.",
+      "p6": "Content filtering blocks web sites by category or block list."
+    },
+    "acronyms": [
+      "UPnP",
+      "SSID",
+      "WEP"
+    ],
+    "searchTerm": "SOHO network term match",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each setting into the group of the router where an administrator changes it.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Wireless security"
+        },
+        {
+          "id": "b2",
+          "text": "Router administration"
+        },
+        {
+          "id": "b3",
+          "text": "Firewall"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Change the network name"
+        },
+        {
+          "id": "i2",
+          "text": "Choose Wi-Fi Protected Access (WPA) with Advanced Encryption Standard (AES)"
+        },
+        {
+          "id": "i3",
+          "text": "Stop broadcasting the service set identifier (SSID)"
+        },
+        {
+          "id": "i4",
+          "text": "Change the administrator password"
+        },
+        {
+          "id": "i5",
+          "text": "Install the newest firmware"
+        },
+        {
+          "id": "i6",
+          "text": "Turn off Universal Plug and Play (UPnP)"
+        },
+        {
+          "id": "i7",
+          "text": "Close the ports that no service uses"
+        },
+        {
+          "id": "i8",
+          "text": "Forward one port to the camera"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b1",
+        "i3": "b1",
+        "i4": "b2",
+        "i5": "b2",
+        "i6": "b2",
+        "i7": "b3",
+        "i8": "b3"
+      }
+    },
+    "explanation": "The name, the encryption and the broadcast setting are on the wireless page. The administrator password, the firmware and Universal Plug and Play are router administration. Closing unused ports and forwarding one port are firewall rules.",
+    "partExplanations": {
+      "i1": "The network name sits with the other wireless settings.",
+      "i2": "The encryption choice is a wireless setting.",
+      "i3": "The broadcast of the name is a wireless setting.",
+      "i4": "The administrator password controls access to the router itself.",
+      "i5": "Firmware is the router's own software, so it is administration.",
+      "i6": "Universal Plug and Play is a router service setting.",
+      "i7": "Closing ports is a firewall rule.",
+      "i8": "A forward is a firewall rule that sends one port inside."
+    },
+    "acronyms": [
+      "WPA",
+      "AES",
+      "SSID",
+      "UPnP"
+    ],
+    "searchTerm": "router settings by group",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-10-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "An office puts an indoor camera on the internet. The checklist says that no step may create an outside path before the default password is gone. Put the steps in order.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Forward one outside port to the camera's address"
+        },
+        {
+          "id": "s5",
+          "text": "Record the open port in the network notes"
+        },
+        {
+          "id": "s1",
+          "text": "Give the camera a fixed local address"
+        },
+        {
+          "id": "s4",
+          "text": "Test the camera from a mobile connection outside the office"
+        },
+        {
+          "id": "s2",
+          "text": "Change the camera's default password"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The forward rule needs a fixed address to point at, so that comes first. The default password goes next, because it must be gone before any outside path exists. Then the forward is added, the path is tested from outside, and the open port is recorded.",
+    "partExplanations": {
+      "0": "A fixed address gives the forward rule a target that will not change.",
+      "1": "The default password is replaced before the camera can be reached from outside.",
+      "2": "Only now is the outside port mapped to the camera.",
+      "3": "The test from a mobile connection proves the path works from outside.",
+      "4": "The open port is recorded so the change can be reviewed later."
+    },
+    "acronyms": [],
+    "searchTerm": "publish camera steps order",
+    "status": "approved"
+  }
+]

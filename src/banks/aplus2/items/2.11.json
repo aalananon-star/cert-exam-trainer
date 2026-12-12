@@ -1,1 +1,1230 @@
-[]
+[
+  {
+    "id": "a2-2-11-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 1,
+    "stem": "A user reports that extra windows open by themselves while browsing, often with advertising. Which browser setting stops most of these windows?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The pop-up blocker"
+        },
+        {
+          "id": "b",
+          "text": "The private-browsing mode"
+        },
+        {
+          "id": "c",
+          "text": "The saved password list"
+        },
+        {
+          "id": "d",
+          "text": "The browsing-data clear option"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The pop-up blocker stops the windows that page scripts try to open without a user action. Private mode only limits what is saved on the computer, the password list fills sign-in forms, and clearing browsing data removes stored records but does not stop new windows.",
+    "acronyms": [],
+    "searchTerm": "pop-up blocker extra windows",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 1,
+    "stem": "A technician must remove the record of sites visited, the cookies and the stored page files from a browser. Which setting does the work?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Clear browsing data"
+        },
+        {
+          "id": "b",
+          "text": "Open a private-browsing window"
+        },
+        {
+          "id": "c",
+          "text": "Turn on sign-in synchronization"
+        },
+        {
+          "id": "d",
+          "text": "Turn on the pop-up blocker"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The clear browsing data option deletes the history, the cookies and the cached files of past sessions. Private mode only covers the new window, synchronization copies data to an account, and the pop-up blocker has no effect on stored records.",
+    "acronyms": [],
+    "searchTerm": "clear browsing data cookies",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A technician must sign in to a web site on a loan laptop and leave no history, cookies or form data on the machine. Which browser mode fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Sign-in and data synchronization"
+        },
+        {
+          "id": "b",
+          "text": "A pop-up blocker on the site"
+        },
+        {
+          "id": "c",
+          "text": "Private-browsing mode"
+        },
+        {
+          "id": "d",
+          "text": "A secure name lookup service"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A private-browsing window keeps no history, cookies or form data after it closes, so the next user of the laptop sees nothing. Synchronization copies the session to an account, the pop-up blocker is unrelated, and a secure name lookup service only protects the lookup of site addresses.",
+    "acronyms": [],
+    "searchTerm": "private browsing loan laptop",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A browser offers an update that closes a known security flaw. A user keeps putting the update off for several weeks. What is the main risk of waiting?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The browser licence ends at the next restart"
+        },
+        {
+          "id": "b",
+          "text": "Saved bookmarks and passwords are deleted"
+        },
+        {
+          "id": "c",
+          "text": "The browser stops opening secure sites at all"
+        },
+        {
+          "id": "d",
+          "text": "The known flaw stays open to attack"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A browser patch closes the flaw that attackers already know about, so every day without it is a day the exploit still works. The licence does not end, saved data is kept, and secure sites still open, which is exactly why the flaw matters.",
+    "acronyms": [],
+    "searchTerm": "browser patch known flaw",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A browser shows a certificate warning on a site that worked yesterday. The clock on the computer reads two days in the past. What is the most likely cause of the warning?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The site has been taken over by an attacker who now controls it"
+        },
+        {
+          "id": "b",
+          "text": "The wrong system time makes a valid certificate look expired"
+        },
+        {
+          "id": "c",
+          "text": "The browser cache still holds an old copy of the page from yesterday"
+        },
+        {
+          "id": "d",
+          "text": "A pop-up blocker is blocking the certificate check for the page"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A browser checks a certificate against the system clock, so a clock two days behind can make a current certificate look not yet valid or expired. An attacker, an old cached page and the pop-up blocker would each give a different symptom, and the wrong clock is the fact that changed.",
+    "acronyms": [],
+    "searchTerm": "certificate warning wrong system time",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A user must check that a sign-in page sends the password over an encrypted connection. Which detail in the browser shows this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The page shows the company logo and a standard footer at the bottom of the screen"
+        },
+        {
+          "id": "b",
+          "text": "The password field hides the typed letters"
+        },
+        {
+          "id": "c",
+          "text": "The address begins with the secure protocol and shows a lock"
+        },
+        {
+          "id": "d",
+          "text": "The browser has saved the page in its own history list"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The secure protocol in the address and the lock show that the page was reached over an encrypted connection with a valid certificate. A logo, a masked password field and a history entry are easy to copy or produce on a plain page, so none of them proves encryption.",
+    "acronyms": [],
+    "searchTerm": "check encrypted sign-in page",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A technician downloads a browser installer from the vendor site and must prove that the file is the one the vendor published. Which step does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare the file hash with the value on the vendor page"
+        },
+        {
+          "id": "b",
+          "text": "Check that the file name starts with the name of the vendor"
+        },
+        {
+          "id": "c",
+          "text": "Run the installer with an administrator account"
+        },
+        {
+          "id": "d",
+          "text": "Compare the download size with the free space on the disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A hash is a short value worked out from the file, and a match with the published value shows the file was not changed in transit. A file name is easy to copy, an administrator account does not check content, and free disk space says nothing about the file's integrity.",
+    "acronyms": [],
+    "searchTerm": "verify installer file hash",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 3,
+    "stem": "A user installs a browser extension from a link in an email. The extension asks to read and change data on every site. What is the best next step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep it, because the permission is needed for the tool to work at all"
+        },
+        {
+          "id": "b",
+          "text": "Keep it, but clear the browser cache at the end of each day"
+        },
+        {
+          "id": "c",
+          "text": "Remove it, then install the same tool from the browser store if needed"
+        },
+        {
+          "id": "d",
+          "text": "Move it to a second browser profile, where the other account uses it"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An add-on from an emailed link that can read and change every page can capture passwords and alter content, so it goes. The permissions are close to total, clearing the cache does not limit what the code can read, and a second profile still runs the same code under the same account.",
+    "acronyms": [],
+    "searchTerm": "untrusted browser extension permissions",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A laptop browses fine in the office but shows a proxy connection error in a hotel. The hotel network needs no proxy. What should the technician do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Clear the whole browser cache, then load the hotel page again"
+        },
+        {
+          "id": "b",
+          "text": "Set the browser to detect the proxy settings automatically"
+        },
+        {
+          "id": "c",
+          "text": "Turn off the pop-up blocker on the hotel network"
+        },
+        {
+          "id": "d",
+          "text": "Change the saved password for the hotel web site"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The office proxy setting is still in place, so the browser sends every request to a server the hotel cannot reach. Automatic detection or no proxy on that network clears the error. The cache, the pop-up blocker and a password have no effect on where a request is sent.",
+    "acronyms": [],
+    "searchTerm": "proxy error hotel network",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A user wants the name lookups from the browser to be encrypted, so the local network cannot see which sites are requested. Which browser setting fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The ad blocker"
+        },
+        {
+          "id": "b",
+          "text": "The saved password list"
+        },
+        {
+          "id": "c",
+          "text": "The cache size limit"
+        },
+        {
+          "id": "d",
+          "text": "Secure DNS"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Secure DNS sends each name lookup over an encrypted connection, so a device on the same network cannot read the requested names. The ad blocker hides ad content, the password list fills sign-in forms, and the cache limit only controls stored files.",
+    "acronyms": [
+      "DNS"
+    ],
+    "searchTerm": "secure dns encrypted lookup",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A shared kiosk must not show the bookmarks, history or saved passwords of the last user. Which browser setting does the technician change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off sign-in and browser data synchronization"
+        },
+        {
+          "id": "b",
+          "text": "Turn on the ad blocker for every page"
+        },
+        {
+          "id": "c",
+          "text": "Turn on automatic page translation for every site visited"
+        },
+        {
+          "id": "d",
+          "text": "Set a much larger cache size for the browser"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Sign-in synchronization copies bookmarks, history and saved passwords into the browser profile, so it must be off on a shared device, together with a sign-out at the end of each session. The ad blocker, translation and the cache size do not control what the next user can see.",
+    "acronyms": [],
+    "searchTerm": "kiosk browser sync off",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A web site shows a new version of a page, but the browser still displays the old text. Clearing the cache fixes it. Why does this work?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The password list still held an old login for that site"
+        },
+        {
+          "id": "b",
+          "text": "The proxy server had been turned off"
+        },
+        {
+          "id": "c",
+          "text": "The certificate for the site had expired"
+        },
+        {
+          "id": "d",
+          "text": "The browser had a stored copy of the old page files"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A browser keeps page files in its cache to load a site faster, and it can serve an old copy after the site changes. A stale login, a proxy setting and a certificate each give a different symptom, and none of them keeps old page text.",
+    "acronyms": [],
+    "searchTerm": "clear cache old page",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 3,
+    "stem": "A site asks the user to install a video plug-in, and the download button leads to a third-party page. The video also plays without the plug-in in a current browser. What is the best action?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Install it, then remove it again after the video has finished playing"
+        },
+        {
+          "id": "b",
+          "text": "Do not install it, and play the video in the current browser"
+        },
+        {
+          "id": "c",
+          "text": "Install it from the same link on a second computer"
+        },
+        {
+          "id": "d",
+          "text": "Install it, then clear the cache"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Current browsers play the video natively, so the plug-in from a third-party page adds only risk. Installing it points the computer at unknown code, a second computer only spreads the same risk, and clearing the cache does not remove an installed plug-in.",
+    "acronyms": [],
+    "searchTerm": "third-party video plugin download",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A company standard lets users store web passwords in the browser. Which benefit does the built-in password manager give over a reused password?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It encrypts every file on the whole disk of the computer"
+        },
+        {
+          "id": "b",
+          "text": "It blocks every pop-up on a site"
+        },
+        {
+          "id": "c",
+          "text": "It fills a different strong password for each site"
+        },
+        {
+          "id": "d",
+          "text": "It hides the browser history from other users"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A password manager stores and fills a separate long password for each site, so one stolen password does not open the other accounts. Full-disk encryption and the pop-up blocker are different features, and the password list does not touch the history.",
+    "acronyms": [],
+    "searchTerm": "password manager unique passwords",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 1,
+    "stem": "A user wants fewer advertising panels inside the pages they read. Which browser extension or setting fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An ad blocker"
+        },
+        {
+          "id": "b",
+          "text": "A saved password list"
+        },
+        {
+          "id": "c",
+          "text": "A larger cache size"
+        },
+        {
+          "id": "d",
+          "text": "A proxy auto-config script"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An ad blocker filters the requests that fetch advertising content, so fewer panels appear. A password list, a cache size and a proxy script each serve another purpose and leave the ads in place.",
+    "acronyms": [],
+    "searchTerm": "ad blocker fewer ads",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 3,
+    "stem": "After a browser update, a work extension stops working. Its store page says the developer no longer maintains it. What is the best step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Install an older browser release that still runs the extension"
+        },
+        {
+          "id": "b",
+          "text": "Copy the extension file from another computer"
+        },
+        {
+          "id": "c",
+          "text": "Remove it and find a maintained extension that does the job"
+        },
+        {
+          "id": "d",
+          "text": "Turn off extension updates and keep the old copy"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An unmaintained extension does not get fixes, so it becomes a route into the browser and should be replaced. An older browser release reopens closed flaws, a copied file is the same stale code, and turning off updates leaves the extension and the browser exposed.",
+    "acronyms": [],
+    "searchTerm": "unmaintained browser extension replace",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A user downloads a media player add-on from a video site. During setup it asks the user to turn off antivirus protection. What should the user do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn it off for the setup only, then turn it back on"
+        },
+        {
+          "id": "b",
+          "text": "Run the setup as administrator to finish faster"
+        },
+        {
+          "id": "c",
+          "text": "Install it, then scan the computer with the same add-on"
+        },
+        {
+          "id": "d",
+          "text": "Stop the setup and delete the file"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A legitimate installer never needs protection turned off, so the request itself marks the file as hostile. A short pause, an administrator account and a later scan all let the code run first, which is the one step that cannot be undone.",
+    "acronyms": [],
+    "searchTerm": "installer asks disable antivirus",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 3,
+    "stem": "A user clicks past a certificate warning every morning to reach an internal site. Which statement describes what the warning means?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The site has too many visitors for the server to answer at this hour of the day"
+        },
+        {
+          "id": "b",
+          "text": "The browser cannot prove the site's identity, so a click hides the risk"
+        },
+        {
+          "id": "c",
+          "text": "The page holds too much data for the cache"
+        },
+        {
+          "id": "d",
+          "text": "The pop-up blocker is set too strictly"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A certificate warning says the browser cannot confirm the site is the one it claims to be, which is what an on-path attacker produces. Traffic, cache size and the pop-up blocker do not involve the certificate, and clicking past the warning removes the only visible sign.",
+    "acronyms": [],
+    "searchTerm": "certificate warning click past",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A technician prepares a browser for use on a shared front-desk computer. Which TWO steps help keep it safe?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave automatic updates on"
+        },
+        {
+          "id": "b",
+          "text": "Save every password in the browser"
+        },
+        {
+          "id": "c",
+          "text": "Sign out and clear browsing data after each use"
+        },
+        {
+          "id": "d",
+          "text": "Install extensions from any site that offers them"
+        },
+        {
+          "id": "e",
+          "text": "Turn the pop-up blocker off"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Updates close known flaws, and a sign-out with cleared data removes the last user's history and cookies. Saved passwords expose every account to the next user, extensions from random sites can read all pages, and a blocked pop-up hides attacks rather than showing them.",
+    "acronyms": [],
+    "searchTerm": "shared browser safe settings",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A user downloads a browser installer from a page found by search. Which TWO signs show that the file may not come from the vendor?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The file hash does not match the value on the vendor page"
+        },
+        {
+          "id": "b",
+          "text": "The file name ends with the usual installer extension"
+        },
+        {
+          "id": "c",
+          "text": "The page asks the user to turn off the antivirus first"
+        },
+        {
+          "id": "d",
+          "text": "The installer is larger than 80 megabytes"
+        },
+        {
+          "id": "e",
+          "text": "The page offers a free download with no account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "A hash that does not match shows the file was changed, and a request to turn off protection is a common trick in a tampered installer. A normal file extension, a large size and a free download are all usual for legitimate software as well.",
+    "acronyms": [],
+    "searchTerm": "installer hash mismatch signs",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 3,
+    "stem": "A user asks how private-browsing mode works. Which TWO statements are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It stops the browser from keeping local history and cookies after the window closes"
+        },
+        {
+          "id": "b",
+          "text": "It hides the user's address from the web site"
+        },
+        {
+          "id": "c",
+          "text": "It does not remove files that the user downloads"
+        },
+        {
+          "id": "d",
+          "text": "It encrypts all traffic between the browser and the site"
+        },
+        {
+          "id": "e",
+          "text": "It deletes the browsing history of earlier sessions"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Private mode limits what is saved on the computer, and a downloaded file stays on the disk because the user chose to keep it. The web site still sees the address, encryption comes from the site's certificate rather than the mode, and earlier history is untouched.",
+    "acronyms": [],
+    "searchTerm": "private browsing limits downloads",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "stem": "A user wants to reduce how much a web site can learn from the browser. Which TWO browser settings help?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Block third-party cookies"
+        },
+        {
+          "id": "b",
+          "text": "Turn the pop-up blocker off"
+        },
+        {
+          "id": "c",
+          "text": "Clear browsing data when the browser closes"
+        },
+        {
+          "id": "d",
+          "text": "Set a larger cache size"
+        },
+        {
+          "id": "e",
+          "text": "Remove the ad blocker"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Third-party cookies follow a user between sites, and clearing data when the browser closes removes the stored cookies and history a site can reuse. Turning off the pop-up blocker and removing the ad blocker expose more content, and a larger cache keeps more copies.",
+    "acronyms": [],
+    "searchTerm": "third-party cookies block clear",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Put the steps of a safe browser installation in the order they run on a new Windows computer.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Compare the file hash with the value published on the vendor page"
+        },
+        {
+          "id": "s1",
+          "text": "Open the vendor site by typing its address"
+        },
+        {
+          "id": "s4",
+          "text": "Run the installer and complete the setup"
+        },
+        {
+          "id": "s2",
+          "text": "Download the installer for the correct platform"
+        },
+        {
+          "id": "s5",
+          "text": "Check for updates and install the current release"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The vendor site must come from a typed address, not a search link, so a copy site cannot win the visit. The installer is then downloaded, its hash is compared, and only a match is run. The last step applies the current release, because the download can lag behind it.",
+    "partExplanations": {
+      "0": "A typed address avoids a look-alike site that a search result can offer.",
+      "1": "The installer matches the platform, so it runs on this computer.",
+      "2": "A matching hash proves the file is the published one.",
+      "3": "Only a verified file is run, and setup is completed.",
+      "4": "An update check closes any gap between the download and the current release."
+    },
+    "acronyms": [],
+    "searchTerm": "safe browser install steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each browser task to the setting or feature that does it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Stop windows that open without a click"
+        },
+        {
+          "id": "p2",
+          "text": "Leave no history or cookies on a borrowed computer"
+        },
+        {
+          "id": "p3",
+          "text": "Fetch a changed page instead of the stored copy"
+        },
+        {
+          "id": "p4",
+          "text": "Encrypt the lookup of site names"
+        },
+        {
+          "id": "p5",
+          "text": "Fill a separate strong password for each site"
+        },
+        {
+          "id": "p6",
+          "text": "Send browser requests through a company server"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Secure DNS"
+        },
+        {
+          "id": "c2",
+          "text": "Pop-up blocker"
+        },
+        {
+          "id": "c3",
+          "text": "Password manager"
+        },
+        {
+          "id": "c4",
+          "text": "Private-browsing mode"
+        },
+        {
+          "id": "c5",
+          "text": "Proxy settings"
+        },
+        {
+          "id": "c6",
+          "text": "Clear cache"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c4",
+        "p3": "c6",
+        "p4": "c1",
+        "p5": "c3",
+        "p6": "c5"
+      }
+    },
+    "explanation": "Each task names the effect of one feature: the pop-up blocker stops script-opened windows, private mode leaves no local record, and the cache clear replaces stored page files. Secure DNS encrypts name lookups, the password manager fills a different password per site, and the proxy sends requests through another server.",
+    "partExplanations": {
+      "p1": "The pop-up blocker stops windows opened by page scripts.",
+      "p2": "Private mode keeps no history or cookies after it closes.",
+      "p3": "Clearing the cache forces a fresh copy of the page.",
+      "p4": "Secure DNS encrypts each site name lookup.",
+      "p5": "The password manager fills a different strong password per site.",
+      "p6": "The proxy setting sends requests through the named server."
+    },
+    "acronyms": [
+      "DNS"
+    ],
+    "searchTerm": "match browser task to setting",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each browser action into safe or risky for a company laptop.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Safe step"
+        },
+        {
+          "id": "b2",
+          "text": "Risky step"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Install an extension from the browser's own store after a check"
+        },
+        {
+          "id": "i2",
+          "text": "Turn off automatic browser updates"
+        },
+        {
+          "id": "i3",
+          "text": "Compare an installer hash with the vendor value"
+        },
+        {
+          "id": "i4",
+          "text": "Click past a certificate warning"
+        },
+        {
+          "id": "i5",
+          "text": "Clear browsing data on a shared computer"
+        },
+        {
+          "id": "i6",
+          "text": "Save a work password in a shared browser profile"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b1",
+        "i4": "b2",
+        "i5": "b1",
+        "i6": "b2"
+      }
+    },
+    "explanation": "A checked store extension, a verified hash and cleared data each reduce risk. Turning off updates keeps known flaws open, clicking past a warning accepts an unproven site, and a saved password in a shared profile hands the account to the next user.",
+    "partExplanations": {
+      "i1": "The store checks extensions and the permission list can be read first.",
+      "i2": "Updates close known flaws, so they stay on.",
+      "i3": "A matching hash proves the file is the published one.",
+      "i4": "The warning marks a site whose identity is not proven.",
+      "i5": "Cleared data keeps the next user from reading the history.",
+      "i6": "A shared profile gives the next user the saved password."
+    },
+    "acronyms": [],
+    "searchTerm": "browser safe risky actions",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-11-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the browser setting that fits each request.",
+    "payload": {
+      "fields": [
+        {
+          "id": "kiosk",
+          "label": "A lobby computer must show no history or saved passwords to the next visitor",
+          "options": [
+            {
+              "id": "sync",
+              "text": "Sign-in and data synchronization"
+            },
+            {
+              "id": "private",
+              "text": "Private-browsing mode"
+            },
+            {
+              "id": "ads",
+              "text": "Ad blocker"
+            }
+          ]
+        },
+        {
+          "id": "stale",
+          "label": "A changed page keeps loading in its old form",
+          "options": [
+            {
+              "id": "cache",
+              "text": "Clear cache"
+            },
+            {
+              "id": "popup",
+              "text": "Pop-up blocker"
+            },
+            {
+              "id": "password",
+              "text": "Password manager"
+            }
+          ]
+        },
+        {
+          "id": "proxy",
+          "label": "Office laptops must send web requests through the company filter server",
+          "options": [
+            {
+              "id": "dns",
+              "text": "Secure DNS"
+            },
+            {
+              "id": "proxy",
+              "text": "Proxy settings"
+            },
+            {
+              "id": "cache2",
+              "text": "Cache size limit"
+            }
+          ]
+        },
+        {
+          "id": "lookup",
+          "label": "Name lookups must not be readable on the café network",
+          "options": [
+            {
+              "id": "ads2",
+              "text": "Ad blocker"
+            },
+            {
+              "id": "dns2",
+              "text": "Secure DNS"
+            },
+            {
+              "id": "sync2",
+              "text": "Data synchronization"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "kiosk": "private",
+        "stale": "cache",
+        "proxy": "proxy",
+        "lookup": "dns2"
+      }
+    },
+    "explanation": "Private mode keeps no local history or passwords for the next kiosk visitor, and the cache holds the old page files that must be dropped. The proxy setting routes requests through the filter server, and secure DNS encrypts the name lookups.",
+    "partExplanations": {
+      "kiosk": "Private mode leaves no history or saved password after the window closes.",
+      "stale": "The cache holds the old page files, so it is cleared.",
+      "proxy": "The proxy setting sends every request through the named server.",
+      "lookup": "Secure DNS encrypts each site name lookup."
+    },
+    "acronyms": [
+      "DNS"
+    ],
+    "searchTerm": "choose browser setting by task",
+    "status": "approved"
+  }
+]

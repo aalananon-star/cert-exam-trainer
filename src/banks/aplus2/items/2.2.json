@@ -1,1 +1,1253 @@
-[]
+[
+  {
+    "id": "a2-2-2-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "A standard user starts an installer that must write to the protected system folders. A User Account Control (UAC) prompt asks for an administrator password. What does the prompt mean?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The antivirus program blocked the installer and now asks the user for a second opinion"
+        },
+        {
+          "id": "b",
+          "text": "The account is locked out after too many wrong sign-in attempts"
+        },
+        {
+          "id": "c",
+          "text": "The installer file is unsigned, so Windows refuses to run it at all"
+        },
+        {
+          "id": "d",
+          "text": "The installer wants rights that only an administrator account can grant"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "UAC asks for approval when a process requests an elevated token. A standard user has no such token, so an administrator must supply the credentials. A blocked file, a locked account and an unsigned file produce different messages, and none of them asks for an administrator password.",
+    "acronyms": [
+      "UAC"
+    ],
+    "searchTerm": "uac prompt administrator password",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A user opens a folder through a mapped drive. The share gives Full control and the folder's NTFS permissions give Read. What access does the user get?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Full control, because the share permission is the wider of the two"
+        },
+        {
+          "id": "b",
+          "text": "Read only, because the tighter permission decides"
+        },
+        {
+          "id": "c",
+          "text": "Full control, because a mapped drive bypasses NTFS permissions"
+        },
+        {
+          "id": "d",
+          "text": "No access, because the two permission sets conflict"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Access over the network passes both the share permission and the NTFS permission, and the more restrictive of the two wins. The share is not narrower here, a mapped drive still passes NTFS checks, and two different permission levels are not a conflict.",
+    "acronyms": [
+      "NTFS"
+    ],
+    "searchTerm": "share and ntfs permission wins",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "An administrator sets new permissions on a folder, but the files inside keep the permissions they had. Which step does the administrator take first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Disable inheritance on the folder and copy the current entries"
+        },
+        {
+          "id": "b",
+          "text": "Take ownership of every file inside the folder and reset its permission entries"
+        },
+        {
+          "id": "c",
+          "text": "Turn off simple file sharing on the computer"
+        },
+        {
+          "id": "d",
+          "text": "Publish the folder as a shared folder on the network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "New files and folders inherit the entries of their parent, but a file with its own entries keeps them. Disabling inheritance and copying the entries lets the administrator set the permissions the files should have. Ownership, simple file sharing and a network share do not change the inherited list of a file.",
+    "acronyms": [],
+    "searchTerm": "folder permission inheritance copy entries",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A user encrypts a report with the Encrypting File System (EFS) on an NTFS volume. A second user has Full control NTFS permission on the same file. What can the second user do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Open the report, because Full control includes decryption"
+        },
+        {
+          "id": "b",
+          "text": "Open the report after taking ownership of it"
+        },
+        {
+          "id": "c",
+          "text": "Not open the report, because the key belongs to the first user"
+        },
+        {
+          "id": "d",
+          "text": "Open the report, but only from an administrator command prompt"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "EFS decrypts a file only with the private key of the account that encrypted it, or with a recovery key. NTFS permissions decide who may touch the file, not who may read its contents. Ownership and an administrator prompt do not supply the missing key.",
+    "acronyms": [
+      "EFS",
+      "NTFS"
+    ],
+    "searchTerm": "efs full control other user",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "A technician must protect every file on a USB flash drive that travels between offices. Which Windows feature encrypts the whole removable drive?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Encrypting File System (EFS) on each file in turn"
+        },
+        {
+          "id": "b",
+          "text": "BitLocker To Go on the drive"
+        },
+        {
+          "id": "c",
+          "text": "A compressed folder with a password"
+        },
+        {
+          "id": "d",
+          "text": "NTFS permissions on the drive"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "BitLocker To Go is the version of BitLocker built for removable drives, so the whole volume is protected with one key. EFS works file by file and leaves the folder names in view, a compressed folder protects only what is placed inside it, and file permissions travel poorly with a removable drive.",
+    "acronyms": [
+      "USB",
+      "EFS",
+      "NTFS"
+    ],
+    "searchTerm": "bitlocker to go removable drive",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A workstation runs Microsoft Defender Antivirus with definitions that are three months old. Why must the technician update the definitions before a scan?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "New malware signatures arrive with each update"
+        },
+        {
+          "id": "b",
+          "text": "The licence expires when the definitions are old"
+        },
+        {
+          "id": "c",
+          "text": "The scan cannot start until the version matches the build of the operating system"
+        },
+        {
+          "id": "d",
+          "text": "Old definitions make a full scan take much longer"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The definition file tells the scanner what current malware looks like, and new samples appear every day. The licence and the scan engine do not depend on the age of the definitions, and a full scan of the same files takes about the same time either way.",
+    "acronyms": [],
+    "searchTerm": "defender update definitions before scan",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A small office server must accept web traffic on one port only. Which firewall change meets the requirement?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn off the firewall for the private network profile"
+        },
+        {
+          "id": "b",
+          "text": "Add the browser program to the list of allowed applications for the server profile"
+        },
+        {
+          "id": "c",
+          "text": "Set the network profile of the server to public"
+        },
+        {
+          "id": "d",
+          "text": "Allow inbound traffic on the web port and block the other inbound ports"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Port security means an inbound rule for the port that is needed and no rule for the rest. Turning the firewall off removes every filter, an application rule does not limit a port, and the public profile tightens the policy rather than opening one port.",
+    "acronyms": [],
+    "searchTerm": "firewall allow one inbound port",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "A user signs in with a Microsoft account on a home laptop. Which statement about that account is true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It works only on the computer where it was created and nowhere else"
+        },
+        {
+          "id": "b",
+          "text": "It has no password and relies on a short code"
+        },
+        {
+          "id": "c",
+          "text": "Its password can be reset from the account web page"
+        },
+        {
+          "id": "d",
+          "text": "It cannot be used to reach the app store"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A Microsoft account is held by Microsoft, so the password reset and the recovery options live on the account web page and work on every computer that uses it. A local account is the one tied to a single computer, and both kinds can use a password and reach the app store.",
+    "acronyms": [],
+    "searchTerm": "microsoft account password reset",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 1,
+    "stem": "A workstation still has the built-in Guest account enabled. Why does the technician disable it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It allows a sign-in with no password, so unknown people can reach the desktop"
+        },
+        {
+          "id": "b",
+          "text": "It prevents the administrator from signing in"
+        },
+        {
+          "id": "c",
+          "text": "It deletes the personal files and folders of every other user at each sign-in"
+        },
+        {
+          "id": "d",
+          "text": "It stops Windows Update from running on the computer"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The Guest account is meant for a short, unauthenticated session, and an attacker can use it to reach the machine. It does not block the administrator, delete other users' files or stop updates. Current Windows versions keep it disabled by default.",
+    "acronyms": [],
+    "searchTerm": "guest account disable risk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A technician uses Run as administrator for one task instead of signing in to the administrator account for the whole day. Why is this better?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It removes the need for a password on the computer"
+        },
+        {
+          "id": "b",
+          "text": "It gives one task an elevated token while the rest of the session stays standard"
+        },
+        {
+          "id": "c",
+          "text": "It turns off User Account Control for the rest of the session and every later one"
+        },
+        {
+          "id": "d",
+          "text": "It copies the administrator profile into the user's folder"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A standard session keeps the user's browser, mail client and documents away from administrative rights, and only the chosen task runs with the elevated token. The password is still needed, UAC stays on, and no profile is copied.",
+    "acronyms": [
+      "UAC"
+    ],
+    "searchTerm": "run as administrator instead of account",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 3,
+    "stem": "A user sets a PIN for sign-in on a domain laptop. How does the PIN differ from the account password?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The PIN is sent to the domain controller at each sign-in"
+        },
+        {
+          "id": "b",
+          "text": "The PIN works on every computer in the domain"
+        },
+        {
+          "id": "c",
+          "text": "The PIN is tied to that device and never leaves it"
+        },
+        {
+          "id": "d",
+          "text": "The PIN replaces the account object in Active Directory"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A Windows Hello PIN unlocks a key pair that the trusted platform module (TPM) holds on that computer, so it protects that device and is useless on another one. The password is what travels to the domain, and the account object stays as it was.",
+    "acronyms": [
+      "PIN",
+      "TPM"
+    ],
+    "searchTerm": "windows hello pin device bound",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A laptop must support Windows Hello face sign-in. Which hardware does it need?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A fingerprint reader under the keyboard"
+        },
+        {
+          "id": "b",
+          "text": "A smart card reader and a numeric keypad"
+        },
+        {
+          "id": "c",
+          "text": "A microphone that listens for a spoken phrase from the user at the keyboard"
+        },
+        {
+          "id": "d",
+          "text": "A camera that reads depth, plus a trusted platform module (TPM)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Face sign-in needs a camera that senses depth, so a printed photo cannot pass, and it needs a TPM to hold the key that protects the biometric data. A fingerprint reader is a different sign-in method, Windows does not sign in by voice, and a smart card is separate again.",
+    "acronyms": [
+      "TPM"
+    ],
+    "searchTerm": "windows hello face camera tpm",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A company redirects every user's Documents folder to a server share. What is the main benefit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The files stay on the server, so they are backed up and open on any company computer"
+        },
+        {
+          "id": "b",
+          "text": "The files take less space on the server because each copy is compressed"
+        },
+        {
+          "id": "c",
+          "text": "The files no longer need NTFS permissions"
+        },
+        {
+          "id": "d",
+          "text": "The user can work without signing in"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Redirected folders keep the user's data in one managed place, so the server backup covers it and the user sees the same files on any desk. The files still take space, they still carry permissions, and a sign-in is still required.",
+    "acronyms": [
+      "NTFS"
+    ],
+    "searchTerm": "folder redirection user documents",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "Every user must get the same three mapped drives at sign-in. Which Active Directory feature does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A home folder set on each user object"
+        },
+        {
+          "id": "b",
+          "text": "A log-in script assigned through Group Policy"
+        },
+        {
+          "id": "c",
+          "text": "Folder redirection on the user object"
+        },
+        {
+          "id": "d",
+          "text": "A security group with Full control on the share"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A log-in script runs each time the user signs in, so it can map the same drives for everyone in the policy. A home folder gives each user one personal location, folder redirection moves a known folder rather than mapping a drive, and a security group grants access without mapping anything.",
+    "acronyms": [],
+    "searchTerm": "logon script group policy mapped drives",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 3,
+    "stem": "A user belongs to two groups. One group is allowed Modify on a folder, and the other group is denied Write on the same folder. What access does the user get?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Modify, because an allow from any group counts"
+        },
+        {
+          "id": "b",
+          "text": "Modify, because the larger group of the two wins"
+        },
+        {
+          "id": "c",
+          "text": "No write access, because a deny overrides an allow"
+        },
+        {
+          "id": "d",
+          "text": "Read only, because the deny and the allow cancel each other out"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Windows adds up the allow entries of all the user's groups, then applies every deny entry last. Write is denied, so the Modify right loses its write part and the user keeps only what the deny leaves. The allow and the deny do not cancel out, and group size and group count have no effect.",
+    "acronyms": [],
+    "searchTerm": "deny overrides allow group permissions",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A user needs a personal drive letter on a file server for private files. Which setting on the user object provides it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A log-in script for the department"
+        },
+        {
+          "id": "b",
+          "text": "Folder redirection for the Documents folder"
+        },
+        {
+          "id": "c",
+          "text": "A roaming profile stored on the server"
+        },
+        {
+          "id": "d",
+          "text": "A home folder path on the user object"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The home folder path connects a personal folder on the server to a drive letter for that one user. A log-in script serves a whole group, folder redirection moves a known folder, and a roaming profile carries settings rather than a private file store.",
+    "acronyms": [],
+    "searchTerm": "home folder path user object",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 3,
+    "stem": "A backup program copies only the files whose archive attribute is set, then clears it. What happens to a file that nobody changes after the backup?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It is skipped until an application marks it as changed again"
+        },
+        {
+          "id": "b",
+          "text": "It is copied twice on the next run, because the bit starts out clear and is set again"
+        },
+        {
+          "id": "c",
+          "text": "It is deleted from the disk after the backup"
+        },
+        {
+          "id": "d",
+          "text": "It becomes a read-only file"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The archive bit marks a file as new or changed. The backup clears the bit, so an unchanged file stays out of the next copy until a program writes to it and sets the bit again. Nothing is copied twice, deleted or made read-only by the bit itself.",
+    "acronyms": [],
+    "searchTerm": "archive attribute cleared backup skip",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 3,
+    "stem": "A workstation has no trusted platform module (TPM), but the owner still wants BitLocker on the system drive. How does the technician start the encryption?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on BitLocker with a startup key stored on a USB drive"
+        },
+        {
+          "id": "b",
+          "text": "Turn on BitLocker and let the drive hold its own key"
+        },
+        {
+          "id": "c",
+          "text": "Turn on the Encrypting File System for the Windows folder"
+        },
+        {
+          "id": "d",
+          "text": "Set a firmware password in the basic input/output system (BIOS)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Group Policy allows BitLocker on a computer without a TPM when an administrator supplies a startup key on a removable drive at boot. The drive cannot hold its own key for the system volume, file encryption is not volume encryption, and a firmware password is a different control.",
+    "acronyms": [
+      "TPM",
+      "USB",
+      "BIOS"
+    ],
+    "searchTerm": "bitlocker without tpm startup key",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A technician prepares a new workstation for a standard user. Which TWO tasks need an administrator account?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on BitLocker for the system drive"
+        },
+        {
+          "id": "b",
+          "text": "Change the desktop background picture"
+        },
+        {
+          "id": "c",
+          "text": "Install a printer driver that asks for elevation"
+        },
+        {
+          "id": "d",
+          "text": "Open a document from the user's own folder"
+        },
+        {
+          "id": "e",
+          "text": "Sign out of the account at the end of the day"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "BitLocker changes the boot path and the drive itself, and a driver install writes to protected locations, so both need an elevated token. The wallpaper, a document in the user's own folder and a sign-out stay inside the rights of a standard account.",
+    "acronyms": [],
+    "searchTerm": "administrator rights needed tasks windows",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about NTFS permissions are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Permissions from all of the user's groups add together"
+        },
+        {
+          "id": "b",
+          "text": "A deny entry beats an allow entry"
+        },
+        {
+          "id": "c",
+          "text": "Permissions apply only to the folder itself, never to the files inside"
+        },
+        {
+          "id": "d",
+          "text": "Full control removes the need for a share permission over the network"
+        },
+        {
+          "id": "e",
+          "text": "NTFS permissions apply to network shares only"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Windows collects the allow entries of every group the user belongs to, then applies denials last. Child files and folders inherit the entries unless inheritance is blocked, network access also passes the share permission, and NTFS permissions apply to the local disk as well as to a share.",
+    "acronyms": [
+      "NTFS"
+    ],
+    "searchTerm": "ntfs permissions groups deny allow",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "stem": "A company wants staff to sign in to Windows 11 laptops without typing the domain password. Which TWO methods meet this goal on laptops with the right hardware?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A shared account for the whole team"
+        },
+        {
+          "id": "b",
+          "text": "A depth camera that reads the face"
+        },
+        {
+          "id": "c",
+          "text": "A password manager that fills the sign-in box"
+        },
+        {
+          "id": "d",
+          "text": "A fingerprint reader on the laptop"
+        },
+        {
+          "id": "e",
+          "text": "A local account with a blank password"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "The depth camera and the fingerprint reader are Windows Hello methods: they check the person, then unlock the key that the device holds. A shared account removes accountability, a password manager still types a password, and a blank password removes protection instead of replacing it.",
+    "acronyms": [],
+    "searchTerm": "windows hello no password sign in",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 3,
+    "stem": "A domain administrator must give a new user access to a folder on a file server. Which TWO steps are needed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reset the local administrator password on the server"
+        },
+        {
+          "id": "b",
+          "text": "Rename the computer object of the server"
+        },
+        {
+          "id": "c",
+          "text": "Add the user to the security group that the folder allows"
+        },
+        {
+          "id": "d",
+          "text": "Disable the domain account after the first sign-in"
+        },
+        {
+          "id": "e",
+          "text": "Add that group to the permission list of the folder"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c",
+        "e"
+      ]
+    },
+    "explanation": "Access comes from a group that the folder already trusts, so the user joins the group and the group appears in the permission list. A local password, a computer name and a disabled account change nothing about the folder, and disabling the account would lock the user out.",
+    "acronyms": [],
+    "searchTerm": "grant domain user folder access group",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Put the steps in order to give a new employee access to a shared folder on a file server.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Give that group the needed permission on the folder"
+        },
+        {
+          "id": "s1",
+          "text": "Create the user object in the correct organizational unit"
+        },
+        {
+          "id": "s4",
+          "text": "Have the user sign in and open a test file"
+        },
+        {
+          "id": "s2",
+          "text": "Add the user to the security group that owns the folder access"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "explanation": "The account comes first, then the group membership, then the permission that the group already relies on. A test sign-in comes last, because it proves that the three earlier steps reached the user.",
+    "partExplanations": {
+      "0": "The account must exist before it can join any group.",
+      "1": "Membership passes the folder access to the user.",
+      "2": "The group needs the permission on the folder before the test.",
+      "3": "A test sign-in confirms the access works for the user."
+    },
+    "acronyms": [],
+    "searchTerm": "new user shared folder access steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each need to the Windows control that meets it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Keep one user's files unreadable to other accounts on the same volume"
+        },
+        {
+          "id": "p2",
+          "text": "Protect the whole system drive if the laptop is stolen"
+        },
+        {
+          "id": "p3",
+          "text": "Protect a removable drive that travels between offices"
+        },
+        {
+          "id": "p4",
+          "text": "Decide who may reach a folder over the network"
+        },
+        {
+          "id": "p5",
+          "text": "Decide who may open a file on the local disk"
+        },
+        {
+          "id": "p6",
+          "text": "Push the same security settings to every computer in a domain"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Share permission"
+        },
+        {
+          "id": "c2",
+          "text": "Encrypting File System (EFS)"
+        },
+        {
+          "id": "c3",
+          "text": "Group Policy"
+        },
+        {
+          "id": "c4",
+          "text": "BitLocker To Go"
+        },
+        {
+          "id": "c5",
+          "text": "NTFS permission"
+        },
+        {
+          "id": "c6",
+          "text": "BitLocker"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c6",
+        "p3": "c4",
+        "p4": "c1",
+        "p5": "c5",
+        "p6": "c3"
+      }
+    },
+    "explanation": "EFS encrypts a file for one account, BitLocker protects the volume that holds the system, and BitLocker To Go does the same for a removable drive. Share and NTFS permissions answer the network and the local case, and Group Policy carries settings to many computers at once.",
+    "partExplanations": {
+      "p1": "EFS locks a file to the key of the account that encrypted it.",
+      "p2": "BitLocker encrypts the system volume and checks the boot path.",
+      "p3": "BitLocker To Go is the removable drive form of BitLocker.",
+      "p4": "A share permission applies when a folder is reached over the network.",
+      "p5": "An NTFS permission applies to the file on the local volume.",
+      "p6": "Group Policy applies the same settings to every computer in scope."
+    },
+    "acronyms": [
+      "EFS",
+      "NTFS"
+    ],
+    "searchTerm": "windows data and access controls match",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each control by what it does for the data.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Protects data at rest"
+        },
+        {
+          "id": "b2",
+          "text": "Controls who may open a folder"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "BitLocker on the system drive"
+        },
+        {
+          "id": "i2",
+          "text": "Encrypting File System (EFS) on a payroll file"
+        },
+        {
+          "id": "i3",
+          "text": "BitLocker To Go on a USB drive"
+        },
+        {
+          "id": "i4",
+          "text": "An NTFS permission on a folder"
+        },
+        {
+          "id": "i5",
+          "text": "A share permission on a folder"
+        },
+        {
+          "id": "i6",
+          "text": "A security group added to a folder"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b1",
+        "i3": "b1",
+        "i4": "b2",
+        "i5": "b2",
+        "i6": "b2"
+      }
+    },
+    "explanation": "The three encryption controls keep the stored bytes unreadable, so they protect data at rest. The three permission controls decide which accounts may reach the folder, over the network or on the disk.",
+    "partExplanations": {
+      "i1": "BitLocker keeps the stored volume unreadable without the key.",
+      "i2": "EFS keeps the stored file unreadable to other accounts.",
+      "i3": "BitLocker To Go protects the stored contents of the removable drive.",
+      "i4": "An NTFS permission decides which accounts may open the folder.",
+      "i5": "A share permission decides which accounts may reach it over the network.",
+      "i6": "A security group gives its members access to the folder."
+    },
+    "acronyms": [
+      "EFS",
+      "USB",
+      "NTFS"
+    ],
+    "searchTerm": "encryption versus permission controls",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-2-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the sign-in method that fits each request.",
+    "payload": {
+      "fields": [
+        {
+          "id": "studio",
+          "label": "A designer wants to sign in by touching the sensor beside the keyboard",
+          "options": [
+            {
+              "id": "face",
+              "text": "Face recognition"
+            },
+            {
+              "id": "finger",
+              "text": "Fingerprint"
+            },
+            {
+              "id": "pin",
+              "text": "PIN"
+            }
+          ]
+        },
+        {
+          "id": "lab",
+          "label": "A technician must use a short code that works only on this laptop",
+          "options": [
+            {
+              "id": "pin",
+              "text": "PIN"
+            },
+            {
+              "id": "password",
+              "text": "Account password"
+            },
+            {
+              "id": "finger",
+              "text": "Fingerprint"
+            }
+          ]
+        },
+        {
+          "id": "lobby",
+          "label": "A reception laptop must sign in when the user looks at the screen",
+          "options": [
+            {
+              "id": "finger",
+              "text": "Fingerprint"
+            },
+            {
+              "id": "face",
+              "text": "Face recognition"
+            },
+            {
+              "id": "password",
+              "text": "Account password"
+            }
+          ]
+        },
+        {
+          "id": "field",
+          "label": "A sales laptop has no camera and no reader, and the user travels to customer sites",
+          "options": [
+            {
+              "id": "finger",
+              "text": "Fingerprint"
+            },
+            {
+              "id": "pin",
+              "text": "PIN"
+            },
+            {
+              "id": "password",
+              "text": "Account password"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "studio": "finger",
+        "lab": "pin",
+        "lobby": "face",
+        "field": "password"
+      }
+    },
+    "explanation": "A touch sensor is the fingerprint reader, and a short code that stays on one laptop is a PIN. A look at the screen needs a depth camera for face recognition, and a laptop with no camera or reader still accepts the account password.",
+    "partExplanations": {
+      "studio": "A sensor that reads a touch is the fingerprint reader.",
+      "lab": "A short code tied to one device is the Windows Hello PIN.",
+      "lobby": "Sign-in by looking at the screen uses face recognition.",
+      "field": "With no camera or reader, the account password is the remaining method."
+    },
+    "acronyms": [
+      "PIN"
+    ],
+    "searchTerm": "choose windows sign in method",
+    "status": "approved"
+  }
+]

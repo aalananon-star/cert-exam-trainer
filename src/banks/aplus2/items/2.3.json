@@ -1,1 +1,1299 @@
-[]
+[
+  {
+    "id": "a2-2-3-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "A small office wireless network still accepts a protocol that uses one static key for every device. An attacker captures traffic and recovers the key in minutes. Which protocol is in use?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Wired Equivalent Privacy (WEP)"
+        },
+        {
+          "id": "b",
+          "text": "Wi-Fi Protected Access (WPA) version 3"
+        },
+        {
+          "id": "c",
+          "text": "Wi-Fi Protected Access (WPA) version 2"
+        },
+        {
+          "id": "d",
+          "text": "Temporal Key Integrity Protocol (TKIP)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "WEP gives every device the same static key, so one capture is enough to recover it. TKIP mixes a new key for each packet, and both WPA versions derive fresh session keys from the handshake, so captured traffic does not expose the key.",
+    "acronyms": [
+      "WEP",
+      "WPA",
+      "TKIP"
+    ],
+    "searchTerm": "WEP static key captured",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "The first version of Wi-Fi Protected Access was built to run on aging access points. Which pair of changes did it add to the protocol it replaced?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A certificate on each client and a central server"
+        },
+        {
+          "id": "b",
+          "text": "A per-packet key and a message integrity check"
+        },
+        {
+          "id": "c",
+          "text": "A longer static key and a stronger stream cipher"
+        },
+        {
+          "id": "d",
+          "text": "A shared passphrase and a hidden network name"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The first WPA kept the older cipher so that existing hardware could take a firmware update. Its per-packet key mixing hid patterns in the traffic, and the message integrity check caught tampering. Static keys and a longer key belong to the protocol it replaced, and certificates and a central server came later.",
+    "acronyms": [
+      "WPA"
+    ],
+    "searchTerm": "WPA first version key mixing",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A company replaces its wireless gear and wants the first protocol that made Advanced Encryption Standard (AES) mandatory while offering both a shared passphrase and a central sign-in server. Which protocol fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Wi-Fi Protected Access (WPA) version 3"
+        },
+        {
+          "id": "b",
+          "text": "Wi-Fi Protected Access (WPA), first version"
+        },
+        {
+          "id": "c",
+          "text": "Wi-Fi Protected Access (WPA) version 2"
+        },
+        {
+          "id": "d",
+          "text": "Wired Equivalent Privacy (WEP)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "WPA version 2 made AES mandatory and kept the two modes it inherited: one shared passphrase, or a central server for each user. The first WPA relied on Temporal Key Integrity Protocol (TKIP) and the older cipher, WPA version 3 came after it, and WEP has no server mode at all.",
+    "acronyms": [
+      "AES",
+      "WPA",
+      "TKIP",
+      "WEP"
+    ],
+    "searchTerm": "WPA version 2 AES mandatory",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A home network runs Wi-Fi Protected Access (WPA) version 3 personal. An attacker records the sign-in exchange and takes it home. Why can the attacker not test passphrase guesses offline?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The exchange is wrapped in a certificate from the access point"
+        },
+        {
+          "id": "b",
+          "text": "The passphrase is changed automatically after every sign-in"
+        },
+        {
+          "id": "c",
+          "text": "Each guess needs a live exchange with the network"
+        },
+        {
+          "id": "d",
+          "text": "The passphrase changes after every session"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The version 3 personal handshake hides the material that older handshakes exposed, so a recording cannot confirm a guess. A guess therefore needs a live attempt, which the access point can slow or block. The passphrase is still used and is never sent, no certificate is involved in personal mode, and nothing changes it after a sign-in.",
+    "acronyms": [
+      "WPA"
+    ],
+    "searchTerm": "WPA version 3 offline guessing",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A 60-person office uses Wi-Fi Protected Access (WPA) version 2 personal with one passphrase. A staff laptop is stolen from a car. What must the technician do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the network name and hide it from the scan list"
+        },
+        {
+          "id": "b",
+          "text": "Move the access point to a new room"
+        },
+        {
+          "id": "c",
+          "text": "Nothing, because each device holds its own key"
+        },
+        {
+          "id": "d",
+          "text": "Change the passphrase and rejoin every device"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "In personal mode every device holds the same passphrase, so the thief can join the network with the stolen laptop. The passphrase must change for all devices at once. Hiding the network name does not stop a client that already knows it, and personal mode has no per-device key to revoke.",
+    "acronyms": [
+      "WPA"
+    ],
+    "searchTerm": "stolen laptop change passphrase",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "An office wants each staff member to sign in to the wireless network with a personal account, not a shared passphrase. Which server does the access point ask to check those credentials?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Remote Authentication Dial-in User Server (RADIUS)"
+        },
+        {
+          "id": "b",
+          "text": "Domain Name System (DNS)"
+        },
+        {
+          "id": "c",
+          "text": "Dynamic Host Configuration Protocol (DHCP)"
+        },
+        {
+          "id": "d",
+          "text": "Terminal Access Controller Access-control System (TACACS)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "RADIUS is the authentication server used by 802.1X wireless networks: the access point passes the credentials on and acts on the accept or reject reply. DNS resolves names, DHCP hands out addresses, and TACACS is used to control who administers network devices, not who joins the wireless network.",
+    "acronyms": [
+      "RADIUS",
+      "DNS",
+      "DHCP",
+      "TACACS"
+    ],
+    "searchTerm": "wireless enterprise RADIUS server",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A wireless network uses 802.1X so that no client reaches the local network before it signs in. Which set of three roles does 802.1X define?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The client device, the wireless router and the edge firewall"
+        },
+        {
+          "id": "b",
+          "text": "Supplicant, authenticator and authentication server"
+        },
+        {
+          "id": "c",
+          "text": "The guest account, the member account and the administrator account"
+        },
+        {
+          "id": "d",
+          "text": "The wireless access point, the wired switch and the default gateway"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The supplicant is the client software that asks to join, the authenticator is the access point or switch that keeps the port closed, and the authentication server checks the credentials. A router, firewall, gateway or user role does not describe the 802.1X exchange.",
+    "acronyms": [],
+    "searchTerm": "802.1X three roles",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A network team must record who signs in to each switch, keep the three accounting tasks separate, and encrypt the whole packet body. Which protocol fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Remote Authentication Dial-in User Server (RADIUS)"
+        },
+        {
+          "id": "b",
+          "text": "Kerberos, which issues a ticket for each service the user opens"
+        },
+        {
+          "id": "c",
+          "text": "Terminal Access Controller Access-control System (TACACS)"
+        },
+        {
+          "id": "d",
+          "text": "Wi-Fi Protected Access (WPA) version 3 on the management network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "TACACS separates authentication, authorization and accounting, and it encrypts the whole packet body, which suits device administration. RADIUS encrypts only the password field, Kerberos issues service tickets rather than device sign-in records, and WPA protects wireless traffic instead of device logins.",
+    "acronyms": [
+      "RADIUS",
+      "TACACS",
+      "WPA"
+    ],
+    "searchTerm": "TACACS device administration AAA",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A user on the company domain can open a file server in the morning but is refused at noon after the server clock was set back ten minutes. Which authentication method is in use?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Kerberos"
+        },
+        {
+          "id": "b",
+          "text": "A shared wireless passphrase"
+        },
+        {
+          "id": "c",
+          "text": "Wired Equivalent Privacy (WEP)"
+        },
+        {
+          "id": "d",
+          "text": "A local account on the file server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Kerberos issues a ticket with a time limit, and it refuses a ticket when the client and the server clocks differ by more than a few minutes. A shared passphrase, WEP and a local account do not depend on the domain clock.",
+    "acronyms": [
+      "WEP"
+    ],
+    "searchTerm": "Kerberos clock skew ticket",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "New laptops drop off a wireless network that is set to Wi-Fi Protected Access (WPA) version 2 with Temporal Key Integrity Protocol (TKIP) only. Other offices on the same floor work. What is the best change on that access point?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on Wired Equivalent Privacy (WEP) for the laptops that drop off"
+        },
+        {
+          "id": "b",
+          "text": "Set the access point to Advanced Encryption Standard (AES)"
+        },
+        {
+          "id": "c",
+          "text": "Disable protected management frames on the access point"
+        },
+        {
+          "id": "d",
+          "text": "Add the laptops to a media access control allow list on the access point"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "TKIP is deprecated and many current clients refuse it, while AES is the cipher that WPA version 2 was built around. WEP is weaker than TKIP, protected management frames do not affect the cipher, and an allow list does not change how a client encrypts.",
+    "acronyms": [
+      "WPA",
+      "TKIP",
+      "WEP",
+      "AES"
+    ],
+    "searchTerm": "access point TKIP clients dropped",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "A shop owner asks you to turn on Wired Equivalent Privacy (WEP) so that an old stock scanner can join the sales network. What do you tell the owner?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "WEP is fine for the scanner if the passphrase is long and changed often"
+        },
+        {
+          "id": "b",
+          "text": "WEP is fine for the scanner if it runs on a guest network only"
+        },
+        {
+          "id": "c",
+          "text": "WEP keys fall to a short capture, so the scanner must be replaced"
+        },
+        {
+          "id": "d",
+          "text": "WEP works for the scanner if the network name is hidden from the scan list"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A WEP key falls to a short capture, so turning it on would expose the sales network to anyone nearby. A longer key and a hidden network name do not fix the design, and a guest network still carries the sales traffic the scanner uses.",
+    "acronyms": [
+      "WEP"
+    ],
+    "searchTerm": "WEP only device replacement",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A wireless network reports that clients are being knocked off many times an hour, and the access point log shows disconnect frames that the access point never sent. Which feature stops this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer shared passphrase"
+        },
+        {
+          "id": "b",
+          "text": "A media access control allow list"
+        },
+        {
+          "id": "c",
+          "text": "A hidden network name"
+        },
+        {
+          "id": "d",
+          "text": "Protected management frames"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Protected management frames sign the disconnect and other control frames, so a forged frame is rejected. A passphrase length, an allow list and a hidden network name do not protect control frames, so an attacker can still send a forged disconnect to a joined client.",
+    "acronyms": [],
+    "searchTerm": "protected management frames forged disconnect",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Staff who type the correct password are refused by a wireless network that uses a central sign-in server, and the server does not answer a test query. What is the cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The access point is set to Temporal Key Integrity Protocol (TKIP)"
+        },
+        {
+          "id": "b",
+          "text": "The network name is hidden"
+        },
+        {
+          "id": "c",
+          "text": "The server that checks the credentials cannot be reached"
+        },
+        {
+          "id": "d",
+          "text": "The clients hold an expired certificate"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "In enterprise mode the access point holds the port closed until the server answers, so an unreachable server refuses everyone, even with the right password. The cipher and a hidden network name do not change that, and not every client uses a certificate.",
+    "acronyms": [
+      "TKIP"
+    ],
+    "searchTerm": "RADIUS server down joins fail",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 1,
+    "stem": "Which sign-in to a wireless management page counts as multifactor?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A long passphrase that the user types twice at each sign-in"
+        },
+        {
+          "id": "b",
+          "text": "A password and a code from an authenticator application"
+        },
+        {
+          "id": "c",
+          "text": "A username that the user types with a password"
+        },
+        {
+          "id": "d",
+          "text": "A client certificate on the device alone"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Multifactor needs two different kinds of proof, such as something you know and something you have. Two passwords, a username with a password, and one certificate are each a single kind of proof.",
+    "acronyms": [],
+    "searchTerm": "multifactor password plus code",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "A new access point is set to Wi-Fi Protected Access (WPA) version 3 only. Two older phones cannot see the network, but the newest laptops join it. Which setting lets the phones connect without dropping the newest protection for the laptops?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Transition mode, so older devices use version 2 and newer use version 3"
+        },
+        {
+          "id": "b",
+          "text": "Temporal Key Integrity Protocol (TKIP) for every device on the network, old and new"
+        },
+        {
+          "id": "c",
+          "text": "Wired Equivalent Privacy (WEP) for the phones only"
+        },
+        {
+          "id": "d",
+          "text": "Protected management frames off for every device on the network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Transition mode lets the access point offer both the older and the newer protocol, and each device joins with the best one it supports. TKIP and WEP would lower the whole network, and turning off protected management frames does not help an older phone join a version 3 network.",
+    "acronyms": [
+      "WPA",
+      "TKIP",
+      "WEP"
+    ],
+    "searchTerm": "WPA version 3 transition mode",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "What does the four-way handshake do on a Wi-Fi Protected Access (WPA) version 2 personal network?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It sends the shared passphrase to the access point at the start of each session"
+        },
+        {
+          "id": "b",
+          "text": "It checks the access point against a certificate"
+        },
+        {
+          "id": "c",
+          "text": "It gives each client a session key derived from the shared passphrase"
+        },
+        {
+          "id": "d",
+          "text": "It asks a central server to approve the client"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Both sides prove that they know the passphrase and then derive a fresh session key that encrypts the traffic. The passphrase is never sent, no certificate is used in personal mode, and a central server belongs to enterprise mode.",
+    "acronyms": [
+      "WPA"
+    ],
+    "searchTerm": "four-way handshake session key",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A technician compares two access points. One shows Wi-Fi Protected Access (WPA) version 2 with Temporal Key Integrity Protocol (TKIP); the other shows WPA version 2 with Advanced Encryption Standard (AES). What is the difference?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The TKIP access point encrypts, and the AES access point does not"
+        },
+        {
+          "id": "b",
+          "text": "The TKIP access point is faster because it skips the integrity check"
+        },
+        {
+          "id": "c",
+          "text": "Both offer the same protection, because the version number sets it"
+        },
+        {
+          "id": "d",
+          "text": "The AES access point uses the stronger cipher and integrity check"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "WPA version 2 was designed around AES, which gives stronger encryption and a stronger integrity check than the older TKIP. Both access points encrypt, the version number alone does not set the cipher, and TKIP adds work rather than skipping it.",
+    "acronyms": [
+      "WPA",
+      "TKIP",
+      "AES"
+    ],
+    "searchTerm": "TKIP versus AES protection",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "stem": "A hotel network asks for a room number and a surname before it lets a guest browse, and the same page appears for every guest. What does this step provide?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Strong encryption of the guest traffic for the whole hotel stay"
+        },
+        {
+          "id": "b",
+          "text": "A record of who used the network, not proof the network is real"
+        },
+        {
+          "id": "c",
+          "text": "Mutual authentication between the guest and the hotel network on each visit"
+        },
+        {
+          "id": "d",
+          "text": "A separate encryption key for every guest who signs in"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A sign-in page on an open network collects a name for the front desk; it does not prove that the wireless network is the hotel's, and an attacker can copy the page. Encryption comes from the wireless protocol, mutual authentication needs both sides to prove identity, and a per-guest key is not created by the page.",
+    "acronyms": [],
+    "searchTerm": "guest sign-in page open network",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "A site runs Wi-Fi Protected Access (WPA) version 2 with Temporal Key Integrity Protocol (TKIP) on an old access point. Which TWO are reasons to change the setting to Advanced Encryption Standard (AES)?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "TKIP is deprecated, and current clients may refuse to join a TKIP network"
+        },
+        {
+          "id": "b",
+          "text": "TKIP sends no encryption at all"
+        },
+        {
+          "id": "c",
+          "text": "The TKIP integrity check is weaker than the one that comes with AES"
+        },
+        {
+          "id": "d",
+          "text": "TKIP needs a central server for every client"
+        },
+        {
+          "id": "e",
+          "text": "TKIP stops protected management frames from working"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "TKIP is a stopgap that vendors are retiring, so modern clients can reject it, and its integrity check is weaker than the AES one. TKIP does encrypt, it needs no server, and it has no effect on protected management frames.",
+    "acronyms": [
+      "WPA",
+      "TKIP",
+      "AES"
+    ],
+    "searchTerm": "replace TKIP with AES reasons",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO parts belong to enterprise mode on a wireless network?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A single passphrase copied to every device"
+        },
+        {
+          "id": "b",
+          "text": "A central server that checks each user's credentials"
+        },
+        {
+          "id": "c",
+          "text": "802.1X on the access point, which keeps the port closed until the check passes"
+        },
+        {
+          "id": "d",
+          "text": "A network name hidden from the scan list"
+        },
+        {
+          "id": "e",
+          "text": "An allow list of hardware addresses on the access point"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "c"
+      ]
+    },
+    "explanation": "Enterprise mode replaces the shared passphrase with a per-user check: 802.1X holds the connection closed until the central server approves the user. A shared passphrase is personal mode, and neither a hidden name nor an allow list checks who the user is.",
+    "acronyms": [],
+    "searchTerm": "enterprise mode central server 802.1X",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about Wi-Fi Protected Access (WPA) version 3 are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Protected management frames are required"
+        },
+        {
+          "id": "b",
+          "text": "The personal mode handshake stops an offline guess at the passphrase"
+        },
+        {
+          "id": "c",
+          "text": "It keeps the four-way handshake of the older version for personal mode"
+        },
+        {
+          "id": "d",
+          "text": "It runs without new certification on every device built for the older version"
+        },
+        {
+          "id": "e",
+          "text": "It removes encryption to speed up small networks"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Version 3 requires protected management frames and uses a new personal mode handshake that resists an offline guess. It does not keep the older four-way handshake for personal mode, many older devices need new certification, and every version still encrypts.",
+    "acronyms": [
+      "WPA"
+    ],
+    "searchTerm": "WPA version 3 handshake frames",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about Kerberos are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It issues a ticket that the client shows to each service"
+        },
+        {
+          "id": "b",
+          "text": "It depends on the client and server clocks agreeing within a few minutes"
+        },
+        {
+          "id": "c",
+          "text": "It sends the user's password to every service"
+        },
+        {
+          "id": "d",
+          "text": "It encrypts the whole packet body of network device logins"
+        },
+        {
+          "id": "e",
+          "text": "It needs no central service to work"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Kerberos gives the user a ticket from a central service, and each server accepts that ticket instead of a password. Tickets carry a short lifetime, so clocks must agree. The password never travels to each service, whole-packet encryption belongs to TACACS, and the ticket service is required.",
+    "acronyms": [
+      "TACACS"
+    ],
+    "searchTerm": "Kerberos ticket clock",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each wireless security description to the protocol or service it names.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "The first improvement over the broken static-key protocol, built on the same cipher with a new key-mixing step"
+        },
+        {
+          "id": "p2",
+          "text": "Makes Advanced Encryption Standard (AES) mandatory and runs with one shared passphrase or a central server"
+        },
+        {
+          "id": "p3",
+          "text": "Requires protected management frames and adds a handshake that resists an offline guess"
+        },
+        {
+          "id": "p4",
+          "text": "One static key for every device, recoverable from captured traffic"
+        },
+        {
+          "id": "p5",
+          "text": "Keeps the three sign-in tasks separate and encrypts the whole packet body for device administration"
+        },
+        {
+          "id": "p6",
+          "text": "Checks credentials for an 802.1X wireless network and returns an accept or a reject to the access point"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Remote Authentication Dial-in User Server (RADIUS)"
+        },
+        {
+          "id": "c2",
+          "text": "Wi-Fi Protected Access (WPA) version 3"
+        },
+        {
+          "id": "c3",
+          "text": "Wired Equivalent Privacy (WEP)"
+        },
+        {
+          "id": "c4",
+          "text": "Terminal Access Controller Access-control System (TACACS)"
+        },
+        {
+          "id": "c5",
+          "text": "Wi-Fi Protected Access (WPA), first version"
+        },
+        {
+          "id": "c6",
+          "text": "Wi-Fi Protected Access (WPA) version 2"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c5",
+        "p2": "c6",
+        "p3": "c2",
+        "p4": "c3",
+        "p5": "c4",
+        "p6": "c1"
+      }
+    },
+    "explanation": "The first WPA kept the older cipher and added key mixing, version 2 moved the standard to AES with two modes, and version 3 added the newer handshake and protected management frames. WEP is the static-key protocol, TACACS encrypts the whole packet body for device logins, and RADIUS answers the access point in an 802.1X network.",
+    "partExplanations": {
+      "p1": "The first version ran on older hardware with a key-mixing step over the same cipher.",
+      "p2": "Version 2 made AES mandatory and kept both the personal and enterprise modes.",
+      "p3": "Version 3 requires protected management frames and uses a handshake that resists offline guessing.",
+      "p4": "A WEP key is static and can be recovered from a short capture.",
+      "p5": "TACACS separates the three tasks and encrypts the whole packet body.",
+      "p6": "RADIUS is the authentication server that answers the access point."
+    },
+    "acronyms": [
+      "AES",
+      "WPA",
+      "WEP",
+      "RADIUS",
+      "TACACS"
+    ],
+    "searchTerm": "match wireless security protocols",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "Sort each feature into the protocol version that it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Wi-Fi Protected Access (WPA) version 2"
+        },
+        {
+          "id": "b2",
+          "text": "Wi-Fi Protected Access (WPA) version 3"
+        },
+        {
+          "id": "b3",
+          "text": "Both versions"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "A personal mode that uses one shared passphrase"
+        },
+        {
+          "id": "i2",
+          "text": "Protected management frames are required"
+        },
+        {
+          "id": "i3",
+          "text": "A handshake that stops an attacker from testing guesses offline"
+        },
+        {
+          "id": "i4",
+          "text": "Enterprise mode with 802.1X and a central server"
+        },
+        {
+          "id": "i5",
+          "text": "Temporal Key Integrity Protocol (TKIP) still allowed for older clients"
+        },
+        {
+          "id": "i6",
+          "text": "Many devices certified for the older version need new hardware"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b3",
+        "i2": "b2",
+        "i3": "b2",
+        "i4": "b3",
+        "i5": "b1",
+        "i6": "b2"
+      }
+    },
+    "explanation": "Both versions offer personal mode with a shared passphrase and enterprise mode with 802.1X. Protected management frames, the newer handshake and the need for new certified hardware belong to version 3, which also drops TKIP; version 2 still allows it for older clients.",
+    "partExplanations": {
+      "i1": "Personal mode with one passphrase exists in both versions.",
+      "i2": "Protected management frames are mandatory only from version 3.",
+      "i3": "The newer handshake that resists offline guessing is a version 3 feature.",
+      "i4": "Enterprise mode with 802.1X works in both versions.",
+      "i5": "Version 2 still allows TKIP for compatibility; version 3 does not.",
+      "i6": "Version 3 certification needs new hardware for many older devices."
+    },
+    "acronyms": [
+      "TKIP",
+      "WPA"
+    ],
+    "searchTerm": "sort WPA version 2 version 3",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "Choose the setting or action that fits each request.",
+    "payload": {
+      "fields": [
+        {
+          "id": "tablet",
+          "label": "A 2013 tablet offers only a shared passphrase with Advanced Encryption Standard (AES) on a current router",
+          "options": [
+            {
+              "id": "v3",
+              "text": "Wi-Fi Protected Access (WPA) version 3 personal"
+            },
+            {
+              "id": "v2",
+              "text": "Wi-Fi Protected Access (WPA) version 2 personal"
+            },
+            {
+              "id": "wep",
+              "text": "Wired Equivalent Privacy (WEP)"
+            }
+          ]
+        },
+        {
+          "id": "office",
+          "label": "A 40-desk office on new hardware wants each person to sign in with a domain account and no shared passphrase",
+          "options": [
+            {
+              "id": "v3e",
+              "text": "Wi-Fi Protected Access (WPA) version 3 enterprise"
+            },
+            {
+              "id": "v3p",
+              "text": "Wi-Fi Protected Access (WPA) version 3 personal"
+            },
+            {
+              "id": "wep",
+              "text": "Wired Equivalent Privacy (WEP)"
+            }
+          ]
+        },
+        {
+          "id": "switches",
+          "label": "The network team must record who signs in to each switch, with the whole packet body encrypted and the tasks logged apart",
+          "options": [
+            {
+              "id": "tacacs",
+              "text": "Terminal Access Controller Access-control System (TACACS)"
+            },
+            {
+              "id": "radius",
+              "text": "Remote Authentication Dial-in User Server (RADIUS)"
+            },
+            {
+              "id": "kerberos",
+              "text": "Kerberos"
+            }
+          ]
+        },
+        {
+          "id": "handheld",
+          "label": "A stock-count handheld offers only Wired Equivalent Privacy (WEP) as its strongest option",
+          "options": [
+            {
+              "id": "wep",
+              "text": "Turn on WEP with a 128-bit key"
+            },
+            {
+              "id": "guest",
+              "text": "Turn on WEP on a guest network only"
+            },
+            {
+              "id": "replace",
+              "text": "Replace the handheld"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "tablet": "v2",
+        "office": "v3e",
+        "switches": "tacacs",
+        "handheld": "replace"
+      }
+    },
+    "explanation": "The tablet predates version 3 certification, so version 2 with AES is its best fit. The office wants per-user sign-in on new hardware, which is version 3 enterprise with 802.1X and a central server. Device administration with whole-packet encryption fits TACACS. A device with only WEP is a risk to the sales network, so it goes.",
+    "partExplanations": {
+      "tablet": "Version 2 personal gives AES with a shared passphrase on older devices.",
+      "office": "Version 3 enterprise checks each user through a central server.",
+      "switches": "TACACS suits device administration and encrypts the whole packet body.",
+      "handheld": "No setting makes WEP safe; the device must go."
+    },
+    "acronyms": [
+      "AES",
+      "WPA",
+      "WEP",
+      "TACACS",
+      "RADIUS"
+    ],
+    "searchTerm": "choose wireless security setting",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-3-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Put the steps of an 802.1X sign-in on a Wi-Fi Protected Access (WPA) version 3 enterprise network in order.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "The server checks the credentials and returns an accept to the access point"
+        },
+        {
+          "id": "s5",
+          "text": "Traffic flows with Advanced Encryption Standard (AES) under the session key"
+        },
+        {
+          "id": "s2",
+          "text": "The access point passes the client credentials to the central server"
+        },
+        {
+          "id": "s1",
+          "text": "The client joins the access point and starts the sign-in exchange"
+        },
+        {
+          "id": "s4",
+          "text": "The client and the access point derive session keys"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The client first joins the access point, which keeps the connection closed while it passes the credentials to the server. Only after the server accepts do both sides derive session keys, and data flows once the keys are in place.",
+    "partExplanations": {
+      "0": "The client cannot sign in before it reaches the access point.",
+      "1": "The access point is the authenticator, so it forwards the credentials.",
+      "2": "The server decides, and the access point waits for its answer.",
+      "3": "Keys come after the accept, so the client never sends data before approval.",
+      "4": "Encrypted traffic starts last, under the new session key."
+    },
+    "acronyms": [
+      "WPA",
+      "AES"
+    ],
+    "searchTerm": "802.1X enterprise sign-in order",
+    "status": "approved"
+  }
+]

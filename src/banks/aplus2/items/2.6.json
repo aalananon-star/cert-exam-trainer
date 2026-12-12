@@ -1,1 +1,1314 @@
-[]
+[
+  {
+    "id": "a2-2-6-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 1,
+    "stem": "A user at a small office/home office (SOHO) reports slow startup and new browser pop-ups. What is the first step of the malware removal procedure?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Restore the personal computer (PC) to last week's restore point"
+        },
+        {
+          "id": "b",
+          "text": "Reinstall the operating system (OS) from the recovery image"
+        },
+        {
+          "id": "c",
+          "text": "Brief the user on unsafe attachments before the scan"
+        },
+        {
+          "id": "d",
+          "text": "Investigate and verify the malware symptoms"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The procedure starts by investigating and verifying the symptoms, so the technician knows what to remove. A restore point can bring the infection back and is not a removal step. Reinstallation is the last resort after cleaning fails, and user education comes at the end, once the system is clean.",
+    "acronyms": [
+      "SOHO",
+      "PC",
+      "OS"
+    ],
+    "searchTerm": "first malware removal step",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 1,
+    "stem": "A technician confirms malware on a home PC that shares folders with two other computers. Which action quarantines the infected system?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete every temporary internet file and the browser cache"
+        },
+        {
+          "id": "b",
+          "text": "Turn off System Restore so the old points are removed"
+        },
+        {
+          "id": "c",
+          "text": "Disconnect it from the network and the shared folders"
+        },
+        {
+          "id": "d",
+          "text": "Set a weekly scan and let it run overnight"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Quarantine cuts the paths the malware uses to spread, so the infected PC leaves the network and the shared folders. Deleting temporary files does not isolate the host. Turning off System Restore and scheduling scans belong to later steps, and neither stops the spread.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "quarantine infected system network",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "The procedure turns off System Restore on a home edition PC before the scan runs. Why is this step taken?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It frees disk space for the anti-malware database and its logs"
+        },
+        {
+          "id": "b",
+          "text": "It stops malware in restore points from returning"
+        },
+        {
+          "id": "c",
+          "text": "It stops Windows Update from installing new drivers"
+        },
+        {
+          "id": "d",
+          "text": "It removes the local administrator password for the account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Malware copies itself into restore points, so a later restore puts the infection back. Turning the feature off before the scan clears that path. Disk space and driver installs are not the reason, and the step does not touch account passwords.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "why disable System Restore before scan",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 1,
+    "stem": "A home PC shows malware symptoms, and its anti-malware tool last downloaded definitions eight months ago. Which step comes next?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reimage the drive and copy the user's files back afterwards"
+        },
+        {
+          "id": "b",
+          "text": "Update the anti-malware software"
+        },
+        {
+          "id": "c",
+          "text": "Create a restore point and save it to external media"
+        },
+        {
+          "id": "d",
+          "text": "Schedule a scan for next month and keep working"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Old definitions do not know the current variants, so the tool is updated before the scan. Reimaging skips the cheaper repair and comes only after cleaning fails. A new restore point would capture the infected state, and a delayed scan leaves the PC exposed.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "update anti-malware before scanning",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "A removal tool deletes the infection, but it returns every time the PC reboots. Which scan method fits the objective's removal techniques?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A full scan from the normal desktop"
+        },
+        {
+          "id": "b",
+          "text": "A scan of the mapped network drive"
+        },
+        {
+          "id": "c",
+          "text": "A scan in safe mode"
+        },
+        {
+          "id": "d",
+          "text": "A scan of the restore partition"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Safe mode starts Windows with a minimal set of services, so the loader the malware needs is not running and the tool can delete it. A normal desktop scan leaves that loader active, and network or partition scans do not address a local startup infection.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "safe mode scan removes malware",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "A home PC will not start Windows at all, and the owner suspects malware. Which removal technique fits this state?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A scan from the preinstallation environment"
+        },
+        {
+          "id": "b",
+          "text": "A scan in safe mode from the Advanced startup menu"
+        },
+        {
+          "id": "c",
+          "text": "A scheduled scan that runs from the desktop"
+        },
+        {
+          "id": "d",
+          "text": "A scan with the Windows firewall turned off"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The preinstallation environment boots the scan from separate media while the installed OS stays offline, which is the case here because Windows does not start. Safe mode and scheduled scans both need a working Windows. Turning off the firewall adds exposure and does not start the scan.",
+    "acronyms": [
+      "PC",
+      "OS"
+    ],
+    "searchTerm": "preinstallation environment malware scan",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 3,
+    "stem": "A home PC passes two full scans, but it still shows the same infection after each restart. Which step should the technician move to?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Educate the end user about the infection"
+        },
+        {
+          "id": "b",
+          "text": "Schedule a scan each week from the desktop"
+        },
+        {
+          "id": "c",
+          "text": "Turn System Restore back on at once"
+        },
+        {
+          "id": "d",
+          "text": "Reimage or reinstall the system"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "When cleaning does not hold, the OS files cannot be trusted, so the system is reimaged or reinstalled. User education, scheduled scans and a fresh restore point all assume a clean system, and moving to them now leaves the infection in place.",
+    "acronyms": [
+      "PC",
+      "OS"
+    ],
+    "searchTerm": "when to reimage infected PC",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "A home PC is clean after removal. Why does the technician turn System Restore back on and create a restore point now?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To keep a known clean state for future recovery"
+        },
+        {
+          "id": "b",
+          "text": "To stop the user from installing any new software later"
+        },
+        {
+          "id": "c",
+          "text": "To replace the need for scheduled scans"
+        },
+        {
+          "id": "d",
+          "text": "To remove the malware the scan missed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The system is clean at this point, so a restore point saved now is a safe fallback. The step does not block installs, and only scans find malware. Scheduled scans are still set in their own step, because a restore point cannot detect anything.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "restore point after malware cleanup",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 1,
+    "stem": "Which step ends the malware removal procedure on a home PC?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Update the anti-malware software"
+        },
+        {
+          "id": "b",
+          "text": "Create a restore point and save it"
+        },
+        {
+          "id": "c",
+          "text": "Run a second full scan of every drive"
+        },
+        {
+          "id": "d",
+          "text": "Educate the end user"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The procedure closes with the user briefing, once the system is clean and protected. The software update comes before the scan. A restore point is the step before the briefing, and a second full scan is a removal check, not the end of the procedure.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "last malware removal step",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 1,
+    "stem": "A cleaned home PC is back with its owner. Which step does most to catch the next infection early?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Schedule scans and run updates"
+        },
+        {
+          "id": "b",
+          "text": "Defragment the drive each week"
+        },
+        {
+          "id": "c",
+          "text": "Leave System Restore turned off"
+        },
+        {
+          "id": "d",
+          "text": "Remove the second browser"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Regular scans with current updates find a new infection before it spreads. Defragmentation only changes file layout. Leaving System Restore off removes a recovery path, and removing a browser does not stop malware from arriving another way.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "schedule scans and updates",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "Three computers share a home network through one router. One PC shows a ransomware note. Which quarantine action is correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Restart the router and leave the PC connected"
+        },
+        {
+          "id": "b",
+          "text": "Disconnect the PC from the network at once"
+        },
+        {
+          "id": "c",
+          "text": "Copy the encrypted files to another PC"
+        },
+        {
+          "id": "d",
+          "text": "Update the definitions on the other two computers first"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The infected host leaves the network first, so it cannot encrypt shared folders or spread to the other computers. A router restart leaves that path open. Copying the files can carry the malware, and updating other hosts does not isolate the source.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "ransomware quarantine home network",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "A user asks the technician to roll the PC back to yesterday's restore point, because the malware arrived this morning. Why does this request not fit the procedure?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A restore point cannot be made on a home edition"
+        },
+        {
+          "id": "b",
+          "text": "A restore turns off the anti-malware service and its scheduled scans"
+        },
+        {
+          "id": "c",
+          "text": "A restore can bring the malware back and removes nothing"
+        },
+        {
+          "id": "d",
+          "text": "A restore deletes the user's documents and photos"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Restore points hold copies of system files and saved malware states, so a rollback can restore the infection instead of removing it. Home editions do keep restore points, a restore leaves personal documents in place, and it does not disable the anti-malware service.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "why not restore point for malware",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "The scan found four items. Which work belongs to the remediate infected systems step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Write down every symptom the user reported and the time"
+        },
+        {
+          "id": "b",
+          "text": "Explain to the user how the infection arrived"
+        },
+        {
+          "id": "c",
+          "text": "Set the next automatic scan date and time"
+        },
+        {
+          "id": "d",
+          "text": "Remove the items and repair the settings they changed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Remediation removes the detected items and repairs what they altered, such as a hijacked browser home page or a disabled security tool. Notes on symptoms belong to the investigation. The user briefing and the scan schedule are separate later steps.",
+    "acronyms": [],
+    "searchTerm": "remediate infected systems meaning",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 1,
+    "stem": "A new variant spread around the world last week. A technician is about to scan an infected home PC. What must happen first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The anti-malware software must be updated"
+        },
+        {
+          "id": "b",
+          "text": "The user must sign a consent form before the scan"
+        },
+        {
+          "id": "c",
+          "text": "The drive must be defragmented before the scan"
+        },
+        {
+          "id": "d",
+          "text": "The restore partition must be deleted first"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The scan can only match the variant when the tool holds its definition, so the software is updated before the scan. Consent forms, defragmentation and deleting the restore partition do not give the scanner any knowledge of the new code.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "new variant scan definitions",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "A home PC holds family photos, work files and one infected download. The scan finds nothing on the first pass. Which later step does the procedure still call for?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Wiping the drive without a backup"
+        },
+        {
+          "id": "b",
+          "text": "Educating the user about the download"
+        },
+        {
+          "id": "c",
+          "text": "Turning off the firewall to speed the scan"
+        },
+        {
+          "id": "d",
+          "text": "Moving the files to a shared folder"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The procedure ends with user education, so the owner learns why the download was risky and how to avoid the next one. Wiping the drive destroys the photos and is not part of a clean result. Turning off the firewall adds risk, and moving files to a share spreads them.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "user education after infection",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 3,
+    "stem": "After a clean, the user's browser still opens a shopping site at every start, and a toolbar the user never installed is on the screen. Which step was not finished?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Investigation of the symptoms the user reported"
+        },
+        {
+          "id": "b",
+          "text": "Scheduling of the next automatic scan"
+        },
+        {
+          "id": "c",
+          "text": "Remediation of the settings the malware changed"
+        },
+        {
+          "id": "d",
+          "text": "Creation of a restore point after the scan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The items are gone, but the changes they made to the browser were left in place, so remediation is incomplete. The symptoms were clearly seen, and both the scan schedule and the restore point come after remediation.",
+    "acronyms": [],
+    "searchTerm": "browser settings left after cleanup",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "A user tells the technician that a program asked for money to unlock the family photos, and no scan has run yet. Which pair of steps comes next?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Quarantine the PC, then update the anti-malware software"
+        },
+        {
+          "id": "b",
+          "text": "Pay the demand with a card, then run a full scan of the drive"
+        },
+        {
+          "id": "c",
+          "text": "Create a restore point, then restore the PC"
+        },
+        {
+          "id": "d",
+          "text": "Reinstall the OS, then copy the photos back"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The ransom note confirms the infection, so the PC is isolated and the tool is brought up to date before any scan. Paying funds the attacker and does not guarantee the files. A restore point taken now saves the infected state, and a reinstall before quarantine and scanning skips the cheaper repair.",
+    "acronyms": [
+      "PC",
+      "OS"
+    ],
+    "searchTerm": "ransomware next steps home PC",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 3,
+    "stem": "A home PC loses its network connection a few minutes after every clean start, and a scan from the normal desktop finds nothing. Which action tests the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the network cable and the router port it uses"
+        },
+        {
+          "id": "b",
+          "text": "Scan in safe mode with updated definitions"
+        },
+        {
+          "id": "c",
+          "text": "Set the address to a static one by hand"
+        },
+        {
+          "id": "d",
+          "text": "Turn off System Restore and leave it off"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A fault that returns after each start points to something loading with Windows, so a safe mode scan with current definitions can see and remove it. A cable, an address setting and a restore point change none of the software that starts with the OS.",
+    "acronyms": [
+      "PC",
+      "OS"
+    ],
+    "searchTerm": "safe mode scan repeated symptom",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "A technician starts the removal procedure on an infected home PC. Which TWO steps run before scan and removal?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Investigate and verify the malware symptoms"
+        },
+        {
+          "id": "b",
+          "text": "Quarantine the infected system"
+        },
+        {
+          "id": "c",
+          "text": "Educate the end user"
+        },
+        {
+          "id": "d",
+          "text": "Schedule scans and run updates"
+        },
+        {
+          "id": "e",
+          "text": "Enable System Restore and create a restore point"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The work starts by confirming the symptoms and then isolating the PC, so the infection cannot spread while it is studied. Education, the scan schedule and the new restore point all belong to the end of the procedure, after the system is clean.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "steps before scan and removal",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "A home PC needs a scan that can remove a running infection. Which TWO scan and removal techniques does the objective name?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Safe mode"
+        },
+        {
+          "id": "b",
+          "text": "Preinstallation environment"
+        },
+        {
+          "id": "c",
+          "text": "A scheduled disk defragmentation"
+        },
+        {
+          "id": "d",
+          "text": "A cloud backup restore"
+        },
+        {
+          "id": "e",
+          "text": "A clean install from the recovery partition"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Safe mode loads a minimal Windows, so the infection is not running during the scan, and the preinstallation environment scans a PC whose Windows will not start. Defragmentation, a cloud restore and a clean install are not scan techniques; a reinstall is a separate later step.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "safe mode preinstallation environment scan",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 3,
+    "stem": "A home PC is clean and the user can work again. Which TWO actions cut the chance of a second infection?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Schedule scans and run updates"
+        },
+        {
+          "id": "b",
+          "text": "Educate the end user about risky files"
+        },
+        {
+          "id": "c",
+          "text": "Leave System Restore off from now on"
+        },
+        {
+          "id": "d",
+          "text": "Remove the anti-malware tool to speed the PC"
+        },
+        {
+          "id": "e",
+          "text": "Give the user the administrator account for daily work"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Current protection with regular scans catches the next infection early, and a user who knows the tricks avoids them. Leaving System Restore off removes a recovery path. Removing the anti-malware tool or working as administrator every day increases the exposure.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "prevent repeat infection cleanup",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "stem": "A home PC on a wired connection also holds a wireless adapter that is switched on. Which TWO actions quarantine the system?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Unplug the wired network cable"
+        },
+        {
+          "id": "b",
+          "text": "Turn off the wireless adapter"
+        },
+        {
+          "id": "c",
+          "text": "Delete the temporary files"
+        },
+        {
+          "id": "d",
+          "text": "Turn off System Restore"
+        },
+        {
+          "id": "e",
+          "text": "Run a scan from the desktop"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The PC stays off the network only when every path is cut, so both the cable and the wireless adapter go. Deleting temporary files and turning off System Restore do not touch connectivity, and a desktop scan can run while the infection still reaches other hosts.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "quarantine wired and wireless PC",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A home PC shows malware symptoms. Put the ten malware removal steps in the order they run. Rule: confirm the fault before you isolate the PC, make the removal safe before you scan, and restore protection and brief the user only after the system is clean.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Disable System Restore in Windows Home"
+        },
+        {
+          "id": "s8",
+          "text": "Schedule scans and run updates"
+        },
+        {
+          "id": "s1",
+          "text": "Investigate and verify malware symptoms"
+        },
+        {
+          "id": "s6",
+          "text": "Scan and use removal techniques such as safe mode"
+        },
+        {
+          "id": "s4",
+          "text": "Remediate infected systems"
+        },
+        {
+          "id": "s10",
+          "text": "Educate the end user"
+        },
+        {
+          "id": "s2",
+          "text": "Quarantine infected system"
+        },
+        {
+          "id": "s9",
+          "text": "Enable System Restore and create a restore point"
+        },
+        {
+          "id": "s5",
+          "text": "Update anti-malware software"
+        },
+        {
+          "id": "s7",
+          "text": "Reimage or reinstall the system"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    "explanation": "The printed procedure confirms the symptoms first, then isolates the PC. System Restore is disabled before any scan, because a restore point can hold the infection. Remediation and the software update prepare the scan, and reimaging is the fallback when cleaning fails. Once the PC is clean, scans and updates are scheduled, protection is restored with a new restore point, and the user is briefed last.",
+    "partExplanations": {
+      "0": "Verification comes before any change, so the technician knows what to remove.",
+      "1": "Quarantine cuts the network path before the infection can spread.",
+      "2": "Restore points are cleared so a rollback cannot bring the malware back.",
+      "3": "Remediation removes the found items and repairs the settings they changed.",
+      "4": "Current definitions are needed before the scan can match the infection.",
+      "5": "The scan runs with the removal techniques, such as safe mode or the preinstallation environment.",
+      "6": "Reimaging replaces the files that cleaning could not repair.",
+      "7": "A clean PC gets scheduled scans and updates so the next infection is caught early.",
+      "8": "System Restore returns with a known clean restore point.",
+      "9": "The user briefing closes the procedure and lowers the chance of a repeat."
+    },
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "ten malware removal steps order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-order-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "Cleaning failed twice on a home PC, so the technician moves to reimaging. Put the work in order. Rule: keep the user's files safe before the old system goes away, and never put unchecked files back on the new build.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Install the clean image"
+        },
+        {
+          "id": "s1",
+          "text": "Confirm that the infection survived two scans"
+        },
+        {
+          "id": "s6",
+          "text": "Move the checked files back and schedule scans"
+        },
+        {
+          "id": "s2",
+          "text": "Copy the user's files to external media"
+        },
+        {
+          "id": "s5",
+          "text": "Update the anti-malware software and scan the new build"
+        },
+        {
+          "id": "s3",
+          "text": "Scan the copied files on the external media"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The technician first records that cleaning failed, which is the reason for the reimage. The user's files are copied off the PC and scanned on the external media, so infected files never reach the new build. The clean image goes on, the fresh build is updated and scanned, and only then do the checked files return, with scans scheduled.",
+    "partExplanations": {
+      "0": "The failed scans are the evidence that cleaning cannot repair this PC.",
+      "1": "The user's files are copied before the old system is replaced.",
+      "2": "The copied files are scanned while the old system is still in place.",
+      "3": "The clean image replaces the untrusted system files.",
+      "4": "The new build gets current definitions and a scan before any user file returns.",
+      "5": "Only checked files return, and scheduled scans protect the new build."
+    },
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "reimage infected home PC order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each malware removal step to the result it secures on a home PC.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Investigate and verify the symptoms"
+        },
+        {
+          "id": "p2",
+          "text": "Quarantine the infected system"
+        },
+        {
+          "id": "p3",
+          "text": "Disable System Restore in Windows Home"
+        },
+        {
+          "id": "p4",
+          "text": "Scan in safe mode"
+        },
+        {
+          "id": "p5",
+          "text": "Reimage the system"
+        },
+        {
+          "id": "p6",
+          "text": "Educate the end user"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Lowers the chance of a second infection"
+        },
+        {
+          "id": "c2",
+          "text": "Confirms the fault before any change"
+        },
+        {
+          "id": "c3",
+          "text": "Replaces files that cleaning cannot repair"
+        },
+        {
+          "id": "c4",
+          "text": "Removes items that restart themselves"
+        },
+        {
+          "id": "c5",
+          "text": "Stops the infection reaching other hosts"
+        },
+        {
+          "id": "c6",
+          "text": "Stops the malware returning through an old restore point"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c5",
+        "p3": "c6",
+        "p4": "c4",
+        "p5": "c3",
+        "p6": "c1"
+      }
+    },
+    "explanation": "Investigation confirms the fault before the technician changes anything. Quarantine cuts the network path to other hosts, and disabling System Restore removes the rollback path the malware uses. Safe mode stops the infection from running during the scan, a reimage replaces untrusted system files, and the user briefing lowers the chance of a repeat.",
+    "partExplanations": {
+      "p1": "Verification tells the technician what to remove.",
+      "p2": "Isolation stops the spread to other hosts.",
+      "p3": "No restore point is left for the malware to hide in.",
+      "p4": "Safe mode keeps the infection from loading during the scan.",
+      "p5": "A reimage replaces files that cleaning cannot repair.",
+      "p6": "The briefing lowers the chance of a second infection."
+    },
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "malware removal step purpose match",
+    "status": "approved"
+  },
+  {
+    "id": "a2-2-6-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the malware removal step that fits each home PC situation.",
+    "payload": {
+      "fields": [
+        {
+          "id": "noboot",
+          "label": "The PC will not start Windows and the owner suspects malware",
+          "options": [
+            {
+              "id": "restore",
+              "text": "Disable System Restore"
+            },
+            {
+              "id": "preinstall",
+              "text": "Scan from the preinstallation environment"
+            },
+            {
+              "id": "educate",
+              "text": "Educate the end user"
+            },
+            {
+              "id": "schedule",
+              "text": "Schedule scans and run updates"
+            }
+          ]
+        },
+        {
+          "id": "returns",
+          "label": "The infection comes back after every clean scan and the user keeps restoring Windows",
+          "options": [
+            {
+              "id": "disablerestore",
+              "text": "Disable System Restore in Windows Home"
+            },
+            {
+              "id": "safe",
+              "text": "Scan in safe mode"
+            },
+            {
+              "id": "reimage",
+              "text": "Reimage the system"
+            },
+            {
+              "id": "educate2",
+              "text": "Educate the end user"
+            }
+          ]
+        },
+        {
+          "id": "olddefs",
+          "label": "The anti-malware definitions are a year old and a scan is due",
+          "options": [
+            {
+              "id": "restorepoint",
+              "text": "Enable System Restore and create a restore point"
+            },
+            {
+              "id": "quarantine",
+              "text": "Quarantine the infected system"
+            },
+            {
+              "id": "update",
+              "text": "Update the anti-malware software"
+            },
+            {
+              "id": "reinstall",
+              "text": "Reinstall the system"
+            }
+          ]
+        },
+        {
+          "id": "attachments",
+          "label": "The user opens every attachment from unknown senders",
+          "options": [
+            {
+              "id": "wipe",
+              "text": "Reimage the system"
+            },
+            {
+              "id": "brief",
+              "text": "Educate the end user"
+            },
+            {
+              "id": "oldrestore",
+              "text": "Restore an old restore point"
+            },
+            {
+              "id": "delete",
+              "text": "Delete the temporary files"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "noboot": "preinstall",
+        "returns": "disablerestore",
+        "olddefs": "update",
+        "attachments": "brief"
+      }
+    },
+    "explanation": "A PC without Windows is scanned from the preinstallation environment. An infection that returns through restore points needs System Restore turned off before the next scan. Old definitions are updated before any scan. A user who opens unknown attachments needs the briefing, because the other choices either destroy data or repeat work already done.",
+    "partExplanations": {
+      "noboot": "With no Windows to boot, the scan runs from the preinstallation environment.",
+      "returns": "Restore points keep the malware alive, so System Restore is disabled first.",
+      "olddefs": "Definitions must be current before the scan can match the infection.",
+      "attachments": "The briefing is the step that lowers the chance of the next infection."
+    },
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "choose malware removal step",
+    "status": "approved"
+  }
+]
