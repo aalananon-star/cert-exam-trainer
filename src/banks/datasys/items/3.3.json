@@ -288,7 +288,7 @@
       "3.3"
     ],
     "difficulty": 3,
-    "stem": "A generated column `total` is defined as `price * qty` and is not persisted. A report filters on `WHERE total > 100`. What is the effect on the query?",
+    "stem": "A generated column `total` is defined as `price * qty` and is not persisted, and no index exists on it. A report filters on `WHERE total > 100`. What is the effect on the query?",
     "payload": {
       "options": [
         {
@@ -305,7 +305,7 @@
         },
         {
           "id": "d",
-          "text": "The value is computed for each row, so an index on `total` cannot serve the filter"
+          "text": "The value is computed for each row that is examined, so the filter has to read the rows to apply it"
         }
       ]
     },
@@ -314,7 +314,7 @@
         "d"
       ]
     },
-    "explanation": "A column that is not persisted has no stored values, so the engine must calculate it row by row and cannot seek an index on it. Filtering such a column is valid and the filter stays in force, so neither rejection nor an ignored filter is correct, and an index on `total` exists only when the column is persisted.",
+    "explanation": "A column that is not persisted has no stored values, and with no index on it the engine must calculate it row by row to apply the filter. Filtering such a column is valid and the filter stays in force, so neither rejection nor an ignored filter is correct. An index would have to be created first, and only then could a seek replace the row-by-row read.",
     "acronyms": [],
     "searchTerm": "generated column not persisted index",
     "status": "approved"
@@ -435,7 +435,9 @@
       ]
     },
     "explanation": "`SERIALIZABLE` makes the transaction behave as if it ran alone, so a second read sees no new rows. `READ UNCOMMITTED` and `READ COMMITTED` both allow the new rows, and under the standard `REPEATABLE READ` keeps existing rows stable but still permits inserts that create phantoms.",
-    "acronyms": [],
+    "acronyms": [
+      "SQL"
+    ],
     "searchTerm": "isolation level phantom read",
     "status": "approved"
   },
@@ -1149,7 +1151,7 @@
         },
         {
           "id": "c",
-          "text": "It can be indexed only if it is persisted"
+          "text": "Its value always follows the current values of the columns in its expression"
         },
         {
           "id": "d",
@@ -1167,7 +1169,7 @@
         "c"
       ]
     },
-    "explanation": "Without a persisted value, the engine evaluates the expression as rows are read and there is nothing in storage to index. A persisted column is the one that takes space, a computed column is not a key candidate here, and filtering on it is allowed.",
+    "explanation": "Without a persisted value, the engine evaluates the expression as rows are read, so the result always follows the columns it uses and takes no space in the row. A persisted column is the one that takes space, a computed column is not a key candidate here, and filtering on it is allowed.",
     "acronyms": [],
     "searchTerm": "computed column persistence index",
     "status": "approved"

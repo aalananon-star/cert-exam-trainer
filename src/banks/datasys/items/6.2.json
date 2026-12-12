@@ -1229,17 +1229,32 @@
         "s1": [
           "nc -zv db01.example.internal 5432",
           "nc -vz db01.example.internal 5432",
-          "telnet db01.example.internal 5432"
+          "nc -z -v db01.example.internal 5432",
+          "nc -v -z db01.example.internal 5432",
+          "nc -zv db01 5432",
+          "telnet db01.example.internal 5432",
+          "nmap -p 5432 db01.example.internal"
         ],
         "s2": [
           "ss -ltnp",
+          "ss -lntp",
+          "ss -tlnp",
+          "ss -tnlp",
+          "sudo ss -ltnp",
           "netstat -ltnp",
-          "ss -lntp"
+          "netstat -tlnp",
+          "netstat -lntp",
+          "sudo netstat -ltnp"
         ],
         "s3": [
           "traceroute db01.example.internal",
+          "traceroute -n db01.example.internal",
           "tracepath db01.example.internal",
-          "tracert db01.example.internal"
+          "tracepath -n db01.example.internal",
+          "tracert db01.example.internal",
+          "mtr -r db01.example.internal",
+          "mtr db01.example.internal",
+          "sudo traceroute db01.example.internal"
         ]
       }
     },

@@ -1094,7 +1094,7 @@
     ],
     "difficulty": 2,
     "pbqWeight": 4,
-    "stem": "A script works when a developer runs it but fails in the nightly job. Place the troubleshooting steps in a sensible order.",
+    "stem": "A script works when a developer runs it but fails in the nightly job. Place the troubleshooting steps in a sensible order. Rule: reproduce the failure before you read anything, and read the error before you compare the environments.",
     "payload": {
       "steps": [
         {
@@ -1221,7 +1221,8 @@
         "status": [
           "echo $?",
           "echo \"$?\"",
-          "echo '$?'"
+          "echo ${?}",
+          "printf \"%s\\n\" \"$?\""
         ],
         "count": [
           "grep -c ERROR etl.log",

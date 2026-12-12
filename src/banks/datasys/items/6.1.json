@@ -1283,14 +1283,23 @@
       "accept": {
         "s1": [
           "ssh load01.example.internal",
-          "ssh *@load01.example.internal"
+          "ssh *@load01.example.internal",
+          "ssh load01",
+          "ssh *@load01"
         ],
         "s2": [
           "scp *@files.example.internal:/export/orders.csv .",
-          "scp *:/export/orders.csv ."
+          "scp files.example.internal:/export/orders.csv .",
+          "scp *@files.example.internal:/export/orders.csv ./",
+          "scp files.example.internal:/export/orders.csv ./",
+          "scp *@files:/export/orders.csv .",
+          "scp files:/export/orders.csv ."
         ],
         "s3": [
-          "wc -l orders.csv"
+          "wc -l orders.csv",
+          "wc -l ./orders.csv",
+          "wc -l < orders.csv",
+          "cat orders.csv | wc -l"
         ]
       }
     },

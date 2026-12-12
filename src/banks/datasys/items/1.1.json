@@ -956,11 +956,11 @@
         },
         {
           "id": "b",
-          "text": "A report that joins orders to customer records needs a different design"
+          "text": "A value that appears in many orders must now be changed in every document that holds it"
         },
         {
           "id": "c",
-          "text": "Line items can still be joined to other tables inside the engine"
+          "text": "Foreign key checks between the documents are enforced by every document engine"
         },
         {
           "id": "d",
@@ -978,7 +978,7 @@
         "b"
       ]
     },
-    "explanation": "One document reads as one unit, which removes the joins for a whole order, and a report that joins orders to customer records needs a different design because a document store has no joins across documents. Line items cannot be joined inside the engine, documents need no declared fields, and repeating field names can raise storage use.",
+    "explanation": "One document reads as one unit, which removes the joins for a whole order. Because values such as a customer name are now copied into each document, a change must reach every copy. Foreign key checks between documents are not a given, documents need no declared fields, and repeated values and field names can raise storage use.",
     "acronyms": [],
     "searchTerm": "document versus normalized tables",
     "status": "approved"

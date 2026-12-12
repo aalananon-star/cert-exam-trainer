@@ -812,24 +812,24 @@
       "1.2"
     ],
     "difficulty": 2,
-    "stem": "A reporting team needs `SQL` joins between billing tables and raw events that arrive with changing fields. Which choice is most practical?",
+    "stem": "A reporting team keeps billing in relational tables and raw events with changing fields in a `JSON` column. One `SQL` query must report on both. Which approach is most practical?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "A relational engine with a native `JSON` column for the event"
+          "text": "Join the billing tables to the events and read the needed fields with the engine's `JSON` functions"
         },
         {
           "id": "b",
-          "text": "A key-value store for everything, with joins done in the client"
+          "text": "Export the events to a file and match the rows to the billing tables by hand"
         },
         {
           "id": "c",
-          "text": "A vector store for the events"
+          "text": "Add a new column to the events table for every field that ever appears"
         },
         {
           "id": "d",
-          "text": "A graph store with billing tables as nodes"
+          "text": "Run one query for each table and merge the results inside the report"
         }
       ]
     },
@@ -838,7 +838,7 @@
         "a"
       ]
     },
-    "explanation": "A relational engine with a document column keeps the billing tables joinable and holds the event flexibly in the same query engine. Moving everything to key-value loses the joins, a vector store compares meaning rather than fields, and modelling tables as graph nodes discards relational tools.",
+    "explanation": "A single query can join the billing tables to the events and pull the needed fields out of the `JSON` column with the engine's functions, so the changing fields need no change to the schema. Hand matching is slow and error-prone, a column for every field cannot keep up with changing events, and merging separate queries in the report repeats the join the engine already does well.",
     "acronyms": [
       "SQL",
       "JSON"

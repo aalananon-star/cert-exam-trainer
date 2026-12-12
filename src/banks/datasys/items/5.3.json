@@ -1052,6 +1052,11 @@
     "stem": "The primary node is unresponsive and the team will promote the standby. Using the database operations tool `dbops`, type the command for each step.",
     "payload": {
       "output": [
+        "$ dbops help",
+        "commands:",
+        "  status [node]    show roles, state and replication lag",
+        "  lag <node>       show replication lag in seconds",
+        "  promote <node>   promote a standby to primary",
         "$ dbops status",
         "node      role      state    lag_s",
         "db-a      primary   down     -",
@@ -1077,11 +1082,11 @@
       "accept": {
         "s1": [
           "dbops lag db-b",
-          "dbops status db-b"
+          "dbops status db-b",
+          "dbops status"
         ],
         "s2": [
-          "dbops promote db-b",
-          "dbops failover db-b"
+          "dbops promote db-b"
         ],
         "s3": [
           "dbops status",
@@ -1112,6 +1117,13 @@
     "stem": "A replica was promoted during an outage, and the old primary is repaired. Using `dbops`, type the command for each step of the return.",
     "payload": {
       "output": [
+        "$ dbops help",
+        "commands:",
+        "  status [node]               show roles, state and replication lag",
+        "  lag <node>                  show replication lag in seconds",
+        "  check <node>                check storage and logs on a node",
+        "  pause <node>                stop writes on a node",
+        "  rebuild <node> [from <node>]  rebuild a node from the named node",
         "$ dbops status",
         "node      role      state    lag_s",
         "db-a      standby   down     -",
@@ -1138,8 +1150,7 @@
     "answer": {
       "accept": {
         "s1": [
-          "dbops pause db-b",
-          "dbops read-only db-b"
+          "dbops pause db-b"
         ],
         "s2": [
           "dbops rebuild db-a from db-b",
@@ -1147,7 +1158,8 @@
         ],
         "s3": [
           "dbops lag db-a",
-          "dbops status"
+          "dbops status",
+          "dbops status db-a"
         ]
       }
     },
