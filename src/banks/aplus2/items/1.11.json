@@ -1,1 +1,688 @@
-[]
+[
+  {
+    "id": "a2-1-11-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 1,
+    "stem": "A user wants the same mailbox on a laptop and a phone. When the user reads a message on the phone, it must show as read on the laptop. Which mail protocol does the client use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Simple Mail Transfer Protocol (SMTP)" },
+        { "id": "b", "text": "Post Office Protocol (POP)" },
+        { "id": "c", "text": "Internet Mail Access Protocol (IMAP)" },
+        { "id": "d", "text": "Hypertext Transfer Protocol Secure (HTTPS)" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "IMAP keeps the messages on the mail server and records the read state there, so every device shows the same view. SMTP only sends mail, POP downloads messages and can remove them from the server, and HTTPS is the transport of a web page, not a way to keep mailboxes in step.",
+    "acronyms": ["IMAP", "SMTP", "POP", "HTTPS"],
+    "searchTerm": "IMAP mailbox stays in sync",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 1,
+    "stem": "A cloud mail client can receive mail but cannot send it. Which server setting does the technician check first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Simple Mail Transfer Protocol (SMTP)" },
+        { "id": "b", "text": "Internet Mail Access Protocol (IMAP)" },
+        { "id": "c", "text": "Post Office Protocol (POP)" },
+        { "id": "d", "text": "Domain Name System (DNS)" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Outgoing mail leaves the client through SMTP, so a wrong SMTP address, port or sign-in setting stops every send. IMAP and POP carry incoming mail, and DNS only resolves names, so neither one explains a send-only fault.",
+    "acronyms": ["SMTP", "IMAP", "POP", "DNS"],
+    "searchTerm": "SMTP outgoing server setting",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "A user edits a report in a synced cloud folder on a laptop while the laptop is offline. A colleague edits the same file from a desktop. Both machines go online at the same time. What does a well-designed sync client do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Deletes the newer copy and keeps the older one on both machines without a notice to either person" },
+        { "id": "b", "text": "Stops all sync until an administrator clears the folder" },
+        { "id": "c", "text": "Blocks the desktop user from opening the file next time" },
+        { "id": "d", "text": "Uploads the laptop copy and keeps the desktop copy as a separate conflict file" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A conflict copy keeps both versions, so no one loses work and a person can merge the two by hand. Deleting the newer copy loses an edit, a full stop needs support for no reason, and blocking a user does not resolve which text is right. The conflict is a signal to compare, not to pick a winner by machine.",
+    "acronyms": [],
+    "searchTerm": "sync conflict copy both edits",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "A cloud folder holds more files than the laptop can store. The user wants every folder to stay visible on the laptop, but only the files that are opened to use local disk. Which setting does the technician turn on?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Pause sync until the user frees space" },
+        { "id": "b", "text": "Online-only files that download when opened" },
+        { "id": "c", "text": "A second account with its own quota" },
+        { "id": "d", "text": "Automatic version history for every file" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Online-only files keep a placeholder for each file, so the folder tree stays visible and disk is used only for files the user opens. Pausing sync leaves the laptop out of date, a second account splits the same user's work, and version history copies changes without saving disk space. The choice is between a placeholder and a full download.",
+    "acronyms": [],
+    "searchTerm": "online-only files save disk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "A project folder is shared through cloud storage. An outside contractor must correct two documents in the folder for one week and must not see the other files. What does the technician do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Share the two documents with the contractor's address and give edit access" },
+        { "id": "b", "text": "Send a link to the whole folder that lets anyone with the link edit every file in it" },
+        { "id": "c", "text": "Send a link to the whole folder that lets anyone with the link view" },
+        { "id": "d", "text": "Zip the folder and send it to the contractor by mail" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A share on the two documents gives the contractor the needed edit rights and hides everything else in the folder. A folder link, view or edit, exposes the rest of the project, and a mailed archive makes two copies that no longer sync. Share the smallest thing that does the job.",
+    "acronyms": [],
+    "searchTerm": "share two files with contractor",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 3,
+    "stem": "An employee leaves the company on Friday. The manager needs the employee's cloud files to stay available and owned by the team. What must be done before the account is deleted?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Give the manager the account password until the files move" },
+        { "id": "b", "text": "Rename the account to the manager's name" },
+        { "id": "c", "text": "Copy each file by hand on the last day" },
+        { "id": "d", "text": "Transfer ownership of the files to the manager" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A transfer of ownership moves the files to a live account, so deletion of the old account cannot take them away and the record stays clean. Sharing a password hides who acted, a renamed account still belongs to the person who left, and hand copying at the last minute misses shared and versioned items.",
+    "acronyms": [],
+    "searchTerm": "transfer files before account deletion",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 3,
+    "stem": "A company pays for 25 cloud productivity licences and all 25 are in use. A new hire can sign in but every app says no licence is available. What is the correct first step?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Buy a twenty-sixth licence before anyone checks whether a paid seat is already free" },
+        { "id": "b", "text": "Reinstall the apps on the new laptop" },
+        { "id": "c", "text": "Free a licence from a disabled ex-employee account and assign it to the new hire" },
+        { "id": "d", "text": "Reset the new hire's password" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A licence that sits on a disabled account is paid for and unused, so it moves to the new hire at no cost. Buying another licence adds cost before the pool is checked, a reinstall cannot grant a licence the tenant does not have, and a password reset only changes the sign-in. Reclaim first, buy later.",
+    "acronyms": [],
+    "searchTerm": "reclaim unused licence new hire",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "A company syncs its on-premises directory to its cloud tenant. An administrator disables a user account on the local server. The next sync runs. What does the user see in the cloud service?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "No change, because the two directories act as separate accounts" },
+        { "id": "b", "text": "The sign-in fails, because the synced account is now disabled" },
+        { "id": "c", "text": "A prompt to create a new password on first sign-in" },
+        { "id": "d", "text": "Access to mail only, with files removed" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Directory sync copies the account state as well as the name, so a disabled local account becomes a disabled cloud account and sign-in stops. Treating the two directories as separate would defeat the sync, a password prompt does not follow from a disable, and no sync rule grants mail alone. One identity, one state.",
+    "acronyms": [],
+    "searchTerm": "directory sync disabled account",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 1,
+    "stem": "A user signs in once to the company portal, then opens mail, a spreadsheet and a meeting app without a second prompt. Which feature makes this possible?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Single sign-on (SSO)" },
+        { "id": "b", "text": "Multifactor authentication (MFA)" },
+        { "id": "c", "text": "Data loss prevention (DLP)" },
+        { "id": "d", "text": "A service-level agreement (SLA)" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Single sign-on trusts the first sign-in and passes that proof to each app in the portal. Multifactor authentication adds a second check to a sign-in but does not remove later prompts by itself, data loss prevention guards content, and a service-level agreement is a support promise. One sign-in, many apps, is the mark of SSO.",
+    "acronyms": ["SSO", "MFA", "DLP", "SLA"],
+    "searchTerm": "single sign-on one prompt",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 3,
+    "stem": "A user loses the phone that holds the authenticator app and cannot pass the second sign-in step. What is the safest action for the support desk?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Turn off the second step for the whole company until the phone is found" },
+        { "id": "b", "text": "Ask a colleague to read out a code from their own phone" },
+        { "id": "c", "text": "Delete the user's account and create a new one" },
+        { "id": "d", "text": "Verify the user's identity, then remove the old method so the user can enrol a new device" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "An identity check and a reset of that one method restores the user and leaves protection in place for everyone else. A company-wide disable and a shared code weaken every account, and a new account loses mail, files and history. Fix the single factor that failed.",
+    "acronyms": ["MFA"],
+    "searchTerm": "reset lost authenticator method",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "In a cloud video meeting, remote staff hear their own words come back a moment later. Which change removes the echo?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Raise the camera resolution" },
+        { "id": "b", "text": "Turn on a background blur" },
+        { "id": "c", "text": "Use a headset so the microphone does not pick up the room speakers" },
+        { "id": "d", "text": "Ask each person to open the meeting in a browser" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The echo is the microphone hearing the loudspeaker and sending that sound back out. A headset keeps the speaker sound away from the microphone. Camera resolution, blur and the choice of app do not change the path from speaker to microphone.",
+    "acronyms": [],
+    "searchTerm": "video meeting echo headset",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "A team meets online every Monday. The organiser creates the event in the cloud calendar app. What makes the join link appear in each invitation without extra work?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Pasting the same join link into the team chat every week before the meeting starts" },
+        { "id": "b", "text": "Adding the video service to the calendar event when the event is created" },
+        { "id": "c", "text": "Sending the link in a separate mail after each event" },
+        { "id": "d", "text": "Booking a room that has a screen" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A conferencing add-in joins the meeting details to the event, so every invitation and every update carries the same link. Copying or mailing a link by hand breaks the moment the event changes, and a room with a screen gives no join address. Let the calendar own the link.",
+    "acronyms": [],
+    "searchTerm": "calendar event adds meeting link",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 1,
+    "stem": "A cloud chat app shows a small dot beside each name. What does this presence indicator tell other staff?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Which licence the person holds" },
+        { "id": "b", "text": "How much mailbox space the person has left" },
+        { "id": "c", "text": "Which version of the app the person runs" },
+        { "id": "d", "text": "Whether the person is likely to answer now" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Presence shows availability, such as available, busy or away, so a sender can judge whether to write now. It does not report licence type, quota or app version. The mark is about the person's state, not the account's details.",
+    "acronyms": [],
+    "searchTerm": "chat presence status meaning",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "Two staff members open the same cloud spreadsheet at once. Both type a value in the same cell. Which feature stops one value from replacing the other without warning?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Live co-authoring that shows each person's edit in the shared copy" },
+        { "id": "b", "text": "Version history that can restore an earlier copy after a value has been replaced" },
+        { "id": "c", "text": "Autosave that writes changes every few seconds" },
+        { "id": "d", "text": "Offline editing that uploads when the network returns" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Live co-authoring puts both cursors and both edits in the same document, so each person sees the other change as it happens. Version history only helps after a value is lost, autosave records the loss faster, and offline editing is what creates the clash in the first place.",
+    "acronyms": [],
+    "searchTerm": "co-authoring same cell edits",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "A field worker uses a phone hotspot for the internet. The cloud storage client uses the whole data allowance in a day. Which setting limits its use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Turn off the local firewall" },
+        { "id": "b", "text": "Clear the client cache" },
+        { "id": "c", "text": "Mark the hotspot as a metered connection and limit or pause sync on it" },
+        { "id": "d", "text": "Sign out of the client while the hotspot is in use" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A metered connection tells the client to hold back large transfers, so the allowance lasts. Turning off the firewall exposes the device, a cache clear changes nothing about traffic, and signing out stops all sync rather than spacing it. Keep the work moving and the data in hand.",
+    "acronyms": [],
+    "searchTerm": "metered connection limit sync",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 3,
+    "stem": "A user tries to share a cloud document with a personal mail address. The app refuses and shows a policy message. What does the message mean?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The file is larger than the service allows" },
+        { "id": "b", "text": "External sharing is limited to approved addresses by company policy" },
+        { "id": "c", "text": "The user's licence has expired" },
+        { "id": "d", "text": "The document must be opened once before it can be shared" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The refusal is a policy control that keeps company files inside approved domains, and it names the rule, not the file size. A size limit or an unused licence gives a different message, and opening a file is not a condition for sharing. Support should offer an approved path, not a way around the rule.",
+    "acronyms": [],
+    "searchTerm": "external sharing policy blocked address",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "A company requires cloud mail, storage and chat apps on company phones to come from its managed app catalogue and to obey a device policy. What must the technician do on a new phone?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Install the apps from the vendor web sites and accept every default setting during setup" },
+        { "id": "b", "text": "Sign in with the user's personal account" },
+        { "id": "c", "text": "Turn off the screen lock to speed up enrolment" },
+        { "id": "d", "text": "Enrol the phone in mobile device management (MDM) and use the managed catalogue" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Enrolment puts the phone under the device policy, and the managed catalogue is the only source the policy allows. A vendor download, a personal account and no screen lock each break a rule the company set, and the last two weaken the device as well. Enrol first, install second.",
+    "acronyms": ["MDM"],
+    "searchTerm": "enrol phone managed app catalogue",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.11"],
+    "difficulty": 1,
+    "stem": "Senders get a bounce message that says the recipient's cloud mailbox is full. Which action solves the problem?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Archive old mail or raise the mailbox quota" },
+        { "id": "b", "text": "Change the outgoing mail port" },
+        { "id": "c", "text": "Clear the browser cache" },
+        { "id": "d", "text": "Reinstall the mail client" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The mailbox holds more than its quota, so the server refuses new mail until space is freed or the quota changes. A port, a cache and a client install concern the sender's software, and none of them adds space on the receiving side. Read the bounce text and fix the cause it names.",
+    "acronyms": [],
+    "searchTerm": "mailbox full bounce fix",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "A laptop has little free disk, and the user still needs access to a large shared cloud folder. Which TWO settings keep local disk use low?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A longer account password" },
+        { "id": "b", "text": "Selective sync of only the folders the user needs" },
+        { "id": "c", "text": "Automatic version history for every file" },
+        { "id": "d", "text": "A larger local recycle bin" },
+        { "id": "e", "text": "Online-only files that download when opened" }
+      ]
+    },
+    "answer": { "correct": ["b", "e"] },
+    "explanation": "Selective sync leaves unneeded folders off the disk, and online-only files keep a placeholder in place of each downloaded file. A password, version history and the recycle bin change security or recovery, not the number of files stored locally.",
+    "acronyms": [],
+    "searchTerm": "selective sync online-only disk space",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.11"],
+    "difficulty": 3,
+    "stem": "A user leaves the company, and the account will be deleted. Which TWO steps keep the user's work reachable by the team?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Transfer ownership of the files to the manager" },
+        { "id": "b", "text": "Rename the account after the manager" },
+        { "id": "c", "text": "Share the old password with the team" },
+        { "id": "d", "text": "Export or back up the mailbox" },
+        { "id": "e", "text": "Move the files to the local recycle bin" }
+      ]
+    },
+    "answer": { "correct": ["a", "d"] },
+    "explanation": "Ownership transfer keeps the files in a live account, and an export keeps the mail readable after deletion. A renamed account still belongs to the person who left, a shared password hides who acted, and the recycle bin on one machine is neither shared nor durable.",
+    "acronyms": [],
+    "searchTerm": "offboarding keep files and mail",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "A shared document must be seen by outside readers but changed only by the team. Which TWO settings meet this goal?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Turn on autosave" },
+        { "id": "b", "text": "Share with specific people instead of anyone with the link" },
+        { "id": "c", "text": "Set the link to view only" },
+        { "id": "d", "text": "Use a shorter file name" },
+        { "id": "e", "text": "Sync the file to every laptop" }
+      ]
+    },
+    "answer": { "correct": ["b", "c"] },
+    "explanation": "A view-only link blocks changes, and a named share limits who opens the file at all. Autosave, a file name and a local copy on each laptop say nothing about who may edit. Access is decided by the share settings, not by the file itself.",
+    "acronyms": [],
+    "searchTerm": "view only link share settings",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "stem": "Three staff in different cities must build one report at the same time. Which TWO cloud features make this work?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Live co-authoring that shows each person's edits" },
+        { "id": "b", "text": "Sending the file as a mail attachment" },
+        { "id": "c", "text": "Passing a drive between the three offices" },
+        { "id": "d", "text": "Printing to a shared printer" },
+        { "id": "e", "text": "Autosave of every change to the cloud copy" }
+      ]
+    },
+    "answer": { "correct": ["a", "e"] },
+    "explanation": "Co-authoring shows every edit as it happens, and cloud autosave keeps one current copy that all three people see. A mail attachment and a posted drive make separate copies that drift apart, and printing is an output, not a way to work together.",
+    "acronyms": [],
+    "searchTerm": "simultaneous editing cloud document",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Set each sharing request to the access level that fits it.",
+    "payload": {
+      "fields": [
+        {
+          "id": "auditor",
+          "label": "An outside auditor must correct two figures in a budget file for one week",
+          "options": [
+            { "id": "named-edit", "text": "Share with the auditor's address, edit access" },
+            { "id": "link-view", "text": "Share with anyone with the link, view access" },
+            { "id": "link-edit", "text": "Share with anyone with the link, edit access" }
+          ]
+        },
+        {
+          "id": "price",
+          "label": "A price list must be readable by anyone on the internet, with no sign-in",
+          "options": [
+            { "id": "named-view", "text": "Share with each reader's address, view access" },
+            { "id": "anyone-view", "text": "Share with anyone with the link, view access" },
+            { "id": "anyone-edit", "text": "Share with anyone with the link, edit access" }
+          ]
+        },
+        {
+          "id": "salary",
+          "label": "A salary sheet must be readable by four team leads and by nobody else",
+          "options": [
+            { "id": "leads-view", "text": "Share with the four leads' addresses, view access" },
+            { "id": "leads-link", "text": "Share with anyone with the link, view access" },
+            { "id": "leads-edit", "text": "Share with the four leads' addresses, full control of the folder" }
+          ]
+        },
+        {
+          "id": "design",
+          "label": "A design folder must stay editable by a design group whose members change each month",
+          "options": [
+            { "id": "group-edit", "text": "Share with the design group, edit access" },
+            { "id": "group-view", "text": "Share with the design group, view access" },
+            { "id": "group-link", "text": "Share with anyone with the link, edit access" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "auditor": "named-edit",
+        "price": "anyone-view",
+        "salary": "leads-view",
+        "design": "group-edit"
+      }
+    },
+    "explanation": "Each request names who must reach the file and what they must do with it. A named share with edit rights fits the auditor, a public view-only link fits the price list, a named view share fits the salary sheet, and a group share fits a team whose members change.",
+    "partExplanations": {
+      "auditor": "One named person needs edit rights for a short time, so share the file with that address.",
+      "price": "No sign-in is needed, and no reader may change the list, so use a public link with view access.",
+      "salary": "Only four named people may read the sheet, so a public link is too wide.",
+      "design": "A group share follows membership, so new members gain access without a new share."
+    },
+    "acronyms": [],
+    "searchTerm": "choose share access level",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each task to the cloud productivity tool that does it best.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "Send and receive mail with folders that look the same on every device" },
+        { "id": "p2", "text": "Keep one project folder identical on a desktop and a laptop" },
+        { "id": "p3", "text": "Meet five people at four sites and share a screen" },
+        { "id": "p4", "text": "Build a budget with formulas that four people update at once" },
+        { "id": "p5", "text": "Build slides for a weekly review that two people edit" },
+        { "id": "p6", "text": "Ask a colleague a short question and see whether they are free" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "Presentation app" },
+        { "id": "c2", "text": "Instant messaging app" },
+        { "id": "c3", "text": "Mail client" },
+        { "id": "c4", "text": "Videoconferencing app" },
+        { "id": "c5", "text": "Spreadsheet app" },
+        { "id": "c6", "text": "Storage sync client" }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c3",
+        "p2": "c6",
+        "p3": "c4",
+        "p4": "c5",
+        "p5": "c1",
+        "p6": "c2"
+      }
+    },
+    "explanation": "Mail lives in a mail client, a folder kept identical on two devices needs a storage sync client, a screen share across sites needs videoconferencing, formulas need a spreadsheet, slides need a presentation app, and a quick question with availability needs chat.",
+    "partExplanations": {
+      "p1": "Mail with folders on every device is the job of the mail client.",
+      "p2": "A folder copied and kept in step on two machines is the job of the storage sync client.",
+      "p3": "A live meeting with a shared screen is the job of the videoconferencing app.",
+      "p4": "Formulas and cells belong to the spreadsheet app.",
+      "p5": "Slides for a review belong to the presentation app.",
+      "p6": "A short question with presence is the job of instant messaging."
+    },
+    "acronyms": [],
+    "searchTerm": "match task to cloud tool",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each setting into the part of the cloud service it belongs to.",
+    "payload": {
+      "buckets": [
+        { "id": "storage", "text": "Storage and sync" },
+        { "id": "identity", "text": "Identity and licence" },
+        { "id": "sharing", "text": "Sharing and access" }
+      ],
+      "items": [
+        { "id": "i1", "text": "Turn on online-only files to save disk space" },
+        { "id": "i2", "text": "Assign one licence to the new hire" },
+        { "id": "i3", "text": "Set a folder link to view only" },
+        { "id": "i4", "text": "Limit sync while the laptop is on a metered connection" },
+        { "id": "i5", "text": "Reset a user's multifactor authentication (MFA) method" },
+        { "id": "i6", "text": "Stop sharing with an address outside the company" }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "storage",
+        "i2": "identity",
+        "i3": "sharing",
+        "i4": "storage",
+        "i5": "identity",
+        "i6": "sharing"
+      }
+    },
+    "explanation": "Online-only files and a sync limit control how files move and how much disk they use. A licence and a reset sign-in method belong to the account. A link permission and an outside share decide who reaches the file.",
+    "partExplanations": {
+      "i1": "A placeholder in place of a downloaded file is a storage and sync choice.",
+      "i2": "A licence belongs to the account, not to a folder.",
+      "i3": "A view-only link is a permission on the file.",
+      "i4": "Traffic control on a metered link is a sync setting.",
+      "i5": "A sign-in method belongs to the account.",
+      "i6": "Removing an outside address changes who may reach the file."
+    },
+    "acronyms": ["MFA"],
+    "searchTerm": "sort cloud storage identity sharing settings",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-11-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["1.11"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps for giving a new hire access to the company's cloud productivity tools in the order they run.",
+    "payload": {
+      "steps": [
+        { "id": "s3", "text": "Add the user to the right groups and shared folders" },
+        { "id": "s1", "text": "Create the account, or sync it from the directory" },
+        { "id": "s5", "text": "Sign in once and confirm that mail, files and meetings open" },
+        { "id": "s2", "text": "Assign the licence that the role needs" },
+        { "id": "s6", "text": "Show the user how to sync a folder and share a file" },
+        { "id": "s4", "text": "Install the mail, storage and collaboration clients on the device" }
+      ]
+    },
+    "answer": { "order": ["s1", "s2", "s3", "s4", "s5", "s6"] },
+    "explanation": "The account must exist before a licence can attach to it, and the licence must be in place before the user can open an app. Group membership then grants the right folders, the clients go on the device, the first sign-in proves the whole chain, and the short session teaches the two tasks the user does most.",
+    "partExplanations": {
+      "0": "Nothing can be assigned to a user who has no account.",
+      "1": "The licence belongs to the account and comes before any app opens.",
+      "2": "Groups carry the folders, so they are set before the user signs in.",
+      "3": "The software is installed once the account and access are ready.",
+      "4": "A single sign-in shows that mail, files and meetings all work.",
+      "5": "The user learns to sync and share last, on a working setup."
+    },
+    "acronyms": [],
+    "searchTerm": "new hire cloud account setup order",
+    "status": "approved"
+  }
+]

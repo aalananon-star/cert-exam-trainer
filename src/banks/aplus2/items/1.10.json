@@ -1,1 +1,1260 @@
-[]
+[
+  {
+    "id": "a2-1-10-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 1,
+    "stem": "A technician must install an application that opens an 8-gigabyte data file in one process. The workstation runs 64-bit Windows with 16-gigabyte of memory. Which build of the application meets this need?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The 32-bit build"
+        },
+        {
+          "id": "b",
+          "text": "The 64-bit build"
+        },
+        {
+          "id": "c",
+          "text": "Either build, because the operating system (OS) is 64-bit"
+        },
+        {
+          "id": "d",
+          "text": "Neither build, because the file is too large"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A 64-bit process can address far more memory than the file needs, so the 64-bit build fits. A 32-bit process can address only about 4-gigabyte, and less in practice, so it cannot hold the file. The 64-bit OS does not make a 32-bit build able to use more memory. The file size is well inside the 16-gigabyte installed.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "32-bit 64-bit application memory",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 1,
+    "stem": "A video editor says a new application feels slow when it previews high-resolution clips. The laptop uses integrated graphics. Which requirement should the technician check first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The monitor refresh rate"
+        },
+        {
+          "id": "b",
+          "text": "The size of the page file"
+        },
+        {
+          "id": "c",
+          "text": "The amount of shared system memory the graphics unit takes"
+        },
+        {
+          "id": "d",
+          "text": "The dedicated video memory the application needs"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Video work leans on the graphics processor and its own memory, so the vendor's dedicated video memory figure is the first check. Integrated graphics take memory from the system pool, and that shared figure does not meet a dedicated memory requirement. The page file helps a short memory shortage but not video rendering. The refresh rate affects smoothness of motion, not the ability to render a preview.",
+    "acronyms": [],
+    "searchTerm": "dedicated video memory requirement",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 1,
+    "stem": "Which item does a dedicated graphics card provide that integrated graphics do not?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Its own video memory"
+        },
+        {
+          "id": "b",
+          "text": "A display output for the monitor"
+        },
+        {
+          "id": "c",
+          "text": "Driver support for the operating system (OS)"
+        },
+        {
+          "id": "d",
+          "text": "Support for the desktop resolution"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A dedicated card carries its own memory chips, so it does not take memory from the system. Integrated graphics share the main memory and they also drive a display output, load drivers and support the desktop resolution. Those three points are common to both designs and so do not separate them.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "dedicated versus integrated graphics",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 1,
+    "stem": "An application package arrives as one file that the technician mounts as a drive before the installer runs. Which distribution method is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A downloaded package with the installer file"
+        },
+        {
+          "id": "b",
+          "text": "An image deployment of a prepared system"
+        },
+        {
+          "id": "c",
+          "text": "A mountable disc image"
+        },
+        {
+          "id": "d",
+          "text": "A physical disc loaded in an optical drive"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A mountable disc image is a single file that the OS presents as a drive, so the installer runs as if a disc were loaded. A downloaded package is the installer file itself. An image deployment writes a prepared system image to the device. A physical disc needs an optical drive, not a mount.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "mountable disc image install",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "A company must put the same application on 120 new laptops before staff collect them. Which distribution method fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Give each user a download link"
+        },
+        {
+          "id": "b",
+          "text": "Include the application in the standard image"
+        },
+        {
+          "id": "c",
+          "text": "Install it by hand from a Universal Serial Bus (USB) drive on each laptop"
+        },
+        {
+          "id": "d",
+          "text": "Send the installer file to each user by email"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An image with the application baked in gives every laptop the same build with no per-device work, which suits a large batch. A download link and an emailed installer both leave 120 users to run the install, with different results. Installing by hand on each laptop does the same work 120 times and invites mistakes.",
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "image deployment application batch",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "A laptop has 12-gigabyte of free disk space. The installer needs 25-gigabyte, and the application keeps a 15-gigabyte local cache. What should the technician do before the install?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the installer now and let it stop when the space runs out"
+        },
+        {
+          "id": "b",
+          "text": "Install the application to a network share"
+        },
+        {
+          "id": "c",
+          "text": "Turn off the cache in the installer options"
+        },
+        {
+          "id": "d",
+          "text": "Free space or add storage to meet the requirement"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The device fails the storage requirement twice over: the free space is under the installer size, and the cache needs room as well. Freeing space or adding a drive meets the numbers. Running the installer only ends in a failed install. A local application on a network share breaks when the network drops, and the cache is part of how the application works.",
+    "acronyms": [],
+    "searchTerm": "application storage requirement",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "A new application runs well, but each morning it slows the office internet link while it uploads changed files. Which impact consideration does this show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Network"
+        },
+        {
+          "id": "b",
+          "text": "Device"
+        },
+        {
+          "id": "c",
+          "text": "Operation"
+        },
+        {
+          "id": "d",
+          "text": "Business"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The effect lands on the shared internet link, which is a network impact. A device impact would show as low memory, slow disk or a hot processor on one machine. An operation impact would change a routine such as the backup window. A business impact would touch cost, risk or the service given to customers.",
+    "acronyms": [],
+    "searchTerm": "application network impact",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "A certificate application starts only when a small USB device is plugged in. What must the technician confirm before the install?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The device holds enough storage for the application"
+        },
+        {
+          "id": "b",
+          "text": "The device also works on a different computer"
+        },
+        {
+          "id": "c",
+          "text": "The token driver supports this OS version"
+        },
+        {
+          "id": "d",
+          "text": "The device can be shared by two users at once"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A hardware token needs a driver that matches the OS version in use, or the application never sees the certificate. The token stores a key, not the application, so its storage size is not the point. A token is tied to one user and one machine, so sharing it or testing it elsewhere tells you little about this install.",
+    "acronyms": [
+      "USB",
+      "OS"
+    ],
+    "searchTerm": "hardware token driver support",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "A user on Windows 10 asks for an application whose vendor lists Windows 11 only. What is the correct step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell the user that this computer cannot run it"
+        },
+        {
+          "id": "b",
+          "text": "Install it and click past the warning"
+        },
+        {
+          "id": "c",
+          "text": "Run the installer as an administrator"
+        },
+        {
+          "id": "d",
+          "text": "Run the installer in compatibility mode for Windows 11"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The application fails the OS compatibility check, so the honest answer is that this computer does not meet it. Clicking past the warning leaves an unsupported install that may fail later. Administrator rights do not change the OS version. Compatibility mode offers older versions, and Windows 10 has no Windows 11 mode.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "application OS compatibility",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "A technician compares one workstation with a vendor's system requirements. In which case does the computer fail the central processing unit (CPU) requirement?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The computer has 16-gigabyte of memory and the application needs 8-gigabyte"
+        },
+        {
+          "id": "b",
+          "text": "The computer has 60 gigabytes of free disk space and the application needs 20 gigabytes"
+        },
+        {
+          "id": "c",
+          "text": "The CPU has two cores and the application needs four"
+        },
+        {
+          "id": "d",
+          "text": "The display runs at 1920 by 1080 and the application needs 1280 by 720"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The processor requirement is the only one not met: two cores are short of the four named. The memory, disk and display figures all pass with room to spare, so they are not the failing point.",
+    "acronyms": [
+      "CPU"
+    ],
+    "searchTerm": "CPU requirement application",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "A 64-bit Windows workstation must run an older 32-bit inventory application. What is true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The application needs a 32-bit operating system (OS)"
+        },
+        {
+          "id": "b",
+          "text": "The technician must rebuild the application first"
+        },
+        {
+          "id": "c",
+          "text": "The OS must be reinstalled as 32-bit"
+        },
+        {
+          "id": "d",
+          "text": "The 32-bit application runs on the 64-bit OS"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "64-bit Windows runs 32-bit applications through a compatibility layer, so the old build works as it is. No 32-bit OS or reinstall is needed. Rebuilding the application is the vendor's job, not a step in the install.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "32-bit app on 64-bit Windows",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "Before an application goes on a shared workstation, which check matters most?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the desktop wallpaper image will change"
+        },
+        {
+          "id": "b",
+          "text": "Whether the device meets every requirement"
+        },
+        {
+          "id": "c",
+          "text": "Whether the user has a second monitor"
+        },
+        {
+          "id": "d",
+          "text": "Whether the application has a dark theme"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The system requirements decide whether the application can work on this device at all, so they come first. The wallpaper, the second monitor and the theme are preferences or comfort items. They matter to the user but never block a correct install.",
+    "acronyms": [],
+    "searchTerm": "check system requirements install",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "The vendor offers an application as a package from its web site. Which step comes before the download?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirm the package matches the OS version and architecture"
+        },
+        {
+          "id": "b",
+          "text": "Turn off the firewall on the workstation for the download"
+        },
+        {
+          "id": "c",
+          "text": "Remove the antivirus for the install"
+        },
+        {
+          "id": "d",
+          "text": "Disable User Account Control (UAC)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Packages are built for a version and an architecture, and the wrong one fails at install, so the match is confirmed first. Turning off the firewall or the antivirus leaves the computer open during the download. UAC is a guard, and lowering it invites unwanted changes rather than helping the install.",
+    "acronyms": [
+      "OS",
+      "UAC"
+    ],
+    "searchTerm": "download package OS architecture",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "A nightly backup must finish by 05:00. After a new application is installed, the backup ends at 06:10. Which impact consideration does this show?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Device hardware limits"
+        },
+        {
+          "id": "b",
+          "text": "Network traffic"
+        },
+        {
+          "id": "c",
+          "text": "Business cost and risk"
+        },
+        {
+          "id": "d",
+          "text": "Operation"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A routine job now runs past its window, which is an effect on daily operations. A device impact would show on the machine itself, such as low memory or a full disk. A network impact would show as traffic or slowdown on the link. A business impact would reach cost, compliance or customers.",
+    "acronyms": [],
+    "searchTerm": "application operation impact backup",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 3,
+    "stem": "A design application asks for 6-gigabyte of dedicated video memory. The laptop reports 6-gigabyte of shared memory. What should the technician expect?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The application meets its requirement, because the total is 6-gigabyte"
+        },
+        {
+          "id": "b",
+          "text": "The application will use the processor instead of the graphics unit"
+        },
+        {
+          "id": "c",
+          "text": "The application may run below the vendor's minimum"
+        },
+        {
+          "id": "d",
+          "text": "The application will ask for more memory during the install"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Shared memory is taken from the system pool and is not the dedicated figure the vendor names, so the laptop is short of the stated minimum. The two numbers are not the same thing. The graphics unit still does the drawing, and an installer does not raise a memory limit for the user.",
+    "acronyms": [],
+    "searchTerm": "shared versus dedicated VRAM",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 3,
+    "stem": "A small office plans to install a new application on eight computers. Which effect on the business should the owner weigh?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The colour of the application icon on the desktop"
+        },
+        {
+          "id": "b",
+          "text": "The cost of licences and staff training"
+        },
+        {
+          "id": "c",
+          "text": "The length of the installer file name on the share"
+        },
+        {
+          "id": "d",
+          "text": "The number of desktop shortcuts"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Licence cost and the time staff spend learning the tool are money and output, which is a business effect. The icon colour and the file name are cosmetic. Extra shortcuts are a small desktop change, not a cost the owner budgets for.",
+    "acronyms": [],
+    "searchTerm": "application business impact cost",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 3,
+    "stem": "A vendor sells a hardware token for one OS only, and the user runs the other OS. What is the best step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Install the token software and try it on this computer"
+        },
+        {
+          "id": "b",
+          "text": "Use a spare token that belongs to another user"
+        },
+        {
+          "id": "c",
+          "text": "Copy the token files from a supported computer"
+        },
+        {
+          "id": "d",
+          "text": "Ask the vendor for a supported token or OS, and wait"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A token that is not supported on the OS cannot be made to work by a technician, so the fix comes from the vendor or from changing the OS. Trying the software wastes time and may leave the app half installed. Another user's token breaks the link between key and owner, and copied files carry no certificate.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "hardware token OS support",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "Which statement about a mountable disc image is true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It holds the installer files a physical disc holds"
+        },
+        {
+          "id": "b",
+          "text": "It always needs a working internet connection to open"
+        },
+        {
+          "id": "c",
+          "text": "It can only be used after it is written to a disc"
+        },
+        {
+          "id": "d",
+          "text": "It removes the need for a licence"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A disc image is a copy of the disc content, so it carries the same installer files and runs without an optical drive. It can be mounted straight from local storage, so no disc and no internet connection are needed. It changes nothing about licensing.",
+    "acronyms": [],
+    "searchTerm": "disc image contents",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "A technician reads a vendor's system requirements page. Which TWO details decide whether the application can run on a given workstation?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The minimum OS version"
+        },
+        {
+          "id": "b",
+          "text": "The minimum memory"
+        },
+        {
+          "id": "c",
+          "text": "The colour of the application icon"
+        },
+        {
+          "id": "d",
+          "text": "The name of the installer file"
+        },
+        {
+          "id": "e",
+          "text": "The layout of the start screen"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The OS version and the memory floor are hard limits: a device under either one cannot run the application as tested. The icon colour and the start screen layout are cosmetic. The installer file name is a label that varies between delivery methods and proves nothing about the device.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "system requirements OS memory",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "A workshop must put one application on 30 identical laptops that have no internet access. Which TWO distribution methods fit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A network image deployment"
+        },
+        {
+          "id": "b",
+          "text": "Physical media carried to each laptop"
+        },
+        {
+          "id": "c",
+          "text": "A download link sent to each user"
+        },
+        {
+          "id": "d",
+          "text": "A web installer that fetches files at run time"
+        },
+        {
+          "id": "e",
+          "text": "A cloud licence assignment on its own"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "An image sent over the local network and media carried to each device both install without the internet. A download link and a web installer need the internet at install time, so both fail here. A licence assignment only records the right to use the application; it delivers no files.",
+    "acronyms": [],
+    "searchTerm": "offline application distribution methods",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 3,
+    "stem": "A company reviews the impact of a new application before it goes on every workstation. Which TWO effects are network impacts?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The client uploads 4-gigabyte of changed files each morning"
+        },
+        {
+          "id": "b",
+          "text": "Each user needs a separate licence"
+        },
+        {
+          "id": "c",
+          "text": "Video calls now run through the office link"
+        },
+        {
+          "id": "d",
+          "text": "The application needs 16-gigabyte of memory"
+        },
+        {
+          "id": "e",
+          "text": "The desktop layout changes for every user"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Bulk uploads and video calls both load the shared link, so they are network impacts. A licence per user is a cost, which is a business impact. A memory figure is a device impact. A desktop change affects how people work, not the traffic.",
+    "acronyms": [],
+    "searchTerm": "network impact of application",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "stem": "An application signs users in with an external hardware token. Which TWO checks are needed before the install?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The token model is supported on the installed OS version"
+        },
+        {
+          "id": "b",
+          "text": "A free port exists for the token"
+        },
+        {
+          "id": "c",
+          "text": "The user has a second monitor"
+        },
+        {
+          "id": "d",
+          "text": "The application icon matches the company brand"
+        },
+        {
+          "id": "e",
+          "text": "The laptop has a touch screen"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The token must be supported on the OS in use and it needs a port to plug into, or sign-in fails at the first step. The display, the icon and the touch screen have no bearing on whether the token is seen by the OS.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "hardware token install checks",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A technician prepares four computers for new applications. Set each requirement to the step or hardware that meets it.",
+    "payload": {
+      "fields": [
+        {
+          "id": "video",
+          "label": "A video editing application needs 6-gigabyte of dedicated video memory",
+          "options": [
+            {
+              "id": "integrated",
+              "text": "Use the integrated graphics"
+            },
+            {
+              "id": "ded8",
+              "text": "Fit a card with 8-gigabyte of its own video memory"
+            },
+            {
+              "id": "shared8",
+              "text": "Rely on 8-gigabyte of shared system memory"
+            }
+          ]
+        },
+        {
+          "id": "bits",
+          "label": "A 32-bit-only inventory application must run on 64-bit Windows 11",
+          "options": [
+            {
+              "id": "build32",
+              "text": "Install the 32-bit build"
+            },
+            {
+              "id": "build64",
+              "text": "Install a 64-bit build instead"
+            },
+            {
+              "id": "no",
+              "text": "Do not install, because 64-bit Windows cannot run it"
+            }
+          ]
+        },
+        {
+          "id": "disk",
+          "label": "The installer needs 30-gigabyte and the laptop has 12-gigabyte free",
+          "options": [
+            {
+              "id": "now",
+              "text": "Install now and let the installer stop"
+            },
+            {
+              "id": "space",
+              "text": "Free space or add a drive before the install"
+            },
+            {
+              "id": "share",
+              "text": "Install the application to a network share"
+            }
+          ]
+        },
+        {
+          "id": "token",
+          "label": "A certificate application starts only with a hardware token",
+          "options": [
+            {
+              "id": "driver",
+              "text": "Check that the token driver supports the OS version"
+            },
+            {
+              "id": "lend",
+              "text": "Lend the token to the next user after sign-in"
+            },
+            {
+              "id": "skip",
+              "text": "Skip the token and use a saved password"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "video": "ded8",
+        "bits": "build32",
+        "disk": "space",
+        "token": "driver"
+      }
+    },
+    "explanation": "Each requirement is met only by the option that matches its measurement: own video memory for the dedicated figure, the 32-bit build for the older application, free space for the disk figure, and a supported driver for the token. The other options take memory from the system, remove the application, skip the requirement or break the certificate.",
+    "partExplanations": {
+      "video": "Shared memory is not the dedicated figure the vendor asks for, so the card needs its own memory.",
+      "bits": "64-bit Windows runs 32-bit applications, so the older build is the correct install.",
+      "disk": "The install fails below its disk figure, so the space comes first.",
+      "token": "The token must be seen by the OS, which needs a supported driver."
+    },
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "application requirement hardware choice",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Match each installation situation to the step that answers it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "The application opens a 12-gigabyte data file in one process"
+        },
+        {
+          "id": "p2",
+          "text": "The installer needs 24-gigabyte and the drive shows 14-gigabyte free"
+        },
+        {
+          "id": "p3",
+          "text": "Sign-in needs a certificate kept on a small USB device"
+        },
+        {
+          "id": "p4",
+          "text": "The installer stops and says the OS is not supported"
+        },
+        {
+          "id": "p5",
+          "text": "The application is 32-bit only and the PC runs 32-bit Windows 10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Install the 32-bit build"
+        },
+        {
+          "id": "c2",
+          "text": "Free disk space before the install"
+        },
+        {
+          "id": "c3",
+          "text": "Use a 64-bit build on a 64-bit OS"
+        },
+        {
+          "id": "c4",
+          "text": "Attach a supported hardware token"
+        },
+        {
+          "id": "c5",
+          "text": "Check that the application supports this OS version"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c3",
+        "p2": "c2",
+        "p3": "c4",
+        "p4": "c5",
+        "p5": "c1"
+      }
+    },
+    "explanation": "A 12-gigabyte file in one process needs a 64-bit build. A 14-gigabyte drive is short of a 24-gigabyte installer, so the space comes first. A certificate on a key means a hardware token. A refused OS means the compatibility claim is wrong or the version is wrong. A 32-bit system takes only the 32-bit build.",
+    "partExplanations": {
+      "p1": "Only a 64-bit process can hold a file of that size.",
+      "p2": "The installer cannot run below its disk figure.",
+      "p3": "A certificate in a key form is a hardware token.",
+      "p4": "The message names the OS version as the limit.",
+      "p5": "A 32-bit OS runs only 32-bit applications."
+    },
+    "acronyms": [
+      "USB",
+      "OS",
+      "PC"
+    ],
+    "searchTerm": "install situation match",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A new application will go on every desk. Sort each effect into the impact it shows.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "device",
+          "text": "Device"
+        },
+        {
+          "id": "network",
+          "text": "Network"
+        },
+        {
+          "id": "operation",
+          "text": "Operation"
+        },
+        {
+          "id": "business",
+          "text": "Business"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "The installer needs 30-gigabyte of free disk"
+        },
+        {
+          "id": "i2",
+          "text": "The client uploads 4-gigabyte of files at 09:00 each day"
+        },
+        {
+          "id": "i3",
+          "text": "The nightly backup now ends after its window"
+        },
+        {
+          "id": "i4",
+          "text": "Each user needs a licence and a day of training"
+        },
+        {
+          "id": "i5",
+          "text": "The application needs 16-gigabyte of memory to open a project"
+        },
+        {
+          "id": "i6",
+          "text": "Help desk calls rise while staff learn the new menus"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "device",
+        "i2": "network",
+        "i3": "operation",
+        "i4": "business",
+        "i5": "device",
+        "i6": "operation"
+      }
+    },
+    "explanation": "Disk and memory are limits of the machine, so they are device impacts. A daily upload loads the shared link, which is a network impact. A backup that overruns and a rise in help desk calls change how the team works, which is operation. Licence cost and training time are business effects.",
+    "partExplanations": {
+      "i1": "Free disk is a limit of the device.",
+      "i2": "The upload uses the shared network link.",
+      "i3": "A routine job now overruns its window.",
+      "i4": "Cost and staff time are business effects.",
+      "i5": "Memory is a limit of the device.",
+      "i6": "Support load is part of daily operations."
+    },
+    "acronyms": [],
+    "searchTerm": "application impact categories",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-10-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "1.10"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of a controlled application install on a managed workstation in the order they run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Run the installer with the rights it asks for"
+        },
+        {
+          "id": "s1",
+          "text": "Read the vendor requirements and confirm the device meets them"
+        },
+        {
+          "id": "s6",
+          "text": "Record the install and the licence in the asset list"
+        },
+        {
+          "id": "s2",
+          "text": "Check the licence and the approval for the install"
+        },
+        {
+          "id": "s5",
+          "text": "Open the application and confirm it starts"
+        },
+        {
+          "id": "s3",
+          "text": "Get the package from the vendor or mount the disc image"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The work starts with the requirements, because a device that fails them stops the install. The licence and the approval come next, before any file is fetched. Then the package is obtained and the installer runs. A quick start check proves the install worked, and the asset record closes the job.",
+    "partExplanations": {
+      "0": "The device must meet the requirements before anything else is spent.",
+      "1": "The licence and the approval come before the files are fetched.",
+      "2": "The package or the disc image supplies the installer.",
+      "3": "The installer runs with the rights it needs.",
+      "4": "A first start proves the application works on this device.",
+      "5": "The asset list is updated so the licence and the install are known."
+    },
+    "acronyms": [],
+    "searchTerm": "application install steps order",
+    "status": "approved"
+  }
+]

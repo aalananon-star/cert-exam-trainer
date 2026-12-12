@@ -1,1 +1,1297 @@
-[]
+[
+ {
+  "id": "a2-1-2-mcq-001",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 1,
+  "stem": "A school needs the same Windows image on 60 new desktop PCs. The PCs have no optical drive and their firmware can start from the network. Which boot method should the technician use?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "A USB flash drive, moved from PC to PC"
+    },
+    {
+     "id": "b",
+     "text": "Network boot from a deployment server"
+    },
+    {
+     "id": "c",
+     "text": "An internal partition on each PC"
+    },
+    {
+     "id": "d",
+     "text": "An external drive moved from PC to PC"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "b"
+   ]
+  },
+  "explanation": "A network boot starts setup from a deployment server, so one image reaches many PCs without media. A USB flash drive works, but it repeats the work on every PC. An internal partition and an external drive both need files placed on each machine first.",
+  "acronyms": [
+   "PC",
+   "USB"
+  ],
+  "searchTerm": "network boot deployment server",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-002",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "A developer needs Windows 11 and Linux on one laptop, each with its own file system and boot entry. Which boot method makes this possible?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Network boot from a Preboot eXecution Environment (PXE) server"
+    },
+    {
+     "id": "b",
+     "text": "The recovery partition on the system drive"
+    },
+    {
+     "id": "c",
+     "text": "A second partition on the internal drive"
+    },
+    {
+     "id": "d",
+     "text": "An internet-based installation from the vendor site"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "c"
+   ]
+  },
+  "explanation": "Each operating system on a multiboot PC needs its own partition, so the boot loader can offer both. A network boot and an internet-based installation both write one system to one place. A recovery partition holds a copy of the installed system and does not host a second one.",
+  "acronyms": [
+   "PC",
+   "PXE"
+  ],
+  "searchTerm": "multiboot second partition setup",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-003",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "A company replaces a PC that holds confidential files. Policy says nothing from the old system may remain and no settings may carry over. Which installation type meets the policy?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Clean install"
+    },
+    {
+     "id": "b",
+     "text": "In-place upgrade"
+    },
+    {
+     "id": "c",
+     "text": "Repair installation"
+    },
+    {
+     "id": "d",
+     "text": "Feature update"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "a"
+   ]
+  },
+  "explanation": "A clean install wipes the target partition and writes a fresh system, so no old file or setting survives. An in-place upgrade and a feature update both keep files and settings by design. A repair installation keeps the installed applications and data, which the policy forbids here.",
+  "acronyms": [
+   "PC"
+  ],
+  "searchTerm": "clean install removes old data",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-004",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "Windows on a user's PC starts, but system files are damaged and several built-in tools fail. The user needs the apps and data kept. Which installation type should the technician choose?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Clean install"
+    },
+    {
+     "id": "b",
+     "text": "Image deployment"
+    },
+    {
+     "id": "c",
+     "text": "Recovery partition reset"
+    },
+    {
+     "id": "d",
+     "text": "Repair installation"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "d"
+   ]
+  },
+  "explanation": "A repair installation replaces the damaged system files and keeps the applications and user data. A clean install and an image deployment both replace the whole volume. A reset from the recovery partition removes the applications and usually the files as well.",
+  "acronyms": [
+   "PC"
+  ],
+  "searchTerm": "repair installation keeps apps",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-005",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 1,
+  "stem": "A technician must prepare a 4-terabyte drive as the boot disk for a new PC with Unified Extensible Firmware Interface (UEFI) firmware. Which partition style must the drive use?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Master boot record (MBR)"
+    },
+    {
+     "id": "b",
+     "text": "GUID Partition Table (GPT)"
+    },
+    {
+     "id": "c",
+     "text": "A logical drive inside an extended partition"
+    },
+    {
+     "id": "d",
+     "text": "The recovery partition"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "b"
+   ]
+  },
+  "explanation": "A GUID Partition Table indexes a drive past the two-terabyte limit of a master boot record and fits UEFI boot. An MBR disk cannot address the full 4-terabyte. A logical drive is a way to add volumes inside an MBR extended partition, and a recovery partition is a small volume, not a partition style.",
+  "acronyms": [
+   "GPT",
+   "GUID",
+   "MBR",
+   "PC",
+   "UEFI"
+  ],
+  "searchTerm": "GPT drive over two-terabyte",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-006",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "What is the maximum number of primary partitions on a disk that uses a master boot record (MBR)?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Two"
+    },
+    {
+     "id": "b",
+     "text": "Four"
+    },
+    {
+     "id": "c",
+     "text": "Sixteen"
+    },
+    {
+     "id": "d",
+     "text": "Sixty-four"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "b"
+   ]
+  },
+  "explanation": "The MBR partition table holds four entries, so a disk can have four primary partitions. Sixteen is a count sometimes seen for logical drives inside an extended partition, and sixty-four is closer to a GUID Partition Table, which allows 128.",
+  "acronyms": [
+   "GUID",
+   "MBR"
+  ],
+  "searchTerm": "MBR four primary partitions",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-007",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "During a clean install, setup asks the technician to format the chosen partition. What does this step do?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Erases the data on the partition and writes a new file system"
+    },
+    {
+     "id": "b",
+     "text": "Copies the old user profiles into a backup folder"
+    },
+    {
+     "id": "c",
+     "text": "Checks the disk surface and marks bad sectors"
+    },
+    {
+     "id": "d",
+     "text": "Moves the existing files to a recovery partition"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "a"
+   ]
+  },
+  "explanation": "Formatting prepares the partition for use, so the old contents are lost and a new file system is created. A backup of user profiles is a separate task the technician must arrange. A surface check that marks bad sectors is the job of a disk-checking tool, and nothing is moved to a recovery partition at this step.",
+  "acronyms": [],
+  "searchTerm": "format partition during install",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-008",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "A technician will upgrade a laptop from Windows 10 to Windows 11. Which step must come before setup starts?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Install the new third-party drivers"
+    },
+    {
+     "id": "b",
+     "text": "Delete the recovery partition to free space"
+    },
+    {
+     "id": "c",
+     "text": "Convert the disk from GPT to MBR"
+    },
+    {
+     "id": "d",
+     "text": "Back up the files and user preferences"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "d"
+   ]
+  },
+  "explanation": "A backup first protects the user's files if the upgrade fails and must be rolled back. Drivers come after the new system is in place, when their support can be checked. The recovery partition is useful during a rollback, and a move to MBR would break the UEFI boot a Windows 11 upgrade needs.",
+  "acronyms": [
+   "GPT",
+   "MBR",
+   "UEFI"
+  ],
+  "searchTerm": "backup before Windows upgrade",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-009",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "An office must keep a twelve-year-old payroll program that runs only on a 32-bit system. Which upgrade consideration does this raise?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Drive format"
+    },
+    {
+     "id": "b",
+     "text": "Partition style"
+    },
+    {
+     "id": "c",
+     "text": "Application compatibility"
+    },
+    {
+     "id": "d",
+     "text": "Boot method"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "c"
+   ]
+  },
+  "explanation": "An application that needs a 32-bit system may not run after a move to a 64-bit system, so its compatibility decides the plan. Drive format and partition style concern how the disk is prepared. The boot method changes only how setup starts.",
+  "acronyms": [],
+  "searchTerm": "application compatibility upgrade",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-010",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 3,
+  "stem": "Setup on a new workstation cannot see the NVMe drive, because the installer has no built-in driver for the storage controller. What should the technician do?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Convert the disk to a master boot record (MBR)"
+    },
+    {
+     "id": "b",
+     "text": "Load a third-party driver during setup"
+    },
+    {
+     "id": "c",
+     "text": "Install from a network share instead"
+    },
+    {
+     "id": "d",
+     "text": "Disable UEFI boot in the firmware"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "b"
+   ]
+  },
+  "explanation": "Setup needs a driver for the storage controller before it can list the disk, and vendors supply one on media or a download. The partition style and the boot mode do not affect whether setup can see the controller. Moving the source to a network share keeps the same missing driver.",
+  "acronyms": [
+   "MBR",
+   "NVMe",
+   "UEFI"
+  ],
+  "searchTerm": "load storage driver during setup",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-011",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "A company buys 200 laptops that the vendor ships already built with the company image. No technician prepares a laptop. Which deployment type is this?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Zero-touch deployment"
+    },
+    {
+     "id": "b",
+     "text": "Repair installation"
+    },
+    {
+     "id": "c",
+     "text": "In-place upgrade"
+    },
+    {
+     "id": "d",
+     "text": "Clean install from a USB drive"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "a"
+   ]
+  },
+  "explanation": "Zero-touch deployment means the machine arrives ready, with no step done by a technician on site. A repair installation and an in-place upgrade both work on a system already in use. A clean install from media needs a person at each machine.",
+  "acronyms": [
+   "USB"
+  ],
+  "searchTerm": "zero-touch deployment vendor image",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-012",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 1,
+  "stem": "What is the purpose of the recovery partition on a Windows PC?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "It stores the page file used when memory runs low"
+    },
+    {
+     "id": "b",
+     "text": "It holds the third-party drivers used at setup"
+    },
+    {
+     "id": "c",
+     "text": "It holds a copy of the system used to restore the PC"
+    },
+    {
+     "id": "d",
+     "text": "It keeps a backup of the user's documents"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "c"
+   ]
+  },
+  "explanation": "The recovery partition carries the files needed to reset or repair the PC without external media. The page file sits on the system volume, not in a recovery partition. Drivers are loaded during setup, and user documents are the user's to back up, not part of this hidden volume.",
+  "acronyms": [
+   "PC"
+  ],
+  "searchTerm": "recovery partition purpose",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-013",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "A training room needs 40 identical PCs, built the same way, in the shortest time. Which method fits best?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "A clean install from a USB drive on each PC"
+    },
+    {
+     "id": "b",
+     "text": "Image deployment to all 40 PCs"
+    },
+    {
+     "id": "c",
+     "text": "An in-place upgrade on each PC"
+    },
+    {
+     "id": "d",
+     "text": "A repair installation on each PC"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "b"
+   ]
+  },
+  "explanation": "One tested image can be sent to every PC, so the machines come out identical. A manual clean install repeats the setup work 40 times. An in-place upgrade and a repair installation both need a system already in place, which new PCs do not have.",
+  "acronyms": [
+   "PC",
+   "USB"
+  ],
+  "searchTerm": "image deployment identical PCs",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-014",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 3,
+  "stem": "A vendor stops support for an operating system version that a site still runs. What is the main effect on the site?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "The PCs can no longer join a domain"
+    },
+    {
+     "id": "b",
+     "text": "The licence key stops working at once"
+    },
+    {
+     "id": "c",
+     "text": "The file system changes format by itself"
+    },
+    {
+     "id": "d",
+     "text": "Security and feature updates stop arriving"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "d"
+   ]
+  },
+  "explanation": "End-of-life support means new fixes and updates are no longer released, so known faults stay open. Domain membership and licence activation do not end on the support date. The file system does not change by itself, because a version number does not alter the disk.",
+  "acronyms": [
+   "PC"
+  ],
+  "searchTerm": "end of life update limits",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-015",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 1,
+  "stem": "A user has no USB drive and no disc, and no boot server exists. The PC has a working internet connection. Which installation method is available?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "An internet-based installation"
+    },
+    {
+     "id": "b",
+     "text": "A network boot from a Preboot eXecution Environment (PXE) server"
+    },
+    {
+     "id": "c",
+     "text": "An external hot-swappable drive"
+    },
+    {
+     "id": "d",
+     "text": "A second partition for multiboot"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "a"
+   ]
+  },
+  "explanation": "An internet-based install downloads the setup files from the vendor and writes them to a local USB drive or runs directly. A network boot needs a server the site does not have. An external drive and a second partition both need a prepared medium or an install already present.",
+  "acronyms": [
+   "PC",
+   "PXE",
+   "USB"
+  ],
+  "searchTerm": "internet-based installation downloads",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-016",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "A technician must install an operating system on a spare external solid-state drive and start the PC from that drive when needed. Which boot method is this?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Internet-based installation"
+    },
+    {
+     "id": "b",
+     "text": "Recovery partition"
+    },
+    {
+     "id": "c",
+     "text": "External or hot-swappable drive"
+    },
+    {
+     "id": "d",
+     "text": "Network boot"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "c"
+   ]
+  },
+  "explanation": "Booting from an external or hot-swappable drive uses a separate device that can be connected or removed. An internet-based installation still targets a local or removable medium. A recovery partition lives on the internal disk, and a network boot needs a deployment server.",
+  "acronyms": [
+   "PC",
+   "SSD"
+  ],
+  "searchTerm": "external drive boot install",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-017",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 3,
+  "stem": "Before an upgrade, a technician finds that the PC has no Trusted Platform Module (TPM) and boots only in legacy mode. Which upgrade consideration does this affect?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "The file system on the data partition"
+    },
+    {
+     "id": "b",
+     "text": "The size of the recovery partition"
+    },
+    {
+     "id": "c",
+     "text": "The choice of installation media"
+    },
+    {
+     "id": "d",
+     "text": "The hardware compatibility of the PC"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "d"
+   ]
+  },
+  "explanation": "A missing TPM and a legacy-only boot mode are hardware and firmware limits that can block a newer Windows version. The file system stays as it is unless someone changes it. Partition size and media choice matter, but neither explains a firmware check that fails.",
+  "acronyms": [
+   "PC",
+   "TPM"
+  ],
+  "searchTerm": "TPM UEFI requirement upgrade",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-018",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-single",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "Which file system should a technician choose for a Windows system partition that needs file-level permissions and encryption support?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "New Technology File System (NTFS)"
+    },
+    {
+     "id": "b",
+     "text": "File Allocation Table 32 (FAT32)"
+    },
+    {
+     "id": "c",
+     "text": "Extended File Allocation Table (exFAT)"
+    },
+    {
+     "id": "d",
+     "text": "Fourth extended filesystem (ext4)"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "a"
+   ]
+  },
+  "explanation": "NTFS carries access control entries and supports the encryption feature built into Windows. FAT32 and exFAT have no per-file permission model, which makes them a fit for removable media only. ext4 is a Linux file system and Windows cannot install to it.",
+  "acronyms": [
+   "FAT32",
+   "NTFS",
+   "exFAT"
+  ],
+  "searchTerm": "NTFS permissions encryption",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-019",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-multi",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "Which TWO tasks should a technician complete before a clean install on a user's PC?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "Back up the user's files to another location"
+    },
+    {
+     "id": "b",
+     "text": "Run a full disk defragment"
+    },
+    {
+     "id": "c",
+     "text": "Record the installed applications and licence keys"
+    },
+    {
+     "id": "d",
+     "text": "Install the newest graphics driver"
+    },
+    {
+     "id": "e",
+     "text": "Delete the recovery partition"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "a",
+    "c"
+   ]
+  },
+  "explanation": "A clean install wipes the volume, so the files and the record of what must be reinstalled have to be safe first. A defragment gains nothing on a volume that will be erased, and the graphics driver is installed after the new system is up. Deleting the recovery partition removes a rollback path.",
+  "acronyms": [
+   "PC"
+  ],
+  "searchTerm": "prepare for clean install",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-020",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-multi",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 3,
+  "stem": "A technician plans to upgrade 50 workstations to a newer Windows version. Which THREE checks belong in the plan?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "The desktop wallpaper set on each PC"
+    },
+    {
+     "id": "b",
+     "text": "Application and driver support in the new version"
+    },
+    {
+     "id": "c",
+     "text": "Hardware compatibility of each PC"
+    },
+    {
+     "id": "d",
+     "text": "The colour depth of each monitor"
+    },
+    {
+     "id": "e",
+     "text": "A backup of files and user preferences"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "b",
+    "c",
+    "e"
+   ]
+  },
+  "explanation": "An upgrade can fail or break a workflow when an application, a driver or the hardware itself is unsupported, and a backup covers the user if it does. Wallpaper and colour depth are settings the new system keeps or changes without risk to the work.",
+  "acronyms": [
+   "PC"
+  ],
+  "searchTerm": "upgrade plan compatibility backup",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-021",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-multi",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "stem": "Which TWO installation types keep the existing files and applications?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "In-place upgrade"
+    },
+    {
+     "id": "b",
+     "text": "Clean install"
+    },
+    {
+     "id": "c",
+     "text": "Image deployment"
+    },
+    {
+     "id": "d",
+     "text": "Repair installation"
+    },
+    {
+     "id": "e",
+     "text": "Drive format, then a fresh setup"
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "a",
+    "d"
+   ]
+  },
+  "explanation": "An in-place upgrade moves the system to a new version on the same volume, and a repair installation rebuilds the system files around the installed programs. A clean install, an image deployment and a format all replace what was on the volume.",
+  "acronyms": [],
+  "searchTerm": "install keeps apps data",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-mcq-022",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "mcq-multi",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 3,
+  "stem": "Which TWO statements about GUID Partition Table (GPT) and master boot record (MBR) disks are true?",
+  "payload": {
+   "options": [
+    {
+     "id": "a",
+     "text": "An MBR disk can address a drive larger than two-terabyte."
+    },
+    {
+     "id": "b",
+     "text": "A GPT disk can address a drive larger than two-terabyte."
+    },
+    {
+     "id": "c",
+     "text": "A GPT disk limits primary partitions to four."
+    },
+    {
+     "id": "d",
+     "text": "MBR is the required partition style for UEFI boot."
+    },
+    {
+     "id": "e",
+     "text": "An MBR disk supports up to four primary partitions."
+    }
+   ]
+  },
+  "answer": {
+   "correct": [
+    "b",
+    "e"
+   ]
+  },
+  "explanation": "GPT uses 64-bit addresses and allows many more partitions than MBR, so the two-terabyte limit and the four-partition limit both belong to MBR. UEFI boot expects GPT, which makes the MBR requirement false.",
+  "acronyms": [
+   "GPT",
+   "GUID",
+   "MBR",
+   "UEFI"
+  ],
+  "searchTerm": "GPT MBR partition limits",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-order-001",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "pbq-order",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "pbqWeight": 6,
+  "stem": "Put the tasks for a clean Windows install on an office PC in the order they should run.",
+  "payload": {
+   "steps": [
+    {
+     "id": "s1",
+     "text": "Partition and format the target drive"
+    },
+    {
+     "id": "s2",
+     "text": "Back up the user's files and record the installed applications"
+    },
+    {
+     "id": "s3",
+     "text": "Install the operating system and load any third-party drivers"
+    },
+    {
+     "id": "s4",
+     "text": "Start setup from the chosen boot method"
+    },
+    {
+     "id": "s5",
+     "text": "Restore the user's files and apply updates"
+    },
+    {
+     "id": "s6",
+     "text": "Check the hardware against the new system requirements"
+    }
+   ]
+  },
+  "answer": {
+   "order": [
+    "s6",
+    "s2",
+    "s4",
+    "s1",
+    "s3",
+    "s5"
+   ]
+  },
+  "explanation": "The PC is checked against the requirements, then the user's data and application list are saved, because the install will erase the volume. Setup starts from the chosen boot method, the drive is partitioned and formatted, the system and its drivers go on, and the files and updates come last.",
+  "partExplanations": {
+   "0": "A requirement check comes first, so an unsupported PC is found before the disk is wiped.",
+   "1": "The backup and the application list protect what the clean install will remove.",
+   "2": "Setup can only run once it has started from the boot method.",
+   "3": "The target partition is prepared before files are written to it.",
+   "4": "The system goes on before its drivers and the user's data.",
+   "5": "Files come back and updates finish the job after the system runs."
+  },
+  "acronyms": [
+   "PC"
+  ],
+  "searchTerm": "clean install task order",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-match-001",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "pbq-match",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "pbqWeight": 6,
+  "stem": "Match each situation to the installation type that fits it.",
+  "payload": {
+   "prompts": [
+    {
+     "id": "p1",
+     "text": "A new PC with no data to keep"
+    },
+    {
+     "id": "p2",
+     "text": "A working PC that must keep its apps while it moves to a newer version"
+    },
+    {
+     "id": "p3",
+     "text": "Forty identical laptops that must get the same build"
+    },
+    {
+     "id": "p4",
+     "text": "A PC that starts, but its system files are damaged and the user data must stay"
+    },
+    {
+     "id": "p5",
+     "text": "A PC reset from a hidden copy of the factory system"
+    },
+    {
+     "id": "p6",
+     "text": "A PC that runs two operating systems, each on its own partition"
+    }
+   ],
+   "choices": [
+    {
+     "id": "c1",
+     "text": "Recovery partition"
+    },
+    {
+     "id": "c2",
+     "text": "Multiboot"
+    },
+    {
+     "id": "c3",
+     "text": "Clean install"
+    },
+    {
+     "id": "c4",
+     "text": "Image deployment"
+    },
+    {
+     "id": "c5",
+     "text": "Repair installation"
+    },
+    {
+     "id": "c6",
+     "text": "In-place upgrade"
+    }
+   ]
+  },
+  "answer": {
+   "pairs": {
+    "p1": "c3",
+    "p2": "c6",
+    "p3": "c4",
+    "p4": "c5",
+    "p5": "c1",
+    "p6": "c2"
+   }
+  },
+  "explanation": "Each situation picks the type by what it keeps and how many PCs it covers: nothing to keep, files to keep with the apps, many identical machines, damaged system files with data to save, a hidden factory copy, and two systems side by side.",
+  "partExplanations": {
+   "p1": "Nothing has to survive, so a clean install is the direct choice.",
+   "p2": "An in-place upgrade keeps programs and files on the same volume.",
+   "p3": "One image sent to many laptops gives the same build each time.",
+   "p4": "A repair installation replaces damaged system files and keeps the data.",
+   "p5": "The recovery partition holds the factory copy used for the reset.",
+   "p6": "Two systems on one disk need separate partitions and a boot menu."
+  },
+  "acronyms": [
+   "PC"
+  ],
+  "searchTerm": "installation type match",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-buckets-001",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "pbq-buckets",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "pbqWeight": 6,
+  "stem": "Sort each method by whether it keeps the existing files and applications or replaces them.",
+  "payload": {
+   "buckets": [
+    {
+     "id": "keep",
+     "text": "Keeps the existing files and applications"
+    },
+    {
+     "id": "wipe",
+     "text": "Replaces the existing files and applications"
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "text": "In-place upgrade"
+    },
+    {
+     "id": "i2",
+     "text": "Clean install"
+    },
+    {
+     "id": "i3",
+     "text": "Repair installation"
+    },
+    {
+     "id": "i4",
+     "text": "Image deployment"
+    },
+    {
+     "id": "i5",
+     "text": "Feature update"
+    },
+    {
+     "id": "i6",
+     "text": "Drive format, then setup"
+    }
+   ]
+  },
+  "answer": {
+   "placements": {
+    "i1": "keep",
+    "i2": "wipe",
+    "i3": "keep",
+    "i4": "wipe",
+    "i5": "keep",
+    "i6": "wipe"
+   }
+  },
+  "explanation": "Methods that work on the installed system in place keep the user's programs and data. Methods that write a new volume, or erase it first, replace them, so the user needs a backup.",
+  "partExplanations": {
+   "i1": "The upgrade keeps programs and files on the same volume.",
+   "i2": "A clean install starts from an empty partition.",
+   "i3": "The repair rebuilds system files and leaves programs in place.",
+   "i4": "The image replaces the whole volume with the captured build.",
+   "i5": "A feature update adds system features and keeps the user's data.",
+   "i6": "A format erases the volume before the new system goes on."
+  },
+  "acronyms": [],
+  "searchTerm": "method keeps files or replaces",
+  "status": "approved"
+ },
+ {
+  "id": "a2-1-2-config-001",
+  "exam": "220-1202",
+  "source": "ours",
+  "type": "pbq-config",
+  "objectiveIds": [
+   "1.2"
+  ],
+  "difficulty": 2,
+  "pbqWeight": 4,
+  "stem": "Set each task to the boot or install path that fits it.",
+  "payload": {
+   "fields": [
+    {
+     "id": "deploy",
+     "label": "Send one image to 200 PCs at the same time from a server",
+     "options": [
+      {
+       "id": "usb",
+       "text": "A USB drive taken round each PC"
+      },
+      {
+       "id": "net",
+       "text": "Network boot from the deployment server"
+      },
+      {
+       "id": "rec",
+       "text": "The recovery partition on each PC"
+      }
+     ]
+    },
+    {
+     "id": "nonet",
+     "label": "Install on a laptop with no network port and no optical drive",
+     "options": [
+      {
+       "id": "usb2",
+       "text": "A USB drive with the setup files"
+      },
+      {
+       "id": "net2",
+       "text": "Network boot from a deployment server"
+      },
+      {
+       "id": "rec2",
+       "text": "The recovery partition on the laptop"
+      }
+     ]
+    },
+    {
+     "id": "sidetest",
+     "label": "Test a new build on a PC that must keep its current system usable",
+     "options": [
+      {
+       "id": "part",
+       "text": "A second partition on the same disk"
+      },
+      {
+       "id": "rec3",
+       "text": "The recovery partition"
+      },
+      {
+       "id": "over",
+       "text": "A clean install over the current system"
+      }
+     ]
+    },
+    {
+     "id": "factory",
+     "label": "Return a PC to its factory state with no installation media at hand",
+     "options": [
+      {
+       "id": "rec4",
+       "text": "The recovery partition on the disk"
+      },
+      {
+       "id": "net3",
+       "text": "Network boot from a deployment server"
+      },
+      {
+       "id": "usb3",
+       "text": "A USB drive with the setup files"
+      }
+     ]
+    }
+   ]
+  },
+  "answer": {
+   "values": {
+    "deploy": "net",
+    "nonet": "usb2",
+    "sidetest": "part",
+    "factory": "rec4"
+   }
+  },
+  "explanation": "The path follows the situation: a server can send one image to many PCs, a PC with no network or optical drive needs removable media, a side-by-side test needs its own partition, and a factory reset with no media comes from the recovery partition.",
+  "partExplanations": {
+   "deploy": "A network boot reaches every PC at once from the server.",
+   "nonet": "With no network port and no optical drive, a USB drive is the only source.",
+   "sidetest": "A second partition keeps the current system in place for the new build.",
+   "factory": "The recovery partition holds the factory copy used by the reset."
+  },
+  "acronyms": [
+   "PC",
+   "USB"
+  ],
+  "searchTerm": "boot path per situation",
+  "status": "approved"
+ }
+]

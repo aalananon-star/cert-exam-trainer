@@ -1,1 +1,707 @@
-[]
+[
+  {
+    "id": "a2-1-9-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 1,
+    "stem": "A technician opens a terminal on a Linux desktop and must give support the full path of the folder they are working in. Which command prints that path?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`pwd`" },
+        { "id": "b", "text": "`ls`" },
+        { "id": "c", "text": "`cd`" },
+        { "id": "d", "text": "`df`" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "`pwd` prints the working directory path, which is the folder the shell is in. `ls` lists what that folder holds, `cd` moves to another folder, and `df` reports free space on mounted file systems.",
+    "acronyms": [],
+    "searchTerm": "pwd current folder path",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 1,
+    "stem": "A Linux workstation shows a warning that the home folder is almost full. Which command shows the space left on each mounted file system?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`du -sh /home`" },
+        { "id": "b", "text": "`df -h`" },
+        { "id": "c", "text": "`free -h`" },
+        { "id": "d", "text": "`ls -lh /home`" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "`df -h` lists each mounted file system with its size, used space and free space in readable units. `du -sh` totals the size of one folder tree, `free -h` reports memory, and `ls -lh` lists the sizes of files in one folder.",
+    "acronyms": [],
+    "searchTerm": "df free space file system",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "A technician needs a one-time snapshot of the running processes for a ticket, without a live display that keeps updating. Which command gives it?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`top`" },
+        { "id": "b", "text": "`df -h`" },
+        { "id": "c", "text": "`ps aux`" },
+        { "id": "d", "text": "`mount`" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "`ps aux` prints the process list once and returns to the prompt, which suits a ticket. `top` is the live view that keeps updating until you quit it, `df` reports file-system space, and `mount` lists or attaches file systems.",
+    "acronyms": [],
+    "searchTerm": "ps snapshot running processes",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 1,
+    "stem": "A user must read a short configuration file on screen without changing it. Which command prints the file contents?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`nano`" },
+        { "id": "b", "text": "`cat`" },
+        { "id": "c", "text": "`grep`" },
+        { "id": "d", "text": "`man`" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "`cat` prints every line of the named file to the screen. `nano` opens the file in an editor, `grep` prints only the lines that match a pattern, and `man` shows the manual page for a program.",
+    "acronyms": [],
+    "searchTerm": "cat view file contents",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "A log holds thousands of lines. Which command prints only the lines that contain the word failed?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`grep failed app.log`" },
+        { "id": "b", "text": "`find /home -name app.log`" },
+        { "id": "c", "text": "`cat app.log`" },
+        { "id": "d", "text": "`df app.log`" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "`grep failed app.log` prints only the lines of the file that contain the word. `find` searches for a file by its name, `cat` prints every line, and `df` reports free space on a file system rather than reading file contents.",
+    "acronyms": [],
+    "searchTerm": "grep matching lines log",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "A technician must list every file on the disk whose name ends in `.log`, no matter which folder holds it. Which command fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`grep -r .log /home/dana/*`" },
+        { "id": "b", "text": "`ls -l /`" },
+        { "id": "c", "text": "`du -a /`" },
+        { "id": "d", "text": "`find / -name \"*.log\"`" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "`find` walks a directory tree and prints each path whose name matches the pattern, so it reaches every folder. `grep -r` searches inside file contents for text, `ls -l /` lists only the top level of the tree, and `du -a` reports sizes.",
+    "acronyms": [],
+    "searchTerm": "find files by name",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "A user can run a script with `sh backup.sh`, but `./backup.sh` returns permission denied. Which command fixes the cause?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`chown root backup.sh`" },
+        { "id": "b", "text": "`chmod +x backup.sh`" },
+        { "id": "c", "text": "`chmod 644 backup.sh`" },
+        { "id": "d", "text": "`mount backup.sh`" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The `./` form runs the file as a program, so the file needs execute permission, and `chmod +x` adds it. Changing the owner does not add that permission, `chmod 644` sets read and write only, and `mount` is for file systems.",
+    "acronyms": [],
+    "searchTerm": "chmod execute permission script",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "A copied file named `report.csv` belongs to dana, but the project that uses it is owned by priya. Which command gives the file to priya?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`sudo chmod priya report.csv`" },
+        { "id": "b", "text": "`sudo passwd priya report.csv`" },
+        { "id": "c", "text": "`sudo chown priya report.csv`" },
+        { "id": "d", "text": "`sudo mv priya report.csv`" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "`chown` sets the user that owns a file, which is what a hand-over needs. `chmod` sets permissions, `passwd` changes a password, and `mv` moves or renames the file without changing its owner.",
+    "acronyms": [],
+    "searchTerm": "chown change file owner",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "A Linux desktop lost power during a write and now reports errors on the partition `/dev/sdb1`. Which command checks and repairs that file system?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`sudo chkdsk /dev/sdb1`" },
+        { "id": "b", "text": "`df -h`" },
+        { "id": "c", "text": "`mount -a`" },
+        { "id": "d", "text": "`sudo fsck /dev/sdb1`" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "`fsck` checks a file system and repairs what it can, and it works on a partition that is not mounted. `chkdsk` is the Windows tool, `df` only reports space, and `mount -a` attaches what `/etc/fstab` lists without checking it.",
+    "acronyms": [],
+    "searchTerm": "fsck check repair file system",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "A technician plugs in a flash drive. The system sees it as `/dev/sdb1`, and its files must be available at `/mnt/usb`. Which command does this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`sudo mount /dev/sdb1 /mnt/usb`" },
+        { "id": "b", "text": "`sudo fsck /dev/sdb1 /mnt/usb`" },
+        { "id": "c", "text": "`sudo cp /dev/sdb1 /mnt/usb`" },
+        { "id": "d", "text": "`sudo apt install /mnt/usb`" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "`mount` attaches the file system on a device at a mount point, so the files appear under that folder. `fsck` checks a file system and takes no mount point, `cp` would copy the raw device as one large file, and `apt` installs software packages.",
+    "acronyms": [],
+    "searchTerm": "mount device at mount point",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 1,
+    "stem": "A technician must install the gimp package on a Debian-based Linux desktop. Which command does it?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`sudo apt remove gimp`" },
+        { "id": "b", "text": "`sudo apt install gimp`" },
+        { "id": "c", "text": "`sudo dnf install gimp`" },
+        { "id": "d", "text": "`sudo systemctl start gimp`" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "`apt` is the package tool on Debian-based systems, and `install` adds the named package. `remove` takes a package away, `dnf` belongs to Fedora-based systems, and `systemctl` starts a service that is already installed.",
+    "acronyms": [],
+    "searchTerm": "apt install package Debian",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "A service fails to start during boot on a modern Linux desktop. Which component manages that service and its start-up order?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`systemd`" },
+        { "id": "b", "text": "the kernel" },
+        { "id": "c", "text": "the bootloader" },
+        { "id": "d", "text": "`fsck`" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "`systemd` is the service manager that starts units in a set order during boot. The kernel starts the hardware and the first process, the bootloader loads the kernel, and `fsck` checks file systems.",
+    "acronyms": [],
+    "searchTerm": "systemd service start boot",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "A technician must confirm where a Linux desktop keeps the hashed account passwords. Which file holds them?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`/etc/passwd`" },
+        { "id": "b", "text": "`/etc/shadow`" },
+        { "id": "c", "text": "`/etc/hosts`" },
+        { "id": "d", "text": "`/etc/fstab`" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "`/etc/shadow` holds the password hashes and is readable only by root. `/etc/passwd` holds account details such as the home folder and shell, `/etc/hosts` maps names to addresses, and `/etc/fstab` lists file systems to mount.",
+    "acronyms": [],
+    "searchTerm": "etc shadow password hashes",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "A Linux desktop must map the name printsvc to 192.0.2.40 on its own, before any name server answers. Which file holds that mapping?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`/etc/resolv.conf`" },
+        { "id": "b", "text": "`/etc/fstab`" },
+        { "id": "c", "text": "`/etc/hosts`" },
+        { "id": "d", "text": "`/etc/shadow`" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "`/etc/hosts` holds static name-to-address entries that the system reads before it asks a name server. `/etc/resolv.conf` lists the name servers, `/etc/fstab` lists file systems, and `/etc/shadow` holds password hashes.",
+    "acronyms": [],
+    "searchTerm": "etc hosts static name mapping",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "A second disk must be mounted automatically every time the desktop starts. Which file holds that setting?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`/etc/hosts`" },
+        { "id": "b", "text": "`/etc/passwd`" },
+        { "id": "c", "text": "`/etc/resolv.conf`" },
+        { "id": "d", "text": "`/etc/fstab`" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "`/etc/fstab` lists each file system with its mount point, type and options, and the boot process mounts what it holds. The other three files hold name mappings, account details and name servers, so none of them mounts a disk.",
+    "acronyms": [],
+    "searchTerm": "etc fstab mount at boot",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 3,
+    "stem": "A desktop can ping 198.51.100.10, but it cannot reach any web site by name. Which file should the technician read first to see the Domain Name System (DNS) servers in use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`/etc/resolv.conf`" },
+        { "id": "b", "text": "`/etc/hosts`" },
+        { "id": "c", "text": "`/etc/fstab`" },
+        { "id": "d", "text": "`/etc/passwd`" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "`/etc/resolv.conf` lists the name servers the desktop asks, so a wrong or missing entry explains a working address and a failing name. `/etc/hosts` holds only static entries, and the other two files hold file systems and account details.",
+    "acronyms": ["DNS"],
+    "searchTerm": "resolv.conf DNS servers",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 3,
+    "stem": "A technician must run one command with root rights, then carry on in their own account with the same shell settings. Which tool fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`su -`" },
+        { "id": "b", "text": "`chown`" },
+        { "id": "c", "text": "`passwd`" },
+        { "id": "d", "text": "`sudo`" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "`sudo` runs the single command with root rights and leaves the shell as it was. `su -` opens a full log-in shell as another user, which changes the shell settings, `chown` changes file ownership, and `passwd` changes a password.",
+    "acronyms": [],
+    "searchTerm": "sudo one command root",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.9"],
+    "difficulty": 3,
+    "stem": "A newer kernel is installed, but the desktop still starts the older one. Which component holds the choice of kernel at start-up?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`systemd`" },
+        { "id": "b", "text": "`fsck`" },
+        { "id": "c", "text": "the bootloader" },
+        { "id": "d", "text": "the kernel" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The bootloader holds the list of kernel entries and passes the chosen one to the machine, so a default that still points at the old entry explains the result. `systemd` starts after the kernel, `fsck` checks file systems, and the kernel cannot choose itself.",
+    "acronyms": [],
+    "searchTerm": "bootloader kernel choice start",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "Which TWO tasks need root rights on a default Linux desktop?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Installing a package with `apt`" },
+        { "id": "b", "text": "Attaching a file system with `mount`" },
+        { "id": "c", "text": "Reading a file that you own" },
+        { "id": "d", "text": "Listing the files in your home folder" },
+        { "id": "e", "text": "Searching a log with `grep`" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "Package installs write to system folders, and attaching a file system changes the whole tree, so both need root rights, usually through `sudo`. Reading your own file, listing your home folder and searching a log only touch files your account can already read.",
+    "acronyms": [],
+    "searchTerm": "tasks that need sudo",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "stem": "Which TWO details does an entry in `/etc/fstab` give for a file system?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The folder where it is mounted" },
+        { "id": "b", "text": "The password hash of its owner" },
+        { "id": "c", "text": "The type of the file system" },
+        { "id": "d", "text": "The name servers to ask" },
+        { "id": "e", "text": "The shell of the logged-in user" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "Each entry names the device, the mount point, the file-system type and the mount options. Password hashes belong to `/etc/shadow`, name servers to `/etc/resolv.conf`, and shells to `/etc/passwd`, so those choices do not fit.",
+    "acronyms": [],
+    "searchTerm": "fstab entry fields mount",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.9"],
+    "difficulty": 3,
+    "stem": "A desktop reaches 203.0.113.25 but cannot reach the name shop.example.com. Which TWO steps narrow the cause?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Run `fsck` on the root partition" },
+        { "id": "b", "text": "Query the name with `dig shop.example.com`" },
+        { "id": "c", "text": "Run `du -sh /home`" },
+        { "id": "d", "text": "Read `/etc/resolv.conf`" },
+        { "id": "e", "text": "Run `mount -a`" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "A working address with a failing name points at name resolution, so a direct query with `dig` shows whether any server answers, and reading `/etc/resolv.conf` shows which servers the desktop asks. The other steps touch file systems, folder sizes or mounts and cannot change name lookup.",
+    "acronyms": [],
+    "searchTerm": "name lookup fails dig resolv",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.9"],
+    "difficulty": 3,
+    "stem": "A script on a flash drive will not run, even after the technician adds execute permission. Which TWO checks explain this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The home folder has no free space" },
+        { "id": "b", "text": "The name servers are wrong" },
+        { "id": "c", "text": "The drive is mounted with the noexec option" },
+        { "id": "d", "text": "The file system was never checked with `fsck`" },
+        { "id": "e", "text": "The permission was not set for your account" }
+      ]
+    },
+    "answer": { "correct": ["c", "e"] },
+    "explanation": "A `noexec` mount option stops every program on that drive from running, and execute permission added for another account does not help yours. Free space, name servers and a missing file-system check do not block a single program from starting.",
+    "acronyms": [],
+    "searchTerm": "noexec mount blocks script",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-terminal-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A nightly backup script fails on a Linux desktop. Review the session, then complete each step.",
+    "payload": {
+      "output": [
+        "$ ./nightly-backup.sh",
+        "bash: ./nightly-backup.sh: Permission denied",
+        "$ ls -l nightly-backup.sh",
+        "-rw-r--r-- 1 dana dana 812 Mar  4 21:10 nightly-backup.sh",
+        "$ df -h /home",
+        "Filesystem      Size  Used Avail Use% Mounted on",
+        "/dev/nvme0n1p2  476G  301G  151G  67% /home",
+        "$ du -sh /home/dana/logs",
+        "1.2G    /home/dana/logs"
+      ],
+      "steps": [
+        {
+          "id": "perm",
+          "label": "Type the command that lists the script with its permissions and owner"
+        },
+        {
+          "id": "fix",
+          "label": "Type the command that lets dana run the script as ./nightly-backup.sh"
+        },
+        {
+          "id": "cause",
+          "label": "Why did the first run fail?",
+          "options": [
+            { "id": "a", "text": "The home folder is full" },
+            { "id": "b", "text": "The file has no execute permission" },
+            { "id": "c", "text": "The script needs a name server" },
+            { "id": "d", "text": "The disk is mounted read-only" }
+          ]
+        },
+        {
+          "id": "space",
+          "label": "What does the df line for /home show?",
+          "options": [
+            { "id": "a", "text": "151G is free in memory" },
+            { "id": "b", "text": "The logs folder holds 151G" },
+            { "id": "c", "text": "151G is free on the file system that holds /home" },
+            { "id": "d", "text": "67G is free on the disk" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "perm": [
+          "ls -l nightly-backup.sh",
+          "ls -l ./nightly-backup.sh",
+          "ls -al nightly-backup.sh",
+          "ls -la nightly-backup.sh",
+          "ls -l",
+          "ls -al",
+          "ls -la",
+          "ls -lh nightly-backup.sh"
+        ],
+        "fix": [
+          "chmod +x nightly-backup.sh",
+          "chmod +x ./nightly-backup.sh",
+          "chmod u+x nightly-backup.sh",
+          "chmod u+x ./nightly-backup.sh",
+          "chmod a+x nightly-backup.sh",
+          "chmod 755 nightly-backup.sh",
+          "chmod 700 nightly-backup.sh",
+          "sudo chmod +x nightly-backup.sh",
+          "sudo chmod u+x nightly-backup.sh"
+        ],
+        "cause": ["b"],
+        "space": ["c"]
+      }
+    },
+    "explanation": "The listing shows the owner has read and write but no execute bit, so the shell refuses to run the file as a program. `chmod +x` adds the bit for the owner, and `df -h` reports free space on the file system that holds `/home`, not the size of one folder.",
+    "partExplanations": {
+      "perm": "`ls -l` prints the permission string, the owner and the size for the named file.",
+      "fix": "`chmod +x` adds execute permission, which the `./` form needs.",
+      "cause": "The permission string `-rw-r--r--` has no x for any account, so the file cannot run.",
+      "space": "The Avail column of the `df` line for `/home` holds 151G, which is free space on that file system."
+    },
+    "acronyms": [],
+    "searchTerm": "permission denied script chmod",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each task to the Linux command that does it.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "Print the full path of the folder you are in" },
+        { "id": "p2", "text": "Change the user that owns a file" },
+        { "id": "p3", "text": "Check and repair a file system" },
+        { "id": "p4", "text": "Install a package on a Debian system" },
+        { "id": "p5", "text": "Ask a name server for a host record" },
+        { "id": "p6", "text": "Watch the processes that use the most memory" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "top" },
+        { "id": "c2", "text": "chown" },
+        { "id": "c3", "text": "dig" },
+        { "id": "c4", "text": "pwd" },
+        { "id": "c5", "text": "fsck" },
+        { "id": "c6", "text": "apt" }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c4",
+        "p2": "c2",
+        "p3": "c5",
+        "p4": "c6",
+        "p5": "c3",
+        "p6": "c1"
+      }
+    },
+    "explanation": "Each command has one job: `pwd` prints the working directory, `chown` changes file ownership, `fsck` checks a file system, `apt` installs packages on Debian systems, `dig` queries a name server, and `top` shows live process use.",
+    "partExplanations": {
+      "p1": "`pwd` prints the working directory path.",
+      "p2": "`chown` sets the owner of a file.",
+      "p3": "`fsck` checks a file system and repairs it.",
+      "p4": "`apt install` adds a package on Debian systems.",
+      "p5": "`dig` sends a query to a name server.",
+      "p6": "`top` refreshes a live list of processes by resource use."
+    },
+    "acronyms": [],
+    "searchTerm": "Linux command task match",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each command by what it does on the system.",
+    "payload": {
+      "buckets": [
+        { "id": "b1", "text": "Shows information" },
+        { "id": "b2", "text": "Changes the system" }
+      ],
+      "items": [
+        { "id": "i1", "text": "pwd" },
+        { "id": "i2", "text": "df -h" },
+        { "id": "i3", "text": "chmod" },
+        { "id": "i4", "text": "chown" },
+        { "id": "i5", "text": "ps aux" },
+        { "id": "i6", "text": "apt install" }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b1",
+        "i3": "b2",
+        "i4": "b2",
+        "i5": "b1",
+        "i6": "b2"
+      }
+    },
+    "explanation": "`pwd`, `df` and `ps` only read state and print it. `chmod`, `chown` and `apt install` alter permissions, ownership or installed software, so they change the system.",
+    "partExplanations": {
+      "i1": "`pwd` prints the working directory and changes nothing.",
+      "i2": "`df -h` reports free space on mounted file systems.",
+      "i3": "`chmod` rewrites the permission bits of a file.",
+      "i4": "`chown` rewrites the owner of a file.",
+      "i5": "`ps aux` prints a list of processes and leaves them alone.",
+      "i6": "`apt install` adds software to the system."
+    },
+    "acronyms": [],
+    "searchTerm": "Linux commands read or change",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-9-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["1.9"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Put the stages of a Linux start-up in the order they run.",
+    "payload": {
+      "steps": [
+        { "id": "s1", "text": "The bootloader starts and loads the chosen kernel" },
+        { "id": "s3", "text": "systemd starts the services for the default target" },
+        { "id": "s5", "text": "The display manager shows the log-in screen" },
+        { "id": "s2", "text": "The firmware runs its self-test and finds a boot device" },
+        { "id": "s4", "text": "The kernel loads the drivers it needs for the hardware" }
+      ]
+    },
+    "answer": { "order": ["s2", "s1", "s4", "s3", "s5"] },
+    "explanation": "The firmware runs first and hands over to the bootloader, which loads the kernel. The kernel brings up the hardware, then hands to systemd, and the display manager appears last, once the services for the default target are up.",
+    "partExplanations": {
+      "0": "The firmware tests the hardware and picks the device to start from.",
+      "1": "The bootloader loads the kernel entry it is set to use.",
+      "2": "The kernel brings up the hardware it needs before user space.",
+      "3": "systemd then starts the units for the default target.",
+      "4": "The display manager is a service, so it shows the log-in screen last."
+    },
+    "acronyms": [],
+    "searchTerm": "Linux boot order stages",
+    "status": "approved"
+  }
+]

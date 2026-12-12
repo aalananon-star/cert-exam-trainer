@@ -1,1 +1,1231 @@
-[]
+[
+  {
+    "id": "a2-1-5-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "After the Domain Name System (DNS) records for a company web site change, staff computers keep reaching the old server for an hour. Which command clears the cached entry on a Windows computer?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`ipconfig /flushdns`"
+        },
+        {
+          "id": "b",
+          "text": "`ipconfig /renew`"
+        },
+        {
+          "id": "c",
+          "text": "`ipconfig /displaydns`"
+        },
+        {
+          "id": "d",
+          "text": "`sfc /scannow`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`ipconfig /flushdns` empties the local name cache, so the next lookup asks the name server for the new record. `/renew` asks the Dynamic Host Configuration Protocol server for a new address and leaves the cache alone. `/displaydns` only lists the cached entries, and `sfc /scannow` repairs system files, not name records.",
+    "acronyms": [
+      "DNS"
+    ],
+    "searchTerm": "clear cached dns entries",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 1,
+    "stem": "A technician needs the Internet Protocol (IP) address that a name server returns for `files01.example.internal`. Which command asks the name server directly?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`ipconfig /all`"
+        },
+        {
+          "id": "b",
+          "text": "`nslookup files01.example.internal`"
+        },
+        {
+          "id": "c",
+          "text": "`netstat -an`"
+        },
+        {
+          "id": "d",
+          "text": "`sfc /scannow`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`nslookup` sends a query to the name server and prints the answer it gets back. `ipconfig /all` shows the address settings of the local adapters only. `netstat` lists open connections, and `sfc` repairs protected system files.",
+    "acronyms": [
+      "IP"
+    ],
+    "searchTerm": "resolve hostname with nslookup",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A technician wants to test the local network stack on a Windows computer without sending a packet onto the network. Which address should be pinged?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The default gateway"
+        },
+        {
+          "id": "b",
+          "text": "127.0.0.1"
+        },
+        {
+          "id": "c",
+          "text": "The address of the file server"
+        },
+        {
+          "id": "d",
+          "text": "The address of the name server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "127.0.0.1 is the loopback address, so the test stays inside the computer and exercises only the stack. The gateway, the file server and the name server all sit on the network, so a test to any of them mixes the stack with the link and the path.",
+    "acronyms": [],
+    "searchTerm": "test loopback address",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A user can open the file server but not a site on the internet. The technician needs a quick list of every router between the computer and the site, with its round-trip times. Which command shows it in a few seconds?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`ping`"
+        },
+        {
+          "id": "b",
+          "text": "`pathping`"
+        },
+        {
+          "id": "c",
+          "text": "`tracert`"
+        },
+        {
+          "id": "d",
+          "text": "`netstat -r`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`tracert` raises the hop limit one step at a time and prints each router with its round-trip times. `pathping` lists the routers too, but it then runs a long loss test at each one, so it is the wrong tool for a quick answer. `ping` tests a single host, and `netstat -r` prints the local routing table.",
+    "acronyms": [],
+    "searchTerm": "trace route to web site",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 3,
+    "stem": "A branch office loses about one packet in ten to the head office over a virtual private network (VPN) link. The technician needs the loss figure for each router on the path. Which command gives it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`ping -n 100 192.0.2.20`"
+        },
+        {
+          "id": "b",
+          "text": "`tracert 192.0.2.20`"
+        },
+        {
+          "id": "c",
+          "text": "`pathping 192.0.2.20`"
+        },
+        {
+          "id": "d",
+          "text": "`nslookup 192.0.2.20`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`pathping` pairs the router list with a sample of messages to each router, so it reports loss per hop. `tracert` shows the routers but only the delay of the first reply. `ping` gives one figure for the far end, and `nslookup` works with names, not loss.",
+    "acronyms": [
+      "VPN"
+    ],
+    "searchTerm": "packet loss at each hop",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 3,
+    "stem": "A computer opens a connection to an unknown host on port 8443 every minute. The technician must find the program that owns the connection. Which command lists each connection with its process number?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`ipconfig /all`"
+        },
+        {
+          "id": "b",
+          "text": "`net user`"
+        },
+        {
+          "id": "c",
+          "text": "`tracert`"
+        },
+        {
+          "id": "d",
+          "text": "`netstat -ano`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "`netstat -ano` lists every connection with the process number, which the technician then matches to a program in Task Manager. `ipconfig` shows address settings, `net user` shows local accounts, and `tracert` shows the path to a host.",
+    "acronyms": [],
+    "searchTerm": "find program that owns connection",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A user needs the shared folder `\\\\files01\\reports` as drive Z: every workday. Which command connects it from a command prompt?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`net use Z: \\\\files01\\reports`"
+        },
+        {
+          "id": "b",
+          "text": "`net user Z: \\\\files01\\reports`"
+        },
+        {
+          "id": "c",
+          "text": "`robocopy Z: \\\\files01\\reports`"
+        },
+        {
+          "id": "d",
+          "text": "`diskpart Z: \\\\files01\\reports`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`net use` maps a shared folder to a drive letter and keeps the mapping for the next sign-in. `net user` manages accounts, `robocopy` copies files, and `diskpart` works on local disks.",
+    "acronyms": [],
+    "searchTerm": "map shared folder as drive",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A volume reports file system errors and does not mount cleanly. Which command checks the volume and schedules the repair for the next start?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`sfc /scannow`"
+        },
+        {
+          "id": "b",
+          "text": "`chkdsk /f`"
+        },
+        {
+          "id": "c",
+          "text": "`diskpart`"
+        },
+        {
+          "id": "d",
+          "text": "`format /q`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`chkdsk /f` checks the file system and fixes its errors, and on a busy volume it asks to run at the next start. `sfc` repairs protected system files, not the volume structure. `diskpart` changes partitions, and `format` erases the volume instead of repairing it.",
+    "acronyms": [],
+    "searchTerm": "repair file system errors",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 1,
+    "stem": "A technician must erase a removable flash drive and give it the FAT32 file system for a car audio player. Which command prepares the drive?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`format /fs:FAT32`"
+        },
+        {
+          "id": "b",
+          "text": "`chkdsk /f`"
+        },
+        {
+          "id": "c",
+          "text": "`md`"
+        },
+        {
+          "id": "d",
+          "text": "`copy`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`format` erases the drive and writes a new file system, and `/fs:FAT32` selects the one the player reads. `chkdsk` repairs a volume, `md` creates a folder, and `copy` moves files.",
+    "acronyms": [
+      "FAT32"
+    ],
+    "searchTerm": "prepare flash drive fat32",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A new disk shows in Disk Management but holds no partition. The technician works at a command prompt. Which tool creates the partition and assigns the drive letter?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`diskpart`"
+        },
+        {
+          "id": "b",
+          "text": "`chkdsk`"
+        },
+        {
+          "id": "c",
+          "text": "`robocopy`"
+        },
+        {
+          "id": "d",
+          "text": "`net use`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`diskpart` selects the disk, then creates, formats and lettered volumes from a prompt. `chkdsk` repairs an existing volume, `robocopy` copies files, and `net use` maps a network share.",
+    "acronyms": [],
+    "searchTerm": "create partition with diskpart",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "Windows starts, but several built-in tools fail with missing file errors. Which command checks the protected system files and replaces a damaged copy?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`chkdsk /f`"
+        },
+        {
+          "id": "b",
+          "text": "`sfc /scannow`"
+        },
+        {
+          "id": "c",
+          "text": "`gpupdate /force`"
+        },
+        {
+          "id": "d",
+          "text": "`format /q`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`sfc /scannow` compares the protected system files with their stored copies and restores any that changed. `chkdsk` repairs the volume, `gpupdate` applies policy, and `format` erases the volume.",
+    "acronyms": [],
+    "searchTerm": "repair protected system files",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A new policy must reach a workstation before its next scheduled refresh. Which command applies it now?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`gpresult /r`"
+        },
+        {
+          "id": "b",
+          "text": "`gpupdate /force`"
+        },
+        {
+          "id": "c",
+          "text": "`net user`"
+        },
+        {
+          "id": "d",
+          "text": "`whoami`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`gpupdate /force` applies every policy again and does not wait for the refresh cycle. `gpresult` reports the policies that already applied, `net user` manages accounts, and `whoami` prints the current account.",
+    "acronyms": [],
+    "searchTerm": "apply group policy now",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A technician needs proof of which policies applied to a computer and which ones were denied. Which command reports that?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`gpupdate /force`"
+        },
+        {
+          "id": "b",
+          "text": "`gpresult /r`"
+        },
+        {
+          "id": "c",
+          "text": "`sfc /scannow`"
+        },
+        {
+          "id": "d",
+          "text": "`winver`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`gpresult /r` prints the applied policies and the ones that failed, with the reason. `gpupdate` applies policy instead of reporting it, `sfc` repairs protected files, and `winver` shows the Windows version.",
+    "acronyms": [],
+    "searchTerm": "report applied group policy",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 1,
+    "stem": "A technician opens an elevated command prompt and must confirm which account that window runs as. Which command prints it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`hostname`"
+        },
+        {
+          "id": "b",
+          "text": "`net use`"
+        },
+        {
+          "id": "c",
+          "text": "`whoami`"
+        },
+        {
+          "id": "d",
+          "text": "`winver`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "`whoami` prints the account that the current session runs as, which shows whether the elevation worked. `hostname` prints the computer name, `net use` lists mapped drives, and `winver` shows the Windows version.",
+    "acronyms": [],
+    "searchTerm": "show signed in account",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 1,
+    "stem": "A support ticket asks for the name of a Windows computer. Which command prints it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`whoami`"
+        },
+        {
+          "id": "b",
+          "text": "`winver`"
+        },
+        {
+          "id": "c",
+          "text": "`netstat`"
+        },
+        {
+          "id": "d",
+          "text": "`hostname`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "`hostname` prints the name the computer uses on the network. `whoami` prints the account, `winver` shows the Windows version, and `netstat` lists connections.",
+    "acronyms": [],
+    "searchTerm": "print computer name",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A user asks which Windows edition and build a computer runs. Which command opens a small dialog that shows both?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`winver`"
+        },
+        {
+          "id": "b",
+          "text": "`hostname`"
+        },
+        {
+          "id": "c",
+          "text": "`net user`"
+        },
+        {
+          "id": "d",
+          "text": "`dir`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "`winver` opens a dialog with the edition, the version and the build. `hostname` gives the computer name, `net user` manages accounts, and `dir` lists folders.",
+    "acronyms": [],
+    "searchTerm": "show windows edition and build",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 3,
+    "stem": "A technician must copy a 40-gigabyte folder to a network share and keep the copy identical on later runs, with a list of the files that failed. Which command fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`copy`"
+        },
+        {
+          "id": "b",
+          "text": "`robocopy /mir`"
+        },
+        {
+          "id": "c",
+          "text": "`md`"
+        },
+        {
+          "id": "d",
+          "text": "`net use`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "`robocopy /mir` mirrors the folder tree, removes files that are gone from the source, and writes a log the technician can read. `copy` has no mirror mode and no log, `md` creates a folder, and `net use` maps a share.",
+    "acronyms": [],
+    "searchTerm": "mirror folder with robocopy",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 1,
+    "stem": "A technician forgets which switches `chkdsk` accepts. What shows the list?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`chkdsk /f`"
+        },
+        {
+          "id": "b",
+          "text": "`sfc /?`"
+        },
+        {
+          "id": "c",
+          "text": "`gpresult /?`"
+        },
+        {
+          "id": "d",
+          "text": "`chkdsk /?`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A command followed by `/?` prints its own help, with every switch and what the switch does. `chkdsk /f` runs one known switch. `sfc /?` and `gpresult /?` show the help of other commands.",
+    "acronyms": [],
+    "searchTerm": "show command switches",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A web page fails while other sites open. Which TWO commands show the address that the name server returns for `portal.example.internal`?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`nslookup portal.example.internal`"
+        },
+        {
+          "id": "b",
+          "text": "`ping portal.example.internal`"
+        },
+        {
+          "id": "c",
+          "text": "`netstat -an`"
+        },
+        {
+          "id": "d",
+          "text": "`chkdsk /f`"
+        },
+        {
+          "id": "e",
+          "text": "`sfc /scannow`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "`nslookup` asks the name server and prints its answer, and `ping` resolves the name before it sends a message, so both show the returned address. `netstat` lists open connections, and `chkdsk` and `sfc` work on the local disk.",
+    "acronyms": [],
+    "searchTerm": "resolve site address commands",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 1,
+    "stem": "A technician must create a folder and later delete it while it still holds files. Which TWO commands fit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`md C:\\Archive\\2026`"
+        },
+        {
+          "id": "b",
+          "text": "`rmdir /s C:\\Archive\\2026`"
+        },
+        {
+          "id": "c",
+          "text": "`dir C:\\Archive\\2026`"
+        },
+        {
+          "id": "d",
+          "text": "`net use C:\\Archive\\2026`"
+        },
+        {
+          "id": "e",
+          "text": "`chkdsk C:\\Archive\\2026`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "`md` creates the folder, and `rmdir /s` removes the folder with everything inside it. `dir` only lists the contents. `net use` expects a shared folder, and `chkdsk` expects a volume.",
+    "acronyms": [],
+    "searchTerm": "create and remove folders",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO tasks can `diskpart` do on a new disk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Create a partition"
+        },
+        {
+          "id": "b",
+          "text": "Assign a drive letter"
+        },
+        {
+          "id": "c",
+          "text": "Repair a damaged system file"
+        },
+        {
+          "id": "d",
+          "text": "Clear the cached name lookups"
+        },
+        {
+          "id": "e",
+          "text": "Map a shared folder as a drive"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "`diskpart` creates partitions, formats them and assigns drive letters. System files are the work of `sfc`, the name cache belongs to `ipconfig /flushdns`, and shares are mapped with `net use`.",
+    "acronyms": [],
+    "searchTerm": "diskpart partition tasks",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "stem": "A technician works at a command prompt in `C:\\Windows`. Which TWO commands move around the file system or show what a folder holds?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`cd \\Tools`"
+        },
+        {
+          "id": "b",
+          "text": "`dir /a`"
+        },
+        {
+          "id": "c",
+          "text": "`chkdsk /f`"
+        },
+        {
+          "id": "d",
+          "text": "`netstat -ano`"
+        },
+        {
+          "id": "e",
+          "text": "`gpupdate /force`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "`cd` changes the current folder, and `dir /a` lists the folder with its hidden entries shown. `chkdsk` repairs a volume, `netstat` lists connections, and `gpupdate` applies policy.",
+    "acronyms": [],
+    "searchTerm": "navigate and list folders",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-terminal-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A laptop on a wired office network cannot open any web page. Review the adapter output, then complete each step.",
+    "payload": {
+      "output": [
+        "Windows IP Configuration",
+        "",
+        "Ethernet adapter Ethernet 2:",
+        "",
+        "   Connection-specific DNS Suffix  . : example.internal",
+        "   Autoconfiguration IPv4 Address. . : 169.254.12.44",
+        "   Subnet Mask . . . . . . . . . . . : 255.255.0.0",
+        "   Default Gateway . . . . . . . . . :"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "label": "Type the command that shows the full address configuration for every adapter"
+        },
+        {
+          "id": "s2",
+          "label": "Type the command that sends four test messages to the default gateway 192.0.2.1"
+        },
+        {
+          "id": "s3",
+          "label": "Choose the best next step, because the adapter holds a self-assigned address and no gateway",
+          "options": [
+            {
+              "id": "a",
+              "text": "Run chkdsk /f on the system volume"
+            },
+            {
+              "id": "b",
+              "text": "Check the cable and the Dynamic Host Configuration Protocol server for a lease"
+            },
+            {
+              "id": "c",
+              "text": "Run gpupdate /force and sign the user out"
+            },
+            {
+              "id": "d",
+              "text": "Run sfc /scannow to repair the network driver"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "s1": [
+          "ipconfig /all",
+          "ipconfig -all",
+          "ipconfig/all"
+        ],
+        "s2": [
+          "ping 192.0.2.1",
+          "ping * 192.0.2.1",
+          "ping -n 4 192.0.2.1"
+        ],
+        "s3": [
+          "b"
+        ]
+      }
+    },
+    "explanation": "The output shows an address in the 169.254 range and an empty default gateway, which means the computer never got a lease and named itself. `ipconfig /all` prints the full picture for every adapter, and `ping` to the gateway tests the link. The repair is on the cable or the server side, not on the disk or the policy.",
+    "partExplanations": {
+      "s1": "`ipconfig /all` prints the address, mask, gateway and name servers for each adapter.",
+      "s2": "`ping 192.0.2.1` sends messages to the gateway, and `-n 4` sets the count.",
+      "s3": "A 169.254 address is self-assigned, so check the link and the server that hands out leases."
+    },
+    "acronyms": [
+      "DNS",
+      "IP"
+    ],
+    "searchTerm": "no lease from dhcp server",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each job to the command that does it at a Windows command prompt.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Replace damaged copies of the protected system files"
+        },
+        {
+          "id": "p2",
+          "text": "Repair file system errors on a volume"
+        },
+        {
+          "id": "p3",
+          "text": "Report the policies that applied and the ones denied"
+        },
+        {
+          "id": "p4",
+          "text": "List each connection and the process that owns it"
+        },
+        {
+          "id": "p5",
+          "text": "Make a folder tree match its source on every run"
+        },
+        {
+          "id": "p6",
+          "text": "Print the name of the computer"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "chkdsk /f"
+        },
+        {
+          "id": "c2",
+          "text": "sfc /scannow"
+        },
+        {
+          "id": "c3",
+          "text": "gpresult /r"
+        },
+        {
+          "id": "c4",
+          "text": "netstat -ano"
+        },
+        {
+          "id": "c5",
+          "text": "hostname"
+        },
+        {
+          "id": "c6",
+          "text": "robocopy /mir"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c1",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c6",
+        "p6": "c5"
+      }
+    },
+    "explanation": "Each command answers a different question: file damage, volume errors, policy state, open connections, folder copies and the computer name. The choices that look close, such as `chkdsk` and `sfc`, work on different parts of the computer.",
+    "partExplanations": {
+      "p1": "`sfc /scannow` restores protected system files from their stored copies.",
+      "p2": "`chkdsk /f` checks and repairs the file system on a volume.",
+      "p3": "`gpresult /r` lists the policies in force and the ones that failed.",
+      "p4": "`netstat -ano` adds the process number to each connection.",
+      "p5": "`robocopy /mir` copies the tree and deletes what the source no longer holds.",
+      "p6": "`hostname` prints the name the computer uses on the network."
+    },
+    "acronyms": [],
+    "searchTerm": "command to task match",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each command into the group of work it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "nav",
+          "text": "Move and list folders"
+        },
+        {
+          "id": "net",
+          "text": "Test the network path"
+        },
+        {
+          "id": "disk",
+          "text": "Prepare or repair a volume"
+        },
+        {
+          "id": "acct",
+          "text": "Accounts and policy"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "cd \\Tools"
+        },
+        {
+          "id": "i2",
+          "text": "dir /a"
+        },
+        {
+          "id": "i3",
+          "text": "ping 192.0.2.5"
+        },
+        {
+          "id": "i4",
+          "text": "tracert files01.example.internal"
+        },
+        {
+          "id": "i5",
+          "text": "chkdsk /f"
+        },
+        {
+          "id": "i6",
+          "text": "format /q"
+        },
+        {
+          "id": "i7",
+          "text": "net user"
+        },
+        {
+          "id": "i8",
+          "text": "gpupdate /force"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "nav",
+        "i2": "nav",
+        "i3": "net",
+        "i4": "net",
+        "i5": "disk",
+        "i6": "disk",
+        "i7": "acct",
+        "i8": "acct"
+      }
+    },
+    "explanation": "`cd` and `dir` work with folders, `ping` and `tracert` test the path to a host, `chkdsk` and `format` work on a volume, and `net user` and `gpupdate` work with accounts and policy.",
+    "partExplanations": {
+      "i1": "`cd` changes the current folder.",
+      "i2": "`dir /a` lists a folder and shows hidden entries.",
+      "i3": "`ping` tests whether a host answers on the network.",
+      "i4": "`tracert` shows each router between this computer and a host.",
+      "i5": "`chkdsk /f` checks and repairs a volume.",
+      "i6": "`format /q` writes a new file system on a volume.",
+      "i7": "`net user` manages the local accounts.",
+      "i8": "`gpupdate /force` applies the policy settings now."
+    },
+    "acronyms": [],
+    "searchTerm": "sort commands by purpose",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-5-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "1.5"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "One site fails to open on a Windows computer, while other sites work. Put the checks in the order a technician should run them.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Ask the name server for the address of the site"
+        },
+        {
+          "id": "s2",
+          "text": "Send test messages to the default gateway"
+        },
+        {
+          "id": "s3",
+          "text": "Confirm the computer's own address and default gateway"
+        },
+        {
+          "id": "s4",
+          "text": "Trace the route to the site"
+        },
+        {
+          "id": "s5",
+          "text": "Send test messages to a public address"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s3",
+        "s2",
+        "s5",
+        "s1",
+        "s4"
+      ]
+    },
+    "explanation": "The work starts with the local settings, then moves outwards: the gateway, then a public address, then the name lookup, then the route. Each check answers a different question, so the order finds the failing link sooner.",
+    "partExplanations": {
+      "0": "The local settings come first, because a bad address or gateway breaks every later test.",
+      "1": "The gateway is the first device the traffic meets.",
+      "2": "A public address shows whether the path beyond the office works at all.",
+      "3": "With the path proven, the name lookup shows whether the site resolves.",
+      "4": "The route trace comes last, to find the router where the named site fails."
+    },
+    "acronyms": [],
+    "searchTerm": "check network path order",
+    "status": "approved"
+  }
+]

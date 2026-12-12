@@ -1,1 +1,664 @@
-[]
+[
+  {
+    "id": "a2-1-1-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 1,
+    "stem": "A school gives each student a low-cost laptop that runs only a browser and web applications, and the support team manages every laptop from one console. Which desktop operating system (OS) fits this job best?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Chrome OS" },
+        { "id": "b", "text": "Windows 11 Pro" },
+        { "id": "c", "text": "Ubuntu Desktop" },
+        { "id": "d", "text": "macOS" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Chrome OS is built around the browser and a central management console, which suits many low-cost devices with little local setup. Windows 11 Pro is a full local OS that costs more per device, Ubuntu Desktop is a general-purpose Linux OS with local applications, and macOS runs only on Apple computers.",
+    "acronyms": ["OS"],
+    "searchTerm": "chrome os managed laptops",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 1,
+    "stem": "A technician must name the operating system (OS) that runs only on Apple tablets. Which one is correct?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Android" },
+        { "id": "b", "text": "Chrome OS" },
+        { "id": "c", "text": "iPadOS" },
+        { "id": "d", "text": "Windows 11" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "iPadOS is the tablet release from Apple and runs only on iPads. Android runs on phones and tablets from many makers, Chrome OS runs on laptops, and Windows 11 is a desktop OS.",
+    "acronyms": ["OS"],
+    "searchTerm": "ipados apple tablets",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A design studio must run a page-layout program that the vendor supplies only for Apple computers, as an application bundle. Which desktop operating system (OS) is required?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Linux with a compatibility layer" },
+        { "id": "b", "text": "macOS" },
+        { "id": "c", "text": "Chrome OS" },
+        { "id": "d", "text": "Windows 11" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "macOS is the desktop OS for Apple computers and runs application bundles written for it. Linux and Windows 11 cannot run that bundle without extra work, and Chrome OS runs web applications rather than Apple desktop software.",
+    "acronyms": ["OS"],
+    "searchTerm": "macos only application bundle",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A technician prepares the system volume on a Windows 11 workstation. The volume must keep a separate permission list for each user and support file encryption. Which file system fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "exFAT" },
+        { "id": "b", "text": "FAT32" },
+        { "id": "c", "text": "ext4" },
+        { "id": "d", "text": "NTFS" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "NTFS stores an access list for each file and folder and supports encryption, so it suits a Windows system volume. exFAT and FAT32 have no permission lists, and ext4 is a Linux file system that Windows cannot boot from.",
+    "acronyms": ["NTFS", "exFAT", "FAT32"],
+    "searchTerm": "ntfs permissions encryption volume",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A user copies a 12-gigabyte video file to a USB flash drive formatted with FAT32, and the copy stops with an error. The drive has 60 gigabytes free. What is the cause?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The drive is too full to hold a file of that size" },
+        { "id": "b", "text": "FAT32 cannot hold a file larger than 4 gigabytes" },
+        { "id": "c", "text": "The file name is longer than the drive allows" },
+        { "id": "d", "text": "The drive has been set to read-only mode" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "FAT32 has a limit of 4 gigabytes for a single file, so a 12-gigabyte copy fails even with free space. The drive has 60 gigabytes free, a long file name gives a different error, and a read-only drive blocks every write rather than one large file.",
+    "acronyms": ["USB", "FAT32"],
+    "searchTerm": "fat32 4 gigabyte file limit",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A 64-gigabyte USB drive must carry files larger than 4 gigabytes and be read and written on both Windows 11 and macOS computers. Which file system should the drive use?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "exFAT" },
+        { "id": "b", "text": "NTFS" },
+        { "id": "c", "text": "APFS" },
+        { "id": "d", "text": "ext4" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "exFAT holds files larger than 4 gigabytes and both Windows and macOS read and write it without extra software. NTFS is read-only on macOS by default, APFS is an Apple format that Windows cannot read, and ext4 is a Linux format that Windows also cannot read.",
+    "acronyms": ["USB", "exFAT", "NTFS", "APFS"],
+    "searchTerm": "exfat windows macos large files",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 1,
+    "stem": "Which file system is the usual default for the root volume of a current Linux distribution?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "NTFS" },
+        { "id": "b", "text": "APFS" },
+        { "id": "c", "text": "ext4" },
+        { "id": "d", "text": "exFAT" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "ext4 is the long-standing default on most Linux distributions because it is stable and keeps a journal. NTFS and APFS are the Windows and Apple formats, and exFAT is designed for removable drives, not for a Linux root volume.",
+    "acronyms": ["NTFS", "APFS", "exFAT"],
+    "searchTerm": "linux default ext4 root",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 3,
+    "stem": "A video team keeps 50-gigabyte master files on a Linux server and needs the highest parallel throughput from the storage array. The administrator picks XFS instead of ext4. Which reason supports that choice?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It is the only Linux file system that keeps a journal" },
+        { "id": "b", "text": "Windows computers can read it without any extra software" },
+        { "id": "c", "text": "It is the default on most Linux distributions" },
+        { "id": "d", "text": "It suits very large files and parallel input and output" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "XFS was written for large files and many writers at once, which gives the throughput the team needs. ext4 keeps a journal too, Windows cannot read XFS without extra software, and ext4, not XFS, is the common default.",
+    "acronyms": ["XFS"],
+    "searchTerm": "xfs large files parallel throughput",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A technician installs a newer release of macOS on a laptop that has a solid-state drive. Which file system does the installer use for the startup volume?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "exFAT" },
+        { "id": "b", "text": "APFS" },
+        { "id": "c", "text": "NTFS" },
+        { "id": "d", "text": "ext4" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "APFS is the file system for current macOS releases and is built for solid-state drives, with snapshots and encryption. exFAT is for removable media, NTFS is the Windows format, and ext4 belongs to Linux.",
+    "acronyms": ["APFS", "exFAT", "NTFS"],
+    "searchTerm": "apfs macos startup volume",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 3,
+    "stem": "A Windows file server must find and repair corrupted metadata without a full restore, and it must clone large blocks between files. Which file system meets both needs?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "NTFS" },
+        { "id": "b", "text": "FAT32" },
+        { "id": "c", "text": "ReFS" },
+        { "id": "d", "text": "exFAT" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "ReFS keeps checksums with the data, repairs a damaged block from a copy, and clones blocks without moving them. NTFS has no block cloning across files, and FAT32 and exFAT have no integrity checks at all.",
+    "acronyms": ["ReFS", "NTFS", "FAT32", "exFAT"],
+    "searchTerm": "refs integrity streams block cloning",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "Why does a file system keep a journal?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "To record pending changes so a crash can be recovered" },
+        { "id": "b", "text": "To list the users who may open each file" },
+        { "id": "c", "text": "To store copies of deleted files for later restore" },
+        { "id": "d", "text": "To compress large files before they are written" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A journal notes changes before they reach the disk, so the file system can finish or undo them after a power loss. User lists are permissions, deleted copies come from a recycle bin or backup, and compression is a separate setting.",
+    "acronyms": [],
+    "searchTerm": "file system journal crash recovery",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A user plugs an external drive that was formatted with NTFS into a Mac. The files open, but the user cannot save a changed copy to the drive. What explains this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The drive is full" },
+        { "id": "b", "text": "The drive was formatted on a Windows computer" },
+        { "id": "c", "text": "The user does not have the administrator password for the Mac" },
+        { "id": "d", "text": "macOS can read an NTFS volume but cannot write to it" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "macOS has read support for NTFS but no native write support, so files open and saves fail. A full drive would report a space error, the computer that did the format is not the cause, and an administrator account is not needed to write to an external drive.",
+    "acronyms": ["NTFS"],
+    "searchTerm": "macos ntfs read only",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A company still runs a Windows version that reached its end-of-life (EOL) date last year. The computers start and the applications work. What is the main risk of keeping them in service?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The licence will stop working at the next restart" },
+        { "id": "b", "text": "The vendor no longer supplies security updates" },
+        { "id": "c", "text": "Files on the disk will become unreadable" },
+        { "id": "d", "text": "The hardware will no longer receive power" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "When a version reaches end-of-life, the vendor stops security updates, so a new flaw in that version stays open. The licence keeps working, files stay readable, and power has nothing to do with the vendor's support.",
+    "acronyms": ["EOL"],
+    "searchTerm": "end of life security updates",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A laptop works well on its current Windows release. The maker states that it will not write drivers for the next Windows release on this model. What does the user lose after the upgrade?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Access to files stored on the local disk" },
+        { "id": "b", "text": "The ability to install any application on the computer" },
+        { "id": "c", "text": "Normal use of devices such as the fingerprint reader" },
+        { "id": "d", "text": "The Windows licence for the computer" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A missing driver leaves a device that Windows cannot control, so the fingerprint reader may stop or lose features. Files and applications still work with the built-in drivers, and the licence is not tied to driver support.",
+    "acronyms": [],
+    "searchTerm": "vendor stops driver updates",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 3,
+    "stem": "A software vendor supports its product only on the two most recent releases of an operating system (OS). A user runs the product on an older release and asks the vendor for help with an error. What is the vendor likely to say?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The vendor asks for a newer licence key" },
+        { "id": "b", "text": "The vendor sends a patch for the older release" },
+        { "id": "c", "text": "The vendor takes the case but charges a higher fee for the older release" },
+        { "id": "d", "text": "The vendor declines support until the system is upgraded" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A support policy that names the two newest releases puts older ones outside the supported set, so the vendor points to an upgrade. A licence key, a patch for an unsupported release, and a paid case are not offered under that policy.",
+    "acronyms": ["OS"],
+    "searchTerm": "vendor support policy os releases",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A museum must build a kiosk whose operating system (OS) it can change and rebuild from source, with no licence fee for each device. Which OS type fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Linux" },
+        { "id": "b", "text": "Windows 11 Pro" },
+        { "id": "c", "text": "macOS" },
+        { "id": "d", "text": "Chrome OS" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Linux source code is open, so the museum can change and rebuild it for the kiosk without a per-device fee. Windows 11 Pro and macOS are licensed and closed, and Chrome OS is tied to managed devices rather than rebuilt from source.",
+    "acronyms": ["OS"],
+    "searchTerm": "linux open source kiosk rebuild",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 1,
+    "stem": "A field team uses phones made by three different manufacturers and must run the same operating system (OS) on all of them. Which OS fits?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "iOS" },
+        { "id": "b", "text": "Android" },
+        { "id": "c", "text": "iPadOS" },
+        { "id": "d", "text": "Chrome OS" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Android is licensed to many manufacturers, so phones from different makers run it. iOS and iPadOS come only on Apple devices, and Chrome OS is a desktop OS for laptops.",
+    "acronyms": ["OS"],
+    "searchTerm": "android many phone makers",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.1"],
+    "difficulty": 3,
+    "stem": "A user on a supported Windows release cannot install the newest release of a web browser. The support team finds no fault on the computer. What is the cause?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The browser download was corrupted" },
+        { "id": "b", "text": "The computer has too little free disk space" },
+        { "id": "c", "text": "The browser maker requires a newer operating system" },
+        { "id": "d", "text": "The user's account is not an administrator account" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A browser installer can refuse to run when the OS is older than the version the maker now supports. A corrupt download and low disk space give their own errors, and a standard account asks for an administrator password rather than blocking the install.",
+    "acronyms": ["OS"],
+    "searchTerm": "browser minimum operating system version",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A technician reviews a fleet that still runs an operating system (OS) version past its end-of-life (EOL) date. Which TWO statements are true?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The vendor no longer issues security updates for the version" },
+        { "id": "b", "text": "The computers can still start and run installed applications" },
+        { "id": "c", "text": "The licence stops working when the date passes" },
+        { "id": "d", "text": "Files on the drives become unreadable" },
+        { "id": "e", "text": "Every application on the computers stops working at once" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "An EOL date ends vendor support, so new security flaws stay open, but nothing removes the OS from the disk, so the computers keep working. The licence is not switched off by the date, files stay readable, and applications do not stop on a schedule.",
+    "acronyms": ["OS", "EOL"],
+    "searchTerm": "end of life operating system fleet",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A user must carry a 20-gigabyte backup file on a USB drive between a Windows 11 computer and a Mac. Which TWO statements are true?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A FAT32 volume cannot hold a file that large" },
+        { "id": "b", "text": "An APFS volume opens on Windows without extra software" },
+        { "id": "c", "text": "An exFAT volume holds the file and both systems read and write it" },
+        { "id": "d", "text": "A large file must be split on every file system" },
+        { "id": "e", "text": "An NTFS volume gives the Mac full write access" }
+      ]
+    },
+    "answer": { "correct": ["c", "e"] },
+    "explanation": "exFAT has no 4-gigabyte limit and both systems read and write it. APFS is not read by Windows, a large file needs no split on a current file system, and macOS reads NTFS but cannot write to it without extra software.",
+    "acronyms": ["USB", "FAT32", "APFS", "exFAT", "NTFS"],
+    "searchTerm": "large backup file windows mac",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.1"],
+    "difficulty": 3,
+    "stem": "A Linux administrator compares XFS with ext4 for a new data volume. Which TWO statements describe XFS?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It is well suited to very large files and parallel input and output" },
+        { "id": "b", "text": "It is the default on most Linux distributions" },
+        { "id": "c", "text": "It can be enlarged while it is mounted and in use" },
+        { "id": "d", "text": "It stores each file in a single block that cannot be moved" },
+        { "id": "e", "text": "It does not keep a journal of changes" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "XFS is built for large files and many writers, and it grows while mounted. ext4 is the common default, XFS stores a file in many extents rather than one fixed block, and it does keep a journal.",
+    "acronyms": ["XFS"],
+    "searchTerm": "xfs ext4 compare grow",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "stem": "A company plans to issue Chrome OS laptops to its staff. Which TWO statements about Chrome OS are true?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It runs Windows applications without extra software" },
+        { "id": "b", "text": "Each device is managed from a central web console" },
+        { "id": "c", "text": "It needs a separate antivirus program on each device" },
+        { "id": "d", "text": "Most work happens in a browser with web applications" },
+        { "id": "e", "text": "It cannot be updated without a technician visiting each device" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "Chrome OS devices are enrolled and managed from one console, and the work runs in the browser. Windows software needs a different machine or a remote session, updates arrive over the network, and the OS is designed to need no separate antivirus product.",
+    "acronyms": ["OS"],
+    "searchTerm": "chrome os central management",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Put the stages of an operating system (OS) life cycle in the order they happen.",
+    "payload": {
+      "steps": [
+        { "id": "s2", "text": "The vendor announces the date when support ends" },
+        { "id": "s4", "text": "All updates and driver support stop on the announced date" },
+        { "id": "s1", "text": "The vendor releases the version and mainstream support starts" },
+        { "id": "s3", "text": "Mainstream support ends and security fixes only continue" }
+      ]
+    },
+    "answer": { "order": ["s1", "s2", "s3", "s4"] },
+    "explanation": "A release starts with mainstream support, which covers features and security. The vendor then announces the end date, so customers can plan. Mainstream support ends and only security fixes continue, and on the announced date all support stops.",
+    "partExplanations": {
+      "0": "The version starts with mainstream support, which covers features and security.",
+      "1": "The end date is announced next, so customers can plan an upgrade.",
+      "2": "Mainstream support ends and the release receives security fixes only.",
+      "3": "On the announced date every update stops, including drivers."
+    },
+    "acronyms": ["OS"],
+    "searchTerm": "operating system life cycle stages",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each requirement to the operating system (OS) that fits it best.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "Runs line-of-business applications and joins a company domain" },
+        { "id": "p2", "text": "Free and open source, and can be rebuilt for a custom device" },
+        { "id": "p3", "text": "Runs only on Apple computers and their creative applications" },
+        { "id": "p4", "text": "Runs web applications on low-cost devices managed from one console" },
+        { "id": "p5", "text": "Runs on phones made by many different manufacturers" },
+        { "id": "p6", "text": "Runs on Apple phones only" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "iOS" },
+        { "id": "c2", "text": "Chrome OS" },
+        { "id": "c3", "text": "Android" },
+        { "id": "c4", "text": "Windows 11" },
+        { "id": "c5", "text": "macOS" },
+        { "id": "c6", "text": "Linux" }
+      ]
+    },
+    "answer": {
+      "pairs": { "p1": "c4", "p2": "c6", "p3": "c5", "p4": "c2", "p5": "c3", "p6": "c1" }
+    },
+    "explanation": "Each requirement names a purpose the OS was built for: Windows 11 for business applications and domains, Linux for open source and custom builds, macOS for Apple computers, Chrome OS for managed web devices, Android for many brands of phone, and iOS for Apple phones only.",
+    "partExplanations": {
+      "p1": "Windows 11 runs business applications and joins a domain.",
+      "p2": "Linux source can be changed and rebuilt without a licence fee.",
+      "p3": "macOS comes only with Apple computers.",
+      "p4": "Chrome OS puts web applications on devices managed from a console.",
+      "p5": "Android is licensed to many phone makers.",
+      "p6": "iOS runs only on Apple phones."
+    },
+    "acronyms": ["OS"],
+    "searchTerm": "match operating system purpose",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each file system into the system it belongs to.",
+    "payload": {
+      "buckets": [
+        { "id": "b1", "text": "Windows volume" },
+        { "id": "b2", "text": "Linux volume" },
+        { "id": "b3", "text": "Apple volume" },
+        { "id": "b4", "text": "Removable drive used by several systems" }
+      ],
+      "items": [
+        { "id": "i1", "text": "NTFS" },
+        { "id": "i2", "text": "ext4" },
+        { "id": "i3", "text": "APFS" },
+        { "id": "i4", "text": "exFAT" },
+        { "id": "i5", "text": "ReFS" },
+        { "id": "i6", "text": "XFS" }
+      ]
+    },
+    "answer": {
+      "placements": { "i1": "b1", "i2": "b2", "i3": "b3", "i4": "b4", "i5": "b1", "i6": "b2" }
+    },
+    "explanation": "NTFS and ReFS are the Windows formats, ext4 and XFS are the Linux formats, and APFS is the Apple format. exFAT is the format made to move between systems on removable media.",
+    "partExplanations": {
+      "i1": "NTFS is the standard Windows file system.",
+      "i2": "ext4 is the common Linux file system.",
+      "i3": "APFS is the Apple file system.",
+      "i4": "exFAT is designed for removable drives read by several systems.",
+      "i5": "ReFS is a Windows file system for file servers.",
+      "i6": "XFS is a Linux file system for large data volumes."
+    },
+    "acronyms": ["NTFS", "APFS", "exFAT", "ReFS", "XFS"],
+    "searchTerm": "sort file systems by platform",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-1-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["1.1"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Set each requirement to the file system that meets it.",
+    "payload": {
+      "fields": [
+        {
+          "id": "sysvol",
+          "label": "Windows system volume with a separate permission list for each user",
+          "options": [
+            { "id": "exfat", "text": "exFAT" },
+            { "id": "ntfs", "text": "NTFS" },
+            { "id": "refs", "text": "ReFS" }
+          ]
+        },
+        {
+          "id": "fileserver",
+          "label": "Windows file server that checks metadata and clones blocks between files",
+          "options": [
+            { "id": "refs", "text": "ReFS" },
+            { "id": "fat32", "text": "FAT32" },
+            { "id": "ntfs", "text": "NTFS" }
+          ]
+        },
+        {
+          "id": "shuttle",
+          "label": "Removable drive that carries 10-gigabyte files between Windows and macOS",
+          "options": [
+            { "id": "apfs", "text": "APFS" },
+            { "id": "fat32", "text": "FAT32" },
+            { "id": "exfat", "text": "exFAT" }
+          ]
+        },
+        {
+          "id": "video",
+          "label": "Linux volume that holds 50-gigabyte files for a video team",
+          "options": [
+            { "id": "xfs", "text": "XFS" },
+            { "id": "ntfs", "text": "NTFS" },
+            { "id": "refs", "text": "ReFS" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "sysvol": "ntfs", "fileserver": "refs", "shuttle": "exfat", "video": "xfs" } },
+    "explanation": "NTFS holds the per-user permissions a Windows system volume needs, and ReFS adds metadata checks and block cloning for a file server. exFAT carries large files between Windows and macOS, and XFS is the Linux format built for very large files.",
+    "partExplanations": {
+      "sysvol": "NTFS stores an access list for every file and folder.",
+      "fileserver": "ReFS finds and repairs metadata damage and clones blocks.",
+      "shuttle": "exFAT has no 4-gigabyte limit and both systems write it.",
+      "video": "XFS is built for very large files and many writers."
+    },
+    "acronyms": ["exFAT", "NTFS", "ReFS", "FAT32", "APFS", "XFS"],
+    "searchTerm": "choose file system by requirement",
+    "status": "approved"
+  }
+]

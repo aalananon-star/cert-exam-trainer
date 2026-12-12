@@ -1,1 +1,1262 @@
-[]
+[
+  {
+    "id": "a2-1-8-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 1,
+    "stem": "A user downloads an app for a Mac and the file ends in `.dmg`. What does the user do with this file?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Open it to mount a disk image, then drag the app to `/Applications`"
+        },
+        {
+          "id": "b",
+          "text": "Move it to `/System` before the app can run"
+        },
+        {
+          "id": "c",
+          "text": "Rename it to end in `.app` and double-click it"
+        },
+        {
+          "id": "d",
+          "text": "Run it from Terminal with the `install` command"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A disk image is a container that must be mounted before the app inside can be reached, and the app is then copied to `/Applications`. `/System` holds protected system files and is not a place for apps. Renaming a disk image does not change its contents, and no `install` command is needed for an app of this kind.",
+    "acronyms": [],
+    "searchTerm": "dmg disk image install macOS",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 1,
+    "stem": "Which macOS file type starts a guided installer that can place files outside the app itself and asks for an administrator password?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A `.app` item"
+        },
+        {
+          "id": "b",
+          "text": "A `.pkg` package"
+        },
+        {
+          "id": "c",
+          "text": "A `.dmg` disk image"
+        },
+        {
+          "id": "d",
+          "text": "A `.txt` read-me file"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A package runs an installer that can write support files to shared locations, which is why it asks for administrator rights. A disk image is only a container, an app item is the program itself, and a read-me file carries no installer.",
+    "acronyms": [],
+    "searchTerm": "pkg installer administrator password",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "stem": "A user drags an app from `/Applications` to the Trash and empties the Trash. Which files can stay on the disk after this step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The app bundle, which the system puts back at the next start"
+        },
+        {
+          "id": "b",
+          "text": "The settings and saved data the app kept in `/Users/<name>/Library`"
+        },
+        {
+          "id": "c",
+          "text": "The copy of the app in `/System/Applications`"
+        },
+        {
+          "id": "d",
+          "text": "The installer package the user first ran"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Deleting the app removes the program, but the files it wrote for one user stay in that user's Library folder. The system does not restore a deleted app, `/System` holds only Apple apps that were never in `/Applications` by this route, and the installer package is a separate download that this step does not touch.",
+    "acronyms": [],
+    "searchTerm": "uninstall app leftover Library files",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 3,
+    "stem": "A staff member wants a new chat app on a company Mac. The App Store lists the app, but the button to get it is dimmed, while approved apps install without trouble. What most likely explains this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The Mac is signed in with a personal account"
+        },
+        {
+          "id": "b",
+          "text": "The app is built for a processor the Mac does not use"
+        },
+        {
+          "id": "c",
+          "text": "A company profile limits installs to approved apps"
+        },
+        {
+          "id": "d",
+          "text": "The Mac needs a restart before new apps can be added"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A management profile can allow some apps and block others, and approved apps still install, which points to a rule and not a fault. A personal iCloud account does not stop a free app from installing, a processor mismatch shows a different message, and a restart is not needed to add an app.",
+    "acronyms": [],
+    "searchTerm": "managed Mac blocks app install",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "stem": "A technician must clear the saved settings for one user account without touching any other account. Which folder holds those settings?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`/Users/<name>/Library`"
+        },
+        {
+          "id": "b",
+          "text": "`/Library/Preferences`"
+        },
+        {
+          "id": "c",
+          "text": "`/System/Library`"
+        },
+        {
+          "id": "d",
+          "text": "`/Applications/Utilities`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Each user has a private Library folder inside the home folder, and the settings for that user alone live there. `/Library` holds items shared by every account, `/System/Library` is part of the operating system, and the Utilities folder holds programs.",
+    "acronyms": [],
+    "searchTerm": "user Library preferences macOS",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "stem": "A technician installs a printer driver that every account on the Mac must be able to use. Which folder is the usual place for the shared support files?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`/Users/<name>/Library`"
+        },
+        {
+          "id": "b",
+          "text": "`/System`"
+        },
+        {
+          "id": "c",
+          "text": "`/Library`"
+        },
+        {
+          "id": "d",
+          "text": "`/Applications`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The top-level Library folder holds support files that all accounts share, which suits a driver for the whole Mac. A user Library folder serves one account, `/System` is reserved for the operating system, and `/Applications` holds programs, not drivers.",
+    "acronyms": [],
+    "searchTerm": "shared Library printer driver macOS",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "stem": "A Mac starts, but a data disk connected inside the case does not appear on the desktop. Which built-in tool does the technician open first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keychain Access"
+        },
+        {
+          "id": "b",
+          "text": "Disk Utility"
+        },
+        {
+          "id": "c",
+          "text": "Time Machine"
+        },
+        {
+          "id": "d",
+          "text": "System Preferences, then Displays"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Disk Utility lists every volume, mounts a volume that is offline, and runs First Aid on a damaged one. Keychain Access holds passwords and certificates, Time Machine copies files, and the Displays pane only sets the screen.",
+    "acronyms": [],
+    "searchTerm": "Disk Utility mount disk First Aid",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "stem": "A user's backup disk is full of Time Machine backups. The user wants to keep backing up to the same disk. What does Time Machine do when the disk fills?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It stops until the user deletes a backup by hand"
+        },
+        {
+          "id": "b",
+          "text": "It moves the oldest backups to iCloud Drive"
+        },
+        {
+          "id": "c",
+          "text": "It overwrites the startup disk with the newest backup"
+        },
+        {
+          "id": "d",
+          "text": "It deletes the oldest backups as new ones are made"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Time Machine frees space by removing the oldest backups, so the newest copies keep running without an error. It does not wait for hand deletion, send backups to iCloud Drive, or write over the startup disk.",
+    "acronyms": [],
+    "searchTerm": "Time Machine disk full oldest backups",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 1,
+    "stem": "A laptop leaves the office every day with customer files on it. Which macOS feature encrypts the whole startup disk so the files cannot be read if the laptop is stolen?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keychain Access"
+        },
+        {
+          "id": "b",
+          "text": "Time Machine"
+        },
+        {
+          "id": "c",
+          "text": "Mission Control"
+        },
+        {
+          "id": "d",
+          "text": "FileVault"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "FileVault encrypts the startup volume, so the files stay unreadable without the account password or the recovery key. Keychain Access protects stored passwords, Time Machine makes copies, and Mission Control arranges windows.",
+    "acronyms": [],
+    "searchTerm": "FileVault startup disk encryption",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 3,
+    "stem": "A small security fix for the web browser arrives on a Mac as its own update, without a full system update. Which macOS update type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A major version upgrade"
+        },
+        {
+          "id": "b",
+          "text": "A Rapid Security Response (RSR)"
+        },
+        {
+          "id": "c",
+          "text": "A recovery partition refresh"
+        },
+        {
+          "id": "d",
+          "text": "A firmware update"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A Rapid Security Response delivers one security fix between full updates, and it can be applied and removed on its own. A major upgrade replaces the whole system, a recovery partition refresh is not a security update, and a firmware update changes low-level device code.",
+    "acronyms": [
+      "RSR"
+    ],
+    "searchTerm": "Rapid Security Response macOS update",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 1,
+    "stem": "A user cannot remember where a document was saved and wants to find it without opening Finder. Which built-in feature searches the Mac from the keyboard?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Dock"
+        },
+        {
+          "id": "b",
+          "text": "Force Quit"
+        },
+        {
+          "id": "c",
+          "text": "Spotlight"
+        },
+        {
+          "id": "d",
+          "text": "Keychain Access"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Spotlight opens from the keyboard and searches files, mail, apps and settings by name or content. The Dock holds app shortcuts, Force Quit closes a frozen app, and Keychain Access holds saved passwords.",
+    "acronyms": [],
+    "searchTerm": "Spotlight search files macOS",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 1,
+    "stem": "A user has eight windows open and wants to see all of them at once, spread out, and then pick one. Which feature does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Force Quit"
+        },
+        {
+          "id": "b",
+          "text": "Disk Utility"
+        },
+        {
+          "id": "c",
+          "text": "Mission Control"
+        },
+        {
+          "id": "d",
+          "text": "System Preferences, then Accessibility"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Mission Control shows every open window and every desktop in one view, so the user can pick the one to work in. Force Quit ends a frozen app, Disk Utility works on volumes, and the Accessibility pane changes input and display aids.",
+    "acronyms": [],
+    "searchTerm": "Mission Control all windows",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 1,
+    "stem": "A photo app stops responding. The pointer still moves and other apps work. Which step closes only this app?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Hold the power button until the Mac turns off"
+        },
+        {
+          "id": "b",
+          "text": "Use Force Quit and select the app"
+        },
+        {
+          "id": "c",
+          "text": "Remove the app from the Dock and add it again"
+        },
+        {
+          "id": "d",
+          "text": "Restart the Mac in recovery mode"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Force Quit ends a single unresponsive app and leaves the rest of the session in place. A forced power-off and a recovery-mode restart both end all work, and changing Dock items does not stop a running app.",
+    "acronyms": [],
+    "searchTerm": "Force Quit frozen app macOS",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "stem": "A user wants the Mac to fill in saved web site passwords and to hold the certificates used for work. Which feature does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "FileVault"
+        },
+        {
+          "id": "b",
+          "text": "iCloud Drive"
+        },
+        {
+          "id": "c",
+          "text": "Time Machine"
+        },
+        {
+          "id": "d",
+          "text": "Keychain"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The Keychain is the store for passwords and certificates, and it unlocks with the account password. FileVault encrypts the disk, iCloud Drive syncs files, and Time Machine makes backups.",
+    "acronyms": [],
+    "searchTerm": "Keychain saved passwords certificates",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 3,
+    "stem": "A user downloads an app from a web site the technician does not know. When the user opens it, the Mac says it cannot check the app for malicious software. What is the safest next step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Delete the app and get it from the App Store or the vendor's own site"
+        },
+        {
+          "id": "b",
+          "text": "Open the app again and approve it when the same warning returns"
+        },
+        {
+          "id": "c",
+          "text": "Add the web site to the trusted list and download again"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the firewall, then run the app as an administrator"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The warning means the app is not signed in a way the Mac can check, so the safe action is to remove it and use a known source. Approving it, trusting the site or turning off the firewall each let untrusted code run with the user's rights.",
+    "acronyms": [],
+    "searchTerm": "unverified app warning macOS",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 1,
+    "stem": "A user wants one-click access to the three apps used all day and a place to see which apps are running. Which macOS feature does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Finder"
+        },
+        {
+          "id": "b",
+          "text": "Continuity"
+        },
+        {
+          "id": "c",
+          "text": "Time Machine"
+        },
+        {
+          "id": "d",
+          "text": "The Dock"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The Dock holds shortcuts to apps and marks the ones that are running. Finder browses files, Continuity links a Mac to other Apple devices, and Time Machine is for backups.",
+    "acronyms": [],
+    "searchTerm": "Dock app shortcuts running",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "stem": "A user deletes an app that came from the App Store and later wants it back. What must the user do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Pay for the app a second time"
+        },
+        {
+          "id": "b",
+          "text": "Restore the Mac from a Time Machine backup"
+        },
+        {
+          "id": "c",
+          "text": "Download it again from the purchased list in the App Store"
+        },
+        {
+          "id": "d",
+          "text": "Copy it back from the Trash before the next restart"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The purchase stays with the account that made it, so the app is listed as purchased and installs again at no cost. The user does not pay twice, does not need a full restore, and an emptied Trash has nothing left to copy.",
+    "acronyms": [],
+    "searchTerm": "App Store purchased list reinstall",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "stem": "A user cannot empty the Trash because one file is held open. Which tool shows the running items so the user can close the right one?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Activity Monitor"
+        },
+        {
+          "id": "b",
+          "text": "Disk Utility"
+        },
+        {
+          "id": "c",
+          "text": "Keychain Access"
+        },
+        {
+          "id": "d",
+          "text": "System Preferences, then Printers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Activity Monitor lists the running apps and processes, so the user can quit the one that holds the file. Disk Utility works on volumes, Keychain Access holds passwords, and the Printers pane manages print queues.",
+    "acronyms": [],
+    "searchTerm": "Activity Monitor open file Trash",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO file types can put a new app on a Mac?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "`.exe`"
+        },
+        {
+          "id": "b",
+          "text": "`.dmg`"
+        },
+        {
+          "id": "c",
+          "text": "`.msi`"
+        },
+        {
+          "id": "d",
+          "text": "`.pkg`"
+        },
+        {
+          "id": "e",
+          "text": "`.bat`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "A disk image holds an app that is copied to `/Applications`, and a package runs an installer. The other three types belong to Windows: `.exe` programs, `.msi` installers and `.bat` scripts do not install an app on a Mac.",
+    "acronyms": [],
+    "searchTerm": "mac app file types dmg pkg",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "stem": "A technician installs a `.pkg` from a trusted vendor. Which TWO steps are part of this install?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Double-click the package to start the installer"
+        },
+        {
+          "id": "b",
+          "text": "Drag the package to `/Applications` and open it there"
+        },
+        {
+          "id": "c",
+          "text": "Give an administrator name and password when asked"
+        },
+        {
+          "id": "d",
+          "text": "Mount the package with Disk Utility first"
+        },
+        {
+          "id": "e",
+          "text": "Move the package to `/System` before it runs"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The installer starts from the package itself and needs administrator rights to write to shared locations. Dragging it to `/Applications` is the step for an app from a disk image, Disk Utility does not mount a package, and `/System` is protected.",
+    "acronyms": [],
+    "searchTerm": "pkg install administrator steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 3,
+    "stem": "A technician sets up best practice for backups and updates on a Mac. Which TWO actions match that practice?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the only copy of the files in iCloud Drive"
+        },
+        {
+          "id": "b",
+          "text": "Test that a deleted file can be restored from the backup"
+        },
+        {
+          "id": "c",
+          "text": "Keep the backup on the same disk as the files it copies"
+        },
+        {
+          "id": "d",
+          "text": "Apply system and security updates soon after they arrive"
+        },
+        {
+          "id": "e",
+          "text": "Turn off updates so the apps never change"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "A backup only counts when a restore works, and updates close known holes, so both belong to the practice. A synced folder is not a backup, a copy on the same disk fails with that disk, and stopped updates leave known holes open.",
+    "acronyms": [],
+    "searchTerm": "macOS backup and patch practice",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO statements about an app that sits in `/Applications` are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a folder that holds the program and its resources"
+        },
+        {
+          "id": "b",
+          "text": "It must be added to `/Library` before it runs"
+        },
+        {
+          "id": "c",
+          "text": "It usually runs without a separate installer"
+        },
+        {
+          "id": "d",
+          "text": "It always needs an administrator password to open"
+        },
+        {
+          "id": "e",
+          "text": "It writes its settings into `/System`"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "An app item looks like one icon but is a folder of program files and resources, and copying it into place is the whole install. It does not need `/Library` or an administrator password to run, and its settings go in a Library folder, not `/System`.",
+    "acronyms": [],
+    "searchTerm": "app bundle folder macOS",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Put the steps in the order a user installs an app from a `.dmg` file.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s1",
+          "text": "Drag the app icon into `/Applications`"
+        },
+        {
+          "id": "s2",
+          "text": "Open the downloaded disk image"
+        },
+        {
+          "id": "s3",
+          "text": "Eject the disk image"
+        },
+        {
+          "id": "s4",
+          "text": "Download the file from the vendor's site"
+        },
+        {
+          "id": "s5",
+          "text": "Open the app from `/Applications`"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s4",
+        "s2",
+        "s1",
+        "s3",
+        "s5"
+      ]
+    },
+    "explanation": "The file arrives first and is opened as a mounted image. The app is copied to `/Applications`, the image is no longer needed and is ejected, and the app is started from its new home.",
+    "partExplanations": {
+      "0": "The download puts the disk image on the Mac.",
+      "1": "Opening the image mounts it so its contents can be seen.",
+      "2": "Copying the app to `/Applications` installs it.",
+      "3": "The mounted image is no longer needed after the copy.",
+      "4": "The app runs from the folder it was copied into."
+    },
+    "acronyms": [],
+    "searchTerm": "install app dmg steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each task to the macOS tool or feature that does it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Find a file whose name the user has forgotten"
+        },
+        {
+          "id": "p2",
+          "text": "See every open window and every desktop at once"
+        },
+        {
+          "id": "p3",
+          "text": "Store the passwords and certificates for the user"
+        },
+        {
+          "id": "p4",
+          "text": "Mount a volume that does not appear on the desktop"
+        },
+        {
+          "id": "p5",
+          "text": "End one app that has stopped responding"
+        },
+        {
+          "id": "p6",
+          "text": "Keep hourly copies of the files for the last day"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Spotlight"
+        },
+        {
+          "id": "c2",
+          "text": "Mission Control"
+        },
+        {
+          "id": "c3",
+          "text": "Keychain"
+        },
+        {
+          "id": "c4",
+          "text": "Disk Utility"
+        },
+        {
+          "id": "c5",
+          "text": "Force Quit"
+        },
+        {
+          "id": "c6",
+          "text": "Time Machine"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5",
+        "p6": "c6"
+      }
+    },
+    "explanation": "Each task names one need, and each need has its own tool: search, window overview, saved secrets, volume repair and mounting, closing a stuck app, and automatic copies.",
+    "partExplanations": {
+      "p1": "Spotlight searches the Mac by name and content.",
+      "p2": "Mission Control shows all windows and desktops.",
+      "p3": "Keychain holds passwords and certificates.",
+      "p4": "Disk Utility lists and mounts volumes.",
+      "p5": "Force Quit closes one app without a restart.",
+      "p6": "Time Machine keeps the copies on a schedule."
+    },
+    "acronyms": [],
+    "searchTerm": "macOS tools match task",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "Sort each item into the macOS folder that holds it.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "apps",
+          "text": "`/Applications`"
+        },
+        {
+          "id": "user",
+          "text": "`/Users/<name>/Library`"
+        },
+        {
+          "id": "shared",
+          "text": "`/Library`"
+        },
+        {
+          "id": "system",
+          "text": "`/System`"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "A word processor the user downloaded"
+        },
+        {
+          "id": "i2",
+          "text": "The saved sessions and caches of one user's browser"
+        },
+        {
+          "id": "i3",
+          "text": "A print driver that every account can use"
+        },
+        {
+          "id": "i4",
+          "text": "Files that belong to the operating system"
+        },
+        {
+          "id": "i5",
+          "text": "The Utilities folder with Disk Utility"
+        },
+        {
+          "id": "i6",
+          "text": "One user's saved game progress"
+        },
+        {
+          "id": "i7",
+          "text": "A font the company adds for all staff"
+        },
+        {
+          "id": "i8",
+          "text": "The Finder program itself"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "apps",
+        "i2": "user",
+        "i3": "shared",
+        "i4": "system",
+        "i5": "apps",
+        "i6": "user",
+        "i7": "shared",
+        "i8": "system"
+      }
+    },
+    "explanation": "Downloaded programs and the Utilities folder sit in `/Applications`. A user's own sessions, caches and progress stay in that user's Library folder. Items for every account go in the top-level Library folder, and the operating system's own files and programs are under `/System`.",
+    "partExplanations": {
+      "i1": "A downloaded program is an app and goes in `/Applications`.",
+      "i2": "Browser sessions for one user stay in that user's Library.",
+      "i3": "A shared driver goes in the top-level Library for all accounts.",
+      "i4": "The operating system's files are protected under `/System`.",
+      "i5": "Utilities such as Disk Utility are apps in `/Applications`.",
+      "i6": "Saved progress belongs to one user, in that user's Library.",
+      "i7": "A font for all staff goes in the top-level Library.",
+      "i8": "Finder is part of the operating system under `/System`."
+    },
+    "acronyms": [],
+    "searchTerm": "macOS folders sort items",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-8-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "1.8"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the macOS tool or feature that best fits each request from a user.",
+    "payload": {
+      "fields": [
+        {
+          "id": "lost",
+          "label": "The user cannot find a report whose name they forgot",
+          "options": [
+            {
+              "id": "time",
+              "text": "Time Machine"
+            },
+            {
+              "id": "spot",
+              "text": "Spotlight"
+            },
+            {
+              "id": "disk",
+              "text": "Disk Utility"
+            },
+            {
+              "id": "key",
+              "text": "Keychain"
+            }
+          ]
+        },
+        {
+          "id": "encrypt",
+          "label": "The laptop holds patient data and must be encrypted",
+          "options": [
+            {
+              "id": "time",
+              "text": "Time Machine"
+            },
+            {
+              "id": "spot",
+              "text": "Spotlight"
+            },
+            {
+              "id": "vault",
+              "text": "FileVault"
+            },
+            {
+              "id": "key",
+              "text": "Keychain"
+            }
+          ]
+        },
+        {
+          "id": "restore",
+          "label": "A file was deleted by mistake last week and must come back",
+          "options": [
+            {
+              "id": "time",
+              "text": "Time Machine"
+            },
+            {
+              "id": "spot",
+              "text": "Spotlight"
+            },
+            {
+              "id": "disk",
+              "text": "Disk Utility"
+            },
+            {
+              "id": "vault",
+              "text": "FileVault"
+            }
+          ]
+        },
+        {
+          "id": "frozen",
+          "label": "A video editor has stopped responding and must be closed",
+          "options": [
+            {
+              "id": "force",
+              "text": "Force Quit"
+            },
+            {
+              "id": "spot",
+              "text": "Spotlight"
+            },
+            {
+              "id": "disk",
+              "text": "Disk Utility"
+            },
+            {
+              "id": "key",
+              "text": "Keychain"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "lost": "spot",
+        "encrypt": "vault",
+        "restore": "time",
+        "frozen": "force"
+      }
+    },
+    "explanation": "A forgotten name is a search, so Spotlight fits. Patient data on a laptop calls for whole-disk encryption with FileVault. A file from last week comes back from a Time Machine backup, and a frozen app is closed with Force Quit.",
+    "partExplanations": {
+      "lost": "Spotlight searches by name and content.",
+      "encrypt": "FileVault encrypts the startup disk.",
+      "restore": "Time Machine keeps earlier copies of files.",
+      "frozen": "Force Quit closes one app that stopped responding."
+    },
+    "acronyms": [],
+    "searchTerm": "macOS feature choose request",
+    "status": "approved"
+  }
+]

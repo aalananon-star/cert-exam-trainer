@@ -1,1 +1,663 @@
-[]
+[
+  {
+    "id": "a2-1-4-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 1,
+    "stem": "A user says a laptop takes a long time to reach the desktop after sign-in. Which part of Task Manager lists the programs that start with Windows and their effect on boot time?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The Processes tab" },
+        { "id": "b", "text": "The Startup tab" },
+        { "id": "c", "text": "The Services tab" },
+        { "id": "d", "text": "The Performance tab" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The Startup tab lists each program that runs at sign-in and gives each one a startup impact, so it is where a slow sign-in is traced. The Processes tab shows what runs now, not what starts with Windows. The Services tab lists background services, and the Performance tab shows resource use over time.",
+    "acronyms": [],
+    "searchTerm": "task manager startup impact",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 1,
+    "stem": "A print spooler service keeps stopping. A technician must set it to start automatically and then restart it. Which part of Task Manager does this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The Startup tab" },
+        { "id": "b", "text": "The Performance tab" },
+        { "id": "c", "text": "The Users tab" },
+        { "id": "d", "text": "The Services tab" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The Services tab lists each service, its state and its start type, and its menu can start, restart or open the service. The Startup tab holds programs that run at sign-in. The Performance tab shows resource use, and the Users tab shows signed-in sessions.",
+    "acronyms": [],
+    "searchTerm": "start a service automatically",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 1,
+    "stem": "A spreadsheet program stops responding, but the rest of the desktop still works. Which action in Task Manager closes that program without a restart?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Select the program on the Processes tab and choose End task" },
+        { "id": "b", "text": "Select the program on the Startup tab and choose Disable" },
+        { "id": "c", "text": "Select the print service on the Services tab and choose Restart" },
+        { "id": "d", "text": "Open the Performance tab and choose Open Resource Monitor" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The Processes tab shows each running program, and End task stops the process that has hung. Disable on the Startup tab only stops the program from running at the next sign-in. Restart on the Services tab acts on a service, not on a program, and Resource Monitor only reports use.",
+    "acronyms": [],
+    "searchTerm": "end unresponsive program task manager",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "stem": "A technician needs a live view of disk and network use for each process, and must be able to filter the list to one process by name.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "System Information" },
+        { "id": "b", "text": "Disk Management" },
+        { "id": "c", "text": "Resource Monitor" },
+        { "id": "d", "text": "Task Scheduler" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Resource Monitor groups use by process and gives each table a filter box, so one process can be followed while it runs. System Information lists fixed facts about the computer. Disk Management changes volumes, and Task Scheduler runs jobs on a timetable.",
+    "acronyms": [],
+    "searchTerm": "resource monitor per-process disk use",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "stem": "A technician must record processor and disk counters for eight hours and read the saved values the next day.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Resource Monitor" },
+        { "id": "b", "text": "Performance Monitor" },
+        { "id": "c", "text": "The Performance tab of Task Manager" },
+        { "id": "d", "text": "Device Manager" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Performance Monitor writes counters to a data collector set, and that file is opened later. Resource Monitor and the Performance tab show live values only, so they hold nothing to read the next day. Device Manager lists hardware and drivers.",
+    "acronyms": [],
+    "searchTerm": "log performance counters overnight",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "stem": "A technician must read the Windows edition and build, the firmware version and the installed memory from one window.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Device Manager" },
+        { "id": "b", "text": "System Configuration" },
+        { "id": "c", "text": "Registry Editor" },
+        { "id": "d", "text": "System Information" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "System Information gathers the operating system, firmware and memory facts on one screen. Device Manager lists devices and drivers only. System Configuration sets boot options, and Registry Editor holds settings but shows no summary of them.",
+    "acronyms": [],
+    "searchTerm": "system information build and memory",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "stem": "A computer restarts after a new driver is installed. The technician wants the next start to load only basic drivers and services.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Device Manager" },
+        { "id": "b", "text": "Task Manager" },
+        { "id": "c", "text": "System Configuration" },
+        { "id": "d", "text": "Disk Cleanup" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "System Configuration sets the safe boot option, so the next start loads a small set of drivers and services. Device Manager can roll the driver back but does not change what the next start loads. Task Manager and Disk Cleanup do not control startup drivers.",
+    "acronyms": [],
+    "searchTerm": "safe boot for one restart",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 1,
+    "stem": "A device shows a warning mark in the list of hardware. The technician must update or disable its driver.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Device Manager" },
+        { "id": "b", "text": "Services" },
+        { "id": "c", "text": "System Information" },
+        { "id": "d", "text": "Certificate Manager" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Device Manager shows the warning mark and offers Update driver, Disable device and Roll back driver on each device. The Services tab lists services. System Information reports facts without controls, and Certificate Manager holds certificates.",
+    "acronyms": [],
+    "searchTerm": "update driver from device manager",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 1,
+    "stem": "A workstation has little free space because of temporary files and old update files. Which tool removes them?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Disk Defragment" },
+        { "id": "b", "text": "Disk Cleanup" },
+        { "id": "c", "text": "Disk Management" },
+        { "id": "d", "text": "Task Scheduler" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Disk Cleanup finds temporary files, old update files and other unneeded data, then deletes the ones the technician selects. Disk Defragment moves file pieces on a disk, Disk Management changes partitions, and Task Scheduler runs jobs.",
+    "acronyms": [],
+    "searchTerm": "free space remove temporary files",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "stem": "A workstation that uses a spinning hard disk reads and writes slowly. Which tool rearranges the pieces of each file on the volume?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Disk Cleanup" },
+        { "id": "b", "text": "Disk Management" },
+        { "id": "c", "text": "System Information" },
+        { "id": "d", "text": "Disk Defragment" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Disk Defragment joins the pieces of each file into one place, so the drive head moves less. Disk Cleanup deletes files rather than moving them. Disk Management changes volumes, and System Information only reports facts.",
+    "acronyms": [],
+    "searchTerm": "defragment a spinning hard disk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "stem": "A technician must shrink an existing volume to make room for a second partition on the same disk.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Disk Cleanup" },
+        { "id": "b", "text": "Disk Defragment" },
+        { "id": "c", "text": "Disk Management" },
+        { "id": "d", "text": "Device Manager" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Disk Management shows every volume and offers Shrink, Extend, Format and New Simple Volume. Disk Cleanup only deletes files, and Disk Defragment rearranges them. Device Manager has no partition controls.",
+    "acronyms": [],
+    "searchTerm": "shrink a volume for a partition",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 1,
+    "stem": "An inventory script must run every Friday at 22:00 when no user is signed in.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Task Scheduler" },
+        { "id": "b", "text": "System Configuration" },
+        { "id": "c", "text": "Services" },
+        { "id": "d", "text": "Event Viewer" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Task Scheduler holds a trigger and an action, so a script runs at the set time even with nobody signed in. System Configuration sets boot options, Services controls background services, and Event Viewer records what happened.",
+    "acronyms": [],
+    "searchTerm": "schedule a weekly script",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 3,
+    "stem": "A service failed during the night. A technician must read the errors and warnings that the system and the applications recorded.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Resource Monitor" },
+        { "id": "b", "text": "Event Viewer" },
+        { "id": "c", "text": "Performance Monitor" },
+        { "id": "d", "text": "Task Manager" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Event Viewer keeps the System and Application logs, each entry with a time, a source and an error level. Performance Monitor saves counters, not event records. Resource Monitor and Task Manager show the current state and hold no past errors.",
+    "acronyms": [],
+    "searchTerm": "read system and application logs",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "stem": "A browser warns that a site certificate has expired. A technician must find and remove the expired certificate for the current user.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Group Policy Editor" },
+        { "id": "b", "text": "Local Users and Groups" },
+        { "id": "c", "text": "Event Viewer" },
+        { "id": "d", "text": "Certificate Manager" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Certificate Manager shows the certificate stores for the current user, with expiry dates, and can delete one. Group Policy Editor sets policy, and Local Users and Groups manages accounts. Event Viewer records the warning but cannot remove the certificate.",
+    "acronyms": [],
+    "searchTerm": "remove an expired user certificate",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "stem": "A new employee needs a local account on a workgroup computer, and the account must belong to the local Users group.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Local Users and Groups" },
+        { "id": "b", "text": "Group Policy Editor" },
+        { "id": "c", "text": "Certificate Manager" },
+        { "id": "d", "text": "Task Scheduler" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Local Users and Groups creates local accounts and sets their group membership. Group Policy Editor changes policy for accounts that already exist. Certificate Manager handles certificates, and Task Scheduler runs jobs.",
+    "acronyms": [],
+    "searchTerm": "add a local user account",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 3,
+    "stem": "A technician must stop every account on a workgroup Windows Pro personal computer (PC) from opening Control Panel, and must be able to undo the change from the same list of settings.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Event Viewer" },
+        { "id": "b", "text": "Certificate Manager" },
+        { "id": "c", "text": "Group Policy Editor" },
+        { "id": "d", "text": "Local Users and Groups" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Group Policy Editor lists each policy by name, so the technician finds the Control Panel policy, sets it, and later sets it back. Event Viewer only reads logs. Certificate Manager has no policy settings, and Local Users and Groups manages accounts rather than what they can open.",
+    "acronyms": ["PC"],
+    "searchTerm": "block control panel with policy",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 3,
+    "stem": "Before a risky change, a technician must save a copy of one registry key and put that copy back if the change fails.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "System Information" },
+        { "id": "b", "text": "Registry Editor" },
+        { "id": "c", "text": "System Configuration" },
+        { "id": "d", "text": "Disk Cleanup" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Registry Editor has Export and Import, so one key is saved as a file and restored later. System Information only reports facts, System Configuration sets boot options, and Disk Cleanup deletes files.",
+    "acronyms": [],
+    "searchTerm": "export a registry key",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.4"],
+    "difficulty": 3,
+    "stem": "A technician wants one saved console that opens Event Viewer, Disk Management and Device Manager together.",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Task Manager" },
+        { "id": "b", "text": "System Configuration" },
+        { "id": "c", "text": "Resource Monitor" },
+        { "id": "d", "text": "Microsoft Management Console (MMC)" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The Microsoft Management Console (MMC) holds snap-ins, and the console is saved as a file that reopens all of them. Task Manager shows running work, System Configuration sets boot options, and Resource Monitor shows live use.",
+    "acronyms": ["MMC"],
+    "searchTerm": "save one console with snap-ins",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "stem": "A user left a session open on a shared computer. Which TWO actions does the Users tab of Task Manager offer for that session?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Disconnect the session" },
+        { "id": "b", "text": "Sign off the session" },
+        { "id": "c", "text": "Reset the account password" },
+        { "id": "d", "text": "Add the account to a group" },
+        { "id": "e", "text": "Set the account to start with Windows" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "The Users tab lists each signed-in session and can disconnect it or sign it off. A password reset and group changes belong to Local Users and Groups. Starting with Windows is set on the Startup tab.",
+    "acronyms": [],
+    "searchTerm": "sign off another user session",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "stem": "A technician builds one saved console in Microsoft Management Console (MMC). Which TWO of these tools can be added to it as snap-ins?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "`msinfo32.exe`" },
+        { "id": "b", "text": "`diskmgmt.msc`" },
+        { "id": "c", "text": "`cleanmgr.exe`" },
+        { "id": "d", "text": "`certmgr.msc`" },
+        { "id": "e", "text": "`msconfig.exe`" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "Disk Management and Certificate Manager are console files, so each one adds to a saved console. System Information, Disk Cleanup and System Configuration are standalone programs and cannot be added as snap-ins.",
+    "acronyms": ["MMC"],
+    "searchTerm": "add snap-ins to a console",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "stem": "A technician opens System Configuration to test a suspected driver fault. Which TWO settings can be changed there?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A safe boot option for the next start" },
+        { "id": "b", "text": "Third-party services turned off for the test start" },
+        { "id": "c", "text": "The drive letter of a volume" },
+        { "id": "d", "text": "The expiry date of a user certificate" },
+        { "id": "e", "text": "The size of the paging file" }
+      ]
+    },
+    "answer": { "correct": ["a", "b"] },
+    "explanation": "System Configuration sets safe boot and can hide all Microsoft services, which leaves third-party services off for a test start. Drive letters belong to Disk Management, certificates to Certificate Manager, and the paging file to System settings.",
+    "acronyms": [],
+    "searchTerm": "set safe boot in system configuration",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.4"],
+    "difficulty": 3,
+    "stem": "A technician must prove that a fault happened last week, not only that it is present now. Which TWO tools keep a record that can be read later?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The Processes tab of Task Manager" },
+        { "id": "b", "text": "Resource Monitor" },
+        { "id": "c", "text": "Event Viewer" },
+        { "id": "d", "text": "Performance Monitor with a data collector set" },
+        { "id": "e", "text": "Device Manager" }
+      ]
+    },
+    "answer": { "correct": ["c", "d"] },
+    "explanation": "Event Viewer holds timestamped entries, and Performance Monitor writes counters to a data collector set, so both keep a past record. The Processes tab and Resource Monitor show the current moment. Device Manager shows the state of hardware now.",
+    "acronyms": [],
+    "searchTerm": "review a fault from last week",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps in the order a technician uses them to stop a program that starts with Windows and slows the sign-in.",
+    "payload": {
+      "steps": [
+        { "id": "s1", "text": "Confirm with the user which program they still need" },
+        { "id": "s2", "text": "Restart the computer and time the sign-in" },
+        { "id": "s3", "text": "Open Task Manager and select the Startup tab" },
+        { "id": "s4", "text": "Record the change in the ticket" },
+        { "id": "s5", "text": "Sort the list by startup impact and read the highest entry" },
+        { "id": "s6", "text": "Select the program and choose Disable" }
+      ]
+    },
+    "answer": { "order": ["s3", "s5", "s1", "s6", "s2", "s4"] },
+    "explanation": "The work starts where the startup programs are listed, then points at the worst one. The user is asked before a needed program is turned off. Disable removes the program from the list without uninstalling it, a restart shows the gain, and the ticket records the change.",
+    "partExplanations": {
+      "0": "The Startup tab is where the programs that run at sign-in are listed.",
+      "1": "The highest impact entry is the one that costs the most boot time.",
+      "2": "A program the user needs each day should stay, so ask first.",
+      "3": "Disable takes the program off the startup list and keeps it installed.",
+      "4": "A restart and a timed sign-in show whether the change helped.",
+      "5": "The ticket tells the next technician what changed."
+    },
+    "acronyms": [],
+    "searchTerm": "stop a startup program",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each task to the Windows tool that does it.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "See which programs run at sign-in and how much time each one adds" },
+        { "id": "p2", "text": "Read the errors saved when a service failed overnight" },
+        { "id": "p3", "text": "Shrink a volume and create a second partition" },
+        { "id": "p4", "text": "Read the Windows build and the firmware version" },
+        { "id": "p5", "text": "Start once with basic drivers to test a suspect driver" },
+        { "id": "p6", "text": "Run an inventory script every day at 02:00" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "Event Viewer" },
+        { "id": "c2", "text": "Task Scheduler" },
+        { "id": "c3", "text": "Startup tab of Task Manager" },
+        { "id": "c4", "text": "Disk Management" },
+        { "id": "c5", "text": "System Information" },
+        { "id": "c6", "text": "System Configuration" }
+      ]
+    },
+    "answer": { "pairs": { "p1": "c3", "p2": "c1", "p3": "c4", "p4": "c5", "p5": "c6", "p6": "c2" } },
+    "explanation": "Each task names a need that one tool meets: startup impact at sign-in, saved error entries, partitions, build facts, a test start and a timed job. The other tools act on the same computer but supply none of those details.",
+    "partExplanations": {
+      "p1": "The Startup tab lists the sign-in programs with a startup impact value.",
+      "p2": "Event Viewer keeps the System and Application logs with times and error levels.",
+      "p3": "Disk Management resizes volumes and adds partitions.",
+      "p4": "System Information shows the build and the firmware version.",
+      "p5": "System Configuration sets a safe boot for the next start.",
+      "p6": "Task Scheduler holds a daily trigger and the action that runs."
+    },
+    "acronyms": [],
+    "searchTerm": "match task to windows tool",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each tool into the place a technician opens it from.",
+    "payload": {
+      "buckets": [
+        { "id": "tm", "text": "Task Manager tab" },
+        { "id": "mmc", "text": "Console snap-in" },
+        { "id": "exe", "text": "Standalone program" }
+      ],
+      "items": [
+        { "id": "i1", "text": "Startup" },
+        { "id": "i2", "text": "Services" },
+        { "id": "i3", "text": "Event Viewer" },
+        { "id": "i4", "text": "Disk Management" },
+        { "id": "i5", "text": "System Information" },
+        { "id": "i6", "text": "Disk Cleanup" }
+      ]
+    },
+    "answer": { "placements": { "i1": "tm", "i2": "tm", "i3": "mmc", "i4": "mmc", "i5": "exe", "i6": "exe" } },
+    "explanation": "Startup and Services are tabs of Task Manager. Event Viewer and Disk Management are console files that load as snap-ins. System Information and Disk Cleanup are separate programs with their own windows.",
+    "partExplanations": {
+      "i1": "Startup is a tab of Task Manager.",
+      "i2": "Services is a tab of Task Manager.",
+      "i3": "Event Viewer loads into a console as a snap-in.",
+      "i4": "Disk Management loads into a console as a snap-in.",
+      "i5": "System Information is its own program window.",
+      "i6": "Disk Cleanup is its own program window."
+    },
+    "acronyms": [],
+    "searchTerm": "sort tools by type",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-4-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["1.4"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Set each task to the tool that does it.",
+    "payload": {
+      "fields": [
+        {
+          "id": "cert",
+          "label": "A browser warns that a site certificate has expired and the stored copy must be deleted",
+          "options": [
+            { "id": "ev", "text": "Event Viewer" },
+            { "id": "cm", "text": "Certificate Manager" },
+            { "id": "si", "text": "System Information" }
+          ]
+        },
+        {
+          "id": "space",
+          "label": "The system drive is nearly full of temporary files",
+          "options": [
+            { "id": "dm", "text": "Disk Management" },
+            { "id": "df", "text": "Disk Defragment" },
+            { "id": "dc", "text": "Disk Cleanup" }
+          ]
+        },
+        {
+          "id": "acct",
+          "label": "A new employee needs a local account in the Users group",
+          "options": [
+            { "id": "lu", "text": "Local Users and Groups" },
+            { "id": "gp", "text": "Group Policy Editor" },
+            { "id": "ts", "text": "Task Scheduler" }
+          ]
+        },
+        {
+          "id": "boot",
+          "label": "The next start must load only basic drivers and services",
+          "options": [
+            { "id": "rp", "text": "Resource Monitor" },
+            { "id": "sc", "text": "System Configuration" },
+            { "id": "pm", "text": "Performance Monitor" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "cert": "cm", "space": "dc", "acct": "lu", "boot": "sc" } },
+    "explanation": "Each task names the tool that holds the control: stored certificates, file cleanup, local accounts and boot options. The other choices report use or change other settings, so they cannot do the task.",
+    "partExplanations": {
+      "cert": "Certificate Manager shows and deletes the certificates of one user.",
+      "space": "Disk Cleanup deletes temporary and old update files.",
+      "acct": "Local Users and Groups creates local accounts and sets group membership.",
+      "boot": "System Configuration sets a safe boot for the next start."
+    },
+    "acronyms": [],
+    "searchTerm": "choose the tool for each task",
+    "status": "approved"
+  }
+]

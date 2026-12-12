@@ -1,1 +1,1264 @@
-[]
+[
+  {
+    "id": "a2-1-3-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "A new office computer runs Windows 11 Home. The user must join it to the company domain. What must the technician do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Upgrade the computer to Windows 11 Pro"
+        },
+        {
+          "id": "b",
+          "text": "Turn on BitLocker on the system drive"
+        },
+        {
+          "id": "c",
+          "text": "Create a workgroup with the domain name"
+        },
+        {
+          "id": "d",
+          "text": "Add the user to the local Administrators group"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Home editions cannot join a domain, so the computer needs Pro or higher before the join will work. BitLocker and the local group change nothing about domain membership, and a workgroup that shares the domain name is still a workgroup, not a domain.",
+    "acronyms": [],
+    "searchTerm": "domain join Windows edition",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A user on Windows 11 Home asks for full drive encryption with BitLocker. Which statement is correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Home includes BitLocker and turns it on during setup"
+        },
+        {
+          "id": "b",
+          "text": "Home has no BitLocker; it offers device encryption instead"
+        },
+        {
+          "id": "c",
+          "text": "Home has BitLocker only on computers with a TPM version 1.2 chip"
+        },
+        {
+          "id": "d",
+          "text": "Home can use BitLocker after the user turns on the guest account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "BitLocker is a Pro feature. Home editions offer device encryption instead, and only on hardware that meets its requirements. Setup does not turn on BitLocker in Home, a higher TPM version does not add the feature, and the guest account has no link to encryption.",
+    "acronyms": [
+      "TPM"
+    ],
+    "searchTerm": "BitLocker Home edition",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A technician opens the Run box on a Windows 11 Home computer, types `gpedit.msc`, and gets an error. What is the reason?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The file needs an elevated command prompt to open"
+        },
+        {
+          "id": "b",
+          "text": "The Group Policy service is stopped on the computer"
+        },
+        {
+          "id": "c",
+          "text": "The tool is held in the system registry and must be extracted first"
+        },
+        {
+          "id": "d",
+          "text": "The Group Policy Editor is not part of the Home edition"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The Group Policy Editor ships with Pro, Enterprise and Education, not Home, so the file is not on the disk at all. Elevation does not install a missing tool, the Group Policy service is not what runs the editor, and the tool is a normal system file rather than something stored in the registry.",
+    "acronyms": [],
+    "searchTerm": "Group Policy Editor Home edition",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "The owner of a Windows 11 Home computer wants to connect to that computer from the office using Remote Desktop. What will happen?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The connection works after Remote Desktop is turned on in Settings"
+        },
+        {
+          "id": "b",
+          "text": "The connection fails because Home cannot host a Remote Desktop session"
+        },
+        {
+          "id": "c",
+          "text": "The connection works, but only while a virtual private network is up"
+        },
+        {
+          "id": "d",
+          "text": "The connection works after BitLocker is turned on"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The Remote Desktop host is a Pro feature, so a Home computer cannot accept incoming Remote Desktop sessions. There is no switch for it in Settings on Home, a private network does not add the host, and disk encryption has nothing to do with remote sessions.",
+    "acronyms": [
+      "RDP"
+    ],
+    "searchTerm": "Remote Desktop host Home",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A video editor installs 192 gigabytes of memory in a computer and then installs Windows 11 Home. What is the result?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Setup refuses to install until memory is removed"
+        },
+        {
+          "id": "b",
+          "text": "All 192 gigabytes are reported and usable by the system"
+        },
+        {
+          "id": "c",
+          "text": "The system uses at most 128 gigabytes"
+        },
+        {
+          "id": "d",
+          "text": "The system uses at most 64 gigabytes"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Windows 11 Home supports up to 128 gigabytes of memory, so the extra memory is present but not addressable. Setup does not block the install over memory, the whole amount is not usable, and 64 gigabytes is lower than the Home limit.",
+    "acronyms": [],
+    "searchTerm": "Windows Home memory limit",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "A company buys Windows 11 Pro N computers for its office in Germany. What does the N tell the technician?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It ships without the media playback and communication features"
+        },
+        {
+          "id": "b",
+          "text": "It is a trial build that expires after 90 days"
+        },
+        {
+          "id": "c",
+          "text": "It runs only on computers with 32-bit processors"
+        },
+        {
+          "id": "d",
+          "text": "It has no support for a company domain"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "N editions leave out the media playback and communication parts, and the Media Feature Pack adds them back. They are full licences, not trials, they install on the same hardware as the standard edition, and they keep domain support.",
+    "acronyms": [],
+    "searchTerm": "Windows N edition media features",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "A computer runs Windows 10 Pro. The user wants Windows 11 and must keep every file, setting and application. Which method meets the need?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Clean install of Windows 11 Home"
+        },
+        {
+          "id": "b",
+          "text": "In-place upgrade to Windows 11 Pro"
+        },
+        {
+          "id": "c",
+          "text": "In-place upgrade to Windows 11 Home"
+        },
+        {
+          "id": "d",
+          "text": "Reset the computer and choose the keep my files option"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An in-place upgrade to the same or a higher edition keeps files, settings and applications, and Pro is the matching edition. A clean install removes applications and settings, an upgrade to Home would lower the edition and is not offered, and a reset is a recovery action, not an upgrade.",
+    "acronyms": [],
+    "searchTerm": "Windows 11 in-place upgrade",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A technician plans a clean install of Windows 11 on a used laptop. What must the user expect?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "All installed applications stay in place"
+        },
+        {
+          "id": "b",
+          "text": "The user profile keeps its settings and files"
+        },
+        {
+          "id": "c",
+          "text": "The old system and its data are gone, so backups are needed"
+        },
+        {
+          "id": "d",
+          "text": "The old system is kept in a recovery partition"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A clean install replaces the system volume, so the old applications, settings and files are removed and data comes back from a backup. Applications and profiles are not kept, and the old system is not stored on a recovery partition.",
+    "acronyms": [],
+    "searchTerm": "clean install removes files",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "Windows 11 setup stops on a computer that meets every requirement except one: the firmware reports a TPM version 1.2 chip. Which change makes the computer ready?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Fit or enable a TPM version 2.0 device"
+        },
+        {
+          "id": "b",
+          "text": "Turn off Secure Boot in the firmware"
+        },
+        {
+          "id": "c",
+          "text": "Add 8 gigabytes of memory"
+        },
+        {
+          "id": "d",
+          "text": "Install Windows 11 Pro instead of Home"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Windows 11 requires a Trusted Platform Module version 2.0, so the chip must be replaced or enabled. Turning off Secure Boot moves away from the requirements, memory is already at the required level, and every edition needs the same module.",
+    "acronyms": [
+      "TPM"
+    ],
+    "searchTerm": "Windows 11 TPM requirement",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A computer passes the Windows 11 check except for the firmware mode. Which setting must the technician change?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn on the legacy basic input/output system compatibility mode"
+        },
+        {
+          "id": "b",
+          "text": "Switch the firmware to UEFI mode and turn on Secure Boot"
+        },
+        {
+          "id": "c",
+          "text": "Turn on Fast Startup in the power settings"
+        },
+        {
+          "id": "d",
+          "text": "Set the boot order to the network first"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Windows 11 needs a Unified Extensible Firmware Interface with Secure Boot capable of being turned on. The legacy compatibility mode and Fast Startup are unrelated to the check, and the boot order only changes where setup finds its media.",
+    "acronyms": [
+      "UEFI"
+    ],
+    "searchTerm": "Windows 11 Secure Boot UEFI",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 3,
+    "stem": "A design lab needs one desktop that supports persistent memory modules and four physical processors. Which Windows 10 edition fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Windows 10 Home, the base edition for one computer"
+        },
+        {
+          "id": "b",
+          "text": "Windows 10 Pro, the business edition for a domain"
+        },
+        {
+          "id": "c",
+          "text": "Windows 10 Enterprise, the volume edition for a large fleet"
+        },
+        {
+          "id": "d",
+          "text": "Windows 10 Pro for Workstations"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Pro for Workstations is the only edition that lists persistent memory modules and support for four physical processors. Home, Pro and Enterprise stop at two processors and do not support persistent memory.",
+    "acronyms": [],
+    "searchTerm": "Pro for Workstations high memory",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A company with 5,000 desks wants one managed image, volume licensing and the full set of business features on every computer. Which edition is the normal choice?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Windows 11 Home"
+        },
+        {
+          "id": "b",
+          "text": "Windows 11 Home N"
+        },
+        {
+          "id": "c",
+          "text": "Windows 11 Enterprise"
+        },
+        {
+          "id": "d",
+          "text": "Windows 10 Pro"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Enterprise is the edition sold through volume licensing for large organisations, and it carries the full business feature set. Home editions lack domain and management features, and Windows 10 Pro is the older product with the Pro feature set, not the volume edition for this scale.",
+    "acronyms": [],
+    "searchTerm": "Enterprise volume licensing",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 3,
+    "stem": "A business owns 40 Windows 11 Home computers and buys Pro licences. What is the supported way to move each computer to Pro?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A clean install of Windows 11 Pro and a restore of the user data from a backup"
+        },
+        {
+          "id": "b",
+          "text": "An in-place upgrade with a Pro key, which keeps files and apps"
+        },
+        {
+          "id": "c",
+          "text": "A change of the edition name in the system settings"
+        },
+        {
+          "id": "d",
+          "text": "An upgrade to Enterprise first, then a step down to Pro"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Home moves up to Pro through an in-place upgrade with a valid Pro key, and the files and applications stay. A clean install is possible but not needed, the edition name is not a setting, and no edition steps down from Enterprise to Pro without a reinstall.",
+    "acronyms": [],
+    "searchTerm": "Home to Pro upgrade",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "A technician must join a Windows 10 computer to the company domain. Which edition is the lowest that allows this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Windows 10 Pro"
+        },
+        {
+          "id": "b",
+          "text": "Windows 10 Home"
+        },
+        {
+          "id": "c",
+          "text": "Windows 10 Home N"
+        },
+        {
+          "id": "d",
+          "text": "Windows 10 Home Single Language"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Domain join starts at Pro. The three Home variants all stop at workgroup membership, and the N and Single Language names only mark the media features or the language set of a Home licence.",
+    "acronyms": [],
+    "searchTerm": "Pro edition domain join",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 1,
+    "stem": "A new Windows 11 Pro computer is not joined to a company domain. Which network membership does it use by default?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A directory domain"
+        },
+        {
+          "id": "b",
+          "text": "A trusted forest"
+        },
+        {
+          "id": "c",
+          "text": "A workgroup"
+        },
+        {
+          "id": "d",
+          "text": "No membership at all"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A Windows computer that is not domain joined sits in a workgroup and shares its user accounts locally. A directory domain and a forest describe the domain side, and a workgroup is a membership, so the choice of none is wrong.",
+    "acronyms": [],
+    "searchTerm": "workgroup default Windows",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 3,
+    "stem": "A user at home runs Windows 11 Home and must reach an office computer with Remote Desktop. Which statement is true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The Home computer can host and accept the incoming session"
+        },
+        {
+          "id": "b",
+          "text": "The Home computer needs a Pro product key before it can connect at all"
+        },
+        {
+          "id": "c",
+          "text": "The Home computer can connect only to another Home computer"
+        },
+        {
+          "id": "d",
+          "text": "The Home computer can run the client but cannot host a session"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The client that starts the connection is included in every edition, and only the host needs Pro. Home cannot host a session, it needs no Pro key to connect, and the edition of the remote computer, not of the local one, decides what can be reached.",
+    "acronyms": [
+      "RDP"
+    ],
+    "searchTerm": "Remote Desktop client Home",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A computer has 4 gigabytes of memory and a processor that runs only 32-bit code. Windows 11 setup stops. Which requirement is not met?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The memory is below the minimum"
+        },
+        {
+          "id": "b",
+          "text": "The storage is below the minimum"
+        },
+        {
+          "id": "c",
+          "text": "The processor is not 64-bit"
+        },
+        {
+          "id": "d",
+          "text": "The graphics adapter is not supported"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Windows 11 needs a 64-bit processor, so a 32-bit-only chip is the blocker. 4 gigabytes meets the memory minimum, the stem gives no storage figure, and the graphics requirement is met by most modern adapters.",
+    "acronyms": [],
+    "searchTerm": "Windows 11 64-bit processor",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 3,
+    "stem": "A company moves 40 Windows 10 Pro computers to Windows 11 Pro. Which condition favours a clean install rather than an in-place upgrade?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The users must keep every installed application and all of its settings"
+        },
+        {
+          "id": "b",
+          "text": "Every computer passes the Windows 11 hardware check"
+        },
+        {
+          "id": "c",
+          "text": "The users keep their files on a network share"
+        },
+        {
+          "id": "d",
+          "text": "The computers carry unused software that the business wants removed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A clean install starts from an empty system, which suits a fleet that should lose old software. Keeping applications, passing the hardware check and storing files on a share all make the in-place upgrade easier, so none of them pushes toward a clean install.",
+    "acronyms": [],
+    "searchTerm": "clean install choice upgrade",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A manager compares Windows 11 Home with Windows 11 Pro. Which TWO features need Pro or a higher edition?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "BitLocker drive encryption"
+        },
+        {
+          "id": "b",
+          "text": "Device encryption"
+        },
+        {
+          "id": "c",
+          "text": "Joining a company domain"
+        },
+        {
+          "id": "d",
+          "text": "Installing applications from the Microsoft Store"
+        },
+        {
+          "id": "e",
+          "text": "Signing in with a PIN"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "BitLocker and domain join are Pro features. Device encryption, the store and PIN sign-in all work in Home, so they do not need the higher edition.",
+    "acronyms": [
+      "PIN"
+    ],
+    "searchTerm": "BitLocker domain Pro features",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "stem": "A technician checks a computer before a Windows 11 install. Which TWO are hardware requirements for Windows 11?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A Trusted Platform Module version 2.0"
+        },
+        {
+          "id": "b",
+          "text": "8 gigabytes of memory"
+        },
+        {
+          "id": "c",
+          "text": "Firmware that can run in UEFI mode with Secure Boot on"
+        },
+        {
+          "id": "d",
+          "text": "A separate graphics card"
+        },
+        {
+          "id": "e",
+          "text": "A 2 terabyte hard disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Windows 11 requires a version 2.0 module and a Unified Extensible Firmware Interface with Secure Boot support. Memory starts at 4 gigabytes, the graphics requirement is met by integrated adapters, and storage starts at 64 gigabytes.",
+    "acronyms": [
+      "TPM",
+      "UEFI"
+    ],
+    "searchTerm": "Windows 11 hardware requirements",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 3,
+    "stem": "A company in Europe receives Windows 11 Pro N licences. Which THREE statements about this edition are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It ships without the media playback and communication features"
+        },
+        {
+          "id": "b",
+          "text": "It exists mainly because of media law in some European markets"
+        },
+        {
+          "id": "c",
+          "text": "The missing features come back with the Media Feature Pack"
+        },
+        {
+          "id": "d",
+          "text": "It cannot join a company domain"
+        },
+        {
+          "id": "e",
+          "text": "It is available only in a 32-bit build"
+        },
+        {
+          "id": "f",
+          "text": "It adds BitLocker to the Home edition"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "explanation": "The N marks a build without the media parts, sold for legal reasons in some European markets, and the Media Feature Pack restores them. N is not tied to domain join, it comes in the same 64-bit builds as the standard edition, and it is not a Home edition with extra features.",
+    "acronyms": [],
+    "searchTerm": "N edition missing media pack",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 3,
+    "stem": "A company plans the move from Windows 10 to Windows 11. Which TWO upgrade paths keep the same edition?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Windows 10 Home to Windows 11 Home"
+        },
+        {
+          "id": "b",
+          "text": "Windows 10 Pro to Windows 11 Home"
+        },
+        {
+          "id": "c",
+          "text": "Windows 10 Pro to Windows 11 Pro"
+        },
+        {
+          "id": "d",
+          "text": "Windows 10 Enterprise to Windows 11 Pro"
+        },
+        {
+          "id": "e",
+          "text": "Windows 10 Home to Windows 11 Enterprise"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "An in-place upgrade keeps the edition, so Home goes to Home and Pro goes to Pro. A move to a lower edition or a jump over editions is not an upgrade path; it needs a clean install and the right licence.",
+    "acronyms": [],
+    "searchTerm": "supported Windows 11 upgrade paths",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Put the steps of an in-place upgrade from Windows 10 Pro to Windows 11 Pro in the order they run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Update drivers and firmware, then remove software that setup cannot keep"
+        },
+        {
+          "id": "s1",
+          "text": "Run the PC Health Check to confirm the hardware meets the Windows 11 requirements"
+        },
+        {
+          "id": "s5",
+          "text": "Sign in and let setup finish, then install the updates it offers"
+        },
+        {
+          "id": "s2",
+          "text": "Back up the files and record the product key"
+        },
+        {
+          "id": "s6",
+          "text": "Test the applications and devices, then confirm the activation state"
+        },
+        {
+          "id": "s4",
+          "text": "Start setup from the mounted installation file and choose to keep files and applications"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The hardware check comes first, because a failed check stops the whole plan. The backup and the product key are saved before anything changes, then drivers, firmware and blocking software are dealt with. Setup runs with the keep option, the first sign-in and updates complete the install, and a test with an activation check confirms the result.",
+    "partExplanations": {
+      "0": "The hardware check decides whether the upgrade can run at all.",
+      "1": "The backup and the product key are saved while the old system still works.",
+      "2": "Current drivers and firmware, and no blocking software, keep setup from failing or rolling back.",
+      "3": "The keep option is what preserves files and applications.",
+      "4": "The first sign-in and the updates finish the installation.",
+      "5": "A test of the applications and devices, plus the activation state, proves the upgrade worked."
+    },
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "in-place upgrade step order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each requirement to the Windows 10 edition that meets it with the least cost.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Join the computer to the company domain"
+        },
+        {
+          "id": "p2",
+          "text": "Use persistent memory modules and four physical processors"
+        },
+        {
+          "id": "p3",
+          "text": "Ship without the media playback features for a German office"
+        },
+        {
+          "id": "p4",
+          "text": "Run one managed image under volume licensing across 5,000 desks"
+        },
+        {
+          "id": "p5",
+          "text": "Browse the web and use email on one home computer"
+        },
+        {
+          "id": "p6",
+          "text": "Keep the edition when upgrading a Windows 10 Home laptop"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Windows 10 Home"
+        },
+        {
+          "id": "c2",
+          "text": "Windows 10 Pro"
+        },
+        {
+          "id": "c3",
+          "text": "Windows 10 Pro for Workstations"
+        },
+        {
+          "id": "c4",
+          "text": "Windows 10 Enterprise"
+        },
+        {
+          "id": "c5",
+          "text": "Windows 10 Pro N"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c3",
+        "p3": "c5",
+        "p4": "c4",
+        "p5": "c1",
+        "p6": "c1"
+      }
+    },
+    "explanation": "Domain join starts at Pro. Persistent memory and four processors need Pro for Workstations, the N build suits the market without media features, and volume licensing for a large fleet is Enterprise. A single home computer needs only Home, and a Windows 10 Home laptop upgrades to Home.",
+    "partExplanations": {
+      "p1": "Domain join is a Pro feature.",
+      "p2": "Only Pro for Workstations lists persistent memory and four processors.",
+      "p3": "The N build leaves out the media playback parts.",
+      "p4": "Enterprise is the volume-licensing edition for large fleets.",
+      "p5": "A browser and email need only the base edition.",
+      "p6": "An in-place upgrade keeps the edition, so Home goes to Home."
+    },
+    "acronyms": [],
+    "searchTerm": "Windows edition requirement match",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each feature or limit into the lowest Windows 11 edition that provides it.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "home",
+          "text": "Windows 11 Home"
+        },
+        {
+          "id": "pro",
+          "text": "Windows 11 Pro or higher"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Device encryption"
+        },
+        {
+          "id": "i2",
+          "text": "BitLocker drive encryption"
+        },
+        {
+          "id": "i3",
+          "text": "Remote Desktop host"
+        },
+        {
+          "id": "i4",
+          "text": "Group Policy Editor"
+        },
+        {
+          "id": "i5",
+          "text": "Joining a workgroup"
+        },
+        {
+          "id": "i6",
+          "text": "More than 128 gigabytes of memory"
+        },
+        {
+          "id": "i7",
+          "text": "Joining a company domain"
+        },
+        {
+          "id": "i8",
+          "text": "Signing in with a Microsoft account"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "home",
+        "i2": "pro",
+        "i3": "pro",
+        "i4": "pro",
+        "i5": "home",
+        "i6": "pro",
+        "i7": "pro",
+        "i8": "home"
+      }
+    },
+    "explanation": "Home keeps device encryption, workgroup membership and Microsoft account sign-in. BitLocker, the Remote Desktop host, the Group Policy Editor, domain join and memory above 128 gigabytes all start at Pro.",
+    "partExplanations": {
+      "i1": "Device encryption is the Home form of drive encryption.",
+      "i2": "BitLocker is a Pro feature.",
+      "i3": "Only Pro and higher can host a remote session.",
+      "i4": "The Group Policy Editor ships with Pro and higher.",
+      "i5": "Home computers can join a workgroup.",
+      "i6": "Home stops at 128 gigabytes of memory.",
+      "i7": "Domain join starts at Pro.",
+      "i8": "A Microsoft account works in every edition."
+    },
+    "acronyms": [],
+    "searchTerm": "Home versus Pro feature sort",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-3-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "1.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the Windows 10 edition that fits each request.",
+    "payload": {
+      "fields": [
+        {
+          "id": "studio",
+          "label": "A one-person studio needs a browser, email and a low licence cost",
+          "options": [
+            {
+              "id": "enterprise",
+              "text": "Windows 10 Enterprise"
+            },
+            {
+              "id": "home",
+              "text": "Windows 10 Home"
+            },
+            {
+              "id": "workstations",
+              "text": "Windows 10 Pro for Workstations"
+            }
+          ]
+        },
+        {
+          "id": "finance",
+          "label": "A finance team must join the domain and turn on BitLocker on each laptop",
+          "options": [
+            {
+              "id": "home",
+              "text": "Windows 10 Home"
+            },
+            {
+              "id": "enterprise",
+              "text": "Windows 10 Enterprise"
+            },
+            {
+              "id": "pro",
+              "text": "Windows 10 Pro"
+            }
+          ]
+        },
+        {
+          "id": "lab",
+          "label": "A lab desktop carries 4 terabytes of memory and persistent memory modules",
+          "options": [
+            {
+              "id": "pro",
+              "text": "Windows 10 Pro"
+            },
+            {
+              "id": "home",
+              "text": "Windows 10 Home"
+            },
+            {
+              "id": "pro-n",
+              "text": "Windows 10 Pro N"
+            },
+            {
+              "id": "workstations",
+              "text": "Windows 10 Pro for Workstations"
+            }
+          ]
+        },
+        {
+          "id": "fleet",
+          "label": "A 6,000-seat company wants one image and volume licensing for every desk",
+          "options": [
+            {
+              "id": "home",
+              "text": "Windows 10 Home"
+            },
+            {
+              "id": "enterprise",
+              "text": "Windows 10 Enterprise"
+            },
+            {
+              "id": "workstations",
+              "text": "Windows 10 Pro for Workstations"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "studio": "home",
+        "finance": "pro",
+        "lab": "workstations",
+        "fleet": "enterprise"
+      }
+    },
+    "explanation": "The studio needs only the base edition. The finance team needs domain join and BitLocker, which Pro supplies without the cost of Enterprise. The lab is the only request that needs persistent memory modules, and the 6,000-seat fleet fits the volume-licensing edition.",
+    "partExplanations": {
+      "studio": "A browser and email on one computer need only Home.",
+      "finance": "Domain join and BitLocker start at Pro.",
+      "lab": "Persistent memory is unique to Pro for Workstations.",
+      "fleet": "Volume licensing for a large fleet is Enterprise."
+    },
+    "acronyms": [],
+    "searchTerm": "choose Windows edition request",
+    "status": "approved"
+  }
+]

@@ -1,1 +1,728 @@
-[]
+[
+  {
+    "id": "a2-1-6-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 1,
+    "stem": "A user opens a folder in File Explorer and sees a spreadsheet listed as `budget` with no extension. Which File Explorer Options setting causes this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Hide extensions for known file types is turned on" },
+        { "id": "b", "text": "Show hidden files, folders, and drives is turned on" },
+        { "id": "c", "text": "Hide empty drives is turned on" },
+        { "id": "d", "text": "Always show icons, never thumbnails is turned on" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The hide-extensions option removes the part after the dot from names of known file types, so `budget.xlsx` shows as `budget`. Showing hidden files changes which files appear, not their names. Hiding empty drives and showing icons instead of thumbnails change what the folder view draws, not the file name.",
+    "acronyms": [],
+    "searchTerm": "file explorer hide extensions",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A user docks a laptop to an external monitor and wants the built-in screen to stay on when the lid closes. Which page holds this setting?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Settings > System > Display" },
+        { "id": "b", "text": "Settings > Personalization > Taskbar" },
+        { "id": "c", "text": "Control Panel > Power Options" },
+        { "id": "d", "text": "Control Panel > Ease of Access Center" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Power Options holds Choose what closing the lid does, where each power plan sets its own lid action. The Display page sets resolution, scale and monitor arrangement. The Taskbar page and the Ease of Access Center hold no lid setting.",
+    "acronyms": [],
+    "searchTerm": "power options lid close action",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A technician must copy a log file in `C:\\ProgramData\\AppLogs` that File Explorer does not list. Which File Explorer Options setting makes the file appear?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Turn on Show hidden files, folders, and drives" },
+        { "id": "b", "text": "Turn on Hide extensions for known file types" },
+        { "id": "c", "text": "Set Open File Explorer to: This PC" },
+        { "id": "d", "text": "Turn on Hide empty drives in the Computer folder" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The ProgramData folder carries the hidden attribute, so File Explorer skips it and everything under it until hidden items are shown. Hiding extensions changes names, not visibility. The start location and the empty-drive option change what the navigation pane lists, not which files a folder shows.",
+    "acronyms": ["PC"],
+    "searchTerm": "show hidden files file explorer",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A desktop PC starts quickly after a shutdown but slowly after a restart. Which power setting explains the difference?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Sleep is set to start after 30 minutes" },
+        { "id": "b", "text": "Hibernate is turned on for the power plan" },
+        { "id": "c", "text": "The power plan is set to High performance" },
+        { "id": "d", "text": "Turn on fast startup is selected" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Fast startup writes the kernel session to a file at shutdown, so the next start loads that file, while a restart skips the feature and runs a full start. Sleep and hibernate keep a session for later use and do not change start time. A performance power plan changes clock and device behavior, not the boot path.",
+    "acronyms": ["PC"],
+    "searchTerm": "fast startup shutdown restart",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 1,
+    "stem": "A program has no entry in Settings > Apps, but the user must remove it. Which Control Panel page lists installed programs and offers their uninstall buttons?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Devices and Printers" },
+        { "id": "b", "text": "Programs and Features" },
+        { "id": "c", "text": "Administrative Tools" },
+        { "id": "d", "text": "Indexing Options" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Programs and Features lists classic desktop programs with Change and Uninstall actions, and it also holds Turn Windows features on or off. Devices and Printers is for hardware, Administrative Tools holds management shortcuts, and Indexing Options sets the search index.",
+    "acronyms": [],
+    "searchTerm": "programs and features uninstall",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A headset is plugged in, but sound still comes from the monitor speakers. Which page sets the headset as the default playback device?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Control Panel > Devices and Printers" },
+        { "id": "b", "text": "Control Panel > Device Manager" },
+        { "id": "c", "text": "Control Panel > Sound" },
+        { "id": "d", "text": "Settings > System > Storage" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The Playback tab on the Sound page lists every output and marks the default, which is what routes audio. Devices and Printers shows attached devices but has no audio routing. Device Manager shows the driver state, and the Storage page manages drives and cleanup.",
+    "acronyms": [],
+    "searchTerm": "default playback device sound",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A mail profile is damaged, and the technician must open the profile list to build a new one. Which Control Panel page holds it?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Control Panel > Internet Options" },
+        { "id": "b", "text": "Control Panel > User Accounts" },
+        { "id": "c", "text": "Control Panel > Programs and Features" },
+        { "id": "d", "text": "Control Panel > Mail" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The Mail page opens Mail Setup, where Show Profiles lists, adds and removes profiles for the desktop mail client. Internet Options holds browser settings, User Accounts holds sign-in and account type settings, and Programs and Features holds installed programs.",
+    "acronyms": [],
+    "searchTerm": "mail profile setup control panel",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 3,
+    "stem": "Search cannot find any file saved in `D:\\Projects`. A technician must add that folder to the search index. Which page is used?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "File Explorer Options > View" },
+        { "id": "b", "text": "Indexing Options" },
+        { "id": "c", "text": "Programs and Features" },
+        { "id": "d", "text": "Settings > System > Storage" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Indexing Options lists the locations that search reads, and Modify adds a folder to that list. The View tab of File Explorer Options only changes how a folder is drawn. Programs and Features and the Storage page do not control which locations search reads.",
+    "acronyms": [],
+    "searchTerm": "indexing options add folder",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 1,
+    "stem": "A laptop moved to a new office shows the wrong time. A technician must set the time zone by hand. Which Settings page holds that control?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Time & Language > Date & time" },
+        { "id": "b", "text": "Personalization > Taskbar" },
+        { "id": "c", "text": "Update & Security > Windows Update" },
+        { "id": "d", "text": "Accounts > Sign-in options" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Date & time holds the manual time zone list and the automatic time zone switch. The Taskbar page changes how the clock looks, not the zone it uses. Windows Update and Sign-in options hold no clock setting.",
+    "acronyms": [],
+    "searchTerm": "change time zone settings",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A user must clear a stuck print job and make the office printer the default. Which Control Panel page opens that printer queue and its default setting?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Indexing Options" },
+        { "id": "b", "text": "Programs and Features" },
+        { "id": "c", "text": "Administrative Tools" },
+        { "id": "d", "text": "Devices and Printers" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A right-click on a printer in Devices and Printers opens the queue, where a job is cancelled, and offers Set as default printer. Indexing Options sets search locations, Programs and Features handles installed programs, and Administrative Tools opens management shortcuts.",
+    "acronyms": [],
+    "searchTerm": "devices and printers default",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 1,
+    "stem": "A technician needs one folder of shortcuts that opens Event Viewer, Services and Computer Management. Which page provides it?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Settings > Apps > Installed apps" },
+        { "id": "b", "text": "Control Panel > Devices and Printers" },
+        { "id": "c", "text": "Control Panel > Administrative Tools" },
+        { "id": "d", "text": "Control Panel > Programs and Features" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Administrative Tools holds those management shortcuts in one folder. Installed apps lists the software on the PC, Devices and Printers shows hardware, and Programs and Features lists what can be uninstalled or turned on.",
+    "acronyms": ["PC"],
+    "searchTerm": "administrative tools shortcuts",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 3,
+    "stem": "A workstation runs out of memory when a large file is opened. The technician must raise the size of the paging file. Which path reaches that setting?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "System > Advanced system settings > Performance > Advanced" },
+        { "id": "b", "text": "System > About > Device specifications" },
+        { "id": "c", "text": "Power Options > Advanced settings" },
+        { "id": "d", "text": "Windows Defender Firewall > Advanced settings" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The virtual memory button sits under Performance Options on the Advanced tab of System Properties. The About page only reports the installed memory and processor. Power advanced settings tune power use, and the firewall's advanced settings filter traffic.",
+    "acronyms": [],
+    "searchTerm": "virtual memory paging file size",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 3,
+    "stem": "A legacy company site must be trusted so the browser stops blocking its download. Which page adds the site to the trusted zone?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Internet Options > General" },
+        { "id": "b", "text": "Network and Sharing Center" },
+        { "id": "c", "text": "Internet Options > Security" },
+        { "id": "d", "text": "Windows Defender Firewall > Allowed apps" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The Security tab of Internet Options holds the zone list, and Sites adds an address to the trusted zone. The General tab sets the home page and startup behavior. Network and Sharing Center shows connections, and the firewall's allowed-apps list controls traffic, not browser trust.",
+    "acronyms": [],
+    "searchTerm": "internet options trusted sites",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A driver update broke a laptop, and the user needs one week without new updates. Which page holds the control that pauses updates?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "System > About" },
+        { "id": "b", "text": "Programs and Features > Turn Windows features on or off" },
+        { "id": "c", "text": "Time & Language > Date & time" },
+        { "id": "d", "text": "Update & Security > Windows Update" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The Windows Update page offers Pause updates for 7 days and then resumes on its own. The About page only reports system details. Turning Windows features on or off adds or removes optional components, and the date and time settings do not touch updates.",
+    "acronyms": [],
+    "searchTerm": "pause windows updates week",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A user with low vision needs larger text everywhere, without losing workspace to a lower resolution. Which page changes text size?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "System > Display > Display resolution" },
+        { "id": "b", "text": "Ease of Access > Display" },
+        { "id": "c", "text": "Personalization > Background" },
+        { "id": "d", "text": "Time & Language > Language" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The Display page under Ease of Access holds the Make text bigger slider, and Windows 11 keeps the same control under Accessibility. Lowering the resolution enlarges everything but smears it and cuts the workspace. Background and Language hold no text size control.",
+    "acronyms": [],
+    "searchTerm": "make text bigger display",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 3,
+    "stem": "A video call app reports that no camera is found, but the built-in camera works in another app. Which Settings page holds the switch for app camera access?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Privacy > Camera" },
+        { "id": "b", "text": "System > Display" },
+        { "id": "c", "text": "Apps > Default apps" },
+        { "id": "d", "text": "Devices > Bluetooth & devices" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The Camera page under Privacy turns access on or off for all apps and then for each app, so one app can be blocked while another still works. Display and Default apps hold no device permission. The Bluetooth & devices page manages connections, not access to the camera.",
+    "acronyms": [],
+    "searchTerm": "camera access apps privacy",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A user wants the This PC icon to appear on the desktop. Which page holds Desktop icon settings?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "System > Storage" },
+        { "id": "b", "text": "File Explorer Options > General" },
+        { "id": "c", "text": "Personalization > Themes" },
+        { "id": "d", "text": "Ease of Access > Display" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Themes holds Desktop icon settings, where the This PC and Recycle Bin icons are switched on. The Storage page manages drive space. File Explorer Options controls the folder view, and the Ease of Access page controls text size and contrast.",
+    "acronyms": ["PC"],
+    "searchTerm": "desktop icon settings themes",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "The Game Bar opens whenever a user presses the Windows key and G during a game. Which Settings page turns it off?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Apps > Installed apps" },
+        { "id": "b", "text": "System > Multitasking" },
+        { "id": "c", "text": "Personalization > Colors" },
+        { "id": "d", "text": "Gaming > Xbox Game Bar" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The Xbox Game Bar page under Gaming holds the switch that opens the bar with the shortcut. Installed apps removes software rather than changing the shortcut. Multitasking and Colors hold no game bar control.",
+    "acronyms": [],
+    "searchTerm": "turn off game bar",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A technician sets up a laptop for travel. Which TWO settings are found in Power Options?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The action taken when the lid closes" },
+        { "id": "b", "text": "The default playback device" },
+        { "id": "c", "text": "The time before the display turns off" },
+        { "id": "d", "text": "The time zone the clock uses" },
+        { "id": "e", "text": "The picture shown on the lock screen" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "Power Options sets the display and sleep timeouts and the lid action for each plan. The playback device belongs to Sound, the time zone to Date & time, and the lock screen picture to Personalization.",
+    "acronyms": [],
+    "searchTerm": "power options settings travel",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A technician must make File Explorer show hidden items and the full file name of each file. Which TWO File Explorer Options settings do this?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Turn on Hide protected operating system files" },
+        { "id": "b", "text": "Turn on Show hidden files, folders, and drives" },
+        { "id": "c", "text": "Set Open File Explorer to: This PC" },
+        { "id": "d", "text": "Clear Hide extensions for known file types" },
+        { "id": "e", "text": "Turn on Display file icon on thumbnails" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "Showing hidden items makes marked files appear, and clearing the hide-extensions option puts the extension back in every name. Hiding protected operating system files does the opposite of the first goal. The start location and the thumbnail icon option change the view, not visibility or names.",
+    "acronyms": ["PC"],
+    "searchTerm": "file explorer options hidden extensions",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "stem": "A consultant works in two offices in different time zones and wants the clock to stay right with no manual change. Which TWO settings on the Date & time page are needed?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Set time automatically" },
+        { "id": "b", "text": "Show seconds in the system tray clock" },
+        { "id": "c", "text": "Use a 24-hour clock" },
+        { "id": "d", "text": "Show the date in the system tray" },
+        { "id": "e", "text": "Set time zone automatically" }
+      ]
+    },
+    "answer": { "correct": ["a", "e"] },
+    "explanation": "One switch syncs the clock to a time server and the other moves it to the local zone, and the zone switch needs location access to work. The format choices change how the clock reads, not its time. Each extra display option leaves the clock to drift after a move.",
+    "acronyms": [],
+    "searchTerm": "automatic time zone setting",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["1.6"],
+    "difficulty": 3,
+    "stem": "A technician uses Control Panel's Programs and Features page. Which TWO jobs are done there?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Set the default printer for the user" },
+        { "id": "b", "text": "Change the time zone" },
+        { "id": "c", "text": "Uninstall a desktop program" },
+        { "id": "d", "text": "Turn a Windows feature such as the print service on or off" },
+        { "id": "e", "text": "Add a mail profile" }
+      ]
+    },
+    "answer": { "correct": ["c", "d"] },
+    "explanation": "The page lists installed programs with an Uninstall action and links to Turn Windows features on or off for optional components. The default printer belongs to Devices and Printers, the time zone to Date & time, and mail profiles to the Mail page.",
+    "acronyms": [],
+    "searchTerm": "programs and features tasks",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Choose the Windows page that holds each setting.",
+    "payload": {
+      "fields": [
+        {
+          "id": "lid",
+          "label": "Change the action that runs when the laptop lid closes",
+          "options": [
+            { "id": "power", "text": "Power Options" },
+            { "id": "sound", "text": "Sound" },
+            { "id": "mail", "text": "Mail" }
+          ]
+        },
+        {
+          "id": "index",
+          "label": "Add the projects folder on drive D to the list that search reads",
+          "options": [
+            { "id": "indexing", "text": "Indexing Options" },
+            { "id": "programs", "text": "Programs and Features" },
+            { "id": "explorer", "text": "File Explorer Options" }
+          ]
+        },
+        {
+          "id": "profile",
+          "label": "Build a second mail profile for a shared workstation",
+          "options": [
+            { "id": "user", "text": "User Accounts" },
+            { "id": "mailbox", "text": "Mail" },
+            { "id": "internet", "text": "Internet Options" }
+          ]
+        },
+        {
+          "id": "headset",
+          "label": "Make the wired headset the device that plays all audio",
+          "options": [
+            { "id": "audio", "text": "Sound" },
+            { "id": "printers", "text": "Devices and Printers" },
+            { "id": "system", "text": "System" }
+          ]
+        },
+        {
+          "id": "pagefile",
+          "label": "Raise the size of the paging file on a workstation",
+          "options": [
+            { "id": "power", "text": "Power Options" },
+            { "id": "advanced", "text": "System" },
+            { "id": "storage", "text": "Indexing Options" }
+          ]
+        },
+        {
+          "id": "zone",
+          "label": "Trust the company intranet address so its download is allowed",
+          "options": [
+            { "id": "browser", "text": "Internet Options" },
+            { "id": "firewall", "text": "Windows Defender Firewall" },
+            { "id": "network", "text": "Network and Sharing Center" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "lid": "power",
+        "index": "indexing",
+        "profile": "mailbox",
+        "headset": "audio",
+        "pagefile": "advanced",
+        "zone": "browser"
+      }
+    },
+    "explanation": "Each task names the page that owns the control: Power Options for the lid action, Indexing Options for search locations, Mail for profiles, Sound for the default playback device, System for virtual memory, and Internet Options for trusted sites. The other choices on each row open pages for hardware, printing, firewall rules or network status, and none of them holds the named setting.",
+    "partExplanations": {
+      "lid": "The lid action is set for each power plan in Power Options.",
+      "index": "Indexing Options lists the folders that search reads.",
+      "profile": "The Mail page opens Mail Setup, where profiles are listed.",
+      "headset": "The Playback tab on the Sound page marks the default device.",
+      "pagefile": "Virtual memory sits under Performance in System properties.",
+      "zone": "The Security tab of Internet Options holds the trusted zone."
+    },
+    "acronyms": [],
+    "searchTerm": "windows settings page match",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each Control Panel page to the job it does.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "Devices and Printers" },
+        { "id": "p2", "text": "Programs and Features" },
+        { "id": "p3", "text": "Administrative Tools" },
+        { "id": "p4", "text": "Indexing Options" },
+        { "id": "p5", "text": "User Accounts" },
+        { "id": "p6", "text": "Windows Defender Firewall" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "Open Event Viewer, Services and Computer Management" },
+        { "id": "c2", "text": "Clear a stuck print job and set the default printer" },
+        { "id": "c3", "text": "Choose which folders search reads" },
+        { "id": "c4", "text": "Uninstall a program or turn a Windows feature on" },
+        { "id": "c5", "text": "Allow a program through the firewall" },
+        { "id": "c6", "text": "Change a local account type and its picture" }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c4",
+        "p3": "c1",
+        "p4": "c3",
+        "p5": "c6",
+        "p6": "c5"
+      }
+    },
+    "explanation": "Devices and Printers manages printers and their jobs, Programs and Features manages installed software, and Administrative Tools holds the management shortcuts. Indexing Options sets the search locations, User Accounts manages local accounts, and the firewall page decides which programs may pass traffic.",
+    "partExplanations": {
+      "p1": "Printers, their queues and the default printer live here.",
+      "p2": "Installed programs and optional Windows features are managed here.",
+      "p3": "This folder holds the shortcuts to the management consoles.",
+      "p4": "This page lists the locations that are indexed for search.",
+      "p5": "Account type, name and picture are changed here.",
+      "p6": "Allowed apps and port rules are set here."
+    },
+    "acronyms": [],
+    "searchTerm": "control panel page job match",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["1.6"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each setting into the page that holds it.",
+    "payload": {
+      "buckets": [
+        { "id": "file", "text": "File Explorer Options" },
+        { "id": "power", "text": "Power Options" },
+        { "id": "privacy", "text": "Privacy" },
+        { "id": "time", "text": "Time & Language" }
+      ],
+      "items": [
+        { "id": "i1", "text": "Hide extensions for known file types" },
+        { "id": "i2", "text": "Choose what closing the lid does" },
+        { "id": "i3", "text": "Camera access for apps" },
+        { "id": "i4", "text": "Change the display language" },
+        { "id": "i5", "text": "Show hidden files, folders, and drives" },
+        { "id": "i6", "text": "Turn on fast startup" },
+        { "id": "i7", "text": "Microphone access for apps" },
+        { "id": "i8", "text": "Set time zone automatically" }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "file",
+        "i2": "power",
+        "i3": "privacy",
+        "i4": "time",
+        "i5": "file",
+        "i6": "power",
+        "i7": "privacy",
+        "i8": "time"
+      }
+    },
+    "explanation": "File Explorer Options holds the view settings for names and hidden items. Power Options holds the lid action and the startup and sleep behavior. The Privacy page holds the app permission switches for camera and microphone, and Time & Language holds the language and clock zone controls.",
+    "partExplanations": {
+      "i1": "The View tab of File Explorer Options hides or shows extensions.",
+      "i2": "The lid action is a power plan setting.",
+      "i3": "App access to the camera is a privacy permission.",
+      "i4": "Display language is a Time & Language setting.",
+      "i5": "Hidden items are a File Explorer Options view setting.",
+      "i6": "Fast startup is selected in Power Options.",
+      "i7": "App access to the microphone is a privacy permission.",
+      "i8": "The automatic time zone switch is on the Date & time page."
+    },
+    "acronyms": [],
+    "searchTerm": "windows settings page sort",
+    "status": "approved"
+  },
+  {
+    "id": "a2-1-6-hotspot-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": ["1.6"],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "A Windows 11 PC needs three changes: stop apps from using the camera, turn the screen off after five minutes, and change the desktop background. Select each Settings category that leads to one of those pages.",
+    "payload": {
+      "width": 480,
+      "height": 140,
+      "nodes": [
+        { "id": "n1", "x": 8, "y": 20, "w": 108, "h": 40, "text": "System" },
+        { "id": "n2", "x": 124, "y": 20, "w": 108, "h": 40, "text": "Bluetooth & devices" },
+        { "id": "n3", "x": 240, "y": 20, "w": 108, "h": 40, "text": "Network & Internet" },
+        { "id": "n4", "x": 356, "y": 20, "w": 108, "h": 40, "text": "Personalization" },
+        { "id": "n5", "x": 8, "y": 80, "w": 108, "h": 40, "text": "Apps" },
+        { "id": "n6", "x": 124, "y": 80, "w": 108, "h": 40, "text": "Accounts" },
+        { "id": "n7", "x": 240, "y": 80, "w": 108, "h": 40, "text": "Privacy & security" },
+        { "id": "n8", "x": 356, "y": 80, "w": 108, "h": 40, "text": "Time & language" }
+      ],
+      "spots": [
+        { "id": "s1", "x": 8, "y": 20, "w": 108, "h": 40, "name": "System" },
+        { "id": "s2", "x": 124, "y": 20, "w": 108, "h": 40, "name": "Bluetooth & devices" },
+        { "id": "s3", "x": 240, "y": 20, "w": 108, "h": 40, "name": "Network & Internet" },
+        { "id": "s4", "x": 356, "y": 20, "w": 108, "h": 40, "name": "Personalization" },
+        { "id": "s5", "x": 8, "y": 80, "w": 108, "h": 40, "name": "Apps" },
+        { "id": "s6", "x": 124, "y": 80, "w": 108, "h": 40, "name": "Accounts" },
+        { "id": "s7", "x": 240, "y": 80, "w": 108, "h": 40, "name": "Privacy & security" },
+        { "id": "s8", "x": 356, "y": 80, "w": 108, "h": 40, "name": "Time & language" }
+      ]
+    },
+    "answer": { "selected": ["s1", "s4", "s7"] },
+    "explanation": "Power & sleep sits under System, the desktop background sits under Personalization, and the camera permission sits under Privacy & security. Devices, Network & Internet, Apps, Accounts and Time & language hold none of these three controls.",
+    "partExplanations": {
+      "s1": "System holds Power & sleep, where the screen timeout is set.",
+      "s4": "Personalization holds Background for the desktop picture.",
+      "s7": "Privacy & security holds the Camera permission for apps."
+    },
+    "acronyms": ["PC"],
+    "searchTerm": "settings category for task",
+    "status": "approved"
+  }
+]
