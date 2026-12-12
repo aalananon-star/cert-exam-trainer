@@ -1,0 +1,184 @@
+[
+  {
+    "id": "a2-2-social-engineering",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Social engineering attacks",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "meaning": [
+      "Social engineering attacks people instead of systems. The attacker uses trust, hurry or fear to get information or access."
+    ],
+    "rule": [
+      "Phishing uses a false message to get a password, payment or click. By voice it is vishing, and by text message smishing. A printed or shared square code can also lead to a false page.",
+      "Spear phishing is aimed at a chosen person or group with real details. Whaling is aimed at senior leaders.",
+      "Business email compromise (BEC) poses as a leader or supplier to get money moved.",
+      "Impersonation is pretending to be someone with a right to access. Tailgating is following a worker through a secured door.",
+      "Shoulder surfing is watching someone type or read. Dumpster diving is searching the bins.",
+      "Defenses are checking through a known channel, not holding doors for strangers, shredding and privacy screens."
+    ],
+    "example": {
+      "intro": "A front desk worker handles three odd events in a week.",
+      "table": {
+        "caption": "Event and response",
+        "head": [
+          "Event",
+          "Response"
+        ],
+        "rows": [
+          [
+            "A caller asks for a password to fix a fault",
+            "End the call and ring the help desk on its listed number"
+          ],
+          [
+            "A stranger with boxes asks to be let through",
+            "Send the visitor to sign in"
+          ],
+          [
+            "A message asks to change a supplier's bank account",
+            "Confirm with the supplier by a known contact"
+          ]
+        ]
+      },
+      "steps": [
+        "Each request is checked by a route the attacker does not control.",
+        "Pressure to act quickly is treated as a warning sign.",
+        "The events are reported even when nothing was lost."
+      ]
+    },
+    "trap": {
+      "wrong": "A message that comes from a known colleague's name is safe.",
+      "why": "Names and addresses can be faked, and real accounts can be taken over. Check unusual requests another way."
+    },
+    "checkIds": [
+      "a2-2-5-mcq-001",
+      "a2-2-5-mcq-002",
+      "a2-2-5-mcq-003",
+      "a2-2-5-mcq-004",
+      "a2-2-5-mcq-006"
+    ]
+  },
+  {
+    "id": "a2-2-network-attacks",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Attacks on networks and applications",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "meaning": [
+      "Technical threats aim at the path between systems, at passwords or at weak applications."
+    ],
+    "rule": [
+      "A denial of service (DoS) attack overwhelms a service. A distributed denial of service (DDoS) attack does it from many machines.",
+      "An evil twin is a false access point with a familiar name. An on-path attack sits between two parties and reads or changes traffic.",
+      "Spoofing fakes an identity, such as a sender address.",
+      "A brute-force attack tries every combination. A dictionary attack tries likely words. Long passwords and lockouts help.",
+      "Structured Query Language (SQL) injection sends database commands through an input field.",
+      "Cross-site scripting (XSS) makes a site deliver an attacker's script to other visitors.",
+      "Input checking defends against both of these application attacks."
+    ],
+    "example": {
+      "intro": "An operations team reads its alerts after a busy night.",
+      "table": {
+        "caption": "Alert and name",
+        "head": [
+          "What was seen",
+          "Threat"
+        ],
+        "rows": [
+          [
+            "One account tried thousands of common words",
+            "Dictionary attack"
+          ],
+          [
+            "Flood of requests from many countries",
+            "Distributed denial of service"
+          ],
+          [
+            "A quote character in a search field returned database errors",
+            "SQL injection attempt"
+          ]
+        ]
+      },
+      "steps": [
+        "The account is locked and its owner is told to change the password.",
+        "The provider is asked to filter the flood.",
+        "The developers are given the input that caused the error."
+      ]
+    },
+    "trap": {
+      "wrong": "A denial of service attack is mainly meant to steal data.",
+      "why": "Its aim is to make a service unavailable, although it can be used to distract from another attack."
+    },
+    "checkIds": [
+      "a2-2-5-mcq-009",
+      "a2-2-5-mcq-010",
+      "a2-2-5-mcq-013",
+      "a2-2-5-mcq-016",
+      "a2-2-5-mcq-017"
+    ]
+  },
+  {
+    "id": "a2-2-vulnerabilities-threat-sources",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Vulnerabilities, insiders and supply chains",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "meaning": [
+      "A vulnerability is a weakness that a threat can use. Many are ordinary maintenance gaps."
+    ],
+    "rule": [
+      "Unpatched systems have known weaknesses with fixes that were not applied.",
+      "End-of-life (EOL) systems get no more fixes. Non-compliant systems do not meet the company's rules.",
+      "A system without antivirus or a firewall is unprotected.",
+      "Personal devices used for work, called bring your own device (BYOD), can be outside company control.",
+      "A zero-day attack uses a weakness before a fix exists.",
+      "An insider threat is a person with legitimate access who misuses it or makes a serious mistake.",
+      "A supply chain attack reaches victims through a supplier's software, hardware or build process."
+    ],
+    "example": {
+      "intro": "A review lists weaknesses on a small network.",
+      "table": {
+        "caption": "Weakness and action",
+        "head": [
+          "Weakness",
+          "Action"
+        ],
+        "rows": [
+          [
+            "A printer server past its end date",
+            "Replace it"
+          ],
+          [
+            "Personal phones with company mail",
+            "Enrol them or restrict access"
+          ],
+          [
+            "A departing worker still has all file rights",
+            "Remove access on the last day"
+          ]
+        ]
+      },
+      "steps": [
+        "The oldest system is handled first.",
+        "A written rule states what personal devices must have.",
+        "Access removal becomes part of the leaving checklist."
+      ]
+    },
+    "trap": {
+      "wrong": "A zero-day attack is one that happens on the day a patch is released.",
+      "why": "It uses a weakness for which the vendor has had no time to release a fix."
+    },
+    "checkIds": [
+      "a2-2-5-mcq-011",
+      "a2-2-5-mcq-012",
+      "a2-2-5-mcq-014",
+      "a2-2-5-mcq-015",
+      "a2-2-5-mcq-018"
+    ]
+  }
+]

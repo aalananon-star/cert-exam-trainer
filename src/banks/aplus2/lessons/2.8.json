@@ -1,0 +1,189 @@
+[
+  {
+    "id": "a2-2-mobile-locks-encryption",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Screen locks and device encryption",
+    "objectiveIds": [
+      "2.8"
+    ],
+    "meaning": [
+      "A phone is easy to lose. A screen lock and encryption decide whether the finder can reach the data."
+    ],
+    "rule": [
+      "A swipe lock only stops accidental touches. It gives no security.",
+      "A pattern is traced on the screen. A personal identification number (PIN) is typed. Longer codes are stronger.",
+      "Fingerprint and face unlock are convenient. The PIN stays as the fallback, for example after a restart or repeated failed scans.",
+      "Device encryption makes the stored data unreadable without the unlock secret.",
+      "A screen lock timeout locks an idle phone.",
+      "A limit on failed log-in attempts can delay further tries or wipe the device."
+    ],
+    "example": {
+      "intro": "A courier company sets up its new phones.",
+      "table": {
+        "caption": "Setting and purpose",
+        "head": [
+          "Setting",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "Six-digit PIN",
+            "A secret that is hard to guess"
+          ],
+          [
+            "Lock after one minute",
+            "Limits use of an unattended phone"
+          ],
+          [
+            "Wipe after ten failures",
+            "Stops endless guessing"
+          ],
+          [
+            "Encryption on",
+            "Protects the stored data"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician applies the settings by profile.",
+        "One phone is tested by entering wrong codes.",
+        "Drivers are told that the PIN is needed after a restart."
+      ]
+    },
+    "trap": {
+      "wrong": "A face scan means the phone no longer needs a PIN.",
+      "why": "The PIN is the fallback and is asked for in some cases, so it must still be strong."
+    },
+    "checkIds": [
+      "a2-2-8-mcq-002",
+      "a2-2-8-mcq-003",
+      "a2-2-8-mcq-006",
+      "a2-2-8-mcq-007",
+      "a2-2-8-mcq-015"
+    ]
+  },
+  {
+    "id": "a2-2-mobile-patching-security",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Updates, protection software and profiles",
+    "objectiveIds": [
+      "2.8"
+    ],
+    "meaning": [
+      "A managed phone stays safe when it is current, limited to trusted software and configured the same way as the others."
+    ],
+    "rule": [
+      "Apply operating system and app updates. Replace a device that no longer receives them.",
+      "Endpoint security software such as antivirus and anti-malware looks for harmful apps.",
+      "A content filter blocks unwanted categories of sites.",
+      "A configuration profile installs settings and certificates that the user cannot change.",
+      "Mobile device management (MDM) sends profiles to many devices and can require a lock, encryption or an approved app list.",
+      "A managed app store or list limits installs to approved apps."
+    ],
+    "example": {
+      "intro": "A library lends tablets to readers.",
+      "table": {
+        "caption": "Control and aim",
+        "head": [
+          "Control",
+          "Aim"
+        ],
+        "rows": [
+          [
+            "Approved app list",
+            "No unknown apps"
+          ],
+          [
+            "Content filter",
+            "No adult sites"
+          ],
+          [
+            "Automatic updates",
+            "Known flaws closed"
+          ],
+          [
+            "Profile with wireless settings",
+            "Same setup on every tablet"
+          ]
+        ]
+      },
+      "steps": [
+        "One profile is made and applied to all tablets.",
+        "A test tablet confirms that other apps cannot be installed.",
+        "A monthly report shows which tablets are behind on updates."
+      ]
+    },
+    "trap": {
+      "wrong": "A phone from a trusted maker needs no updates.",
+      "why": "New flaws are found after sale. Without updates they stay open."
+    },
+    "checkIds": [
+      "a2-2-8-mcq-005",
+      "a2-2-8-mcq-009",
+      "a2-2-8-mcq-010",
+      "a2-2-8-mcq-013",
+      "a2-2-8-mcq-016"
+    ]
+  },
+  {
+    "id": "a2-2-mobile-loss-ownership",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Lost devices, backup and ownership",
+    "objectiveIds": [
+      "2.8"
+    ],
+    "meaning": [
+      "Plans for loss and for leavers depend on who owns the device and what is backed up."
+    ],
+    "rule": [
+      "A locator application shows the last known position of a device.",
+      "A remote wipe erases data when the device is connected to the service. It can erase everything or only the work part.",
+      "Remote backup applications keep a copy of data so that a lost or broken phone can be replaced.",
+      "Bring your own device (BYOD) means staff use personal phones. Corporate-owned devices belong to the company, which controls them fully.",
+      "A work profile separates company data, so it can be removed without touching personal photos.",
+      "The written policy says what the company may see and erase on a personal device."
+    ],
+    "example": {
+      "intro": "Two people report lost phones on the same day.",
+      "table": {
+        "caption": "Ownership and action",
+        "head": [
+          "Phone",
+          "Owner",
+          "Action"
+        ],
+        "rows": [
+          [
+            "Sales phone",
+            "Company",
+            "Locate, then wipe the whole device"
+          ],
+          [
+            "Teacher phone",
+            "Staff member",
+            "Remove only the work profile"
+          ]
+        ]
+      },
+      "steps": [
+        "The company phone is erased because it holds only company data.",
+        "The personal phone keeps its private content.",
+        "Both replacements are restored from backup where it exists."
+      ]
+    },
+    "trap": {
+      "wrong": "A remote wipe works on a phone that is switched off.",
+      "why": "The command waits until the phone connects. Encryption protects the data in the meantime."
+    },
+    "checkIds": [
+      "a2-2-8-mcq-001",
+      "a2-2-8-mcq-004",
+      "a2-2-8-mcq-011",
+      "a2-2-8-mcq-012",
+      "a2-2-8-mcq-018"
+    ]
+  }
+]

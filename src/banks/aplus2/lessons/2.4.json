@@ -1,0 +1,187 @@
+[
+  {
+    "id": "a2-2-malware-delivery-types",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "How malware arrives and what it does",
+    "objectiveIds": [
+      "2.4"
+    ],
+    "meaning": [
+      "Malware is software made to harm or to act against the user. The name often describes how it spreads or what it does, and one sample can fit more than one."
+    ],
+    "rule": [
+      "A virus attaches to files and spreads when they run. A boot sector virus infects the area that starts the operating system.",
+      "A Trojan looks useful but carries something harmful, such as remote access.",
+      "Ransomware encrypts files and demands payment.",
+      "Adware shows unwanted advertisements. A potentially unwanted program (PUP) is software the user did not really choose, often bundled with a free download.",
+      "Spyware collects information about the user. A keylogger records what is typed. Stalkerware lets another person watch someone's location and messages.",
+      "A cryptominer uses the processor to earn digital money for someone else."
+    ],
+    "example": {
+      "intro": "A technician sorts four help desk tickets.",
+      "table": {
+        "caption": "Symptom and type",
+        "head": [
+          "Symptom",
+          "Likely type"
+        ],
+        "rows": [
+          [
+            "Files renamed and a payment demand",
+            "Ransomware"
+          ],
+          [
+            "New toolbar after installing a free tool",
+            "Potentially unwanted program"
+          ],
+          [
+            "Fans loud while the computer is idle",
+            "Cryptominer"
+          ],
+          [
+            "Bank account used after typing on a shared computer",
+            "Keylogger"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician disconnects any computer that may be spreading.",
+        "The type guides what to check next, such as backups or changed passwords.",
+        "The findings are reported to the security team."
+      ]
+    },
+    "trap": {
+      "wrong": "A Trojan spreads by itself from computer to computer.",
+      "why": "A Trojan relies on the user to run it. Its trick is looking like something wanted."
+    },
+    "checkIds": [
+      "a2-2-4-mcq-001",
+      "a2-2-4-mcq-002",
+      "a2-2-4-mcq-003",
+      "a2-2-4-mcq-004",
+      "a2-2-4-mcq-006"
+    ]
+  },
+  {
+    "id": "a2-2-hidden-malware",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Hidden malware and reliable removal",
+    "objectiveIds": [
+      "2.4"
+    ],
+    "meaning": [
+      "Some malware hides from the system it infects, so an ordinary scan from inside that system may miss it."
+    ],
+    "rule": [
+      "A rootkit changes the operating system to hide files, processes or itself.",
+      "Fileless malware lives in memory and uses trusted tools such as script engines, so there may be no file to find.",
+      "Scan from outside the installed system, for example from a recovery console or bootable media.",
+      "Stalkerware and spyware may look like normal apps. Check the installed list and permissions.",
+      "When an infection keeps returning, reinstall the operating system from trusted media and restore data from a clean backup.",
+      "After cleaning, change passwords from a clean device and update the system."
+    ],
+    "example": {
+      "intro": "A computer behaves strangely but its normal scan is clean.",
+      "table": {
+        "caption": "Next steps",
+        "head": [
+          "Step",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "Disconnect from the network",
+            "Stop data leaving and spread"
+          ],
+          [
+            "Scan from boot media",
+            "Look with the infected system not running"
+          ],
+          [
+            "Reimage if it persists",
+            "Remove anything hidden"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician does not trust tools running on the infected system.",
+        "The outside scan can see files that the running system hid.",
+        "The reinstall is followed by updates before the computer rejoins the network."
+      ]
+    },
+    "trap": {
+      "wrong": "A clean result from a scan inside Windows proves the computer is clean.",
+      "why": "Hidden malware can lie to the tools that run on the system. Check from outside or rebuild."
+    },
+    "checkIds": [
+      "a2-2-4-mcq-005",
+      "a2-2-4-mcq-007",
+      "a2-2-4-mcq-008",
+      "a2-2-4-mcq-015",
+      "a2-2-4-mcq-018"
+    ]
+  },
+  {
+    "id": "a2-2-detect-prevent-tools",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Detection, response and prevention",
+    "objectiveIds": [
+      "2.4"
+    ],
+    "meaning": [
+      "Good defense combines tools that block malware, tools that watch for it and people who know what to avoid."
+    ],
+    "rule": [
+      "Antivirus and anti-malware find known and suspicious programs. Keep them updated.",
+      "Endpoint detection and response (EDR) records what happens on a computer and can isolate it.",
+      "Managed detection and response (MDR) is a service: an outside team watches and responds.",
+      "Extended detection and response (XDR) joins signals from endpoints, mail and the network.",
+      "An email security gateway filters bad attachments and links before they reach a mailbox.",
+      "A software firewall can block a program's outbound connections.",
+      "Antiphishing training teaches users to check messages before acting."
+    ],
+    "example": {
+      "intro": "A small firm plans its defenses.",
+      "table": {
+        "caption": "Need and measure",
+        "head": [
+          "Need",
+          "Measure"
+        ],
+        "rows": [
+          [
+            "Stop harmful mail",
+            "Email security gateway"
+          ],
+          [
+            "Watch computers when no staff are on duty",
+            "Managed detection and response"
+          ],
+          [
+            "Lower the chance a user opens a bad file",
+            "Antiphishing training"
+          ]
+        ]
+      },
+      "steps": [
+        "Filtering removes most bad messages first.",
+        "The outside service watches alerts day and night.",
+        "Training covers what gets through."
+      ]
+    },
+    "trap": {
+      "wrong": "One good antivirus product makes the other measures unnecessary.",
+      "why": "No single tool catches everything. Layers cover each other's gaps."
+    },
+    "checkIds": [
+      "a2-2-4-mcq-011",
+      "a2-2-4-mcq-012",
+      "a2-2-4-mcq-013",
+      "a2-2-4-mcq-014",
+      "a2-2-4-mcq-016"
+    ]
+  }
+]

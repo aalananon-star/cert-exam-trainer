@@ -1,0 +1,188 @@
+[
+  {
+    "id": "a2-2-windows-accounts-signin",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Windows accounts, sign-in and elevation",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "meaning": [
+      "Who signs in, and with which rights, decides how much damage a mistake or a malicious program can do."
+    ],
+    "rule": [
+      "A standard user can run programs and change personal settings. An administrator can change the whole computer. Disable the built-in Guest account.",
+      "A local account exists on one computer. A Microsoft account is tied to an online identity and can be recovered online.",
+      "User Account Control (UAC) asks before a program gets administrator rights. A standard user must supply an administrator password.",
+      "Run as administrator raises rights for one program only, so the rest of the session stays limited.",
+      "A personal identification number (PIN) set for Windows Hello works only on that device. Fingerprint and face sign-in are other passwordless choices.",
+      "Face sign-in needs a camera that reads depth.",
+      "Single sign-on (SSO) passes the Windows sign-in on to other services."
+    ],
+    "example": {
+      "intro": "A support technician sets up a shared office computer.",
+      "table": {
+        "caption": "Setting and reason",
+        "head": [
+          "Setting",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "Daily accounts are standard users",
+            "Limits what a mistake can change"
+          ],
+          [
+            "Guest account disabled",
+            "No sign-in without identity"
+          ],
+          [
+            "Elevation only when a task needs it",
+            "Keeps the rest of the session limited"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician creates one account for each person.",
+        "An administrator account is kept for maintenance.",
+        "A test install confirms that the prompt asks for administrator details."
+      ]
+    },
+    "trap": {
+      "wrong": "A user who is an administrator never sees a prompt, because the rights are already there.",
+      "why": "User Account Control still asks an administrator to confirm before a program uses full rights."
+    },
+    "checkIds": [
+      "a2-2-2-mcq-001",
+      "a2-2-2-mcq-008",
+      "a2-2-2-mcq-009",
+      "a2-2-2-mcq-010",
+      "a2-2-2-mcq-011"
+    ]
+  },
+  {
+    "id": "a2-2-ntfs-share-permissions",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "NTFS permissions, share permissions and Active Directory",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "meaning": [
+      "Windows controls folders with two sets of permissions. In a business, Active Directory manages the users, groups and settings that they refer to."
+    ],
+    "rule": [
+      "NTFS (New Technology File System) permissions apply to everyone, local or remote. Share permissions apply only over the network. Over the network, the more restrictive result wins.",
+      "Permissions from all of a user's groups add together. An explicit deny wins over an allow.",
+      "Files inherit from their folder. An administrator can replace the child entries to make them match the parent again.",
+      "Give permissions to security groups, not to single users. Then add users to the group.",
+      "Active Directory holds users and computers in organizational units, which receive Group Policy.",
+      "A user object can name a log-in script and a home folder. Folder redirection stores folders such as Documents on a server.",
+      "A computer joins the domain before these settings reach it."
+    ],
+    "example": {
+      "intro": "A finance share must be read by all staff in finance and changed by two leads.",
+      "table": {
+        "caption": "Groups and rights",
+        "head": [
+          "Group",
+          "NTFS right"
+        ],
+        "rows": [
+          [
+            "Finance readers",
+            "Read"
+          ],
+          [
+            "Finance leads",
+            "Modify"
+          ],
+          [
+            "Share permission for both",
+            "Change"
+          ]
+        ]
+      },
+      "steps": [
+        "Two groups are created and the people are added to them.",
+        "The share allows changes, and NTFS does the finer control.",
+        "A lead tests a save, and a reader tests that a save is refused."
+      ]
+    },
+    "trap": {
+      "wrong": "The share permission decides alone, so NTFS permissions do not matter over the network.",
+      "why": "Both apply over the network and the stricter result counts."
+    },
+    "checkIds": [
+      "a2-2-2-mcq-002",
+      "a2-2-2-mcq-003",
+      "a2-2-2-mcq-013",
+      "a2-2-2-mcq-014",
+      "a2-2-2-mcq-015"
+    ]
+  },
+  {
+    "id": "a2-2-defender-firewall-encryption",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Defender, firewall and encryption",
+    "objectiveIds": [
+      "2.2"
+    ],
+    "meaning": [
+      "Three built-in features protect a Windows computer: the antivirus, the firewall and drive or file encryption."
+    ],
+    "rule": [
+      "Microsoft Defender Antivirus scans for malware. Keep its definitions current, or new threats pass.",
+      "The firewall blocks connections that are not allowed. Open a single port or program rather than turning it off.",
+      "BitLocker encrypts a whole drive. BitLocker To Go does the same for removable drives.",
+      "BitLocker normally keeps its key in a Trusted Platform Module (TPM). Without one, policy can allow a startup key on a Universal Serial Bus (USB) drive or a password.",
+      "The Encrypting File System (EFS) encrypts single files and folders for one user. Permissions alone do not let another user read them.",
+      "Keep the recovery key somewhere safe and separate from the computer."
+    ],
+    "example": {
+      "intro": "A sales laptop holds price lists and travels often.",
+      "table": {
+        "caption": "Protection",
+        "head": [
+          "Threat",
+          "Feature"
+        ],
+        "rows": [
+          [
+            "Laptop stolen",
+            "BitLocker on the system drive"
+          ],
+          [
+            "Lost memory stick",
+            "BitLocker To Go"
+          ],
+          [
+            "New malware",
+            "Current Defender definitions"
+          ],
+          [
+            "Network attacks in public places",
+            "Firewall on"
+          ]
+        ]
+      },
+      "steps": [
+        "The drive is encrypted and the recovery key is stored in the company directory.",
+        "The memory stick gets a password.",
+        "Updates run automatically so that definitions stay current."
+      ]
+    },
+    "trap": {
+      "wrong": "New Technology File System (NTFS) permissions protect files on a stolen disk.",
+      "why": "The thief can read the disk in another system that ignores them. Encryption protects data at rest."
+    },
+    "checkIds": [
+      "a2-2-2-mcq-004",
+      "a2-2-2-mcq-005",
+      "a2-2-2-mcq-006",
+      "a2-2-2-mcq-007",
+      "a2-2-2-mcq-018"
+    ]
+  }
+]

@@ -1,0 +1,181 @@
+[
+  {
+    "id": "a2-2-malware-investigate-contain",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Investigate and contain an infection",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "meaning": [
+      "Malware removal in a small office/home office (SOHO) follows a set order. The first steps confirm the problem and stop it from spreading or coming back."
+    ],
+    "rule": [
+      "Investigate and verify first. Look for the symptoms, ask what changed and confirm that malware is the cause.",
+      "Quarantine next. Disconnect the computer from the network, both wired and wireless, and from shared folders and removable drives.",
+      "In Windows Home, turn off System Restore before cleaning. A restore point can hold a copy of the infection.",
+      "Do not restore to an earlier point as the fix. It may bring the malware back and does not remove it.",
+      "Ransomware and other spreading malware make speed important, so disconnect as soon as it is confirmed.",
+      "Write down what you see and do. It helps the later steps and any report."
+    ],
+    "example": {
+      "intro": "A user says their computer sends mail that they did not write.",
+      "table": {
+        "caption": "Early steps",
+        "head": [
+          "Step",
+          "Action"
+        ],
+        "rows": [
+          [
+            "Investigate",
+            "Read the sent items, running programs and recent installs"
+          ],
+          [
+            "Quarantine",
+            "Unplug the cable and turn off wireless"
+          ],
+          [
+            "Protect restore points",
+            "Turn off System Restore"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician confirms that mail was sent without the user.",
+        "The computer is isolated before any cleaning tool is run.",
+        "Restore points are removed so that they cannot reinfect the computer."
+      ]
+    },
+    "trap": {
+      "wrong": "The first step is always to delete suspicious files.",
+      "why": "Deleting before you investigate and isolate can destroy evidence and lets the malware keep spreading."
+    },
+    "checkIds": [
+      "a2-2-6-mcq-001",
+      "a2-2-6-mcq-002",
+      "a2-2-6-mcq-003",
+      "a2-2-6-mcq-011",
+      "a2-2-6-mcq-012"
+    ]
+  },
+  {
+    "id": "a2-2-malware-remediate-scan",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Updating tools and removing the infection",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "meaning": [
+      "Remediation removes the malware and repairs what it changed. The scan needs current tools and the right environment."
+    ],
+    "rule": [
+      "Update the anti-malware software before scanning. A new variant is unknown to old definitions. If the computer is isolated, update from media prepared on a clean one.",
+      "Scan and remove. Safe mode loads few drivers and services, so some malware does not start and can be removed.",
+      "A preinstallation environment starts the computer from other media. The installed system is not running, so hidden files are easier to reach.",
+      "Removing files is not the whole job. Also repair browser settings, startup entries, services and permissions that were changed.",
+      "If the infection returns, or the system cannot be trusted, reimage or reinstall. Restore data from a clean backup."
+    ],
+    "example": {
+      "intro": "A first scan in normal mode finds and removes one item, but the warning returns.",
+      "table": {
+        "caption": "Escalation",
+        "head": [
+          "Stage",
+          "Action"
+        ],
+        "rows": [
+          [
+            "1",
+            "Update definitions and scan in safe mode"
+          ],
+          [
+            "2",
+            "Scan from the preinstallation environment"
+          ],
+          [
+            "3",
+            "Reimage and restore clean data"
+          ]
+        ]
+      },
+      "steps": [
+        "Each stage gives the scanner a cleaner place to work.",
+        "The technician checks the startup entries after each scan.",
+        "Reimaging is chosen when trust cannot be restored."
+      ]
+    },
+    "trap": {
+      "wrong": "If the scan says it removed the threat, the job is finished.",
+      "why": "Changed settings and other parts can remain. Restart, check the symptoms and repair the changes."
+    },
+    "checkIds": [
+      "a2-2-6-mcq-004",
+      "a2-2-6-mcq-005",
+      "a2-2-6-mcq-006",
+      "a2-2-6-mcq-007",
+      "a2-2-6-mcq-013"
+    ]
+  },
+  {
+    "id": "a2-2-malware-restore-educate",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Protecting the cleaned system and teaching the user",
+    "objectiveIds": [
+      "2.6"
+    ],
+    "meaning": [
+      "After the computer is clean, the last steps keep it that way and give a way back."
+    ],
+    "rule": [
+      "Schedule regular scans and keep updates on for the system and the anti-malware tool.",
+      "In Windows Home, turn System Restore on again and create a restore point of the clean state.",
+      "Educate the end user. Show how the infection likely arrived and what to do next time.",
+      "Change passwords that may have been captured, from a clean device.",
+      "Reconnect to the network only after the checks pass.",
+      "The order matters: a restore point made before cleaning would save the infection."
+    ],
+    "example": {
+      "intro": "The computer is clean and ready to be returned.",
+      "table": {
+        "caption": "Hand back",
+        "head": [
+          "Task",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "Schedule a weekly scan",
+            "Catch a return early"
+          ],
+          [
+            "Create a restore point",
+            "A known good state to go back to"
+          ],
+          [
+            "Explain the bad download",
+            "Stop a repeat"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician runs the schedule once to see that it works.",
+        "The restore point gets a clear name and date.",
+        "The user hears what to watch for, without blame."
+      ]
+    },
+    "trap": {
+      "wrong": "Teaching the user is optional when the removal worked.",
+      "why": "It is a step of the procedure. Without it the same action can infect the computer again."
+    },
+    "checkIds": [
+      "a2-2-6-mcq-008",
+      "a2-2-6-mcq-009",
+      "a2-2-6-mcq-010",
+      "a2-2-6-mcq-015",
+      "a2-2-6-mcq-017"
+    ]
+  }
+]

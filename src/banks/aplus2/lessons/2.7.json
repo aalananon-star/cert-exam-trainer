@@ -1,0 +1,186 @@
+[
+  {
+    "id": "a2-2-password-practice",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Passwords and account credentials",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "meaning": [
+      "A good password policy makes guessing hard and stops one leak from opening many doors."
+    ],
+    "rule": [
+      "Length helps most. A longer password gives far more possible guesses than a short complex one.",
+      "Character types and complexity add some strength. Uniqueness matters: a password reused on another site is exposed when that site is breached.",
+      "Expiration forces a change after a set time. It is useful for shared or exposed passwords.",
+      "A password manager stores a different long password for each site behind one strong master password.",
+      "Set a firmware password in the Basic Input/Output System (BIOS) or Unified Extensible Firmware Interface (UEFI) to stop changes to start-up settings or starting from other media.",
+      "Change default passwords and rename the default administrator account."
+    ],
+    "example": {
+      "intro": "A small shop reviews its sign-in rules.",
+      "table": {
+        "caption": "Weakness and fix",
+        "head": [
+          "Weakness",
+          "Fix"
+        ],
+        "rows": [
+          [
+            "One password used on the till and the supplier site",
+            "Unique passwords in a manager"
+          ],
+          [
+            "Default administrator name in use",
+            "Rename it and set a long password"
+          ],
+          [
+            "Anyone can change the start-up order",
+            "Set a supervisor firmware password"
+          ]
+        ]
+      },
+      "steps": [
+        "The shared use is ended first, because a breach elsewhere would expose the till.",
+        "The default account is renamed.",
+        "The supervisor password is stored where only the owner can reach it."
+      ]
+    },
+    "trap": {
+      "wrong": "A short password with many symbols beats a long plain phrase.",
+      "why": "Length adds more possible guesses than a few symbols do. Combine length with uniqueness."
+    },
+    "checkIds": [
+      "a2-2-7-mcq-002",
+      "a2-2-7-mcq-003",
+      "a2-2-7-mcq-004",
+      "a2-2-7-mcq-016",
+      "a2-2-7-mcq-021"
+    ]
+  },
+  {
+    "id": "a2-2-account-restrictions",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Limiting and closing accounts",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "meaning": [
+      "Account settings limit what an account can do, when it works and how long it lasts."
+    ],
+    "rule": [
+      "Give users standard accounts with only the rights they need. Disable the guest account.",
+      "A lockout after a number of failed attempts slows guessing.",
+      "Restricted log-in hours stop use outside working times. An expiration date ends access for temporary staff without anyone having to remember.",
+      "A screen lock after an idle time protects an unattended desk.",
+      "Disable AutoRun so that a program on inserted media does not start by itself.",
+      "Stop services that nobody uses. Each running service is something that can be attacked."
+    ],
+    "example": {
+      "intro": "A warehouse hires eight temporary pickers.",
+      "table": {
+        "caption": "Settings",
+        "head": [
+          "Need",
+          "Setting"
+        ],
+        "rows": [
+          [
+            "Access ends with the season",
+            "Account expiration date"
+          ],
+          [
+            "No use at night",
+            "Restricted log-in hours"
+          ],
+          [
+            "Guessing at the shared terminal",
+            "Lockout threshold"
+          ],
+          [
+            "Terminals left open",
+            "Screen lock after a short idle time"
+          ]
+        ]
+      },
+      "steps": [
+        "The accounts are created with an end date.",
+        "The hours match the shift times.",
+        "The lockout and lock settings are tested with one account."
+      ]
+    },
+    "trap": {
+      "wrong": "Disabling the guest account is only needed on servers.",
+      "why": "A guest account allows use without an identity on any computer. Disable it on workstations too."
+    },
+    "checkIds": [
+      "a2-2-7-mcq-005",
+      "a2-2-7-mcq-007",
+      "a2-2-7-mcq-008",
+      "a2-2-7-mcq-009",
+      "a2-2-7-mcq-011"
+    ]
+  },
+  {
+    "id": "a2-2-user-habits-data",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "User habits and data at rest",
+    "objectiveIds": [
+      "2.7"
+    ],
+    "meaning": [
+      "Technical settings work only if users follow simple habits and the data itself is protected."
+    ],
+    "rule": [
+      "Data-at-rest encryption makes a stolen disk unreadable without the key or password.",
+      "Lock the screen each time you leave the desk. Log off when you finish on a shared computer.",
+      "Keep laptops and removable drives secured and do not leave them unattended in public.",
+      "Protect personally identifiable information (PII) and passwords. Do not write passwords on notes.",
+      "A screen lock protects an open session, while encryption protects a powered-off device. Use both.",
+      "Report a lost device at once."
+    ],
+    "example": {
+      "intro": "A nurse shares a station with two colleagues and also carries a tablet.",
+      "table": {
+        "caption": "Habit and protection",
+        "head": [
+          "Situation",
+          "Habit"
+        ],
+        "rows": [
+          [
+            "Leaving the station for a minute",
+            "Lock the screen"
+          ],
+          [
+            "End of the shift",
+            "Log off"
+          ],
+          [
+            "Tablet in a public canteen",
+            "Keep it with you"
+          ]
+        ]
+      },
+      "steps": [
+        "A lock keeps the session for a quick return.",
+        "Logging off stops the next person working as the nurse.",
+        "The tablet is encrypted in case it is lost."
+      ]
+    },
+    "trap": {
+      "wrong": "A screen lock protects data when the disk is taken out.",
+      "why": "A lock only guards the running session. Encryption protects the stored data."
+    },
+    "checkIds": [
+      "a2-2-7-mcq-001",
+      "a2-2-7-mcq-006",
+      "a2-2-7-mcq-013",
+      "a2-2-7-mcq-015",
+      "a2-2-7-mcq-017"
+    ]
+  }
+]

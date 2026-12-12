@@ -1,0 +1,185 @@
+[
+  {
+    "id": "a2-2-wireless-encryption",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Wireless security protocols",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "meaning": [
+      "Wireless traffic travels through the air, so anyone nearby can capture it. The protocol decides how hard it is to read."
+    ],
+    "rule": [
+      "Wired Equivalent Privacy (WEP) uses a static key and can be broken quickly. Do not use it.",
+      "The first Wi-Fi Protected Access (WPA) added the Temporal Key Integrity Protocol (TKIP), with a new key for each packet and an integrity check, to run on old hardware.",
+      "Wi-Fi Protected Access 2 (WPA2) uses the Advanced Encryption Standard (AES). Its personal mode gives each client session keys after a four-way handshake, based on the shared passphrase.",
+      "Wi-Fi Protected Access 3 (WPA3) replaces the personal mode exchange so a captured exchange cannot be tested offline. It requires protected management frames, which block forged disconnect messages.",
+      "A transition mode accepts both WPA3 and WPA2 clients during a change.",
+      "Replace a device that only speaks an old protocol rather than weaken the whole network."
+    ],
+    "example": {
+      "intro": "A clinic reviews the settings of its access point.",
+      "table": {
+        "caption": "Finding and change",
+        "head": [
+          "Finding",
+          "Change"
+        ],
+        "rows": [
+          [
+            "Mode allows TKIP",
+            "Use AES only"
+          ],
+          [
+            "Old scanner needs WEP",
+            "Replace the scanner"
+          ],
+          [
+            "All devices support the newest protocol",
+            "Use WPA3"
+          ]
+        ]
+      },
+      "steps": [
+        "Each client is checked for what it supports.",
+        "Weak options are removed.",
+        "Staff are told when they must join again."
+      ]
+    },
+    "trap": {
+      "wrong": "A hidden network name makes an open or weak network secure.",
+      "why": "The name can still be captured. Strong encryption and authentication protect the traffic."
+    },
+    "checkIds": [
+      "a2-2-3-mcq-001",
+      "a2-2-3-mcq-002",
+      "a2-2-3-mcq-003",
+      "a2-2-3-mcq-010",
+      "a2-2-3-mcq-011"
+    ]
+  },
+  {
+    "id": "a2-2-personal-enterprise-mode",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Shared passphrases and enterprise sign-in",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "meaning": [
+      "A network can let every device use one passphrase, or make each user sign in separately. The second takes a server and gives more control."
+    ],
+    "rule": [
+      "Personal mode uses one shared passphrase. It is simple, but when a device is lost or a person leaves, the passphrase must change everywhere.",
+      "Enterprise mode uses 802.1X. The client is the supplicant, the access point is the authenticator and a server checks the credentials.",
+      "The access point passes credentials to a Remote Authentication Dial-in User Server (RADIUS). The port stays closed until the check passes.",
+      "Each user can be added or removed without affecting the others.",
+      "If the authentication server cannot be reached, correct passwords are refused too.",
+      "A captive page that asks for a name records use. It does not encrypt the air traffic or prove that the network is genuine."
+    ],
+    "example": {
+      "intro": "A college changes from one passphrase to personal accounts.",
+      "table": {
+        "caption": "Before and after",
+        "head": [
+          "Event",
+          "Shared passphrase",
+          "Enterprise mode"
+        ],
+        "rows": [
+          [
+            "A student leaves",
+            "Change the passphrase for all",
+            "Disable one account"
+          ],
+          [
+            "Find who used the network",
+            "Not possible by user",
+            "Server logs the account"
+          ],
+          [
+            "Equipment needed",
+            "Access point only",
+            "Access point and server"
+          ]
+        ]
+      },
+      "steps": [
+        "The server is set up and linked to the account directory.",
+        "The access points are set to use it.",
+        "Two test accounts confirm that sign-in works before the change."
+      ]
+    },
+    "trap": {
+      "wrong": "Enterprise mode is only a longer passphrase.",
+      "why": "It replaces the shared secret with a separate sign-in for each user, checked by a server."
+    },
+    "checkIds": [
+      "a2-2-3-mcq-005",
+      "a2-2-3-mcq-006",
+      "a2-2-3-mcq-007",
+      "a2-2-3-mcq-013",
+      "a2-2-3-mcq-018"
+    ]
+  },
+  {
+    "id": "a2-2-auth-protocols",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Authentication services and factors",
+    "objectiveIds": [
+      "2.3"
+    ],
+    "meaning": [
+      "Several services check identity on a network. Each suits a different job."
+    ],
+    "rule": [
+      "A Remote Authentication Dial-in User Server (RADIUS) is common for network access, such as wireless and virtual private network (VPN) sign-in.",
+      "Terminal Access Controller Access-Control System (TACACS+) is used to administer network devices. It separates authentication, authorization and accounting and encrypts the whole packet body.",
+      "Kerberos is used in Windows domains. It issues tickets that the client shows to services, so the password is not sent each time.",
+      "Kerberos tickets carry times, so client and server clocks must agree within a few minutes.",
+      "Multifactor sign-in combines factors of different kinds, such as a password and a code from an app."
+    ],
+    "example": {
+      "intro": "A network team chooses services for three tasks.",
+      "table": {
+        "caption": "Task and service",
+        "head": [
+          "Task",
+          "Service"
+        ],
+        "rows": [
+          [
+            "Staff join the wireless network",
+            "RADIUS"
+          ],
+          [
+            "Technicians log in to switches and need command logs",
+            "TACACS+"
+          ],
+          [
+            "Domain users open file shares",
+            "Kerberos"
+          ]
+        ]
+      },
+      "steps": [
+        "The wireless task needs a check at the access point.",
+        "The switch task needs detailed accounting for each command.",
+        "The domain already uses tickets, so nothing new is added for shares."
+      ]
+    },
+    "trap": {
+      "wrong": "A sign-in with a password and a second password is multifactor.",
+      "why": "Two secrets that the user knows are one factor. Add something the user has or is."
+    },
+    "checkIds": [
+      "a2-2-3-mcq-008",
+      "a2-2-3-mcq-009",
+      "a2-2-3-mcq-014",
+      "a2-2-3-mcq-019",
+      "a2-2-3-mcq-022"
+    ]
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "id": "a2-2-browser-sources-extensions",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Trusted downloads, extensions and patches",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "meaning": [
+      "The browser runs content from strangers all day. Where it and its add-ons come from matters."
+    ],
+    "rule": [
+      "Download the browser from the vendor or the official store.",
+      "A hash is a fingerprint of a file. Compare it with the value the vendor publishes to prove the file is unchanged.",
+      "Install extensions and plug-ins only from trusted sources, and check what access they ask for.",
+      "Remove extensions and plug-ins that are unused or no longer maintained.",
+      "Keep the browser updated. Updates close known flaws.",
+      "A download that asks you to turn off protection is a strong warning."
+    ],
+    "example": {
+      "intro": "A user wants a tool that saves pages for later.",
+      "table": {
+        "caption": "Checks before installing",
+        "head": [
+          "Check",
+          "Pass"
+        ],
+        "rows": [
+          [
+            "Comes from the browser's own store",
+            "Yes"
+          ],
+          [
+            "Access requested fits the job",
+            "Only the current page"
+          ],
+          [
+            "Maintained by its developer",
+            "Recent update"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician reads the permissions with the user.",
+        "A tool that asks for all data on all sites would be questioned.",
+        "The browser is updated at the same visit."
+      ]
+    },
+    "trap": {
+      "wrong": "Any add-on in a search result is safe if it installs without a warning.",
+      "why": "An installer can run without warnings and still be harmful. Check the source and the permissions."
+    },
+    "checkIds": [
+      "a2-2-11-mcq-004",
+      "a2-2-11-mcq-007",
+      "a2-2-11-mcq-008",
+      "a2-2-11-mcq-016",
+      "a2-2-11-mcq-017"
+    ]
+  },
+  {
+    "id": "a2-2-browser-privacy-data",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Privacy, cache and saved data",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "meaning": [
+      "Browsers keep history, cookies, stored page files and passwords. A technician clears or limits them as the situation needs."
+    ],
+    "rule": [
+      "Clearing browsing data removes history, cookies and stored files. Clearing the cache makes the browser fetch a page again.",
+      "Private-browsing mode does not keep local history or cookies after the window closes. It does not hide the user from the network or remove downloads.",
+      "Sign-in synchronization copies bookmarks, history and passwords to other devices. Turn it off on shared computers.",
+      "A password manager saves a different strong password for each site.",
+      "A pop-up blocker stops unwanted windows. An ad blocker removes advertising inside pages.",
+      "Blocking third-party cookies limits tracking across sites."
+    ],
+    "example": {
+      "intro": "A clinic kiosk is used by many visitors.",
+      "table": {
+        "caption": "Setting and aim",
+        "head": [
+          "Setting",
+          "Aim"
+        ],
+        "rows": [
+          [
+            "Clear data when closed",
+            "Next visitor sees nothing"
+          ],
+          [
+            "No synchronization sign-in",
+            "No personal data copied in or out"
+          ],
+          [
+            "Pop-up blocker on",
+            "Fewer false warnings"
+          ]
+        ]
+      },
+      "steps": [
+        "The kiosk opens in private mode.",
+        "Saving passwords is turned off.",
+        "A test session confirms that nothing remains."
+      ]
+    },
+    "trap": {
+      "wrong": "Private-browsing mode makes the user anonymous on the internet.",
+      "why": "The sites and the network can still see the traffic. It only limits what is kept on the computer."
+    },
+    "checkIds": [
+      "a2-2-11-mcq-002",
+      "a2-2-11-mcq-003",
+      "a2-2-11-mcq-006",
+      "a2-2-11-mcq-011",
+      "a2-2-11-mcq-014"
+    ]
+  },
+  {
+    "id": "a2-2-browser-secure-connections",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Secure connections, proxy and name lookups",
+    "objectiveIds": [
+      "2.11"
+    ],
+    "meaning": [
+      "A browser must reach the right site, over an encrypted path, through the right settings."
+    ],
+    "rule": [
+      "A site address that begins with https uses Hypertext Transfer Protocol Secure (HTTPS), an encrypted connection with a certificate.",
+      "A certificate warning means the browser cannot confirm the site. Do not click past it as a habit.",
+      "A wrong system date or time can make a good certificate look invalid.",
+      "A proxy setting sends traffic through a server. A wrong one stops browsing on another network. Automatic detection helps devices that move.",
+      "Secure domain name system (DNS) encrypts name lookups.",
+      "Browser features and plug-ins can be disabled when the work does not need them."
+    ],
+    "example": {
+      "intro": "A traveller reports two browser faults.",
+      "table": {
+        "caption": "Fault and first check",
+        "head": [
+          "Fault",
+          "Check"
+        ],
+        "rows": [
+          [
+            "Every secure site shows a warning",
+            "The computer date and time"
+          ],
+          [
+            "Nothing loads and a proxy error shows",
+            "The proxy setting"
+          ]
+        ]
+      },
+      "steps": [
+        "The clock is corrected first and the sites are tried again.",
+        "The fixed office proxy is replaced by automatic detection.",
+        "The traveller is told to report a warning on a single site and not to ignore it."
+      ]
+    },
+    "trap": {
+      "wrong": "A lock symbol means the site is honest.",
+      "why": "It means the connection is encrypted to the site named in the certificate. A false site can also have one."
+    },
+    "checkIds": [
+      "a2-2-11-mcq-005",
+      "a2-2-11-mcq-009",
+      "a2-2-11-mcq-010",
+      "a2-2-11-mcq-012",
+      "a2-2-11-mcq-018"
+    ]
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "a2-2-physical-destruction",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Destroying media physically",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "meaning": [
+      "When data must never be read again, or a drive has failed, the media itself can be destroyed. The method must suit the type of media."
+    ],
+    "rule": [
+      "Drilling makes holes through a drive. It is simple, but parts of the media may still be intact.",
+      "Shredding cuts drives into small pieces and works for both magnetic and solid-state media.",
+      "Incineration burns the media. Use a licensed facility.",
+      "Degaussing applies a strong magnetic field. It erases a hard disk drive (HDD) and usually leaves it unusable.",
+      "Degaussing does nothing useful to a solid-state drive (SSD), which stores data in chips.",
+      "Destroy paper with personal data by cross-cut shredding, then recycle."
+    ],
+    "example": {
+      "intro": "A clinic has a box of old storage devices to destroy.",
+      "table": {
+        "caption": "Item and method",
+        "head": [
+          "Item",
+          "Method"
+        ],
+        "rows": [
+          [
+            "Failed hard disk drive",
+            "Shred or degauss"
+          ],
+          [
+            "Failed solid-state drive",
+            "Shred or incinerate"
+          ],
+          [
+            "Printed patient lists",
+            "Cross-cut shredder"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician sorts the items by type.",
+        "Each item is recorded before it leaves.",
+        "The destruction certificate is filed with the list."
+      ]
+    },
+    "trap": {
+      "wrong": "A degausser destroys the data on any kind of drive.",
+      "why": "It works on magnetic media only. Flash memory keeps its data."
+    },
+    "checkIds": [
+      "a2-2-9-mcq-001",
+      "a2-2-9-mcq-005",
+      "a2-2-9-mcq-007",
+      "a2-2-9-mcq-009",
+      "a2-2-9-mcq-022"
+    ]
+  },
+  {
+    "id": "a2-2-erase-and-format",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Erasing, wiping and formatting",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "meaning": [
+      "A drive that will be used again must have its data removed in a way that recovery tools cannot undo."
+    ],
+    "rule": [
+      "Data remanence is the trace left on media after a delete or a format.",
+      "A standard or quick format clears the file table. Much of the old content stays and can be recovered.",
+      "Wiping overwrites the whole drive. A drive firmware erase command can also clear it, including areas that the operating system cannot reach.",
+      "Low-level formatting creates the track and sector layout on a disk and is normally done at the factory.",
+      "For an encrypted device, a factory reset removes the key, and the stored data becomes unreadable.",
+      "Include every drive in a set, such as each disk of a redundant array of independent disks (RAID), and storage inside printers."
+    ],
+    "example": {
+      "intro": "A school moves computers from the office to a classroom.",
+      "table": {
+        "caption": "Action and result",
+        "head": [
+          "Action",
+          "Result"
+        ],
+        "rows": [
+          [
+            "Delete the user folders",
+            "Recoverable"
+          ],
+          [
+            "Quick format",
+            "Recoverable"
+          ],
+          [
+            "Full wipe, then new install",
+            "Ready for reuse"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician rules out the first two actions.",
+        "Each drive is wiped and the result is checked.",
+        "A clean system is installed for the pupils."
+      ]
+    },
+    "trap": {
+      "wrong": "Once files are deleted and the Recycle Bin is emptied, they are gone.",
+      "why": "Only the reference is removed. The content stays until it is overwritten."
+    },
+    "checkIds": [
+      "a2-2-9-mcq-002",
+      "a2-2-9-mcq-003",
+      "a2-2-9-mcq-010",
+      "a2-2-9-mcq-014",
+      "a2-2-9-mcq-015"
+    ]
+  },
+  {
+    "id": "a2-2-recycling-vendors",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Recycling, vendors and proof",
+    "objectiveIds": [
+      "2.9"
+    ],
+    "meaning": [
+      "Disposal is also a records and environment task. The company must show what happened to each device."
+    ],
+    "rule": [
+      "Many companies pay a third-party vendor to destroy or recycle equipment.",
+      "Check that the vendor is certified, and agree how the items are tracked.",
+      "A certificate of destruction or recycling is the proof an auditor asks for.",
+      "Update the asset records with the date and method for each item.",
+      "Electronic waste has environmental rules. Batteries, monitors and circuit boards must not go in ordinary rubbish, and export rules may apply.",
+      "Reuse is good practice when the data has been removed first."
+    ],
+    "example": {
+      "intro": "A firm retires fifty laptops through a vendor.",
+      "table": {
+        "caption": "Paper trail",
+        "head": [
+          "Stage",
+          "Record"
+        ],
+        "rows": [
+          [
+            "Before collection",
+            "List of serial numbers"
+          ],
+          [
+            "At collection",
+            "Signed handover"
+          ],
+          [
+            "After processing",
+            "Certificate with the same serial numbers"
+          ]
+        ]
+      },
+      "steps": [
+        "The serial numbers are compared so that none is missing.",
+        "The certificate is stored with the asset records.",
+        "The laptops are marked as disposed."
+      ]
+    },
+    "trap": {
+      "wrong": "Handing drives to a vendor ends the company's responsibility.",
+      "why": "The company still needs proof of what happened and may be held responsible for leaked data."
+    },
+    "checkIds": [
+      "a2-2-9-mcq-004",
+      "a2-2-9-mcq-006",
+      "a2-2-9-mcq-013",
+      "a2-2-9-mcq-017",
+      "a2-2-9-mcq-018"
+    ]
+  }
+]

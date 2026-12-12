@@ -1,0 +1,186 @@
+[
+  {
+    "id": "a2-2-router-basics",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Securing the router itself",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "meaning": [
+      "The router is the door between a small office and the internet. Its own settings and software come first."
+    ],
+    "rule": [
+      "Change the default administrator password at once. Default passwords are public.",
+      "Install firmware updates from the vendor. They fix flaws in the router. Save the settings first and do not cut the power during the update.",
+      "Manage the router only from inside the network, over a secure connection. Hypertext Transfer Protocol (HTTP) sends the sign-in in clear text.",
+      "Turn off management from the internet unless there is a real need.",
+      "Place the router where people cannot reach its buttons and ports, and where the signal covers the office and not the street.",
+      "Disable ports and services that are not used."
+    ],
+    "example": {
+      "intro": "A new router is installed in a dental office.",
+      "table": {
+        "caption": "First hour",
+        "head": [
+          "Task",
+          "Reason"
+        ],
+        "rows": [
+          [
+            "New administrator password",
+            "Default is known"
+          ],
+          [
+            "Firmware update",
+            "Known flaws are fixed"
+          ],
+          [
+            "Management from outside off",
+            "No internet sign-in attempts"
+          ],
+          [
+            "Cabinet with a lock",
+            "No physical reset"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician saves the settings before updating.",
+        "The secure management page is tested from a desk.",
+        "Unused wall ports are turned off."
+      ]
+    },
+    "trap": {
+      "wrong": "A router from a well-known maker is secure as it arrives.",
+      "why": "It often has a default password and old firmware. Both must be changed."
+    },
+    "checkIds": [
+      "a2-2-10-mcq-001",
+      "a2-2-10-mcq-005",
+      "a2-2-10-mcq-007",
+      "a2-2-10-mcq-011",
+      "a2-2-10-mcq-016"
+    ]
+  },
+  {
+    "id": "a2-2-wireless-settings",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Wireless settings and guest access",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "meaning": [
+      "The wireless side of a router needs strong encryption and a plan for visitors."
+    ],
+    "rule": [
+      "Use Wi-Fi Protected Access (WPA) with the Advanced Encryption Standard (AES). Avoid Wired Equivalent Privacy (WEP) and Temporal Key Integrity Protocol (TKIP).",
+      "Change the factory service set identifier (SSID), which can reveal the router model.",
+      "Hiding the SSID does little, because the name still appears in frames from clients.",
+      "A media access control (MAC) address list can be copied by an attacker, so do not rely on it alone.",
+      "Put visitors on a guest network that cannot reach office computers.",
+      "Lower the transmit power or move the access point if the signal reaches far outside."
+    ],
+    "example": {
+      "intro": "A café wants wireless for customers and for the till.",
+      "table": {
+        "caption": "Two networks",
+        "head": [
+          "Network",
+          "Settings"
+        ],
+        "rows": [
+          [
+            "Staff and till",
+            "Strong encryption, new name, private password"
+          ],
+          [
+            "Customers",
+            "Guest network, isolated from the till"
+          ]
+        ]
+      },
+      "steps": [
+        "The till is kept away from customer devices.",
+        "Both names are changed from the factory name.",
+        "The technician checks that a guest cannot open the router page."
+      ]
+    },
+    "trap": {
+      "wrong": "Hiding the network name keeps outsiders off the network.",
+      "why": "A listener can still find the name. Encryption and a strong password keep people off."
+    },
+    "checkIds": [
+      "a2-2-10-mcq-003",
+      "a2-2-10-mcq-009",
+      "a2-2-10-mcq-013",
+      "a2-2-10-mcq-015",
+      "a2-2-10-mcq-018"
+    ]
+  },
+  {
+    "id": "a2-2-firewall-and-filtering",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Firewall rules, forwarding and filtering",
+    "objectiveIds": [
+      "2.10"
+    ],
+    "meaning": [
+      "The router decides which traffic may pass. Open as little as the office needs."
+    ],
+    "rule": [
+      "An internet protocol (IP) filter allows or blocks by source or destination address, single or in ranges.",
+      "Port forwarding sends one outside port to one inside device. That device is then exposed, so update it and give it a strong password.",
+      "Universal Plug and Play (UPnP) lets devices open ports by themselves. Turn it off.",
+      "A screened subnet holds servers that the internet must reach, apart from the office computers.",
+      "Content filtering blocks categories of web sites for the whole network.",
+      "Review the rules from time to time and remove those no longer needed."
+    ],
+    "example": {
+      "intro": "An office needs one public web server and a filter for staff.",
+      "table": {
+        "caption": "Design",
+        "head": [
+          "Need",
+          "Feature"
+        ],
+        "rows": [
+          [
+            "Public web server",
+            "Screened subnet with one forwarded port"
+          ],
+          [
+            "Block known hostile addresses",
+            "Address filter rule"
+          ],
+          [
+            "No gambling sites",
+            "Content filtering"
+          ],
+          [
+            "No surprise openings",
+            "Automatic port opening turned off"
+          ]
+        ]
+      },
+      "steps": [
+        "The web server is placed apart from the office computers.",
+        "Only the web port is forwarded.",
+        "The filter rules are tested from a desk computer."
+      ]
+    },
+    "trap": {
+      "wrong": "Port forwarding is safe because only one port is opened.",
+      "why": "The device behind the port receives traffic from anyone. Its own weaknesses still matter."
+    },
+    "checkIds": [
+      "a2-2-10-mcq-002",
+      "a2-2-10-mcq-006",
+      "a2-2-10-mcq-008",
+      "a2-2-10-mcq-010",
+      "a2-2-10-mcq-012"
+    ]
+  }
+]

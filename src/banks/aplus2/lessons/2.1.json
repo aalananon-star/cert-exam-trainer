@@ -1,0 +1,193 @@
+[
+  {
+    "id": "a2-2-physical-security",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Physical security controls",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "meaning": [
+      "Physical security keeps people and vehicles away from equipment and data they must not reach. It works in layers, from the edge of the site to the desk."
+    ],
+    "rule": [
+      "Fences and bollards stop entry at the edge. Bollards are strong posts that stop a vehicle.",
+      "Security guards, lighting and video surveillance deter intruders and show what happened.",
+      "An access control vestibule is a small space with two doors that do not open at the same time. It stops one person from following another in.",
+      "Door locks, badge readers, keys, key fobs, smart cards and mobile digital keys control who opens a door.",
+      "Biometric readers use the body or voice: fingerprint, palm print, retina, face or speech.",
+      "Alarm systems and motion sensors notice an intrusion and call for a response. A magnetometer detects metal that a person carries.",
+      "Equipment locks, such as a cable or a locked rack, stop a device from being carried away."
+    ],
+    "example": {
+      "intro": "A company moves its servers to a ground floor room beside a car park.",
+      "table": {
+        "caption": "Risk and control",
+        "head": [
+          "Risk",
+          "Control"
+        ],
+        "rows": [
+          [
+            "A car is driven through the wall or door",
+            "Bollards"
+          ],
+          [
+            "A stranger walks in behind a worker",
+            "Access control vestibule"
+          ],
+          [
+            "A visitor carries a drive or a server away",
+            "Locked racks"
+          ],
+          [
+            "A night intrusion goes unseen",
+            "Motion sensors and an alarm"
+          ]
+        ]
+      },
+      "steps": [
+        "The team lists what could happen before buying anything.",
+        "Each risk gets a control at the right layer.",
+        "Cameras are added so that an alarm can be checked."
+      ]
+    },
+    "trap": {
+      "wrong": "A camera prevents an unauthorised person from entering.",
+      "why": "A camera watches and records. A lock, a door or a guard is needed to stop someone."
+    },
+    "checkIds": [
+      "a2-2-1-mcq-001",
+      "a2-2-1-mcq-002",
+      "a2-2-1-mcq-003",
+      "a2-2-1-mcq-004",
+      "a2-2-1-mcq-005"
+    ]
+  },
+  {
+    "id": "a2-2-logical-access",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Logical access principles",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "meaning": [
+      "Logical security controls what an account may do on systems and data. A few principles guide how rights are given."
+    ],
+    "rule": [
+      "Least privilege means each account gets only the rights its work needs.",
+      "Zero Trust checks each request, whatever network it comes from. Being inside the office is not proof of trust.",
+      "An access control list (ACL) names who may do what with a resource.",
+      "Just-in-time access grants a high right for a short time and then removes it.",
+      "Privileged access management (PAM) guards administrator accounts: it controls who may use them, for how long, and records the use.",
+      "Data loss prevention (DLP) watches for sensitive data leaving, and blocks or reports it.",
+      "Mobile device management (MDM) applies rules to phones and tablets and can lock or erase them."
+    ],
+    "example": {
+      "intro": "A contractor must repair a database server for one afternoon.",
+      "table": {
+        "caption": "Controls used",
+        "head": [
+          "Need",
+          "Control"
+        ],
+        "rows": [
+          [
+            "Administrator rights only during the repair",
+            "Just-in-time access"
+          ],
+          [
+            "A record of what the account did",
+            "Privileged access management"
+          ],
+          [
+            "Customer records must not be copied out",
+            "Data loss prevention"
+          ]
+        ]
+      },
+      "steps": [
+        "The right is requested with the ticket number.",
+        "The rights end on their own at the set time.",
+        "The record is reviewed the next day."
+      ]
+    },
+    "trap": {
+      "wrong": "Staff who work inside the building can be trusted without further checks.",
+      "why": "A stolen laptop or account can be inside too. Zero Trust checks the identity and the device for each request."
+    },
+    "checkIds": [
+      "a2-2-1-mcq-007",
+      "a2-2-1-mcq-008",
+      "a2-2-1-mcq-009",
+      "a2-2-1-mcq-015",
+      "a2-2-1-mcq-016"
+    ]
+  },
+  {
+    "id": "a2-2-sign-in-factors",
+    "exam": "220-1202",
+    "area": "2",
+    "title": "Multifactor authentication and central sign-in",
+    "objectiveIds": [
+      "2.1"
+    ],
+    "meaning": [
+      "Authentication proves who a user is. Using two different kinds of proof makes a stolen password much less useful."
+    ],
+    "rule": [
+      "The factors are something you know, such as a password or personal identification number (PIN), something you have, such as a phone or token, and something you are, such as a fingerprint.",
+      "Multifactor authentication (MFA) needs two or more different factors. Two passwords are still one factor.",
+      "A one-time password/passcode (OTP) works once. A time-based one-time password (TOTP) changes every few seconds in an authenticator app or token.",
+      "A code sent by short message service (SMS) follows the phone number, so it can be stolen by moving the number to another card. An authenticator app is stronger.",
+      "Single sign-on (SSO) lets one sign-in open many systems. Protect that account well.",
+      "Security Assertions Markup Language (SAML) carries a signed statement from an identity provider to an application.",
+      "Identity access management (IAM) and directory services hold the accounts and decide what each may do."
+    ],
+    "example": {
+      "intro": "A company strengthens sign-in for remote staff.",
+      "table": {
+        "caption": "Choices",
+        "head": [
+          "Choice",
+          "Factor or role"
+        ],
+        "rows": [
+          [
+            "Password",
+            "Something you know"
+          ],
+          [
+            "Code from an authenticator app",
+            "Something you have"
+          ],
+          [
+            "Fingerprint on the laptop",
+            "Something you are"
+          ],
+          [
+            "Company identity provider",
+            "One sign-in for the cloud apps"
+          ]
+        ]
+      },
+      "steps": [
+        "The password alone is no longer accepted from outside.",
+        "The app code is added as the second factor.",
+        "The cloud applications trust the identity provider, so users have fewer passwords."
+      ]
+    },
+    "trap": {
+      "wrong": "A password and a security question make multifactor authentication.",
+      "why": "Both are things the user knows. Multifactor needs factors of different kinds."
+    },
+    "checkIds": [
+      "a2-2-1-mcq-010",
+      "a2-2-1-mcq-011",
+      "a2-2-1-mcq-012",
+      "a2-2-1-mcq-013",
+      "a2-2-1-mcq-014"
+    ]
+  }
+]
