@@ -85,7 +85,7 @@ define(['./workbox-f0c192c2'], (function (workbox) { 'use strict';
     "revision": "51b1d85e1ff669337a34c9ee4b79e6ad"
   }, {
     "url": "index.html",
-    "revision": "16c8712fa606f9193388415dde2d3c5d"
+    "revision": "09a1345515a6f091a6e5c7e2817b9447"
   }, {
     "url": "icon.svg",
     "revision": "c2a972f16d061c5cf725cf483f960396"
@@ -102,16 +102,58 @@ define(['./workbox-f0c192c2'], (function (workbox) { 'use strict';
     "url": "assets/workbox-window.prod.es5-BBnX5xw4.js",
     "revision": null
   }, {
-    "url": "assets/ReviewScreen-BznmE7q_.js",
+    "url": "assets/ReviewScreen-D1BWJpFp.js",
     "revision": null
   }, {
-    "url": "assets/pwa-BMy7yK8j.js",
+    "url": "assets/pwa-D4WAI-w9.js",
     "revision": null
   }, {
-    "url": "assets/index-D72E2JmJ.js",
+    "url": "assets/lessons-sy801-DZWG8FRI.js",
     "revision": null
   }, {
-    "url": "assets/index-CSSAW5BD.css",
+    "url": "assets/lessons-sot001-ffKlwQVC.js",
+    "revision": null
+  }, {
+    "url": "assets/lessons-datasys-LeIbSGWy.js",
+    "revision": null
+  }, {
+    "url": "assets/lessons-dataplus-Bp45UzDG.js",
+    "revision": null
+  }, {
+    "url": "assets/lessons-cysa-TWNa3FpJ.js",
+    "revision": null
+  }, {
+    "url": "assets/lessons-aplus2-DcUNmVgl.js",
+    "revision": null
+  }, {
+    "url": "assets/index-CjQHCyi9.js",
+    "revision": null
+  }, {
+    "url": "assets/index-CHk0Z3L0.css",
+    "revision": null
+  }, {
+    "url": "assets/bank-sy801-Bkb23Qrv.js",
+    "revision": null
+  }, {
+    "url": "assets/bank-sot001-C58ue8L6.js",
+    "revision": null
+  }, {
+    "url": "assets/bank-secai-BvE2dIM_.js",
+    "revision": null
+  }, {
+    "url": "assets/bank-datasys-B3Y_CuuO.js",
+    "revision": null
+  }, {
+    "url": "assets/bank-dataplus-BQkJ3XJM.js",
+    "revision": null
+  }, {
+    "url": "assets/bank-cysa-DhipgNRg.js",
+    "revision": null
+  }, {
+    "url": "assets/bank-autoops-gqReloWN.js",
+    "revision": null
+  }, {
+    "url": "assets/bank-aplus2-DBcmpfOC.js",
     "revision": null
   }, {
     "url": "icon-192.png",
