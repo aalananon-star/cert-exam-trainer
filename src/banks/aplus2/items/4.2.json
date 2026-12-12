@@ -911,7 +911,7 @@
     ],
     "difficulty": 2,
     "pbqWeight": 6,
-    "stem": "Put the steps of a normal change in the order they happen, from the request to the closed record.",
+    "stem": "Put the steps of a normal change in the order they happen, from the request to the closed record. Rule: the board approves only after it can see a test result and a rollback plan.",
     "payload": {
       "steps": [
         {
@@ -943,18 +943,18 @@
     "answer": {
       "order": [
         "s1",
-        "s2",
         "s3",
+        "s2",
         "s4",
         "s5",
         "s6"
       ]
     },
-    "explanation": "The request comes first, because the board can only judge work it can read. After approval the team tests and backs up, then implements in the window with a second technician watching. The users confirm the result, and the record closes the change.",
+    "explanation": "The request comes first, because the board can only judge work it can read. The team then tests in a sandbox and takes a backup, so the board has a test result and a rollback plan when it decides. After approval the change is implemented in the window with a second technician watching. The users confirm the result, and the record closes the change.",
     "partExplanations": {
       "0": "The request states the purpose, scope and risk for the board.",
-      "1": "The board approves or rejects the request before any work starts.",
-      "2": "Approved work is tested in a sandbox and a backup is taken.",
+      "1": "The change is tested in a sandbox and a backup is taken, so the board sees a result and a way back.",
+      "2": "The board approves or rejects the request on that evidence before any live work starts.",
       "3": "The change runs in the agreed window and a peer reviews the steps.",
       "4": "The affected users confirm that the service works.",
       "5": "The outcome is recorded and the change is closed."

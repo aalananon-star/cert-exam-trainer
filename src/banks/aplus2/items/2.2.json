@@ -92,16 +92,16 @@
       "2.2"
     ],
     "difficulty": 2,
-    "stem": "An administrator sets new permissions on a folder, but the files inside keep the permissions they had. Which step does the administrator take first?",
+    "stem": "An administrator sets new permissions on a folder, but the files inside keep the permissions they had. Which action makes the files use the new permissions?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Disable inheritance on the folder and copy the current entries"
+          "text": "Replace the permission entries on every child object with the folder's entries"
         },
         {
           "id": "b",
-          "text": "Take ownership of every file inside the folder and reset its permission entries"
+          "text": "Take ownership of the folder and leave the entries on the files as they are"
         },
         {
           "id": "c",
@@ -118,9 +118,9 @@
         "a"
       ]
     },
-    "explanation": "New files and folders inherit the entries of their parent, but a file with its own entries keeps them. Disabling inheritance and copying the entries lets the administrator set the permissions the files should have. Ownership, simple file sharing and a network share do not change the inherited list of a file.",
+    "explanation": "A file that has its own entries keeps them when the folder changes. Replacing the entries on every child object with the folder's entries overwrites them in one step. Taking ownership of the folder changes who owns it, not the entries on the files, and simple file sharing and a network share control network access, not the entries on the files.",
     "acronyms": [],
-    "searchTerm": "folder permission inheritance copy entries",
+    "searchTerm": "replace child permission entries",
     "status": "approved"
   },
   {
@@ -935,7 +935,7 @@
     ],
     "difficulty": 2,
     "pbqWeight": 4,
-    "stem": "Put the steps in order to give a new employee access to a shared folder on a file server.",
+    "stem": "Put the steps in order to give a new employee access to a shared folder on a file server. Rule: the account comes first, the test comes last, and the group has its permission before any member joins it.",
     "payload": {
       "steps": [
         {
@@ -959,16 +959,16 @@
     "answer": {
       "order": [
         "s1",
-        "s2",
         "s3",
+        "s2",
         "s4"
       ]
     },
-    "explanation": "The account comes first, then the group membership, then the permission that the group already relies on. A test sign-in comes last, because it proves that the three earlier steps reached the user.",
+    "explanation": "The account comes first. The group is given its permission on the folder before anyone joins it, so a new member never holds a group that opens nothing or too much. Adding the user to the group then passes the access on, and a test sign-in comes last, because it proves that the three earlier steps reached the user.",
     "partExplanations": {
       "0": "The account must exist before it can join any group.",
-      "1": "Membership passes the folder access to the user.",
-      "2": "The group needs the permission on the folder before the test.",
+      "1": "The group gets the permission on the folder before it has any member.",
+      "2": "Membership passes the folder access to the user.",
       "3": "A test sign-in confirms the access works for the user."
     },
     "acronyms": [],

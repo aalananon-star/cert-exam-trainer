@@ -240,7 +240,7 @@
         },
         {
           "id": "d",
-          "text": "Terminal Access Controller Access-control System (TACACS)"
+          "text": "Terminal Access Controller Access-Control System (TACACS+)"
         }
       ]
     },
@@ -249,7 +249,7 @@
         "a"
       ]
     },
-    "explanation": "RADIUS is the authentication server used by 802.1X wireless networks: the access point passes the credentials on and acts on the accept or reject reply. DNS resolves names, DHCP hands out addresses, and TACACS is used to control who administers network devices, not who joins the wireless network.",
+    "explanation": "RADIUS is the authentication server used by 802.1X wireless networks: the access point passes the credentials on and acts on the accept or reject reply. DNS resolves names, DHCP hands out addresses, and TACACS+ is used to control who administers network devices, not who joins the wireless network.",
     "acronyms": [
       "RADIUS",
       "DNS",
@@ -321,7 +321,7 @@
         },
         {
           "id": "c",
-          "text": "Terminal Access Controller Access-control System (TACACS)"
+          "text": "Terminal Access Controller Access-Control System (TACACS+)"
         },
         {
           "id": "d",
@@ -334,7 +334,7 @@
         "c"
       ]
     },
-    "explanation": "TACACS separates authentication, authorization and accounting, and it encrypts the whole packet body, which suits device administration. RADIUS encrypts only the password field, Kerberos issues service tickets rather than device sign-in records, and WPA protects wireless traffic instead of device logins.",
+    "explanation": "TACACS+ separates authentication, authorization and accounting, and it encrypts the whole packet body, which suits device administration. RADIUS encrypts only the password field, Kerberos issues service tickets rather than device sign-in records, and WPA protects wireless traffic instead of device logins.",
     "acronyms": [
       "RADIUS",
       "TACACS",
@@ -945,7 +945,7 @@
         "b"
       ]
     },
-    "explanation": "Kerberos gives the user a ticket from a central service, and each server accepts that ticket instead of a password. Tickets carry a short lifetime, so clocks must agree. The password never travels to each service, whole-packet encryption belongs to TACACS, and the ticket service is required.",
+    "explanation": "Kerberos gives the user a ticket from a central service, and each server accepts that ticket instead of a password. Tickets carry a short lifetime, so clocks must agree. The password never travels to each service, whole-packet encryption belongs to TACACS+, and the ticket service is required.",
     "acronyms": [
       "TACACS"
     ],
@@ -1005,7 +1005,7 @@
         },
         {
           "id": "c4",
-          "text": "Terminal Access Controller Access-control System (TACACS)"
+          "text": "Terminal Access Controller Access-Control System (TACACS+)"
         },
         {
           "id": "c5",
@@ -1027,13 +1027,13 @@
         "p6": "c1"
       }
     },
-    "explanation": "The first WPA kept the older cipher and added key mixing, version 2 moved the standard to AES with two modes, and version 3 added the newer handshake and protected management frames. WEP is the static-key protocol, TACACS encrypts the whole packet body for device logins, and RADIUS answers the access point in an 802.1X network.",
+    "explanation": "The first WPA kept the older cipher and added key mixing, version 2 moved the standard to AES with two modes, and version 3 added the newer handshake and protected management frames. WEP is the static-key protocol, TACACS+ encrypts the whole packet body for device logins, and RADIUS answers the access point in an 802.1X network.",
     "partExplanations": {
       "p1": "The first version ran on older hardware with a key-mixing step over the same cipher.",
       "p2": "Version 2 made AES mandatory and kept both the personal and enterprise modes.",
       "p3": "Version 3 requires protected management frames and uses a handshake that resists offline guessing.",
       "p4": "A WEP key is static and can be recovered from a short capture.",
-      "p5": "TACACS separates the three tasks and encrypts the whole packet body.",
+      "p5": "TACACS+ separates the three tasks and encrypts the whole packet body.",
       "p6": "RADIUS is the authentication server that answers the access point."
     },
     "acronyms": [
@@ -1180,7 +1180,7 @@
           "options": [
             {
               "id": "tacacs",
-              "text": "Terminal Access Controller Access-control System (TACACS)"
+              "text": "Terminal Access Controller Access-Control System (TACACS+)"
             },
             {
               "id": "radius",
@@ -1220,11 +1220,11 @@
         "handheld": "replace"
       }
     },
-    "explanation": "The tablet predates version 3 certification, so version 2 with AES is its best fit. The office wants per-user sign-in on new hardware, which is version 3 enterprise with 802.1X and a central server. Device administration with whole-packet encryption fits TACACS. A device with only WEP is a risk to the sales network, so it goes.",
+    "explanation": "The tablet predates version 3 certification, so version 2 with AES is its best fit. The office wants per-user sign-in on new hardware, which is version 3 enterprise with 802.1X and a central server. Device administration with whole-packet encryption fits TACACS+. A device with only WEP is a risk to the sales network, so it goes.",
     "partExplanations": {
       "tablet": "Version 2 personal gives AES with a shared passphrase on older devices.",
       "office": "Version 3 enterprise checks each user through a central server.",
-      "switches": "TACACS suits device administration and encrypts the whole packet body.",
+      "switches": "TACACS+ suits device administration and encrypts the whole packet body.",
       "handheld": "No setting makes WEP safe; the device must go."
     },
     "acronyms": [

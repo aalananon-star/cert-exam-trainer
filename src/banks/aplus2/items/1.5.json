@@ -936,7 +936,7 @@
         },
         {
           "id": "s2",
-          "label": "Type the command that sends four test messages to the default gateway 192.0.2.1"
+          "label": "Type the command that sends four test messages to the router address from the site plan, 192.0.2.1"
         },
         {
           "id": "s3",
@@ -966,23 +966,27 @@
       "accept": {
         "s1": [
           "ipconfig /all",
+          "ipconfig /ALL",
           "ipconfig -all",
           "ipconfig/all"
         ],
         "s2": [
           "ping 192.0.2.1",
-          "ping * 192.0.2.1",
-          "ping -n 4 192.0.2.1"
+          "ping -n 4 192.0.2.1",
+          "ping 192.0.2.1 -n 4",
+          "ping -4 192.0.2.1",
+          "ping -4 -n 4 192.0.2.1",
+          "ping -n 4 -4 192.0.2.1"
         ],
         "s3": [
           "b"
         ]
       }
     },
-    "explanation": "The output shows an address in the 169.254 range and an empty default gateway, which means the computer never got a lease and named itself. `ipconfig /all` prints the full picture for every adapter, and `ping` to the gateway tests the link. The repair is on the cable or the server side, not on the disk or the policy.",
+    "explanation": "The output shows an address in the 169.254 range and an empty default gateway, which means the computer never got a lease and named itself. `ipconfig /all` prints the full picture for every adapter, and `ping` to the router address on the site plan tests the link. The repair is on the cable or the server side, not on the disk or the policy.",
     "partExplanations": {
       "s1": "`ipconfig /all` prints the address, mask, gateway and name servers for each adapter.",
-      "s2": "`ping 192.0.2.1` sends messages to the gateway, and `-n 4` sets the count.",
+      "s2": "`ping 192.0.2.1` sends the test messages to the router address, and `-n 4` sets the count.",
       "s3": "A 169.254 address is self-assigned, so check the link and the server that hands out leases."
     },
     "acronyms": [
@@ -1182,7 +1186,7 @@
     ],
     "difficulty": 3,
     "pbqWeight": 5,
-    "stem": "One site fails to open on a Windows computer, while other sites work. Put the checks in the order a technician should run them.",
+    "stem": "One site fails to open on a Windows computer, while other sites work. Put the checks in the order a technician should run them. Rule: test the local link first, then the path to the internet, then the name of the site, and trace the route last.",
     "payload": {
       "steps": [
         {

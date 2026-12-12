@@ -495,11 +495,11 @@
     "objectiveIds": ["1.4"],
     "difficulty": 2,
     "pbqWeight": 6,
-    "stem": "Put the steps in the order a technician uses them to stop a program that starts with Windows and slows the sign-in.",
+    "stem": "Put the steps in the order a technician uses them to stop a program that starts with Windows and slows the sign-in. Rule: ask the user only once the worst entry is known, and record the change after the new sign-in time is measured.",
     "payload": {
       "steps": [
         { "id": "s1", "text": "Confirm with the user which program they still need" },
-        { "id": "s2", "text": "Restart the computer and time the sign-in again" },
+        { "id": "s2", "text": "Restart the computer and time the next sign-in" },
         { "id": "s3", "text": "Open Task Manager and select the Startup tab" },
         { "id": "s4", "text": "Record the change in the ticket" },
         { "id": "s5", "text": "Sort the list by startup impact and read the highest entry" },
@@ -507,12 +507,12 @@
       ]
     },
     "answer": { "order": ["s3", "s5", "s1", "s6", "s2", "s4"] },
-    "explanation": "The work starts where the startup programs are listed, then points at the worst one. The user is asked before a needed program is turned off. Disable removes the program from the list without uninstalling it, a restart shows the gain, and the ticket records the change.",
+    "explanation": "The work starts where the startup programs are listed, then points at the worst one. The user is asked before a needed program is turned off. Disable stops the program from starting at sign-in without uninstalling it, a restart shows the gain, and the ticket records the change.",
     "partExplanations": {
       "0": "The Startup tab is where the programs that run at sign-in are listed.",
       "1": "The highest impact entry is the one that costs the most boot time.",
       "2": "A program the user needs each day should stay, so ask first.",
-      "3": "Disable takes the program off the startup list and keeps it installed.",
+      "3": "Disable stops the program from starting at sign-in and keeps it installed.",
       "4": "A restart and a timed sign-in show whether the change helped.",
       "5": "The ticket tells the next technician what changed."
     },

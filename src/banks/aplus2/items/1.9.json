@@ -544,12 +544,16 @@
         "perm": [
           "ls -l nightly-backup.sh",
           "ls -l ./nightly-backup.sh",
-          "ls -al nightly-backup.sh",
           "ls -la nightly-backup.sh",
+          "ls -al nightly-backup.sh",
+          "ls -lh nightly-backup.sh",
+          "ls -lah nightly-backup.sh",
+          "ls -alh nightly-backup.sh",
           "ls -l",
-          "ls -al",
           "ls -la",
-          "ls -lh nightly-backup.sh"
+          "ls -al",
+          "ls -lh",
+          "ls -lah"
         ],
         "fix": [
           "chmod +x nightly-backup.sh",
@@ -557,8 +561,13 @@
           "chmod u+x nightly-backup.sh",
           "chmod u+x ./nightly-backup.sh",
           "chmod a+x nightly-backup.sh",
+          "chmod a+x ./nightly-backup.sh",
+          "chmod ugo+x nightly-backup.sh",
           "chmod 755 nightly-backup.sh",
+          "chmod 744 nightly-backup.sh",
+          "chmod 750 nightly-backup.sh",
           "chmod 700 nightly-backup.sh",
+          "chmod 775 nightly-backup.sh",
           "sudo chmod +x nightly-backup.sh",
           "sudo chmod u+x nightly-backup.sh"
         ],

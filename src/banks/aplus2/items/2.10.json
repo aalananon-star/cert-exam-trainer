@@ -1227,7 +1227,7 @@
     ],
     "difficulty": 3,
     "pbqWeight": 5,
-    "stem": "An office puts an indoor camera on the internet. The checklist says that no step may create an outside path before the default password is gone. Put the steps in order.",
+    "stem": "An office puts an indoor camera on the internet. The checklist says that no step may create an outside path before the default password is gone. Put the steps in order. Rule: the camera's own settings come before the forward, starting with the password, and the open port is recorded last.",
     "payload": {
       "steps": [
         {
@@ -1240,7 +1240,7 @@
         },
         {
           "id": "s1",
-          "text": "Give the camera a fixed local address"
+          "text": "Change the camera's default password"
         },
         {
           "id": "s4",
@@ -1248,7 +1248,7 @@
         },
         {
           "id": "s2",
-          "text": "Change the camera's default password"
+          "text": "Give the camera a fixed local address"
         }
       ]
     },
@@ -1261,10 +1261,10 @@
         "s5"
       ]
     },
-    "explanation": "The forward rule needs a fixed address to point at, so that comes first. The default password goes next, because it must be gone before any outside path exists. Then the forward is added, the path is tested from outside, and the open port is recorded.",
+    "explanation": "The default password goes first, because it must be gone before any outside path exists. The fixed address comes next, so the forward rule has a target that will not change. Then the forward is added, the path is tested from outside, and the open port is recorded.",
     "partExplanations": {
-      "0": "A fixed address gives the forward rule a target that will not change.",
-      "1": "The default password is replaced before the camera can be reached from outside.",
+      "0": "The default password is replaced before the camera can be reached from outside.",
+      "1": "A fixed address gives the forward rule a target that will not change.",
       "2": "Only now is the outside port mapped to the camera.",
       "3": "The test from a mobile connection proves the path works from outside.",
       "4": "The open port is recorded so the change can be reviewed later."
