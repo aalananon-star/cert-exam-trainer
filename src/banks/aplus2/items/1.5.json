@@ -736,28 +736,28 @@
       "1.5"
     ],
     "difficulty": 2,
-    "stem": "A web page fails while other sites open. Which TWO commands show the address that the name server returns for `portal.example.internal`?",
+    "stem": "A laptop was moved from the guest network to the office network and still holds an address from the old one. Which TWO commands, run one after the other, give up that address and then ask the Dynamic Host Configuration Protocol (DHCP) server for a new one?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "`nslookup portal.example.internal`"
+          "text": "`ipconfig /release`"
         },
         {
           "id": "b",
-          "text": "`ping portal.example.internal`"
+          "text": "`ipconfig /renew`"
         },
         {
           "id": "c",
-          "text": "`netstat -an`"
+          "text": "`ipconfig /flushdns`"
         },
         {
           "id": "d",
-          "text": "`chkdsk /f`"
+          "text": "`ipconfig /displaydns`"
         },
         {
           "id": "e",
-          "text": "`sfc /scannow`"
+          "text": "`netstat -r`"
         }
       ]
     },
@@ -767,9 +767,11 @@
         "b"
       ]
     },
-    "explanation": "`nslookup` asks the name server and prints its answer, and `ping` resolves the name before it sends a message, so both show the returned address. `netstat` lists open connections, and `chkdsk` and `sfc` work on the local disk.",
-    "acronyms": [],
-    "searchTerm": "resolve site address commands",
+    "explanation": "`ipconfig /release` drops the current lease, and `ipconfig /renew` then asks the DHCP server for a fresh address with its mask, gateway and name servers. `/flushdns` only empties the cached name records and `/displaydns` only lists them, so neither changes the address. `netstat -r` prints the routing table and changes nothing.",
+    "acronyms": [
+      "DHCP"
+    ],
+    "searchTerm": "release and renew ip lease",
     "status": "approved"
   },
   {

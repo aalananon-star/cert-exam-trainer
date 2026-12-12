@@ -425,20 +425,32 @@
     "type": "mcq-multi",
     "objectiveIds": ["1.6"],
     "difficulty": 2,
-    "stem": "A technician must make File Explorer show hidden items and the full file name of each file. Which TWO File Explorer Options settings do this?",
+    "stem": "A Windows 11 laptop stays awake with its lid open on battery power, but an external drive on a Universal Serial Bus (USB) port vanishes after ten idle minutes and returns when it is plugged in again. Which TWO changes keep the port powered?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Turn on Hide protected operating system files" },
-        { "id": "b", "text": "Turn on Show hidden files, folders, and drives" },
-        { "id": "c", "text": "Set Open File Explorer to: This PC" },
-        { "id": "d", "text": "Clear Hide extensions for known file types" },
-        { "id": "e", "text": "Turn on Display file icon on thumbnails" }
+        {
+          "id": "a",
+          "text": "Turn on fast startup in the shutdown settings of the Power Options page"
+        },
+        {
+          "id": "b",
+          "text": "Disable USB selective suspend in the power plan's advanced settings"
+        },
+        {
+          "id": "c",
+          "text": "Set the display to turn off after one hour in the current power plan"
+        },
+        { "id": "d", "text": "Clear the power-saving box for the USB root hub in Device Manager" },
+        {
+          "id": "e",
+          "text": "Set the lid-close action to Do nothing on the Power Options page for the plan"
+        }
       ]
     },
     "answer": { "correct": ["b", "d"] },
-    "explanation": "Showing hidden items makes marked files appear, and clearing the hide-extensions option puts the extension back in every name. Hiding protected operating system files does the opposite of the first goal. The start location and the thumbnail icon option change the view, not visibility or names.",
-    "acronyms": ["PC"],
-    "searchTerm": "file explorer options hidden extensions",
+    "explanation": "USB selective suspend lets Windows cut power to an idle port, so a drive can drop off; disabling it in the plan's advanced settings stops that. The power-saving box on the USB root hub in Device Manager does the same for that hub, so clearing it keeps the port powered. Fast startup only changes how Windows boots after a shutdown, the display timer controls the screen, and the lid action has no effect while the lid is open.",
+    "acronyms": ["USB"],
+    "searchTerm": "usb selective suspend setting",
     "status": "approved"
   },
   {

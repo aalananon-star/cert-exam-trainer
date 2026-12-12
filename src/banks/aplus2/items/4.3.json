@@ -708,28 +708,28 @@
       "4.3"
     ],
     "difficulty": 2,
-    "stem": "A team plans a nightly incremental backup. Which TWO statements are true of this type?",
+    "stem": "A support team keeps workstation backups and wants a routine for test restores. Which TWO occasions call for a test restore?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Each set holds the changes since the last job of any type"
+          "text": "After a change to the backup software or job"
         },
         {
           "id": "b",
-          "text": "A restore needs the full and every incremental after it"
+          "text": "On a set schedule, such as each quarter"
         },
         {
           "id": "c",
-          "text": "Each set grows larger until the next full runs"
+          "text": "Only after a real restore has already failed"
         },
         {
           "id": "d",
-          "text": "A restore needs only the newest set"
+          "text": "Once, on the day the new job is first set up"
         },
         {
           "id": "e",
-          "text": "It removes the need for a full backup"
+          "text": "Only when the backup disk runs out of free space"
         }
       ]
     },
@@ -739,9 +739,9 @@
         "b"
       ]
     },
-    "explanation": "An incremental set is small because it holds only the changes since the last job, and that is also why a restore must replay every set in order. The growth belongs to a differential, the newest set alone cannot rebuild the data, and a full is still needed as the base.",
+    "explanation": "A test restore proves a set can be read, so it belongs after a change to the backup software or job and on a regular schedule, which finds a slow fault early. Testing only after a real restore has failed finds the fault too late, and one test on the day the job is set up cannot cover later changes. A full backup disk is a capacity problem to fix, not a reason to test.",
     "acronyms": [],
-    "searchTerm": "incremental backup two facts",
+    "searchTerm": "when to test backup restores",
     "status": "approved"
   },
   {
@@ -798,28 +798,28 @@
       "4.3"
     ],
     "difficulty": 2,
-    "stem": "A company writes a backup plan that follows the 3-2-1 rule. Which TWO statements describe that rule?",
+    "stem": "A small office keeps one backup copy on a drive in its server cupboard and a second copy with an online storage service. Which TWO statements about these copies are true?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Keep three copies of the data"
+          "text": "The onsite copy restores faster than a download over the internet"
         },
         {
           "id": "b",
-          "text": "Keep one copy at another site"
+          "text": "The online copy counts as the offsite copy"
         },
         {
           "id": "c",
-          "text": "Keep three copies on the same disk"
+          "text": "The cupboard drive counts as the offsite copy"
         },
         {
           "id": "d",
-          "text": "Use one type of media for every copy"
+          "text": "The online copy restores a whole disk faster than the cupboard drive does"
         },
         {
           "id": "e",
-          "text": "Keep every copy in the same room"
+          "text": "A fire at the office would destroy both of the copies"
         }
       ]
     },
@@ -829,9 +829,9 @@
         "b"
       ]
     },
-    "explanation": "The rule asks for three copies, on two media types, with one copy offsite. Three copies on one disk share a single failure, one media type removes the second layer of protection, and copies in one room share a fire or flood.",
+    "explanation": "The copy in the cupboard reaches the workstation over the local network or a cable, so it restores faster than a large download, and the online service holds its copy at another site, so it is the offsite one. A drive in the same building is onsite and shares the fire risk with the originals, a large restore over an internet link is slower than one from a local drive, and a fire at the office cannot reach the copy held at the service.",
     "acronyms": [],
-    "searchTerm": "3-2-1 rule two facts",
+    "searchTerm": "onsite versus offsite backup copy",
     "status": "approved"
   },
   {

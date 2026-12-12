@@ -775,28 +775,28 @@
       "2.11"
     ],
     "difficulty": 2,
-    "stem": "A user downloads a browser installer from a page found by search. Which TWO signs show that the file may not come from the vendor?",
+    "stem": "A technician cuts the attack surface of a company browser by switching off what the staff do not need. Which TWO changes fit?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "The file hash does not match the value on the vendor page"
+          "text": "Turn off a plug-in that no work site uses"
         },
         {
           "id": "b",
-          "text": "The file name ends with the usual installer extension"
+          "text": "Clear the cache on every computer each evening"
         },
         {
           "id": "c",
-          "text": "The page asks the user to turn off the antivirus first"
+          "text": "Disable an extension that no one uses for work"
         },
         {
           "id": "d",
-          "text": "The installer is larger than 80 megabytes"
+          "text": "Compare the installer hash with the vendor value before setup"
         },
         {
           "id": "e",
-          "text": "The page offers a free download with no account"
+          "text": "Raise the cache size so pages load from the stored copy"
         }
       ]
     },
@@ -806,9 +806,9 @@
         "c"
       ]
     },
-    "explanation": "A hash that does not match shows the file was changed, and a request to turn off protection is a common trick in a tampered installer. A normal file extension, a large size and a free download are all usual for legitimate software as well.",
+    "explanation": "Plug-ins and extensions each add code that can carry its own flaws, so switching off the ones that no work needs removes that exposure. Clearing the cache removes stored page files but leaves every plug-in and extension in place. A hash comparison checks an installer rather than the add-ons already present, and a larger cache only changes how many pages are stored.",
     "acronyms": [],
-    "searchTerm": "installer hash mismatch signs",
+    "searchTerm": "disable unused plug-ins extensions",
     "status": "approved"
   },
   {

@@ -783,28 +783,28 @@
       "2.8"
     ],
     "difficulty": 2,
-    "stem": "A phone with work mail is lost on a train. Which TWO controls help the support team now?",
+    "stem": "A company's mobile device management (MDM) console pushes a profile that sets the security requirements for each phone. Which TWO settings can that profile enforce?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "A longer screen lock timeout"
+          "text": "The mobile carrier that supplies the data plan"
         },
         {
           "id": "b",
-          "text": "A locator app on the phone"
+          "text": "A minimum length for the unlock code"
         },
         {
           "id": "c",
-          "text": "A content filter for web sites"
+          "text": "The file format that the camera saves photos in"
         },
         {
           "id": "d",
-          "text": "A remote wipe from the console"
+          "text": "Device encryption turned on before use"
         },
         {
           "id": "e",
-          "text": "A backup of the device settings"
+          "text": "The ringtone that plays for each work call"
         }
       ]
     },
@@ -814,9 +814,11 @@
         "d"
       ]
     },
-    "explanation": "The locator shows where the phone is, and the remote wipe clears the data if it cannot be recovered. A longer timeout and a content filter do nothing for a phone that is already gone, and a settings backup helps after the loss but does not protect the data on the phone.",
-    "acronyms": [],
-    "searchTerm": "lost phone locator remote wipe",
+    "explanation": "A profile from the MDM console can require a minimum unlock-code length and force device encryption on, so a phone that does not meet them cannot be used for work. The carrier plan, the photo file format and the ringtone do nothing to protect data on a lost phone, so they are not security requirements.",
+    "acronyms": [
+      "MDM"
+    ],
+    "searchTerm": "mobile profile security requirements",
     "status": "approved"
   },
   {
@@ -873,28 +875,28 @@
       "2.8"
     ],
     "difficulty": 2,
-    "stem": "A company writes a policy for staff who use their own phones for work. Which TWO points belong in it?",
+    "stem": "Staff unlock company phones with a fingerprint or a face scan, and each phone also has a personal identification number (PIN). Which TWO statements about these locks are true?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "The company chooses the user's personal phone plan"
+          "text": "A fingerprint scan cannot be fooled, so the PIN is not used again"
         },
         {
           "id": "b",
-          "text": "The company owns the phone and takes it back on exit"
+          "text": "A face scan encrypts the stored data in place of the PIN"
         },
         {
           "id": "c",
-          "text": "The user agrees that work data can be removed on exit"
+          "text": "After a restart, the phone asks for the PIN, not a scan"
         },
         {
           "id": "d",
-          "text": "The user reports a lost phone to support at once"
+          "text": "After several failed scans, the phone falls back to the PIN"
         },
         {
           "id": "e",
-          "text": "The user must switch to a company laptop at home"
+          "text": "The phone sends each scan to the company server for matching"
         }
       ]
     },
@@ -904,11 +906,11 @@
         "d"
       ]
     },
-    "explanation": "A BYOD policy needs the user's consent to remove work data on exit, and it must say that a lost phone is reported at once so the team can act. The phone plan, the ownership and the use of a laptop are outside the phone policy.",
+    "explanation": "A phone does not trust a scan alone: after a restart, and after several failed scans, it falls back to the PIN, which is what protects the encryption key. A fingerprint can be copied, so the PIN stays in use. A scan does not replace device encryption, and the scan data stays on the phone rather than going to a company server.",
     "acronyms": [
-      "BYOD"
+      "PIN"
     ],
-    "searchTerm": "byod policy points",
+    "searchTerm": "biometric lock PIN fallback",
     "status": "approved"
   },
   {

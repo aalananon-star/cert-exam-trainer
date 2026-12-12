@@ -895,29 +895,29 @@
     "objectiveIds": [
       "1.7"
     ],
-    "difficulty": 1,
-    "stem": "A user works from a hotel wireless network. The laptop must not download large updates, and other guests must not see the shared folder. Which TWO settings should the technician check?",
+    "difficulty": 2,
+    "stem": "A Windows 11 client must print to a shared printer named `floor2` that sits on a print server named `print01`. Which TWO actions connect the client to that printer?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "The connection is set as metered"
+          "text": "Browse to `\\\\print01` in File Explorer and open the printer listed"
         },
         {
           "id": "b",
-          "text": "The network profile is set to public"
+          "text": "Add a printer by name in Printers & scanners with `\\\\print01\\floor2`"
         },
         {
           "id": "c",
-          "text": "The address is set to static"
+          "text": "Map `\\\\print01\\floor2` as drive P: with the Map network drive wizard"
         },
         {
           "id": "d",
-          "text": "The proxy server is turned off"
+          "text": "Mark the link to `print01` as metered in the Network & internet settings"
         },
         {
           "id": "e",
-          "text": "The workgroup name matches the hotel"
+          "text": "Add `print01` to the proxy bypass list in the Network & internet settings"
         }
       ]
     },
@@ -927,9 +927,9 @@
         "b"
       ]
     },
-    "explanation": "A metered connection tells Windows to hold back large downloads. A public profile turns off network discovery and file sharing, so other guests cannot see the folder. A static address and the proxy do not control downloads or sharing, and a hotel has no workgroup to join.",
+    "explanation": "A shared printer is reached by its network path. Browsing to the server in File Explorer lists its shared printers, and Printers & scanners can add one by name from the full path. Map network drive attaches a folder share, not a printer, a metered connection only limits background downloads, and a proxy bypass list applies to web traffic, not printing.",
     "acronyms": [],
-    "searchTerm": "metered connection public profile",
+    "searchTerm": "connect to shared network printer",
     "status": "approved"
   },
   {

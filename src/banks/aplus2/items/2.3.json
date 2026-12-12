@@ -689,24 +689,24 @@
       "2.3"
     ],
     "difficulty": 2,
-    "stem": "A technician compares two access points. One shows Wi-Fi Protected Access (WPA) version 2 with Temporal Key Integrity Protocol (TKIP); the other shows WPA version 2 with Advanced Encryption Standard (AES). What is the difference?",
+    "stem": "A café prints the shared passphrase of its Wi-Fi Protected Access (WPA) version 3 personal network on a poster. A customer who records another customer's traffic still cannot decrypt it. Why?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "The TKIP access point encrypts, and the AES access point does not"
+          "text": "Protected management frames hide each customer's traffic from the other clients"
         },
         {
           "id": "b",
-          "text": "The TKIP access point is faster because it skips the integrity check"
+          "text": "A media access control allow list stops other customers from capturing frames"
         },
         {
           "id": "c",
-          "text": "Both offer the same protection, because the version number sets it"
+          "text": "Temporal Key Integrity Protocol (TKIP) mixes a new key into every packet it sends"
         },
         {
           "id": "d",
-          "text": "The AES access point uses the stronger cipher and integrity check"
+          "text": "Each session key comes from a fresh exchange that the passphrase cannot rebuild"
         }
       ]
     },
@@ -715,13 +715,12 @@
         "d"
       ]
     },
-    "explanation": "WPA version 2 was designed around AES, which gives stronger encryption and a stronger integrity check than the older TKIP. Both access points encrypt, the version number alone does not set the cipher, and TKIP adds work rather than skipping it.",
+    "explanation": "In personal mode, WPA version 3 builds each session key from a fresh exchange between the client and the access point, so even someone who knows the passphrase cannot rebuild another customer's key and read the recorded traffic. Protected management frames guard control messages rather than data, and an allow list only limits who may join. TKIP belongs to the older versions, where anyone who knew the passphrase could rebuild a captured session key.",
     "acronyms": [
       "WPA",
-      "TKIP",
-      "AES"
+      "TKIP"
     ],
-    "searchTerm": "TKIP versus AES protection",
+    "searchTerm": "WPA3 personal forward secrecy",
     "status": "approved"
   },
   {
@@ -773,28 +772,28 @@
       "2.3"
     ],
     "difficulty": 2,
-    "stem": "A site runs Wi-Fi Protected Access (WPA) version 2 with Temporal Key Integrity Protocol (TKIP) on an old access point. Which TWO are reasons to change the setting to Advanced Encryption Standard (AES)?",
+    "stem": "A technician signs in to a wireless controller with a fingerprint scan and a code from a hardware key fob. Which TWO factor types does this sign-in use?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "TKIP is deprecated, and current clients may refuse to join a TKIP network"
+          "text": "Something the user is"
         },
         {
           "id": "b",
-          "text": "TKIP sends no encryption at all"
+          "text": "Something the user knows"
         },
         {
           "id": "c",
-          "text": "The TKIP integrity check is weaker than the one that comes with AES"
+          "text": "Something the user has"
         },
         {
           "id": "d",
-          "text": "TKIP needs a central server for every client"
+          "text": "Somewhere the user is"
         },
         {
           "id": "e",
-          "text": "TKIP stops protected management frames from working"
+          "text": "Something the user does"
         }
       ]
     },
@@ -804,13 +803,9 @@
         "c"
       ]
     },
-    "explanation": "TKIP is a stopgap that vendors are retiring, so modern clients can reject it, and its integrity check is weaker than the AES one. TKIP does encrypt, it needs no server, and it has no effect on protected management frames.",
-    "acronyms": [
-      "WPA",
-      "TKIP",
-      "AES"
-    ],
-    "searchTerm": "replace TKIP with AES reasons",
+    "explanation": "A fingerprint is a trait of the person, so it is something the user is, and a key fob is an object that the user carries, so it is something the user has. No password or code from memory is asked for, so a knowledge factor is not used. The sign-in also does not check where the user stands or measure behavior such as typing rhythm.",
+    "acronyms": [],
+    "searchTerm": "multifactor authentication factor types",
     "status": "approved"
   },
   {

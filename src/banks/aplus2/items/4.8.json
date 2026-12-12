@@ -820,28 +820,28 @@
       "4.8"
     ],
     "difficulty": 2,
-    "stem": "Which TWO statements about script file types are true?",
+    "stem": "A support team wants to cut routine work on 50 workstations that nobody is using overnight. Which TWO jobs suit a script?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "A `.sh` file runs in the Linux shell"
+          "text": "Copy user folders to a backup share each night"
         },
         {
           "id": "b",
-          "text": "A `.bat` file runs in the Windows command prompt"
+          "text": "Start the installation of pending updates"
         },
         {
           "id": "c",
-          "text": "A `.py` file runs with no interpreter installed"
+          "text": "Clean the dust out of the fans inside each computer case"
         },
         {
           "id": "d",
-          "text": "A `.ps1` file runs in the Linux shell"
+          "text": "Choose the vendor for next year's laptop order with price in mind"
         },
         {
           "id": "e",
-          "text": "A `.vbs` file must be compiled before it runs"
+          "text": "Walk a new user through the first sign-in at the desk"
         }
       ]
     },
@@ -851,9 +851,9 @@
         "b"
       ]
     },
-    "explanation": "The `.sh` type belongs to the Linux shell and the `.bat` type to the Windows command prompt. A `.py` file needs the Python interpreter, a `.ps1` file needs PowerShell, and a `.vbs` file runs through the Windows Script Host without a build step.",
+    "explanation": "Copying folders to a share and starting an update install are repeatable steps that need no judgement, so a script can run them on a schedule while nobody is present. Cleaning fans needs hands on the hardware, and choosing a vendor or guiding a new user needs human judgement, so a script cannot do those jobs.",
     "acronyms": [],
-    "searchTerm": "script file type statements",
+    "searchTerm": "script backups and updates",
     "status": "approved"
   },
   {
@@ -865,28 +865,28 @@
       "4.8"
     ],
     "difficulty": 3,
-    "stem": "Which TWO steps lower the risk of running a new script on a production computer?",
+    "stem": "A technician is about to run a script that edits system settings. Which TWO statements about the account used to run it are true?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Read the script and confirm what it changes"
+          "text": "A script that edits system settings may need an administrator account"
         },
         {
           "id": "b",
-          "text": "Test it on one computer before the rest"
+          "text": "A script is limited by the rights of the account that starts it"
         },
         {
           "id": "c",
-          "text": "Run it as administrator on every computer at once"
+          "text": "A script takes the rights of the account that owns the file, not the one that starts it"
         },
         {
           "id": "d",
-          "text": "Turn off the antivirus for the length of the run"
+          "text": "Running scripts as an administrator is the safest habit for a technician"
         },
         {
           "id": "e",
-          "text": "Keep a second copy of the script in an email"
+          "text": "A standard user account can change any system setting that a script names"
         }
       ]
     },
@@ -896,9 +896,9 @@
         "b"
       ]
     },
-    "explanation": "Reading the script shows the changes, and a test on one computer shows the result before the fleet is touched. A wide run with high rights spreads any fault, turning off protection adds risk, and a copy of the script is not a safeguard.",
+    "explanation": "A script runs with the rights of whichever account starts it, so one that edits system settings needs an account with enough rights, and a standard account cannot go beyond its own. File ownership does not hand the script extra rights, and an administrator account for every script is the riskier habit because a fault or a bad script can then change anything.",
     "acronyms": [],
-    "searchTerm": "reduce script rollout risk",
+    "searchTerm": "script run as administrator account",
     "status": "approved"
   },
   {

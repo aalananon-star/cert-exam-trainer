@@ -402,20 +402,35 @@
     "type": "mcq-multi",
     "objectiveIds": ["1.1"],
     "difficulty": 2,
-    "stem": "A technician reviews a fleet that still runs an operating system (OS) version past its end-of-life (EOL) date. Which TWO statements are true?",
+    "stem": "A support lead reviews the operating system (OS) update status of older Chrome OS laptops, Android phones and iPads. Which TWO statements about update limitations are true?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The vendor no longer issues security updates for the version" },
-        { "id": "b", "text": "The computers can still start and run installed applications" },
-        { "id": "c", "text": "The licence stops working when the date passes" },
-        { "id": "d", "text": "Files on the drives become unreadable" },
-        { "id": "e", "text": "Every application on the computers stops working at once" }
+        {
+          "id": "a",
+          "text": "A maker can end new releases for an older model while its newer models keep receiving them"
+        },
+        {
+          "id": "b",
+          "text": "A Chrome OS laptop stops receiving updates on a date the maker sets for that model"
+        },
+        {
+          "id": "c",
+          "text": "Every Android phone receives each new release on the same day, whatever its maker or carrier"
+        },
+        {
+          "id": "d",
+          "text": "An older iPad can be made to accept the newest iPadOS release by adding storage"
+        },
+        {
+          "id": "e",
+          "text": "Turning on automatic updates in settings makes a retired model receive new releases"
+        }
       ]
     },
     "answer": { "correct": ["a", "b"] },
-    "explanation": "An EOL date ends vendor support, so new security flaws stay open, but nothing removes the OS from the disk, so the computers keep working. The licence is not switched off by the date, files stay readable, and applications do not stop on a schedule.",
-    "acronyms": ["OS", "EOL"],
-    "searchTerm": "end of life operating system fleet",
+    "explanation": "Each maker sets the last update for every model, so an older phone, tablet or Chrome OS laptop can stop getting releases while newer models carry on, and a Chrome OS laptop has a fixed date after which it stops. Android makers and carriers release updates on their own schedules, not on one day. An iPad that is too old for the newest iPadOS is limited by its hardware, so extra storage does not help, and an automatic update setting cannot bring releases to a model whose maker has ended them.",
+    "acronyms": ["OS"],
+    "searchTerm": "os update limitations devices",
     "status": "approved"
   },
   {

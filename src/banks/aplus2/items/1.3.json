@@ -535,25 +535,25 @@
     "objectiveIds": [
       "1.3"
     ],
-    "difficulty": 1,
-    "stem": "A technician must join a Windows 10 computer to the company domain. Which edition is the lowest that allows this?",
+    "difficulty": 2,
+    "stem": "Six Windows 11 Pro computers sit in one workgroup. A user has a local account on only the first computer. What happens when the user tries to sign in to the second computer with that account?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Windows 10 Pro"
+          "text": "The sign-in fails, because each computer keeps its own list of accounts"
         },
         {
           "id": "b",
-          "text": "Windows 10 Home"
+          "text": "The sign-in works, because a workgroup shares one list of accounts"
         },
         {
           "id": "c",
-          "text": "Windows 10 Home N"
+          "text": "The sign-in works, but only for files shared from the first computer"
         },
         {
           "id": "d",
-          "text": "Windows 10 Home Single Language"
+          "text": "The sign-in works, because Windows copies the account when a file is shared"
         }
       ]
     },
@@ -562,9 +562,9 @@
         "a"
       ]
     },
-    "explanation": "Domain join starts at Pro. The three Home variants all stop at workgroup membership, and the N and Single Language names only mark the media features or the language set of a Home licence.",
+    "explanation": "A workgroup has no central directory, so each computer stores only the accounts created on it and checks every sign-in against its own list. The same account must be created on the second computer, or the computers must join a domain that keeps one shared list. A workgroup does not share an account list, and sharing a file does not copy or create an account.",
     "acronyms": [],
-    "searchTerm": "Pro edition domain join",
+    "searchTerm": "workgroup local accounts sign-in",
     "status": "approved"
   },
   {
@@ -615,25 +615,25 @@
     "objectiveIds": [
       "1.3"
     ],
-    "difficulty": 3,
-    "stem": "A user at home runs Windows 11 Home and must reach an office computer with Remote Desktop. Which statement is true?",
+    "difficulty": 2,
+    "stem": "A technician compares the Start menu of Windows 10 with that of Windows 11. Which Windows 10 Start menu feature was dropped from the Windows 11 Start menu?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "The Home computer can host and accept the incoming session"
+          "text": "An alphabetical list of all installed applications"
         },
         {
           "id": "b",
-          "text": "The Home computer needs a Pro product key before it can connect at all"
+          "text": "Pinned application icons that open with one click"
         },
         {
           "id": "c",
-          "text": "The Home computer can connect only to another Home computer"
+          "text": "A power button with sleep, shut down and restart"
         },
         {
           "id": "d",
-          "text": "The Home computer can run the client but cannot host a session"
+          "text": "Live tiles that update with weather and news"
         }
       ]
     },
@@ -642,11 +642,9 @@
         "d"
       ]
     },
-    "explanation": "The client that starts the connection is included in every edition, and only the host needs Pro. Home cannot host a session, it needs no Pro key to connect, and the edition of the remote computer, not of the local one, decides what can be reached.",
-    "acronyms": [
-      "RDP"
-    ],
-    "searchTerm": "Remote Desktop client Home",
+    "explanation": "The Windows 10 Start menu shows live tiles that refresh with weather and news, and Windows 11 replaced them with a grid of pinned icons plus a recommended list. Windows 11 still offers the list of all applications, pinned icons and the power button, so none of those was dropped.",
+    "acronyms": [],
+    "searchTerm": "windows 11 start menu live tiles",
     "status": "approved"
   },
   {

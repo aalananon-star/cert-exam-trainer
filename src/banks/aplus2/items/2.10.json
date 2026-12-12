@@ -793,28 +793,28 @@
       "2.10"
     ],
     "difficulty": 2,
-    "stem": "A technician stops the broadcast of the service set identifier (SSID). Which TWO statements are true?",
+    "stem": "A technician must install a vendor firmware update on a small office router. Which TWO actions fit the job?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "The name no longer appears in a scan list"
+          "text": "Save the current settings to a file before the update begins"
         },
         {
           "id": "b",
-          "text": "A client that knows the name still joins"
+          "text": "Keep the router powered until it finishes restarting"
         },
         {
           "id": "c",
-          "text": "The wireless traffic is now encrypted"
+          "text": "Turn off the router firewall so the file is not blocked"
         },
         {
           "id": "d",
-          "text": "Only approved devices can join"
+          "text": "Install the file made for a bigger model, for its extra features"
         },
         {
           "id": "e",
-          "text": "The router stops giving out addresses"
+          "text": "Reset the router to factory settings first and save nothing"
         }
       ]
     },
@@ -824,11 +824,9 @@
         "b"
       ]
     },
-    "explanation": "Hiding the name keeps it off the list a scan shows, but the network still answers a client that asks for it by name. The setting does not encrypt traffic, does not approve devices, and does not stop address leases.",
-    "acronyms": [
-      "SSID"
-    ],
-    "searchTerm": "hidden SSID still joins",
+    "explanation": "Saving the settings first lets the technician restore them if the update resets the router, and the power must stay on until the restart finishes, because a cut during the write can leave the router unusable. The firewall does not block a file that the technician loads on purpose, a file for another model can ruin the router, and a reset with no saved copy only adds work.",
+    "acronyms": [],
+    "searchTerm": "safe router firmware update steps",
     "status": "approved"
   },
   {
@@ -887,28 +885,28 @@
       "2.10"
     ],
     "difficulty": 2,
-    "stem": "A small office must let guests use the internet but keep them away from the file server. Which TWO settings are needed?",
+    "stem": "A small office router logs repeated hostile scans from one block of internet addresses, and the owner wants them dropped. Which TWO statements about Internet Protocol (IP) filtering are true?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "A guest network on its own address range, with client isolation on"
+          "text": "A rule can allow or block traffic by source or destination address"
         },
         {
           "id": "b",
-          "text": "A firewall rule that blocks guest traffic from reaching the office network"
+          "text": "A rule can name a single address or a whole range of addresses"
         },
         {
           "id": "c",
-          "text": "A hidden network name for the office"
+          "text": "A rule blocks web sites by category, such as gambling or adult pages"
         },
         {
           "id": "d",
-          "text": "The router firewall turned off"
+          "text": "A rule lets only listed hardware addresses join the wireless network"
         },
         {
           "id": "e",
-          "text": "A forward of the file server port to the guest network"
+          "text": "A rule encrypts the traffic between the two addresses that it names"
         }
       ]
     },
@@ -918,9 +916,11 @@
         "b"
       ]
     },
-    "explanation": "A separate guest range with isolation keeps guest devices apart from the office hosts, and a firewall rule enforces the block on the router. A hidden name does not separate traffic, a firewall that is off removes the control, and forwarding the file server to the guest network is the opposite of the goal.",
-    "acronyms": [],
-    "searchTerm": "guest network firewall rule",
+    "explanation": "IP filtering rules allow or block traffic by the address it comes from or goes to, and one rule can cover a single address or a whole range, which suits a hostile block of addresses. Blocking sites by category is content filtering, listing hardware addresses is a media access control allow list for wireless, and a filter rule does not encrypt anything.",
+    "acronyms": [
+      "IP"
+    ],
+    "searchTerm": "IP filtering router rule",
     "status": "approved"
   },
   {

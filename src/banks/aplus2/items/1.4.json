@@ -470,21 +470,21 @@
     "source": "ours",
     "type": "mcq-multi",
     "objectiveIds": ["1.4"],
-    "difficulty": 3,
-    "stem": "A technician must prove that a fault happened last week, not only that it is present now. Which TWO tools keep a record that can be read later?",
+    "difficulty": 2,
+    "stem": "A technician opens Task Manager on a Windows 11 computer to see how busy the hardware is. Which TWO items can be read on the Performance tab?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The Processes tab of Task Manager" },
-        { "id": "b", "text": "Resource Monitor" },
-        { "id": "c", "text": "Event Viewer" },
-        { "id": "d", "text": "Performance Monitor with a data collector set" },
-        { "id": "e", "text": "Device Manager" }
+        { "id": "a", "text": "The programs that are set to start when a user signs in" },
+        { "id": "b", "text": "The user accounts that are signed in to the computer" },
+        { "id": "c", "text": "A live graph of processor use and speed" },
+        { "id": "d", "text": "Send and receive rates for each network adapter" },
+        { "id": "e", "text": "The errors and warnings that the system recorded last week" }
       ]
     },
     "answer": { "correct": ["c", "d"] },
-    "explanation": "Event Viewer holds timestamped entries, and Performance Monitor writes counters to a data collector set, so both keep a past record. The Processes tab and Resource Monitor show the current moment. Device Manager shows the state of hardware now.",
+    "explanation": "The Performance tab draws live graphs for the processor, memory, disk, each network adapter and graphics, including the processor speed and the send and receive rates. The programs that start with Windows are on the Startup tab, the signed-in accounts are on the Users tab, and errors recorded last week are read in Event Viewer.",
     "acronyms": [],
-    "searchTerm": "review a fault from last week",
+    "searchTerm": "task manager performance tab",
     "status": "approved"
   },
   {
@@ -528,7 +528,7 @@
     "objectiveIds": ["1.4"],
     "difficulty": 2,
     "pbqWeight": 6,
-    "stem": "Match each task to the Windows tool that does it.",
+    "stem": "Match each administrator task to the Windows tool that does it.",
     "payload": {
       "prompts": [
         { "id": "p1", "text": "See which programs run at sign-in and how much time each one adds" },
@@ -607,7 +607,7 @@
     "objectiveIds": ["1.4"],
     "difficulty": 2,
     "pbqWeight": 4,
-    "stem": "Set each task to the tool that does it.",
+    "stem": "Set each Windows support task to the console or tool that does it.",
     "payload": {
       "fields": [
         {

@@ -402,20 +402,32 @@
     "type": "mcq-multi",
     "objectiveIds": ["1.11"],
     "difficulty": 2,
-    "stem": "A laptop has little free disk, and the user still needs access to a large shared cloud folder. Which TWO settings keep local disk use low?",
+    "stem": "On a Windows 11 laptop, a user joins a cloud video meeting. Other people see the video but cannot hear the user, and the voice meter in the meeting app stays flat when the user speaks. Which TWO checks should the technician make?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A longer account password" },
-        { "id": "b", "text": "Selective sync of only the folders the user needs" },
-        { "id": "c", "text": "Automatic version history for every file" },
-        { "id": "d", "text": "A larger local recycle bin" },
-        { "id": "e", "text": "Online-only files that download when opened" }
+        { "id": "a", "text": "Turn on live captions and the transcript in the meeting settings" },
+        {
+          "id": "b",
+          "text": "Pick the headset as the input device in the meeting app's audio settings"
+        },
+        {
+          "id": "c",
+          "text": "Lower the video quality of the call to standard definition for the meeting"
+        },
+        {
+          "id": "d",
+          "text": "Raise the speaker volume on the laptop and on the headset for the meeting"
+        },
+        {
+          "id": "e",
+          "text": "Allow the app to use the microphone under Settings > Privacy & security"
+        }
       ]
     },
     "answer": { "correct": ["b", "e"] },
-    "explanation": "Selective sync leaves unneeded folders off the disk, and online-only files keep a placeholder in place of each downloaded file. A password, version history and the recycle bin change security or recovery, not the number of files stored locally.",
+    "explanation": "The meeting app must be set to the right input device, and Windows must let the app use the microphone, or the voice meter stays flat. Captions only show text of what is already heard, a lower video quality changes the picture and not the audio from the user, and speaker volume controls what the user hears, not what others hear.",
     "acronyms": [],
-    "searchTerm": "selective sync online-only disk space",
+    "searchTerm": "meeting app microphone not working",
     "status": "approved"
   },
   {
@@ -563,7 +575,7 @@
     "objectiveIds": ["1.11"],
     "difficulty": 2,
     "pbqWeight": 6,
-    "stem": "Match each task to the cloud productivity tool that does it best.",
+    "stem": "Match each work task to the cloud productivity app that handles it best.",
     "payload": {
       "prompts": [
         { "id": "p1", "text": "Send and receive mail with folders that look the same on every device" },
