@@ -6,7 +6,7 @@ import { ExamSetup } from './ExamSetup';
 import { listExams } from '../../banks';
 import { ExamPage } from '../ExamPage';
 import { createMemoryRepo } from '../../storage/memoryRepo';
-import { dataPlusQuestions } from '../../banks/dataplus/questions';
+import { dataPlusFixtureQuestions as dataPlusQuestions } from '../../banks/dataplus/fixture';
 import { examResultSchema } from '../../exam/result';
 import { parseSrsRecords } from '../../study/srs';
 import { correctParts, partLabel, valueText } from '../../domain/pbq';

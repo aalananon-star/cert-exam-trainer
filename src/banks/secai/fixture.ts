@@ -70,3 +70,5 @@ export const secAiFixtureQuestions: Question[] = [
     status: 'approved',
   },
 ];
+
+export default secAiFixtureQuestions;

@@ -26,7 +26,7 @@ export async function setSourceFilter(repo: Repo, exam: string, v: SourceFilter)
 /** The exam's question pool after the source filter. Like bundled drafts, user drafts stay out of every mode. */
 export async function loadPool(repo: Repo, exam: string): Promise<Question[]> {
   const filter = await getSourceFilter(repo, exam);
-  const ours = filter === 'mine' ? [] : getBundledQuestions(exam);
+  const ours = filter === 'mine' ? [] : await getBundledQuestions(exam);
   const mine = filter === 'ours' ? [] : await repo.getUserQuestions(exam);
   return [...ours, ...mine.filter((q) => q.status === 'approved')];
 }

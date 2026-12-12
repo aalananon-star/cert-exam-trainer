@@ -6,6 +6,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { listExams } from '../src/banks';
 import { shippedLessons } from '../src/banks/lessons';
+import { shippedItems } from '../src/banks/sources';
 import { EXAM_METAS } from '../src/banks/metas';
 import { BANKS } from '../src/banks/paths';
 import { parseExamMeta, parseQuestion } from '../src/domain/schema';
@@ -15,15 +16,9 @@ import { localHashes } from '../src/integrity/local';
 import { HASHES_BRANCH, HASHES_FILE, nextManifest, type ExamDiff, type Manifest } from '../src/integrity/manifest';
 import { describeChanges, publishHashes, readPublished, releaseHashes, shippedHashes, waitForPublished, type ReleaseOptions } from './hashes-lib';
 
-// Every bank's items.ts exports one Question[]; BANKS says which folder is which exam, so no list is kept here.
-const itemModules = import.meta.glob<Record<string, Question[]>>('../src/banks/*/items.ts', { eager: true });
-const ITEMS: Record<string, Question[]> = Object.fromEntries(
-  Object.entries(BANKS).map(([code, { dir }]) => {
-    const mod = itemModules[`../src/banks/${dir}/items.ts`];
-    if (!mod) throw new Error(`no src/banks/${dir}/items.ts for ${code}`);
-    return [code, Object.values(mod)[0]];
-  }),
-);
+// The shipped items and lessons of every exam, whatever the build mode; BANKS says which folder is which exam, so no list is kept here.
+const ITEMS: Record<string, Question[]> = Object.fromEntries(await Promise.all(Object.entries(BANKS).map(async ([code, { dir }]) => [code, await shippedItems(dir)])));
+const LESSONS = Object.fromEntries(await Promise.all(Object.keys(BANKS).map(async (code) => [code, await shippedLessons(code)])));
 
 describe('shippedHashes', { timeout: 60_000 }, () => {
   const fromDisk = shippedHashes(process.cwd());
@@ -34,7 +29,7 @@ describe('shippedHashes', { timeout: 60_000 }, () => {
       const inApp = hashExam({
         meta,
         questions: ITEMS[meta.code].map((q) => parseQuestion(q)),
-        lessons: shippedLessons.filter((l) => l.exam === meta.code),
+        lessons: LESSONS[meta.code],
       });
       expect(Object.keys(fromDisk[meta.code].questions).length, meta.code).toBe(ITEMS[meta.code].length);
       expect(fromDisk[meta.code], meta.code).toEqual(inApp);
@@ -43,13 +38,13 @@ describe('shippedHashes', { timeout: 60_000 }, () => {
   });
 
   it('covers the lessons', () => {
-    expect(Object.keys(fromDisk['DA0-002'].lessons).length).toBe(shippedLessons.filter((l) => l.exam === 'DA0-002').length);
+    expect(Object.keys(fromDisk['DA0-002'].lessons).length).toBe(LESSONS['DA0-002'].length);
   });
 });
 
 describe('localHashes', () => {
-  it('has one entry for each exam the app lists', () => {
-    expect(Object.keys(localHashes()).sort()).toEqual(listExams().map((m) => m.code).sort());
+  it('has one entry for each exam the app lists', async () => {
+    expect(Object.keys(await localHashes()).sort()).toEqual(listExams().map((m) => m.code).sort());
   });
 });
 

@@ -1,10 +1,10 @@
-import { dataPlusQuestions } from '../banks/dataplus/questions';
+import { dataPlusFixtureQuestions } from '../banks/dataplus/fixture';
 import type { AssembledExam } from './assemble';
 import type { MockInProgress } from './inProgress';
 
 /** Test data: a two-item DA0-002 mock in progress, built from approved MCQs in the bank. */
 export function sampleMock(over: Partial<MockInProgress> = {}): MockInProgress {
-  const qs = dataPlusQuestions.filter((q) => q.type.startsWith('mcq') && q.status === 'approved').slice(0, 2);
+  const qs = dataPlusFixtureQuestions.filter((q) => q.type.startsWith('mcq') && q.status === 'approved').slice(0, 2);
   const exam: AssembledExam = {
     exam: 'DA0-002',
     seed: 42,

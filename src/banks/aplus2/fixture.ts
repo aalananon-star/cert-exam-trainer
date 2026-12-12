@@ -123,3 +123,5 @@ export const aplus2FixtureQuestions: Question[] = [
     status: 'approved',
   },
 ];
+
+export default aplus2FixtureQuestions;

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openExam, PWA_URL } from './util';
+import { allExams, openExam, PWA_URL } from './util';
 
 // dist/ served under the GitHub Pages subpath (/cert-exam-trainer/) by the pwa project's web server.
 test('installs a service worker and works offline under the Pages subpath', async ({ page, context }) => {
@@ -9,12 +9,44 @@ test('installs a service worker and works offline under the Pages subpath', asyn
   await page.reload();
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
 
+  // Offline from here, and no exam has been opened yet: the banks load on demand, so each one below is fetched from the
+  // service worker's precache, which holds every bank chunk (the install finished before `ready` resolved).
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Cert Exam Trainer' })).toBeVisible();
   await openExam(page, 'DA0-002');
   await page.getByRole('button', { name: 'Practice: DA0-002' }).click();
   await expect(page.getByRole('heading', { name: /practice/i }).first()).toBeVisible();
+
+  // A second exam, and its lessons (a separate chunk), offline too.
+  await allExams(page);
+  await openExam(page, 'SY0-801');
+  await expect(page.getByText('Could not load', { exact: false })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Learn: SY0-801' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: /^Learn: .*SY0-801/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /The CIA triad/ }).first()).toBeVisible();
+});
+
+test('start-up fetches no bank, and opening an exam fetches only that exam', async ({ browser }) => {
+  // No service worker here, so the requests seen are the page's own.
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const chunks: string[] = [];
+  page.on('request', (r) => {
+    const m = /\/assets\/((?:bank|lessons)-[a-z0-9]+)-[^/]*\.js/.exec(r.url());
+    if (m) chunks.push(m[1]);
+  });
+  await page.goto(PWA_URL);
+  await expect(page.getByRole('heading', { name: 'Cert Exam Trainer' })).toBeVisible();
+  // The home cards show their counts without any bank.
+  await expect(page.getByRole('button', { name: /\(DA0-002\)/ })).toContainText(/Stock: \d+ questions/);
+  await page.waitForLoadState('networkidle');
+  expect(chunks).toEqual([]);
+
+  await openExam(page, 'DA0-002');
+  await expect(page.getByRole('button', { name: 'Practice: DA0-002' })).toBeVisible();
+  expect(chunks).toEqual(['bank-dataplus']);
+  await context.close();
 });
 
 test('manifest is linked and served', async ({ page }) => {

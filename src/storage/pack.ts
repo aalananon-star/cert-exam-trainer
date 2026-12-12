@@ -53,7 +53,7 @@ export async function importPack(repo: Repo, json: string, exam?: string): Promi
         : `The question file is malformed: ${describe(parsed.error.issues[0])}`,
     );
   }
-  const { toWrite, skipped } = validateUserQuestions(parsed.data.questions.map(withDefaults));
+  const { toWrite, skipped } = await validateUserQuestions(parsed.data.questions.map(withDefaults));
   const kept = toWrite.filter((q) => {
     if (!exam || q.exam === exam) return true;
     skipped.push({ id: q.id, reason: `it is for ${q.exam}, not ${exam}` });

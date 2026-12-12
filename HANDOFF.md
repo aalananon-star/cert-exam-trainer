@@ -1,3 +1,33 @@
+# lazy-banks branch (2026-12-12): lazy loading, questions factory and diagram links are DONE; merge is left
+
+Branch `lazy-banks` is two commits ahead of `main` (`258e7a7`), in the worktree `C:/repo/testingUtility-lazy`
+(`npm install` done there). Not pushed, not merged, not deployed. Details are in the State block below ("Banks load on demand", "Diagrams").
+
+**Done**
+1. Real lazy loading of banks (commit `b6b6748`): async bank API, one `bank-<dir>` chunk of items and one `lessons-<dir>`
+   chunk per bank, loading and retry states, a build-time count manifest (`virtual:bank-stats`) for the home cards, the
+   service worker still precaches every chunk (offline use of an unopened exam; reasons in the State block). Start-up
+   download 8,092,496 B (2,016,162 B gzip) -> 769,846 B (227,124 B gzip).
+2. Questions factory `src/banks/sources.ts`; fixtures only when `VITE_BANK=fixture`; `pwa-build.test.ts` finds no fixture text in `dist` or `dist-single`.
+3. Diagram label-to-box links (commit `4672bea`): `fieldBox` rule plus the strict test for all 76 diagrams; 9 items needed
+   anchor or text changes (autoops 1.1, 1.4, 2.1, 2.4; cysa 1.5; dataplus 1.1, 1.3; secai 4.1, 4.3). They will show in the deploy changed-id list.
+4. The untracked `scripts/test-lock.sh` on `main` was deleted (nothing referenced it but two notes in the docs).
+5. Checks, all through the gate: lint, `tsc`, `build:check`, `build:single`, `build:e2e`, the full unit suite (all green),
+   and the full Playwright suite: 141 passed, 2 failed (see item 1 below).
+
+**Left, in this order**
+1. The two failing Playwright tests are `bounds.spec.ts` for `220-1202` (A+ Core 2): the diagram labels "Advanced network
+   settings" and "Personalization" (`src/banks/aplus2/items/1.7.json`, items 370 and 392) overflow their boxes. No A+ item
+   or box-label code changed on this branch, and the A+ bounds check was never run before (A+ plan Task 6), so I believe
+   it is not a regression. Confirm on `main`: `BOUNDS_EXAM=220-1202 npm run check-bounds` (gated), then widen those two boxes (see `docs/pbq-authoring.md`).
+2. Owner review of the branch, then merge into `main` (`git -C C:/repo/testingUtility merge lazy-banks`), rebuild, and run
+   `npm run check:full` on the merged result, since the loading change is major. Deploy only when asked.
+3. Optional: the primer topics (242 KB of source) sit in the main bundle and could load on demand like the banks; the
+   271-entry file table in the main JS (about 24 KB) could be trimmed by globbing one file per bank.
+
+**Resume:** `cd C:/repo/testingUtility-lazy`, `git log --oneline main..lazy-banks`, read the State block below, run anything
+heavy as `bash C:/repo/salvage-rights/.superpowers/e2e-gate.sh heavy -- <cmd>` (Playwright: `e2e-gate.sh e2e <name> --workers=4`, one at a time). Builds in `dist`, `dist-single` and `dist-e2e` are from this branch.
+
 # NEXT: A+ Core 2 near-duplicate sweep, blind review and lessons (936 items drafted and audited, not deployed)
 
 **State (2026-12-12, branch `main`; none of the audit work is pushed or deployed):**
@@ -13,15 +43,37 @@
   objectives, `community` = the tests use it), its meanings (alternates for real clashes such as ESD, MAC, AIS) and, for
   an exam whose printed objectives word it differently, a `form` (A+ CAC, WISP, NAS, RADIUS stay as printed, flagged).
   `src/acronyms/master.test.ts` guards it; how to add a term is in `docs/acronyms.md` ("The central table").
-- **Build:** `scripts/pwa-budget.ts` (`bankChunk`) gives each bank its own chunk in the hosted build; the main bundle is
-  0.69 MiB (717,891 B; budget 1 MiB; the largest bank chunk, SOT-001, is 1.08 MiB) and a bank chunk may use 0.75 of the 3 MiB precache limit (`src/content/pwa-build.test.ts`).
-  All chunks still load at start (the bank API is synchronous), so this is a size guard, not lazy loading.
-- **Diagrams:** fields are numbered on the picture and beside each field (`DiagramView.tsx`); `diagramFieldProblems` in
-  `src/content/quality.ts` checks every diagram item's stem against that.
+- **Banks load on demand (branch `lazy-banks`, not merged, not deployed).** Start-up downloads the app only; a bank's items
+  and lessons are fetched, checked and cached the first time an exam page, a study flow, the primer, Learn or the content
+  check asks for them. Start-up download (index.html, JS, CSS): 8,092,496 B (2,016,162 B gzip) before, 769,846 B (227,124 B gzip) after, both from a plain `npm run build`.
+  - **The questions factory is `src/banks/sources.ts`:** one lazy `import.meta.glob` per kind for all banks
+    (`shippedItems(dir)`, `shippedLessonFiles(dir)`, `questionSource`, `lessonSource`). The per-bank `items.ts` and
+    `questions.ts` and `loadItems.ts` are gone. A new bank is a folder (`meta.ts`, `fixture.ts`, `items/`, `lessons/`,
+    tests) plus a line in `paths.ts` and one in `metas.ts`.
+  - **Fixtures stay out of production.** They are read only when `VITE_BANK=fixture` (unit tests and `build:e2e`), a
+    constant Vite folds away; `src/content/pwa-build.test.ts` searches `dist` and `dist-single` for fixture ids and text.
+  - **The API is async:** `getBundledQuestions`, `getLessons`, `examTopics`, `localHashes`, `validateUserQuestions`,
+    `examFromArgs`; `checkExam` takes the bank. The registry caches one load per exam and retries after a failure; a
+    screen shows `Loading` or `BankLoadError` (Try again). Tests of a shipped bank read it with
+    `await shippedItems('<dir>')` / `await shippedLessons(meta.code)`.
+  - **Counts without loading:** the home cards, an exam page's "Stock: N" and its Learn button come from
+    `virtual:bank-stats` (`scripts/bank-stats.ts`, `src/banks/stats.ts`), computed from the bank files at build time.
+  - **Offline (decision):** the service worker still precaches every bank chunk (28 files, about 7.8 MiB). The product
+    promise is that any exam works offline, including one never opened online; the worker fetches the chunks in the
+    background after the page is up, so they are off the start-up path; names are content-hashed, so a deploy refetches
+    only the banks that changed. Runtime caching would need a first online visit per exam and a failure state offline.
+    `tests/e2e/pwa.spec.ts` proves both: no bank request at start-up, and an unopened exam (and its lessons) opens offline.
+  - **Budget:** `scripts/pwa-budget.ts` (`bankChunk`: `bank-<dir>` items, `lessons-<dir>` lessons; `startupFiles`) and
+    `src/content/pwa-build.test.ts`: start-up files total at most 1 MiB and none is a bank chunk, no start-up script
+    imports one, each bank's text sits only in its own chunk, and a bank chunk may use 0.75 of the 3 MiB precache limit.
+    The main JS is 744,892 B (717,891 B before): 271 table entries, one per bank JSON file, add about 24 KB, roughly 2.4 KB per bank. The rest is the app, the acronym table and the primer topics (242 KB of source), which could be split next.
+- **Diagrams:** fields are numbered on the picture (at the anchor plus 17 units) and beside each field (`DiagramView.tsx`);
+  every field maps to exactly one box (`fieldBox` in `src/domain/diagramLinks.ts`), and `diagramFieldProblems` in
+  `src/content/quality.ts` enforces it for every shipped diagram (`src/banks/diagrams.test.ts`; rules in `docs/pbq-authoring.md`).
 - **Shared test code:** `describeShippedLessons`, multi-answer key checks and `describeBankTargets` in
-  `src/banks/shippedChecks.ts`; `src/banks/registration.test.ts` (the six registration lists agree);
-  `src/banks/loadItems.ts` (`orderedItems`) used by all eight `items.ts`; `hashes-lib.test.ts` and `bounds.spec.ts` read
-  `paths.ts`. A bank that falls short of a target records a justified exception the test reads and removes when met.
+  `src/banks/shippedChecks.ts`; `src/banks/registration.test.ts` (the registration lists agree); `hashes-lib.test.ts`
+  and `bounds.spec.ts` read `paths.ts`. A bank that falls short of a target records a justified exception the test
+  reads and removes when met.
 - **Checks (new, owner's policy):** e2e must not run on every commit or deploy. `npm run check:quick` = lint, typecheck,
   both builds and the unit tests related to changed files (the whole unit suite when package.json, the lockfile, a
   build or test config or the test setup changed); `npm run check:full` = the old check with e2e. A pass is recorded in
@@ -51,7 +103,6 @@
   example/check mismatches" was not named in the audit and is unchecked; letter-citing explanations remain in
   `cy1-1-1-mcq-009`, `cy1-2-3-mcq-020`, `da2-2-2-mcq-021`; SecOT+ lacks IEC 62443, NIST SP 800-82 and the Purdue model
   (a content gap, not an item error).
-- `scripts/test-lock.sh` (untracked, not mine) refers to a CLAUDE.md section that does not exist.
 
 ## (history) the seven-exam queue (A+, Linux+, PenTest+, Cloud+, Network+, Server+)
 

@@ -16,13 +16,13 @@ describe('loadPool', () => {
     expect(await getSourceFilter(repo, 'DA0-002')).toBe('both');
     await repo.setSetting(SOURCE_SETTING, 'nonsense');
     expect(await getSourceFilter(repo, 'DA0-002')).toBe('both');
-    expect(await loadPool(repo, 'DA0-002')).toEqual([...getBundledQuestions('DA0-002'), userQ('u1')]);
+    expect(await loadPool(repo, 'DA0-002')).toEqual([...(await getBundledQuestions('DA0-002')), userQ('u1')]);
   });
 
   it('ours excludes user questions', async () => {
     const repo = await repoWithMine();
     await repo.setSetting(SOURCE_SETTING, 'ours');
-    expect(await loadPool(repo, 'DA0-002')).toEqual(getBundledQuestions('DA0-002'));
+    expect(await loadPool(repo, 'DA0-002')).toEqual(await getBundledQuestions('DA0-002'));
   });
 
   it('leaves out user drafts and reviewed questions', async () => {

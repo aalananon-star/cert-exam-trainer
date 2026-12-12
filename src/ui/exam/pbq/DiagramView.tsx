@@ -1,10 +1,8 @@
+import { fieldMarker, fieldsOfBox, MARKER_R } from '../../../domain/diagramLinks';
 import { plainText } from '../../../domain/richText';
 import type { DiagramPayload } from '../../../domain/pbq';
 import type { PbqProps } from './PbqView';
 import { Boxes, ChipPool, DropTarget, PartSelect, inOrder } from './parts';
-
-/** Radius, in picture units, of the number that links a field to its place on the picture. */
-const MARKER_R = 15;
 
 export function DiagramView({ item, value, onChange }: PbqProps) {
   const p = item.question.payload as DiagramPayload;
@@ -13,21 +11,13 @@ export function DiagramView({ item, value, onChange }: PbqProps) {
     const n = p.nodes.find((x) => x.id === id);
     return n ? { x: n.x + n.w / 2, y: n.y + n.h / 2 } : null;
   };
-  /** The zone whose anchor sits inside a node's box, if any. */
-  const zoneNear = (nodeId: string) => {
-    const n = p.nodes.find((x) => x.id === nodeId)!;
-    return p.zones.find((z) => z.x >= n.x && z.x <= n.x + n.w && z.y >= n.y && z.y <= n.y + n.h + 80)?.name;
-  };
+  /** The names of the fields whose numbers belong to a box: the one rule the content check enforces (diagramLinks). */
+  const fieldNames = (nodeId: string) => fieldsOfBox(p, nodeId).map((z) => z.name);
   const nodeName = (id: string) => {
     const n = p.nodes.find((x) => x.id === id);
-    return n?.text ?? zoneNear(id) ?? 'an unlabelled box';
+    return n?.text ?? fieldNames(id)[0] ?? 'an unlabelled box';
   };
   const set = (zone: string, id: string) => onChange({ ...value, [zone]: id });
-  /** Where a field's number sits on the picture: at the field's anchor, kept inside the picture. */
-  const marker = (z: { x: number; y: number }) => ({
-    x: Math.min(Math.max(z.x + MARKER_R + 2, MARKER_R + 2), p.width - MARKER_R - 2),
-    y: Math.min(Math.max(z.y + MARKER_R + 2, MARKER_R + 2), p.height - MARKER_R - 2),
-  });
 
   return (
     <>
@@ -36,9 +26,10 @@ export function DiagramView({ item, value, onChange }: PbqProps) {
       <div className="sr-only">
         <p>Diagram contents:</p>
         <ul>
-          {p.nodes.map((n) => (
-            <li key={n.id}>{`Box ${n.text ?? '(unlabelled)'}${zoneNear(n.id) ? `, labelled by ${zoneNear(n.id)}` : ''}`}</li>
-          ))}
+          {p.nodes.map((n) => {
+            const fields = fieldNames(n.id);
+            return <li key={n.id}>{`Box ${n.text ?? '(unlabelled)'}${fields.length ? `, ${n.text ? 'fields' : 'labelled by'} ${fields.join('; ')}` : ''}`}</li>;
+          })}
           {p.edges.map((e, i) => (
             <li key={`e${i}`}>{`${nodeName(e.from)} connects to ${nodeName(e.to)}`}</li>
           ))}
@@ -53,7 +44,7 @@ export function DiagramView({ item, value, onChange }: PbqProps) {
           })}
           <Boxes nodes={p.nodes} />
           {p.zones.map((z, i) => {
-            const m = marker(z);
+            const m = fieldMarker(p, z);
             return (
               <g key={z.id} className="zone-marker" aria-hidden="true">
                 <circle cx={m.x} cy={m.y} r={MARKER_R} />

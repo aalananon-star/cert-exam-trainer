@@ -58,7 +58,9 @@ export function isConfigPath(file: string): boolean {
     /^index\.html$/.test(f) ||
     /^\.env/.test(f) ||
     f === 'src/test-setup.ts' ||
-    f === 'scripts/pwa-budget.ts'
+    f === 'scripts/pwa-budget.ts' ||
+    // The Vite plugin that counts each bank's questions at build time (vite.config.ts imports it).
+    f === 'scripts/bank-stats.ts'
   );
 }
 

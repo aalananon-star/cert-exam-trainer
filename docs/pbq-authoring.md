@@ -39,6 +39,10 @@ Each PBQ is a template plus data. `questionSchema` (`src/domain/schema.ts`) chec
 ## Diagram (`pbq-diagram`)
 
 - Node labels wrap inside their box (issue #7) at 14 image units. A 130-wide box fits about 16 characters a line and a 60-tall box 3 lines; make the box taller if the label needs a fourth line. The bounds check (`npm run check-bounds`) fails if a label overflows.
+- Each field (`zones`) is listed below the picture with a number, and the same number is drawn on the picture at its anchor plus 17 units (`fieldMarker`, `src/domain/diagramLinks.ts`). The number must point at exactly one box, and `diagramFieldProblems` (run on every shipped diagram by `src/banks/diagrams.test.ts` and each bank's test) enforces it:
+  - Put a field's anchor so its number sits inside the box it is about (the usual choice for an empty box that is the field's own answer: aim at the box centre minus 17 on both axes), or just under or over that box in the same column, within 150 units and clearly nearer to it than to any other box (20 units). Several fields may sit on one box; space their numbers at least 32 units apart.
+  - A field whose name starts with a box's text ("Client: unable to ...") must sit on that box. A field named "Stage 2" is number 2, and a box with that text has field 2 alone.
+  - A box without text needs a field, or the learner cannot answer it. A number may not cover another box's text.
 
 ## Buckets (`pbq-buckets`)
 

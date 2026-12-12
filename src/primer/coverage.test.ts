@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 // Unit tests otherwise run on the fixture bank (VITE_BANK=fixture), so read the shipped items directly.
-import { autoOpsItems } from '../banks/autoops/items';
-import { dataPlusItems } from '../banks/dataplus/items';
-import { secAiItems } from '../banks/secai/items';
+import { shippedItems } from '../banks/sources';
 import { commandWords, MADE_UP_TOOLS, wordTopic, type CommandWord } from './match';
 import { PRIMER_TOPICS } from './topics';
+
+const [dataPlusItems, secAiItems, autoOpsItems] = await Promise.all(['dataplus', 'secai', 'autoops'].map(shippedItems));
 
 // Accepted-answer words that are not commands, each reviewed. Never add a real command here.
 const NOT_COMMANDS = new Map([

@@ -157,9 +157,9 @@ export function questionsTopics(qs: Question[], topics: PrimerTopic[] = PRIMER_T
   return topics.filter((t) => hit.has(t));
 }
 
-/** The topics an exam's bundled questions use, in topic order. */
-export function examTopics(exam: string, topics: PrimerTopic[] = PRIMER_TOPICS): PrimerTopic[] {
-  return questionsTopics(getBundledQuestions(exam), topics);
+/** The topics an exam's bundled questions use, in topic order. Loads the exam's bank the first time. */
+export async function examTopics(exam: string, topics: PrimerTopic[] = PRIMER_TOPICS): Promise<PrimerTopic[]> {
+  return questionsTopics(await getBundledQuestions(exam), topics);
 }
 
 /** Every topic the primer shows for a bank: Shell basics plus the bank's own topics, or none if it uses none. */

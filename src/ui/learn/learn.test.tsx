@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { getBundledQuestions } from '../../banks';
 import { createMemoryRepo } from '../../storage/memoryRepo';
 import { examResultSchema } from '../../exam/result';
 import { parseSrsRecords } from '../../study/srs';
@@ -37,11 +38,12 @@ async function answerAllRight(user: User) {
 }
 
 describe('checkExam', () => {
-  it('shuffles MCQ options by seed, so a retake is not a fixed layout', () => {
+  it('shuffles MCQ options by seed, so a retake is not a fixed layout', async () => {
     const ids = ['da2-fx-num-001', 'da2-seed-001', 'da2-seed-002'];
-    const layouts = new Set(Array.from({ length: 12 }, (_, s) => JSON.stringify(checkExam('DA0-002', ids, s + 1).items.map((i) => i.optionOrder))));
+    const bank = await getBundledQuestions('DA0-002');
+    const layouts = new Set(Array.from({ length: 12 }, (_, s) => JSON.stringify(checkExam(bank, 'DA0-002', ids, s + 1).items.map((i) => i.optionOrder))));
     expect(layouts.size).toBeGreaterThan(1);
-    expect(checkExam('DA0-002', ids, 5)).toEqual(checkExam('DA0-002', ids, 5));
+    expect(checkExam(bank, 'DA0-002', ids, 5)).toEqual(checkExam(bank, 'DA0-002', ids, 5));
   });
 });
 

@@ -4,10 +4,11 @@ import { primerText } from '../../domain/primer';
 import { shownTopics } from '../../primer/match';
 import { shippedLessons } from '../lessons';
 import { describeBankTargets, describeShippedBank, describeShippedLessons } from '../shippedChecks';
-import { sot001Items } from './items';
+import { shippedItems } from '../sources';
 import { sot001Meta } from './meta';
 
-const lessons = shippedLessons.filter((l) => l.exam === sot001Meta.code);
+const sot001Items = await shippedItems('sot001');
+const lessons = await shippedLessons(sot001Meta.code);
 
 // Checks on the shipped SOT-001 bank, including the locked content targets.
 // The lesson text and the command primer topics must pass the acronym list too, so every acronym they use must be on it and written out.

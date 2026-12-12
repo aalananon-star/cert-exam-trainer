@@ -4,7 +4,7 @@ import { fakeAudio } from '../marks/fakeAudio';
 import { resetSoundForTests } from '../marks/sound';
 import userEvent from '@testing-library/user-event';
 import { cleanup, render, screen, within } from '@testing-library/react';
-import { dataPlusQuestions } from '../../banks/dataplus/questions';
+import { dataPlusFixtureQuestions as dataPlusQuestions } from '../../banks/dataplus/fixture';
 import { ResultsScreen } from './ResultsScreen';
 import type { AssembledExam } from '../../exam/assemble';
 import { buildResult } from '../../exam/result';

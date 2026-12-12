@@ -1,7 +1,8 @@
 import { lessonSchema, type Lesson } from '../domain/lesson';
-import { dataPlusLessonFixture } from './dataplus/lessonFixture';
+import { BANKS } from './paths';
+import { lessonSource, shippedLessonFiles } from './sources';
 
-/** Validates bundled lessons on load, naming the lesson that fails. */
+/** Validates lessons on load, naming the lesson that fails. */
 function parseLessons(raw: unknown[]): Lesson[] {
   return raw.map((x, i) => {
     const r = lessonSchema.safeParse(x);
@@ -12,14 +13,23 @@ function parseLessons(raw: unknown[]): Lesson[] {
   });
 }
 
-// The shipped lessons: one JSON file per area or domain in each bank's lessons folder, each a lesson array, in file order.
-const files = import.meta.glob<unknown[]>('./*/lessons/*.json', { eager: true, import: 'default' });
+const loaded = new Map<string, Promise<Lesson[]>>();
 
-export const shippedLessons: Lesson[] = parseLessons(Object.keys(files).sort().flatMap((f) => files[f]));
+/**
+ * An exam's lessons, fetched the first time they are asked for. A shipped bank's lessons sit in the folder of its
+ * exam; a fixture build (unit tests, the e2e build) has a small fixed set instead.
+ */
+export function getLessons(exam: string): Promise<Lesson[]> {
+  let p = loaded.get(exam);
+  if (!p) {
+    p = (BANKS[exam] ? lessonSource(exam)() : Promise.resolve([])).then((raw) => parseLessons(raw).filter((l) => l.exam === exam));
+    p.catch(() => loaded.delete(exam));
+    loaded.set(exam, p);
+  }
+  return p;
+}
 
-// Unit tests and the e2e build use a small fixed lesson set that links fixture questions.
-const lessons = import.meta.env.VITE_BANK === 'fixture' ? parseLessons(dataPlusLessonFixture) : shippedLessons;
-
-export function getLessons(exam: string): Lesson[] {
-  return lessons.filter((l) => l.exam === exam);
+/** An exam's shipped lessons, validated, whatever the build mode: what the shipped-bank tests and release tools read. */
+export async function shippedLessons(exam: string): Promise<Lesson[]> {
+  return parseLessons(await shippedLessonFiles(BANKS[exam].dir)).filter((l) => l.exam === exam);
 }
