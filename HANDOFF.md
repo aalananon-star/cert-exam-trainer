@@ -1,3 +1,37 @@
+# NEXT (2026-12-12 evening): leftovers on the exams already in the app — start here
+
+**Owner's rules for this work:** no sub-agents at all; work natively in one session, and when context fills write this
+section and start a fresh session. Every test or build goes through
+`bash C:/repo/salvage-rights/.superpowers/e2e-gate.sh heavy -- <cmd>` (one heavy job at a time; the machine may have bad
+RAM). Use `npm run check:quick`; run `check:full` and Playwright once at the end. Only the exams already in the app: no
+new exams. Commit on `main` with the configured identity, ending messages with the session's `Co-Authored-By: Claude …`
+line. Do not push or deploy without asking. When the list is done, report to the owner and ask what is next.
+
+**State:** `main` (local, not pushed) now merges the three branches below (`9c75579` lazy-banks, `93b1eb0` content-gaps,
+`2732556` aplus-finish); their sections follow and hold the detail. The worktrees `C:/repo/testingUtility-lazy`,
+`-content` and `-aplus` can be removed once the work below is done (their branches are merged; drafting tools were copied
+to `content-drafts/` here: `content-gaps-tools/` and `aplus-finish/`).
+
+**`check:quick` on the merged main: 3 failures, one cause.** The strict diagram rule from lazy-banks (every field's number
+on exactly one box, named box = numbered box) catches 9 diagrams written on the other branches before the rule existed:
+`a2-2-5-diagram-001`, `a2-3-4-diagram-001`, `a2-4-1-diagram-001`, `a2-4-2-diagram-001`, `a2-4-3-diagram-001`,
+`so1-3-3-diagram-001`, `so1-4-5-diagram-001`, `so1-4-5-diagram-002`, `so1-5-2-diagram-001` (tests: `diagrams.test.ts`
+and the two banks' "ties every diagram field" check). Fix the anchors the way lazy-banks fixed its nine (see its section).
+
+**Leftovers, in this order:**
+
+1. The 9 diagram anchors above; then `check:quick` green.
+2. Two 220-1202 bounds failures from lazy-banks' Playwright run (`1.7.json` labels "Advanced network settings" and
+   "Personalization" overflow): confirm with `BOUNDS_EXAM=220-1202 npm run check-bounds`, widen the boxes. Also run
+   `BOUNDS_EXAM=SOT-001` (new hotspot labels and the `lsblk` output in `so1-4-3-terminal-001` are suspects).
+3. DataSys+ lessons (content-gaps section, "Left" 1): the full list of lesson errors by id.
+4. Multi-answer key bias in AutoOps+, DataSys+, SOT-001, Security+ (content-gaps "Left" 2), then drop `multiBias`.
+5. Spelled-out acronym sweep (content-gaps "Left" 3).
+6. Security+ objectives 2.1, 5.4, 5.5 against the V8 text (content-gaps "Left" 4).
+7. A+ blind review parts 2 to 9 (aplus-finish section), including the FAT32 4 GB repeats (`a2-1-1-mcq-005/-006/-020`).
+8. A+ 108 lessons (3 per objective), then switch on `perObjective: 3, count: 108` in its `describeShippedLessons`.
+9. `check:full` once (major change: lazy loading), all bounds checks, then report. Deploy only when the owner says.
+
 # lazy-banks branch (2026-12-12): lazy loading, questions factory and diagram links are DONE; merge is left
 
 Branch `lazy-banks` is two commits ahead of `main` (`258e7a7`), in the worktree `C:/repo/testingUtility-lazy`
