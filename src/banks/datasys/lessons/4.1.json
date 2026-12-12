@@ -19,7 +19,7 @@
       "A single record can need all three. A card number is encrypted on the disk, sent inside a protected session and decrypted in memory, so a design that covers one state still leaves two paths in."
     ],
     "example": {
-      "intro": "A team reviews three findings from a security assessment of one order database. Each finding names a different place where a record lives.",
+      "intro": "A team reviews three findings from a security assessment of one booking database. Each finding names a different place where a record lives.",
       "table": {
         "caption": "Three findings, one record",
         "head": [
@@ -29,25 +29,25 @@
         ],
         "rows": [
           [
-            "The nightly backup sits on a share with open read access",
+            "A used storage volume with table files is due to go to a reseller",
             "At rest",
-            "Volume encryption, with the key in a separate vault"
+            "Volume encryption set up in advance, with the key in a separate vault"
           ],
           [
-            "The application accepts any certificate from the server",
+            "The application reaches the server over a plain-text connection",
             "In motion",
-            "A validated certificate on the connection"
+            "TLS on the connection, with the certificate checked"
           ],
           [
-            "A report job dumps decrypted rows into a temporary table in memory",
+            "A host operator could read decrypted rows from a memory dump",
             "In use",
-            "A confidential computing boundary around the job"
+            "Confidential computing around the database workload"
           ]
         ]
       },
       "steps": [
-        "The backup is stored, so it is at rest. Encryption helps only if the key is not on the same share.",
-        "The session is travelling, so it is in motion. A certificate that the client validates stops a host in the middle from reading the session.",
+        "The table files are stored, so they are at rest. Encryption helps only if the key does not leave with the volume.",
+        "The values are travelling, so they are in motion. TLS with a checked certificate stops a host in the middle from reading the session.",
         "The rows are being worked on, so they are in use. Encryption on disk does nothing here, because the data is already decrypted.",
         "The three findings need three fixes. Each one closes one state, and none of them closes the other two."
       ]
@@ -78,13 +78,13 @@
     ],
     "rule": [
       "Masking hides part of each value, for example all but the last four characters, while the record stays usable. The full value still exists in the source table, so masking is not a way to publish data.",
-      "Anonymization breaks the link between a row and a person. The result must not be reversible, even when someone combines it with public records.",
+      "Anonymization breaks the link between a row and a person. The result must not be reversible, even when someone combines it with public records. It usually removes direct identifiers and also generalizes the rest, for example an age range in place of a birth date and a district in place of a full postal code.",
       "Tokenization replaces a value with a reference and keeps the mapping in a separate vault. The reference means nothing on its own, so a system that must not hold card numbers can hold tokens instead.",
       "Suppression leaves a value or a row out. Suppressing a small count, such as a cell under five patients, stops the count from pointing at one person.",
       "Choose by the work that must continue: match a record (masking), report on the whole set without identity (anonymization), pass a reference between systems (tokenization), hide a small group (suppression)."
     ],
     "example": {
-      "intro": "A retail company receives four requests in one week. Each request needs a different treatment of the same customer table.",
+      "intro": "A language school receives four requests in one week. Each request needs a different treatment of the same student table.",
       "table": {
         "caption": "Four requests for one table",
         "head": [
@@ -94,32 +94,32 @@
         ],
         "rows": [
           [
-            "Support confirms the last four digits of a card",
+            "The front desk confirms the last three digits of a phone number",
             "Masking",
-            "The agent compares what the caller reads out"
+            "The clerk compares what the caller reads out"
           ],
           [
-            "A university receives purchase history for research",
+            "A city planner receives course attendance for a study",
             "Anonymization",
             "Totals and trends, with no route back to a person"
           ],
           [
-            "The order system must not store card numbers",
+            "The booking system must not store passport numbers",
             "Tokenization",
-            "Charges run through the payment provider"
+            "Checks run through the identity provider"
           ],
           [
-            "A health report hides cells with fewer than five patients",
+            "A results report hides classes with fewer than three students",
             "Suppression",
-            "Every other cell stays visible"
+            "Every other class stays visible"
           ]
         ]
       },
       "steps": [
-        "Support needs a partial value and a working record, so masking fits. The agent cannot see the full number.",
-        "Research needs the pattern of purchases, not the people, so the rows are anonymized before they leave.",
-        "The order system needs to name a payment without holding it, so a token from the provider fits.",
-        "The health report keeps its totals but leaves out a small cell that could point at one patient.",
+        "The front desk needs a partial value and a working record, so masking fits. The clerk cannot see the full number.",
+        "The planner needs the pattern of attendance, not the people, so the rows are anonymized before they leave.",
+        "The booking system needs to name a passport check without holding the number, so a token from the provider fits.",
+        "The results report keeps its totals but leaves out a small class that could point at one student.",
         "One table can serve all four needs, as long as each copy is treated before it is used."
       ]
     },
@@ -155,9 +155,9 @@
       "At the end of life, destroy the key that protects the data. Crypto-shredding makes every encrypted block unreadable at once and leaves a record of the act. A quick format or a file delete leaves the blocks in place."
     ],
     "example": {
-      "intro": "An account review of a sales database turns up four findings. The team must choose the first action for each.",
+      "intro": "A review of a warehouse database turns up four findings. The team must choose the first action for each.",
       "table": {
-        "caption": "Findings from one account review",
+        "caption": "Findings from one review",
         "head": [
           "Finding",
           "Risk",
@@ -165,32 +165,32 @@
         ],
         "rows": [
           [
-            "40 accounts have not signed in for a year",
+            "12 contractor accounts have been unused for six months",
             "Standing access with no owner watching",
-            "Disable them, then ask the owners"
+            "Disable them, then ask who still needs one"
           ],
           [
-            "The reporting account holds control on every schema",
-            "A fault or an attacker can change any object",
-            "Replace the grants with read rights on the four tables it uses"
+            "The export account may drop any table",
+            "A fault or an attacker can destroy data",
+            "Replace the grant with read rights on the two tables it exports"
           ],
           [
-            "Sessions arrive from a subnet outside the contract",
-            "An unknown host can reach the database",
+            "Sessions arrive from a test network",
+            "Hosts with weak controls can reach live data",
             "Block the range, then trace the source"
           ],
           [
-            "An old disk leaves the building with live tables",
-            "Data is readable after disposal",
+            "A leased array with encrypted tables goes back",
+            "The next holder could read it with the key",
             "Destroy the volume key and verify a sample"
           ]
         ]
       },
       "steps": [
-        "The dormant accounts are the fastest win: disabling them removes access at once, and the owner decides whether the account returns.",
-        "The reporting account is over-granted, so read rights on the four tables close the gap without breaking the report.",
-        "The unknown subnet is not an account problem at all, so the network rule changes first and the session source is traced.",
-        "The disk still holds readable data, so the key is destroyed before it leaves and a sample check proves the result."
+        "The unused accounts are the fastest win: disabling them removes access at once, and the owner decides whether an account returns.",
+        "The export account is over-granted, so read rights on its two tables close the gap without breaking the export.",
+        "The test network is not an account problem at all, so the network rule changes first and the session source is traced.",
+        "The array was encrypted from the start, so destroying its key makes the blocks unreadable, and a sample check proves the result."
       ]
     },
     "trap": {

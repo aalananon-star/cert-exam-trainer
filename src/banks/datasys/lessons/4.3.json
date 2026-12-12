@@ -19,7 +19,7 @@
       "Tokens carry the limit. Open Authorization issues an access token for an agreed scope, so the app reaches only what the user approved. OpenID Connect adds a signed identity token when the service must also know who the user is."
     ],
     "example": {
-      "intro": "A support team reports four sign-in problems in one week. Each one has a different cause and a different fix.",
+      "intro": "A help desk reports four sign-in problems in one week. Each one has a different cause and a different fix.",
       "table": {
         "caption": "Four sign-in problems",
         "head": [
@@ -29,9 +29,9 @@
         ],
         "rows": [
           [
-            "A leaked password opened an account",
-            "Password alone was enough",
-            "Add a possession factor that is separate from the password"
+            "A reused password let an outsider in",
+            "The password alone was enough",
+            "Add a factor the user holds, such as an authenticator app"
           ],
           [
             "Many accounts each failed twice overnight",
@@ -44,17 +44,17 @@
             "Narrow the scopes and revoke suspect sessions"
           ],
           [
-            "A mobile app read orders for the user",
-            "The app needed a delegated, limited right",
+            "A scheduling add-on reads a user's calendar",
+            "The add-on needs a delegated, limited right",
             "An access token for the read scope only"
           ]
         ]
       },
       "steps": [
-        "The leaked password points at a missing second kind of factor, so the team adds a hardware token.",
+        "The reused password points at a missing second kind of factor, so the team adds an authenticator app.",
         "The quiet failures across many accounts are spraying, so the team limits attempts from one source and requires a second factor.",
         "The stolen session shows the cost of SSO, so scopes shrink and a session revoke path exists.",
-        "The mobile app needs to act for the user without the password, which is what a scoped access token does."
+        "The add-on needs to act for the user without the password, which is what a scoped access token does."
       ]
     },
     "trap": {
@@ -90,7 +90,7 @@
       "Record failed sign-ins, lockouts and changes to grants. Those events are the evidence that the controls work, and they answer the question of who gave access to whom."
     ],
     "example": {
-      "intro": "A database team reviews four access requests and one departure in the same week.",
+      "intro": "A database team reviews three access requests and one team move in the same week.",
       "table": {
         "caption": "Requests and the grant that fits",
         "head": [
@@ -100,32 +100,32 @@
         ],
         "rows": [
           [
-            "A nightly report reads four tables",
-            "Read rights on the four tables",
+            "A weekly stock export reads two views",
+            "Read rights on the two views",
             "The smallest set that runs the job"
           ],
           [
-            "A nurse needs records for the current shift only",
-            "A policy that reads department, shift and device state",
+            "Auditors may open files only from managed laptops during audit week",
+            "A policy that reads role, date and device state",
             "The decision needs attributes beyond a job title"
           ],
           [
-            "A vendor must fix a fault for two days",
-            "A named, time-bound account for the task",
+            "A supplier must load a price list this Friday",
+            "A named account that ends on Saturday",
             "Access ends without a second request"
           ],
           [
-            "An administrator leaves at noon",
-            "Disable, revoke sessions and tokens, check local logins",
-            "A disabled account can still own a live session"
+            "A developer moves to the billing team",
+            "Remove the old roles and end live sessions, then add the new role",
+            "Old rights must not pile up"
           ]
         ]
       },
       "steps": [
-        "The report needs read access, so the grant names the four tables rather than the schema.",
-        "The nurse case needs the shift and the device, so the team writes an attribute policy instead of a new role.",
-        "The vendor needs a short, narrow grant, so the account carries an end date.",
-        "The departure needs more than a disable, because sessions and local logins outlive the directory entry."
+        "The export needs read access, so the grant names the two views rather than the schema.",
+        "The audit case needs the date and the device, so the team writes an attribute policy instead of a new role.",
+        "The supplier needs a short, narrow grant, so the account carries an end date.",
+        "The move needs more than a new role, because the old grants and open sessions would otherwise stay."
       ]
     },
     "trap": {
@@ -157,10 +157,10 @@
       "The chain must reach a trusted root. A server sends its certificate and the intermediate that links it to the root. If the intermediate is missing, the client cannot build the path, and a second copy of the server certificate does not help.",
       "Expiry is a known date. Keep an inventory of every certificate with an alert well before the date. A rule that turns validation off during peak hours removes the protection rather than fixing the cause.",
       "Kerberos depends on time. A ticket carries issue and expiry times, so a host whose clock differs from the server by more than the allowed gap has its tickets refused. Sync clocks from a trusted source.",
-      "On Kerberos, a service principal name (SPN) ties a service instance to the account whose key encrypts its tickets. A wrong or missing name means the client cannot get a usable ticket, so the service fails to start."
+      "On Kerberos, a service principal name (SPN) ties a service instance to the account whose key encrypts its tickets. A wrong or missing name means a client cannot get a usable ticket for that service, so its sign-in fails."
     ],
     "example": {
-      "intro": "Four database services fail to start on the same morning. The error text points at a different part of the certificate or time check each time.",
+      "intro": "Clients report four different connection failures to database services on the same morning. The error text points at a different part of the certificate or ticket check each time.",
       "table": {
         "caption": "Four failures and their causes",
         "head": [

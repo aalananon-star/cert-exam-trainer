@@ -19,7 +19,7 @@
       "A firewall that drops idle sessions breaks overnight jobs that wait quietly. Send a keepalive, raise the idle limit, or reconnect before the limit; the connection is the cause, not the query. Transport Layer Security (TLS) adds one more check: the client validates the server certificate, so a wrong name or an expired certificate stops the session even when the path is fine."
     ],
     "example": {
-      "intro": "An application cannot reach its database. A support engineer runs four tests in order and records the results.",
+      "intro": "A stock application cannot reach its database. A support engineer runs tests in order along the chain and records the results.",
       "table": {
         "caption": "Connection test results",
         "head": [
@@ -29,8 +29,8 @@
         ],
         "rows": [
           [
-            "Look up `db01.example.internal`",
-            "returns `10.20.8.11`",
+            "Look up `stock-db.example.internal`",
+            "returns `10.20.30.7`",
             "the name works"
           ],
           [
@@ -39,12 +39,12 @@
             "the path and the rule allow the client"
           ],
           [
-            "Sign in as `app_ro`",
+            "Sign in as `stock_rw`",
             "authentication failed",
             "account, password or permission"
           ],
           [
-            "Leave a session idle for 45 minutes",
+            "After a password reset, leave the session idle for 45 minutes",
             "connection reset",
             "idle limit or keepalive"
           ]
@@ -53,7 +53,7 @@
       "steps": [
         "The name and the port pass, so the route and the firewall rule from the application subnet are correct.",
         "The sign-in fails after the port answers, so look at the account, its password and its permissions, not at the network.",
-        "The long idle session is dropped, which matches a firewall limit shorter than the job. A keepalive removes the fault."
+        "With the sign-in fixed, the long idle session is still dropped, which matches a firewall limit shorter than the pause. A keepalive removes the fault."
       ]
     },
     "trap": {
@@ -88,7 +88,7 @@
       "A cloud region can span more than one zone. Copies in two zones survive the loss of one data centre, and the provider copies the data between them, so the service stays up without a wider rule."
     ],
     "example": {
-      "intro": "A team writes the rules for one database subnet. The application servers sit in their own subnet and the administrators work from a management subnet.",
+      "intro": "A team writes the rules for the subnet of a payroll database. The payroll servers sit in their own subnet and the administrators work from a management subnet.",
       "table": {
         "caption": "Rules for one database subnet",
         "head": [
@@ -98,7 +98,7 @@
         ],
         "rows": [
           [
-            "application subnet",
+            "payroll server subnet",
             "database port",
             "allow"
           ],
@@ -113,16 +113,16 @@
             "deny"
           ],
           [
-            "office network",
+            "finance desktops",
             "database port",
-            "deny; use the VPN"
+            "deny; they use the payroll application"
           ]
         ]
       },
       "steps": [
-        "Only the application subnet reaches the database port, so the rule enforces the design and not just the application code.",
+        "Only the payroll server subnet reaches the database port, so the rule enforces the design and not just the application code.",
         "Administrators come in through the management subnet, so the database port stays closed to the internet.",
-        "The office rule is denied because the VPN puts the administrator on the management subnet, which is already allowed.",
+        "Finance staff need payroll results, not a database session, so their desktops get no rule.",
         "A copy in a second zone keeps the service up when one data centre fails, and no rule widens."
       ]
     },
@@ -155,10 +155,10 @@
       "A health check must test the service, not only the host: the port answers and a simple statement returns a result. A check that only pings the machine keeps sending traffic to a database that cannot answer a query.",
       "A read replica takes reporting queries off the primary. The report uses the replica, the report code stays the same, and the replica may be a moment behind.",
       "Two zones in one region remove the single data centre. The service survives the loss of one zone, and the copies still need a rule for how they are kept in step.",
-      "A single point can also be a name, a port or a rule. Two address records with one dead server still fail for a client that picks the dead address, so the fix is a balancer that checks health, not more records."
+      "A single point can also be a name, a port or a rule. Two address records with one dead server still fail for a client that picks the dead address, so the fix is a balancer that checks health, not more records. Name service is part of that path: a zone served by one name server stops resolving when that server fails, so give the zone a second one."
     ],
     "example": {
-      "intro": "A team lists the parts of its connection path and asks what each failure does to users.",
+      "intro": "A team lists the parts of the connection path for a ticket sales service and asks what each failure does to users.",
       "table": {
         "caption": "What fails when one part fails",
         "head": [
@@ -168,7 +168,7 @@
         ],
         "rows": [
           [
-            "one of two application servers",
+            "one of three sales servers",
             "health check fails",
             "traffic moves; users see no change"
           ],
@@ -183,17 +183,17 @@
             "timeout for some clients"
           ],
           [
-            "rule for the application subnet",
-            "no session opens",
-            "outage until the rule is restored"
+            "the only name server for the zone",
+            "names stop resolving",
+            "new sessions fail as cached answers expire"
           ]
         ]
       },
       "steps": [
-        "The application tier already survives one lost server because the balancer checks health and moves traffic.",
+        "The server tier already survives one lost server because the balancer checks health and moves traffic.",
         "The database does not, so a copy in a second zone with failover is the next change.",
         "The name with two records still fails for some clients, so it is not a redundancy fix on its own.",
-        "The rule is a single point too, so it belongs in the change review where a removal is noticed."
+        "The single name server is a single point too, so the zone gets a second one."
       ]
     },
     "trap": {

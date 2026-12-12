@@ -18,7 +18,7 @@
       "A table with no obvious name column can still hold personal data. A birth date with a postal code, a free text note or a support ticket often points at one person, so classify by what the row can reveal, not by the column names."
     ],
     "example": {
-      "intro": "A company sorts the tables of its customer platform into three classes before it writes access rules.",
+      "intro": "A sports club sorts the tables of its member system into three classes before it writes access rules.",
       "table": {
         "caption": "Three tables and the rule each label brings",
         "head": [
@@ -28,26 +28,26 @@
         ],
         "rows": [
           [
-            "Product price list",
+            "Class timetable",
             "Public",
             "Read access for all staff and for the website"
           ],
           [
-            "Customer contact details",
+            "Member billing details",
             "Confidential",
-            "Masked in test copies, access by business need, kept two years after the last order"
+            "Masked in test copies, access by business need, kept two years after membership ends"
           ],
           [
-            "Clinic treatment notes",
+            "Injury notes taken by the physiotherapist",
             "Personal health information",
-            "Access by care team only, no export to a shared drive, kept as the health rule requires"
+            "Access by the treating staff only, no export to a shared drive, kept as the health rule requires"
           ]
         ]
       },
       "steps": [
-        "The price list identifies no one, so it can be open.",
-        "Contact details point at people, so the copy used by testers carries invented values and the live table has a retention limit.",
-        "Treatment notes are health data, so access follows the care team and the export is blocked.",
+        "The timetable identifies no one, so it can be open.",
+        "Billing details point at people, so the copy used by testers carries invented values and the live table has a retention limit.",
+        "Injury notes are health data, so access follows the treating staff and the export is blocked.",
         "The label decided all three rules. Writing the rules table by table without a label is how a class gets missed."
       ]
     },
@@ -60,7 +60,7 @@
       "ds2-4-2-mcq-006",
       "ds2-4-2-mcq-016",
       "ds2-4-2-mcq-022",
-      "ds2-4-2-mcq-024"
+      "ds2-4-2-mcq-015"
     ]
   },
   {
@@ -83,7 +83,7 @@
       "A person can ask for their data to be removed. The erasure right applies when no lawful reason to keep the record remains, so the retention rule and the request are read together, not against each other."
     ],
     "example": {
-      "intro": "A records team applies one schedule to the tables of an order system. Each record type has its own age.",
+      "intro": "A records team applies one schedule to the tables of a staff system. Each record type has its own age.",
       "table": {
         "caption": "One schedule, four record types",
         "head": [
@@ -93,32 +93,32 @@
         ],
         "rows": [
           [
-            "Open support ticket",
+            "Open job application",
             "Active work",
             "Keep in production"
           ],
           [
-            "Closed invoice",
-            "Four years old, legal period is seven",
+            "Closed payroll run",
+            "Three years old, legal period is six",
             "Move to archive"
           ],
           [
-            "Marketing click log",
-            "Past its 30-day window",
+            "Door entry log",
+            "Past its 90-day window",
             "Delete now"
           ],
           [
-            "Contract under legal hold",
-            "Past its normal date, matter open",
+            "Training record named in a dispute",
+            "Past its normal date, legal hold open",
             "Keep until the hold is lifted"
           ]
         ]
       },
       "steps": [
-        "The open ticket is in use, so it stays where the team works.",
-        "The invoice must be held but is rarely read, so archive storage fits.",
-        "The click log is past its stated window and no rule requires it, so it is deleted.",
-        "The contract is past its date, but the hold stops the deletion job. The policy must state that the job checks the hold first."
+        "The open application is in use, so it stays where the team works.",
+        "The payroll run must be held but is rarely read, so archive storage fits.",
+        "The entry log is past its stated window and no rule requires it, so it is deleted.",
+        "The training record is past its date, but the hold stops the deletion job. The policy must state that the job checks the hold first."
       ]
     },
     "trap": {
@@ -153,7 +153,7 @@
       "Sovereignty is a country's claim of law over data about its people. Residency is the narrower rule about where the data is stored. A transfer to a country without an adequacy decision needs a legal safeguard such as standard contractual clauses. Tokenizing card numbers takes the card data out of the company's audit scope."
     ],
     "example": {
-      "intro": "A company that sells across three countries reviews four events in one quarter.",
+      "intro": "A charity with supporters in three countries reviews four events in one quarter.",
       "table": {
         "caption": "Four events and the duty each triggers",
         "head": [
@@ -163,14 +163,14 @@
         ],
         "rows": [
           [
-            "A customer asks what data the company holds about them",
+            "A supporter asks what the charity holds about them",
             "Right of access",
             "Reply with a copy within the legal deadline"
           ],
           [
-            "A laptop with customer records is lost",
+            "A donor list is mailed to the wrong firm",
             "Breach notice",
-            "Tell the regulator within 72 hours of discovery"
+            "Decide quickly, and tell the regulator in time if people are at risk"
           ],
           [
             "Records about local citizens move to another region",
@@ -178,7 +178,7 @@
             "Keep them in the region, or add an approved safeguard"
           ],
           [
-            "Card numbers are stored for later charges",
+            "Card numbers are stored for monthly gifts",
             "Card data rules",
             "Tokenize, or keep the card data inside the audited scope"
           ]
@@ -186,7 +186,7 @@
       },
       "steps": [
         "The access request is a duty with a deadline, so the team gathers the records and replies in time.",
-        "The lost laptop may be a breach, so the team starts the 72-hour clock at discovery and records the decision.",
+        "The misdirected list may be a breach, so the team starts the 72-hour clock at discovery and records the decision.",
         "The move crosses a border, so the region rule and a safeguard decide whether it is allowed.",
         "Stored card numbers broaden the audit, so tokenization is the cheaper route."
       ]

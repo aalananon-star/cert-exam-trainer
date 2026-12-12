@@ -20,9 +20,9 @@
       "Physical control belongs in the same list. A locked room, an access list and a record of entry protect the host that no firewall can reach through the network."
     ],
     "example": {
-      "intro": "An assessment of a new order platform lists four findings in the network layer.",
+      "intro": "An assessment of a library catalog platform lists four findings around its database.",
       "table": {
-        "caption": "Four network findings",
+        "caption": "Four findings",
         "head": [
           "Finding",
           "Risk",
@@ -30,32 +30,32 @@
         ],
         "rows": [
           [
-            "The listener answers on a public address",
-            "Anyone on the internet can try the port",
-            "Bind it to the private interface and block the public path"
+            "A rule left from a migration lets a partner range reach any port",
+            "A breach at the partner reaches the database",
+            "Replace it with rules per client and per port, or remove it"
           ],
           [
-            "A rule allows any host to any port",
-            "One compromised laptop reaches every database",
-            "Replace it with rules per client and per port"
+            "A reporting feature nobody uses listens on a second port",
+            "An extra way in that nobody watches",
+            "Disable the feature and close the port"
           ],
           [
-            "The web server sits in the database subnet",
-            "A web breach lands beside the data",
-            "Move it to the perimeter network"
+            "A machine in the test network can open sessions on the live database",
+            "A weakly kept host reaches real data",
+            "Add a policy that names each allowed workload pair"
           ],
           [
-            "Every host in the office can reach the database",
-            "Position alone grants access",
-            "Add a policy for each workload pair"
+            "The database host stands in an open office",
+            "Anyone passing can reach the disks",
+            "Move it to a locked room with a record of entry"
           ]
         ]
       },
       "steps": [
-        "A public listener is the largest opening, so it is closed first and the clients keep their private path.",
-        "The any-to-any rule is replaced by named rules, which also shows the owner of each path.",
-        "Moving the web server separates the tiers, so a web flaw no longer sits next to the data.",
-        "A policy per workload pair removes the trust that came from being inside the office."
+        "The old rule is the widest opening, so it is narrowed or removed first and the partner keeps only what it needs.",
+        "The unused feature is switched off, which shrinks what the software offers to an attacker.",
+        "A policy for each workload pair removes the trust that came from being on an internal network.",
+        "No firewall rule protects a disk that can be carried away, so the host moves behind a lock."
       ]
     },
     "trap": {
@@ -87,11 +87,11 @@
       "A known flaw on an internet-facing server is an open method, not a theory. An update that is listed but not applied leaves the flaw in place, and a test that never runs leaves doubt about the fix.",
       "Least privilege limits the damage from a flaw that is not fixed yet. An application account that only reads three tables gives an attacker little to change, even if the query path is weak.",
       "Administrator actions must be recorded. When a breach review finds that administrator actions were never logged, the missing record is itself the gap: no one can say what changed or when.",
-      "Watch the data directory. An unfamiliar process that writes there, together with a weak grant or a missing update, points at tampering rather than at normal maintenance.",
+      "Watch the data directory. An unfamiliar process that writes there points at tampering rather than at normal maintenance. Application allow-listing lets only approved programs run on the host, so an unknown one cannot start, and timely operating system patches close the flaws it would use to get in.",
       "Physical protection is a control like any other. Locks, badges and an entry record keep the host safe from someone who never needs the network."
     ],
     "example": {
-      "intro": "A team handles a critical database update that the vendor published with a fixed deadline.",
+      "intro": "A team handles the quarterly security update of its database engine, which the vendor wants applied before the end of the month.",
       "table": {
         "caption": "One update, five steps",
         "head": [
@@ -143,7 +143,7 @@
       "ds2-4-4-mcq-010",
       "ds2-4-4-mcq-012",
       "ds2-4-4-mcq-014",
-      "ds2-4-4-mcq-020"
+      "ds2-4-4-mcq-015"
     ]
   },
   {
@@ -167,7 +167,7 @@
       "Administrator actions, failed sign-ins and grant changes go to a log that the team can review, so a weakness that was used leaves a trace."
     ],
     "example": {
-      "intro": "A review of a loan platform finds four weaknesses on the path between the user and the data.",
+      "intro": "A review of a job application platform finds four weaknesses on the path between the user and the data.",
       "table": {
         "caption": "Four weaknesses on one path",
         "head": [
@@ -177,32 +177,32 @@
         ],
         "rows": [
           [
-            "A search box changes the statement",
+            "A report filter can rewrite the statement",
             "Input joined to SQL text",
-            "Bind the input as a parameter"
+            "Bind the value as a parameter"
           ],
           [
-            "A firewall is the only defense on that path",
+            "A filtering rule is the only defense on that page",
             "The flaw is still in the code",
-            "Fix the statement; keep the firewall as an extra layer"
+            "Fix the statement; keep the rule as an extra layer"
           ],
           [
-            "The nightly dump sits in a public folder",
-            "The export was never moved",
-            "Write it to a controlled share and delete the copy"
+            "A spreadsheet of applicants hangs off a public help page",
+            "An export was never moved",
+            "Keep exports on a controlled share and delete the copy"
           ],
           [
-            "The model started approving unusual applicants",
-            "The new feed carried shaped samples",
+            "The screening model began rejecting one group",
+            "A bought data set carried shaped rows",
             "Check the source and the rows before the next training run"
           ]
         ]
       },
       "steps": [
-        "The search box changes the statement, so the code binds the input instead of joining it.",
-        "The firewall stays, but as a second layer, because the flaw is fixed in the statement.",
-        "The dump moves out of the public folder, and the copy is removed after the transfer.",
-        "The model change follows a feed change, so the team checks the source and the rows before the next run."
+        "The filter changes the statement, so the code binds the value instead of joining it.",
+        "The filtering rule stays, but as a second layer, because the flaw is fixed in the statement.",
+        "The spreadsheet leaves the public page, and the copy is removed after the transfer.",
+        "The model changed after a new data set arrived, so the team checks its source and rows before the next run."
       ]
     },
     "trap": {
@@ -212,7 +212,6 @@
     "checkIds": [
       "ds2-4-4-mcq-003",
       "ds2-4-4-mcq-004",
-      "ds2-4-4-mcq-015",
       "ds2-4-4-mcq-017",
       "ds2-4-4-mcq-019"
     ]

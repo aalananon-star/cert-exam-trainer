@@ -17,20 +17,20 @@
       "Keep the alert list short. Route by severity, repeat an alert while its condition lasts, and remove noise instead of raising every limit by the same amount."
     ],
     "example": {
-      "intro": "A database sits at 85% processor use for hours. Users say the order screen takes six seconds. The administrator compares today with the baseline for the same weekday.",
+      "intro": "A database runs at 72% processor use for hours. Users say the product search takes five seconds. The administrator compares today with the baseline for the same weekday.",
       "table": {
-        "caption": "Readings at 10:00 on a weekday, `db-04.example.internal`",
+        "caption": "Readings at 14:00 on a weekday, `db-04.example.internal`",
         "head": ["Reading", "Baseline", "Today"],
         "rows": [
-          ["Processor use", "62%", "85%"],
-          ["Order screen response", "0.4 seconds", "6.2 seconds"],
-          ["Disk free", "38%", "36%"]
+          ["Processor use", "44%", "72%"],
+          ["Product search response", "0.3 seconds", "4.8 seconds"],
+          ["Disk free", "41%", "40%"]
         ]
       },
       "steps": [
         "Processor use is well above the baseline, and the response time users report has grown with it, so this is a real change.",
-        "Free space moved by two points, which is inside the normal range, so storage is not the cause.",
-        "A fixed limit at 90% would still be silent. The limit belongs just above the baseline, with a response-time alert beside it.",
+        "Free space moved by one point, which is inside the normal range, so storage is not the cause.",
+        "A fixed limit at 80% would still be silent. The limit belongs just above the baseline, with a response-time alert beside it.",
         "The next step is to find what is using the processor, not to buy more of it."
       ]
     },
@@ -63,16 +63,16 @@
         "caption": "One hour of readings on `db-07.example.internal`",
         "head": ["Reading", "Value", "Normal range"],
         "rows": [
-          ["Buffer cache hit ratio", "91%", "98 to 99%"],
-          ["Page faults per second", "4,200", "under 200"],
-          ["Processor use", "58%", "40 to 75%"],
-          ["Disk queue depth", "1.2", "under 4"]
+          ["Disk queue depth", "19", "under 4"],
+          ["Time for each read", "38 milliseconds", "under 5 milliseconds"],
+          ["Buffer cache hit ratio", "98.6%", "98 to 99%"],
+          ["Processor use", "35%", "30 to 70%"]
         ]
       },
       "steps": [
-        "The cache hit ratio is below its range and page faults are far above it, so the server re-reads data that it should hold in memory.",
-        "Processor use and the disk queue are inside their ranges, so neither one is the limit.",
-        "The finding is a memory shortage for the working set, not a slow disk and not a busy processor."
+        "The disk queue is deep and each read takes many times longer than usual, so requests are waiting for storage.",
+        "The cache hit ratio and the processor use are inside their ranges, so neither memory nor the processor is the limit.",
+        "The finding is storage that cannot keep up, so more memory or more cores would change little."
       ]
     },
     "trap": {
@@ -99,7 +99,7 @@
       "Watch log growth as a limit too. Rotation with a retention limit caps the space, while a log that grows with no reuse ends in a full volume and failed writes."
     ],
     "example": {
-      "intro": "The nightly load must finish by 05:00. One morning the reports are empty, and the job log shows no failure.",
+      "intro": "The nightly load must finish by 03:00. One morning the reports are empty, and the job log shows no failure.",
       "table": {
         "caption": "Nightly run of `load_orders`",
         "head": ["Time", "Event"],

@@ -19,7 +19,7 @@
       "A health check decides when to switch. It must test the work the client needs, not only whether the process runs, or it keeps traffic on a node that cannot answer."
     ],
     "example": {
-      "intro": "An order site uses one database server with disks inside it, one application server and one network link.",
+      "intro": "A clinic booking site uses one database server with disks inside it, one application server and one network link.",
       "table": {
         "caption": "Parts of one request, and what happens when each fails",
         "head": [
@@ -53,8 +53,8 @@
       "steps": [
         "List the parts in the order that a request touches them.",
         "Mark every part with one copy. Here every part is a single point of failure.",
-        "Add a second application server behind a load balancer, move the database to shared storage with a second controller, and add a second network link and a UPS.",
-        "Check the list again. Shared storage is now the only unpaired part, so replicate the database to a second site or accept that risk in writing."
+        "Add a second application server behind a pair of load balancers, add a second database server that can take over and move the data to shared storage with two controllers, and add a second network link, a second power feed and a UPS.",
+        "Check the list again. The servers, links and power are paired, but there is still only one copy of the data on one array in one room, so replicate the database to a second site or accept that risk in writing."
       ]
     },
     "trap": {
@@ -82,7 +82,7 @@
       "Lag is the price of a copy that does not wait. A replica that runs behind cannot serve reads that must be current."
     ],
     "rule": [
-      "Synchronous replication sends each write to the second copy and waits for it to confirm before the client is told that the write succeeded. A failure of the primary loses no committed work, but every write now pays the network delay to the second copy.",
+      "Synchronous replication sends each write to the second copy and waits for it to confirm before the client is told that the write succeeded. A failure of the primary loses no committed work, but every write now pays the network delay to the second copy. If the link to the second copy degrades, commits wait with it and writes can stall.",
       "Asynchronous replication confirms the write on the primary and sends it onward afterward. Writes stay fast, but a failure can lose the writes not yet sent or applied.",
       "Database mirroring keeps a paired copy in step and can switch roles. It is replication with a failover partner, so the same choice of mode applies.",
       "A read replica receives changes seconds or minutes after the primary. Reads sent to it can be stale: a customer who just saved a change may not see it. Send only reads that tolerate lag.",

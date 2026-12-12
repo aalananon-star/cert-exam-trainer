@@ -19,37 +19,37 @@
       "Staging columns sized to an old limit truncate or reject longer values. Size the column to the agreed maximum, or reject the row with its length so the provider can see the problem."
     ],
     "example": {
-      "intro": "A payroll feed loads into a staging table each night. One morning the load stops on the first record, and the provider says that nothing changed.",
+      "intro": "A parcel feed loads into a staging table each night. One morning the load stops on the first record, and the provider says that the data is the same as ever.",
       "table": {
-        "caption": "First three records as delivered",
+        "caption": "What the loader found",
         "head": [
-          "Record",
-          "Fields delivered",
+          "Item",
+          "Fields",
           "Result"
         ],
         "rows": [
           [
-            "Header",
-            "`staff_no`, `cost_centre`, `hours`",
-            "Accepted"
+            "Staging contract",
+            "`parcel_no`, `depot`, `weight`",
+            "What the loader map expects"
           ],
           [
-            "First row",
-            "`staff_no`, `cost_centre`, `hours`",
-            "Key error on `cost_centre`"
+            "Delivered header",
+            "`parcel_no`, `depot_code`, `weight`",
+            "Key error on `depot` at the first row"
           ],
           [
-            "Provider note",
-            "New field added for reporting",
-            "Not told to the loader team"
+            "Provider change log",
+            "`depot` renamed for a new system",
+            "Not passed to the loader team"
           ]
         ]
       },
       "steps": [
-        "The error names `cost_centre`, which is the second field. An added field in the middle would shift the values, so check the header and the loader setting first.",
-        "The header now carries an extra name, but the loader map was written for the old field list and reads by name. The name it expects no longer arrives.",
-        "The mapping was never updated. Add the field to the staging table and to the map, then reload the same file from the start.",
-        "Ask the provider for a change note with every schema change, and make the loader fail with the missing name before it reads any rows."
+        "The error names `depot`, the second field, so compare the delivered header with the staging contract before reading any values.",
+        "The header carries `depot_code` where the map expects `depot`. The values are still there under a new name.",
+        "Map the new name to the staging column, then reload the same file from the start.",
+        "Ask the provider for a change note with every schema change, and make the loader report the missing name before it reads any rows."
       ]
     },
     "trap": {
@@ -79,12 +79,12 @@
     "rule": [
       "A character set mismatch shows as accented letters that become symbols or question marks. The reader decoded the file with a different set than the writer used. Decode with the writer's set, usually Unicode, and keep that setting in the load job.",
       "Some writers put an invisible mark at the start of a file to show which order the bytes follow. That mark joins the first header name, so the mapping for the first column never matches. Strip it, or read the file in a mode that ignores it.",
-      "Corruption keeps the size and the count while changing values in the middle. A bad disk, a cut transfer or a decrypt with the wrong key all give this shape. Compare the file hash with the value the sender recorded.",
+      "Corruption can keep the size and the row count while changing values in the middle. A bad disk sector, a faulty copy or a decrypt with the wrong key can give this shape, while a cut transfer usually shortens the file. Compare the file hash with the value the sender recorded.",
       "Check in this order: hash, row count, required columns, then a sample of values. Each check rules out a cause and points to the next one, and the hash is the only one that proves the bytes arrived as sent.",
       "Keep the received file unchanged and load from a copy. If the check has to run again, the evidence is still there."
     ],
     "example": {
-      "intro": "A partner sends a daily price file by a managed transfer. The loader reports a column mapping error, and later a few prices look wrong.",
+      "intro": "A warehouse sends a daily stock count file by a managed transfer. The loader reports a column mapping error, and later a few quantities look wrong.",
       "table": {
         "caption": "What the loader recorded for one file",
         "head": [
@@ -119,7 +119,7 @@
     },
     "trap": {
       "wrong": "The file opens in a spreadsheet, so the transfer was clean.",
-      "why": "A viewer shows what it can parse and hides damage in individual values. Only the hash proves that the bytes match what the sender recorded. A file can open, keep its row count and still hold altered prices."
+      "why": "A viewer shows what it can parse and hides damage in individual values. Only the hash proves that the bytes match what the sender recorded. A file can open, keep its row count and still hold altered quantities."
     },
     "checkIds": [
       "ds2-6-2-mcq-001",
@@ -148,7 +148,7 @@
       "A repeat must be safe. Merge on the business key, or replace a partition, so a partial run can start again without writing a second copy of the same rows."
     ],
     "example": {
-      "intro": "A nightly load fails three nights in a row. The team captured the first error from each run.",
+      "intro": "A nightly shipping load fails three nights in a row. The team captured the first error from each run.",
       "table": {
         "caption": "First error per run",
         "head": [
@@ -159,25 +159,25 @@
         "rows": [
           [
             "Monday",
-            "Login failed for user `etl_svc`",
-            "New load host not allowed by the account"
+            "Login failed for user `load_ship`",
+            "The load moved to a host the account does not allow"
           ],
           [
             "Tuesday",
-            "Query cancelled after 30 seconds",
-            "Read of the full table outgrew the limit"
+            "Query cancelled after 120 seconds",
+            "Read of the full shipment history outgrew the limit"
           ],
           [
             "Wednesday",
-            "Service returned 503, recovered in 20 minutes",
+            "Connection reset, service back after 5 minutes",
             "Short outage at the source"
           ]
         ]
       },
       "steps": [
-        "Separate permanent from transient. A sign-in failure from a host that never connected before is a rule to change, and a retry will not clear it.",
+        "Separate permanent from transient. A sign-in failure from a new host is a rule to change, and a retry will not clear it.",
         "The cancelled query is a size problem. Split the read into date batches that finish well inside the limit rather than raising the timeout with no evidence.",
-        "The 503 is transient, so retry with exponential backoff and a capped number of attempts. Record each attempt, so a long outage is visible rather than silent.",
+        "The dropped connection is transient, so retry with exponential backoff and a capped number of attempts. Record each attempt, so a long outage is visible rather than silent.",
         "Before any rerun, confirm that the load merges on the business key. Without that, the Tuesday partial run would be written twice on the retry."
       ]
     },

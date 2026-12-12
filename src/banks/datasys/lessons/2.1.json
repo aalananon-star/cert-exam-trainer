@@ -12,14 +12,14 @@
       "A database administrator cares because these choices are hard to reverse. A storage type or an instance size chosen without the numbers becomes a migration in the middle of the year."
     ],
     "rule": [
-      "Start from requirements. List the features the current platform lacks, the reports people need, the growth they expect and the recovery targets. Ask the owners of each system, not only the developers. The requirements list is the input to every later decision.",
+      "Start from requirements. List the features the current platform lacks, the reports people need, the growth they expect and the recovery targets. Ask the owners of each system, not only the developers. The requirements list is the input to every later decision. Setting what the current platform lacks against the target specification is called a gap analysis.",
       "Turn growth into a volume size. Take the rows added each year, multiply by the average row size with its indexes, multiply by the years the platform must last, then add headroom for sorts, temporary work and index rebuilds. A volume that fits today's rows but not next year's is a plan to fail.",
       "Match the storage to how it is read. Direct-attached storage (DAS) gives one server low-latency random reads with no shared file system. A storage area network (SAN) gives block storage that several servers can use. Network-attached storage (NAS) gives a shared file system for imports and exports, not for the database files themselves.",
       "Count the sessions. Each caller that keeps a connection while it waits holds a slot. Compare the peak count with the engine limit and with the memory per session, then use a connection pool so idle callers do not hold a slot.",
       "Place the data where the rules allow. A hospital that must keep patient records in its own building can still use cloud capacity for month-end reporting if only copies leave the site. State which data may leave and which must stay."
     ],
     "example": {
-      "intro": "A retailer plans a new order database. The business expects 40 million order rows a year, and the platform must last three years.",
+      "intro": "A bus company plans a new bookings database. The business expects 15 million booking rows a year, and the platform must last five years.",
       "table": {
         "caption": "Sizing inputs and the result",
         "head": [
@@ -29,19 +29,19 @@
         "rows": [
           [
             "New rows a year",
-            "40 million"
+            "15 million"
           ],
           [
             "Average row with indexes",
-            "400 bytes"
+            "600 bytes"
           ],
           [
-            "Three-year total",
-            "about 48 gigabytes"
+            "Five-year total",
+            "about 45 gigabytes"
           ],
           [
             "Headroom for rebuilds and temporary work",
-            "25 percent"
+            "30 percent"
           ],
           [
             "Volume to request",
@@ -50,10 +50,10 @@
         ]
       },
       "steps": [
-        "Rows times row size gives about 16 gigabytes a year, so three years need about 48 gigabytes.",
-        "A quarter more covers index rebuilds and temporary tables, so the team requests a 60-gigabyte volume.",
-        "The application team reports a peak of 800 sessions, so the pool is set below the engine limit and the memory per session is checked against the server.",
-        "The orders must stay on site, so the volume sits on the local array and only the month-end copies go to the cloud."
+        "Rows times row size gives about 9 gigabytes a year, so five years need about 45 gigabytes.",
+        "Thirty percent more covers index rebuilds and temporary tables, which comes to 58.5, so the team requests a 60-gigabyte volume.",
+        "The application team reports a peak of 250 sessions, so the pool is set below the engine limit and the memory per session is checked against the server.",
+        "Card payment records must stay on site, so the volume sits on the local array and only summary copies go to the cloud."
       ]
     },
     "trap": {
@@ -104,25 +104,25 @@
           ],
           [
             "Severity 1 first response",
-            "30 minutes",
-            "22 minutes average"
+            "30 minutes each",
+            "Slowest was 22 minutes"
           ],
           [
-            "Incidents closed within four hours",
+            "Access requests done within one day",
             "95 percent",
             "91 percent"
           ],
           [
-            "Breaches",
+            "Credit owed to users",
             "none",
-            "2 severity 2 incidents"
+            "none"
           ]
         ]
       },
       "steps": [
-        "Uptime and first response met their targets, so those lines are not breaches.",
-        "The closure rate is below target. Both slow incidents waited for a vendor patch.",
-        "The report states the cause and the action: a vendor case was opened and a workaround was written down.",
+        "Uptime met its target, and even the slowest severity 1 response was inside 30 minutes, so neither line is a breach.",
+        "The access request rate is below target. The late requests waited for one approver who had no stand-in.",
+        "The report states the cause and the action: a second approver is named and the escalation list is updated.",
         "Because the service moved to DBaaS, the backup and patching lines now belong to the provider and are checked against its own report."
       ]
     },
@@ -154,8 +154,8 @@
       "Prepare the host before the engine: free disk space for the data and the logs, memory for the session cache, a supported operating system and the network settings. Then create the instance with its parameters, storage size and network placement, and record what you checked.",
       "Change the release as a phase of its own. When a new engine version is needed, plan the move and a way back, because a release that breaks one query is found by the application, not by the installer.",
       "Load the data with a measured rate and a place to restart. Note the row count of the source and of the target, so the load can be proved complete.",
-      "Test the behavior after every change. A functional test runs the application against the new schema. A regression test reruns the same queries and compares the output with the previous run. A load test measures response time at the expected rate. A stress test finds the limit, where processor use stays low and response times climb because work waits in a queue.",
-      "Validate the data against rules: counts match the source, nulls appear only in columns that allow them, values parse as their type, totals agree, and every child row has a parent row. Validation is the only step that catches a wrong value that arrived without an error."
+      "Test the behavior after every change. A functional test runs the application against the new schema. A regression test reruns the same queries and compares the output with the previous run. A load test measures response time at the expected rate. A stress test finds the limit, where processor use stays low and response times climb because work waits in a queue. A schema compatibility test runs the application's reads and writes against renamed columns and changed types.",
+      "Validate the data against rules: counts match the source, every source column reached its target field, nulls appear only in columns that allow them, values parse as their type, totals agree, and every child row has a parent row. Validation is the step that catches a wrong value that arrived without an error."
     ],
     "example": {
       "intro": "A team finishes a migration and runs the checks in its plan. The application signs in and the reports look right.",
@@ -191,7 +191,7 @@
       },
       "steps": [
         "The functional test proves the application works with the new schema, so the connection and the column names are right.",
-        "The regression test proves the reports did not change, so the migration kept the values it should have kept.",
+        "The regression test shows that the reports it reran give the same totals as before. It says nothing about rows and columns that those reports do not read.",
         "Validation found two data faults. The nulls break a rule the old table enforced, and the missing customers leave orders without a parent.",
         "Fix the load and rerun validation. A failed data check is not a warning to pass on to the next team."
       ]

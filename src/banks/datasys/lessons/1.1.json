@@ -19,36 +19,36 @@
       "Some engines offer both layouts in one product, and some allow a column store on a single table of an otherwise row-based database. The rule stays the same: point updates on the row layout, wide scans on the column layout."
     ],
     "example": {
-      "intro": "A sales table has twelve columns and forty million rows. One team runs checkouts that change one row. Another team reads only the date, region and total for a monthly summary.",
+      "intro": "A meter table has nine columns and six million readings. A help desk corrects one reading at a time. An analyst reads only the region and the usage for a yearly chart.",
       "table": {
         "caption": "The same table under two layouts",
         "head": [
           "Layout",
-          "Reads three of twelve columns",
-          "Changes one row"
+          "Reads two of nine columns",
+          "Corrects one reading"
         ],
         "rows": [
           [
             "Row store",
-            "Fetches whole rows, so nine unused columns come along",
+            "Fetches whole rows, so seven unused columns come along",
             "Reads one block and writes it back"
           ],
           [
             "Column store",
-            "Fetches only the three columns",
+            "Fetches only the two columns",
             "Touches a segment in every column"
           ]
         ]
       },
       "steps": [
-        "The checkout changes one row at a time, so it belongs on the row store, where the write stays small.",
-        "The monthly summary reads a small part of every row, so it belongs on the column store, where the unused columns cost nothing.",
-        "The answer is two copies of one data set, not one table tuned for both. The column copy can be loaded after each batch of sales."
+        "The correction changes one row, so it belongs on the row store, where the write stays small.",
+        "The yearly chart reads a small part of every row, so it belongs on the column store, where the unused columns cost nothing.",
+        "The answer is two copies of one data set, not one table tuned for both. The column copy can be loaded after each batch of readings."
       ]
     },
     "trap": {
       "wrong": "A column store is faster for reports, so it is the better choice for every table in the system.",
-      "why": "Reports get faster and single-row changes get slower. A checkout that updates one order per transaction will wait longer on a column layout. Match the layout to the dominant operation on that table, and keep the other workload on a separate copy."
+      "why": "Reports get faster and single-row changes get slower. A screen that corrects one record per transaction will wait longer on a column layout. Match the layout to the dominant operation on that table, and keep the other workload on a separate copy."
     },
     "checkIds": [
       "ds2-1-1-mcq-004",
@@ -69,14 +69,14 @@
       "An administrator cares because the choice is hard to undo. Moving a model later costs time and risks data. The first decision should follow the shape of the data and the questions the application asks."
     ],
     "rule": [
-      "A relational database declares columns and types up front, and foreign keys keep references honest. Joins across tables are cheap to write. Choose it when the data has a stable shape and the rules matter, such as invoices that must name a real customer.",
+      "A relational database declares columns and types up front, and foreign keys keep references honest. Joins across tables are cheap to write. Choose it when the data has a stable shape and the rules matter, such as invoices that must name a real customer. It also fits work that must post or undo changes to several tables as one transaction.",
       "A key-value store maps one key to one value. It answers a lookup by key in one step and scales wide, but it cannot search by other fields without help, so a value that must be found by a second attribute is a poor fit.",
       "A document store keeps a whole record, often as JSON, in one place. Fields may differ from record to record, which suits catalogs that gain attributes over time. The cost is that rules across records are left to the application, and duplicates can appear.",
       "A wide-column store keeps rows in families of columns and suits very large, write-heavy sets where each row uses a few of many possible columns. A graph store keeps nodes and edges, so a path question runs as a traversal instead of a chain of joins. A time-series store indexes by time and answers range and rolling-window questions well.",
       "Two more types appear on the exam. A vector store keeps embeddings and returns the nearest records by distance, which is what a search by meaning needs. An object-oriented store keeps objects with both data and behavior for code that already works that way."
     ],
     "example": {
-      "intro": "Three teams describe their data to one administrator in the same week.",
+      "intro": "Three teams at a town library describe their data to one administrator in the same week.",
       "table": {
         "caption": "Three needs and the store that fits",
         "head": [
@@ -86,26 +86,26 @@
         ],
         "rows": [
           [
-            "Billing",
-            "Fixed fields, references between tables, monthly joins",
+            "Lending",
+            "Fixed fields, loans that name a member and a copy, monthly joins",
             "Relational"
           ],
           [
-            "Sessions",
-            "One token to one record, read by token only",
+            "Short links",
+            "One short code to one web address, read by code only",
             "Key-value"
           ],
           [
-            "Fraud",
-            "Accounts linked through shared devices, path questions",
+            "Access review",
+            "Users inside groups inside other groups, path questions",
             "Graph"
           ]
         ]
       },
       "steps": [
-        "Billing keeps the relational database, because the keys and joins are the point of the model.",
-        "Sessions move to a key-value store, because every read uses the token and nothing searches the record.",
-        "Fraud moves to a graph store, because the question is how far apart two accounts are, not which columns they share."
+        "Lending keeps the relational database, because the keys and joins are the point of the model.",
+        "Short links move to a key-value store, because every read uses the code and nothing searches the address.",
+        "Access review moves to a graph store, because the question is whether a chain of memberships leads from a user to a folder, not which columns they share."
       ]
     },
     "trap": {
@@ -136,6 +136,7 @@
       "Numeric types split into exact and approximate. Exact types store whole numbers or scaled decimals and give the same total every time, so money belongs there. Approximate types store a binary fraction and are fine for measurements, not for balances.",
       "Date and time types keep a point in time. A type without a zone records wall-clock time and loses meaning when the server or the user changes zone, so a value that orders events across regions needs a type that carries the zone or a stored standard time.",
       "Binary types hold bytes with no character meaning: images, recordings, documents and files. A binary large object (BLOB) column can hold a file inside the row store, but a large archive usually keeps the file elsewhere and the row keeps the path, because the database is not built to stream media.",
+      "Data is also classed by shape. Structured data has the same declared fields in every record, as in a table. Semistructured data names its fields but lets them differ from record to record, as XML and JSON do. Unstructured data, such as images, recordings and scanned pages, has no fields for the database to read.",
       "Semi-structured types hold JSON or XML and let one column accept documents whose fields differ. The engine can check that the text is well formed, but it does not enforce the shape of every field, so the application must. Spatial types hold points and shapes for distance and area questions."
     ],
     "example": {
@@ -176,8 +177,8 @@
       "why": "Text comparison and numeric or date comparison behave differently: text sorts 10 before 9, and a date stored as text accepts impossible values. Indexes built for numbers or dates also stop helping. Pick the type that matches the comparisons the application makes."
     },
     "checkIds": [
-      "ds2-1-1-mcq-009",
-      "ds2-1-1-mcq-017",
+      "ds2-1-1-mcq-019",
+      "ds2-1-1-mcq-008",
       "ds2-1-1-mcq-025",
       "ds2-1-1-mcq-010"
     ]

@@ -12,14 +12,14 @@
       "A database administrator cares because the two change for different reasons. A vendor needs the logical design to propose work; the engine needs the physical one to run. A change to either often forces a change to the other."
     ],
     "rule": [
-      "The logical design names entities, attributes, keys and relationships, and it follows the business rules. It ignores vendor types, so a date is a date and not one engine's timestamp type. A new team can read it without knowing the product.",
-      "The physical design picks the types and lengths, the indexes, the partition key, the file placement and the storage. Widening a column from 20 to 40 characters is a physical change with logical effects, because the design documents and the applications that read that column must follow.",
+      "The logical design names entities, attributes, keys and relationships, and it follows the business rules. It may give an attribute a general type such as date or text, but no vendor type, so a date is a date and not one engine's timestamp type. A new team can read it without knowing the product.",
+      "The physical design picks the engine's own types and lengths, the indexes, the partition key, the file placement and the storage. Widening a column from 20 to 40 characters is a physical change with logical effects, because the design documents and the applications that read that column must follow.",
       "An entity relationship diagram shows the shape: boxes for entities, lines for relationships and a symbol at each end for how many rows may take part. A crow's foot marks the many end. One customer places many orders is drawn as one to many.",
       "The foreign key lives in the child table. The order table stores the customer key so each order points to one customer, and the database rejects an order that points to nothing. A many-to-many relationship needs a table in the middle: a book has many authors and an author writes many books, so a link table holds one row per pair.",
       "Choose the key with care. A natural key comes from the business, such as an order number. A surrogate key is a number the database generates. A surrogate key survives a change to the business rule and keeps joins narrow, but the business number still needs a unique constraint."
     ],
     "example": {
-      "intro": "A team writes down four statements from one design review and must say which design each one belongs to.",
+      "intro": "A team writes down four statements from one design review of a course booking system and must say which design each one belongs to.",
       "table": {
         "caption": "Four statements from one design",
         "head": [
@@ -28,26 +28,26 @@
         ],
         "rows": [
           [
-            "An order belongs to exactly one customer",
+            "Each invoice is raised for exactly one student",
             "logical"
           ],
           [
-            "`customer_id` is a 36-character identifier with an index",
+            "`student_ref` is a 36-character identifier with an index",
             "physical"
           ],
           [
-            "A book has many authors and an author writes many books",
+            "A course has many students and a student takes many courses",
             "logical"
           ],
           [
-            "Table `book_author` has a two-column primary key",
+            "The `enrollment` table is placed on the fast drive's file group",
             "physical"
           ]
         ]
       },
       "steps": [
         "The first and third rows say what the business allows, so they stay true when the engine changes.",
-        "The second and fourth rows name a type, a length, an index and a table, so they belong to one implementation.",
+        "The second and fourth rows name a length, an index and a file placement, so they belong to one implementation.",
         "When the identifier length changes, the physical row changes and the logical row does not, but the documents and the applications that read that column must be updated with it."
       ]
     },
@@ -76,14 +76,14 @@
       "A database administrator cares because the wrong shape shows up as slow reports or as numbers that disagree after a failed change. The form of the schema and the guarantee around a transaction belong together."
     ],
     "rule": [
-      "A transaction system normalizes. Each fact is stored once, so an update touches one row and cannot leave two copies that disagree. Third normal form is the usual target for tables that take many short inserts and updates.",
-      "A reporting system may denormalize. Repeating the customer name on each order row removes a join from every report. That is a deliberate trade of storage and update work for read speed, and a load job keeps the copy in step.",
+      "A transaction system normalizes. Each fact is stored once, so an update touches one row and cannot leave two copies that disagree. Third normal form is the usual target for tables that take many short inserts and updates. Work of this kind is called online transaction processing (OLTP).",
+      "A reporting system may denormalize. Repeating the customer name on each order row removes a join from every report. That is a deliberate trade of storage and update work for read speed, and a load job keeps the copy in step. A system that scans and totals many rows for reports does online analytical processing (OLAP).",
       "A transaction must be atomic, consistent, isolated and durable (ACID). Either every part of a transfer happens or none does. A committed change survives a power loss. Two sessions cannot see each other's half-finished work.",
       "A BASE design gives up immediate consistency to stay available. Each copy of the data catches up a moment later. That suits a catalog that can show a price a second late, but not a ledger.",
       "Choose per workload, not per company. One database can hold normalized transaction tables and a denormalized reporting table fed by a nightly job, and each part keeps the guarantee its readers need."
     ],
     "example": {
-      "intro": "A retail system keeps two tables for the same orders. One takes the day's work and one answers the monthly report.",
+      "intro": "A library keeps two tables for the same loans. One takes the day's work and one answers the yearly report.",
       "table": {
         "caption": "Two tables, two jobs",
         "head": [
@@ -93,30 +93,30 @@
         ],
         "rows": [
           [
-            "`orders`",
+            "`loans`",
             "third normal form",
-            "thousands of small updates each minute"
+            "many small updates through the day"
           ],
           [
-            "`customer_id` in `orders`",
+            "`branch_id` in `loans`",
             "a foreign key, not a name",
-            "a corrected address changes one row"
+            "a renamed branch changes one row"
           ],
           [
-            "`sales_monthly`",
-            "customer name repeated",
-            "three-year roll-ups with no join"
+            "`loans_by_month`",
+            "branch name repeated",
+            "five-year totals with no join"
           ],
           [
-            "`sales_monthly` load",
+            "`loans_by_month` load",
             "nightly job",
             "keeps the copy in step"
           ]
         ]
       },
       "steps": [
-        "The order table holds each fact once, so a corrected customer name changes one parent row and every order follows.",
-        "The report table repeats the name on purpose, so a roll-up reads one table and no join runs across millions of rows.",
+        "The loan table holds each fact once, so a renamed branch changes one parent row and every loan follows.",
+        "The report table repeats the branch name on purpose, so a total reads one table and no join runs across millions of rows.",
         "The copy is safe only because the job runs each night and the report tolerates yesterday's name.",
         "If the report needed the current name at once, the copy would be wrong and the join would be the better choice."
       ]
@@ -162,27 +162,27 @@
         ],
         "rows": [
           [
-            "What does `ord_stat_cd` mean and which values are allowed?",
+            "Is `ship_dt` allowed to be empty, and how long is `ship_ref`?",
             "data dictionary"
           ],
           [
-            "Who runs the nightly index rebuild, and who is called when it fails?",
+            "Who checks the log backups each morning, and what if one is missing?",
             "SOP"
           ],
           [
-            "Why does this report table repeat the customer name?",
+            "Why is there no foreign key between the two archive tables?",
             "design document"
           ],
           [
-            "Which version added the `loyalty_id` column?",
+            "Which version dropped the `fax_number` column?",
             "change record"
           ]
         ]
       },
       "steps": [
         "Each question has one owner document, so the answer does not depend on who remembers the decision.",
-        "The change record and the dictionary are updated in the same change, so the version and the column definition never disagree.",
-        "An auditor who needs proof of patching reads the SOP. An analyst who needs the meaning of a column reads the dictionary."
+        "The change record and the dictionary are updated in the same change, so the version and the column list never disagree.",
+        "The person on morning duty follows the SOP. An analyst who needs the rules of a column reads the dictionary."
       ]
     },
     "trap": {

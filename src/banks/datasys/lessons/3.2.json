@@ -12,12 +12,12 @@
     "rule": [
       "Read the release notes for fixed defects, known issues, version requirements and changes in behaviour. A patch can change a query plan even when no table has changed.",
       "Test on a copy with representative data and the same extensions. A clean test database hides the problems that real data shows.",
-      "Take a backup and prove that it restores, or set a restore point, before the first file is replaced. An untested backup is not a rollback plan.",
+      "Take a backup and prove that it restores, or set a restore point, before the first file is replaced. An untested backup is not a rollback plan. Where several servers run the engine, roll the patch out in stages: one server first, a period of watching, then the rest, with a tested way back at each stage.",
       "Run a data integrity check before and after, so a fault found later can be placed before or after the change. The check looks for damaged pages, broken links between an index and its table, and other inconsistencies that the engine can detect.",
       "If the check reports corruption, do not repair in place first. Find the last verified backup and restore it, or rebuild the damaged object, and keep the damaged copy for analysis."
     ],
     "example": {
-      "intro": "A vendor releases a security patch for the database engine. The team writes a patch plan for one server.",
+      "intro": "A vendor releases a patch that fixes a memory leak in the database engine. The team writes a patch plan for one server.",
       "table": {
         "caption": "Patch plan for `db-11.example.internal`",
         "head": ["Step", "When", "Proof"],
@@ -59,21 +59,21 @@
       "Tune before you buy. A query that reads a large table for a few rows usually needs a better index or a simpler filter, not more processor or memory."
     ],
     "example": {
-      "intro": "A monthly report slows down after a load of four million orders. The administrator reviews the index and the plan.",
+      "intro": "A stock history search slows down after a purge removes most of the rows in an archive table. The administrator reviews the indexes and the plan.",
       "table": {
-        "caption": "Index and plan review on `orders`",
+        "caption": "Index and plan review on `stock_moves`",
         "head": ["Check", "Reading"],
         "rows": [
-          ["Fragmentation of `idx_orders_customer`", "62%"],
-          ["Reads of `idx_orders_status` in 90 days", "0"],
-          ["Last statistics update", "before the 4 million row load"],
-          ["Plan for the top report", "scan of `orders`, 3.2 million rows"]
+          ["Fragmentation of `idx_moves_item`", "48%"],
+          ["Reads of `idx_moves_user` in 120 days", "0"],
+          ["Last statistics update", "before the purge of 30 million rows"],
+          ["Plan for the history search", "scan of 900,000 rows to return 40"]
         ]
       },
       "steps": [
-        "The fragmented index is rebuilt, preferably online, because joins use it.",
-        "The unused index on `status` is a candidate to drop, after a check that no month-end report needs it.",
-        "Statistics are refreshed and the plan is read again. A seek on the customer index should replace the scan."
+        "The fragmented index is rebuilt, preferably online, because the search uses it.",
+        "The unused index on the user column is a candidate to drop, after a check that no quarterly report needs it.",
+        "Statistics are refreshed and the plan is read again. A seek on the item index should replace the scan."
       ]
     },
     "trap": {

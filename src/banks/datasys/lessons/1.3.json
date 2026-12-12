@@ -12,14 +12,14 @@
       "An administrator cares because a rule in one caller's code protects only that caller. A rule in the database, or in the account that every caller shares, protects the data itself."
     ],
     "rule": [
-      "A client-side script runs on a workstation or an application server. It connects with its own credentials and can be changed without touching the database, which makes it quick to update and easy to bypass, because any other caller keeps its own copy of the logic.",
-      "A server-side object runs inside the database: a stored procedure, a function or a trigger. Every caller passes through it, so the rule holds even for a new application. A procedure that writes an export file needs a database-side permission for that folder, which is separate from the right to read the table.",
+      "A client-side script runs outside the database: in a visitor's browser, on a workstation or on an application server. It connects from there and can be changed without touching the database, which makes it quick to update and easy to bypass, because any other caller keeps its own copy of the logic.",
+      "A server-side object runs inside the database: a stored procedure, a function or a trigger. A stored procedure covers the callers that call it, so it holds a shared rule when applications are told to write only through it, or are given no direct right to the table. A procedure that writes an export file needs a database-side permission for that folder, which is separate from the right to read the table.",
       "A scheduled job runs with no signed-in person. It sees the job account, not the developer's desktop profile, so mapped drives, personal folders and interactive prompts are gone. A script that works in a terminal can fail at 02:00 for that reason alone.",
       "A check in the browser is a convenience, not a control. The visitor can skip it or change the request, so the server must repeat every check that protects data. Client-side validation saves a round trip and nothing more.",
-      "When one rule must hold for every writer, put it in the database at the point of change. A trigger fires as part of the change itself, while an application check can be forgotten by the next application."
+      "When one rule must hold for every writer, put it in the database. A constraint or a trigger acts on the write itself, so it also covers a script that skips the shared procedure, while an application check can be forgotten by the next application."
     ],
     "example": {
-      "intro": "A team must make sure no order is written with a discount above 30 percent. Three placements are proposed.",
+      "intro": "A team must make sure no class booking is written for more than 12 seats. Three placements are proposed.",
       "table": {
         "caption": "One rule, three placements",
         "head": [
@@ -34,12 +34,12 @@
             "Nothing, but it is easy to skip"
           ],
           [
-            "Order service code",
+            "Booking service code",
             "Only that service",
             "A deploy for every change"
           ],
           [
-            "Database constraint or trigger",
+            "Database constraint",
             "Every writer of the table",
             "A database change and a test"
           ]
@@ -48,7 +48,7 @@
       "steps": [
         "The browser check stays for fast feedback, but it cannot be the control, because a direct call skips it.",
         "The service check helps, yet a second service or a manual script would bypass it.",
-        "The database rule covers every writer, including future ones. Keep the cheaper checks as well, because they give a better message earlier."
+        "The constraint covers every writer, including future ones. Keep the cheaper checks as well, because they give a better message earlier."
       ]
     },
     "trap": {
@@ -76,13 +76,13 @@
     ],
     "rule": [
       "A pipeline passes the output of one command as the input of the next. In a Unix shell that stream is plain text, so a tool such as awk or sed can rewrite millions of lines with a regular expression. In PowerShell the stream carries objects, so a later command can read properties by name instead of parsing text.",
-      "Quote every variable that can hold a space or a wildcard. An unquoted list of database names splits a name with a space into two words, and the loop then runs twice with wrong names. Double quotes keep one value and still allow variable expansion.",
+      "Quote every variable that can hold a space or a wildcard. An unquoted value with a space splits into two words, and the command then receives two wrong names. Double quotes keep one value and still allow variable expansion. A list of names belongs in an array, expanded as `\"${names[@]}\"`, so each name stays whole.",
       "A command ends with a status: zero for success, non-zero for failure. A chain with two ampersands runs the next command only after a success, so a failed load stops the report instead of feeding it stale data. Check the status when the steps are separate.",
       "Choose the redirect with care. A single greater-than sign replaces the file, so a log written that way keeps only the last run. A double greater-than sign appends, so the tenth run adds a tenth block and the history survives.",
       "Keep the work in the database when the set is large. A loop that calls the client once per database pays the connection cost each time; one client call that runs a set-based statement pays it once."
     ],
     "example": {
-      "intro": "A nightly chain loads two tables and then builds a report. The first version of the script has three faults.",
+      "intro": "An evening chain exports several report folders and then uploads the files. The first version of the script has three faults.",
       "table": {
         "caption": "Three faulty lines and the fix",
         "head": [
@@ -92,26 +92,26 @@
         ],
         "rows": [
           [
-            "`for db in $DBS; do load $db; done`",
-            "Unquoted list splits names with spaces",
-            "Quote the loop variable and the list"
+            "`for d in $DIRS; do pack $d; done`",
+            "A folder name with a space splits in two",
+            "Use an array and quote it and `\"$d\"`"
           ],
           [
-            "`load.sh; report.sh`",
-            "Report runs even after a failed load",
+            "`export.sh; upload.sh`",
+            "Upload runs even after a failed export",
             "Join them with two ampersands"
           ],
           [
-            "`echo done > load.log`",
-            "Overwrites the log on every run",
-            "Use two greater-than signs to append"
+            "`echo ok > run.txt`",
+            "Keeps only the last run",
+            "Append with two greater-than signs"
           ]
         ]
       },
       "steps": [
-        "Quote the list and the loop variable so each database name stays one argument.",
-        "Chain the load and the report with two ampersands, so a non-zero status stops the chain.",
-        "Append to the log and include the status and the time, so a failure can be traced later."
+        "Hold the folder names in an array and loop over `\"${dirs[@]}\"`, quoting `\"$d\"` inside the loop, so each name stays one argument.",
+        "Chain the export and the upload with two ampersands, so a non-zero status stops the chain.",
+        "Append to the record and include the status and the time, so a failure can be traced later."
       ]
     },
     "trap": {
@@ -140,40 +140,40 @@
     ],
     "rule": [
       "A first line such as a hash mark followed by an exclamation mark and an interpreter path names the program that runs the file. Without it, the script runs under whatever shell started it, which may not support the syntax inside.",
-      "A script that works in a terminal but fails in the job has a different environment, not a different script. The job account may lack the program folder in its search path, may start in another working directory, or may not receive the variables that the developer's profile sets.",
+      "A script that works in a terminal but fails in the job has a different environment, not a different script. The job account may lack the program folder in its search path, may start in another working directory, or may not receive the variables that the developer's profile sets. Have the job write the interpreter path and version at the start of each run, so a run under the wrong one shows at once.",
       "Packages installed for one project belong in a virtual environment, which keeps its own folder of libraries. That stops a script from importing a package that only exists on the developer's machine, and stops two projects from needing different versions of the same package.",
       "Name the interpreter that is present on the host. If a host provides both python and python3, a script that must run unchanged should use the name that exists everywhere and check the version it needs, rather than assume one.",
       "Never write a password in the script or in a connection string in version control. Read it at run time from a secret store or from the job account's protected environment, and grant that account the least privilege the job needs. A script with a plain-text password leaks it to everyone who can read the file."
     ],
     "example": {
-      "intro": "A loader runs from a developer's integrated development environment (IDE) in 12 seconds and fails every night. The job log says the module is not found.",
+      "intro": "A report script works when an administrator runs it by hand and fails from the scheduler. The job log says the output folder setting is empty.",
       "table": {
         "caption": "Two runs of one script",
         "head": [
           "Setting",
-          "Developer IDE",
-          "Nightly job"
+          "Run by hand",
+          "Scheduled job"
         ],
         "rows": [
           [
-            "Interpreter",
-            "Python 3 from the project environment",
-            "System Python with few packages"
+            "Account",
+            "The administrator",
+            "The job account"
           ],
           [
-            "Packages",
-            "Project folder on the import path",
-            "Only the system folders"
+            "Variables",
+            "Set by the sign-in profile",
+            "No profile is read"
           ],
           [
             "Working directory",
-            "Project root",
+            "The script folder",
             "The job account home folder"
           ]
         ]
       },
       "steps": [
-        "The module exists only in the project environment, so the job cannot import it. Create a virtual environment for the job and install the same versions there.",
+        "The output folder comes from a profile that the job never reads, so the variable is empty. Set it in the job definition.",
         "Use full paths for input and output files, because the working directory differs.",
         "Run the script once under the job account before the next night, and keep the password in the secret store that account can read."
       ]

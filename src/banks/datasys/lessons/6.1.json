@@ -19,9 +19,9 @@
       "Every change feed needs a starting state: take a snapshot, record where the log stood at that moment, then apply changes from that point. Without the snapshot the target learns what changed, not what was already there."
     ],
     "example": {
-      "intro": "A retailer keeps stock in an order system and wants three different views of it. The team has to name one acquisition pattern for each view.",
+      "intro": "A bus operator keeps ticket sales in a booking system and wants three different views of them. The team has to name one acquisition pattern for each view.",
       "table": {
-        "caption": "Stock views and the pattern that fits each one",
+        "caption": "Sales views and the pattern that fits each one",
         "head": [
           "View",
           "Pattern",
@@ -29,27 +29,27 @@
         ],
         "rows": [
           [
-            "Morning stock report",
+            "Morning revenue report",
             "Scheduled batch",
-            "A nightly read of the stock table is enough"
+            "A nightly read of the sales table is enough"
           ],
           [
-            "Block a sale at checkout",
+            "Refuse a sale for a full bus",
             "Streaming",
             "The answer must return inside the sale call"
           ],
           [
-            "Warehouse copy of stock",
+            "Reporting copy of the sales",
             "Change data capture",
-            "Only changed rows move, with little load on the order system"
+            "Only changed rows move, with little load on the booking system"
           ]
         ]
       },
       "steps": [
-        "Start from the decision each view supports: a report can wait a day, a checkout cannot.",
-        "The checkout check rules out a nightly pull, because the rows would be a day old. It also needs the answer before the sale completes, which a stream gives and a batch does not.",
-        "The warehouse copy only has to stay close to the source. Reading the log moves less data than a full pull and does not slow the order system.",
-        "Load the snapshot first, then start applying changes from the recorded log position, so the warehouse holds the full stock list and not only recent edits."
+        "Start from the decision each view supports: a report can wait a day, a seat check cannot.",
+        "The seat check rules out a nightly pull, because the rows would be a day old. It also needs the answer before the sale completes, which a stream gives and a batch does not.",
+        "The reporting copy only has to stay close to the source. Reading the log moves less data than a full pull and does not slow the booking system.",
+        "Load the snapshot first, then start applying changes from the recorded log position, so the copy holds every sale and not only recent edits."
       ]
     },
     "trap": {
@@ -82,7 +82,7 @@
       "Reach is not access. The host needs a route to the port, a name the client can resolve, and an account with read rights on the objects that the job needs, and on nothing more."
     ],
     "example": {
-      "intro": "A team adds a nightly pricing load. Three hosts must reach three sources, and each source offers several ways in.",
+      "intro": "A team adds a nightly payroll load. Three hosts must reach three sources, and each source offers several ways in.",
       "table": {
         "caption": "Hosts, sources and the path chosen",
         "head": [
@@ -93,16 +93,16 @@
         "rows": [
           [
             "Java load job",
-            "Pricing database",
+            "Staff database",
             "`JDBC` from the database vendor"
           ],
           [
             "Windows report service",
-            "Shared drop folder on another Windows server",
+            "Timesheet folder on another Windows server",
             "`SMB` share, read-only account"
           ],
           [
-            "Partner price list",
+            "Exchange rate feed",
             "Public endpoint that returns `JSON`",
             "Documented `REST` call"
           ]
@@ -111,7 +111,7 @@
       "steps": [
         "Match the path to the runtime first: the Java job already has a driver for its engine, so it needs no extra layer.",
         "The Windows service reads files, not tables, and the other server already publishes a folder. An `SMB` share with a read-only account is the shortest path, and no new transfer step is needed.",
-        "The partner offers a documented endpoint. A call to it avoids parsing pages and keeps the agreed format, which is safer than scraping a web page.",
+        "The rate provider offers a documented endpoint. A call to it avoids parsing pages and keeps the agreed format, which is safer than scraping a web page.",
         "Check the route and the account for each path before the first run. A path that works for one host proves nothing about another host in a different subnet."
       ]
     },
@@ -139,16 +139,16 @@
       "An analyst cares because a transform that runs in the wrong place overloads a small server or throws away a raw copy that a later replay needs."
     ],
     "rule": [
-      "Extract, transform, load (`ETL`) cleans the data before it lands. The target receives finished rows, so a small or costly target is not asked to do heavy work. It fits a source team that hands over raw copies and will not change them.",
-      "Extract, load, transform (`ELT`) loads raw rows first and transforms them inside the target. It fits a warehouse with spare compute and a team that wants the raw copy kept for audit and replay.",
+      "Extract, transform, load (`ETL`) cleans the data before it lands. The target receives finished rows, so a small or costly target is not asked to do heavy work.",
+      "Extract, load, transform (`ELT`) loads raw rows first and transforms them inside the target. It fits a warehouse with spare compute and a team that wants the raw copy kept for audit and replay. A warehouse with spare compute that receives raw copies from a source team is the usual case for it.",
       "Format follows the shape of the record. Delimited and fixed-position files hold one record per line with no nesting. `JSON` holds nested records, such as one order object with its line items. `XML` carries attributes on elements and repeated elements in a stated order.",
       "Gate the rows before the write. Compare the file hash with the manifest, confirm that the delivered columns match the staging table, and check the row count against the sender. Fail the run instead of writing part of a batch.",
       "Keep the raw copy when the target allows it. When a transform rule changes, the raw rows can be replayed without asking the source for the file again."
     ],
     "example": {
-      "intro": "A supplier sends a catalog in which each product carries a list of size and color options. The target is a reporting database with little spare processor time.",
+      "intro": "A museum sends a collection export in which each object carries a list of materials and exhibitions. The target is a reporting database with little spare processor time.",
       "table": {
-        "caption": "Catalog feed options",
+        "caption": "Collection feed options",
         "head": [
           "Question",
           "Choice",
@@ -156,9 +156,9 @@
         ],
         "rows": [
           [
-            "What format carries the options?",
-            "`JSON`, one object per product",
-            "Each product has a variable number of options"
+            "What format carries the lists?",
+            "`JSON`, one record per object",
+            "Each object has a variable number of entries"
           ],
           [
             "Where does the transform run?",
@@ -173,10 +173,10 @@
         ]
       },
       "steps": [
-        "Count the parts of a record. A product has a variable number of options, so a flat list of fields would need a repeated group or a second file.",
-        "`JSON` keeps one product and its options in one object, and the loader can flatten it into the two target tables.",
+        "Count the parts of a record. An object has a variable number of exhibitions, so a flat list of fields would need a repeated group or a second file.",
+        "`JSON` keeps one object and its lists together, and the loader can flatten it into the target tables.",
         "The target has little spare processor time, so flattening and renaming belong in the loader, before the write.",
-        "Run the gate first: hash against the manifest, columns against the staging table, row count against the sender note. A feed with a missing column then fails cleanly, with no half-loaded catalog."
+        "Run the gate first: hash against the manifest, columns against the staging table, row count against the sender note. A feed with a missing column then fails cleanly, with no half-loaded export."
       ]
     },
     "trap": {
@@ -186,7 +186,7 @@
     "checkIds": [
       "ds2-6-1-mcq-001",
       "ds2-6-1-mcq-002",
-      "ds2-6-1-mcq-012",
+      "ds2-6-1-mcq-014",
       "ds2-6-1-mcq-020"
     ]
   }

@@ -12,14 +12,14 @@
       "An administrator cares because a statement that looks harmless can change structure. Saving a query as a view is structure work, while copying rows into a table is data work, and the two need different privileges."
     ],
     "rule": [
-      "Data definition language (DDL) changes the shape of the database: create, alter and drop tables, views, indexes and other objects. Most engines commit a DDL statement on its own, so it cannot be rolled back with the rest of a transaction.",
+      "Data definition language (DDL) changes the shape of the database: create, alter and drop tables, views, indexes and other objects. Some engines commit a DDL statement on its own, so it cannot be rolled back with the rest of a transaction; others let a rollback undo it. Know which your engine does.",
       "Data manipulation language (DML) changes rows: insert, update and delete, including insert from a select. Data query language (DQL) reads rows with select. Grading one statement as both is a common error; select changes nothing and belongs to DQL even when it feeds an insert.",
       "Transaction control language (TCL) marks the boundaries: begin, commit and rollback, with savepoint to keep a point to return to. A commit makes the changes permanent and visible to other sessions; a rollback undoes everything since the last boundary.",
       "Data control language (DCL) hands out or removes privileges with grant and revoke. It is how a role gets the right to read one table and not another.",
       "Objects the database keeps matter as much as statements. A view stores a query, not rows. A trigger fires as part of a change, so every caller is covered. A procedure is called as a statement and may manage its own transaction. A function returns a value, so it can sit in a select list and run once per row."
     ],
     "example": {
-      "intro": "A developer asks for four changes to a sales database in one ticket.",
+      "intro": "A developer asks for four changes to a parcel database in one ticket. The engine commits each structure change at once.",
       "table": {
         "caption": "Four requests and their families",
         "head": [
@@ -29,36 +29,36 @@
         ],
         "rows": [
           [
-            "Add a note column to orders",
-            "`ALTER TABLE orders ADD COLUMN note text`",
+            "Add a customs code to parcels",
+            "`ALTER TABLE parcels ADD COLUMN customs_code text`",
             "Data definition language (DDL)"
           ],
           [
-            "Save the monthly summary as a reusable query",
-            "`CREATE VIEW monthly_summary AS SELECT ...`",
+            "Save the late parcel list as a reusable query",
+            "`CREATE VIEW late_parcels AS SELECT ...`",
             "DDL"
           ],
           [
-            "Change the tier of one region",
-            "`UPDATE customers SET tier = ... WHERE region = ...`",
+            "Move one depot to another zone",
+            "`UPDATE depots SET zone = ... WHERE depot_id = ...`",
             "Data manipulation language (DML)"
           ],
           [
-            "Undo the change if the count is wrong",
+            "Undo the move if the count is wrong",
             "`ROLLBACK`",
             "Transaction control language (TCL)"
           ]
         ]
       },
       "steps": [
-        "The first two changes alter or define objects, so they are DDL and usually commit on their own. Run them outside the data transaction.",
-        "The tier change is DML and can sit inside a transaction with a check before the commit.",
-        "The rollback undoes only the data change, because the column and the view already committed. Plan the order so that structure changes happen after the data is verified."
+        "The first two changes alter or define objects, so they are DDL. On this engine they commit on their own, so run them outside the data transaction.",
+        "The zone change is DML and can sit inside a transaction with a check before the commit.",
+        "The rollback undoes only the data change, because the column and the view are already committed. Plan the order so that structure changes happen after the data is verified."
       ]
     },
     "trap": {
       "wrong": "Every statement can be undone with a rollback before it commits.",
-      "why": "Many engines commit DDL immediately, so a dropped column or a replaced view cannot be rolled back. Check the engine's behavior, take a backup or a saved definition before structure changes, and keep structure work separate from the data transaction."
+      "why": "Many engines commit DDL immediately, so there a dropped column or a replaced view cannot be rolled back. Check the engine's behavior, take a backup or a saved definition before structure changes, and keep structure work separate from the data transaction."
     },
     "checkIds": [
       "ds2-1-2-mcq-001",
@@ -87,7 +87,7 @@
       "Union stacks two result sets and removes duplicate rows; union all keeps every row, including repeats. Union all is faster because it skips the comparison, so use it when the sets cannot overlap, and use union when a row may arrive from both sides."
     ],
     "example": {
-      "intro": "A team builds a customer report and a regional total from the same two tables. The customer table has 100 rows, the order table 250, and 40 customers have no orders.",
+      "intro": "A team builds a product list and a sales total from the same two tables. The product table has 60 rows, the sale line table 200, and 15 products have never sold.",
       "table": {
         "caption": "What each join returns",
         "head": [
@@ -98,24 +98,24 @@
         "rows": [
           [
             "Inner join",
-            "250",
-            "Only customers with orders"
+            "200",
+            "Only products that have sold"
           ],
           [
-            "Left join from customers",
-            "290",
-            "All 100 customers, nulls where no order"
+            "Left join from products",
+            "215",
+            "All 60 products, nulls where no sale"
           ],
           [
             "Cross join",
-            "25000",
+            "12000",
             "Every pair, useful only for a grid"
           ]
         ]
       },
       "steps": [
-        "The customer list needs the left join, because the 40 customers with no order must still appear, and the null check finds them.",
-        "The regional total needs the inner join, because a null order total would break the sum and adds nothing.",
+        "The product list needs the left join, because the 15 unsold products must still appear, and the null check finds them.",
+        "The sales total needs only the inner join. The left join would give the same sum, because `SUM` ignores nulls, but its 15 extra rows would inflate a count of rows.",
         "The cross join of the two tables answers no real question here, so it is a mistake. Read the row count first: a jump far above the larger table means the join fanned out."
       ]
     },

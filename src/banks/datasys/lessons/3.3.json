@@ -14,28 +14,28 @@
       "Second normal form: every non-key column depends on the whole key. In an order line keyed by order and product, the product name depends on the product alone, so it belongs in the product table.",
       "Third normal form: no non-key column depends on another non-key column. A country and its currency that follow the customer belong with the customer, not with each invoice.",
       "Every fault has the same result: a value must be changed in many rows, and the rows drift apart.",
-      "Denormalize on purpose, for a measured reason. Copying a customer name into an order to avoid a five-table nightly join is valid if the copy is refreshed and the team accepts the extra write cost. A view over the normalized tables is the cheaper first choice for a read-only report."
+      "Denormalize on purpose, for a measured reason. Copying a customer name into an order to avoid a five-table nightly join is valid if the copy is refreshed and the team accepts the extra write cost. A view over the normalized tables is the cheaper first choice for a read-only report. Keeping a value as it was at the time, such as the price charged on a past order, is another good reason: that copy is a fixed historical snapshot and must not follow later changes."
     ],
     "example": {
-      "intro": "An invoice table stores the customer's country and currency next to each invoice line.",
+      "intro": "A course booking table stores the building and floor of the room next to each booking.",
       "table": {
-        "caption": "Invoice rows with a transitive dependency",
-        "head": ["invoice_id", "customer_id", "country", "currency"],
+        "caption": "Booking rows with a transitive dependency",
+        "head": ["booking_id", "room_id", "building", "floor"],
         "rows": [
-          ["1001", "c-88", "se", "sek"],
-          ["1002", "c-88", "se", "sek"],
-          ["1003", "c-91", "gb", "gbp"]
+          ["501", "r-12", "east", "2"],
+          ["502", "r-12", "east", "2"],
+          ["503", "r-31", "north", "1"]
         ]
       },
       "steps": [
-        "Country and currency follow customer `c-88`, not the invoice, so a customer move must edit every past invoice.",
-        "Move both columns to the customer table and keep only `customer_id` here, so each non-key column depends on the key alone.",
-        "If a report needs the country, join the customer table or build a view, and accept the join as the price of one copy of the fact."
+        "Building and floor follow room `r-12`, not the booking, so a room that moves means editing every booking for it.",
+        "Move both columns to the room table and keep only `room_id` here, so each non-key column depends on the key alone.",
+        "If a report needs the building, join the room table or build a view, and accept the join as the price of one copy of the fact."
       ]
     },
     "trap": {
       "wrong": "A table with a primary key is automatically in third normal form.",
-      "why": "A key stops duplicate rows. It does not stop a non-key column from depending on another non-key column. Check each non-key column against the key and against the other non-key columns. Country and currency in an invoice table pass the key test and still break third normal form."
+      "why": "A key stops duplicate rows. It does not stop a non-key column from depending on another non-key column. Check each non-key column against the key and against the other non-key columns. Building and floor in a booking table pass the key test and still break third normal form."
     },
     "checkIds": ["ds2-3-3-mcq-005", "ds2-3-3-mcq-019", "ds2-3-3-mcq-020", "ds2-3-3-mcq-031"]
   },
@@ -50,26 +50,26 @@
       "A data administrator checks the plan, because an index that exists is not an index that is used."
     ],
     "rule": [
-      "A composite index on region and order_date serves filters on region, and on region plus order_date. A filter on order_date alone cannot seek, because the leading column is missing.",
-      "Selectivity matters. If 98% of the rows share one status, a scan is often cheaper than the index for that filter, so the optimizer skips the index.",
-      "A function on the column hides the index: upper(last_name) cannot seek an index on last_name. Use an expression index, or store the normalized value.",
+      "A composite index on team and opened_on serves filters on team, and on team plus opened_on. A filter on opened_on alone cannot seek, because the leading column is missing.",
+      "Selectivity matters. If nearly every row shares one value, a scan is often cheaper than the index for that filter, so the optimizer skips the index.",
+      "A function on the column hides the index: `lower(email)` cannot seek an index on `email`. Use an expression index, or store the normalized value.",
       "Every index costs writes and space. Check reads before you add one, and drop the indexes that no query uses.",
       "Confirmation is the plan, not the schema: a seek on the new index, and a row count read close to the number of rows returned."
     ],
     "example": {
       "intro": "Three filters on the same table are compared on one server.",
       "table": {
-        "caption": "Three filters and their plans, table `orders` with 3 million rows",
+        "caption": "Three filters and their plans, table `tickets` with 2 million rows",
         "head": ["Filter", "Plan"],
         "rows": [
-          ["region = 'north'", "seek on `idx_region_date`"],
-          ["order_date = '2026-11-02'", "scan of `orders`"],
-          ["upper(customer_name) = 'smith'", "scan, index on `customer_name` unused"]
+          ["`team = 'billing'`", "seek on `idx_team_opened`"],
+          ["`opened_on = '2026-09-14'`", "scan of `tickets`"],
+          ["`lower(caller_email) = 'kim@example.org'`", "scan, index on `caller_email` unused"]
         ]
       },
       "steps": [
         "The first query uses the leading column, so the index serves it.",
-        "The second filter names only the second column. Add an index on order_date, or a composite that starts with it.",
+        "The second filter names only the second column. Add an index on `opened_on`, or a composite that starts with it.",
         "The third wraps the column in a function, so the plain index is invisible. Store a normalized column, or index the expression."
       ]
     },
@@ -97,7 +97,7 @@
       "Raise the level only for the steps that need it, such as a balance transfer, and keep reporting on a lower level."
     ],
     "example": {
-      "intro": "Two sessions touch the same account row, which holds 500. Both use the default read committed level.",
+      "intro": "Two sessions touch the same account row, which holds 500. Both run at the read committed level.",
       "table": {
         "caption": "Two sessions on account `a-401`",
         "head": ["Time", "Session 1", "Session 2"],

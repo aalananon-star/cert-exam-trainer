@@ -78,7 +78,7 @@
       "Controls that work: require a citation for each factual claim, show the retrieved passages next to the answer, and test with questions the documents cannot answer. A good assistant says that it does not know."
     ],
     "example": {
-      "intro": "A company loads its travel policy into a retrieval assistant. The policy is revised in March: the hotel limit rises and the approval step moves to a new portal.",
+      "intro": "A company loads its product warranty terms into a retrieval assistant. The terms are revised in March: the cover period rises and claims move to a new web form.",
       "table": {
         "caption": "Questions after the March revision",
         "head": [
@@ -88,18 +88,18 @@
         ],
         "rows": [
           [
-            "What is the hotel limit?",
-            "The old limit, with the February policy cited",
+            "How long is the cover?",
+            "The old period, with the February terms cited",
             "Index not rebuilt"
           ],
           [
-            "Where do I request approval?",
-            "The old portal, with a February page cited",
+            "Where do I file a claim?",
+            "The old email address, with a February page cited",
             "Index not rebuilt"
           ],
           [
-            "Can I book a flight for a colleague?",
-            "A clear answer from the current policy",
+            "Is water damage covered?",
+            "A clear answer from the current terms",
             "None"
           ]
         ]
@@ -143,7 +143,7 @@
       "Generated code and `SQL` need review before they run. Check the names against the live schema, grant the least access the job needs, and run it against a copy first. A person owns the result, not the assistant."
     ],
     "example": {
-      "intro": "A finance team enters supplier invoices into a portal. Each invoice has a fixed form, and the totals must match to the cent before payment.",
+      "intro": "A college office enters course applications into a student system. Each application uses one fixed form.",
       "table": {
         "caption": "Task and the tool that fits",
         "head": [
@@ -153,27 +153,27 @@
         ],
         "rows": [
           [
-            "Copy totals into fixed portal fields",
+            "Copy names and course codes into fixed screens",
             "Rule based automation",
             "The steps and the layout are the same every day"
           ],
           [
-            "Flag invoices that look unusual",
+            "Flag applications that look unusual",
             "Machine learning",
-            "No simple rule describes an unusual invoice"
+            "No simple rule describes an unusual application"
           ],
           [
-            "Release payment",
+            "Waive a course fee",
             "A person approves",
-            "A wrong payment is hard to reverse"
+            "A wrong waiver is hard to take back"
           ]
         ]
       },
       "steps": [
-        "Start with the steps. The portal entry is fixed, so a recorded sequence with a check on each field is enough and needs no training data.",
-        "The unusual invoice check has no written rule. A model trained on past reviewed invoices can score new ones, as long as the finance team reviews the flags.",
-        "Payment is not automated at all. The robot fills the form and the person approves, so an error is caught before money moves.",
-        "Plan for change. The portal team must warn about layout changes, and the robot must fail loudly on a missing field rather than type into the wrong one."
+        "Start with the steps. The data entry is fixed, so a recorded sequence with a check on each field is enough and needs no training data.",
+        "The unusual application check has no written rule. A model trained on past reviewed applications can score new ones, as long as the office reviews the flags.",
+        "The fee waiver is not automated at all. The robot fills the screen and a person approves, so an error is caught before the student is told.",
+        "Plan for change. The system team must warn about layout changes, and the robot must fail loudly on a missing field rather than type into the wrong one."
       ]
     },
     "trap": {

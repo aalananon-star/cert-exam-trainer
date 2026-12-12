@@ -16,10 +16,10 @@
       "The fix is to ask once. A join, or a fetch that loads the related rows in one statement, returns the same data in one round trip. Do this at the mapping layer with an eager load setting, not by a loop over the results.",
       "Send batches when you must send many changes. One insert with many value rows, or one set-based update, costs one parse and one plan. The same change sent row by row repeats that work for every row and holds locks longer.",
       "Keep transactions short. A transaction that waits while a person types holds locks and connections for as long as the person takes, so other sessions queue behind a decision that has nothing to do with them.",
-      "Size the connection pool to the database, not to the user count. A pool of twenty connections serving three hundred active users makes requests wait for a free connection, and a larger pool only moves the queue into the database, where it costs memory and context switching."
+      "Size the connection pool to the database, not to the user count. A pool of twenty connections serving three hundred active users makes requests wait for a free connection, and a larger pool only moves the queue into the database, where it costs memory and context switching. Time spent waiting for a free connection is the measurement that shows the pool is the limit."
     ],
     "example": {
-      "intro": "A page shows fifty orders and, for each one, the name of the customer. The first version sends a separate lookup for each order.",
+      "intro": "A page shows thirty invoices and, for each one, the name of the supplier. The first version sends a separate lookup for each invoice.",
       "table": {
         "caption": "One page, two designs",
         "head": [
@@ -30,30 +30,25 @@
         "rows": [
           [
             "Query per row",
-            "1 plus 50",
-            "Network and planning, 50 times"
+            "1 plus 30",
+            "Network and planning, 30 extra times"
           ],
           [
             "One join",
             "1",
             "One plan, one reply"
-          ],
-          [
-            "Batched update of 1000 rows",
-            "1",
-            "One parse, one plan, one commit"
           ]
         ]
       },
       "steps": [
-        "The statement log shows fifty-one statements and fifty of them differ only in the order identifier, so the page matches the query-per-row pattern.",
-        "Replace the loop with one join on the order table, and read only the columns the page shows.",
+        "The statement log shows thirty-one statements and thirty of them differ only in the supplier identifier, so the page matches the query-per-row pattern.",
+        "Replace the loop with one join from the invoice table, and read only the columns the page shows.",
         "Measure again: the statement count should not change when the page shows more rows. That is the sign the fix worked."
       ]
     },
     "trap": {
       "wrong": "The page is slow because the queries are slow, so each one needs tuning.",
-      "why": "Fifty small queries can each take a millisecond and still add up, because the cost is per call, not per row read. Check the number of statements before you tune any single one. Many fast look-alike statements point to a round-trip problem, not a plan problem."
+      "why": "Thirty small queries can each take a millisecond and still add up, because the cost is per call, not per row read. Check the number of statements before you tune any single one. Many fast look-alike statements point to a round-trip problem, not a plan problem."
     },
     "checkIds": [
       "ds2-1-4-mcq-001",
@@ -78,13 +73,13 @@
       "Start with the plan. A full scan on a filtered lookup over a large table means the engine found no usable index, and the first fix is an index on the filtered column, not more memory.",
       "Keep the column bare on one side of the comparison. A condition such as a function applied to the column, or a cast of it, prevents the engine from using the index on that column, because the sorted values no longer match the compared values. Compare against a normalized value stored once, or build an index on the expression.",
       "Order matters in a composite index. The first column should be the one the query filters on with equality, and the next should support the sort or the extra filter. An index on the sort column alone cannot seek, and an index on the filter column alone still has to sort.",
-      "Bind values instead of building text. A parameterized statement reuses one plan for many calls, while a new string per call forces a parse and a plan each time and also opens the door to injection. Bound values keep the plan cache useful and the code safe.",
+      "Bind values instead of building text. A parameterized statement lets the engine reuse a plan across calls, while a new string with the value inline is planned again each time and fills the plan cache with plans used once. Inline text also opens the door to injection.",
       "Plans depend on statistics. After a large load or a delete of most rows, refresh statistics so the engine sees the new distribution, and check the plan again. A plan chosen for yesterday's data can be the reason today's query scans."
     ],
     "example": {
-      "intro": "A support screen looks up one customer by email. The table has two million rows and an index on the email column. The screen takes four seconds.",
+      "intro": "A warehouse screen looks up one part by serial number. The table has three million rows and an index on the serial column. The screen takes five seconds.",
       "table": {
-        "caption": "Three versions of one filter",
+        "caption": "Three filters and what an index can do",
         "head": [
           "Filter",
           "Index used",
@@ -92,26 +87,26 @@
         ],
         "rows": [
           [
-            "`UPPER(email) = ...`",
+            "`TRIM(serial) = ...`",
             "No",
             "The function hides the column values from the index"
           ],
           [
-            "`email = ...`",
+            "`serial = ...`",
             "Yes",
             "Plain comparison on the indexed column"
           ],
           [
-            "`status = ... ORDER BY created_at`",
-            "Only with both columns",
-            "Needs a composite index that leads with status"
+            "`bin_id = ... ORDER BY received_at`",
+            "Fully only with both columns",
+            "Needs a composite index that leads with `bin_id`"
           ]
         ]
       },
       "steps": [
-        "The screen wraps the column in a function to ignore case, so the index cannot be used and every row is read.",
-        "Store the address in one case at write time, or build an index on the expression, then compare the column plainly.",
-        "For the second query, create a composite index that leads with status and carries the sort column, so the engine can seek and then read rows in order."
+        "The screen wraps the column in a function to drop stray spaces, so the index cannot be used and every row is read.",
+        "Trim the serial once when it is written, or build an index on the expression, then compare the column plainly.",
+        "For the second query, create a composite index that leads with `bin_id` and carries `received_at`, so the engine can seek and then read rows in order."
       ]
     },
     "trap": {
@@ -145,7 +140,7 @@
       "Trim the data the code asks for. A mapping layer that reads thirty columns to show three, or tracks every row for a later change that never happens, makes the server do work that no screen uses. Select the columns, disable tracking for read-only work, and page results at the server."
     ],
     "example": {
-      "intro": "A report page takes six seconds. The team has three candidate fixes: more memory, a rewrite of one query, or a change to the mapping layer.",
+      "intro": "A search screen takes five seconds. The team has three candidate fixes: more memory, a rewrite of one query, or a change to the mapping layer.",
       "table": {
         "caption": "What each measurement shows",
         "head": [
@@ -156,25 +151,25 @@
         "rows": [
           [
             "Statement count",
-            "121 statements for 40 rows",
-            "Query-per-row pattern"
+            "76 statements for 25 rows",
+            "One query for the list and three more for each row"
           ],
           [
             "Time inside the database",
-            "0.9 seconds of 6",
+            "0.7 seconds of 5",
             "Most time is outside the database"
           ],
           [
             "Rows sent to the page",
-            "40 rows, 30 columns each",
+            "25 rows, 24 columns each",
             "Reads far more than the screen shows"
           ]
         ]
       },
       "steps": [
-        "The count of 121 statements for 40 rows is the query-per-row pattern, so one fix is to load the related rows in one statement.",
+        "The count of 76 statements for 25 rows is three lookups per row on top of the list query, so one fix is to load the related rows with the list.",
         "Most of the time is outside the database, so more database memory would not help. The network and the page rendering need their own measurement.",
-        "Select the three columns the screen shows and disable tracking for this read. Then repeat all three measurements on the same data and compare."
+        "Select only the columns the screen shows and disable tracking for this read. Then repeat all three measurements on the same data and compare."
       ]
     },
     "trap": {

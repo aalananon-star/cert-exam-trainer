@@ -19,7 +19,7 @@
       "Failover moves work to the standby. Failback moves it home after the primary is repaired, and it is a separate, planned operation with its own checks."
     ],
     "example": {
-      "intro": "A payment service and an internal wiki share one database server. The team writes a separate DR entry for each.",
+      "intro": "A booking service and a staff notice board share one database server. The team writes a separate DR entry for each.",
       "table": {
         "caption": "Two systems, two sets of targets",
         "head": [
@@ -30,29 +30,29 @@
         ],
         "rows": [
           [
-            "payments",
-            "5 minutes",
-            "1 hour",
-            "synchronous standby in a second zone"
+            "bookings",
+            "10 minutes",
+            "2 hours",
+            "standby in a second zone"
           ],
           [
-            "wiki",
+            "notice board",
             "24 hours",
-            "2 days",
+            "3 days",
             "nightly dump, restored on demand"
           ]
         ]
       },
       "steps": [
-        "Set the payment RPO from the data: five minutes of orders is the most the business will refund or rebuild by hand.",
-        "Check the copy against it. Log backups every five minutes meet a five-minute RPO only if each one finishes well inside five minutes.",
-        "Give the wiki looser targets and accept a slower restore. The same effort on both systems wastes money.",
-        "Write both entries in the plan, with owners and restore steps, and test the payment failover first."
+        "Set the booking RPO from the data: ten minutes of bookings is the most the business will re-enter by hand.",
+        "Check the copy against it. Log backups every ten minutes leave no margin, so the team sends changes more often than the target requires.",
+        "Give the notice board looser targets and accept a slower restore. The same effort on both systems wastes money.",
+        "Write both entries in the plan, with owners and restore steps, and test the booking failover first."
       ]
     },
     "trap": {
       "wrong": "One RPO and one RTO can cover every database.",
-      "why": "The targets come from the cost of losing data and time for each system. A payment service and a wiki need different copies and different standby sizes, so the plan states the targets per system and tests them per system."
+      "why": "The targets come from the cost of losing data and time for each system. A booking service and a notice board need different copies and different standby sizes, so the plan states the targets per system and tests them per system."
     },
     "checkIds": [
       "ds2-5-2-mcq-001",
@@ -78,7 +78,7 @@
       "A cold site has space, power and network, but no running systems. Cost is low and recovery is slow, because hardware and software must be installed and the data restored.",
       "A warm site has servers ready but not running the current copy. A restore or a replication step catches the data up. Recovery takes hours, and the age of the data sets the data loss.",
       "A hot site runs a current copy and can take traffic at once. Recovery is fast and the cost is highest, because the second copy runs all the time.",
-      "A standby that stays offline and receives log backups every five minutes is a warm design. The primary sends the changes and the standby applies them when it starts, so the gap between the last applied log and the failure is the data loss.",
+      "Sending each log backup to a standby that applies them is called log shipping, and a standby kept offline that way is a warm design. Logs that reached the standby can still be applied after the failure, so the data lost is the work that was never shipped.",
       "Place the second copy far enough away. Two sites in one building share a power feed, two zones in one region share a provider failure, and only another region survives the loss of a whole region, at a higher cost and with more network delay."
     ],
     "example": {
@@ -149,7 +149,7 @@
       "Keep the plan current. Re-test after any large change: new storage, a new database version, a new owner, a new region. Fix each gap a test finds, give the plan an owner and a review date, and keep a copy with the contact list off site."
     ],
     "example": {
-      "intro": "A team replaces its storage platform and then runs the yearly DR test. The restore takes nine hours against a four-hour target.",
+      "intro": "A team upgrades its database version and then runs a DR test. The steps take just over six hours in total against a four-hour target.",
       "table": {
         "caption": "Test results and the gaps they show",
         "head": [
