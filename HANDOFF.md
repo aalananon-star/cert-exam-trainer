@@ -1,4 +1,82 @@
-# NEXT: A+ Core 2 near-duplicate sweep, blind review and lessons (936 items drafted and audited, not deployed)
+# aplus-finish branch (A+ Core 2 finishing work, 2026-12-12): read this first for A+
+
+Worktree `C:/repo/testingUtility-aplus`, branch `aplus-finish` (from main `258e7a7`). Not pushed, not deployed, not merged.
+Rules from the owner for this work: no sub-agents (from the second half of this session on); one heavy job at a time, and
+every npm test, build or tsc run goes through `bash C:/repo/salvage-rights/.superpowers/e2e-gate.sh heavy -- npm run check:quick`
+(no Playwright); small commits, each ending `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`; do not push or deploy.
+The A+ bank must not be deployed until its 108 lessons exist. This section sits on the branch copy of HANDOFF.md (the
+worktree), not main's working tree; it comes to main when the branch is merged.
+
+**Done** (all committed on the branch; last gated `check:quick` passed after the Task 3 commit, see `git log`)
+- **Task 1, near-duplicate sweep.** Stem sweep at 0.35 now reports 0 pairs (it found 8, all generic PBQ stems; 9 stems
+  reworded). A wider same-objective sweep over stems, options and keys (`content-drafts/dupes/aplus2-sweep.ts`) found 23
+  multiple-choice items repeating another item's fact; each was rewritten to a new fact with the same id, type and key letters.
+  Another 31 same-objective PBQ siblings (a match or buckets item repeating a config item) went in Task 3. The sweeps are
+  word-based and missed fact-level repeats such as `a2-1-1-mcq-005`, `-006` and `-020` (FAT32 4 GB limit three times): the
+  blind review has to catch those.
+- **Task 3, PBQ shortfalls.** 35 PBQs written, one for every objective except 2.6: terminal 8 (1.2, 1.5, 1.7, 1.9, 2.2, 3.1,
+  4.8, 4.9), data 10, diagram 10, hotspot 7 (map in `docs/content-drafting.md`, "220-1202 PBQ plan"). In domains 1, 2 and 4 each
+  replaced one match, buckets or config PBQ of the same objective (31 replaced); domain 3 gained its PBQ plus 7 MCQs per
+  objective (28), so 3.1 to 3.4 hold 29 MCQs and 5 PBQs. The exceptions in `bank.test.ts` are gone:
+  `describeBankTargets(aplus2Meta, aplus2Items)` has none, and the plan test checks 22 + 4 per objective (29 + 5 in domain 3).
+  The bank is 968 items = 820 MCQ + 148 PBQ; templates: order 34, config 33, buckets 22, match 19, data 10, diagram 10,
+  hotspot 10, terminal 10. Plan numbers fixed in `docs/superpowers/plans/2026-12-12-aplus-core2-bank.md`. Five old `pbqWeight`s
+  that did not match their part counts were fixed (`a2-2-1-config-001`, `a2-2-1-order-001`, `a2-2-11-order-001`,
+  `a2-2-9-buckets-001`, `a2-4-7-buckets-001`). The first gated run failed the "key is the longest option" floor in 3.2, 3.3 and
+  3.4 (0%, 0%, 8%, floor 10%): the key option of 11 of the new domain-3 singles was lengthened (now 17%, 17%, 21%).
+- **Task 2, blind review: part 1 of 9 done** (objectives 1.1 to 1.4). 104 items answered blind, 148 parts compared, 0 key
+  mismatches, 18 flags, all addressed (reworded stems with no question sentence in 1.4, a Task Manager fact error, an ext4
+  item that repeated an XFS item, a buckets item whose Services entry fitted two buckets, wider terminal accept lists, a
+  match and a config item made single-answer, and others). Left as minor: silly distractors `e` and `f` of `a2-1-3-mcq-021`.
+  Keys changed so far: 0 (the review found no wrong key in part 1).
+
+**Left, in order**
+1. **Blind review, parts 2 to 9** (about 105 items each: 1.5 to 1.8, 1.9 to 2.1, 2.2 to 2.5, 2.6 to 2.9, 2.10 to 3.2, 3.3 to 4.2,
+   4.3 to 4.6, 4.7 to 4.10). Everything is in `content-drafts/review/aplus2/` (git-ignored, on disk in the worktree): rebuild
+   the answer-free copies with `node content-drafts/review/aplus2/make-blind.cjs` (and `compact.cjs` for the text view), the
+   reviewer brief is `content-drafts/aplus2-brief/blind.md`, answers go to `answers/partN.json`, flags to `flags-partN.md`,
+   and `node content-drafts/review/aplus2/compare.cjs` compares them with the keys (part 1 gave 0 mismatches). With no
+   sub-agents this means answering each part yourself without opening `src/banks/aplus2/items/`: do one part per session,
+   read `blind/partN.txt`, write the answers, then compare. Fix flags with the tools below; flag kinds to fix are wrong keys,
+   two defensible options, answer given away by the stem, and fact-level repeats. The new items of Task 3 (35 PBQs, 28 MCQs,
+   and the 23 rewritten MCQs) are inside these parts and have not been blind-reviewed yet; the new terminal accept lists and
+   the hotspot and diagram text fit (no Playwright was run) deserve a careful read. After edits keep the key-longest floor
+   (10 percent of singles per objective) and the key position balance in mind: `node content-drafts/tools/longest.cjs 3.2` lists
+   how far each key is from being the longest option.
+2. **Task 4, 108 lessons**, three per objective (36 objectives; 36 x 3 = 108, matches the plan). None written. Shape and
+   tooling: the SOT-001 brief `C:/repo/testingUtility/content-drafts/lessons/sot001/BRIEF.md` and its `check.cjs`, `verify.cjs`,
+   `fit.cjs`; lesson files `src/banks/aplus2/lessons/<objective>.json`, ids `a2-<domain>-<slug>`, areas "1" to "4", 3 to 5
+   approved MCQ `checkIds` of the same objective, no `formula`, no `diagram`; then switch on `perObjective: 3, count: 108` in
+   the `describeShippedLessons` call of `src/banks/aplus2/bank.test.ts`. Objective scope: `content-drafts/aplus2-brief/obj/<objective>.txt`
+   (official bullets from the Version 4.0 objectives text in `_WorkingData/A+Core2`; the PDFs are there, not in `docs/sources`;
+   never copy from `_WorkingData`). Write lessons after the blind review, because they cite items by id. Commit in batches by domain.
+3. Gate: `bash C:/repo/salvage-rights/.superpowers/e2e-gate.sh heavy -- npm run check:quick` after each batch (it waited a long time
+   behind the other builder's e2e; run it in the background with a log), then Task 6 of the plan (`check:full`,
+   `BOUNDS_EXAM=220-1202 npm run check-bounds` for the first time on this bank: it has never run, and it would catch box labels
+   that overflow in the new diagrams and hotspots, deploy, live check, `docs/sources/comptia-exam-facts.md`).
+
+**How to resume**: `cd C:/repo/testingUtility-aplus`, `git log --oneline -6`, read this section, then start at "Left" item 1.
+If `content-drafts/` is missing (it is git-ignored and lives only in this worktree), the tools can be rebuilt from this
+description: format-preserving item edits are the hard part (see Tools), and the review files are regenerated by `make-blind.cjs`.
+
+**Tools** (all in `content-drafts/tools/`, git-ignored, run from the worktree root)
+- `items-io.cjs put <items.json> | remove <id>... | stem <id> <text>`: format-preserving edits (the item files use three formats:
+  2-space expanded, compact, and `1.2.json` with 1-space indent). `edit.cjs` (`edit(id, fn)`), `set-stems.cjs`, `set-weight.cjs`.
+- `digest.cjs <objective>` shows items with keys; `show.cjs <id>`; `raw.cjs <bank dir> <id>`; `mix.cjs` PBQ templates per objective;
+  `longest.cjs <objective>...` key-longest share.
+- Checks: `node_modules/.bin/vite-node scripts/check-drafts.ts -- --exam 220-1202 <files>`, `.../vite-node content-drafts/tools/pbqcheck.ts`
+  (diagram fields, part explanations, weights), `content-drafts/dupes/aplus2-dupes.ts -- 0.35`, `aplus2-sweep.ts -- mcq 0.3`.
+- Bash tool quirks here: a hook rejects a heredoc containing an apostrophe, and `node -e "..."` prints nothing; write scripts with
+  the Write tool.
+
+**Open for the owner**
+- CAC, WISP, NAS and RADIUS stay as printed (flagged, usual expansions as alternates) in the central acronym table; new items avoid
+  them (4.3 says "local backup server"; `a2-2-3-diagram-001` tags RADIUS as listed).
+- Multi-answer keys: `multiBias` ceilings in `bank.test.ts` are the old recorded values; rewrites may move them, the test says if stale.
+
+---
+
+# (state on main before aplus-finish) NEXT: A+ Core 2 near-duplicate sweep, blind review and lessons (936 items drafted and audited, not deployed)
 
 **State (2026-12-12, branch `main`; none of the audit work is pushed or deployed):**
 - A+ Core 2 (`220-1202`, `aplus2`/`a2`): 936 approved items, 26 per objective (22 MCQ + 4 PBQ), no lessons yet. Do not
