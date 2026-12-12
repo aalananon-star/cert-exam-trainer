@@ -1241,5 +1241,282 @@
     "acronyms": [],
     "searchTerm": "OT principle decision config",
     "status": "approved"
+  },
+  {
+    "id": "so1-4-1-mcq-023",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A plant puts its safety controllers, line controllers and operator stations in separate zones. Each conduit between zones has its own filter and its own list of allowed flows. Which TWO principles does this layout put into practice?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Compartmentalization, because a fault or breach stays inside one zone"
+        },
+        {
+          "id": "b",
+          "text": "Determinism, because each control loop keeps a fixed and predictable scan time"
+        },
+        {
+          "id": "c",
+          "text": "Defense in depth, because an attacker meets several separate barriers"
+        },
+        {
+          "id": "d",
+          "text": "Interoperability, because every zone uses the same protocol"
+        },
+        {
+          "id": "e",
+          "text": "Endurance, because each zone can run for days without help"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Separate zones keep a fault or a breach inside one compartment, and a filtered conduit makes each crossing a controlled step, which is compartmentalization. An attacker must pass the zone boundary, the conduit filter and then the controls on each host in turn, so there are several independent barriers, which is defense in depth. Determinism is about predictable control timing, interoperability is about systems exchanging data, and endurance is about running through a long outage; zones and conduit filters do not provide those.",
+    "acronyms": [],
+    "searchTerm": "zones conduits compartmentalization defense depth",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-1-mcq-024",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 3,
+    "stem": "A plant adds an edge gateway that reads level 1 devices and sends data straight to a cloud service. A designer calls the Purdue model a reference, not a mandate. What does the designer mean?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A device that crosses levels must be removed, because the model forbids any crossing"
+        },
+        {
+          "id": "b",
+          "text": "The levels describe typical layers, and zones and conduits control each crossing the layers do not fit"
+        },
+        {
+          "id": "c",
+          "text": "A higher level number means a stronger security rating, so a crossing toward a higher level adds protection"
+        },
+        {
+          "id": "d",
+          "text": "Cloud and edge services sit outside the plant, so they need no zone or conduit controls of their own"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The Purdue model describes typical layers of a plant, but cloud, edge and wireless devices often cross them. The zone and conduit approach groups assets by their security needs and puts a controlled conduit on each flow, so it can handle a crossing that no level fits. The model does not forbid crossings, a level number is a position and not a security rating, and a cloud or edge service still needs its own zone and conduit controls.",
+    "acronyms": [],
+    "searchTerm": "Purdue reference model not mandate",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-1-diagram-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "The layers of defense around a pump station controller are drawn here. For each of fields 1 to 6, choose the control that belongs in that layer.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 5,
+          "y": 25,
+          "w": 125,
+          "h": 60
+        },
+        {
+          "id": "n2",
+          "x": 160,
+          "y": 25,
+          "w": 125,
+          "h": 60
+        },
+        {
+          "id": "n3",
+          "x": 315,
+          "y": 25,
+          "w": 125,
+          "h": 60
+        },
+        {
+          "id": "n4",
+          "x": 470,
+          "y": 25,
+          "w": 125,
+          "h": 60
+        },
+        {
+          "id": "n5",
+          "x": 470,
+          "y": 175,
+          "w": 125,
+          "h": 60
+        },
+        {
+          "id": "n6",
+          "x": 160,
+          "y": 175,
+          "w": 125,
+          "h": 60
+        },
+        {
+          "id": "n7",
+          "x": 315,
+          "y": 175,
+          "w": 125,
+          "h": 60,
+          "text": "Pump station controller"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        },
+        {
+          "from": "n5",
+          "to": "n7"
+        },
+        {
+          "from": "n6",
+          "to": "n7"
+        },
+        {
+          "from": "n6",
+          "to": "n2"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 50,
+          "y": 38,
+          "name": "Physical access"
+        },
+        {
+          "id": "z2",
+          "x": 205,
+          "y": 38,
+          "name": "Network perimeter"
+        },
+        {
+          "id": "z3",
+          "x": 360,
+          "y": 38,
+          "name": "Zone separation"
+        },
+        {
+          "id": "z4",
+          "x": 515,
+          "y": 38,
+          "name": "Host protection"
+        },
+        {
+          "id": "z5",
+          "x": 515,
+          "y": 188,
+          "name": "Application and logic"
+        },
+        {
+          "id": "z6",
+          "x": 205,
+          "y": 188,
+          "name": "Monitoring"
+        }
+      ],
+      "labels": [
+        {
+          "id": "scan",
+          "text": "Daily full-disk scan run on the controller"
+        },
+        {
+          "id": "zones",
+          "text": "Separate zone per line with allowed paths only"
+        },
+        {
+          "id": "cabinet",
+          "text": "Locked cabinet with a door-open alarm"
+        },
+        {
+          "id": "sensor",
+          "text": "Passive sensor on a mirror port with alerts"
+        },
+        {
+          "id": "standby",
+          "text": "Hot standby controller with automatic failover"
+        },
+        {
+          "id": "logic",
+          "text": "Logic locked by password with rights per role"
+        },
+        {
+          "id": "hostctl",
+          "text": "Hardened host with an application allow list"
+        },
+        {
+          "id": "firewall",
+          "text": "Deny-by-default firewall at the plant edge"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "cabinet",
+        "z2": "firewall",
+        "z3": "zones",
+        "z4": "hostctl",
+        "z5": "logic",
+        "z6": "sensor"
+      }
+    },
+    "explanation": "Defense in depth stacks independent layers so that one failure does not expose the controller: a locked and alarmed cabinet for physical access, a deny-by-default firewall at the edge, separate zones that limit movement inside, a hardened host with an application allow list, a password-locked program with rights per role, and a passive sensor that watches without delay. A hot standby controller adds resilience rather than a security layer, and a full-disk scan run on the controller adds load to a device that must keep its scan time.",
+    "partExplanations": {
+      "z1": "A locked cabinet with an alarm stops and reports hands-on access.",
+      "z2": "A deny-by-default firewall lets through only the traffic the plant has allowed.",
+      "z3": "Separate zones with allowed paths keep a breach in one line from spreading.",
+      "z4": "A hardened host with an application allow list runs only approved software.",
+      "z5": "A locked program with rights per role protects the logic from unauthorized change.",
+      "z6": "A passive sensor on a mirror port detects problems without adding delay to the loop."
+    },
+    "acronyms": [],
+    "searchTerm": "defense in depth layers controls",
+    "status": "approved"
   }
 ]

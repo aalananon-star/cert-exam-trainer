@@ -1282,5 +1282,924 @@
     ],
     "searchTerm": "network control per situation",
     "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-023",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 1,
+    "stem": "In the Purdue model, which systems belong at level 1, basic control?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Historians and site servers that keep plant records"
+        },
+        {
+          "id": "b",
+          "text": "PLCs, RTUs and IEDs that run the control logic"
+        },
+        {
+          "id": "c",
+          "text": "Operator HMIs that show the process to the crew"
+        },
+        {
+          "id": "d",
+          "text": "Sensors and actuators in direct contact with the process"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Level 1 holds the basic control devices, such as programmable logic controllers, remote terminal units and intelligent electronic devices, which read inputs and set outputs. Sensors and actuators touch the process directly at level 0. Operator panels and local supervisory software sit at level 2, and the historian and site servers sit at level 3.",
+    "acronyms": [
+      "HMI",
+      "IED",
+      "PLC",
+      "RTU"
+    ],
+    "searchTerm": "Purdue model level 1 devices",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-024",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A plant adds an industrial demilitarized zone at level 3.5 of the Purdue model. Why does it sit between level 3 and level 4?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It is where office staff keep their desktop computers, away from the plant floor"
+        },
+        {
+          "id": "b",
+          "text": "It holds the safety systems, which need the strongest protection in the model"
+        },
+        {
+          "id": "c",
+          "text": "It lets business systems open direct sessions to controllers, so that reports arrive without waiting on any broker in between"
+        },
+        {
+          "id": "d",
+          "text": "It ends direct paths between levels 3 and 4, so business systems reach plant data only through brokered services"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Level 3.5 is a buffer between site operations at level 3 and the business side at level 4. It breaks the direct path between them: business-side systems ask a broker, a proxy or a replicated server in the zone for plant data and never open a session straight to the plant side. Office desktops stay on the business side, a direct session to a controller is exactly what the zone is built to prevent, and safety systems belong in their own protected zone, not in the middle zone.",
+    "acronyms": [],
+    "searchTerm": "industrial demilitarized zone Purdue",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-025",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A flat plant network lets every device open a session to every other device. Which rule does a Purdue-style layout add?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Devices talk within their own level or the next one, and flows that skip levels are blocked or brokered"
+        },
+        {
+          "id": "b",
+          "text": "Each level runs its own private protocol, so that devices at other levels cannot understand its traffic at all"
+        },
+        {
+          "id": "c",
+          "text": "Controllers at the same level are kept apart, so that no two of them can exchange process data"
+        },
+        {
+          "id": "d",
+          "text": "Every session is approved by the top level before the lower levels may carry it"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A Purdue-style layout aims for traffic that stays within its level or moves to the adjacent one, with a controlled boundary at each step, and a flow that would skip levels is blocked or brokered, as through the industrial demilitarized zone. A private protocol is not a boundary, because anyone who learns it can speak it. Peer controllers at one level normally need to exchange data, so separating them is not the rule, and sending every session to the top level for approval would stall the plant and is not part of the model.",
+    "acronyms": [],
+    "searchTerm": "Purdue layers versus flat network",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-026",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements correctly describe zones and conduits in the IEC 62443 approach?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A zone is a group of assets that share the same security requirements"
+        },
+        {
+          "id": "b",
+          "text": "A zone must match exactly one subnet and may not span two"
+        },
+        {
+          "id": "c",
+          "text": "A conduit is a group of assets that share the same security requirements"
+        },
+        {
+          "id": "d",
+          "text": "A conduit is a communication path between zones, with its own controls"
+        },
+        {
+          "id": "e",
+          "text": "A zone ends where the plant ends, so one plant holds exactly one zone"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "d"
+      ]
+    },
+    "explanation": "A zone is a group of assets, physical or logical, that share the same security requirements. A conduit is the communication path between zones, and it carries its own controls, such as a filter that allows only named flows. The two definitions are not interchangeable: a conduit is not a group of assets. A zone does not have to match one subnet, because assets are grouped by requirement and not by address range, and a plant normally holds several zones, not one.",
+    "acronyms": [
+      "IEC"
+    ],
+    "searchTerm": "zones and conduits definitions",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-027",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 2,
+    "stem": "A risk assessment says one zone needs a stated degree of protection. A bidder's datasheet says its controller can provide that same degree. In ISA/IEC 62443 terms, which kind of level does the datasheet state?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A target level, because it is chosen for the zone from the risk assessment"
+        },
+        {
+          "id": "b",
+          "text": "An achieved level, because it is shown by the finished installation"
+        },
+        {
+          "id": "c",
+          "text": "A capability level, because it describes what the product can offer"
+        },
+        {
+          "id": "d",
+          "text": "A maturity level, because it grades how well the vendor runs its process"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The three kinds of security level answer different questions. A target level comes from the risk assessment for a zone or conduit, a capability level is what a component or system can offer when it is set up as intended, and an achieved level is what the finished installation shows. A datasheet describes what the product can offer, so it states a capability level. It is not the target, which the owner sets for the zone, and it is not achieved, because the product is not yet installed. A maturity level grades a vendor's process, not the protection a product gives.",
+    "acronyms": [
+      "IEC",
+      "ISA"
+    ],
+    "searchTerm": "target capability achieved security level",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-mcq-028",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "stem": "A risk assessment gives a plant's safety system zone a higher target security level than its business zone. Which TWO statements follow?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The level of the safety zone is whatever its controller datasheet claims"
+        },
+        {
+          "id": "b",
+          "text": "The plant gets one level for everything, taken from the zone with the higher target"
+        },
+        {
+          "id": "c",
+          "text": "The safety zone and its conduits must resist a more capable attacker than the business zone does"
+        },
+        {
+          "id": "d",
+          "text": "The business zone needs no filtering on its conduits to the plant side, because its target level is lower than the safety zone's"
+        },
+        {
+          "id": "e",
+          "text": "The finished safety zone is checked against its target, and a shortfall calls for added controls or a new risk decision"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c",
+        "e"
+      ]
+    },
+    "explanation": "A higher target means the zone must stand against a more capable attacker, with more skill and resources, and its conduits are part of that protection. The finished zone is then checked against the target, and a shortfall calls for added controls, a redesign or a recorded risk decision. Taking one level for the whole plant overprotects the office and gives no per-zone target. A datasheet states a capability and does not set the target, which comes from the risk assessment. A lower target is still a requirement, so the business zone still needs rules on its conduits.",
+    "acronyms": [],
+    "searchTerm": "higher target security level safety zone",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-diagram-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "4.5",
+      "4.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A plant draws its network as a stack of levels, with the systems found in each row shown on the right. Level 0 is already named. For each of fields 1 to 6, choose the level that fits the systems in that row of the picture.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "l1",
+          "x": 10,
+          "y": 6,
+          "w": 110,
+          "h": 32
+        },
+        {
+          "id": "r1",
+          "x": 130,
+          "y": 6,
+          "w": 460,
+          "h": 32,
+          "text": "Corporate applications and enterprise-wide reporting"
+        },
+        {
+          "id": "l2",
+          "x": 10,
+          "y": 42,
+          "w": 110,
+          "h": 32
+        },
+        {
+          "id": "r2",
+          "x": 130,
+          "y": 42,
+          "w": 460,
+          "h": 32,
+          "text": "Production scheduling, inventory and order systems"
+        },
+        {
+          "id": "l3",
+          "x": 10,
+          "y": 78,
+          "w": 110,
+          "h": 32
+        },
+        {
+          "id": "r3",
+          "x": 130,
+          "y": 78,
+          "w": 460,
+          "h": 32,
+          "text": "Jump hosts, proxies and data replication servers"
+        },
+        {
+          "id": "l4",
+          "x": 10,
+          "y": 114,
+          "w": 110,
+          "h": 32
+        },
+        {
+          "id": "r4",
+          "x": 130,
+          "y": 114,
+          "w": 460,
+          "h": 32,
+          "text": "Historian, site servers and MES"
+        },
+        {
+          "id": "l5",
+          "x": 10,
+          "y": 150,
+          "w": 110,
+          "h": 32
+        },
+        {
+          "id": "r5",
+          "x": 130,
+          "y": 150,
+          "w": 460,
+          "h": 32,
+          "text": "Operator HMIs and local SCADA"
+        },
+        {
+          "id": "l6",
+          "x": 10,
+          "y": 186,
+          "w": 110,
+          "h": 32
+        },
+        {
+          "id": "r6",
+          "x": 130,
+          "y": 186,
+          "w": 460,
+          "h": 32,
+          "text": "PLCs, RTUs and IEDs"
+        },
+        {
+          "id": "l7",
+          "x": 10,
+          "y": 222,
+          "w": 110,
+          "h": 32,
+          "text": "Level 0"
+        },
+        {
+          "id": "r7",
+          "x": 130,
+          "y": 222,
+          "w": 460,
+          "h": 32,
+          "text": "Sensors, actuators and the physical process"
+        }
+      ],
+      "edges": [
+        {
+          "from": "l1",
+          "to": "r1"
+        },
+        {
+          "from": "l2",
+          "to": "r2"
+        },
+        {
+          "from": "r1",
+          "to": "r2"
+        },
+        {
+          "from": "l3",
+          "to": "r3"
+        },
+        {
+          "from": "r2",
+          "to": "r3"
+        },
+        {
+          "from": "l4",
+          "to": "r4"
+        },
+        {
+          "from": "r3",
+          "to": "r4"
+        },
+        {
+          "from": "l5",
+          "to": "r5"
+        },
+        {
+          "from": "r4",
+          "to": "r5"
+        },
+        {
+          "from": "l6",
+          "to": "r6"
+        },
+        {
+          "from": "r5",
+          "to": "r6"
+        },
+        {
+          "from": "l7",
+          "to": "r7"
+        },
+        {
+          "from": "r6",
+          "to": "r7"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 48,
+          "y": 6,
+          "name": "Corporate applications and enterprise-wide reporting"
+        },
+        {
+          "id": "z2",
+          "x": 48,
+          "y": 42,
+          "name": "Production scheduling, inventory and order systems"
+        },
+        {
+          "id": "z3",
+          "x": 48,
+          "y": 78,
+          "name": "Jump hosts, proxies and data replication servers"
+        },
+        {
+          "id": "z4",
+          "x": 48,
+          "y": 114,
+          "name": "Historian, site servers and MES"
+        },
+        {
+          "id": "z5",
+          "x": 48,
+          "y": 150,
+          "name": "Operator HMIs and local SCADA"
+        },
+        {
+          "id": "z6",
+          "x": 48,
+          "y": 186,
+          "name": "PLCs, RTUs and IEDs"
+        }
+      ],
+      "labels": [
+        {
+          "id": "lv2",
+          "text": "Level 2, area supervisory control"
+        },
+        {
+          "id": "lv5",
+          "text": "Level 5, enterprise"
+        },
+        {
+          "id": "lv0",
+          "text": "Level 0, physical process"
+        },
+        {
+          "id": "lv35",
+          "text": "Level 3.5, industrial demilitarized zone"
+        },
+        {
+          "id": "lv1",
+          "text": "Level 1, basic control"
+        },
+        {
+          "id": "lv4",
+          "text": "Level 4, site business and logistics"
+        },
+        {
+          "id": "lv3",
+          "text": "Level 3, site operations"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "lv5",
+        "z2": "lv4",
+        "z3": "lv35",
+        "z4": "lv3",
+        "z5": "lv2",
+        "z6": "lv1"
+      }
+    },
+    "explanation": "Reading from the bottom, level 0 is the physical process, level 1 holds the controllers that read inputs and set outputs, level 2 holds the operator screens and local supervisory software for one area, and level 3 holds the historian and site servers for the whole plant. The industrial demilitarized zone sits at level 3.5, between the plant side and level 4, so business systems reach plant data only through its brokers. Level 4 covers site scheduling, inventory and orders, and level 5 holds the corporate applications. The level 0 label is already named at the bottom of the picture, so it fits none of the numbered rows.",
+    "partExplanations": {
+      "z1": "Corporate applications and enterprise-wide reporting belong to level 5, the enterprise.",
+      "z2": "Production scheduling, inventory and ordering belong to level 4, site business and logistics.",
+      "z3": "Jump hosts, proxies and replication servers form the industrial demilitarized zone at level 3.5.",
+      "z4": "The historian, the site servers and the manufacturing execution system serve the whole site at level 3.",
+      "z5": "Operator HMIs and local SCADA supervise one area at level 2.",
+      "z6": "PLCs, RTUs and IEDs run the basic control at level 1."
+    },
+    "acronyms": [
+      "HMI",
+      "IED",
+      "MES",
+      "PLC",
+      "RTU",
+      "SCADA"
+    ],
+    "searchTerm": "Purdue model levels",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-diagram-002",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "4.5",
+      "4.1"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "A plant is drawn as zones joined by conduits. Historian data leaves the supervisory zone on a feed that must never carry traffic back, and office users reach the shared servers only across a conduit whose rules a device enforces. For each of fields 1 to 6, choose the name that fits the numbered point on the picture.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 20,
+          "w": 150,
+          "h": 64
+        },
+        {
+          "id": "n2",
+          "x": 225,
+          "y": 20,
+          "w": 150,
+          "h": 64,
+          "text": "Control zone: controllers and drives"
+        },
+        {
+          "id": "n3",
+          "x": 440,
+          "y": 20,
+          "w": 150,
+          "h": 64,
+          "text": "Supervisory zone: operator stations and historian"
+        },
+        {
+          "id": "d1",
+          "x": 475,
+          "y": 108,
+          "w": 80,
+          "h": 44
+        },
+        {
+          "id": "n4",
+          "x": 440,
+          "y": 176,
+          "w": 150,
+          "h": 64
+        },
+        {
+          "id": "d2",
+          "x": 260,
+          "y": 186,
+          "w": 80,
+          "h": 44
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 176,
+          "w": 150,
+          "h": 64
+        }
+      ],
+      "edges": [
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "d1"
+        },
+        {
+          "from": "d1",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "d2"
+        },
+        {
+          "from": "d2",
+          "to": "n5"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 68,
+          "y": 35,
+          "name": "Zone for assets whose compromise could defeat a safety function"
+        },
+        {
+          "id": "z2",
+          "x": 390,
+          "y": 35,
+          "name": "Path that joins the control zone to the supervisory zone"
+        },
+        {
+          "id": "z3",
+          "x": 498,
+          "y": 113,
+          "name": "Device on the historian feed that must never carry traffic back"
+        },
+        {
+          "id": "z4",
+          "x": 498,
+          "y": 191,
+          "name": "Zone for the shared servers between the plant and the office"
+        },
+        {
+          "id": "z5",
+          "x": 283,
+          "y": 191,
+          "name": "Device that enforces the conduit rule for flows from the office"
+        },
+        {
+          "id": "z6",
+          "x": 68,
+          "y": 191,
+          "name": "Zone for office computers and email, with the widest reach"
+        }
+      ],
+      "labels": [
+        {
+          "id": "fw",
+          "text": "Firewall with an allow list"
+        },
+        {
+          "id": "safety",
+          "text": "Safety system zone"
+        },
+        {
+          "id": "sw",
+          "text": "Unmanaged switch"
+        },
+        {
+          "id": "idmz",
+          "text": "Industrial demilitarized zone"
+        },
+        {
+          "id": "control",
+          "text": "Control zone"
+        },
+        {
+          "id": "conduit",
+          "text": "Conduit"
+        },
+        {
+          "id": "business",
+          "text": "Business zone"
+        },
+        {
+          "id": "diode",
+          "text": "One-way gateway"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "safety",
+        "z2": "conduit",
+        "z3": "diode",
+        "z4": "idmz",
+        "z5": "fw",
+        "z6": "business"
+      }
+    },
+    "explanation": "A zone groups assets by shared security requirements, so the safety logic sits in its own zone apart from the production controllers, because a breach there could defeat a safety function. The shared servers between the plant and the office form the industrial demilitarized zone, and the office computers form the business zone. A conduit is the path between two zones, and a device on it enforces its rule: a firewall with an allow list on the office-side conduit, and a one-way gateway on the historian feed, where the direction is held in hardware. The control zone is already named on the picture and holds the production controllers, and an unmanaged switch only forwards traffic and enforces no rule.",
+    "partExplanations": {
+      "z1": "The safety system zone holds assets whose compromise could defeat a safety function, so it is kept apart from the control zone.",
+      "z2": "A conduit is the communication path that joins two zones and carries its own rules.",
+      "z3": "A one-way gateway holds the direction in hardware, so nothing can return along the historian feed.",
+      "z4": "The industrial demilitarized zone holds the shared servers that stand between the plant and the office.",
+      "z5": "A firewall with an allow list enforces the conduit rule, passing only the named flows from the office.",
+      "z6": "The business zone holds the office computers and email, which have the widest reach toward the outside."
+    },
+    "acronyms": [],
+    "searchTerm": "zones and conduits diagram",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-5-terminal-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "4.5"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 5,
+    "stem": "A Linux firewall, `fw-conduit01.plant.example`, is the conduit between the plant control zone (`10.20.2.0/24`) and the industrial DMZ (`10.30.1.0/24`). The conduit rules let the historian send data to the DMZ replica and the plant fetch files from the patch server, and the DMZ may never start a connection into the control zone. An audit found a path that breaks the last rule. Review the rule list, then complete each step.",
+    "payload": {
+      "output": [
+        "admin@fw-conduit01:~$ sudo nft -a list chain inet conduit forward",
+        "table inet conduit {",
+        "    chain forward { # handle 3",
+        "        type filter hook forward priority filter; policy drop;",
+        "        ct state established,related accept # handle 4",
+        "        ip saddr 10.20.2.10 ip daddr 10.30.1.20 tcp dport 4840 counter packets 9120 bytes 812640 accept # handle 5",
+        "        iifname \"dmz0\" oifname \"plant0\" counter packets 4731 bytes 391225 accept # handle 6",
+        "        ip saddr 10.30.1.30 ip daddr 10.20.2.0/24 tcp dport 445 counter packets 0 bytes 0 drop # handle 7",
+        "        ip saddr 10.20.2.0/24 ip daddr 10.30.1.30 tcp dport 443 counter packets 212 bytes 40115 accept # handle 8",
+        "    }",
+        "}"
+      ],
+      "steps": [
+        {
+          "id": "over",
+          "label": "Which rule makes the conduit too open?",
+          "options": [
+            {
+              "id": "h4",
+              "text": "Handle 4, which accepts traffic that belongs to connections that were already allowed"
+            },
+            {
+              "id": "h5",
+              "text": "Handle 5, which lets the historian reach the DMZ replica on port 4840 to send its data"
+            },
+            {
+              "id": "h6",
+              "text": "Handle 6, which accepts every packet from the DMZ interface to the plant interface"
+            },
+            {
+              "id": "h8",
+              "text": "Handle 8, which lets the plant reach the patch server on port 443 to fetch files"
+            }
+          ]
+        },
+        {
+          "id": "shadow",
+          "label": "Which statement about the rule at handle 7 is right?",
+          "options": [
+            {
+              "id": "never",
+              "text": "It never matches, because the broad accept above it takes the traffic first"
+            },
+            {
+              "id": "opens",
+              "text": "It is the rule that opens the path, because its address range covers the whole control zone"
+            },
+            {
+              "id": "beats",
+              "text": "It overrides handle 6, because a drop always beats an accept that sits above it"
+            },
+            {
+              "id": "replies",
+              "text": "It applies only to replies to plant connections, so a count of zero is normal"
+            }
+          ]
+        },
+        {
+          "id": "delete",
+          "label": "Type a command that removes the over-broad rule from the chain"
+        },
+        {
+          "id": "verify",
+          "label": "Type a command that lists the chain again so that you can confirm the rule is gone"
+        },
+        {
+          "id": "after",
+          "label": "What should happen to DMZ-started traffic after the fix?",
+          "options": [
+            {
+              "id": "push",
+              "text": "Allow the patch server to start connections into the control zone, since it pushes updates"
+            },
+            {
+              "id": "policy",
+              "text": "Change the chain policy to accept, so that no rule has to name the DMZ traffic"
+            },
+            {
+              "id": "subnet",
+              "text": "Replace the rule with one that accepts the whole DMZ subnet on the ports the vendor lists"
+            },
+            {
+              "id": "narrow",
+              "text": "Let the default drop cover it, and add a narrow rule only for an approved need"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "over": [
+          "h6"
+        ],
+        "shadow": [
+          "never"
+        ],
+        "delete": [
+          "nft delete rule inet conduit forward handle 6",
+          "nft \"delete rule inet conduit forward handle 6\"",
+          "nft 'delete rule inet conduit forward handle 6'",
+          "sudo nft delete rule inet conduit forward handle 6",
+          "sudo nft \"delete rule inet conduit forward handle 6\"",
+          "sudo nft 'delete rule inet conduit forward handle 6'",
+          "/usr/sbin/nft delete rule inet conduit forward handle 6",
+          "/usr/sbin/nft \"delete rule inet conduit forward handle 6\"",
+          "/usr/sbin/nft 'delete rule inet conduit forward handle 6'",
+          "sudo /usr/sbin/nft delete rule inet conduit forward handle 6",
+          "sudo /usr/sbin/nft \"delete rule inet conduit forward handle 6\"",
+          "sudo /usr/sbin/nft 'delete rule inet conduit forward handle 6'"
+        ],
+        "verify": [
+          "nft list chain inet conduit forward",
+          "sudo nft list chain inet conduit forward",
+          "/usr/sbin/nft list chain inet conduit forward",
+          "sudo /usr/sbin/nft list chain inet conduit forward",
+          "nft -a list chain inet conduit forward",
+          "sudo nft -a list chain inet conduit forward",
+          "/usr/sbin/nft -a list chain inet conduit forward",
+          "sudo /usr/sbin/nft -a list chain inet conduit forward",
+          "nft --handle list chain inet conduit forward",
+          "sudo nft --handle list chain inet conduit forward",
+          "/usr/sbin/nft --handle list chain inet conduit forward",
+          "sudo /usr/sbin/nft --handle list chain inet conduit forward",
+          "nft list chain inet conduit forward -a",
+          "sudo nft list chain inet conduit forward -a",
+          "/usr/sbin/nft list chain inet conduit forward -a",
+          "sudo /usr/sbin/nft list chain inet conduit forward -a",
+          "nft list table inet conduit",
+          "sudo nft list table inet conduit",
+          "/usr/sbin/nft list table inet conduit",
+          "sudo /usr/sbin/nft list table inet conduit",
+          "nft -a list table inet conduit",
+          "sudo nft -a list table inet conduit",
+          "/usr/sbin/nft -a list table inet conduit",
+          "sudo /usr/sbin/nft -a list table inet conduit",
+          "nft --handle list table inet conduit",
+          "sudo nft --handle list table inet conduit",
+          "/usr/sbin/nft --handle list table inet conduit",
+          "sudo /usr/sbin/nft --handle list table inet conduit",
+          "nft list table inet conduit -a",
+          "sudo nft list table inet conduit -a",
+          "/usr/sbin/nft list table inet conduit -a",
+          "sudo /usr/sbin/nft list table inet conduit -a",
+          "nft list ruleset",
+          "sudo nft list ruleset",
+          "/usr/sbin/nft list ruleset",
+          "sudo /usr/sbin/nft list ruleset",
+          "nft -a list ruleset",
+          "sudo nft -a list ruleset",
+          "/usr/sbin/nft -a list ruleset",
+          "sudo /usr/sbin/nft -a list ruleset",
+          "nft --handle list ruleset",
+          "sudo nft --handle list ruleset",
+          "/usr/sbin/nft --handle list ruleset",
+          "sudo /usr/sbin/nft --handle list ruleset",
+          "nft list ruleset -a",
+          "sudo nft list ruleset -a",
+          "/usr/sbin/nft list ruleset -a",
+          "sudo /usr/sbin/nft list ruleset -a"
+        ],
+        "after": [
+          "narrow"
+        ]
+      }
+    },
+    "explanation": "A chain is read from the top and the first match decides, so handle 6, which accepts everything from `dmz0` to `plant0`, lets any DMZ host start a connection into the control zone and also hides the drop at handle 7, whose counter stays at zero. `nft delete rule inet conduit forward handle 6` removes the path while the historian flow (handle 5), the patch fetches (handle 8) and their replies (handle 4) keep working, and listing the chain again confirms it. Afterwards the chain policy drops DMZ-started traffic, and a narrow rule is added only for a need that change control approves; a policy of accept, a rule for the whole DMZ subnet or a push path into the control zone would recreate the fault. A drop does not beat an accept that sits above it, and handle 7 does not open anything.",
+    "partExplanations": {
+      "over": "Handle 6 is limited only by the two interfaces, so it lets the DMZ start any connection into the plant.",
+      "shadow": "The first matching rule wins, so the accept at handle 6 catches the traffic before handle 7 can.",
+      "delete": "`nft delete rule` needs the family, table and chain, then the handle number that `-a` shows.",
+      "verify": "Listing the chain again, with or without `-a`, shows that handle 6 is gone.",
+      "after": "The default drop covers everything not named; new access needs an approved, narrow rule."
+    },
+    "acronyms": [
+      "DMZ"
+    ],
+    "searchTerm": "review conduit firewall rule order",
+    "status": "approved"
   }
 ]

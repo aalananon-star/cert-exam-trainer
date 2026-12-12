@@ -1314,5 +1314,197 @@
     "acronyms": [],
     "searchTerm": "source for vulnerability need choose",
     "status": "approved"
+  },
+  {
+    "id": "so1-5-4-terminal-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "5.4"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "A vendor advisory covers the report portal of the plant historian software. Read the advisory and the host output from `hist-01.plant.example`, a Linux server, then complete each step to handle the finding.",
+    "payload": {
+      "output": [
+        "$ cat advisory-2026-014.txt",
+        "Harborline Controls advisory 2026-014: histsrv report portal",
+        "Issue: a crafted request to the portal can run code on the server",
+        "Affected versions: 9.0.0 up to and including 9.2.3",
+        "Fixed version: 9.2.4",
+        "Workaround: allow the portal port (8443) from trusted hosts only",
+        "",
+        "$ sudo ufw status verbose",
+        "Status: active",
+        "Logging: on (low)",
+        "Default: deny (incoming), allow (outgoing), disabled (routed)",
+        "New profiles: skip",
+        "",
+        "To                         Action      From",
+        "--                         ------      ----",
+        "22/tcp                     ALLOW IN    10.20.5.10",
+        "8443/tcp                   ALLOW IN    10.20.5.0/24",
+        "",
+        "$ sudo ss -tlnp",
+        "State   Recv-Q  Send-Q  Local Address:Port  Peer Address:Port  Process",
+        "LISTEN  0       128     0.0.0.0:22          0.0.0.0:*          users:((\"sshd\",pid=702,fd=3))",
+        "LISTEN  0       511     0.0.0.0:8443        0.0.0.0:*          users:((\"histsrv\",pid=1188,fd=9))"
+      ],
+      "steps": [
+        {
+          "id": "ver",
+          "label": "Type a command that uses dpkg to show the installed version of the package histsrv"
+        },
+        {
+          "id": "hit",
+          "label": "The listing shows histsrv version 9.2.1-3. Compare it with the advisory and choose the finding",
+          "options": [
+            {
+              "id": "names",
+              "text": "Not affected: the advisory names only 9.0.0 and 9.2.3, and this host runs neither"
+            },
+            {
+              "id": "dash",
+              "text": "Not affected: the revision after the dash means the package already holds the fix"
+            },
+            {
+              "id": "range",
+              "text": "Affected: 9.2.1-3 is inside the affected range and older than the fixed 9.2.4"
+            },
+            {
+              "id": "scan",
+              "text": "Cannot tell: only a scan of the portal port can show which version is installed"
+            }
+          ]
+        },
+        {
+          "id": "svc",
+          "label": "Type a command that uses systemctl to show whether the histsrv service is running"
+        },
+        {
+          "id": "plan",
+          "label": "The service is active and listens on every interface. The host firewall allows the portal port only from 10.20.5.0/24, the plant reporting segment. Choose the best handling of the finding",
+          "options": [
+            {
+              "id": "now",
+              "text": "Install 9.2.4 on the live historian today, before it is tried on any spare system"
+            },
+            {
+              "id": "keep",
+              "text": "Record the firewall rule as a compensating control and schedule a tested 9.2.4 update"
+            },
+            {
+              "id": "close",
+              "text": "Close the finding as fixed, because the firewall rule means nobody can reach the portal"
+            },
+            {
+              "id": "off",
+              "text": "Disconnect the historian from the network until the next audit confirms a safe date"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "ver": [
+          "dpkg -l histsrv",
+          "dpkg --list histsrv",
+          "dpkg -l | grep histsrv",
+          "dpkg -l | grep \"histsrv\"",
+          "dpkg -l | grep 'histsrv'",
+          "dpkg -l | grep -i histsrv",
+          "dpkg --list | grep histsrv",
+          "dpkg --list | grep \"histsrv\"",
+          "dpkg --list | grep 'histsrv'",
+          "dpkg -s histsrv",
+          "dpkg --status histsrv",
+          "dpkg -s histsrv | grep Version",
+          "dpkg -s histsrv | grep \"Version\"",
+          "dpkg -s histsrv | grep 'Version'",
+          "dpkg -s histsrv | grep -i version",
+          "dpkg --status histsrv | grep Version",
+          "dpkg-query -W histsrv",
+          "dpkg-query --show histsrv",
+          "dpkg-query -l histsrv",
+          "dpkg-query --list histsrv",
+          "dpkg-query -s histsrv",
+          "dpkg-query --status histsrv",
+          "dpkg-query -s histsrv | grep Version",
+          "dpkg-query -l | grep histsrv",
+          "sudo dpkg -l histsrv",
+          "sudo dpkg --list histsrv",
+          "sudo dpkg -l | grep histsrv",
+          "sudo dpkg -l | grep \"histsrv\"",
+          "sudo dpkg -l | grep 'histsrv'",
+          "sudo dpkg -l | grep -i histsrv",
+          "sudo dpkg --list | grep histsrv",
+          "sudo dpkg --list | grep \"histsrv\"",
+          "sudo dpkg --list | grep 'histsrv'",
+          "sudo dpkg -s histsrv",
+          "sudo dpkg --status histsrv",
+          "sudo dpkg -s histsrv | grep Version",
+          "sudo dpkg -s histsrv | grep \"Version\"",
+          "sudo dpkg -s histsrv | grep 'Version'",
+          "sudo dpkg -s histsrv | grep -i version",
+          "sudo dpkg --status histsrv | grep Version",
+          "sudo dpkg-query -W histsrv",
+          "sudo dpkg-query --show histsrv",
+          "sudo dpkg-query -l histsrv",
+          "sudo dpkg-query --list histsrv",
+          "sudo dpkg-query -s histsrv",
+          "sudo dpkg-query --status histsrv",
+          "sudo dpkg-query -s histsrv | grep Version",
+          "sudo dpkg-query -l | grep histsrv"
+        ],
+        "hit": [
+          "range"
+        ],
+        "svc": [
+          "systemctl status histsrv",
+          "systemctl status histsrv.service",
+          "systemctl status histsrv --no-pager",
+          "systemctl status histsrv.service --no-pager",
+          "systemctl --no-pager status histsrv",
+          "systemctl --no-pager status histsrv.service",
+          "systemctl status --no-pager histsrv",
+          "systemctl status --no-pager histsrv.service",
+          "systemctl status -l histsrv",
+          "systemctl status -l histsrv.service",
+          "systemctl status histsrv -l",
+          "systemctl -l status histsrv",
+          "systemctl is-active histsrv",
+          "systemctl is-active histsrv.service",
+          "sudo systemctl status histsrv",
+          "sudo systemctl status histsrv.service",
+          "sudo systemctl status histsrv --no-pager",
+          "sudo systemctl status histsrv.service --no-pager",
+          "sudo systemctl --no-pager status histsrv",
+          "sudo systemctl --no-pager status histsrv.service",
+          "sudo systemctl status --no-pager histsrv",
+          "sudo systemctl status --no-pager histsrv.service",
+          "sudo systemctl status -l histsrv",
+          "sudo systemctl status -l histsrv.service",
+          "sudo systemctl status histsrv -l",
+          "sudo systemctl -l status histsrv",
+          "sudo systemctl is-active histsrv",
+          "sudo systemctl is-active histsrv.service"
+        ],
+        "plan": [
+          "keep"
+        ]
+      }
+    },
+    "explanation": "The advisory lists 9.0.0 up to and including 9.2.3 as affected and 9.2.4 as the fix, so 9.2.1-3 sits inside the range and the host is affected. Reading only the two named end versions, treating the revision after the dash as a fix, or waiting for a scan would each give a wrong or empty answer, because the installed package already states its version. The service is running and listens on every interface, but the firewall allows the portal port only from the reporting segment, which is the advisory workaround, so exposure is reduced and not removed. The right handling records that control and schedules a tested update for the next window: installing untested software on a live historian can stop data collection, closing the finding hides a flaw that the allowed segment can still reach, and disconnecting the historian removes data that operations rely on.",
+    "partExplanations": {
+      "ver": "`dpkg -l histsrv` (or `dpkg -s histsrv`) shows the installed package and its version, here 9.2.1-3.",
+      "hit": "The advisory range runs from 9.0.0 up to and including 9.2.3, so 9.2.1-3 is inside it and below the fix.",
+      "svc": "`systemctl status histsrv` shows whether the service is active, which tells you the portal is live.",
+      "plan": "The firewall rule limits exposure but does not fix the flaw, so the update is tested and scheduled while the finding stays open."
+    },
+    "acronyms": [],
+    "searchTerm": "dpkg version advisory exposure triage",
+    "status": "approved"
   }
 ]

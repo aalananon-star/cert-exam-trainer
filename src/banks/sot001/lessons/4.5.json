@@ -127,5 +127,95 @@
       "why": "A set point write can look like normal protocol traffic, and no signature matches it. You need a sensor that reads the protocol and knows which writes are allowed for that controller."
     },
     "checkIds": ["so1-4-5-mcq-013", "so1-4-5-mcq-014", "so1-4-5-mcq-015", "so1-4-5-mcq-016", "so1-4-5-mcq-022"]
+  },
+  {
+    "id": "so1-4-purdue-levels",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "The Purdue levels and the industrial demilitarized zone",
+    "objectiveIds": ["4.5", "4.1"],
+    "meaning": [
+      "The Purdue model is a reference picture that sorts plant systems into levels, from the physical process at the bottom to the enterprise at the top. Where a device sits tells you what it does and which other levels it should talk to.",
+      "The map also shows where boundaries belong, above all between the plant side and the business side, in an industrial demilitarized zone. It is a guide for the design, not a guarantee that the design is safe."
+    ],
+    "rule": [
+      "Level 0 is the physical process: sensors and actuators. Level 1 is basic control: the programmable logic controllers (PLCs), remote terminal units (RTUs) and intelligent electronic devices (IEDs) that read inputs and set outputs. Level 2 is area supervisory control: the operator human-machine interfaces (HMIs) and local supervisory control and data acquisition (SCADA) software for one area.",
+      "Level 3 is site operations: the historian, the site servers and the manufacturing execution system (MES) for the whole plant. Level 4 is site business and logistics, such as scheduling and inventory. Level 5 is the enterprise. Levels 0 to 3 are the plant side, and levels 4 and 5 are the business side.",
+      "The industrial demilitarized zone (IDMZ) is drawn at level 3.5, between level 3 and level 4. It holds jump hosts, proxies, replication servers and similar brokers. It breaks the direct path between the two sides: a business system asks a broker in the zone for plant data and never opens a session straight to the plant side.",
+      "A flat network lets every device reach every other. A Purdue-style design aims for traffic that stays within its level or moves to the next one, with a controlled boundary at each step. A flow that would skip levels is blocked or brokered.",
+      "In the language of zones and conduits, a level or a group of levels becomes one or more zones, and each boundary becomes a conduit with its own rules. Splitting the plant this way is compartmentalization, and several boundaries in a row are defense in depth.",
+      "Treat the model as a reference, not a mandate. Cloud services, edge gateways and wireless devices often cross levels. A designer then groups assets into zones by what they need and places a conduit on each flow, which is more flexible than a fixed set of levels."
+    ],
+    "example": {
+      "intro": "Business staff want daily production figures. The historian is at level 3 and the reporting server is at level 4.",
+      "table": {
+        "caption": "Two designs for the same report",
+        "head": ["Design", "Path from the reporting server", "Result"],
+        "rows": [
+          [
+            "Direct session to the historian",
+            "Level 4 to level 3 with no stop between",
+            "The business side reaches the plant side directly"
+          ],
+          [
+            "Replica in the industrial demilitarized zone",
+            "Level 4 to a replica at level 3.5, which the historian copies to",
+            "Business staff never touch the plant side"
+          ]
+        ]
+      },
+      "steps": [
+        "A direct session from the reporting server to the historian would cross the plant and business boundary with no stop between.",
+        "The team adds a replication server at level 3.5. The historian copies to it, and the reporting server reads from that replica.",
+        "One conduit allows only the replication flow, and the other allows only report requests. A breach of the reporting server must now cross two controlled conduits to touch the historian."
+      ]
+    },
+    "trap": {
+      "wrong": "A device is protected by the level it sits at, so a cloud or edge service that crosses levels is safe once the model has a place for it.",
+      "why": "A level is a position on a map, not a security rating. The protection comes from the zone boundaries, the conduit rules and the controls the team places. Where a cloud or edge service crosses levels the model does not fit, so the designer groups the service into a zone of its own and controls every flow through conduits."
+    },
+    "checkIds": ["so1-4-5-mcq-023", "so1-4-5-mcq-024", "so1-4-5-mcq-025", "so1-4-1-mcq-024", "so1-4-5-mcq-011"]
+  },
+  {
+    "id": "so1-4-security-levels-zones",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Security levels for zones and conduits",
+    "objectiveIds": ["4.5"],
+    "meaning": [
+      "A zone groups assets that share security requirements, and a conduit is a communication path between zones. Not every zone needs the same strength of protection: a safety system and a visitor network face different harm.",
+      "The ISA/IEC 62443 series expresses the difference as a security level, a graded degree of protection against a graded attacker. A team sets a level for each zone and conduit, then checks the design against it."
+    ],
+    "rule": [
+      "A zone is a group of assets, physical or logical, that share the same security requirements. A conduit is the communication path between zones, with its own controls, such as a filter that allows only named flows. A zone does not have to match one subnet, because assets are grouped by what they need and not by address.",
+      "A security level grades protection against a graded attacker. The low end covers casual or accidental violation. Higher levels cover intentional attacks that need more skill, resources and motivation, up to determined attackers with extended resources and skills specific to control systems.",
+      "Three kinds of level answer three questions. The target level is what a zone or conduit needs, chosen from the risk assessment. The capability level is what a component or system can offer when set up as intended. The achieved level is what the finished installation shows when it is assessed.",
+      "The target is set for each zone and each conduit. A zone for a safety system, where a breach could hurt people, usually gets a higher target than a zone for office computers. A conduit gets its own target, because the path into a protected zone must not be its weak point.",
+      "The comparison drives the work. The team picks components whose capability meets the target, builds the installation, and checks that the achieved level reaches the target. A shortfall calls for added controls, a redesign or a recorded risk decision.",
+      "The level comes from the risk assessment, not from a brochure. A vendor datasheet states what the product can offer, which is a capability. It helps the team choose components and does not set the target. A higher target is also not automatically better, because each step costs money, effort and sometimes control timing."
+    ],
+    "example": {
+      "intro": "A plant has a safety system zone, a line control zone and a business zone. The risk assessment sets a target for each zone and for the conduit into the safety zone.",
+      "table": {
+        "caption": "Targets and what the chosen parts offer",
+        "head": ["Zone or conduit", "Target level", "Capability of chosen parts", "Verdict"],
+        "rows": [
+          ["Safety system zone", "3", "3", "Meets the target"],
+          ["Line control zone", "2", "2", "Meets the target"],
+          ["Business zone", "1", "2", "Above the target"],
+          ["Conduit into the safety zone", "3", "2", "Shortfall, so add controls"]
+        ]
+      },
+      "steps": [
+        "The team writes a target level for each zone and conduit from the risk assessment: the highest for the safety system zone and the lowest for the business zone.",
+        "It compares each target with the capability of the chosen parts and finds that the conduit into the safety zone falls short, so it adds a filtering device and a tighter allow list there.",
+        "After installation an assessor checks the achieved level of each zone and conduit against its target, and the team records any gap and the decision on it."
+      ]
+    },
+    "trap": {
+      "wrong": "The whole plant gets one security level, and it is the level printed in the vendor brochure for the controller.",
+      "why": "One level for the whole plant overprotects the office and underprotects the safety system, because the zones face different harm. A brochure states a capability, which is what the product can offer. The target for each zone and conduit comes from the risk assessment, and the achieved level is checked on the finished installation."
+    },
+    "checkIds": ["so1-4-5-mcq-026", "so1-4-5-mcq-027", "so1-4-5-mcq-028", "so1-4-5-mcq-018", "so1-4-5-mcq-008"]
   }
 ]

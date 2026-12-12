@@ -1264,5 +1264,211 @@
     "acronyms": [],
     "searchTerm": "safety control before task",
     "status": "approved"
+  },
+  {
+    "id": "so1-1-1-hotspot-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "1.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A pump skid is to be opened for a seal repair, and the picture shows what is on it. Select all energy sources that must be isolated, locked out or released before the work starts.",
+    "payload": {
+      "width": 480,
+      "height": 310,
+      "nodes": [
+        {
+          "id": "legend",
+          "x": 10,
+          "y": 10,
+          "w": 460,
+          "h": 40,
+          "text": "Pump skid, seal repair: what is on the skid"
+        },
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "text": "Local stop pushbutton"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "text": "Discharge (outlet) isolation valve"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "text": "Green run pilot lamp on the panel"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "text": "Motor feeder disconnect switch"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "text": "Tag board with spare padlocks"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "text": "Flow rate display on the skid panel"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "text": "Suction (inlet) isolation valve"
+        },
+        {
+          "id": "n8",
+          "x": 250,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "text": "Instrument tag labels on the pipework"
+        },
+        {
+          "id": "n9",
+          "x": 10,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "text": "Pressure trapped in the pump casing"
+        },
+        {
+          "id": "n10",
+          "x": 250,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "text": "Pump data plate on the casing"
+        }
+      ],
+      "spots": [
+        {
+          "id": "stop",
+          "x": 10,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "name": "Local stop pushbutton"
+        },
+        {
+          "id": "outlet",
+          "x": 250,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "name": "Discharge (outlet) isolation valve"
+        },
+        {
+          "id": "lamp",
+          "x": 10,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "name": "Green run pilot lamp on the panel"
+        },
+        {
+          "id": "disc",
+          "x": 250,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "name": "Motor feeder disconnect switch"
+        },
+        {
+          "id": "tagboard",
+          "x": 10,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "name": "Tag board with spare padlocks"
+        },
+        {
+          "id": "display",
+          "x": 250,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "name": "Flow rate display on the skid panel"
+        },
+        {
+          "id": "inlet",
+          "x": 10,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "name": "Suction (inlet) isolation valve"
+        },
+        {
+          "id": "labels",
+          "x": 250,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "name": "Instrument tag labels on the pipework"
+        },
+        {
+          "id": "trap",
+          "x": 10,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "name": "Pressure trapped in the pump casing"
+        },
+        {
+          "id": "plate",
+          "x": 250,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "name": "Pump data plate on the casing"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "outlet",
+        "disc",
+        "inlet",
+        "trap"
+      ]
+    },
+    "explanation": "Lockout/tagout covers every source of hazardous energy: the electrical feed through its disconnect, the liquid supply through the suction and discharge valves, and pressure left trapped in the casing, which must be bled off and verified. A pilot lamp, a stop pushbutton and a flow display only show or command the process and isolate nothing. The tag board holds locks but is not an energy source, and a data plate and instrument labels are only information.",
+    "partExplanations": {
+      "disc": "Opening and locking the feeder disconnect removes the electrical energy that can start the motor.",
+      "inlet": "A locked suction valve stops liquid and pressure from entering the pump.",
+      "outlet": "A locked discharge valve stops liquid and pressure from flowing back into the pump.",
+      "trap": "Trapped pressure is stored energy and must be bled off and checked at zero before the casing is opened."
+    },
+    "acronyms": [],
+    "searchTerm": "lockout tagout energy sources",
+    "status": "approved"
   }
 ]

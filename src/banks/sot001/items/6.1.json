@@ -1246,5 +1246,191 @@
     "acronyms": [],
     "searchTerm": "framework element choose situation",
     "status": "approved"
+  },
+  {
+    "id": "so1-6-1-diagram-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "6.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A plant sets up an incident command structure in the ICS4ICS style for a cyber event that touches the process. The incident commander is drawn at the top. For fields 1 to 6, choose the role that fills each numbered position, using the duty given.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "cmd",
+          "x": 225,
+          "y": 14,
+          "w": 150,
+          "h": 50,
+          "text": "Incident commander"
+        },
+        {
+          "id": "n1",
+          "x": 30,
+          "y": 14,
+          "w": 130,
+          "h": 50
+        },
+        {
+          "id": "n2",
+          "x": 440,
+          "y": 14,
+          "w": 130,
+          "h": 50
+        },
+        {
+          "id": "n3",
+          "x": 5,
+          "y": 150,
+          "w": 125,
+          "h": 70
+        },
+        {
+          "id": "n4",
+          "x": 160,
+          "y": 150,
+          "w": 125,
+          "h": 70
+        },
+        {
+          "id": "n5",
+          "x": 315,
+          "y": 150,
+          "w": 125,
+          "h": 70
+        },
+        {
+          "id": "n6",
+          "x": 470,
+          "y": 150,
+          "w": 125,
+          "h": 70
+        }
+      ],
+      "edges": [
+        {
+          "from": "cmd",
+          "to": "n1"
+        },
+        {
+          "from": "cmd",
+          "to": "n2"
+        },
+        {
+          "from": "cmd",
+          "to": "n3"
+        },
+        {
+          "from": "cmd",
+          "to": "n4"
+        },
+        {
+          "from": "cmd",
+          "to": "n5"
+        },
+        {
+          "from": "cmd",
+          "to": "n6"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 78,
+          "y": 22,
+          "name": "Command staff: can stop work that endangers people"
+        },
+        {
+          "id": "z2",
+          "x": 488,
+          "y": 22,
+          "name": "Command staff: the one contact for the regulator and partner agencies"
+        },
+        {
+          "id": "z3",
+          "x": 50,
+          "y": 168,
+          "name": "Section: leads the teams doing the hands-on response"
+        },
+        {
+          "id": "z4",
+          "x": 205,
+          "y": 168,
+          "name": "Section: keeps the situation picture and drafts the next plan"
+        },
+        {
+          "id": "z5",
+          "x": 360,
+          "y": 168,
+          "name": "Section: supplies tools, spares and relief crews"
+        },
+        {
+          "id": "z6",
+          "x": 515,
+          "y": 168,
+          "name": "Section: tracks cost, contracts and responder hours"
+        }
+      ],
+      "labels": [
+        {
+          "id": "logistics",
+          "text": "Logistics section chief"
+        },
+        {
+          "id": "pio",
+          "text": "Public information officer"
+        },
+        {
+          "id": "safety",
+          "text": "Safety officer"
+        },
+        {
+          "id": "finance",
+          "text": "Finance and administration section chief"
+        },
+        {
+          "id": "operations",
+          "text": "Operations section chief"
+        },
+        {
+          "id": "liaison",
+          "text": "Liaison officer"
+        },
+        {
+          "id": "planning",
+          "text": "Planning section chief"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "safety",
+        "z2": "liaison",
+        "z3": "operations",
+        "z4": "planning",
+        "z5": "logistics",
+        "z6": "finance"
+      }
+    },
+    "explanation": "The incident commander holds the authority and sets the objectives. The safety officer and the liaison officer are command staff who report straight to the commander: one can stop unsafe work, the other is the single door for outside agencies. The four sections do the work: operations leads the response teams, planning keeps the situation picture and drafts the plan, logistics supplies people and equipment, and finance and administration track cost. A public information officer speaks to the media and the public, so that role is not the regulator's contact.",
+    "partExplanations": {
+      "z1": "The safety officer reports to the commander and can stop a step that endangers people.",
+      "z2": "The liaison officer is the single contact for the regulator and partner agencies.",
+      "z3": "The operations section chief leads the teams that isolate, remove and restore.",
+      "z4": "The planning section chief keeps the situation picture and drafts the next plan.",
+      "z5": "The logistics section chief supplies tools, spares and relief crews.",
+      "z6": "The finance and administration section chief tracks cost, contracts and hours."
+    },
+    "acronyms": [
+      "ICS4ICS"
+    ],
+    "searchTerm": "incident command structure roles chart",
+    "status": "approved"
   }
 ]

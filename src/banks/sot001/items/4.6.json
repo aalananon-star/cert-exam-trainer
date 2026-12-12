@@ -1356,5 +1356,396 @@
     "acronyms": [],
     "searchTerm": "access review table plant accounts",
     "status": "approved"
+  },
+  {
+    "id": "so1-4-6-hotspot-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-hotspot",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Plant policy: no default passwords, no shared accounts, no interactive login for service accounts, and no daily use of privileged accounts. Select the four accounts in the list that break the policy.",
+    "payload": {
+      "width": 480,
+      "height": 310,
+      "nodes": [
+        {
+          "id": "legend",
+          "x": 10,
+          "y": 10,
+          "w": 460,
+          "h": 40,
+          "text": "Plant account list: account | type | note"
+        },
+        {
+          "id": "n1",
+          "x": 10,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "text": "svc-hist | service | interactive login: yes"
+        },
+        {
+          "id": "n2",
+          "x": 250,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "text": "hmi-local | local | unique password, rotated"
+        },
+        {
+          "id": "n3",
+          "x": 10,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "text": "adm-rkim | privileged | used every shift"
+        },
+        {
+          "id": "n4",
+          "x": 250,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "text": "eng-pkaur | individual | read-only role"
+        },
+        {
+          "id": "n5",
+          "x": 10,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "text": "op-jlee | individual | own password, MFA"
+        },
+        {
+          "id": "n6",
+          "x": 250,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "text": "shift-lead | individual | one user, own badge"
+        },
+        {
+          "id": "n7",
+          "x": 10,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "text": "adm-tmoore | privileged | change windows only"
+        },
+        {
+          "id": "n8",
+          "x": 250,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "text": "svc-backup | service | interactive login: no"
+        },
+        {
+          "id": "n9",
+          "x": 10,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "text": "ctrl-room | shared | used by four operators"
+        },
+        {
+          "id": "n10",
+          "x": 250,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "text": "plcadmin | local | factory default password"
+        }
+      ],
+      "spots": [
+        {
+          "id": "svc_hist",
+          "x": 10,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "name": "svc-hist | service | interactive login: yes"
+        },
+        {
+          "id": "hmi_local",
+          "x": 250,
+          "y": 60,
+          "w": 220,
+          "h": 40,
+          "name": "hmi-local | local | unique password, rotated"
+        },
+        {
+          "id": "adm_rkim",
+          "x": 10,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "name": "adm-rkim | privileged | used every shift"
+        },
+        {
+          "id": "eng_pkaur",
+          "x": 250,
+          "y": 110,
+          "w": 220,
+          "h": 40,
+          "name": "eng-pkaur | individual | read-only role"
+        },
+        {
+          "id": "op_jlee",
+          "x": 10,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "name": "op-jlee | individual | own password, MFA"
+        },
+        {
+          "id": "shift_lead",
+          "x": 250,
+          "y": 160,
+          "w": 220,
+          "h": 40,
+          "name": "shift-lead | individual | one user, own badge"
+        },
+        {
+          "id": "adm_tmoore",
+          "x": 10,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "name": "adm-tmoore | privileged | change windows only"
+        },
+        {
+          "id": "svc_backup",
+          "x": 250,
+          "y": 210,
+          "w": 220,
+          "h": 40,
+          "name": "svc-backup | service | interactive login: no"
+        },
+        {
+          "id": "ctrl_room",
+          "x": 10,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "name": "ctrl-room | shared | used by four operators"
+        },
+        {
+          "id": "plcadmin",
+          "x": 250,
+          "y": 260,
+          "w": 220,
+          "h": 40,
+          "name": "plcadmin | local | factory default password"
+        }
+      ]
+    },
+    "answer": {
+      "selected": [
+        "svc_hist",
+        "adm_rkim",
+        "ctrl_room",
+        "plcadmin"
+      ]
+    },
+    "explanation": "Four accounts break the policy: a local account still on its factory password, a shared control room account, a service account that logs in interactively, and a privileged account used every shift. The lookalikes pass: a local account with a unique rotated password, a badge-linked account with a single user, a service account limited to non-interactive use, and a privileged account used only in change windows. The individual accounts with their own password, multifactor authentication or a read-only role break no rule.",
+    "partExplanations": {
+      "plcadmin": "A factory default password is public knowledge and breaks the no-defaults rule.",
+      "ctrl_room": "An account used by four operators hides who did what and breaks the no-shared rule.",
+      "svc_hist": "A service account should run jobs only, so an interactive login breaks the rule.",
+      "adm_rkim": "A privileged account used every shift should give way to an ordinary account for daily work."
+    },
+    "acronyms": [
+      "MFA"
+    ],
+    "searchTerm": "account review default shared service privileged",
+    "status": "approved"
+  },
+  {
+    "id": "so1-4-6-terminal-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "4.6"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A plant jump box, `jump01.plant.example`, lets vendor staff reach the historian. An audit says the vendor staff share one account named `vendor`. Review the terminal, then complete each step.",
+    "payload": {
+      "output": [
+        "admin@jump01:~$ last -n 6 vendor",
+        "vendor   pts/0        198.51.100.14    Tue Dec  8 06:58   still logged in",
+        "vendor   pts/1        203.0.113.50     Tue Dec  8 06:41 - 07:26  (00:45)",
+        "vendor   pts/0        192.0.2.77       Mon Dec  7 22:10 - 23:02  (00:52)",
+        "vendor   pts/2        198.51.100.14    Mon Dec  7 14:03 - 14:31  (00:28)",
+        "vendor   pts/1        203.0.113.9      Fri Dec  4 09:15 - 11:40  (02:25)",
+        "vendor   pts/0        192.0.2.77       Thu Dec  3 18:47 - 19:20  (00:33)",
+        "",
+        "wtmp begins Mon Nov  2 03:11:09 2026",
+        "admin@jump01:~$ sudo passwd -S vendor",
+        "vendor P 2025-03-11 0 99999 7 -1"
+      ],
+      "steps": [
+        {
+          "id": "history",
+          "label": "What does the sign-in history show?",
+          "options": [
+            {
+              "id": "guessing",
+              "text": "A password-guessing attack, shown by repeated failed attempts from one address"
+            },
+            {
+              "id": "shared",
+              "text": "A shared account used from four addresses, with two sessions open at once"
+            },
+            {
+              "id": "traveler",
+              "text": "One engineer who travels between sites and signs in from each of them"
+            },
+            {
+              "id": "old",
+              "text": "Old records, because the account is already locked and nobody can sign in"
+            }
+          ]
+        },
+        {
+          "id": "status",
+          "label": "What does the status line show about the password of vendor?",
+          "options": [
+            {
+              "id": "locked",
+              "text": "It is locked, so the sign-ins above cannot be happening at this moment"
+            },
+            {
+              "id": "nopass",
+              "text": "It has no password at all, so anyone can sign in without typing one"
+            },
+            {
+              "id": "today",
+              "text": "It was changed today, so the history above is out of date and can be ignored"
+            },
+            {
+              "id": "stale",
+              "text": "It is active, unchanged since March 2025, and set never to expire"
+            }
+          ]
+        },
+        {
+          "id": "lock",
+          "label": "Type a command that locks the password of the account vendor"
+        },
+        {
+          "id": "control",
+          "label": "Which control should replace the shared account?",
+          "options": [
+            {
+              "id": "named",
+              "text": "A named account per vendor engineer, used through the jump box with a second factor"
+            },
+            {
+              "id": "longer",
+              "text": "A longer shared password that is changed each quarter and sent to the whole vendor team"
+            },
+            {
+              "id": "second",
+              "text": "A second shared account, so that the day and night teams stop sharing a single login"
+            },
+            {
+              "id": "keyfile",
+              "text": "A shared key file that lets the vendor team sign in without any password at all"
+            }
+          ]
+        },
+        {
+          "id": "jump",
+          "label": "Type one ssh command that lets the engineer rmoreno reach hist-01.plant.example as the local user ops through the jump box jump01.plant.example"
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "history": [
+          "shared"
+        ],
+        "status": [
+          "stale"
+        ],
+        "lock": [
+          "passwd -l vendor",
+          "passwd --lock vendor",
+          "passwd vendor -l",
+          "passwd vendor --lock",
+          "/usr/bin/passwd -l vendor",
+          "/usr/bin/passwd --lock vendor",
+          "usermod -L vendor",
+          "usermod --lock vendor",
+          "/usr/sbin/usermod -L vendor",
+          "/usr/sbin/usermod --lock vendor",
+          "usermod -L -e 1 vendor",
+          "usermod -e 1 -L vendor",
+          "usermod -L --expiredate 1 vendor",
+          "usermod --lock --expiredate 1 vendor",
+          "sudo passwd -l vendor",
+          "sudo passwd --lock vendor",
+          "sudo passwd vendor -l",
+          "sudo passwd vendor --lock",
+          "sudo /usr/bin/passwd -l vendor",
+          "sudo /usr/bin/passwd --lock vendor",
+          "sudo usermod -L vendor",
+          "sudo usermod --lock vendor",
+          "sudo /usr/sbin/usermod -L vendor",
+          "sudo /usr/sbin/usermod --lock vendor",
+          "sudo usermod -L -e 1 vendor",
+          "sudo usermod -e 1 -L vendor",
+          "sudo usermod -L --expiredate 1 vendor",
+          "sudo usermod --lock --expiredate 1 vendor"
+        ],
+        "control": [
+          "named"
+        ],
+        "jump": [
+          "ssh -J rmoreno@jump01.plant.example ops@hist-01.plant.example",
+          "ssh ops@hist-01.plant.example -J rmoreno@jump01.plant.example",
+          "ssh -J rmoreno@jump01.plant.example -l ops hist-01.plant.example",
+          "ssh -l ops -J rmoreno@jump01.plant.example hist-01.plant.example",
+          "ssh -o ProxyJump=rmoreno@jump01.plant.example ops@hist-01.plant.example",
+          "ssh -o ProxyJump=rmoreno@jump01.plant.example -l ops hist-01.plant.example",
+          "ssh -J jump01.plant.example ops@hist-01.plant.example",
+          "ssh ops@hist-01.plant.example -J jump01.plant.example",
+          "ssh -J jump01.plant.example -l ops hist-01.plant.example",
+          "ssh -l ops -J jump01.plant.example hist-01.plant.example",
+          "ssh -o ProxyJump=jump01.plant.example ops@hist-01.plant.example",
+          "ssh -o ProxyJump=jump01.plant.example -l ops hist-01.plant.example",
+          "ssh -J rmoreno@jump01 ops@hist-01.plant.example",
+          "ssh ops@hist-01.plant.example -J rmoreno@jump01",
+          "ssh -J rmoreno@jump01 -l ops hist-01.plant.example",
+          "ssh -l ops -J rmoreno@jump01 hist-01.plant.example",
+          "ssh -o ProxyJump=rmoreno@jump01 ops@hist-01.plant.example",
+          "ssh -o ProxyJump=rmoreno@jump01 -l ops hist-01.plant.example",
+          "ssh -J jump01 ops@hist-01.plant.example",
+          "ssh ops@hist-01.plant.example -J jump01",
+          "ssh -J jump01 -l ops hist-01.plant.example",
+          "ssh -l ops -J jump01 hist-01.plant.example",
+          "ssh -o ProxyJump=jump01 ops@hist-01.plant.example",
+          "ssh -o ProxyJump=jump01 -l ops hist-01.plant.example"
+        ]
+      }
+    },
+    "explanation": "The history shows one account used from four addresses with two sessions open at once, so several people share it and no record names who did what. `passwd -S` reports `P`, a usable password, last changed in March 2025 with a maximum age of 99999 days, so the credential is old, widely known and never expires. `sudo passwd -l vendor` locks the password, which stops password sign-in; an authorized key can still work and the open session stays up, so the account should also be expired and the session ended. The lasting fix is a named account for each vendor engineer, reached through the jump box with a second factor and recorded sessions, while a longer shared password, a second shared account or a shared key file keep the same gap in attribution. `ssh -J` sends the connection through the jump box in one command, so each engineer signs in as themselves.",
+    "partExplanations": {
+      "history": "Four addresses and two overlapping sessions mean that more than one person uses the account.",
+      "status": "`P` marks a usable password, and a maximum age of `99999` days means it never expires.",
+      "lock": "`passwd -l` or `usermod -L` locks the password so that it can no longer be used to sign in.",
+      "control": "Individual accounts with a second factor make every action traceable to one person.",
+      "jump": "`ssh -J` passes the connection through the jump box so that the engineer signs in with a named account."
+    },
+    "acronyms": [],
+    "searchTerm": "lock shared jump box account",
+    "status": "approved"
   }
 ]

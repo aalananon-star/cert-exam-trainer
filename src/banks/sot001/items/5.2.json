@@ -1309,5 +1309,526 @@
     "acronyms": [],
     "searchTerm": "alert triage steps order",
     "status": "approved"
+  },
+  {
+    "id": "so1-5-2-diagram-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-diagram",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Six devices in a plant each send one kind of data to a central log collector. The numbered boxes mark the six feeds. For fields 1 to 6, choose the data set that each feed carries.",
+    "payload": {
+      "width": 600,
+      "height": 260,
+      "nodes": [
+        {
+          "id": "d1",
+          "x": 10,
+          "y": 4,
+          "w": 180,
+          "h": 38,
+          "text": "Mirror-port switch"
+        },
+        {
+          "id": "d2",
+          "x": 10,
+          "y": 46,
+          "w": 180,
+          "h": 38,
+          "text": "Zone-edge firewall"
+        },
+        {
+          "id": "d3",
+          "x": 10,
+          "y": 88,
+          "w": 180,
+          "h": 38,
+          "text": "Controller (PLC)"
+        },
+        {
+          "id": "d4",
+          "x": 10,
+          "y": 130,
+          "w": 180,
+          "h": 38,
+          "text": "Authentication server"
+        },
+        {
+          "id": "d5",
+          "x": 10,
+          "y": 172,
+          "w": 180,
+          "h": 38,
+          "text": "Historian"
+        },
+        {
+          "id": "d6",
+          "x": 10,
+          "y": 214,
+          "w": 180,
+          "h": 38,
+          "text": "Engineering workstation"
+        },
+        {
+          "id": "f1",
+          "x": 260,
+          "y": 4,
+          "w": 70,
+          "h": 38
+        },
+        {
+          "id": "f2",
+          "x": 260,
+          "y": 46,
+          "w": 70,
+          "h": 38
+        },
+        {
+          "id": "f3",
+          "x": 260,
+          "y": 88,
+          "w": 70,
+          "h": 38
+        },
+        {
+          "id": "f4",
+          "x": 260,
+          "y": 130,
+          "w": 70,
+          "h": 38
+        },
+        {
+          "id": "f5",
+          "x": 260,
+          "y": 172,
+          "w": 70,
+          "h": 38
+        },
+        {
+          "id": "f6",
+          "x": 260,
+          "y": 214,
+          "w": 70,
+          "h": 38
+        },
+        {
+          "id": "col",
+          "x": 420,
+          "y": 4,
+          "w": 170,
+          "h": 248,
+          "text": "Central log collector"
+        }
+      ],
+      "edges": [
+        {
+          "from": "d1",
+          "to": "f1"
+        },
+        {
+          "from": "d2",
+          "to": "f2"
+        },
+        {
+          "from": "d3",
+          "to": "f3"
+        },
+        {
+          "from": "d4",
+          "to": "f4"
+        },
+        {
+          "from": "d5",
+          "to": "f5"
+        },
+        {
+          "from": "d6",
+          "to": "f6"
+        },
+        {
+          "from": "f1",
+          "to": "col"
+        },
+        {
+          "from": "f2",
+          "to": "col"
+        },
+        {
+          "from": "f3",
+          "to": "col"
+        },
+        {
+          "from": "f4",
+          "to": "col"
+        },
+        {
+          "from": "f5",
+          "to": "col"
+        },
+        {
+          "from": "f6",
+          "to": "col"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "x": 278,
+          "y": 6,
+          "name": "Mirror-port switch: a passive copy of the traffic"
+        },
+        {
+          "id": "z2",
+          "x": 278,
+          "y": 48,
+          "name": "Zone-edge firewall: its decision on each session"
+        },
+        {
+          "id": "z3",
+          "x": 278,
+          "y": 90,
+          "name": "Controller: edits to its program and set points"
+        },
+        {
+          "id": "z4",
+          "x": 278,
+          "y": 132,
+          "name": "Authentication server: who signed in and what they got"
+        },
+        {
+          "id": "z5",
+          "x": 278,
+          "y": 174,
+          "name": "Historian: stored values from the process"
+        },
+        {
+          "id": "z6",
+          "x": 278,
+          "y": 216,
+          "name": "Engineering workstation: its agent's record of host activity"
+        }
+      ],
+      "labels": [
+        {
+          "id": "edr",
+          "text": "EDR telemetry"
+        },
+        {
+          "id": "router",
+          "text": "Edge router syslog"
+        },
+        {
+          "id": "process",
+          "text": "Process log"
+        },
+        {
+          "id": "capture",
+          "text": "Packet capture"
+        },
+        {
+          "id": "badge",
+          "text": "Badge reader log"
+        },
+        {
+          "id": "aaa",
+          "text": "AAA access log"
+        },
+        {
+          "id": "change",
+          "text": "Change log"
+        },
+        {
+          "id": "firewall",
+          "text": "Firewall log"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "z1": "capture",
+        "z2": "firewall",
+        "z3": "change",
+        "z4": "aaa",
+        "z5": "process",
+        "z6": "edr"
+      }
+    },
+    "explanation": "Each device supplies the data set that only it can record. A mirror port gives a packet capture, the zone-edge firewall gives its firewall log, and the controller gives a change log of edits to its program and set points. The authentication server gives the AAA access log, the historian keeps the process log of values over time, and the agent on the engineering workstation sends EDR telemetry. An edge router syslog and a badge reader log are real sources, but no router or card reader feeds this collector.",
+    "partExplanations": {
+      "z1": "A mirror port copies the traffic, so the feed is a packet capture.",
+      "z2": "The firewall records its allow or deny decision for each session in its own log.",
+      "z3": "The controller's change log records edits to its program, mode and set points.",
+      "z4": "The AAA server records who signed in and what rights it granted, in the access log.",
+      "z5": "The historian archives the values the process produced, which is the process log.",
+      "z6": "The agent on the workstation reports host activity and alerts as EDR telemetry."
+    },
+    "acronyms": [
+      "AAA",
+      "EDR",
+      "PLC"
+    ],
+    "searchTerm": "plant log data sources collector",
+    "status": "approved"
+  },
+  {
+    "id": "so1-5-2-terminal-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "5.2"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 4,
+    "stem": "A mirror port copies the traffic of a pump station network into `plant.pcap`. Read the asset roles and the first packets of the capture, then complete each step to find which host is writing to the controller.",
+    "payload": {
+      "output": [
+        "$ cat asset-roles.txt",
+        "192.0.2.20  hmi-01.plant.example     operator HMI: reads values, writes set points",
+        "192.0.2.30  hist-01.plant.example    historian: reads values only",
+        "192.0.2.45  eng-ws-02.plant.example  engineering workstation: program changes, by ticket",
+        "192.0.2.60  plc-07.plant.example     pump station controller",
+        "",
+        "$ tshark -r plant.pcap -c 14",
+        "    1  0.000000  192.0.2.20 → 192.0.2.60   Modbus/TCP   66 Query: Trans:  4401; Unit:   1, Func:   3: Read Holding Registers",
+        "    2  0.004212  192.0.2.60 → 192.0.2.20   Modbus/TCP   83 Response: Trans:  4401; Unit:   1, Func:   3: Read Holding Registers",
+        "    3  0.998740  192.0.2.30 → 192.0.2.60   Modbus/TCP   66 Query: Trans:  9120; Unit:   1, Func:   3: Read Holding Registers",
+        "    4  1.003115  192.0.2.60 → 192.0.2.30   Modbus/TCP   83 Response: Trans:  9120; Unit:   1, Func:   3: Read Holding Registers",
+        "    5  1.512906  192.0.2.20 → 192.0.2.60   Modbus/TCP   66 Query: Trans:  4402; Unit:   1, Func:   6: Write Single Register",
+        "    6  1.516381  192.0.2.60 → 192.0.2.20   Modbus/TCP   66 Response: Trans:  4402; Unit:   1, Func:   6: Write Single Register",
+        "    7  1.997301  192.0.2.30 → 192.0.2.60   Modbus/TCP   66 Query: Trans:  9121; Unit:   1, Func:   3: Read Holding Registers",
+        "    8  2.001688  192.0.2.60 → 192.0.2.30   Modbus/TCP   83 Response: Trans:  9121; Unit:   1, Func:   3: Read Holding Registers",
+        "    9  2.411338  192.0.2.30 → 192.0.2.60   Modbus/TCP   66 Query: Trans:  9122; Unit:   1, Func:   6: Write Single Register",
+        "   10  2.415872  192.0.2.60 → 192.0.2.30   Modbus/TCP   66 Response: Trans:  9122; Unit:   1, Func:   6: Write Single Register",
+        "   11  2.996455  192.0.2.30 → 192.0.2.60   Modbus/TCP   66 Query: Trans:  9123; Unit:   1, Func:   3: Read Holding Registers",
+        "   12  3.000912  192.0.2.60 → 192.0.2.30   Modbus/TCP   83 Response: Trans:  9123; Unit:   1, Func:   3: Read Holding Registers",
+        "   13  3.341775  192.0.2.30 → 192.0.2.60   Modbus/TCP   66 Query: Trans:  9124; Unit:   1, Func:   6: Write Single Register",
+        "   14  3.345920  192.0.2.60 → 192.0.2.30   Modbus/TCP   66 Response: Trans:  9124; Unit:   1, Func:   6: Write Single Register"
+      ],
+      "steps": [
+        {
+          "id": "filter",
+          "label": "Type a tshark command that reads plant.pcap and shows only the packets whose Modbus function code equals 6"
+        },
+        {
+          "id": "all",
+          "label": "A filter for code 6 alone misses other writes. Choose the display filter that shows every basic write request: single and multiple coils and registers",
+          "options": [
+            {
+              "id": "reads",
+              "text": "modbus.func_code in {1 2 3 4}"
+            },
+            {
+              "id": "mix",
+              "text": "modbus.func_code == 6 or modbus.func_code == 3"
+            },
+            {
+              "id": "half",
+              "text": "modbus.func_code in {3 4 6 16}"
+            },
+            {
+              "id": "writes",
+              "text": "modbus.func_code in {5 6 15 16}"
+            }
+          ]
+        },
+        {
+          "id": "src",
+          "label": "Choose the host that sent write requests outside its role",
+          "options": [
+            {
+              "id": "hmi",
+              "text": "hmi-01.plant.example, 192.0.2.20: the operator HMI"
+            },
+            {
+              "id": "hist",
+              "text": "hist-01.plant.example, 192.0.2.30: the historian"
+            },
+            {
+              "id": "eng",
+              "text": "eng-ws-02.plant.example, 192.0.2.45: the engineering workstation"
+            },
+            {
+              "id": "plc",
+              "text": "plc-07.plant.example, 192.0.2.60: the pump station controller"
+            }
+          ]
+        },
+        {
+          "id": "act",
+          "label": "Choose the best next action",
+          "options": [
+            {
+              "id": "alert",
+              "text": "Tell operations, check the controller value against its set point, then isolate hist-01"
+            },
+            {
+              "id": "off",
+              "text": "Power off plc-07 until the cause is known, so that no more writes can reach the pump station"
+            },
+            {
+              "id": "reboot",
+              "text": "Reboot hist-01 at once to stop the writes, even though that also clears what its memory holds"
+            },
+            {
+              "id": "exclude",
+              "text": "Add hist-01 to the capture exclusions so that its writes stop showing up in the filter output"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "filter": [
+          "tshark -r plant.pcap -Y \"modbus.func_code == 6\"",
+          "tshark -Y \"modbus.func_code == 6\" -r plant.pcap",
+          "tshark -n -r plant.pcap -Y \"modbus.func_code == 6\"",
+          "tshark -nr plant.pcap -Y \"modbus.func_code == 6\"",
+          "tshark -r plant.pcap -n -Y \"modbus.func_code == 6\"",
+          "tshark -r plant.pcap -Y \"modbus.func_code == 6\" -n",
+          "tshark -r plant.pcap -Y 'modbus.func_code == 6'",
+          "tshark -Y 'modbus.func_code == 6' -r plant.pcap",
+          "tshark -n -r plant.pcap -Y 'modbus.func_code == 6'",
+          "tshark -nr plant.pcap -Y 'modbus.func_code == 6'",
+          "tshark -r plant.pcap -n -Y 'modbus.func_code == 6'",
+          "tshark -r plant.pcap -Y 'modbus.func_code == 6' -n",
+          "tshark -r plant.pcap -Y \"modbus.func_code==6\"",
+          "tshark -Y \"modbus.func_code==6\" -r plant.pcap",
+          "tshark -n -r plant.pcap -Y \"modbus.func_code==6\"",
+          "tshark -nr plant.pcap -Y \"modbus.func_code==6\"",
+          "tshark -r plant.pcap -n -Y \"modbus.func_code==6\"",
+          "tshark -r plant.pcap -Y \"modbus.func_code==6\" -n",
+          "tshark -r plant.pcap -Y 'modbus.func_code==6'",
+          "tshark -Y 'modbus.func_code==6' -r plant.pcap",
+          "tshark -n -r plant.pcap -Y 'modbus.func_code==6'",
+          "tshark -nr plant.pcap -Y 'modbus.func_code==6'",
+          "tshark -r plant.pcap -n -Y 'modbus.func_code==6'",
+          "tshark -r plant.pcap -Y 'modbus.func_code==6' -n",
+          "tshark -r plant.pcap -Y modbus.func_code==6",
+          "tshark -Y modbus.func_code==6 -r plant.pcap",
+          "tshark -n -r plant.pcap -Y modbus.func_code==6",
+          "tshark -nr plant.pcap -Y modbus.func_code==6",
+          "tshark -r plant.pcap -n -Y modbus.func_code==6",
+          "tshark -r plant.pcap -Y modbus.func_code==6 -n",
+          "tshark -r ./plant.pcap -Y \"modbus.func_code == 6\"",
+          "tshark -Y \"modbus.func_code == 6\" -r ./plant.pcap",
+          "tshark -n -r ./plant.pcap -Y \"modbus.func_code == 6\"",
+          "tshark -nr ./plant.pcap -Y \"modbus.func_code == 6\"",
+          "tshark -r ./plant.pcap -n -Y \"modbus.func_code == 6\"",
+          "tshark -r ./plant.pcap -Y \"modbus.func_code == 6\" -n",
+          "tshark -r ./plant.pcap -Y 'modbus.func_code == 6'",
+          "tshark -Y 'modbus.func_code == 6' -r ./plant.pcap",
+          "tshark -n -r ./plant.pcap -Y 'modbus.func_code == 6'",
+          "tshark -nr ./plant.pcap -Y 'modbus.func_code == 6'",
+          "tshark -r ./plant.pcap -n -Y 'modbus.func_code == 6'",
+          "tshark -r ./plant.pcap -Y 'modbus.func_code == 6' -n",
+          "tshark -r ./plant.pcap -Y \"modbus.func_code==6\"",
+          "tshark -Y \"modbus.func_code==6\" -r ./plant.pcap",
+          "tshark -n -r ./plant.pcap -Y \"modbus.func_code==6\"",
+          "tshark -nr ./plant.pcap -Y \"modbus.func_code==6\"",
+          "tshark -r ./plant.pcap -n -Y \"modbus.func_code==6\"",
+          "tshark -r ./plant.pcap -Y \"modbus.func_code==6\" -n",
+          "tshark -r ./plant.pcap -Y 'modbus.func_code==6'",
+          "tshark -Y 'modbus.func_code==6' -r ./plant.pcap",
+          "tshark -n -r ./plant.pcap -Y 'modbus.func_code==6'",
+          "tshark -nr ./plant.pcap -Y 'modbus.func_code==6'",
+          "tshark -r ./plant.pcap -n -Y 'modbus.func_code==6'",
+          "tshark -r ./plant.pcap -Y 'modbus.func_code==6' -n",
+          "tshark -r ./plant.pcap -Y modbus.func_code==6",
+          "tshark -Y modbus.func_code==6 -r ./plant.pcap",
+          "tshark -n -r ./plant.pcap -Y modbus.func_code==6",
+          "tshark -nr ./plant.pcap -Y modbus.func_code==6",
+          "tshark -r ./plant.pcap -n -Y modbus.func_code==6",
+          "tshark -r ./plant.pcap -Y modbus.func_code==6 -n",
+          "sudo tshark -r plant.pcap -Y \"modbus.func_code == 6\"",
+          "sudo tshark -Y \"modbus.func_code == 6\" -r plant.pcap",
+          "sudo tshark -n -r plant.pcap -Y \"modbus.func_code == 6\"",
+          "sudo tshark -nr plant.pcap -Y \"modbus.func_code == 6\"",
+          "sudo tshark -r plant.pcap -n -Y \"modbus.func_code == 6\"",
+          "sudo tshark -r plant.pcap -Y \"modbus.func_code == 6\" -n",
+          "sudo tshark -r plant.pcap -Y 'modbus.func_code == 6'",
+          "sudo tshark -Y 'modbus.func_code == 6' -r plant.pcap",
+          "sudo tshark -n -r plant.pcap -Y 'modbus.func_code == 6'",
+          "sudo tshark -nr plant.pcap -Y 'modbus.func_code == 6'",
+          "sudo tshark -r plant.pcap -n -Y 'modbus.func_code == 6'",
+          "sudo tshark -r plant.pcap -Y 'modbus.func_code == 6' -n",
+          "sudo tshark -r plant.pcap -Y \"modbus.func_code==6\"",
+          "sudo tshark -Y \"modbus.func_code==6\" -r plant.pcap",
+          "sudo tshark -n -r plant.pcap -Y \"modbus.func_code==6\"",
+          "sudo tshark -nr plant.pcap -Y \"modbus.func_code==6\"",
+          "sudo tshark -r plant.pcap -n -Y \"modbus.func_code==6\"",
+          "sudo tshark -r plant.pcap -Y \"modbus.func_code==6\" -n",
+          "sudo tshark -r plant.pcap -Y 'modbus.func_code==6'",
+          "sudo tshark -Y 'modbus.func_code==6' -r plant.pcap",
+          "sudo tshark -n -r plant.pcap -Y 'modbus.func_code==6'",
+          "sudo tshark -nr plant.pcap -Y 'modbus.func_code==6'",
+          "sudo tshark -r plant.pcap -n -Y 'modbus.func_code==6'",
+          "sudo tshark -r plant.pcap -Y 'modbus.func_code==6' -n",
+          "sudo tshark -r plant.pcap -Y modbus.func_code==6",
+          "sudo tshark -Y modbus.func_code==6 -r plant.pcap",
+          "sudo tshark -n -r plant.pcap -Y modbus.func_code==6",
+          "sudo tshark -nr plant.pcap -Y modbus.func_code==6",
+          "sudo tshark -r plant.pcap -n -Y modbus.func_code==6",
+          "sudo tshark -r plant.pcap -Y modbus.func_code==6 -n",
+          "sudo tshark -r ./plant.pcap -Y \"modbus.func_code == 6\"",
+          "sudo tshark -Y \"modbus.func_code == 6\" -r ./plant.pcap",
+          "sudo tshark -n -r ./plant.pcap -Y \"modbus.func_code == 6\"",
+          "sudo tshark -nr ./plant.pcap -Y \"modbus.func_code == 6\"",
+          "sudo tshark -r ./plant.pcap -n -Y \"modbus.func_code == 6\"",
+          "sudo tshark -r ./plant.pcap -Y \"modbus.func_code == 6\" -n",
+          "sudo tshark -r ./plant.pcap -Y 'modbus.func_code == 6'",
+          "sudo tshark -Y 'modbus.func_code == 6' -r ./plant.pcap",
+          "sudo tshark -n -r ./plant.pcap -Y 'modbus.func_code == 6'",
+          "sudo tshark -nr ./plant.pcap -Y 'modbus.func_code == 6'",
+          "sudo tshark -r ./plant.pcap -n -Y 'modbus.func_code == 6'",
+          "sudo tshark -r ./plant.pcap -Y 'modbus.func_code == 6' -n",
+          "sudo tshark -r ./plant.pcap -Y \"modbus.func_code==6\"",
+          "sudo tshark -Y \"modbus.func_code==6\" -r ./plant.pcap",
+          "sudo tshark -n -r ./plant.pcap -Y \"modbus.func_code==6\"",
+          "sudo tshark -nr ./plant.pcap -Y \"modbus.func_code==6\"",
+          "sudo tshark -r ./plant.pcap -n -Y \"modbus.func_code==6\"",
+          "sudo tshark -r ./plant.pcap -Y \"modbus.func_code==6\" -n",
+          "sudo tshark -r ./plant.pcap -Y 'modbus.func_code==6'",
+          "sudo tshark -Y 'modbus.func_code==6' -r ./plant.pcap",
+          "sudo tshark -n -r ./plant.pcap -Y 'modbus.func_code==6'",
+          "sudo tshark -nr ./plant.pcap -Y 'modbus.func_code==6'",
+          "sudo tshark -r ./plant.pcap -n -Y 'modbus.func_code==6'",
+          "sudo tshark -r ./plant.pcap -Y 'modbus.func_code==6' -n",
+          "sudo tshark -r ./plant.pcap -Y modbus.func_code==6",
+          "sudo tshark -Y modbus.func_code==6 -r ./plant.pcap",
+          "sudo tshark -n -r ./plant.pcap -Y modbus.func_code==6",
+          "sudo tshark -nr ./plant.pcap -Y modbus.func_code==6",
+          "sudo tshark -r ./plant.pcap -n -Y modbus.func_code==6",
+          "sudo tshark -r ./plant.pcap -Y modbus.func_code==6 -n"
+        ],
+        "all": [
+          "writes"
+        ],
+        "src": [
+          "hist"
+        ],
+        "act": [
+          "alert"
+        ]
+      }
+    },
+    "explanation": "Code 6 is Write Single Register, so `modbus.func_code == 6` keeps only those requests, but writes also use codes 5, 15 and 16. The set filter for all four finds every basic write, while the filters for codes 1 to 4, or for a mix of reads and writes, keep read requests. The roles show that the operator HMI may write set points and the historian only reads, so the write requests from 192.0.2.30, `hist-01.plant.example`, are out of role; the controller only answers, and the engineering workstation sends nothing in the excerpt. Operations hear first because the written value may already have changed the process, so the value is checked against the approved set point and then the historian, which the process does not need, is isolated. Powering off the controller stops the pumps, rebooting the historian destroys evidence, and excluding it from the capture hides the problem.",
+    "partExplanations": {
+      "filter": "`-r` reads the capture file and `-Y` applies a display filter, so this keeps only packets with function code 6.",
+      "all": "Writes use codes 5, 6, 15 and 16 (single and multiple coils and registers), so the set of those four finds every basic write.",
+      "src": "The historian is documented as read-only, yet 192.0.2.30 sends code 6 requests to the controller.",
+      "act": "Operations check the process value first, then isolating the historian stops the writes without losing its evidence."
+    },
+    "acronyms": [
+      "HMI",
+      "TCP"
+    ],
+    "searchTerm": "tshark filter modbus write codes",
+    "status": "approved"
   }
 ]

@@ -1243,5 +1243,161 @@
     "acronyms": [],
     "searchTerm": "host control family sort",
     "status": "approved"
+  },
+  {
+    "id": "so1-4-4-terminal-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "4.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "A vendor posted firmware for a PLC and a checksum file beside it. Before anyone loads the file, the engineer compared the published SHA-256 digest with the one computed on the workstation. Review the terminal, then complete each step.",
+    "payload": {
+      "output": [
+        "eng@eng-ws03:~/fw$ ls -l",
+        "total 7332",
+        "-rw-r--r-- 1 eng eng 7503872 Dec  3 09:12 fw-plc-v4.2.1.bin",
+        "-rw-r--r-- 1 eng eng      84 Dec  3 09:12 fw-plc-v4.2.1.bin.sha256",
+        "eng@eng-ws03:~/fw$ cat fw-plc-v4.2.1.bin.sha256",
+        "da8b53daa492c284566edafb61f79522e3b734fdb54a75f076bc98816e4c5188  fw-plc-v4.2.1.bin",
+        "eng@eng-ws03:~/fw$ sha256sum fw-plc-v4.2.1.bin",
+        "da8b53daa492ee78cd7fcf37b160835be1545631bc124bd75fe33d5bd254fbed  fw-plc-v4.2.1.bin"
+      ],
+      "steps": [
+        {
+          "id": "reading",
+          "label": "What do the two digests show?",
+          "options": [
+            {
+              "id": "prefix",
+              "text": "They share their first twelve characters, so the file is almost identical and safe to load"
+            },
+            {
+              "id": "name",
+              "text": "The file name is the same on both lines, so the file matches what the vendor published"
+            },
+            {
+              "id": "differ",
+              "text": "They differ after the first characters, so the file is not the one the vendor published"
+            },
+            {
+              "id": "signed",
+              "text": "The checksum file proves that the vendor signed the firmware and approved this copy"
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "label": "Type a command that checks the file against the checksum file fw-plc-v4.2.1.bin.sha256 and reports a pass or fail for it"
+        },
+        {
+          "id": "action",
+          "label": "Choose the best action",
+          "options": [
+            {
+              "id": "quarantine",
+              "text": "Quarantine the file, keep both digests as evidence, and ask the vendor for a fresh copy"
+            },
+            {
+              "id": "edit",
+              "text": "Replace the digest in the checksum file with the computed value so that the check passes"
+            },
+            {
+              "id": "window",
+              "text": "Load it at the next maintenance window, because the file size looks the same as before"
+            },
+            {
+              "id": "rerun",
+              "text": "Run the checksum again until it passes, then load the file onto the controller"
+            }
+          ]
+        },
+        {
+          "id": "source",
+          "label": "Where should the expected digest for the new copy come from?",
+          "options": [
+            {
+              "id": "page",
+              "text": "The same download page that served the first copy, since the digest sits beside the file"
+            },
+            {
+              "id": "channel",
+              "text": "A separate trusted channel, such as the vendor's signed advisory or support desk"
+            },
+            {
+              "id": "forum",
+              "text": "A public forum thread where other engineers quoted the digest for this release"
+            },
+            {
+              "id": "header",
+              "text": "The header inside the file once it has been unpacked on the workstation"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "reading": [
+          "differ"
+        ],
+        "check": [
+          "sha256sum -c fw-plc-v4.2.1.bin.sha256",
+          "sha256sum fw-plc-v4.2.1.bin.sha256 -c",
+          "sha256sum --check fw-plc-v4.2.1.bin.sha256",
+          "sha256sum fw-plc-v4.2.1.bin.sha256 --check",
+          "cat fw-plc-v4.2.1.bin.sha256 | sha256sum -c",
+          "cat fw-plc-v4.2.1.bin.sha256 | sha256sum --check",
+          "cat fw-plc-v4.2.1.bin.sha256 | sha256sum -c -",
+          "cat fw-plc-v4.2.1.bin.sha256 | sha256sum --check -",
+          "sha256sum -c < fw-plc-v4.2.1.bin.sha256",
+          "sha256sum --check < fw-plc-v4.2.1.bin.sha256",
+          "sha256sum -c - < fw-plc-v4.2.1.bin.sha256",
+          "shasum -a 256 -c fw-plc-v4.2.1.bin.sha256",
+          "shasum -a 256 --check fw-plc-v4.2.1.bin.sha256",
+          "shasum -c -a 256 fw-plc-v4.2.1.bin.sha256",
+          "shasum -a 256 -c < fw-plc-v4.2.1.bin.sha256",
+          "sha256sum -c ./fw-plc-v4.2.1.bin.sha256",
+          "sha256sum ./fw-plc-v4.2.1.bin.sha256 -c",
+          "sha256sum --check ./fw-plc-v4.2.1.bin.sha256",
+          "sha256sum ./fw-plc-v4.2.1.bin.sha256 --check",
+          "cat ./fw-plc-v4.2.1.bin.sha256 | sha256sum -c",
+          "cat ./fw-plc-v4.2.1.bin.sha256 | sha256sum --check",
+          "cat ./fw-plc-v4.2.1.bin.sha256 | sha256sum -c -",
+          "cat ./fw-plc-v4.2.1.bin.sha256 | sha256sum --check -",
+          "sha256sum -c < ./fw-plc-v4.2.1.bin.sha256",
+          "sha256sum --check < ./fw-plc-v4.2.1.bin.sha256",
+          "sha256sum -c - < ./fw-plc-v4.2.1.bin.sha256",
+          "shasum -a 256 -c ./fw-plc-v4.2.1.bin.sha256",
+          "shasum -a 256 --check ./fw-plc-v4.2.1.bin.sha256",
+          "shasum -c -a 256 ./fw-plc-v4.2.1.bin.sha256",
+          "shasum -a 256 -c < ./fw-plc-v4.2.1.bin.sha256",
+          "sha256sum -c *.sha256",
+          "sha256sum --check *.sha256"
+        ],
+        "action": [
+          "quarantine"
+        ],
+        "source": [
+          "channel"
+        ]
+      }
+    },
+    "explanation": "A digest changes completely if even one bit of the file changes, so sharing the first characters proves nothing; these digests differ, so the file is not the one the vendor published, whether through damage or tampering. `sha256sum -c` reads the checksum file and reports a pass or fail for each file it lists; the file name and size say nothing, and a checksum file is not a signature. The file stays off the controller: quarantine it, keep both digests as evidence and get a fresh copy, because editing the checksum file or re-running until it passes defeats the check. A checksum served from the same place as the file proves little, since whoever replaces the file can replace the checksum, so confirm the expected digest through a second trusted channel; a forum post or the file's own header is no better.",
+    "partExplanations": {
+      "reading": "The digests agree only in their first characters, so the content differs from what the vendor published.",
+      "check": "`sha256sum -c` with the checksum file recomputes each listed file and reports a pass or fail.",
+      "action": "A failed check means the file is not trusted: keep it off the controller and get a clean copy.",
+      "source": "The expected digest must come from a channel that an attacker who swapped the file cannot also change."
+    },
+    "acronyms": [
+      "PLC",
+      "SHA"
+    ],
+    "searchTerm": "verify firmware checksum before loading",
+    "status": "approved"
   }
 ]

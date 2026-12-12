@@ -1119,5 +1119,222 @@
     "acronyms": [],
     "searchTerm": "process data extract set point change",
     "status": "approved"
+  },
+  {
+    "id": "so1-6-4-terminal-001",
+    "exam": "SOT-001",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "6.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Investigators imaged the disk of `hist-01.plant.example` and exported its authentication log. Read the case folder listing and the custody notes, then complete each step to verify the image and record the evidence.",
+    "payload": {
+      "output": [
+        "$ cd /evidence/case-0412",
+        "$ ls -l hist-01-*",
+        "-rw-r--r-- 1 analyst forensics    4809211 Dec 10 11:02 hist-01-auth.log",
+        "-r--r--r-- 1 analyst forensics 2147483648 Dec 10 09:12 hist-01-disk.img",
+        "-r--r--r-- 1 analyst forensics         83 Dec 10 09:31 hist-01-disk.img.sha256",
+        "",
+        "$ cat hist-01-disk.img.sha256",
+        "e90e0114005f7507a4a2f3270f4289d1b5cb277ff8cb79029f68b49f8e4974e7  hist-01-disk.img",
+        "",
+        "$ cat custody.txt",
+        "2026-12-10 08:55 image taken from hist-01 by R. Okafor (plant), write blocker wb-02",
+        "2026-12-10 09:31 hash recorded by R. Okafor",
+        "2026-12-10 10:20 handed to M. Lindqvist (forensics lab), seal 4471 intact"
+      ],
+      "steps": [
+        {
+          "id": "verify",
+          "label": "Type a command that checks hist-01-disk.img against the recorded hash file hist-01-disk.img.sha256 and reports whether they match"
+        },
+        {
+          "id": "same",
+          "label": "The check reports that hist-01-disk.img matches. What does that show?",
+          "options": [
+            {
+              "id": "clean",
+              "text": "The image holds no malware or attacker tools"
+            },
+            {
+              "id": "source",
+              "text": "The source host stayed unchanged while the image was taken"
+            },
+            {
+              "id": "log",
+              "text": "The custody log is complete and every hand-over is signed"
+            },
+            {
+              "id": "same",
+              "text": "The image is unchanged since its hash was recorded"
+            }
+          ]
+        },
+        {
+          "id": "export",
+          "label": "Type a command that prints the SHA-256 hash of the log export hist-01-auth.log"
+        },
+        {
+          "id": "custody",
+          "label": "Choose the best chain-of-custody action now that the image is checked and the log export is hashed",
+          "options": [
+            {
+              "id": "orig",
+              "text": "Analyze the original image directly, because its hash already matches the record"
+            },
+            {
+              "id": "mail",
+              "text": "Email the image and its hash file to the whole response team so that all can review it"
+            },
+            {
+              "id": "record",
+              "text": "Log the receipt with time, name and hash, seal the original, and analyze a copy"
+            },
+            {
+              "id": "rehash",
+              "text": "Replace the hash file after each analysis so that it always matches the image"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "verify": [
+          "sha256sum -c hist-01-disk.img.sha256",
+          "sha256sum hist-01-disk.img.sha256 -c",
+          "sha256sum -c < hist-01-disk.img.sha256",
+          "sha256sum -c - < hist-01-disk.img.sha256",
+          "sha256sum --check hist-01-disk.img.sha256",
+          "sha256sum hist-01-disk.img.sha256 --check",
+          "sha256sum --check < hist-01-disk.img.sha256",
+          "sha256sum --check - < hist-01-disk.img.sha256",
+          "sha256sum -c ./hist-01-disk.img.sha256",
+          "sha256sum ./hist-01-disk.img.sha256 -c",
+          "sha256sum -c < ./hist-01-disk.img.sha256",
+          "sha256sum -c - < ./hist-01-disk.img.sha256",
+          "sha256sum --check ./hist-01-disk.img.sha256",
+          "sha256sum ./hist-01-disk.img.sha256 --check",
+          "sha256sum --check < ./hist-01-disk.img.sha256",
+          "sha256sum --check - < ./hist-01-disk.img.sha256",
+          "sha256sum -c /evidence/case-0412/hist-01-disk.img.sha256",
+          "sha256sum /evidence/case-0412/hist-01-disk.img.sha256 -c",
+          "sha256sum -c < /evidence/case-0412/hist-01-disk.img.sha256",
+          "sha256sum -c - < /evidence/case-0412/hist-01-disk.img.sha256",
+          "sha256sum --check /evidence/case-0412/hist-01-disk.img.sha256",
+          "sha256sum /evidence/case-0412/hist-01-disk.img.sha256 --check",
+          "sha256sum --check < /evidence/case-0412/hist-01-disk.img.sha256",
+          "sha256sum --check - < /evidence/case-0412/hist-01-disk.img.sha256",
+          "sudo sha256sum -c hist-01-disk.img.sha256",
+          "sudo sha256sum hist-01-disk.img.sha256 -c",
+          "sudo sha256sum -c < hist-01-disk.img.sha256",
+          "sudo sha256sum -c - < hist-01-disk.img.sha256",
+          "sudo sha256sum --check hist-01-disk.img.sha256",
+          "sudo sha256sum hist-01-disk.img.sha256 --check",
+          "sudo sha256sum --check < hist-01-disk.img.sha256",
+          "sudo sha256sum --check - < hist-01-disk.img.sha256",
+          "sudo sha256sum -c ./hist-01-disk.img.sha256",
+          "sudo sha256sum ./hist-01-disk.img.sha256 -c",
+          "sudo sha256sum -c < ./hist-01-disk.img.sha256",
+          "sudo sha256sum -c - < ./hist-01-disk.img.sha256",
+          "sudo sha256sum --check ./hist-01-disk.img.sha256",
+          "sudo sha256sum ./hist-01-disk.img.sha256 --check",
+          "sudo sha256sum --check < ./hist-01-disk.img.sha256",
+          "sudo sha256sum --check - < ./hist-01-disk.img.sha256",
+          "sudo sha256sum -c /evidence/case-0412/hist-01-disk.img.sha256",
+          "sudo sha256sum /evidence/case-0412/hist-01-disk.img.sha256 -c",
+          "sudo sha256sum -c < /evidence/case-0412/hist-01-disk.img.sha256",
+          "sudo sha256sum -c - < /evidence/case-0412/hist-01-disk.img.sha256",
+          "sudo sha256sum --check /evidence/case-0412/hist-01-disk.img.sha256",
+          "sudo sha256sum /evidence/case-0412/hist-01-disk.img.sha256 --check",
+          "sudo sha256sum --check < /evidence/case-0412/hist-01-disk.img.sha256",
+          "sudo sha256sum --check - < /evidence/case-0412/hist-01-disk.img.sha256",
+          "cat hist-01-disk.img.sha256 | sha256sum -c",
+          "cat hist-01-disk.img.sha256 | sha256sum -c -",
+          "shasum -a 256 -c hist-01-disk.img.sha256",
+          "shasum -a 256 hist-01-disk.img.sha256 -c",
+          "cat hist-01-disk.img.sha256 | sha256sum --check",
+          "cat hist-01-disk.img.sha256 | sha256sum --check -",
+          "shasum -a 256 --check hist-01-disk.img.sha256",
+          "shasum -a 256 hist-01-disk.img.sha256 --check",
+          "cat ./hist-01-disk.img.sha256 | sha256sum -c",
+          "cat ./hist-01-disk.img.sha256 | sha256sum -c -",
+          "shasum -a 256 -c ./hist-01-disk.img.sha256",
+          "shasum -a 256 ./hist-01-disk.img.sha256 -c",
+          "cat ./hist-01-disk.img.sha256 | sha256sum --check",
+          "cat ./hist-01-disk.img.sha256 | sha256sum --check -",
+          "shasum -a 256 --check ./hist-01-disk.img.sha256",
+          "shasum -a 256 ./hist-01-disk.img.sha256 --check",
+          "cat /evidence/case-0412/hist-01-disk.img.sha256 | sha256sum -c",
+          "cat /evidence/case-0412/hist-01-disk.img.sha256 | sha256sum -c -",
+          "shasum -a 256 -c /evidence/case-0412/hist-01-disk.img.sha256",
+          "shasum -a 256 /evidence/case-0412/hist-01-disk.img.sha256 -c",
+          "cat /evidence/case-0412/hist-01-disk.img.sha256 | sha256sum --check",
+          "cat /evidence/case-0412/hist-01-disk.img.sha256 | sha256sum --check -",
+          "shasum -a 256 --check /evidence/case-0412/hist-01-disk.img.sha256",
+          "shasum -a 256 /evidence/case-0412/hist-01-disk.img.sha256 --check"
+        ],
+        "same": [
+          "same"
+        ],
+        "export": [
+          "sha256sum hist-01-auth.log",
+          "sha256sum -b hist-01-auth.log",
+          "sha256sum --binary hist-01-auth.log",
+          "sha256sum < hist-01-auth.log",
+          "sha256sum ./hist-01-auth.log",
+          "sha256sum -b ./hist-01-auth.log",
+          "sha256sum --binary ./hist-01-auth.log",
+          "sha256sum < ./hist-01-auth.log",
+          "sha256sum /evidence/case-0412/hist-01-auth.log",
+          "sha256sum -b /evidence/case-0412/hist-01-auth.log",
+          "sha256sum --binary /evidence/case-0412/hist-01-auth.log",
+          "sha256sum < /evidence/case-0412/hist-01-auth.log",
+          "sudo sha256sum hist-01-auth.log",
+          "sudo sha256sum -b hist-01-auth.log",
+          "sudo sha256sum --binary hist-01-auth.log",
+          "sudo sha256sum < hist-01-auth.log",
+          "sudo sha256sum ./hist-01-auth.log",
+          "sudo sha256sum -b ./hist-01-auth.log",
+          "sudo sha256sum --binary ./hist-01-auth.log",
+          "sudo sha256sum < ./hist-01-auth.log",
+          "sudo sha256sum /evidence/case-0412/hist-01-auth.log",
+          "sudo sha256sum -b /evidence/case-0412/hist-01-auth.log",
+          "sudo sha256sum --binary /evidence/case-0412/hist-01-auth.log",
+          "sudo sha256sum < /evidence/case-0412/hist-01-auth.log",
+          "cat hist-01-auth.log | sha256sum",
+          "shasum -a 256 hist-01-auth.log",
+          "openssl dgst -sha256 hist-01-auth.log",
+          "openssl sha256 hist-01-auth.log",
+          "cat ./hist-01-auth.log | sha256sum",
+          "shasum -a 256 ./hist-01-auth.log",
+          "openssl dgst -sha256 ./hist-01-auth.log",
+          "openssl sha256 ./hist-01-auth.log",
+          "cat /evidence/case-0412/hist-01-auth.log | sha256sum",
+          "shasum -a 256 /evidence/case-0412/hist-01-auth.log",
+          "openssl dgst -sha256 /evidence/case-0412/hist-01-auth.log",
+          "openssl sha256 /evidence/case-0412/hist-01-auth.log"
+        ],
+        "custody": [
+          "record"
+        ]
+      }
+    },
+    "explanation": "`sha256sum -c hist-01-disk.img.sha256` hashes the image again and compares the result with the recorded value, so a match shows that the image is unchanged since the hash was recorded. It does not show what the disk holds, how the source host was handled, or whether the custody log is complete. `sha256sum hist-01-auth.log` gives the hash of the log export, which joins the custody record so that a later copy can be compared. To keep the evidence sound, each hand-over is logged with time, person and hash, the original stays sealed, and analysis uses a working copy: working on the original risks changing it, emailing copies to everyone loses control of who holds the evidence, and replacing the hash file after each use destroys the record that proves nothing changed.",
+    "partExplanations": {
+      "verify": "`sha256sum -c` reads the hash file, hashes the file it names, and reports whether the two match.",
+      "same": "A matching hash proves the file is unchanged since the hash was recorded, and nothing more.",
+      "export": "`sha256sum hist-01-auth.log` prints the hash to record for the log export.",
+      "custody": "Chain of custody logs every hand-over and keeps the original untouched while a copy is analyzed."
+    },
+    "acronyms": [
+      "SHA"
+    ],
+    "searchTerm": "sha256sum check evidence hash custody",
+    "status": "approved"
   }
 ]
