@@ -130,7 +130,7 @@ export const autoOpsMeta: ExamMeta = {
     { term: 'NAT', expansion: 'Network Address Translation', source: 'community' },
     { term: 'OIDC', expansion: 'OpenID Connect', source: 'community' },
     { term: 'RSA', expansion: 'Rivest-Shamir-Adleman', source: 'community' },
-    { term: 'SSL', expansion: 'undefined', source: 'community' },
+    { term: 'SSL', expansion: 'Secure Sockets Layer', source: 'community' },
     { term: 'TPM', expansion: 'Trusted Platform Module', source: 'community' },
     { term: 'VLAN', expansion: 'Virtual Local Area Network', source: 'community' },
   ],

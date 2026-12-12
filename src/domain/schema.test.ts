@@ -97,6 +97,18 @@ describe('parseExamMeta', () => {
     expect(() => parseExamMeta({ ...meta, acronyms: [{ ...cd, alternates: ['Continuous Deployment', 'continuous-deployment'] }] })).toThrow(/alternate/);
   });
 
+  it('rejects a placeholder meaning: undefined, null, TBD, empty or spaces', () => {
+    const abac = { term: 'ABAC', source: 'community' };
+    for (const bad of ['undefined', 'null', 'TBD', 'tbd', 'N/A', '', '   ', 'Undefined ']) {
+      expect(() => parseExamMeta({ ...meta, acronyms: [{ ...abac, expansion: bad }] }), `expansion "${bad}"`).toThrow();
+    }
+    expect(() => parseExamMeta({ ...meta, acronyms: [{ term: 'ABAC', expansion: undefined, source: 'community' }] })).toThrow();
+    expect(() => parseExamMeta({ ...meta, acronyms: [{ term: 'ABAC', expansion: null, source: 'community' }] })).toThrow();
+    expect(() => parseExamMeta({ ...meta, acronyms: [{ ...abac, expansion: 'Attribute-based Access Control', alternates: ['undefined'] }] })).toThrow();
+    expect(() => parseExamMeta({ ...meta, acronyms: [{ term: 'null', expansion: 'Something', source: 'community' }] })).toThrow();
+    expect(parseExamMeta({ ...meta, acronyms: [{ ...abac, expansion: 'Attribute-based Access Control' }] }).acronyms).toHaveLength(1);
+  });
+
   it('parses valid meta', () => {
     expect(parseExamMeta(meta).code).toBe('DA0-002');
   });

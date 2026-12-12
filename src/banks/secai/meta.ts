@@ -120,7 +120,7 @@ export const secAiMeta: ExamMeta = {
     { term: 'UTC', expansion: 'Coordinated Universal Time', source: 'community' },
     { term: 'CSV', expansion: 'Comma-Separated Values', source: 'community' },
     // community: everyday AI security terms, so a learner meets them here and in the questions.
-    { term: 'ABAC', expansion: 'undefined', source: 'community' },
+    { term: 'ABAC', expansion: 'Attribute-based Access Control', source: 'community' },
     { term: 'ACL', expansion: 'Access Control List', source: 'community' },
     { term: 'AES', expansion: 'Advanced Encryption Standard', source: 'community' },
     { term: 'CA', expansion: 'Certificate Authority', source: 'community' },

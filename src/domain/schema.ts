@@ -8,7 +8,16 @@ const PBQ_TYPES = [
   'pbq-terminal', 'pbq-data', 'pbq-hotspot', 'pbq-buckets',
 ] as const;
 
-export const QUESTION_TYPES = ['mcq-single', 'mcq-multi', 'numeric', ...PBQ_TYPES] as const;
+/** Text that stands in for a missing value. A broken template once wrote the word "undefined" as an acronym meaning. */
+const PLACEHOLDER_TEXT = /^(undefined|null|nan|tbd|tba|todo|n\/a|\?+|-+)$/i;
+export function isPlaceholderText(s: string): boolean {
+  const t = s.trim();
+  return t === '' || PLACEHOLDER_TEXT.test(t);
+}
+/** A non-empty string that is not a placeholder such as "undefined", "null", "TBD" or only spaces. */
+export const realText = z.string().min(1).refine((s) => !isPlaceholderText(s), 'is empty or a placeholder (undefined, null, TBD)');
+
+export const QUESTION_TYPES =['mcq-single', 'mcq-multi', 'numeric', ...PBQ_TYPES] as const;
 
 const base = {
   id: z.string().min(1),
@@ -92,10 +101,10 @@ export const examMetaSchema = z.object({
   domains: z.array(z.object({ id: z.string().min(1), title: z.string().min(1), weight: z.number().positive() })).min(1),
   objectives: z.array(z.object({ id: z.string().min(1), domainId: z.string().min(1), title: z.string().min(1) })),
   acronyms: z.array(z.object({
-    term: z.string().min(1),
-    expansion: z.string().min(1),
+    term: realText,
+    expansion: realText,
     /** Other meanings of the same concept that typed answers also accept (e.g. MTTR: Repair, Restore). */
-    alternates: z.array(z.string().min(1)).min(1).optional(),
+    alternates: z.array(realText).min(1).optional(),
     source: z.enum(['official', 'community']),
   })),
 }).strict().superRefine((m, ctx) => {
