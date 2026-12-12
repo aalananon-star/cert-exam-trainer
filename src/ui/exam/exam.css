@@ -32,6 +32,11 @@
 .diagram-zones { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .diagram-zones .zone { background: var(--bg); }
 .diagram-zones select { width: 100%; min-width: 0; }
+.diagram-zones li { display: flex; align-items: center; gap: 0.5rem; }
+.diagram-zones li > .drop-target { flex: 1; min-width: 0; }
+.zone-num { flex: none; display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 0.9375rem; }
+.diagram svg .zone-marker circle { fill: var(--accent); stroke: none; }
+.diagram svg .zone-marker text { fill: var(--accent-fg); font: 700 17px system-ui, sans-serif; }
 @media (max-width: 40rem) {
   .diagram { aspect-ratio: auto !important; }
   .diagram svg { height: auto; }

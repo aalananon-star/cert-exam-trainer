@@ -72,6 +72,19 @@ describe('PBQ templates', () => {
     await user.selectOptions(screen.getByRole('combobox', { name: 'Destination box' }), 'T-l2');
     expect(onChange).toHaveBeenLastCalledWith({ z1: 'l2' });
   });
+
+  it('diagram: each field carries a number that is also drawn on the picture at its place', () => {
+    setup({ question: pbqFixture('diagram'), elementOrder: ['l2', 'l1'] });
+    const container = document.body;
+    const fieldNumbers = [...container.querySelectorAll('.diagram-zones .zone-num')].map((n) => n.textContent);
+    const markerNumbers = [...container.querySelectorAll('svg .zone-marker text')].map((n) => n.textContent);
+    expect(fieldNumbers.length).toBeGreaterThan(0);
+    expect(markerNumbers).toEqual(fieldNumbers);
+    expect(fieldNumbers[0]).toBe('1');
+    // The numbers are a visual link only: the field is still named by its own label.
+    expect(container.querySelector('.zone-marker')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.zone-num')).toHaveAttribute('aria-hidden', 'true');
+  });
 });
 
 describe('PBQ templates 5-8', () => {
