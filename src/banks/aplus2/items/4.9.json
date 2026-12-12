@@ -1,1 +1,1320 @@
-[]
+[
+  {
+    "id": "a2-4-9-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 1,
+    "stem": "A technician at home must open the full desktop of an office Windows workstation to change a setting in a graphical tool. The office network is already reachable through a secure tunnel. Which tool gives that desktop session?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Remote Desktop Protocol (RDP)"
+        },
+        {
+          "id": "b",
+          "text": "Secure Shell (SSH)"
+        },
+        {
+          "id": "c",
+          "text": "File transfer software"
+        },
+        {
+          "id": "d",
+          "text": "Remote monitoring and management (RMM)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "RDP carries a Windows desktop session over the network, so the technician works on the same screen as the user. SSH gives a text session only, file transfer software moves files with no screen, and RMM is a console for many managed computers rather than one desktop.",
+    "acronyms": [
+      "RDP",
+      "SSH",
+      "RMM"
+    ],
+    "searchTerm": "rdp desktop session from home",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 1,
+    "stem": "A technician must run commands on a Linux server that has no graphical environment. The session must be encrypted and must not need a desktop. Which tool fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Virtual Network Computer (VNC)"
+        },
+        {
+          "id": "b",
+          "text": "Secure Shell (SSH)"
+        },
+        {
+          "id": "c",
+          "text": "Remote Desktop Protocol (RDP)"
+        },
+        {
+          "id": "d",
+          "text": "Screen-sharing software"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "SSH gives an encrypted text session, which is all a server without a desktop needs. VNC and screen-sharing software carry a picture of a desktop, and RDP is the Windows desktop protocol.",
+    "acronyms": [
+      "VNC",
+      "SSH",
+      "RDP"
+    ],
+    "searchTerm": "ssh headless linux server",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "A lab computer runs a system with no built-in remote desktop. A technician on a different system must see its screen and control its mouse. Which tool fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Secure Shell (SSH)"
+        },
+        {
+          "id": "b",
+          "text": "Remote monitoring and management (RMM)"
+        },
+        {
+          "id": "c",
+          "text": "Virtual Network Computer (VNC)"
+        },
+        {
+          "id": "d",
+          "text": "Windows Remote Management (WinRM)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "VNC sends the screen and takes mouse and keyboard input, and its client runs on many systems, so it works when the two computers run different systems. SSH and WinRM give text sessions, and RMM is a console for a fleet of managed computers.",
+    "acronyms": [
+      "SSH",
+      "RMM",
+      "VNC",
+      "WinRM"
+    ],
+    "searchTerm": "vnc cross platform screen control",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "A service provider supports 200 customer computers. One console must patch them, watch them and raise alerts. Which tool fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Windows Remote Management (WinRM)"
+        },
+        {
+          "id": "b",
+          "text": "Virtual Network Computer (VNC)"
+        },
+        {
+          "id": "c",
+          "text": "Simple Protocol for Independent Computing Environments (SPICE)"
+        },
+        {
+          "id": "d",
+          "text": "Remote monitoring and management (RMM)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "RMM is built for a provider that looks after many customer computers from one console, with patching, monitoring and alerts. WinRM runs commands on Windows hosts, VNC shares one screen, and SPICE connects to the console of a virtual machine.",
+    "acronyms": [
+      "WinRM",
+      "VNC",
+      "SPICE",
+      "RMM"
+    ],
+    "searchTerm": "rmm patch many customer computers",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "A script must run one command on 40 Windows servers and collect the output. The tool must be built into Windows and used by management products. Which tool fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Secure Shell (SSH) with a shared key"
+        },
+        {
+          "id": "b",
+          "text": "Windows Remote Management (WinRM)"
+        },
+        {
+          "id": "c",
+          "text": "Remote Desktop Protocol (RDP)"
+        },
+        {
+          "id": "d",
+          "text": "File transfer software that copies the output files"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "WinRM is the Windows service that runs commands and returns their output to a script or a management tool. SSH is the Linux path rather than the built-in Windows one, RDP opens a desktop instead of running one command, and file transfer software moves files only.",
+    "acronyms": [
+      "SSH",
+      "WinRM",
+      "RDP"
+    ],
+    "searchTerm": "winrm run command many servers",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 3,
+    "stem": "A new virtual machine has no network address yet. A technician must open its console from the hypervisor host. Which tool fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Remote Desktop Protocol (RDP)"
+        },
+        {
+          "id": "b",
+          "text": "Secure Shell (SSH)"
+        },
+        {
+          "id": "c",
+          "text": "Simple Protocol for Independent Computing Environments (SPICE)"
+        },
+        {
+          "id": "d",
+          "text": "Remote monitoring and management (RMM)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "SPICE is the console protocol a hypervisor offers for a virtual machine, so it works before the guest has a network address. RDP and SSH both need a working network stack in the guest, and RMM needs an agent installed inside it.",
+    "acronyms": [
+      "RDP",
+      "SSH",
+      "SPICE",
+      "RMM"
+    ],
+    "searchTerm": "spice virtual machine console",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 1,
+    "stem": "A phone user must show a vendor a fault on the screen. The user has no administrator rights and the vendor must see the screen live. Which tool fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Screen-sharing software"
+        },
+        {
+          "id": "b",
+          "text": "Remote Desktop Protocol (RDP)"
+        },
+        {
+          "id": "c",
+          "text": "Windows Remote Management (WinRM)"
+        },
+        {
+          "id": "d",
+          "text": "File transfer software"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Screen-sharing software lets a user show the screen of a phone or a computer to another person without an administrator account. RDP needs a Windows host that accepts desktop sessions, WinRM runs commands, and file transfer software sends files but no picture.",
+    "acronyms": [
+      "RDP",
+      "WinRM"
+    ],
+    "searchTerm": "screen sharing phone fault",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "A technician must send a 3-gigabyte log bundle to a vendor server. No desktop session is needed, and the transfer must resume after a dropped link. Which tool fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Screen-sharing software"
+        },
+        {
+          "id": "b",
+          "text": "Virtual Network Computer (VNC)"
+        },
+        {
+          "id": "c",
+          "text": "Remote Desktop Protocol (RDP)"
+        },
+        {
+          "id": "d",
+          "text": "File transfer software"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "File transfer software moves files between systems and can resume a broken transfer. Screen-sharing and VNC send a picture of a screen, and RDP opens a desktop session, so none of them is the tool for a large file.",
+    "acronyms": [
+      "VNC",
+      "RDP"
+    ],
+    "searchTerm": "file transfer resume large log",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "A technician must deploy one application and one setting to 60 lab computers at once, with no user action. Which tool fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Remote Desktop Protocol (RDP)"
+        },
+        {
+          "id": "b",
+          "text": "Desktop management software"
+        },
+        {
+          "id": "c",
+          "text": "Screen-sharing software"
+        },
+        {
+          "id": "d",
+          "text": "Secure Shell (SSH)"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Desktop management software pushes software and settings to many computers without a visit or a user action. RDP and screen-sharing work one computer at a time with a person watching, and SSH is a text session to a single host.",
+    "acronyms": [
+      "RDP",
+      "SSH"
+    ],
+    "searchTerm": "desktop management deploy lab",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "A company allows Remote Desktop Protocol (RDP) straight from the internet. The logs show many failed log-ins from many addresses. Which change reduces the exposure most?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the service to a high port number"
+        },
+        {
+          "id": "b",
+          "text": "Shorten the session timeout"
+        },
+        {
+          "id": "c",
+          "text": "Require a virtual private network (VPN) and multifactor authentication (MFA) first"
+        },
+        {
+          "id": "d",
+          "text": "Turn on the firewall on each workstation"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A VPN keeps the desktop service off the public internet, and MFA stops a stolen password from being enough. A different port only hides the service from simple scans, a shorter timeout does not stop guessing, and a host firewall does not help when the port is opened on purpose.",
+    "acronyms": [
+      "RDP",
+      "VPN",
+      "MFA"
+    ],
+    "searchTerm": "rdp internet brute force vpn",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 3,
+    "stem": "A lab uses Virtual Network Computer (VNC) on a shared network, and the session travels with no encryption. The lab must keep VNC. Which change protects the session?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Tunnel the VNC session through Secure Shell (SSH)"
+        },
+        {
+          "id": "b",
+          "text": "Change the VNC password every week on every lab computer"
+        },
+        {
+          "id": "c",
+          "text": "Use a longer VNC password with more character types"
+        },
+        {
+          "id": "d",
+          "text": "Limit VNC to the local subnet and the lab switch"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An SSH tunnel encrypts the VNC traffic, so a sniffer on the network sees nothing useful. A new or longer password does not encrypt the session, and a subnet limit still leaves the traffic readable inside that subnet.",
+    "acronyms": [
+      "VNC",
+      "SSH"
+    ],
+    "searchTerm": "vnc tunnel ssh encryption",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "All technicians use one shared administrator account for remote access. A change is later found with no owner. Which change fixes the cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove the expiry date from the shared account so it never locks"
+        },
+        {
+          "id": "b",
+          "text": "Make the shared account a standard user"
+        },
+        {
+          "id": "c",
+          "text": "Remove the password length rule for the account"
+        },
+        {
+          "id": "d",
+          "text": "Give each technician a named account of their own"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A shared account hides who did what, so each technician needs a named account and the log then shows the person. Removing the expiry or the length rule weakens the account, and making it a standard user does not show who made the change.",
+    "acronyms": [],
+    "searchTerm": "shared admin account remote access",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "A remote access service accepts a password only. A stolen password let an attacker in. Which control helps most?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A longer session timeout so idle sessions stay open"
+        },
+        {
+          "id": "b",
+          "text": "Multifactor authentication (MFA) on the service"
+        },
+        {
+          "id": "c",
+          "text": "A daily password change for every remote user"
+        },
+        {
+          "id": "d",
+          "text": "A hidden service name that scanners do not know"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "MFA asks for a second proof, so a stolen password alone no longer opens the session. A longer timeout gives an attacker more time, a daily change still leaves the password usable until it changes, and a hidden name is not a secret that lasts.",
+    "acronyms": [
+      "MFA"
+    ],
+    "searchTerm": "mfa remote access stolen password",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 1,
+    "stem": "A technician ends a Remote Desktop Protocol (RDP) session and leaves the office computer signed in and unlocked. What is the risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The session uses too much memory, so the program closes"
+        },
+        {
+          "id": "b",
+          "text": "The display stays too bright, so the screen wears out"
+        },
+        {
+          "id": "c",
+          "text": "Anyone at the office computer can use the open account"
+        },
+        {
+          "id": "d",
+          "text": "The network cable loosens, so the link drops"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An open session leaves the account usable by anyone who walks up to the computer, so the technician signs out or locks it. Memory, brightness and cabling are not security effects of an open session.",
+    "acronyms": [
+      "RDP"
+    ],
+    "searchTerm": "rdp session left unlocked",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 3,
+    "stem": "A virtual private network (VPN) client is set to split tunneling, so staff web traffic goes straight to the internet. What is the effect?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Traffic outside the tunnel also skips the company filters and logs"
+        },
+        {
+          "id": "b",
+          "text": "The tunnel carries less traffic, so it never fails when the link is busy"
+        },
+        {
+          "id": "c",
+          "text": "The remote computer loses access to its own local network"
+        },
+        {
+          "id": "d",
+          "text": "The company firewall starts blocking the tunnel itself"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Split tunneling sends only some traffic through the tunnel, so the rest is not filtered or logged by the company. It does not make the tunnel fail-proof, it does not remove local network access, and the firewall is not the cause of the bypass.",
+    "acronyms": [
+      "VPN"
+    ],
+    "searchTerm": "vpn split tunneling bypass",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "A team posts its video meeting link in a public channel, and unknown people joined the call. Which control prevents this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Ask every person to use a headset with a microphone"
+        },
+        {
+          "id": "b",
+          "text": "Record every meeting and store the file on the server"
+        },
+        {
+          "id": "c",
+          "text": "Turn off the camera by default for every guest"
+        },
+        {
+          "id": "d",
+          "text": "Use a waiting room and let the host admit each person"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A waiting room with host admission keeps unknown people out even when the link leaks. A headset, a recording and a camera default change comfort or evidence, not who can join.",
+    "acronyms": [],
+    "searchTerm": "meeting link waiting room",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 3,
+    "stem": "A remote monitoring and management (RMM) agent runs as a domain administrator on every endpoint. What is the main risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The agent fills the disk, so its cache needs a new folder"
+        },
+        {
+          "id": "b",
+          "text": "One console breach gives full control of every endpoint"
+        },
+        {
+          "id": "c",
+          "text": "The agent slows the network, so its scans move to night"
+        },
+        {
+          "id": "d",
+          "text": "The agent needs a licence per device, so the count rises"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An agent that runs as a domain administrator turns one console breach into control of every computer, so it should hold only the rights its tasks need. Disk use, network load and licensing are cost or performance points, not the security exposure.",
+    "acronyms": [
+      "RMM"
+    ],
+    "searchTerm": "rmm agent administrator rights",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 3,
+    "stem": "A Secure Shell (SSH) server accepts password log-in and shows many failed attempts each day. Which change hardens it most?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Move the service to a different port that scanners skip"
+        },
+        {
+          "id": "b",
+          "text": "Add a longer minimum password length for every user"
+        },
+        {
+          "id": "c",
+          "text": "Require key-based log-in and turn off password log-in"
+        },
+        {
+          "id": "d",
+          "text": "Restart the service every night on a schedule"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Key-based log-in removes the password that the attempts are guessing, and turning password log-in off ends that path. A different port only reduces noise, a longer password is still guessable at scale, and a nightly restart changes nothing.",
+    "acronyms": [
+      "SSH"
+    ],
+    "searchTerm": "ssh key login disable password",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "A company lets technicians reach office computers from home. Which TWO practices make that access safer?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Give each technician a named account and require multifactor authentication (MFA)"
+        },
+        {
+          "id": "b",
+          "text": "Publish the desktop service on the internet so no tunnel is needed"
+        },
+        {
+          "id": "c",
+          "text": "Keep the desktop service behind a virtual private network (VPN)"
+        },
+        {
+          "id": "d",
+          "text": "Share one administrator account so the team can cover for each other"
+        },
+        {
+          "id": "e",
+          "text": "Let the session stay signed in after the technician leaves"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Named accounts with MFA show who connected and need a second proof, and a VPN keeps the service off the public internet. Publishing the service directly exposes it to scans, a shared account hides the person, and a session left signed in is open to anyone at the desk.",
+    "acronyms": [
+      "MFA",
+      "VPN"
+    ],
+    "searchTerm": "safe remote access practices",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about Remote Desktop Protocol (RDP) are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It gives a text-only session to a Linux host"
+        },
+        {
+          "id": "b",
+          "text": "The computer that shares its desktop must run a business edition of Windows"
+        },
+        {
+          "id": "c",
+          "text": "It needs no network connection between the two computers"
+        },
+        {
+          "id": "d",
+          "text": "It sends the desktop as a picture and returns keyboard and mouse input"
+        },
+        {
+          "id": "e",
+          "text": "It works only between two computers on the same local network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
+    "explanation": "A Windows computer shares its desktop only on a business edition, and RDP sends the screen and returns input. A text session is SSH, a network connection is required, and RDP works across routed networks and the internet when the path is allowed.",
+    "acronyms": [
+      "RDP",
+      "SSH"
+    ],
+    "searchTerm": "rdp desktop sharing facts",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "stem": "A vendor asks to install a screen-sharing tool on a support computer. Which TWO risks does this add?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The tool can accept a connection with nobody at the desk"
+        },
+        {
+          "id": "b",
+          "text": "The tool removes the need for a firewall rule"
+        },
+        {
+          "id": "c",
+          "text": "The tool encrypts every file on the disk"
+        },
+        {
+          "id": "d",
+          "text": "The tool replaces the operating system updates"
+        },
+        {
+          "id": "e",
+          "text": "The whole screen is shared, including windows the vendor does not need"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "e"
+      ]
+    },
+    "explanation": "Unattended access lets someone connect with no user present, and a full-screen share exposes every open window. The tool does not change firewall rules, encrypt the disk or replace updates.",
+    "acronyms": [],
+    "searchTerm": "screen sharing tool risks",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO statements about Secure Shell (SSH) are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It shows the remote desktop as a picture"
+        },
+        {
+          "id": "b",
+          "text": "It works only on Windows computers"
+        },
+        {
+          "id": "c",
+          "text": "It encrypts the session between the client and the server"
+        },
+        {
+          "id": "d",
+          "text": "A key pair can replace the password for log-in"
+        },
+        {
+          "id": "e",
+          "text": "It needs a graphical environment on the server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c",
+        "d"
+      ]
+    },
+    "explanation": "SSH encrypts the session and supports key-based log-in, which removes the password from the network. It carries text rather than a picture, it runs on many systems including Windows, and it needs no graphical environment.",
+    "acronyms": [
+      "SSH"
+    ],
+    "searchTerm": "ssh encryption key login",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "Put the steps of a safe remote support session in the order they happen.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Start the session and ask the user to accept the connection"
+        },
+        {
+          "id": "s1",
+          "text": "Confirm the caller's identity from the ticket before any access"
+        },
+        {
+          "id": "s5",
+          "text": "End the session and record the work in the ticket"
+        },
+        {
+          "id": "s2",
+          "text": "Connect to the company network through the virtual private network (VPN)"
+        },
+        {
+          "id": "s4",
+          "text": "Watch only the window that the fault needs"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The technician proves who is asking before any access, then joins the company network through the tunnel. The user accepts the session, the technician keeps the view to the window in question, and the work is closed out in the ticket.",
+    "partExplanations": {
+      "0": "Identity comes first, so a stranger cannot talk the technician into access.",
+      "1": "The tunnel puts the session on the company network rather than the open internet.",
+      "2": "The user sees the request and accepts it before the screen is shared.",
+      "3": "Only the window with the fault is watched, so other data stays private.",
+      "4": "The session ends and the ticket records what was done."
+    },
+    "acronyms": [
+      "VPN"
+    ],
+    "searchTerm": "safe remote support session steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each task to the remote access tool that fits it best.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Full Windows desktop on an office workstation from home"
+        },
+        {
+          "id": "p2",
+          "text": "Text session to a Linux server with no desktop"
+        },
+        {
+          "id": "p3",
+          "text": "Screen and mouse control of a lab computer that runs another system"
+        },
+        {
+          "id": "p4",
+          "text": "Patch and monitor 200 customer computers from one console"
+        },
+        {
+          "id": "p5",
+          "text": "Run one command on many Windows servers from a script"
+        },
+        {
+          "id": "p6",
+          "text": "Console of a virtual machine before it has a network address"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Secure Shell (SSH)"
+        },
+        {
+          "id": "c2",
+          "text": "Simple Protocol for Independent Computing Environments (SPICE)"
+        },
+        {
+          "id": "c3",
+          "text": "Remote monitoring and management (RMM)"
+        },
+        {
+          "id": "c4",
+          "text": "Remote Desktop Protocol (RDP)"
+        },
+        {
+          "id": "c5",
+          "text": "Virtual Network Computer (VNC)"
+        },
+        {
+          "id": "c6",
+          "text": "Windows Remote Management (WinRM)"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c4",
+        "p2": "c1",
+        "p3": "c5",
+        "p4": "c3",
+        "p5": "c6",
+        "p6": "c2"
+      }
+    },
+    "explanation": "RDP carries a Windows desktop, SSH gives a text session to a Linux host, and VNC shares a screen across different systems. RMM manages a fleet from one console, WinRM runs commands on Windows servers, and SPICE opens a virtual machine console before the guest has a network address.",
+    "partExplanations": {
+      "p1": "RDP sends the Windows desktop and returns input.",
+      "p2": "SSH gives an encrypted text session with no desktop.",
+      "p3": "VNC shares the screen and input across different systems.",
+      "p4": "RMM patches and monitors many customer computers from one console.",
+      "p5": "WinRM runs a command on Windows servers and returns the output.",
+      "p6": "SPICE reaches the console through the hypervisor, so no guest address is needed."
+    },
+    "acronyms": [
+      "SSH",
+      "SPICE",
+      "RMM",
+      "RDP",
+      "VNC",
+      "WinRM"
+    ],
+    "searchTerm": "match remote access tool task",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each tool by what it is built to do.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Works on one computer at a time"
+        },
+        {
+          "id": "b2",
+          "text": "Manages many computers at once"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Remote Desktop Protocol (RDP)"
+        },
+        {
+          "id": "i2",
+          "text": "Virtual Network Computer (VNC)"
+        },
+        {
+          "id": "i3",
+          "text": "Secure Shell (SSH)"
+        },
+        {
+          "id": "i4",
+          "text": "Simple Protocol for Independent Computing Environments (SPICE)"
+        },
+        {
+          "id": "i5",
+          "text": "Remote monitoring and management (RMM)"
+        },
+        {
+          "id": "i6",
+          "text": "Windows Remote Management (WinRM)"
+        },
+        {
+          "id": "i7",
+          "text": "Desktop management software"
+        },
+        {
+          "id": "i8",
+          "text": "Screen-sharing software"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b1",
+        "i3": "b1",
+        "i4": "b1",
+        "i5": "b2",
+        "i6": "b2",
+        "i7": "b2",
+        "i8": "b1"
+      }
+    },
+    "explanation": "RDP, VNC, SSH, SPICE and screen-sharing software each open a session to one computer. RMM, WinRM and desktop management software act on a group of computers from one place.",
+    "partExplanations": {
+      "i1": "RDP opens a desktop session to one computer.",
+      "i2": "VNC shares the screen of one computer.",
+      "i3": "SSH gives a text session to one host.",
+      "i4": "SPICE opens the console of one virtual machine.",
+      "i5": "RMM patches and monitors a whole fleet.",
+      "i6": "WinRM runs commands on many Windows hosts.",
+      "i7": "Desktop management software deploys to many computers.",
+      "i8": "Screen-sharing software shows one screen to another person."
+    },
+    "acronyms": [
+      "RDP",
+      "VNC",
+      "SSH",
+      "SPICE",
+      "RMM",
+      "WinRM"
+    ],
+    "searchTerm": "sort remote tools one many",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-9-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.9"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the remote access tool that fits each request.",
+    "payload": {
+      "fields": [
+        {
+          "id": "linux",
+          "label": "A headless Linux server that needs a text session from a technician",
+          "options": [
+            {
+              "id": "rdp",
+              "text": "Remote Desktop Protocol (RDP)"
+            },
+            {
+              "id": "ssh",
+              "text": "Secure Shell (SSH)"
+            },
+            {
+              "id": "vnc",
+              "text": "Virtual Network Computer (VNC)"
+            }
+          ]
+        },
+        {
+          "id": "desktop",
+          "label": "A Windows workstation whose full desktop a technician must use from home",
+          "options": [
+            {
+              "id": "ssh",
+              "text": "Secure Shell (SSH)"
+            },
+            {
+              "id": "winrm",
+              "text": "Windows Remote Management (WinRM)"
+            },
+            {
+              "id": "rdp",
+              "text": "Remote Desktop Protocol (RDP)"
+            }
+          ]
+        },
+        {
+          "id": "fleet",
+          "label": "Three hundred customer computers that need monthly patches and alerts",
+          "options": [
+            {
+              "id": "rmm",
+              "text": "Remote monitoring and management (RMM)"
+            },
+            {
+              "id": "vnc",
+              "text": "Virtual Network Computer (VNC)"
+            },
+            {
+              "id": "spice",
+              "text": "Simple Protocol for Independent Computing Environments (SPICE)"
+            }
+          ]
+        },
+        {
+          "id": "console",
+          "label": "A virtual machine with no network address that needs its console opened",
+          "options": [
+            {
+              "id": "rdp",
+              "text": "Remote Desktop Protocol (RDP)"
+            },
+            {
+              "id": "spice",
+              "text": "Simple Protocol for Independent Computing Environments (SPICE)"
+            },
+            {
+              "id": "ssh",
+              "text": "Secure Shell (SSH)"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "linux": "ssh",
+        "desktop": "rdp",
+        "fleet": "rmm",
+        "console": "spice"
+      }
+    },
+    "explanation": "SSH gives the text session a headless server needs, and RDP carries the Windows desktop. RMM patches and monitors a fleet from one console, and SPICE opens a virtual machine console before the guest has a network address.",
+    "partExplanations": {
+      "linux": "SSH is the encrypted text session for a host with no desktop.",
+      "desktop": "RDP sends the Windows desktop and returns input.",
+      "fleet": "RMM patches and monitors many customer computers from one console.",
+      "console": "SPICE reaches the console through the hypervisor, so no guest address is needed."
+    },
+    "acronyms": [
+      "RDP",
+      "SSH",
+      "VNC",
+      "WinRM",
+      "RMM",
+      "SPICE"
+    ],
+    "searchTerm": "choose remote access tool request",
+    "status": "approved"
+  }
+]

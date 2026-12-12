@@ -1,1 +1,676 @@
-[]
+[
+  {
+    "id": "a2-3-2-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 1,
+    "stem": "A user opens a photo app on an Android phone and the app closes before any picture shows. The phone has free storage and the operating system (OS) is current. The app worked until yesterday. What should the user try first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Clear the app cache" },
+        { "id": "b", "text": "Replace the phone battery" },
+        { "id": "c", "text": "Reset the phone to factory settings" },
+        { "id": "d", "text": "Turn off the screen rotation lock" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A cache full of bad data is a common reason an app closes at launch, and clearing it keeps the account and the photos. A battery does not close one app, a factory reset erases the whole phone for a fault that one setting can fix, and the rotation lock changes only the screen direction.",
+    "acronyms": ["OS"],
+    "searchTerm": "app closes at launch cache",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 1,
+    "stem": "An app on a phone stays on a blank screen and does not answer touches. The user must close it without restarting the phone. Which action closes the app?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Open the app again from the home screen" },
+        { "id": "b", "text": "Force stop the app in its settings page" },
+        { "id": "c", "text": "Remove the app shortcut" },
+        { "id": "d", "text": "Turn off background data for the app" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Force stop ends the running process at once, which frees the screen for other work. Opening the app again brings the same stuck process forward, removing the shortcut deletes only the icon, and turning off background data does not stop the process that is already running.",
+    "acronyms": [],
+    "searchTerm": "force stop unresponsive app",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A user cannot update a paid app. The store page says the app was bought by another account, and the phone is signed in with the user's work account. What should the technician do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Free the storage space the store asks for" },
+        { "id": "b", "text": "Update the phone operating system before you update the app" },
+        { "id": "c", "text": "Sign in with the account that bought the app" },
+        { "id": "d", "text": "Remove the app and install it again" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A paid app updates only for the account that holds the licence, so the phone must use that account. Storage and the phone OS do not change which account owns the app, and a fresh install asks the signed-in account to buy the app again.",
+    "acronyms": ["OS"],
+    "searchTerm": "paid app update wrong account",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A user must install a banking app on a five-year-old phone. The store page says the app needs Android 12 or later, and the maker lists no update past Android 11 for this model. What is the best answer for the user?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Clear the store cache and try the install again" },
+        { "id": "b", "text": "Install the app from a web page instead of the store" },
+        { "id": "c", "text": "Free storage on the phone before the install" },
+        { "id": "d", "text": "Use a newer phone that runs the needed OS version" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "An app that names a minimum Android version cannot run on an older one, and the store checks this at install. The cache and the free space produce their own error messages, and the same app from a web page still fails on Android 11 while it also asks the user to trust an unapproved source.",
+    "acronyms": ["OS"],
+    "searchTerm": "app needs newer android version",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A phone stops an operating system (OS) update at 60 percent and shows an error about space. The phone has 2 gigabytes free and the update needs 6. What should the technician do first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Free at least 6 gigabytes of storage" },
+        { "id": "b", "text": "Clear the cache of the store app" },
+        { "id": "c", "text": "Connect the phone to a charger and try the update again" },
+        { "id": "d", "text": "Restart the phone in safe mode" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The error names space, and the phone is short by 4 gigabytes, so the update needs that room before it can finish. The store cache belongs to app downloads, a charger matters for a low battery message, and safe mode hides added apps but adds no storage.",
+    "acronyms": ["OS"],
+    "searchTerm": "os update not enough space",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 1,
+    "stem": "An operating system (OS) update on a phone stops with a message that the battery is too low. The phone is at 15 percent. What should the user do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Remove the case before the download" },
+        { "id": "b", "text": "Charge the phone and start the update again" },
+        { "id": "c", "text": "Turn off the screen rotation lock" },
+        { "id": "d", "text": "Clear the stored update file and download the update again" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The phone refuses the update because it needs charge to finish safely, so it must be charged first. The case and the rotation lock play no part in this message, and the update cache is not the cause the phone named.",
+    "acronyms": ["OS"],
+    "searchTerm": "os update low battery",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A phone that used to last a full day now reaches 20 percent by noon. The battery screen shows one social app at the top of the list, with 4 hours of background use. What is the best step?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Replace the phone battery" },
+        { "id": "b", "text": "Lower the screen brightness and shorten the screen timeout" },
+        { "id": "c", "text": "Restrict that app's background activity" },
+        { "id": "d", "text": "Turn off the phone's location service" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The battery screen points at one app that works in the background for hours, so restricting its background work removes the cause. A new battery is for a battery that has lost capacity, and brightness and location settings lower use for every app while the named app keeps draining the charge.",
+    "acronyms": [],
+    "searchTerm": "battery drain background app",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A phone restarts in the middle of a game. The case is hot to touch and the phone was on a charger during play. Which cause fits best?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The battery is at the end of its life and holds less charge" },
+        { "id": "b", "text": "The game needs a newer OS version" },
+        { "id": "c", "text": "The phone has too little storage" },
+        { "id": "d", "text": "The phone is overheating and shuts down" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Heat from the game and from charging together push the phone past its limit, and it restarts to protect itself. A worn battery shows a health warning and a shorter run time, a missing OS version shows a store message, and low storage slows apps rather than restarting the phone.",
+    "acronyms": ["OS"],
+    "searchTerm": "phone restarts hot to touch",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A wireless headset worked with a phone for months. After an operating system (OS) update the phone no longer connects to it. The headset still pairs with a laptop. What should the user try first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Forget the headset on the phone and pair it again" },
+        { "id": "b", "text": "Replace the headset battery" },
+        { "id": "c", "text": "Turn on the phone's location service" },
+        { "id": "d", "text": "Install the headset maker's app from the store and sign in" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The update left an old pairing record behind, so the phone and the headset must join again with a fresh record. The headset works with a laptop, which shows the battery is fine, and location and a maker's app do not rebuild the pairing.",
+    "acronyms": ["OS"],
+    "searchTerm": "bluetooth headset stops connecting",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A phone stops joining the office Wi-Fi after the office changed the Wi-Fi password. Other phones join without trouble. What should the user try first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Restart the phone in safe mode" },
+        { "id": "b", "text": "Forget the network and join it with the new password" },
+        { "id": "c", "text": "Turn off Wi-Fi and use mobile data" },
+        { "id": "d", "text": "Reset all network settings on the phone and set up every network again" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The phone still holds the old password in the saved network, so it must forget the network and join with the new one. Safe mode hides added apps rather than passwords, mobile data avoids the problem instead of fixing it, and a full network reset is a larger step than this one change.",
+    "acronyms": [],
+    "searchTerm": "wifi password changed phone",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 1,
+    "stem": "A user holds a phone against a payment terminal and nothing happens. The phone is unlocked and the payment app is open. What should the technician check first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The phone's screen brightness" },
+        { "id": "b", "text": "The phone's mobile data balance" },
+        { "id": "c", "text": "That near-field communication (NFC) is on" },
+        { "id": "d", "text": "That the phone's Bluetooth is paired with the terminal" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A payment at a terminal needs the phone's short-range radio, and that radio is off by default on many phones. Brightness does not affect the radio, the payment completes over the terminal link rather than mobile data, and Bluetooth is a different radio.",
+    "acronyms": ["NFC"],
+    "searchTerm": "nfc payment not working",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 1,
+    "stem": "A user complains that photos never turn when the phone is held sideways. The photo app has a layout for both directions. What should the user check?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The phone's screen brightness and its timeout setting" },
+        { "id": "b", "text": "The phone's battery setting" },
+        { "id": "c", "text": "The photo app's storage use" },
+        { "id": "d", "text": "That the screen rotation lock is off" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "A rotation lock holds the picture upright however the phone is held, so the lock must be off. Brightness, the battery setting and the app's storage change none of the screen direction, and the app already has a sideways layout.",
+    "acronyms": [],
+    "searchTerm": "screen does not autorotate",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A user taps an app icon on a phone. A small cloud symbol appears on the icon and no app opens. The app is not installed. What happened?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The system removed an unused app but kept its data" },
+        { "id": "b", "text": "The store removed the app from sale" },
+        { "id": "c", "text": "The phone's storage is full and blocks the install of every app" },
+        { "id": "d", "text": "The app needs a newer OS version" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Many phones remove the files of an app that has not been used for a long time and keep its settings and data, and a tap brings it back. A withdrawn app shows a store message, a full phone blocks installs rather than every icon, and a version problem shows an error page rather than a cloud symbol.",
+    "acronyms": ["OS"],
+    "searchTerm": "app icon cloud symbol removed",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A phone with 1 gigabyte of free storage takes several seconds to open any app and to switch between apps. The phone has 4 gigabytes of memory. What is the most likely cause?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The screen is set to maximum brightness" },
+        { "id": "b", "text": "The phone has almost no free storage" },
+        { "id": "c", "text": "The phone's battery is below half" },
+        { "id": "d", "text": "The phone is in airplane mode" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "With almost no free storage the phone has little room to cache data, so every app waits on the storage. Brightness, a low battery and airplane mode change the screen, the charge or the radios, none of which makes every app slow to open.",
+    "acronyms": [],
+    "searchTerm": "phone slow low storage",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 3,
+    "stem": "A user with an older phone asks why an operating system (OS) update that other phones already have is not offered. The maker's support page lists the update for newer models only. What is the correct answer?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The update server rejected the phone and it needs a reset" },
+        { "id": "b", "text": "The phone must be rooted before it can update" },
+        { "id": "c", "text": "The maker does not supply the update for this model" },
+        { "id": "d", "text": "The phone's screen lock must be removed first" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "The maker's own page names the models that receive the update, and this one is not on the list. No rejection is recorded, a rooted phone usually loses updates, and a screen lock never holds an update back.",
+    "acronyms": ["OS"],
+    "searchTerm": "update not offered older model",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 3,
+    "stem": "A user tries to install an app from a downloaded file on a company phone. The phone stops the install and names the company policy. The same app is in the approved store. What should the user do?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Turn on the phone's developer mode" },
+        { "id": "b", "text": "Move the file to a memory card and install it" },
+        { "id": "c", "text": "Clear the policy app's data and try again" },
+        { "id": "d", "text": "Install the app from the approved store" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The policy blocks installs from files, so the approved store is the path the company allows. Developer mode and a memory card do not lift the policy, and clearing the policy app's data removes the company settings that protect the phone.",
+    "acronyms": [],
+    "searchTerm": "install blocked company policy",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A two-year-old phone shuts down and restarts during calls, with the battery at about 30 percent. The battery health screen reports a worn battery. What should the technician do first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Fit a new battery" },
+        { "id": "b", "text": "Update every app on the phone" },
+        { "id": "c", "text": "Free storage space on the phone" },
+        { "id": "d", "text": "Replace the phone's screen" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A worn battery cannot supply the sudden current a call needs, so the phone shuts down at a charge that still looks usable. App updates, free storage and the screen do not change the charge the battery can deliver.",
+    "acronyms": [],
+    "searchTerm": "phone shuts down worn battery",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.2"],
+    "difficulty": 3,
+    "stem": "After an operating system (OS) update, a user's bookkeeping app closes a few seconds after it opens. The store lists no newer version. Other apps work. What is the best next step?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Roll the OS update back on the phone" },
+        { "id": "b", "text": "Ask the app maker for a version that runs on the new OS" },
+        { "id": "c", "text": "Clear the phone's system cache and then open the app again" },
+        { "id": "d", "text": "Reinstall the phone's store app" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "An app built for an older OS can fail on a new one, and only its maker can supply a fixed build, since the store has none. A rollback is rarely offered and gives up the security fixes, the system cache belongs to the store service, and the store app does not change the app that closes.",
+    "acronyms": ["OS"],
+    "searchTerm": "app crashes after os update",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A user cannot install a free app from the store. Which TWO conditions can stop the install?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The phone is connected to a charger" },
+        { "id": "b", "text": "The app requires a newer OS version than the phone runs" },
+        { "id": "c", "text": "The phone's ringer is set to silent" },
+        { "id": "d", "text": "The phone has too little free storage" },
+        { "id": "e", "text": "The phone's battery saver is on" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "The store checks the OS version and the free space before it writes the app, so either one stops the install. A charger, a silent ringer and battery saver change the power, the sound and the background limits, not the space or the version the app needs.",
+    "acronyms": ["OS"],
+    "searchTerm": "app install blocked causes",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A phone's battery now drains in half a day. Which TWO checks fit this symptom?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The screen rotation lock is on" },
+        { "id": "b", "text": "An app uses the radio in the background" },
+        { "id": "c", "text": "The signal is weak where the user works" },
+        { "id": "d", "text": "The phone has 30 percent free storage" },
+        { "id": "e", "text": "The phone's time zone is wrong" }
+      ]
+    },
+    "answer": { "correct": ["b", "c"] },
+    "explanation": "An app that holds the radio open and a weak signal that makes the phone transmit harder both use charge all day. The rotation lock, free storage and the time zone change the screen direction, the space for data and the clock, not the power draw.",
+    "acronyms": [],
+    "searchTerm": "battery drains fast checks",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["3.2"],
+    "difficulty": 3,
+    "stem": "An operating system (OS) update on a phone fails at the same point twice. Which TWO causes should the technician check?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Free storage is below the size the update needs" },
+        { "id": "b", "text": "The phone's screen is set to a short timeout" },
+        { "id": "c", "text": "The download keeps stopping on a weak connection" },
+        { "id": "d", "text": "The store app is signed in with one account" },
+        { "id": "e", "text": "A memory card is fitted in the phone" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "The update needs room for the download and for the install, and a link that drops restarts the file at the same place. The screen timeout, the store account and a memory card do not carry the update file, so they do not stop it twice at one point.",
+    "acronyms": ["OS"],
+    "searchTerm": "os update fails again",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "stem": "A phone restarts at random about once a day. Which TWO causes fit this symptom?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The battery no longer holds its charge" },
+        { "id": "b", "text": "A screen protector covers the camera" },
+        { "id": "c", "text": "An app added last week conflicts with the OS" },
+        { "id": "d", "text": "The phone's storage is nearly full" },
+        { "id": "e", "text": "The ringer is set to silent" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "A battery that can no longer meet a sudden demand cuts the power, and an app that clashes with the OS can take the phone down with it. A screen protector over the camera, a full disk and a silent ringer change pictures, writes and sound, not the power or the running system.",
+    "acronyms": ["OS"],
+    "searchTerm": "phone random restarts causes",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A photo app on a phone closes at launch. Put the support steps in order, from the least disruptive to the most.",
+    "payload": {
+      "steps": [
+        { "id": "s3", "text": "Clear the app cache and open it again" },
+        { "id": "s6", "text": "Reset the phone and restore the user's backup" },
+        { "id": "s2", "text": "Force stop the app and open it again" },
+        { "id": "s5", "text": "Remove the app and install it again" },
+        { "id": "s1", "text": "Record the app version and the phone OS version" },
+        { "id": "s4", "text": "Update the app, then update the phone OS" }
+      ]
+    },
+    "answer": { "order": ["s1", "s2", "s3", "s4", "s5", "s6"] },
+    "explanation": "The facts come first so the team can see whether an update caused the fault. A force stop and a cache clear keep the data, and an update is the next step before a reinstall. Reinstalling the app costs more than a cache clear but far less than resetting the phone, which comes last and needs a backup.",
+    "partExplanations": {
+      "0": "The versions are recorded first, before any change hides the cause.",
+      "1": "A force stop is the quickest step and keeps every file.",
+      "2": "A cache clear keeps the account and the photos.",
+      "3": "An update fixes a known fault without a reinstall.",
+      "4": "A reinstall keeps the user's data but downloads the app again.",
+      "5": "A reset is the largest step and is done with a backup."
+    },
+    "acronyms": ["OS"],
+    "searchTerm": "app crash support steps order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each mobile symptom to the cause that fits it best.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "The battery reaches 20 percent by noon, and one app leads the battery list" },
+        { "id": "p2", "text": "The phone restarts during games and the case is hot" },
+        { "id": "p3", "text": "An app icon shows a cloud and the app does not open" },
+        { "id": "p4", "text": "Photos stay upright when the phone is turned sideways" },
+        { "id": "p5", "text": "Wi-Fi fails after the office changed the password" },
+        { "id": "p6", "text": "The payment terminal ignores the phone" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "The system removed an unused app" },
+        { "id": "c2", "text": "The saved network holds the old password" },
+        { "id": "c3", "text": "An app works in the background" },
+        { "id": "c4", "text": "The short-range radio is off" },
+        { "id": "c5", "text": "The phone overheats" },
+        { "id": "c6", "text": "The rotation lock is on" }
+      ]
+    },
+    "answer": {
+      "pairs": { "p1": "c3", "p2": "c5", "p3": "c1", "p4": "c6", "p5": "c2", "p6": "c4" }
+    },
+    "explanation": "Each symptom names the evidence for its cause: a named app at the top of the battery list works in the background, heat with a game points to overheating, a cloud icon means the files were removed, an upright picture means the rotation lock is on, a new Wi-Fi password leaves the saved network out of date, and no payment means the short-range radio is off.",
+    "partExplanations": {
+      "p1": "Hours of background use by one app explain the drain.",
+      "p2": "Heat during a heavy game makes the phone restart itself.",
+      "p3": "The cloud icon means the app files were removed and kept as data.",
+      "p4": "The rotation lock holds the picture upright.",
+      "p5": "The phone keeps trying the old password in the saved network.",
+      "p6": "A payment at a terminal needs the short-range radio."
+    },
+    "acronyms": [],
+    "searchTerm": "match mobile symptom cause",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each finding into the part of the phone that must be fixed.",
+    "payload": {
+      "buckets": [
+        { "id": "b1", "text": "Phone setting" },
+        { "id": "b2", "text": "App problem" },
+        { "id": "b3", "text": "Hardware fault" }
+      ],
+      "items": [
+        { "id": "i1", "text": "The screen rotation lock is on" },
+        { "id": "i2", "text": "The app cache holds bad data" },
+        { "id": "i3", "text": "The battery no longer holds a charge" },
+        { "id": "i4", "text": "The short-range radio is switched off" },
+        { "id": "i5", "text": "The app needs a newer OS version" },
+        { "id": "i6", "text": "The phone overheats even when idle" },
+        { "id": "i7", "text": "The saved Wi-Fi password is out of date" },
+        { "id": "i8", "text": "The system removed an app that was not used" }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1", "i2": "b2", "i3": "b3", "i4": "b1",
+        "i5": "b2", "i6": "b3", "i7": "b1", "i8": "b2"
+      }
+    },
+    "explanation": "A rotation lock, a radio switch and a saved password are changed in the phone settings. A bad cache, a version the phone cannot meet and an app the system removed are app-level findings. A battery that no longer holds charge and a phone that overheats while idle point at the hardware.",
+    "partExplanations": {
+      "i1": "The rotation lock is a display setting.",
+      "i2": "The cache belongs to the app and is cleared in its page.",
+      "i3": "A battery that cannot hold charge is worn hardware.",
+      "i4": "The radio switch sits in the phone settings.",
+      "i5": "The app's version requirement is an app-level limit.",
+      "i6": "Idle heat with no app running points at the hardware.",
+      "i7": "The saved network is a phone setting.",
+      "i8": "Removing unused apps is a job of the app system."
+    },
+    "acronyms": ["OS"],
+    "searchTerm": "sort mobile findings by cause",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-2-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["3.2"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the first action the technician should take for each phone.",
+    "payload": {
+      "fields": [
+        {
+          "id": "wifi",
+          "label": "A phone will not join the office Wi-Fi after the office changed the password",
+          "options": [
+            { "id": "netset", "text": "Reset all network settings" },
+            { "id": "forget", "text": "Forget the network and join it again" },
+            { "id": "safe", "text": "Restart the phone in safe mode" }
+          ]
+        },
+        {
+          "id": "crash",
+          "label": "An app closes at launch and the phone has plenty of free storage",
+          "options": [
+            { "id": "battery", "text": "Replace the phone battery" },
+            { "id": "reset", "text": "Reset the phone to factory settings" },
+            { "id": "cache", "text": "Clear the app cache and open it again" }
+          ]
+        },
+        {
+          "id": "update",
+          "label": "An OS update stops with a message that the phone needs more space",
+          "options": [
+            { "id": "free", "text": "Delete stored files and run the update again" },
+            { "id": "charge", "text": "Charge the phone fully and run the update again" },
+            { "id": "mode", "text": "Restart the phone in safe mode and run the update again" }
+          ]
+        },
+        {
+          "id": "heat",
+          "label": "A phone restarts during games and the case is hot to touch",
+          "options": [
+            { "id": "sim", "text": "Remove and refit the SIM card" },
+            { "id": "cool", "text": "Stop charging during play and remove the case" },
+            { "id": "rotation", "text": "Turn off the screen rotation lock" }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": { "wifi": "forget", "crash": "cache", "update": "free", "heat": "cool" }
+    },
+    "explanation": "The Wi-Fi fix is to drop the saved network and join with the new password. A cached fault in the app clears with the app cache, and a space message clears with free storage. Heat from play and charging together clears when the charging stops and the case comes off.",
+    "partExplanations": {
+      "wifi": "The saved network keeps the old password, so forget it and join again.",
+      "crash": "A cache clear keeps the account and the files.",
+      "update": "The update needs the room that the message asked for.",
+      "heat": "Less heat from charging and from the case stops the restart."
+    },
+    "acronyms": ["OS", "SIM"],
+    "searchTerm": "choose first fix mobile issue",
+    "status": "approved"
+  }
+]

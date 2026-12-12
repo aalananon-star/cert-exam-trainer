@@ -256,5 +256,9 @@ export const aplus2Meta: ExamMeta = {
     { term: 'XDR', expansion: 'Extended Detection and Response', source: 'official' },
     { term: 'XFS', expansion: 'Extended File System', source: 'official' },
     { term: 'XSS', expansion: 'Cross-site Scripting', source: 'official' },
+    // Printed in the objectives' own text but left off the acronym list, so they are community terms.
+    { term: 'AI', expansion: 'Artificial Intelligence', source: 'community' },
+    { term: 'WPA2', expansion: 'Wi-Fi Protected Access 2', source: 'community' },
+    { term: 'WPA3', expansion: 'Wi-Fi Protected Access 3', source: 'community' },
   ],
 };

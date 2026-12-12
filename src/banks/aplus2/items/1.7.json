@@ -4,18 +4,36 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 1,
     "stem": "A user must reach a folder on a file server through a drive letter, so that a backup tool finds the same path every night. Which Windows feature gives the folder a drive letter?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Pin the folder to Quick access" },
-        { "id": "b", "text": "Map a network drive" },
-        { "id": "c", "text": "Add the folder to the Send To menu" },
-        { "id": "d", "text": "Turn on network discovery" }
+        {
+          "id": "a",
+          "text": "Pin the folder to Quick access"
+        },
+        {
+          "id": "b",
+          "text": "Map a network drive"
+        },
+        {
+          "id": "c",
+          "text": "Add the folder to the Send To menu"
+        },
+        {
+          "id": "d",
+          "text": "Turn on network discovery"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A mapped drive joins a share to a letter such as `Z:`, and Windows can reconnect it at every sign-in. A Quick access pin and a Send To entry only give a shortcut, and network discovery only lets the computer see shares on the network.",
     "acronyms": [],
     "searchTerm": "map share to drive letter",
@@ -26,18 +44,36 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 1,
     "stem": "A laptop joins the Wi-Fi at a coffee shop. The user must stop other people on that network from seeing the laptop's shared folders. Which change does this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Set the network profile to Public" },
-        { "id": "b", "text": "Turn on a metered connection for the link" },
-        { "id": "c", "text": "Set a static address on the adapter" },
-        { "id": "d", "text": "Add a proxy server for web traffic" }
+        {
+          "id": "a",
+          "text": "Set the network profile to Public"
+        },
+        {
+          "id": "b",
+          "text": "Turn on a metered connection for the link"
+        },
+        {
+          "id": "c",
+          "text": "Set a static address on the adapter"
+        },
+        {
+          "id": "d",
+          "text": "Add a proxy server for web traffic"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "The Public profile treats the network as untrusted, so the firewall blocks incoming sharing. A metered connection only limits background data, a static address only fixes the address, and a proxy only changes the path that web traffic takes.",
     "acronyms": [],
     "searchTerm": "public network profile block sharing",
@@ -48,20 +84,40 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A field technician tethers a laptop to a phone. The plan has a small data allowance, and Windows keeps downloading updates. Which setting stops the large downloads?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Change the network profile to Private" },
-        { "id": "b", "text": "Set the Domain Name System (DNS) server to automatic" },
-        { "id": "c", "text": "Set the connection as metered" },
-        { "id": "d", "text": "Turn off network discovery" }
+        {
+          "id": "a",
+          "text": "Change the network profile to Private"
+        },
+        {
+          "id": "b",
+          "text": "Set the Domain Name System (DNS) server to automatic"
+        },
+        {
+          "id": "c",
+          "text": "Set the connection as metered"
+        },
+        {
+          "id": "d",
+          "text": "Turn off network discovery"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A metered connection marks the link as costly, so Windows holds most automatic downloads and many apps stop their background sync. The Private profile allows more sharing, the DNS setting has no effect on updates, and discovery only controls whether other computers can see this one.",
-    "acronyms": ["DNS"],
+    "acronyms": [
+      "DNS"
+    ],
     "searchTerm": "metered connection stop updates",
     "status": "approved"
   },
@@ -70,20 +126,40 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A technician must give one workstation a fixed address that stays the same across restarts. Which set of values does the technician enter?",
     "payload": {
       "options": [
-        { "id": "a", "text": "An address, a subnet mask and a default gateway" },
-        { "id": "b", "text": "A proxy address and a proxy port" },
-        { "id": "c", "text": "A workgroup name and a computer name" },
-        { "id": "d", "text": "A service set identifier (SSID) and a security key" }
+        {
+          "id": "a",
+          "text": "An address, a subnet mask and a default gateway"
+        },
+        {
+          "id": "b",
+          "text": "A proxy address and a proxy port"
+        },
+        {
+          "id": "c",
+          "text": "A workgroup name and a computer name"
+        },
+        {
+          "id": "d",
+          "text": "A service set identifier (SSID) and a security key"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A static address needs the address itself, the mask that separates the network part, and the gateway that carries traffic off the local network. Proxy values only affect web traffic, the workgroup and computer names do not set an address, and the wireless name and key only join the laptop to a network.",
-    "acronyms": ["SSID"],
+    "acronyms": [
+      "SSID"
+    ],
     "searchTerm": "static address mask gateway",
     "status": "approved"
   },
@@ -92,20 +168,41 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A wired workstation shows the address `169.254.23.14` and cannot reach any web site. What is the most likely cause?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The name server cannot be reached" },
-        { "id": "b", "text": "The address server did not answer" },
-        { "id": "c", "text": "The proxy server is down for the whole site" },
-        { "id": "d", "text": "The subnet mask is too small for the network" }
+        {
+          "id": "a",
+          "text": "The name server cannot be reached"
+        },
+        {
+          "id": "b",
+          "text": "The address server did not answer"
+        },
+        {
+          "id": "c",
+          "text": "The proxy server is down for the whole site"
+        },
+        {
+          "id": "d",
+          "text": "The subnet mask is too small for the network"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "An address that starts with 169.254 comes from Automatic Private Internet Protocol Addressing (APIPA), which Windows uses only when no Dynamic Host Configuration Protocol (DHCP) server answers. A bad name server, a dead proxy and a small mask all keep a real address, so the symptom would differ.",
-    "acronyms": ["APIPA", "DHCP"],
+    "acronyms": [
+      "APIPA",
+      "DHCP"
+    ],
     "searchTerm": "169.254 address no dhcp",
     "status": "approved"
   },
@@ -114,20 +211,41 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A user can open a file server by its Internet Protocol (IP) address but not by its name. Which setting is wrong?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The default gateway" },
-        { "id": "b", "text": "The subnet mask" },
-        { "id": "c", "text": "The address of the Domain Name System (DNS) server" },
-        { "id": "d", "text": "The address and the port of the proxy server that the client uses" }
+        {
+          "id": "a",
+          "text": "The default gateway"
+        },
+        {
+          "id": "b",
+          "text": "The subnet mask"
+        },
+        {
+          "id": "c",
+          "text": "The address of the Domain Name System (DNS) server"
+        },
+        {
+          "id": "d",
+          "text": "The address and the port of the proxy server that the client uses"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A name is turned into an address by the name server, so a wrong name server address breaks names while addresses still work. A bad gateway or mask stops traffic to other networks, which would also break the address test, and a proxy affects web traffic rather than file shares.",
-    "acronyms": ["IP", "DNS"],
+    "acronyms": [
+      "IP",
+      "DNS"
+    ],
     "searchTerm": "server name fails address works",
     "status": "approved"
   },
@@ -136,20 +254,40 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A desktop can reach every other computer on the office local area network (LAN) but cannot open any site on the internet. Which setting is most likely missing?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The default gateway" },
-        { "id": "b", "text": "A second name server" },
-        { "id": "c", "text": "The subnet mask" },
-        { "id": "d", "text": "The proxy server address" }
+        {
+          "id": "a",
+          "text": "The default gateway"
+        },
+        {
+          "id": "b",
+          "text": "A second name server"
+        },
+        {
+          "id": "c",
+          "text": "The subnet mask"
+        },
+        {
+          "id": "d",
+          "text": "The proxy server address"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Traffic to another network leaves through the default gateway, so a missing gateway keeps the desktop on its own LAN. A second name server only adds a fallback, a wrong mask would also break local access, and a missing proxy affects only filtered web traffic, not all internet use.",
-    "acronyms": ["LAN"],
+    "acronyms": [
+      "LAN"
+    ],
     "searchTerm": "lan works internet fails gateway",
     "status": "approved"
   },
@@ -158,18 +296,36 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A company sends all web traffic through a filtering server. Where does a technician set that server for one Windows 11 client?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Internet Options, on the General tab" },
-        { "id": "b", "text": "Windows Defender Firewall, in Advanced settings" },
-        { "id": "c", "text": "Network and Sharing Center, in Change adapter settings" },
-        { "id": "d", "text": "Settings, on the Network & internet > Proxy page" }
+        {
+          "id": "a",
+          "text": "Internet Options, on the General tab"
+        },
+        {
+          "id": "b",
+          "text": "Windows Defender Firewall, in Advanced settings"
+        },
+        {
+          "id": "c",
+          "text": "Network and Sharing Center, in Change adapter settings"
+        },
+        {
+          "id": "d",
+          "text": "Settings, on the Network & internet > Proxy page"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "The Proxy page holds the manual address and port, the setup script and the automatic detection setting. The General tab of Internet Options holds the home page and tabs, the firewall rule pages control allowed traffic, and the adapter settings hold the addresses of the network card.",
     "acronyms": [],
     "searchTerm": "windows 11 proxy page",
@@ -180,20 +336,40 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A new inventory program must accept connections from other computers on the office LAN, but the connections fail. Which action fixes this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Set the network profile of the wireless adapter to Public" },
-        { "id": "b", "text": "Allow the program through Windows Defender Firewall" },
-        { "id": "c", "text": "Add the program folder to the search index" },
-        { "id": "d", "text": "Map a drive to the program folder on the server" }
+        {
+          "id": "a",
+          "text": "Set the network profile of the wireless adapter to Public"
+        },
+        {
+          "id": "b",
+          "text": "Allow the program through Windows Defender Firewall"
+        },
+        {
+          "id": "c",
+          "text": "Add the program folder to the search index"
+        },
+        {
+          "id": "d",
+          "text": "Map a drive to the program folder on the server"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Incoming connections are blocked by default, so the program needs an allowed entry in the firewall for the private network. The Public profile blocks more traffic, the index only affects search, and a mapped drive only gives a shortcut to files.",
-    "acronyms": ["LAN"],
+    "acronyms": [
+      "LAN"
+    ],
     "searchTerm": "allow app through firewall",
     "status": "approved"
   },
@@ -202,20 +378,40 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 1,
     "stem": "A small office has six computers on one network. No server checks sign-in, and each user has an account on each computer that they use. Which model does this describe?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A domain, because the computers share folders" },
-        { "id": "b", "text": "A workgroup, because each computer keeps its own accounts" },
-        { "id": "c", "text": "A virtual private network (VPN), because the computers share one link" },
-        { "id": "d", "text": "A proxy, because traffic leaves through one path" }
+        {
+          "id": "a",
+          "text": "A domain, because the computers share folders"
+        },
+        {
+          "id": "b",
+          "text": "A workgroup, because each computer keeps its own accounts"
+        },
+        {
+          "id": "c",
+          "text": "A virtual private network (VPN), because the computers share one link"
+        },
+        {
+          "id": "d",
+          "text": "A proxy, because traffic leaves through one path"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A workgroup is a peer network, where every computer holds its own accounts and no server controls sign-in. A domain needs a server that checks sign-in, and a VPN and a proxy are connection methods, not account models.",
-    "acronyms": ["VPN"],
+    "acronyms": [
+      "VPN"
+    ],
     "searchTerm": "workgroup no server sign in",
     "status": "approved"
   },
@@ -224,20 +420,41 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A remote employee must open the office file server with File Explorer, using the same path as at the office. Which connection gives this access?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Wireless wide area network (WWAN)" },
-        { "id": "b", "text": "A proxy server" },
-        { "id": "c", "text": "A virtual private network (VPN)" },
-        { "id": "d", "text": "A metered connection" }
+        {
+          "id": "a",
+          "text": "Wireless wide area network (WWAN)"
+        },
+        {
+          "id": "b",
+          "text": "A proxy server"
+        },
+        {
+          "id": "c",
+          "text": "A virtual private network (VPN)"
+        },
+        {
+          "id": "d",
+          "text": "A metered connection"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A VPN carries the laptop's traffic to the office network over the internet, so the server is reached by its usual path. A cellular link only supplies internet, a proxy handles web requests, and metering only limits background data.",
-    "acronyms": ["WWAN", "VPN"],
+    "acronyms": [
+      "WWAN",
+      "VPN"
+    ],
     "searchTerm": "vpn reach office file server",
     "status": "approved"
   },
@@ -246,20 +463,43 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 1,
     "stem": "A service van carries a laptop that must reach the internet in places with no Wi-Fi and no cable connection. Which connection type fits?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A cellular modem, on the wireless wide area network (WWAN)" },
-        { "id": "b", "text": "A wireless local area network (WLAN) card, which needs an access point nearby" },
-        { "id": "c", "text": "A virtual private network (VPN) client, which needs a link first" },
-        { "id": "d", "text": "A virtual local area network (VLAN) tag on the switch port" }
+        {
+          "id": "a",
+          "text": "A cellular modem, on the wireless wide area network (WWAN)"
+        },
+        {
+          "id": "b",
+          "text": "A wireless local area network (WLAN) card, which needs an access point nearby"
+        },
+        {
+          "id": "c",
+          "text": "A virtual private network (VPN) client, which needs a link first"
+        },
+        {
+          "id": "d",
+          "text": "A virtual local area network (VLAN) tag on the switch port"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A cellular modem uses the mobile network, which covers areas with no local network of any kind. A WLAN card needs an access point nearby, a VPN needs a working internet link first, and a VLAN tag is a switch setting, not a connection.",
-    "acronyms": ["WWAN", "WLAN", "VPN", "VLAN"],
+    "acronyms": [
+      "WWAN",
+      "WLAN",
+      "VPN",
+      "VLAN"
+    ],
     "searchTerm": "cellular modem remote site",
     "status": "approved"
   },
@@ -268,20 +508,40 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A mapped drive letter on a Windows 11 PC already points to one share on a file server. The user must open a second share on the same server without using another drive letter. Which entry does this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A second mapped drive, with a new letter taken from the free list" },
-        { "id": "b", "text": "A copy of the share in the user's Documents folder" },
-        { "id": "c", "text": "The full network path, typed in the File Explorer address bar" },
-        { "id": "d", "text": "A shortcut to the share on the desktop" }
+        {
+          "id": "a",
+          "text": "A second mapped drive, with a new letter taken from the free list"
+        },
+        {
+          "id": "b",
+          "text": "A copy of the share in the user's Documents folder"
+        },
+        {
+          "id": "c",
+          "text": "The full network path, typed in the File Explorer address bar"
+        },
+        {
+          "id": "d",
+          "text": "A shortcut to the share on the desktop"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A network path such as `\\\\files01\\public`, typed in the address bar, opens the share with no letter at all. A second mapping needs a free letter, a copy takes the files out of the share, and a desktop shortcut still opens the path behind it, so it does not answer what the path is.",
-    "acronyms": ["PC"],
+    "acronyms": [
+      "PC"
+    ],
     "searchTerm": "open share by network path",
     "status": "approved"
   },
@@ -290,20 +550,40 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A laptop must join an office wireless network that does not show its name in the list of available networks. What does the technician need to connect?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The administrative password of the router" },
-        { "id": "b", "text": "The default gateway address" },
-        { "id": "c", "text": "A mapped drive to the office server" },
-        { "id": "d", "text": "The network name and the security key" }
+        {
+          "id": "a",
+          "text": "The administrative password of the router"
+        },
+        {
+          "id": "b",
+          "text": "The default gateway address"
+        },
+        {
+          "id": "c",
+          "text": "A mapped drive to the office server"
+        },
+        {
+          "id": "d",
+          "text": "The network name and the security key"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "A hidden network must be added by hand, which needs the service set identifier (SSID) and the key for its security type. The router password is for its settings page, the gateway is learned after the link is up, and a mapped drive needs a working connection first.",
-    "acronyms": ["SSID"],
+    "acronyms": [
+      "SSID"
+    ],
     "searchTerm": "hidden wireless network connect",
     "status": "approved"
   },
@@ -312,18 +592,36 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 3,
     "stem": "A company changes the address of its proxy server often, and the support team wants clients to pick up new values with no manual edit. Which proxy option does this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Use a setup script" },
-        { "id": "b", "text": "Enter the address and port by hand" },
-        { "id": "c", "text": "Turn on a metered connection" },
-        { "id": "d", "text": "Set the network profile to Public" }
+        {
+          "id": "a",
+          "text": "Use a setup script"
+        },
+        {
+          "id": "b",
+          "text": "Enter the address and port by hand"
+        },
+        {
+          "id": "c",
+          "text": "Turn on a metered connection"
+        },
+        {
+          "id": "d",
+          "text": "Set the network profile to Public"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A setup script gives the client a file that holds the current proxy values, so a change at the server reaches every client at its next check. A hand-entered address and port stay as typed, and metering and the network profile have no effect on the proxy.",
     "acronyms": [],
     "searchTerm": "proxy automatic configuration script",
@@ -334,20 +632,40 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 3,
     "stem": "A technician will join a new Windows 11 PC to a company domain. What must be in place first?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A local administrator account on the PC, and nothing else" },
-        { "id": "b", "text": "An account allowed to join computers, and name servers that can find the domain" },
-        { "id": "c", "text": "A mapped drive to the file server" },
-        { "id": "d", "text": "A proxy server for web traffic" }
+        {
+          "id": "a",
+          "text": "A local administrator account on the PC, and nothing else"
+        },
+        {
+          "id": "b",
+          "text": "An account allowed to join computers, and name servers that can find the domain"
+        },
+        {
+          "id": "c",
+          "text": "A mapped drive to the file server"
+        },
+        {
+          "id": "d",
+          "text": "A proxy server for web traffic"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "The joining account must be permitted to add computers to the domain, and the PC must find the domain by name. A local account alone joins nothing, and a mapped drive or a proxy is set after the PC is a member.",
-    "acronyms": ["PC"],
+    "acronyms": [
+      "PC"
+    ],
     "searchTerm": "join pc to domain needs",
     "status": "approved"
   },
@@ -356,18 +674,36 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 3,
     "stem": "A desktop that used a fixed address in the main office is moved to a branch office. It starts, but it cannot reach any network resource. What is the most likely cause?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The firewall on the desktop now blocks all traffic" },
-        { "id": "b", "text": "The proxy server address is wrong" },
-        { "id": "c", "text": "The computer name repeats one on the new network" },
-        { "id": "d", "text": "The address, mask and gateway belong to the old network" }
+        {
+          "id": "a",
+          "text": "The firewall on the desktop now blocks all traffic"
+        },
+        {
+          "id": "b",
+          "text": "The proxy server address is wrong"
+        },
+        {
+          "id": "c",
+          "text": "The computer name repeats one on the new network"
+        },
+        {
+          "id": "d",
+          "text": "The address, mask and gateway belong to the old network"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "A fixed address carries its own network, mask and gateway, so on another subnet the desktop cannot talk to its neighbours. The firewall keeps the profile it had, a proxy only affects web traffic, and a repeated name would not stop address-level traffic.",
     "acronyms": [],
     "searchTerm": "static address moved subnet",
@@ -378,18 +714,36 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 1,
     "stem": "A technician must check whether a wired connection is set to the Private or the Public profile. Which page shows this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Settings > Apps > Installed apps" },
-        { "id": "b", "text": "Control Panel > Programs and Features" },
-        { "id": "c", "text": "Settings > Network & internet > Properties of the connection" },
-        { "id": "d", "text": "Settings > Privacy & security > General" }
+        {
+          "id": "a",
+          "text": "Settings > Apps > Installed apps"
+        },
+        {
+          "id": "b",
+          "text": "Control Panel > Programs and Features"
+        },
+        {
+          "id": "c",
+          "text": "Settings > Network & internet > Properties of the connection"
+        },
+        {
+          "id": "d",
+          "text": "Settings > Privacy & security > General"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Each connection has its own properties page, and the network profile is listed there with the address details. The app pages only list and remove software, and the Privacy page holds general permissions, not the profile.",
     "acronyms": [],
     "searchTerm": "network profile page settings",
@@ -400,19 +754,41 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A laptop joins a hotel wireless network and the technician sets the profile to Public. Which TWO protections does this give?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Incoming file and printer sharing is blocked" },
-        { "id": "b", "text": "Other guests cannot find the laptop by name on that network" },
-        { "id": "c", "text": "The firewall is turned off for faster transfers" },
-        { "id": "d", "text": "Windows encrypts all web traffic from the laptop" },
-        { "id": "e", "text": "The laptop is given a public address and is hidden from the router" }
+        {
+          "id": "a",
+          "text": "Incoming file and printer sharing is blocked"
+        },
+        {
+          "id": "b",
+          "text": "Other guests cannot find the laptop by name on that network"
+        },
+        {
+          "id": "c",
+          "text": "The firewall is turned off for faster transfers"
+        },
+        {
+          "id": "d",
+          "text": "Windows encrypts all web traffic from the laptop"
+        },
+        {
+          "id": "e",
+          "text": "The laptop is given a public address and is hidden from the router"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "The Public profile treats the network as untrusted, so sharing is blocked and the laptop stops answering discovery requests. The firewall stays on, Windows does not encrypt web traffic by profile, and the router still assigns and records the address.",
     "acronyms": [],
     "searchTerm": "public profile blocks sharing discovery",
@@ -423,19 +799,41 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A technician marks a phone-tethered connection as metered. Which TWO results follow?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Most automatic Windows downloads wait" },
-        { "id": "b", "text": "Apps that respect the setting stop background sync" },
-        { "id": "c", "text": "The connection becomes faster and more stable" },
-        { "id": "d", "text": "The network profile changes to Public" },
-        { "id": "e", "text": "The laptop stops receiving an address from the phone" }
+        {
+          "id": "a",
+          "text": "Most automatic Windows downloads wait"
+        },
+        {
+          "id": "b",
+          "text": "Apps that respect the setting stop background sync"
+        },
+        {
+          "id": "c",
+          "text": "The connection becomes faster and more stable"
+        },
+        {
+          "id": "d",
+          "text": "The network profile changes to Public"
+        },
+        {
+          "id": "e",
+          "text": "The laptop stops receiving an address from the phone"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "Metering tells Windows and well-written apps that data costs money, so large downloads wait and background sync pauses. It does not change link speed, the network profile or the address the phone hands out.",
     "acronyms": [],
     "searchTerm": "metered connection effects",
@@ -446,21 +844,46 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "stem": "A remote worker connects to the office with a virtual private network (VPN). Which TWO statements about this link are true?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It carries the laptop's traffic to the office network over the internet" },
-        { "id": "b", "text": "It encrypts the traffic between the laptop and the office" },
-        { "id": "c", "text": "It replaces the firewall on the laptop" },
-        { "id": "d", "text": "It gives the laptop a faster internet path" },
-        { "id": "e", "text": "It changes the Media Access Control (MAC) address of the network card" }
+        {
+          "id": "a",
+          "text": "It carries the laptop's traffic to the office network over the internet"
+        },
+        {
+          "id": "b",
+          "text": "It encrypts the traffic between the laptop and the office"
+        },
+        {
+          "id": "c",
+          "text": "It replaces the firewall on the laptop"
+        },
+        {
+          "id": "d",
+          "text": "It gives the laptop a faster internet path"
+        },
+        {
+          "id": "e",
+          "text": "It changes the Media Access Control (MAC) address of the network card"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "A VPN builds a protected path across the internet so the laptop can use office resources, and the tunnel is encrypted. The local firewall still runs, the path is usually slower than a direct link, and the hardware address never changes.",
-    "acronyms": ["VPN", "MAC"],
+    "acronyms": [
+      "VPN",
+      "MAC"
+    ],
     "searchTerm": "vpn link facts",
     "status": "approved"
   },
@@ -469,22 +892,44 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 1,
-    "stem": "A technician adds a wireless connection to a laptop for a new office. Which TWO details are needed?",
+    "stem": "A user works from a hotel wireless network. The laptop must not download large updates, and other guests must not see the shared folder. Which TWO settings should the technician check?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The network name" },
-        { "id": "b", "text": "The security key" },
-        { "id": "c", "text": "The default gateway address" },
-        { "id": "d", "text": "The proxy port" },
-        { "id": "e", "text": "The workgroup name" }
+        {
+          "id": "a",
+          "text": "The connection is set as metered"
+        },
+        {
+          "id": "b",
+          "text": "The network profile is set to public"
+        },
+        {
+          "id": "c",
+          "text": "The address is set to static"
+        },
+        {
+          "id": "d",
+          "text": "The proxy server is turned off"
+        },
+        {
+          "id": "e",
+          "text": "The workgroup name matches the hotel"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
-    "explanation": "A new wireless profile needs the name of the network and the key for its security type. The gateway arrives with the address, the proxy port is set later for web traffic, and the workgroup name has nothing to do with joining a wireless network.",
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A metered connection tells Windows to hold back large downloads. A public profile turns off network discovery and file sharing, so other guests cannot see the folder. A static address and the proxy do not control downloads or sharing, and a hotel has no workgroup to join.",
     "acronyms": [],
-    "searchTerm": "add wireless profile needs",
+    "searchTerm": "metered connection public profile",
     "status": "approved"
   },
   {
@@ -492,7 +937,9 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "pbq-config",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "pbqWeight": 4,
     "stem": "Set each request to the connection type that fits it best.",
@@ -502,42 +949,83 @@
           "id": "rural",
           "label": "A sales representative needs internet on a laptop in a rural area, with no wireless network and no cable",
           "options": [
-            { "id": "wifi", "text": "Wireless local network" },
-            { "id": "cell", "text": "Cellular modem" },
-            { "id": "cable", "text": "Wired Ethernet link" }
+            {
+              "id": "wifi",
+              "text": "Wireless local network"
+            },
+            {
+              "id": "cell",
+              "text": "Cellular modem"
+            },
+            {
+              "id": "cable",
+              "text": "Wired Ethernet link"
+            }
           ]
         },
         {
           "id": "office",
           "label": "A desktop in a fixed office must have the most stable link to the office network",
           "options": [
-            { "id": "cell", "text": "Cellular modem" },
-            { "id": "vpn", "text": "Virtual private network (VPN)" },
-            { "id": "cable", "text": "Wired Ethernet link" }
+            {
+              "id": "cell",
+              "text": "Cellular modem"
+            },
+            {
+              "id": "vpn",
+              "text": "Virtual private network (VPN)"
+            },
+            {
+              "id": "cable",
+              "text": "Wired Ethernet link"
+            }
           ]
         },
         {
           "id": "home",
           "label": "A home worker must open the office file server with the usual network path",
           "options": [
-            { "id": "wifi", "text": "Wireless local network" },
-            { "id": "vpn", "text": "Virtual private network (VPN)" },
-            { "id": "proxy", "text": "Proxy server" }
+            {
+              "id": "wifi",
+              "text": "Wireless local network"
+            },
+            {
+              "id": "vpn",
+              "text": "Virtual private network (VPN)"
+            },
+            {
+              "id": "proxy",
+              "text": "Proxy server"
+            }
           ]
         },
         {
           "id": "cafe",
           "label": "A visitor needs internet on a laptop in a cafe that offers no cable port",
           "options": [
-            { "id": "proxy", "text": "Proxy server" },
-            { "id": "wifi", "text": "Wireless local network" },
-            { "id": "vpn", "text": "Virtual private network (VPN)" }
+            {
+              "id": "proxy",
+              "text": "Proxy server"
+            },
+            {
+              "id": "wifi",
+              "text": "Wireless local network"
+            },
+            {
+              "id": "vpn",
+              "text": "Virtual private network (VPN)"
+            }
           ]
         }
       ]
     },
     "answer": {
-      "values": { "rural": "cell", "office": "cable", "home": "vpn", "cafe": "wifi" }
+      "values": {
+        "rural": "cell",
+        "office": "cable",
+        "home": "vpn",
+        "cafe": "wifi"
+      }
     },
     "explanation": "The cellular modem works where no local network reaches. A cable gives the fixed desktop the steadiest link. A VPN puts the home worker on the office network so the file server keeps its path. A wireless network is the only fit for the cafe laptop with no port.",
     "partExplanations": {
@@ -546,7 +1034,9 @@
       "home": "The usual network path only works if the laptop joins the office network, which the VPN does.",
       "cafe": "The cafe offers a wireless network and no port, so the laptop uses its wireless card."
     },
-    "acronyms": ["VPN"],
+    "acronyms": [
+      "VPN"
+    ],
     "searchTerm": "connection type for site",
     "status": "approved"
   },
@@ -555,30 +1045,75 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "pbq-match",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Match each client network setting to what it does.",
     "payload": {
       "prompts": [
-        { "id": "p1", "text": "Subnet mask" },
-        { "id": "p2", "text": "Default gateway" },
-        { "id": "p3", "text": "Domain Name System (DNS) server" },
-        { "id": "p4", "text": "Proxy server" },
-        { "id": "p5", "text": "Static address" },
-        { "id": "p6", "text": "Metered connection" }
+        {
+          "id": "p1",
+          "text": "Subnet mask"
+        },
+        {
+          "id": "p2",
+          "text": "Default gateway"
+        },
+        {
+          "id": "p3",
+          "text": "Domain Name System (DNS) server"
+        },
+        {
+          "id": "p4",
+          "text": "Proxy server"
+        },
+        {
+          "id": "p5",
+          "text": "Static address"
+        },
+        {
+          "id": "p6",
+          "text": "Metered connection"
+        }
       ],
       "choices": [
-        { "id": "c1", "text": "A middle server that fetches web pages for the client" },
-        { "id": "c2", "text": "An address set by hand that stays the same" },
-        { "id": "c3", "text": "The router that carries traffic off the local network" },
-        { "id": "c4", "text": "Marks the link so Windows limits background downloads" },
-        { "id": "c5", "text": "Splits the address into a network part and a host part" },
-        { "id": "c6", "text": "Turns host names into addresses" }
+        {
+          "id": "c1",
+          "text": "A middle server that fetches web pages for the client"
+        },
+        {
+          "id": "c2",
+          "text": "An address set by hand that stays the same"
+        },
+        {
+          "id": "c3",
+          "text": "The router that carries traffic off the local network"
+        },
+        {
+          "id": "c4",
+          "text": "Marks the link so Windows limits background downloads"
+        },
+        {
+          "id": "c5",
+          "text": "Splits the address into a network part and a host part"
+        },
+        {
+          "id": "c6",
+          "text": "Turns host names into addresses"
+        }
       ]
     },
     "answer": {
-      "pairs": { "p1": "c5", "p2": "c3", "p3": "c6", "p4": "c1", "p5": "c2", "p6": "c4" }
+      "pairs": {
+        "p1": "c5",
+        "p2": "c3",
+        "p3": "c6",
+        "p4": "c1",
+        "p5": "c2",
+        "p6": "c4"
+      }
     },
     "explanation": "The mask marks which bits name the network. The gateway is the way out of it. The name server answers lookups. The proxy stands between the client and web sites. A static address is typed once and kept. A metered link tells Windows to go easy on data.",
     "partExplanations": {
@@ -589,7 +1124,9 @@
       "p5": "A static address is entered by hand and kept across restarts.",
       "p6": "Metering marks data as costly, so downloads wait."
     },
-    "acronyms": ["DNS"],
+    "acronyms": [
+      "DNS"
+    ],
     "searchTerm": "client network setting meaning",
     "status": "approved"
   },
@@ -598,26 +1135,59 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "pbq-buckets",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Sort each statement into the network model it describes.",
     "payload": {
       "buckets": [
-        { "id": "domain", "text": "Domain" },
-        { "id": "workgroup", "text": "Workgroup" }
+        {
+          "id": "domain",
+          "text": "Domain"
+        },
+        {
+          "id": "workgroup",
+          "text": "Workgroup"
+        }
       ],
       "items": [
-        { "id": "i1", "text": "A server checks every sign-in" },
-        { "id": "i2", "text": "Each computer holds its own local accounts" },
-        { "id": "i3", "text": "Group Policy can set options for every computer at once" },
-        { "id": "i4", "text": "A user needs an account on each computer that they use" },
-        { "id": "i5", "text": "Shared printers can be found through the directory" },
-        { "id": "i6", "text": "The workgroup name must match before computers can browse each other" }
+        {
+          "id": "i1",
+          "text": "A server checks every sign-in"
+        },
+        {
+          "id": "i2",
+          "text": "Each computer holds its own local accounts"
+        },
+        {
+          "id": "i3",
+          "text": "Group Policy can set options for every computer at once"
+        },
+        {
+          "id": "i4",
+          "text": "A user needs an account on each computer that they use"
+        },
+        {
+          "id": "i5",
+          "text": "Shared printers can be found through the directory"
+        },
+        {
+          "id": "i6",
+          "text": "The workgroup name must match before computers can browse each other"
+        }
       ]
     },
     "answer": {
-      "placements": { "i1": "domain", "i2": "workgroup", "i3": "domain", "i4": "workgroup", "i5": "domain", "i6": "workgroup" }
+      "placements": {
+        "i1": "domain",
+        "i2": "workgroup",
+        "i3": "domain",
+        "i4": "workgroup",
+        "i5": "domain",
+        "i6": "workgroup"
+      }
     },
     "explanation": "A domain puts accounts, policy and the directory on servers, so one set of credentials and one set of rules cover every computer. A workgroup is peer to peer, so every computer keeps its own accounts and the shared name is all that links them.",
     "partExplanations": {
@@ -637,7 +1207,9 @@
     "exam": "220-1202",
     "source": "ours",
     "type": "pbq-hotspot",
-    "objectiveIds": ["1.7"],
+    "objectiveIds": [
+      "1.7"
+    ],
     "difficulty": 3,
     "pbqWeight": 6,
     "stem": "A Windows 11 laptop needs three tasks: turn on the office virtual private network (VPN), set a manual proxy, and read the address of the wireless adapter. Select each Settings row that leads to one of those tasks.",
@@ -645,34 +1217,154 @@
       "width": 480,
       "height": 140,
       "nodes": [
-        { "id": "n1", "x": 8, "y": 20, "w": 108, "h": 40, "text": "VPN" },
-        { "id": "n2", "x": 124, "y": 20, "w": 108, "h": 40, "text": "Proxy" },
-        { "id": "n3", "x": 240, "y": 20, "w": 108, "h": 40, "text": "Cellular" },
-        { "id": "n4", "x": 356, "y": 20, "w": 108, "h": 40, "text": "Ethernet" },
-        { "id": "n5", "x": 8, "y": 80, "w": 108, "h": 40, "text": "Wi-Fi" },
-        { "id": "n6", "x": 124, "y": 80, "w": 108, "h": 40, "text": "Mobile hotspot" },
-        { "id": "n7", "x": 240, "y": 80, "w": 108, "h": 40, "text": "Airplane mode" },
-        { "id": "n8", "x": 356, "y": 80, "w": 108, "h": 40, "text": "Advanced network settings" }
+        {
+          "id": "n1",
+          "x": 8,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "text": "VPN"
+        },
+        {
+          "id": "n2",
+          "x": 124,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "text": "Proxy"
+        },
+        {
+          "id": "n3",
+          "x": 240,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "text": "Cellular"
+        },
+        {
+          "id": "n4",
+          "x": 356,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "text": "Ethernet"
+        },
+        {
+          "id": "n5",
+          "x": 8,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "text": "Wi-Fi"
+        },
+        {
+          "id": "n6",
+          "x": 124,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "text": "Mobile hotspot"
+        },
+        {
+          "id": "n7",
+          "x": 240,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "text": "Airplane mode"
+        },
+        {
+          "id": "n8",
+          "x": 356,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "text": "Advanced network settings"
+        }
       ],
       "spots": [
-        { "id": "s1", "x": 8, "y": 20, "w": 108, "h": 40, "name": "VPN" },
-        { "id": "s2", "x": 124, "y": 20, "w": 108, "h": 40, "name": "Proxy" },
-        { "id": "s3", "x": 240, "y": 20, "w": 108, "h": 40, "name": "Cellular" },
-        { "id": "s4", "x": 356, "y": 20, "w": 108, "h": 40, "name": "Ethernet" },
-        { "id": "s5", "x": 8, "y": 80, "w": 108, "h": 40, "name": "Wi-Fi" },
-        { "id": "s6", "x": 124, "y": 80, "w": 108, "h": 40, "name": "Mobile hotspot" },
-        { "id": "s7", "x": 240, "y": 80, "w": 108, "h": 40, "name": "Airplane mode" },
-        { "id": "s8", "x": 356, "y": 80, "w": 108, "h": 40, "name": "Advanced network settings" }
+        {
+          "id": "s1",
+          "x": 8,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "name": "VPN"
+        },
+        {
+          "id": "s2",
+          "x": 124,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "name": "Proxy"
+        },
+        {
+          "id": "s3",
+          "x": 240,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "name": "Cellular"
+        },
+        {
+          "id": "s4",
+          "x": 356,
+          "y": 20,
+          "w": 108,
+          "h": 40,
+          "name": "Ethernet"
+        },
+        {
+          "id": "s5",
+          "x": 8,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "name": "Wi-Fi"
+        },
+        {
+          "id": "s6",
+          "x": 124,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "name": "Mobile hotspot"
+        },
+        {
+          "id": "s7",
+          "x": 240,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "name": "Airplane mode"
+        },
+        {
+          "id": "s8",
+          "x": 356,
+          "y": 80,
+          "w": 108,
+          "h": 40,
+          "name": "Advanced network settings"
+        }
       ]
     },
-    "answer": { "selected": ["s1", "s2", "s5"] },
+    "answer": {
+      "selected": [
+        "s1",
+        "s2",
+        "s5"
+      ]
+    },
     "explanation": "The VPN row adds and starts a connection, the Proxy row holds the manual address and port, and the Wi-Fi row opens the adapter page that lists the current address. Cellular, Ethernet, hotspot and airplane mode change other links, and the advanced page collects adapter settings rather than the address of one link.",
     "partExplanations": {
       "s1": "The VPN row holds the office connection and its connect button.",
       "s2": "The Proxy row holds the manual address and port.",
       "s5": "The Wi-Fi row opens the wireless adapter properties, which list the current address."
     },
-    "acronyms": ["VPN"],
+    "acronyms": [
+      "VPN"
+    ],
     "searchTerm": "network settings row for task",
     "status": "approved"
   }

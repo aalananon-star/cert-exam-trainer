@@ -1,1 +1,1280 @@
-[]
+[
+  {
+    "id": "a2-3-4-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 1,
+    "stem": "A page with a company logo and a telephone number fills the desktop and orders the user to call at once about a virus. The company runs a different security product. What is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A false alert from a support scam"
+        },
+        {
+          "id": "b",
+          "text": "A real detection from the installed antivirus"
+        },
+        {
+          "id": "c",
+          "text": "A Windows update notice"
+        },
+        {
+          "id": "d",
+          "text": "A printer supply warning"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A desktop alert that names a product the company does not run and pushes the user to telephone a number is a support scam, not a detection. A real detection comes from the installed antivirus with its own interface and a log entry. Windows update notices appear in the update settings, and printer warnings name the printer and a supply item.",
+    "acronyms": [],
+    "searchTerm": "fake antivirus alert phone scam",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 1,
+    "stem": "Which browser symptom means that a request for one site lands on a different site?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Degraded browser performance"
+        },
+        {
+          "id": "b",
+          "text": "Redirection"
+        },
+        {
+          "id": "c",
+          "text": "A certificate warning"
+        },
+        {
+          "id": "d",
+          "text": "A blocked pop-up"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Redirection sends the browser to an address the user did not ask for, often a search page or an advertisement. Degraded performance is slow loading, not a change of address. A certificate warning is about the identity of the site, and a blocked pop-up is the blocker doing its job.",
+    "acronyms": [],
+    "searchTerm": "browser redirection symptom",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 1,
+    "stem": "A user's document files now end in an unfamiliar extension, and a text file on the desktop demands payment. Which symptom is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A failed operating system (OS) update"
+        },
+        {
+          "id": "b",
+          "text": "A certificate warning from a web site"
+        },
+        {
+          "id": "c",
+          "text": "Personal files altered by ransomware"
+        },
+        {
+          "id": "d",
+          "text": "Unwanted notifications within the OS"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A new extension on every document plus a payment note is the signature of ransomware, which encrypts and renames the files. A failed update leaves the version unchanged and shows an error. A certificate warning appears in the browser, and an unwanted notification is a message, not a change to the files.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "ransomware renamed files symptom",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A laptop shows the address 169.254.31.8 with the mask 255.255.0.0. It cannot reach the file server or the internet, and the wireless signal is strong. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The access point on the office ceiling is switched off, so no signal reaches the laptop"
+        },
+        {
+          "id": "b",
+          "text": "The Domain Name System (DNS) server that resolves names has stopped answering"
+        },
+        {
+          "id": "c",
+          "text": "The browser has cached an old copy of the server page from an earlier visit"
+        },
+        {
+          "id": "d",
+          "text": "The address server gave no answer, so the computer chose its own address"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "An address that starts with 169.254 is the self-chosen address a computer makes when no Dynamic Host Configuration Protocol (DHCP) offer arrives, so traffic never leaves the local segment. A switched-off access point would break the signal, and the signal is strong. A Domain Name System (DNS) fault blocks name lookup but keeps the address in the correct range, and a cached page does not change the address.",
+    "acronyms": [
+      "DNS",
+      "DHCP"
+    ],
+    "searchTerm": "169.254 address no server reach",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A user follows a link in an email, and the browser shows a certificate warning for a payroll site with an unfamiliar address. What should the user do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Close the page and report the message to the service desk"
+        },
+        {
+          "id": "b",
+          "text": "Add an exception for the certificate and then sign in to the site"
+        },
+        {
+          "id": "c",
+          "text": "Clear the browser cache and try the address again"
+        },
+        {
+          "id": "d",
+          "text": "Turn off certificate warnings in the browser settings for this site"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The warning plus an unfamiliar address means the site may be an imitation, so the user must stop and report it. An exception tells the browser to trust the site, which is exactly what the attacker wants. Clearing the cache changes nothing about the certificate, and turning off warnings removes the guard for every site.",
+    "acronyms": [],
+    "searchTerm": "certificate warning phishing link",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "An intranet page that worked last week now shows a warning that its certificate has expired. Other sites load without a warning. What is the best first action?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Change the date and time in the basic input/output system (BIOS) of the computer"
+        },
+        {
+          "id": "b",
+          "text": "Report the expired certificate to the team that owns the intranet site"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall the browser and copy the profile back"
+        },
+        {
+          "id": "d",
+          "text": "Add the site to the trusted sites list for this computer"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The warning appears on one internal site only, so the certificate of that site is the fault, and the team that owns it must renew it. A wrong system clock would break many sites at once. Reinstalling the browser does not renew a certificate, and the trusted sites list bypasses the check instead of fixing it.",
+    "acronyms": [
+      "BIOS"
+    ],
+    "searchTerm": "internal certificate expired warning",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A user cannot open any of their own documents in a shared folder, but colleagues open the same files without trouble. The files are all present. Which cause fits this symptom?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Malware renamed the files during the night and left no copies"
+        },
+        {
+          "id": "b",
+          "text": "The disk is almost full and cannot hold the document changes"
+        },
+        {
+          "id": "c",
+          "text": "The user account lost its permission on the folder"
+        },
+        {
+          "id": "d",
+          "text": "The browser redirected the request to another file share"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "When one account is refused and every other account succeeds, the access list of that account is the difference, so its permission was removed or changed. Renamed files would block the colleagues too, and a full disk would stop writes rather than reads. Redirection changes a web address and has no effect on a file share.",
+    "acronyms": [],
+    "searchTerm": "one user cannot open files",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A workstation update fails every night with the same error, and the system drive has almost no free space. What should the technician do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run a full malware scan and wait for the daily result to finish"
+        },
+        {
+          "id": "b",
+          "text": "Reset the update history and then run the update again tonight"
+        },
+        {
+          "id": "c",
+          "text": "Replace the system drive with a larger model that has more room"
+        },
+        {
+          "id": "d",
+          "text": "Free space on the system drive and then retry the update"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "An update needs room to unpack and stage its files, so the full drive is the plain cause and the cheapest fix. A malware scan does not make space, and resetting the history repeats the same failure. A new drive replaces hardware before the simple cause has been cleared.",
+    "acronyms": [],
+    "searchTerm": "update fails low disk space",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A five-year-old laptop gets no more feature updates or security fixes, and the vendor page lists the model as end-of-life (EOL). What does this mean for the user?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "No more updates will come, so the computer needs a supported replacement"
+        },
+        {
+          "id": "b",
+          "text": "The laptop is infected with malware and must be cleaned before the user works again"
+        },
+        {
+          "id": "c",
+          "text": "The certificate store is corrupt and must be rebuilt from the vendor media"
+        },
+        {
+          "id": "d",
+          "text": "The browser is out of date and must be replaced with a newer build"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "End-of-life means the vendor has stopped all updates for the model, so new faults are never fixed and a supported replacement is the only safe path. Malware, a corrupt certificate store and an old browser each have their own symptoms, and none of them stops every update from every source.",
+    "acronyms": [
+      "EOL"
+    ],
+    "searchTerm": "end of life no updates",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "The browser opens several tabs full of advertisements every time the user starts it. A free program was installed last week. What should the technician do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Clear the browsing cache only, then restart the browser and check"
+        },
+        {
+          "id": "b",
+          "text": "Remove the unknown extension and reset the browser settings"
+        },
+        {
+          "id": "c",
+          "text": "Set the home page to a blank page in the browser settings"
+        },
+        {
+          "id": "d",
+          "text": "Update the antivirus definitions and run a scan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Tabs that open by themselves come from an installed piece of software, usually a browser extension that arrived with the free program, so the extension and the settings it changed must go. The cache holds copies of pages and does not create tabs. A blank home page leaves the extension in place, and newer definitions do not remove installed software.",
+    "acronyms": [],
+    "searchTerm": "browser tabs open with ads",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "Pop-ups appear only when a user visits a free video site, and the browser blocks most of them. No other symptom appears on the computer. What is the best advice?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The computer is infected and needs a full reinstall of the operating system"
+        },
+        {
+          "id": "b",
+          "text": "The antivirus has expired and must be renewed before the user browses again"
+        },
+        {
+          "id": "c",
+          "text": "The site shows the ads itself, so keep the blocker on and avoid it"
+        },
+        {
+          "id": "d",
+          "text": "The certificate of the site has expired and must be renewed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Pop-ups that stay on one site, with the blocker still working, come from that site and are not a sign of an infected computer. A full reinstall is far more work than the evidence supports. An expired antivirus has its own warning, and an expired certificate produces a certificate message, not advertisements.",
+    "acronyms": [],
+    "searchTerm": "pop-ups only one site",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 3,
+    "stem": "Notices keep appearing in the notification area from a driver updater that the user never installed, and the program starts at log-in. What is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A Windows tool that the user should keep and let update itself"
+        },
+        {
+          "id": "b",
+          "text": "A certificate warning that must be renewed on the site"
+        },
+        {
+          "id": "c",
+          "text": "A failed update that must be retried later today"
+        },
+        {
+          "id": "d",
+          "text": "A potentially unwanted program (PUP) that must be removed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A program the user did not ask for, which starts itself and nags with notices, is a potentially unwanted program and should be removed. Windows does not install driver tools this way, so it is not a Windows tool. A certificate produces a warning about a site, and a failed update reports an error rather than regular notices.",
+    "acronyms": [
+      "PUP"
+    ],
+    "searchTerm": "unwanted driver updater notifications",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 3,
+    "stem": "Several users on one floor lose network access at the same time, the day after a new endpoint tool was pushed to every computer. Which step best separates a network fault from a fault in the tool?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Test one computer that never received the tool"
+        },
+        {
+          "id": "b",
+          "text": "Reinstall the browser on each affected computer"
+        },
+        {
+          "id": "c",
+          "text": "Clear the Domain Name System (DNS) cache on each computer"
+        },
+        {
+          "id": "d",
+          "text": "Scan each affected computer for malware"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "If a computer without the tool keeps the network, the tool is the common factor; if that computer also fails, the network is. Reinstalling the browser and clearing the DNS cache change settings that are not shared by the whole floor. A scan looks for malware, which the timing does not point to.",
+    "acronyms": [
+      "DNS"
+    ],
+    "searchTerm": "many users lose network same time",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A user says the browser becomes slower through the day while other programs run at their usual speed. Many extensions are installed and the cache is large. Which action fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the network cable and check the switch port"
+        },
+        {
+          "id": "b",
+          "text": "Disable the extensions one at a time and clear the cache"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall the operating system (OS) and every installed application"
+        },
+        {
+          "id": "d",
+          "text": "Update the antivirus definitions and run a full scan"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Only the browser is slow, and it carries many extensions and a large cache, so the work belongs in the browser: turn extensions off one at a time to find the slow one, then clear the cache. A cable fault would slow every network use, not just the browser. A new OS is far past the evidence, and antivirus definitions do not make pages load faster.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "browser slow many extensions",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 3,
+    "stem": "A user follows a link in a message and lands on a page that tells them to download a security update file. The installed antivirus shows no alert. What is the most likely explanation?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The antivirus has failed and must be removed from the computer"
+        },
+        {
+          "id": "b",
+          "text": "The browser needs a patch before it can open the page"
+        },
+        {
+          "id": "c",
+          "text": "The page is a lure, and the file must not be run"
+        },
+        {
+          "id": "d",
+          "text": "The certificate of the site has expired and was not renewed"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A page reached from a message that offers its own update file is a common way to deliver malware, and the antivirus stays quiet only because nothing has run yet. A working antivirus does not need removing. An unpatched browser and an expired certificate each show their own warning, and neither offers a file to download.",
+    "acronyms": [],
+    "searchTerm": "fake security update download page",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 1,
+    "stem": "Which symptom belongs to the browser and not to the operating system (OS)?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A failed operating system (OS) update"
+        },
+        {
+          "id": "b",
+          "text": "An unwanted notice from a tray program at log-in"
+        },
+        {
+          "id": "c",
+          "text": "A missing file in a user folder on the desktop"
+        },
+        {
+          "id": "d",
+          "text": "Redirection to an unfamiliar search page"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Redirection happens inside the browser, which sends a request to an address the user did not choose. An update failure, a tray notice and a missing file are all symptoms of the OS or the programs installed in it, and they appear with the browser closed.",
+    "acronyms": [
+      "OS"
+    ],
+    "searchTerm": "browser versus operating system symptom",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A file the user saved yesterday now has a random name and an unusual extension, and a copy sits in a folder the user never used. The backups are current. What is the first action?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Restore the file from backup, then scan the computer"
+        },
+        {
+          "id": "b",
+          "text": "Rename the file back to its old name and open it again"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall the browser and reset every setting to its default"
+        },
+        {
+          "id": "d",
+          "text": "Clear the browser cache and restart the computer"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A renamed file with a strange extension is a sign of malware, so the file comes back from a known-good backup and the computer is then scanned. Renaming the file does not undo the change to its contents. The browser has no part in how a saved file is named, so reinstalling it or clearing its cache changes nothing.",
+    "acronyms": [],
+    "searchTerm": "renamed file strange extension",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 3,
+    "stem": "A user says no network resource can be reached from the laptop. The laptop is connected, but to the guest wireless network of a nearby shop rather than the office network. What is the cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The office access point has failed"
+        },
+        {
+          "id": "b",
+          "text": "The laptop joined the wrong wireless network"
+        },
+        {
+          "id": "c",
+          "text": "The Domain Name System (DNS) server has stopped"
+        },
+        {
+          "id": "d",
+          "text": "The host firewall blocks all traffic"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The laptop is on a network that is not the office network, so nothing on the office network can answer. A failed office access point would leave the laptop disconnected, not joined to another network. A DNS fault stops name lookup but keeps local addresses working, and a host firewall block would not change the network name the laptop shows.",
+    "acronyms": [
+      "DNS"
+    ],
+    "searchTerm": "laptop joined wrong wireless network",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A desktop alert names a security product and asks the user to call a number to remove a threat. Which TWO details show that the alert is false?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The product it names is not installed on the computer"
+        },
+        {
+          "id": "b",
+          "text": "It gives a telephone number to call for removal"
+        },
+        {
+          "id": "c",
+          "text": "It appears each time the user logs in"
+        },
+        {
+          "id": "d",
+          "text": "It shows the company logo"
+        },
+        {
+          "id": "e",
+          "text": "It shows a version number"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A product that is not installed cannot detect anything, and a real security product does not hand the removal to a telephone line. Appearing at log-in is common to many real messages, a logo is easy to copy, and a version number proves nothing either way.",
+    "acronyms": [],
+    "searchTerm": "false alert details support scam",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "stem": "A browser shows a certificate warning for one site only. Which TWO checks come before any change to the computer?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the dates and the name on the certificate"
+        },
+        {
+          "id": "b",
+          "text": "Compare the site address with the address in the message that linked to it"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall the browser"
+        },
+        {
+          "id": "d",
+          "text": "Replace the network cable"
+        },
+        {
+          "id": "e",
+          "text": "Disable the antivirus for the test"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The certificate details show whether the fault is an expired date or a name that belongs to another site, and the original link shows whether the user was sent to a look-alike address. Reinstalling the browser or changing a cable does nothing to a certificate. Turning off the antivirus weakens the computer and answers nothing.",
+    "acronyms": [],
+    "searchTerm": "one site certificate warning checks",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 3,
+    "stem": "A user gets unwanted notices from a program that starts at log-in. Which TWO steps are reasonable?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove the program from the startup list"
+        },
+        {
+          "id": "b",
+          "text": "Look in the installed programs list for a recent unknown install"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall Windows at once"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the notification area for all programs"
+        },
+        {
+          "id": "e",
+          "text": "Ignore the notices because they are harmless"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Stopping the program at startup removes the notices, and the installed programs list shows what arrived and when, which is how a similar install is found on other computers. A full reinstall is far past the evidence. Turning off the whole notification area hides real alerts too, and ignoring the notices leaves unknown software running.",
+    "acronyms": [],
+    "searchTerm": "remove unwanted startup program",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 3,
+    "stem": "A technician must decide whether a slow browser comes from adware or from a failing drive. Which TWO findings point to adware?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "New tabs open with advertisements when the browser starts"
+        },
+        {
+          "id": "b",
+          "text": "Searches land on a search page the user did not choose"
+        },
+        {
+          "id": "c",
+          "text": "The drive makes a repeating clicking sound"
+        },
+        {
+          "id": "d",
+          "text": "Copying a large file takes much longer than before"
+        },
+        {
+          "id": "e",
+          "text": "The screen flickers when the laptop is moved"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Tabs with advertisements at start and searches that land on a strange page are two browser symptoms of adware. A clicking drive, slow file copies and a flickering screen are hardware signs, and each would slow work outside the browser as well.",
+    "acronyms": [],
+    "searchTerm": "adware versus failing drive",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A personal computer (PC) shows a false antivirus alert, and the user already clicked it once. Put the handling steps in the order they run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s2",
+          "text": "Disconnect the computer from the network"
+        },
+        {
+          "id": "s5",
+          "text": "Reconnect it, confirm the alert is gone, and tell the user what to do next time"
+        },
+        {
+          "id": "s1",
+          "text": "Ask what the user clicked and write down the exact alert text"
+        },
+        {
+          "id": "s3",
+          "text": "Check installed programs and browser extensions for anything unknown"
+        },
+        {
+          "id": "s4",
+          "text": "Scan the computer and remove what the scan finds"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The handler first learns what the user did, because that names the source. The computer then leaves the network so nothing spreads or reports out. Unknown software and extensions are removed next, the scan clears what is left, and the computer returns to the network only when it is clean and the user has been briefed.",
+    "partExplanations": {
+      "0": "The user's account of the click names the source of the alert.",
+      "1": "Cutting the network stops any download or outbound contact.",
+      "2": "Unknown programs and extensions are the usual home of the payload.",
+      "3": "The scan removes what the earlier checks could not see.",
+      "4": "The computer returns to the network clean, and the user learns the signs."
+    },
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "handle fake antivirus alert steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each symptom on a personal computer (PC) to the cause that fits it best.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Every document now ends in a new extension, with a payment note"
+        },
+        {
+          "id": "p2",
+          "text": "Certificate warning on the intranet, none on outside sites"
+        },
+        {
+          "id": "p3",
+          "text": "The address begins with 169.254 and no server answers"
+        },
+        {
+          "id": "p4",
+          "text": "Several advertising tabs open when the browser starts"
+        },
+        {
+          "id": "p5",
+          "text": "Regular notices at log-in from a driver tool nobody installed"
+        },
+        {
+          "id": "p6",
+          "text": "A search goes to an unfamiliar search page every time"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "No answer from the Dynamic Host Configuration Protocol (DHCP) server"
+        },
+        {
+          "id": "c2",
+          "text": "A browser extension that came with a free program"
+        },
+        {
+          "id": "c3",
+          "text": "An expired certificate on the internal site"
+        },
+        {
+          "id": "c4",
+          "text": "A search setting changed by adware"
+        },
+        {
+          "id": "c5",
+          "text": "Ransomware that encrypted and renamed the files"
+        },
+        {
+          "id": "c6",
+          "text": "A potentially unwanted program (PUP) set to start at log-in"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c5",
+        "p2": "c3",
+        "p3": "c1",
+        "p4": "c2",
+        "p5": "c6",
+        "p6": "c4"
+      }
+    },
+    "explanation": "Each symptom names its own evidence. A new extension on every document with a payment note is ransomware. A warning that stays on the internal site is that site's expired certificate. A 169.254 address means no offer came from the address server. Advertising tabs come from an extension, a log-in notice comes from a program set to start, and a strange search page comes from a changed search setting.",
+    "partExplanations": {
+      "p1": "Ransomware encrypts files and adds its own extension.",
+      "p2": "Only the internal site has the expired certificate.",
+      "p3": "A 169.254 address is the self-chosen address after no offer.",
+      "p4": "The extension opens the advertising tabs.",
+      "p5": "The tool runs at log-in and shows the notices.",
+      "p6": "The search setting now points at another page."
+    },
+    "acronyms": [
+      "PC",
+      "DHCP",
+      "PUP"
+    ],
+    "searchTerm": "match symptom to cause",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each symptom into the part of the system it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Operating system symptom"
+        },
+        {
+          "id": "b2",
+          "text": "Browser symptom"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "A Windows update fails with the same error each night"
+        },
+        {
+          "id": "i2",
+          "text": "A certificate warning appears for one site"
+        },
+        {
+          "id": "i3",
+          "text": "A tray program shows unwanted notices at log-in"
+        },
+        {
+          "id": "i4",
+          "text": "A search is redirected to an unfamiliar page"
+        },
+        {
+          "id": "i5",
+          "text": "A user file is renamed with a strange extension"
+        },
+        {
+          "id": "i6",
+          "text": "Pages load slowly while other programs run at normal speed"
+        },
+        {
+          "id": "i7",
+          "text": "The desktop shows an alert naming a product that is not installed"
+        },
+        {
+          "id": "i8",
+          "text": "New tabs open with advertisements at start"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b1",
+        "i4": "b2",
+        "i5": "b1",
+        "i6": "b2",
+        "i7": "b1",
+        "i8": "b2"
+      }
+    },
+    "explanation": "The operating system owns updates, log-in programs, files and desktop alerts, so those four symptoms sit with it. The browser owns certificates for the pages it opens, redirection, page speed and its own tabs, so those four sit with the browser.",
+    "partExplanations": {
+      "i1": "Updates belong to the operating system.",
+      "i2": "A certificate warning is shown by the browser for one site.",
+      "i3": "A log-in program sits under the operating system.",
+      "i4": "Redirection happens inside the browser.",
+      "i5": "Files and their names are managed by the operating system.",
+      "i6": "Only page loading is slow, so the browser is the source.",
+      "i7": "A desktop alert comes from the operating system shell.",
+      "i8": "The tabs belong to the browser session."
+    },
+    "acronyms": [],
+    "searchTerm": "sort symptoms operating system browser",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-4-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the best first action for each report.",
+    "payload": {
+      "fields": [
+        {
+          "id": "fake",
+          "label": "A page orders the user to call a number about a virus, and the product it names is not installed",
+          "options": [
+            {
+              "id": "close",
+              "text": "Close the page without calling and report it"
+            },
+            {
+              "id": "call",
+              "text": "Call the number to confirm the finding"
+            },
+            {
+              "id": "install",
+              "text": "Install the program the page offers"
+            },
+            {
+              "id": "off",
+              "text": "Turn off the antivirus while the page is open"
+            }
+          ]
+        },
+        {
+          "id": "addr",
+          "label": "The laptop address begins with 169.254 and no server can be reached",
+          "options": [
+            {
+              "id": "card",
+              "text": "Replace the wireless card"
+            },
+            {
+              "id": "clear",
+              "text": "Clear the browser cache"
+            },
+            {
+              "id": "dhcp",
+              "text": "Make sure the address server answers, then renew the address"
+            },
+            {
+              "id": "cert",
+              "text": "Renew the site certificate"
+            }
+          ]
+        },
+        {
+          "id": "cert",
+          "label": "The internal payroll site shows an expired certificate, and outside sites load normally",
+          "options": [
+            {
+              "id": "exc",
+              "text": "Add a permanent exception for the site"
+            },
+            {
+              "id": "own",
+              "text": "Ask the team that owns the site to renew its certificate"
+            },
+            {
+              "id": "clock",
+              "text": "Change the clock in the basic input/output system (BIOS)"
+            },
+            {
+              "id": "upd",
+              "text": "Update the browser"
+            }
+          ]
+        },
+        {
+          "id": "tabs",
+          "label": "Advertising tabs open at browser start after a free program was installed",
+          "options": [
+            {
+              "id": "cache",
+              "text": "Clear the cache only"
+            },
+            {
+              "id": "os",
+              "text": "Reinstall the operating system (OS)"
+            },
+            {
+              "id": "fw",
+              "text": "Turn off the host firewall"
+            },
+            {
+              "id": "ext",
+              "text": "Remove the unknown extension and reset the browser settings"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "fake": "close",
+        "addr": "dhcp",
+        "cert": "own",
+        "tabs": "ext"
+      }
+    },
+    "explanation": "Each report points at a different owner. The fake page wants a telephone call, so the safe action is to close it and report it. A 169.254 address means the address server did not answer. One expired internal certificate belongs to the team that owns the site, and advertising tabs come from an extension that arrived with the free program.",
+    "partExplanations": {
+      "fake": "No call and no install; close the page and report it.",
+      "addr": "A 169.254 address means the address server did not answer.",
+      "cert": "The site owner renews its own certificate.",
+      "tabs": "The extension opens the tabs, so it must go."
+    },
+    "acronyms": [
+      "BIOS",
+      "OS"
+    ],
+    "searchTerm": "first action for each report",
+    "status": "approved"
+  }
+]

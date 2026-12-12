@@ -1,1 +1,1258 @@
-[]
+[
+  {
+    "id": "a2-3-1-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 1,
+    "stem": "A Windows workstation shows a blue screen with a stop code right after a new graphics driver is installed. The computer restarts and the blue screen comes back. What should the technician do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the graphics card with a new model"
+        },
+        {
+          "id": "b",
+          "text": "Start in safe mode and roll back the driver"
+        },
+        {
+          "id": "c",
+          "text": "Run a full disk defragment on the drive"
+        },
+        {
+          "id": "d",
+          "text": "Reset the user password in the local account"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Safe mode starts Windows with a basic display driver, so the new driver can be removed and the older one restored. A new card does not help when the driver is at fault, defragmenting does not touch drivers, and a password reset has no link to a stop code.",
+    "acronyms": [],
+    "searchTerm": "blue screen after driver update",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 1,
+    "stem": "A desktop shows \"No operating system found\" at startup after a second hard disk is added. The original disk still holds Windows and its files. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The boot order lists the new, empty disk first"
+        },
+        {
+          "id": "b",
+          "text": "The power supply unit is too small for two disks"
+        },
+        {
+          "id": "c",
+          "text": "The memory modules run at the wrong speed"
+        },
+        {
+          "id": "d",
+          "text": "The Windows licence does not cover two disks"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The firmware tries each entry in the boot order, and an empty disk holds no boot files, so the start fails. A small power supply unit stops the computer starting at all, memory speed does not change the boot order, and a Windows licence is not held per disk.",
+    "acronyms": [],
+    "searchTerm": "no operating system found second disk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A user says the workstation is slow. Task Manager shows the disk active at nearly 100 percent while the processor stays mostly idle. Which action is the best next step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add more memory modules to the computer"
+        },
+        {
+          "id": "b",
+          "text": "Replace the power supply unit with a larger one"
+        },
+        {
+          "id": "c",
+          "text": "Check the disk health and its error log"
+        },
+        {
+          "id": "d",
+          "text": "Reinstall the operating system from scratch"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A disk that stays busy while the processor is idle often has a fault or is failing, so its health and error log come first. More memory helps only when memory is the limit, a larger power supply unit does not change disk load, and a reinstall is a last step once the cause is known.",
+    "acronyms": [],
+    "searchTerm": "slow computer disk at 100 percent",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A user keeps 20 browser tabs open and gets low memory warnings. The computer has 8 gigabytes of memory. Which change gives the most benefit?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A larger solid-state drive for the system volume"
+        },
+        {
+          "id": "b",
+          "text": "More memory modules in the free slots"
+        },
+        {
+          "id": "c",
+          "text": "A faster network card for the office link"
+        },
+        {
+          "id": "d",
+          "text": "A higher-resolution display for the desk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The warning appears because the open tabs use more memory than the computer holds, so added memory removes the limit. A larger drive adds only storage, a network card moves data between computers, and a display holds no program data.",
+    "acronyms": [],
+    "searchTerm": "low memory warning browser tabs",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A print service shows the stopped state and users cannot print. The service is set to start automatically. What should the technician check first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The paper tray of the nearest printer"
+        },
+        {
+          "id": "b",
+          "text": "The service log-on account and its dependencies"
+        },
+        {
+          "id": "c",
+          "text": "The screen resolution of the user's monitor"
+        },
+        {
+          "id": "d",
+          "text": "The keyboard layout of the user's session"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A service that stops as soon as it starts usually cannot sign in with its account or needs a service that is not running. A paper tray gives a printer error rather than a stopped service, and the monitor and keyboard settings have no link to a service.",
+    "acronyms": [],
+    "searchTerm": "service stopped cannot print",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A desktop shuts down without warning several times a day. The event log shows a critical power event and no stop code. The power supply unit is eight years old. Which cause is most likely?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A failing power supply unit"
+        },
+        {
+          "id": "b",
+          "text": "A corrupted user profile"
+        },
+        {
+          "id": "c",
+          "text": "An expired Windows licence"
+        },
+        {
+          "id": "d",
+          "text": "A missing network driver"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A power event with no stop code means the computer lost power before Windows could record a fault, and an old power supply unit is the usual cause. A profile fault gives sign-in errors, an expired licence shows an activation notice, and a missing network driver affects only the network.",
+    "acronyms": [],
+    "searchTerm": "computer shuts down without warning",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "Every morning a workstation clock is several minutes behind. The computer is not joined to a domain and has no time server set. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The display panel is close to failure"
+        },
+        {
+          "id": "b",
+          "text": "A key on the keyboard is stuck down"
+        },
+        {
+          "id": "c",
+          "text": "The time service has no source to sync with"
+        },
+        {
+          "id": "d",
+          "text": "The system disk is almost full"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Without a domain or a named time server, the time service has nothing to correct the clock against, so the drift grows each day. A failing display and a stuck key do not change the system clock, and a full disk gives write errors rather than time drift.",
+    "acronyms": [],
+    "searchTerm": "workstation clock behind each morning",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "A user waits several minutes after sign-in before the desktop appears. The delay began after the user copied many large files to the desktop folder, and other users sign in quickly. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The network card is set to a slower link speed"
+        },
+        {
+          "id": "b",
+          "text": "The power plan is set to save power"
+        },
+        {
+          "id": "c",
+          "text": "The disk needs a full defragment"
+        },
+        {
+          "id": "d",
+          "text": "The profile holds too much data at sign-in"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Windows loads the user profile at sign-in, so a large desktop and profile folder make the wait long for that user only. Link speed and the power plan do not delay one profile, and defragmenting does not reduce the data copied at sign-in.",
+    "acronyms": [],
+    "searchTerm": "slow sign-in large profile",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "One application closes with an error each time a particular document is opened. Other applications and other documents on the same computer work. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The document file is damaged"
+        },
+        {
+          "id": "b",
+          "text": "A memory module has failed"
+        },
+        {
+          "id": "c",
+          "text": "The hard disk is about to fail"
+        },
+        {
+          "id": "d",
+          "text": "Windows needs a feature update"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The fault follows one file, which points to damage inside that document. A failing memory module or disk shows faults in many programs and files, and a missing Windows update would affect more than one document.",
+    "acronyms": [],
+    "searchTerm": "one document crashes application",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 1,
+    "stem": "A user connects a keyboard, a mouse, a camera and two flash drives to one hub that has no power supply of its own. Device Manager shows a resource warning on the USB controller. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The flash drives use the wrong file system"
+        },
+        {
+          "id": "b",
+          "text": "The camera driver is out of date"
+        },
+        {
+          "id": "c",
+          "text": "The keyboard draws too much current"
+        },
+        {
+          "id": "d",
+          "text": "The hub cannot power all of the devices"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A hub without its own power supply splits the current from one port, and five devices can ask for more than the port gives, which the controller reports as a resource error. File systems do not raise a power warning, a camera driver gives a device error, and a keyboard draws very little current.",
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "usb controller resource warning hub",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A workstation restarts at random and some files arrive corrupted. A memory test reports errors in one module. What should the technician do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Reinstall Windows and every application"
+        },
+        {
+          "id": "b",
+          "text": "Replace the power supply unit"
+        },
+        {
+          "id": "c",
+          "text": "Replace the faulty memory module"
+        },
+        {
+          "id": "d",
+          "text": "Run a disk defragment each week"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The test names the faulty module, and bad memory corrupts data and causes random restarts, so that module is replaced. A reinstall leaves the faulty module in place, and work on the power supply unit or the disk does not change a memory error.",
+    "acronyms": [],
+    "searchTerm": "random restarts corrupted files memory",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A computer shows the manufacturer logo, then a black screen with a blinking cursor. The firmware lists the system disk, and the disk is first in the boot order. What should the technician do next?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the monitor and its cable"
+        },
+        {
+          "id": "b",
+          "text": "Start a repair from the recovery partition"
+        },
+        {
+          "id": "c",
+          "text": "Reset the user password at the sign-in screen"
+        },
+        {
+          "id": "d",
+          "text": "Change the time zone in the system settings"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A disk that is detected but does not start usually has damaged boot files, and the recovery partition holds the repair tools. The display already shows text, a password reset needs a running system, and the time zone cannot affect the start.",
+    "acronyms": [],
+    "searchTerm": "blinking cursor no boot",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A workstation takes a long time to settle after sign-in, and the processor stays near 100 percent for minutes. Task Manager shows one startup program at the top of the list. What is the best next step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a second monitor to the computer"
+        },
+        {
+          "id": "b",
+          "text": "Replace the network cable with a new one"
+        },
+        {
+          "id": "c",
+          "text": "Reset the printer to its factory settings"
+        },
+        {
+          "id": "d",
+          "text": "Disable that startup program and test"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The list names the program that runs at every sign-in and uses the processor, so removing it from startup shows whether it is the cause. Monitors, cables and printers do not run at sign-in, and none of them explains the processor load.",
+    "acronyms": [],
+    "searchTerm": "startup program high processor",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "After a memory upgrade, a workstation shows a blue screen with a memory management stop code at random times. The modules are the right type for the board. What should the technician do first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Update the web browser and its extensions to the newest release"
+        },
+        {
+          "id": "b",
+          "text": "Replace the monitor with a known good unit"
+        },
+        {
+          "id": "c",
+          "text": "Test each module alone and replace the bad one"
+        },
+        {
+          "id": "d",
+          "text": "Move the page file to a second disk"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A memory management stop code after an upgrade points to a module that does not work with this board, even at the right type, so each one is tested on its own. A browser has no access at that level, the display cannot cause a stop code, and the page file setting does not repair a faulty module.",
+    "acronyms": [],
+    "searchTerm": "blue screen after memory upgrade",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "An automatic service starts with Windows and stops after a few seconds. The event log records an error from that service each time. What should the technician do?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the service error and check what it depends on"
+        },
+        {
+          "id": "b",
+          "text": "Change the desktop background picture for all users"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall the keyboard driver"
+        },
+        {
+          "id": "d",
+          "text": "Set the display to a lower resolution"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The event entry gives the reason the service stopped, and a missing dependency is the usual one. The desktop picture, keyboard driver and display resolution neither start nor stop a service.",
+    "acronyms": [],
+    "searchTerm": "automatic service stops after start",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 1,
+    "stem": "A technician must find which programs slow the sign-in process the most. Which tool shows that effect for each startup program?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Disk Cleanup, with system files included"
+        },
+        {
+          "id": "b",
+          "text": "Task Manager, Startup tab"
+        },
+        {
+          "id": "c",
+          "text": "Device Manager, view by type"
+        },
+        {
+          "id": "d",
+          "text": "Registry Editor, export branch"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The Startup tab of Task Manager lists each startup program with a measured effect on the start time. Disk Cleanup removes files, Device Manager controls hardware, and Registry Editor edits settings but does not measure startup time.",
+    "acronyms": [],
+    "searchTerm": "startup impact of programs",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "A desktop loses its clock and calendar settings each time the power cable is removed for the weekend. The clock is right while the computer runs. What should the technician replace?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The network card in the expansion slot"
+        },
+        {
+          "id": "b",
+          "text": "The system disk with a solid-state drive"
+        },
+        {
+          "id": "c",
+          "text": "The battery on the main board"
+        },
+        {
+          "id": "d",
+          "text": "The power supply unit of the computer"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A small battery on the main board keeps the clock and the firmware settings while the power is off, so a flat battery loses them at every unplug. A network card and a disk do not hold those settings, and a power supply unit that runs the computer through the week is not the cause.",
+    "acronyms": [],
+    "searchTerm": "clock settings lost without power",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "A workstation that worked yesterday now shows \"No operating system found\". A technician finds a USB flash drive in a front port. What is the first step?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the hard disk with a new one"
+        },
+        {
+          "id": "b",
+          "text": "Remove the flash drive and restart the computer"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall the operating system from a disc"
+        },
+        {
+          "id": "d",
+          "text": "Reset the firmware password"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The firmware tried the removable drive first and found no boot files on it. Removing the drive lets the firmware reach the disk that holds the operating system. The disk is healthy, so a new disk or a reinstall is wasted work, and the firmware password does not change the boot order.",
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "no operating system found usb",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A user reports that the computer is slow. Which TWO findings point to a failing hard disk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Repeated read errors in the system log"
+        },
+        {
+          "id": "b",
+          "text": "High processor use by one known application"
+        },
+        {
+          "id": "c",
+          "text": "Clicking noises from the drive"
+        },
+        {
+          "id": "d",
+          "text": "A recycle bin that was never emptied"
+        },
+        {
+          "id": "e",
+          "text": "A printer driver that is missing"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "Read errors and mechanical noise both come from the drive itself, so each one points at the disk. Processor use names a software cause, a full recycle bin only takes space, and a missing printer driver affects printing alone.",
+    "acronyms": [],
+    "searchTerm": "signs of failing hard disk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO faults commonly cause a blue screen at startup?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A faulty or unsigned driver"
+        },
+        {
+          "id": "b",
+          "text": "A memory module that is not seated"
+        },
+        {
+          "id": "c",
+          "text": "A low toner level in the printer"
+        },
+        {
+          "id": "d",
+          "text": "A keyboard set to the wrong layout"
+        },
+        {
+          "id": "e",
+          "text": "A weak wireless signal"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A driver that faults in kernel mode and a memory module with a bad contact both stop Windows with a blue screen. Toner, keyboard layout and signal strength are outside the operating system and cannot cause one.",
+    "acronyms": [],
+    "searchTerm": "common causes blue screen startup",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "stem": "A workstation shows \"No boot device found\" at power on. Which TWO checks should the technician make first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirm the boot order in the firmware"
+        },
+        {
+          "id": "b",
+          "text": "Confirm the system disk is detected"
+        },
+        {
+          "id": "c",
+          "text": "Reinstall the office applications"
+        },
+        {
+          "id": "d",
+          "text": "Reset the user sign-in code"
+        },
+        {
+          "id": "e",
+          "text": "Update the web browser to the newest release"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The message means the firmware found nothing to start, so the boot order and the disk list answer that question first. Applications, a sign-in code and a browser cannot run before an operating system starts.",
+    "acronyms": [],
+    "searchTerm": "no boot device found checks",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 3,
+    "stem": "A computer is slow at sign-in for one user only. Other users sign in to the same computer without a delay. Which TWO items should the technician check first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The size of that user's profile folder"
+        },
+        {
+          "id": "b",
+          "text": "The startup programs tied to that account"
+        },
+        {
+          "id": "c",
+          "text": "The power supply unit of the computer"
+        },
+        {
+          "id": "d",
+          "text": "The memory modules on the main board"
+        },
+        {
+          "id": "e",
+          "text": "The monitor cable and its connector"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A delay that follows one account points to data and settings loaded for that account, which are the profile folder and its startup entries. The power supply unit and memory would slow every user, and a cable cannot delay a profile.",
+    "acronyms": [],
+    "searchTerm": "slow sign-in one user only",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A Windows computer does not start. Put the checks in the order a technician works through them, from the first check to the last.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Check the firmware boot order and the detected disks"
+        },
+        {
+          "id": "s6",
+          "text": "Restore the last backup if the repair fails"
+        },
+        {
+          "id": "s1",
+          "text": "Confirm power, display and any beep pattern"
+        },
+        {
+          "id": "s4",
+          "text": "Start in safe mode and undo the recent change"
+        },
+        {
+          "id": "s2",
+          "text": "Record the exact message or stop code"
+        },
+        {
+          "id": "s5",
+          "text": "Run a startup repair from the recovery partition"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The work starts at the outside: power, display and any beep pattern show whether the computer starts at all. The exact message is recorded next, because it names the stage that failed. The firmware answers whether a disk is seen and in what order, a recent change is undone in safe mode, a repair fixes damaged boot files, and the backup is the last step when none of that works.",
+    "partExplanations": {
+      "0": "Power, display and beeps show whether the computer starts at all.",
+      "1": "The exact message or stop code shows which stage failed.",
+      "2": "The firmware shows whether a disk is seen and in what order.",
+      "3": "Safe mode lets the technician undo the change made before the fault.",
+      "4": "A startup repair rebuilds damaged boot files on the disk.",
+      "5": "The backup is restored only when the repair does not work."
+    },
+    "acronyms": [],
+    "searchTerm": "boot failure check order",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each symptom of a Windows problem to the cause that fits it best.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Blue screen at every start, right after a driver update"
+        },
+        {
+          "id": "p2",
+          "text": "Clock several minutes behind each morning"
+        },
+        {
+          "id": "p3",
+          "text": "One application closes when one document opens"
+        },
+        {
+          "id": "p4",
+          "text": "Random restarts with corrupted files"
+        },
+        {
+          "id": "p5",
+          "text": "Slow sign-in for one user with a large profile"
+        },
+        {
+          "id": "p6",
+          "text": "Resource warning on the USB controller with a hub"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "A faulty memory module"
+        },
+        {
+          "id": "c2",
+          "text": "A driver that does not work"
+        },
+        {
+          "id": "c3",
+          "text": "A time service with no source"
+        },
+        {
+          "id": "c4",
+          "text": "A damaged document"
+        },
+        {
+          "id": "c5",
+          "text": "A hub with too little power"
+        },
+        {
+          "id": "c6",
+          "text": "A profile too large to load quickly"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c2",
+        "p2": "c3",
+        "p3": "c4",
+        "p4": "c1",
+        "p5": "c6",
+        "p6": "c5"
+      }
+    },
+    "explanation": "Each symptom has a cause that explains it and the moment it appears: a stop code after an update is the new driver, a clock that falls behind has no time source, a fault tied to one file is that file, random restarts with corrupted data are bad memory, a delay that follows one account is its profile, and a resource warning on a hub is its power limit.",
+    "partExplanations": {
+      "p1": "The fault started with the driver update, so the driver is the cause.",
+      "p2": "With no time source, the clock is never corrected.",
+      "p3": "The fault follows one document rather than the whole application.",
+      "p4": "Bad memory corrupts data and restarts the computer at random.",
+      "p5": "A large profile takes longer to copy at every sign-in.",
+      "p6": "The hub cannot supply the current that the devices ask for."
+    },
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "match symptom to cause windows",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each Windows symptom into the group it belongs to.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Startup and boot"
+        },
+        {
+          "id": "b2",
+          "text": "Performance"
+        },
+        {
+          "id": "b3",
+          "text": "Stability and reliability"
+        },
+        {
+          "id": "b4",
+          "text": "Services and devices"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "No operating system found"
+        },
+        {
+          "id": "i2",
+          "text": "Slow profile load"
+        },
+        {
+          "id": "i3",
+          "text": "Degraded performance"
+        },
+        {
+          "id": "i4",
+          "text": "Low memory warning"
+        },
+        {
+          "id": "i5",
+          "text": "Frequent shutdowns without warning"
+        },
+        {
+          "id": "i6",
+          "text": "System instability"
+        },
+        {
+          "id": "i7",
+          "text": "Service that stops after it starts"
+        },
+        {
+          "id": "i8",
+          "text": "Warning on the USB controller"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b1",
+        "i3": "b2",
+        "i4": "b2",
+        "i5": "b3",
+        "i6": "b3",
+        "i7": "b4",
+        "i8": "b4"
+      }
+    },
+    "explanation": "A missing operating system and a slow profile load both hold up the start. Degraded performance and a low memory warning are slow running rather than a stop. Unexpected shutdowns and general instability are faults of reliability, and a stopped service or a device warning belongs to the services and devices group.",
+    "partExplanations": {
+      "i1": "The computer cannot start because no bootable system is found.",
+      "i2": "The profile is loaded during sign-in, so the delay is at startup.",
+      "i3": "The computer still runs, but below its normal speed.",
+      "i4": "The warning shows that the running programs need more memory.",
+      "i5": "The computer stops on its own, which is a reliability fault.",
+      "i6": "Faults that appear without a pattern point to stability.",
+      "i7": "A service that stops belongs with services.",
+      "i8": "A controller warning names a device in Device Manager."
+    },
+    "acronyms": [
+      "USB"
+    ],
+    "searchTerm": "sort windows symptoms groups",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-1-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the tool or step a technician uses first for each Windows problem.",
+    "payload": {
+      "fields": [
+        {
+          "id": "device",
+          "label": "A printer shows a warning triangle in the list of installed hardware",
+          "options": [
+            {
+              "id": "ev",
+              "text": "Event Viewer"
+            },
+            {
+              "id": "dm",
+              "text": "Device Manager"
+            },
+            {
+              "id": "dc",
+              "text": "Disk Cleanup"
+            }
+          ]
+        },
+        {
+          "id": "service",
+          "label": "An automatic service stops a few seconds after the computer starts",
+          "options": [
+            {
+              "id": "ev",
+              "text": "Event Viewer"
+            },
+            {
+              "id": "ms",
+              "text": "System Configuration"
+            },
+            {
+              "id": "rs",
+              "text": "Resource Monitor"
+            }
+          ]
+        },
+        {
+          "id": "memory",
+          "label": "Files are corrupted and the computer restarts at random",
+          "options": [
+            {
+              "id": "md",
+              "text": "A memory test at the next start"
+            },
+            {
+              "id": "df",
+              "text": "A disk defragment"
+            },
+            {
+              "id": "ch",
+              "text": "A check of the disk surface"
+            }
+          ]
+        },
+        {
+          "id": "driver",
+          "label": "A driver update causes a blue screen at every start",
+          "options": [
+            {
+              "id": "clean",
+              "text": "A clean install of Windows"
+            },
+            {
+              "id": "safe",
+              "text": "Safe mode and a driver rollback"
+            },
+            {
+              "id": "update",
+              "text": "An update of every application"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "device": "dm",
+        "service": "ev",
+        "memory": "md",
+        "driver": "safe"
+      }
+    },
+    "explanation": "A warning triangle on an installed device is read and cleared in Device Manager. A service that stops at once leaves its reason in Event Viewer. Random restarts with corrupted files call for a memory test, and a stop code that follows a driver update is cleared in safe mode with a rollback.",
+    "partExplanations": {
+      "device": "Device Manager shows the warning and lets the device driver be updated.",
+      "service": "Event Viewer records why the service stopped.",
+      "memory": "A memory test shows whether a module is faulty.",
+      "driver": "Safe mode lets the new driver be rolled back."
+    },
+    "acronyms": [],
+    "searchTerm": "first tool for windows fault",
+    "status": "approved"
+  }
+]

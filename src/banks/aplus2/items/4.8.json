@@ -1,1 +1,1246 @@
-[]
+[
+  {
+    "id": "a2-4-8-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 1,
+    "stem": "A technician writes a short list of commands that must run in the Linux shell on a server. Which file type should the file have?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": ".bat"
+        },
+        {
+          "id": "b",
+          "text": ".ps1"
+        },
+        {
+          "id": "c",
+          "text": ".vbs"
+        },
+        {
+          "id": "d",
+          "text": ".sh"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A `.sh` file is a shell script, and the Linux shell reads it line by line. `.bat` and `.ps1` are the Windows command prompt and PowerShell types, and `.vbs` is VBScript for the Windows Script Host.",
+    "acronyms": [],
+    "searchTerm": "Linux shell script file type",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 1,
+    "stem": "Which file type holds a script that runs in PowerShell?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": ".bat"
+        },
+        {
+          "id": "b",
+          "text": ".vbs"
+        },
+        {
+          "id": "c",
+          "text": ".ps1"
+        },
+        {
+          "id": "d",
+          "text": ".sh"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "PowerShell runs `.ps1` files, which can use cmdlets and pass objects between steps. `.bat` belongs to the command prompt, `.vbs` to the Windows Script Host, and `.sh` to the Linux shell.",
+    "acronyms": [],
+    "searchTerm": "PowerShell script extension",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 1,
+    "stem": "An older logon script on a Windows computer is written in VBScript. Which file type does it use?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": ".sh"
+        },
+        {
+          "id": "b",
+          "text": ".vbs"
+        },
+        {
+          "id": "c",
+          "text": ".py"
+        },
+        {
+          "id": "d",
+          "text": ".ps1"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "VBScript files use the `.vbs` type and run through the Windows Script Host. `.sh` is a Linux shell script, `.py` needs the Python interpreter, and `.ps1` is a PowerShell script.",
+    "acronyms": [],
+    "searchTerm": "VBScript file extension",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "A technician must run a script on a computer that has no Python installed. Which file type will fail until the interpreter is added?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": ".bat"
+        },
+        {
+          "id": "b",
+          "text": ".vbs"
+        },
+        {
+          "id": "c",
+          "text": ".ps1"
+        },
+        {
+          "id": "d",
+          "text": ".py"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A `.py` file needs the Python interpreter, which is not part of Windows, so the script fails until Python is installed. `.bat` and `.ps1` run in tools that ship with Windows, and `.vbs` runs in the Windows Script Host.",
+    "acronyms": [],
+    "searchTerm": "Python interpreter required to run",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "A file ends in `.js`. Where can it run?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Only in the Windows command prompt window"
+        },
+        {
+          "id": "b",
+          "text": "In a web browser or a JavaScript runtime"
+        },
+        {
+          "id": "c",
+          "text": "Only on a Linux server that runs a shell"
+        },
+        {
+          "id": "d",
+          "text": "Only inside a PowerShell console"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "JavaScript runs inside a web browser and also on a computer that has a JavaScript runtime installed. It is not tied to the command prompt, to a Linux shell or to PowerShell.",
+    "acronyms": [],
+    "searchTerm": "JavaScript runs in browser",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "A company wants every user to get the same mapped network drives each morning. Which use of a script fits this need?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A batch file that removes the drive letters again at shutdown"
+        },
+        {
+          "id": "b",
+          "text": "A spreadsheet that lists the drive letters for each user"
+        },
+        {
+          "id": "c",
+          "text": "A logon script that maps the drives when the user signs in"
+        },
+        {
+          "id": "d",
+          "text": "A ticket that asks each user to map the drives by hand"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A logon script runs at each sign-in, so every user gets the same drives without manual work. Removing the letters at shutdown undoes the work, a spreadsheet only records the letters, and a ticket leaves the task to the user.",
+    "acronyms": [],
+    "searchTerm": "logon script maps network drives",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "A technician must collect the computer name, free disk space and installed updates from 300 computers. Which use of a script fits this task?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Gather the details and write them to one file"
+        },
+        {
+          "id": "b",
+          "text": "Reimage each computer from a golden image file"
+        },
+        {
+          "id": "c",
+          "text": "Replace each disk with a larger model"
+        },
+        {
+          "id": "d",
+          "text": "Ask each user to send a photo of the screen"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Gathering information is a standard scripting use: the script reads the details and writes them to a file for the whole fleet. Reimaging and replacing disks change the computers instead of reporting on them, and photos are slow and easy to misread.",
+    "acronyms": [],
+    "searchTerm": "script gathers inventory information",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "A script must restart 40 training room computers at 6 a.m. every day, with nobody signed in. What runs the script at that time?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A logon script"
+        },
+        {
+          "id": "b",
+          "text": "A scheduled task"
+        },
+        {
+          "id": "c",
+          "text": "A restore point"
+        },
+        {
+          "id": "d",
+          "text": "A Group Policy refresh"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A scheduled task starts a script at a set time, even when no user is signed in. A logon script needs a sign-in, a restore point is a saved system state, and a policy refresh applies settings rather than starting a job on a clock.",
+    "acronyms": [],
+    "searchTerm": "scheduled task runs script nightly",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "A new application must go on 200 identical computers with no user input. Which scripting use fits best?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A script that installs the package without prompts"
+        },
+        {
+          "id": "b",
+          "text": "A script that opens the installer on each desk for the user"
+        },
+        {
+          "id": "c",
+          "text": "A script that copies the installer to the desktop"
+        },
+        {
+          "id": "d",
+          "text": "A script that lists the computers that need the application"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An unattended install script runs the package with its silent options, so all 200 computers get the same result. Opening the installer or copying it still needs a user, and a list does not install anything.",
+    "acronyms": [],
+    "searchTerm": "unattended application install script",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 3,
+    "stem": "A user receives an email with a `.vbs` attachment and runs it. What is the main risk?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The script makes the monitor show a lower resolution"
+        },
+        {
+          "id": "b",
+          "text": "The script uses more electricity than the power supply can give"
+        },
+        {
+          "id": "c",
+          "text": "It installs malware or changes settings with the user's rights"
+        },
+        {
+          "id": "d",
+          "text": "The script wears out the keyboard faster than normal typing"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A script runs with the rights of the account that starts it, so an unknown attachment can install malware or change settings. Screen resolution, power draw and keyboard wear are not the danger of an untrusted script.",
+    "acronyms": [],
+    "searchTerm": "script attachment malware risk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 3,
+    "stem": "A cleanup script ran on a file server and deleted current documents as well as old ones. What should the technician have done first?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Test the script on a copy of the data"
+        },
+        {
+          "id": "b",
+          "text": "Run the script as administrator on every share at once"
+        },
+        {
+          "id": "c",
+          "text": "Turn off the antivirus for the length of the run"
+        },
+        {
+          "id": "d",
+          "text": "Send the script to all staff so they can check it"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A test on a copy shows which files the script selects before real data is at risk. Running it everywhere at once widens the damage, turning off protection adds risk, and staff cannot judge the file selection from the script text.",
+    "acronyms": [],
+    "searchTerm": "test cleanup script on copy",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "A script that should finish in seconds keeps running and the computer slows to a crawl. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The script file is saved with the wrong name"
+        },
+        {
+          "id": "b",
+          "text": "The monitor is set to a high resolution"
+        },
+        {
+          "id": "c",
+          "text": "The keyboard layout is set to another language"
+        },
+        {
+          "id": "d",
+          "text": "The script has no stop condition in its loop"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A loop without a stop condition repeats until the process is ended, and it uses processor time and memory the whole time. The file name, the screen resolution and the keyboard layout do not keep a script running.",
+    "acronyms": [],
+    "searchTerm": "script loop no stop condition",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "A technician downloads a script that claims to speed up a computer. Why should the technician read the script before running it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To make the file smaller on disk"
+        },
+        {
+          "id": "b",
+          "text": "To change the file type to an application"
+        },
+        {
+          "id": "c",
+          "text": "To stop the operating system from logging the run"
+        },
+        {
+          "id": "d",
+          "text": "To see what it changes and if it is safe"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The text shows every command the script will run, so the technician can judge the changes and the risk. Reading it does not shrink the file, turn it into an application or change what the system logs.",
+    "acronyms": [],
+    "searchTerm": "read script before running",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "A `.ps1` file opens in a text editor when a user double-clicks it. What must the technician do to run it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Rename the file with a `.bat` ending"
+        },
+        {
+          "id": "b",
+          "text": "Run it from a PowerShell window"
+        },
+        {
+          "id": "c",
+          "text": "Open it with the command prompt and press Enter"
+        },
+        {
+          "id": "d",
+          "text": "Change the file to read-only"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Windows opens `.ps1` files in a text editor by default, so the script must be started from PowerShell. Renaming it does not make the commands valid for the command prompt, and a read-only file still cannot start itself.",
+    "acronyms": [],
+    "searchTerm": "PowerShell script opens in Notepad",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 3,
+    "stem": "A logon script stores a service account password in plain text inside the file. What is the problem?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The script runs more slowly with a password in it"
+        },
+        {
+          "id": "b",
+          "text": "The password stops the script from mapping drives"
+        },
+        {
+          "id": "c",
+          "text": "Anyone who can read the file learns the password"
+        },
+        {
+          "id": "d",
+          "text": "The password makes the file too large to copy"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A script is plain text, so every reader of the file sees the password and can use the account. The password does not slow the script, block the drive mapping or make the file too large.",
+    "acronyms": [],
+    "searchTerm": "password stored in script file",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 1,
+    "stem": "Which statement describes a script rather than a compiled application?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a binary file that the processor runs directly"
+        },
+        {
+          "id": "b",
+          "text": "An interpreter reads the plain text on each run"
+        },
+        {
+          "id": "c",
+          "text": "It must be built into an installer before it can run"
+        },
+        {
+          "id": "d",
+          "text": "It runs only after the computer restarts"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A script stays as readable text, and an interpreter such as the shell or PowerShell reads it on each run. A compiled application is a binary file, and a script needs no build step or restart.",
+    "acronyms": [],
+    "searchTerm": "script versus compiled application",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "A task must run on Windows personal computers (PCs) and on Linux servers. Which approach fits the scripting tools in this objective?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Write one script per system, because the shells differ"
+        },
+        {
+          "id": "b",
+          "text": "Write one `.bat` file and run the same file on both systems"
+        },
+        {
+          "id": "c",
+          "text": "Write one `.sh` file and run the same file on both systems"
+        },
+        {
+          "id": "d",
+          "text": "Write one `.vbs` file and run the same file on both systems"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Windows and Linux use different shells and commands, so each system needs its own script. A `.bat` or `.vbs` file does not run in a Linux shell, and a `.sh` file does not run in the Windows command prompt.",
+    "acronyms": [
+      "PC"
+    ],
+    "searchTerm": "script for Windows and Linux",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 3,
+    "stem": "A drive mapping script works when the technician runs it but fails for every other user. What is the most likely cause?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The script uses a path that only the technician can reach"
+        },
+        {
+          "id": "b",
+          "text": "The script is saved in the wrong folder on the file server"
+        },
+        {
+          "id": "c",
+          "text": "The script uses too many lines for a logon script"
+        },
+        {
+          "id": "d",
+          "text": "The script needs a newer monitor driver"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The technician has rights and network paths that other users do not, so a hard-coded path or drive letter fails for them. The folder, the line count and the monitor driver do not decide whether a user can reach a share.",
+    "acronyms": [],
+    "searchTerm": "drive mapping script fails other users",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO tasks are good uses of a script?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Map the same network drives at every sign-in"
+        },
+        {
+          "id": "b",
+          "text": "Restart the training room computers each night"
+        },
+        {
+          "id": "c",
+          "text": "Choose the colours for the company logo"
+        },
+        {
+          "id": "d",
+          "text": "Replace a failed power supply unit"
+        },
+        {
+          "id": "e",
+          "text": "Decide which staff member gets a pay rise"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A script repeats the same steps without error, so drive mapping and a nightly restart fit. Design choices, hardware repair and pay decisions need a person, not a list of commands.",
+    "acronyms": [],
+    "searchTerm": "good use of a script",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO risks come with running a script from an unknown source?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It installs malware on the computer"
+        },
+        {
+          "id": "b",
+          "text": "It changes system settings that nobody asked to change"
+        },
+        {
+          "id": "c",
+          "text": "It always needs a restart before it runs"
+        },
+        {
+          "id": "d",
+          "text": "It cannot be stopped once it starts"
+        },
+        {
+          "id": "e",
+          "text": "It removes the need to keep a backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "An unknown script can carry malware and can change settings, because it runs with the rights of the account that starts it. A script does not force a restart, can be ended, and never removes the need for a backup.",
+    "acronyms": [],
+    "searchTerm": "unknown script risks",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "stem": "Which TWO statements about script file types are true?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A `.sh` file runs in the Linux shell"
+        },
+        {
+          "id": "b",
+          "text": "A `.bat` file runs in the Windows command prompt"
+        },
+        {
+          "id": "c",
+          "text": "A `.py` file runs with no interpreter installed"
+        },
+        {
+          "id": "d",
+          "text": "A `.ps1` file runs in the Linux shell"
+        },
+        {
+          "id": "e",
+          "text": "A `.vbs` file must be compiled before it runs"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The `.sh` type belongs to the Linux shell and the `.bat` type to the Windows command prompt. A `.py` file needs the Python interpreter, a `.ps1` file needs PowerShell, and a `.vbs` file runs through the Windows Script Host without a build step.",
+    "acronyms": [],
+    "searchTerm": "script file type statements",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 3,
+    "stem": "Which TWO steps lower the risk of running a new script on a production computer?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the script and confirm what it changes"
+        },
+        {
+          "id": "b",
+          "text": "Test it on one computer before the rest"
+        },
+        {
+          "id": "c",
+          "text": "Run it as administrator on every computer at once"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the antivirus for the length of the run"
+        },
+        {
+          "id": "e",
+          "text": "Keep a second copy of the script in an email"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Reading the script shows the changes, and a test on one computer shows the result before the fleet is touched. A wide run with high rights spreads any fault, turning off protection adds risk, and a copy of the script is not a safeguard.",
+    "acronyms": [],
+    "searchTerm": "reduce script rollout risk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each script file type to the tool that runs it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Commands for the Windows command prompt"
+        },
+        {
+          "id": "p2",
+          "text": "Commands that use cmdlets and objects"
+        },
+        {
+          "id": "p3",
+          "text": "VBScript for the Windows Script Host"
+        },
+        {
+          "id": "p4",
+          "text": "Commands for the Linux shell"
+        },
+        {
+          "id": "p5",
+          "text": "Code for a web page or a JavaScript runtime"
+        },
+        {
+          "id": "p6",
+          "text": "Code that needs the Python interpreter"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "`.py`"
+        },
+        {
+          "id": "c2",
+          "text": "`.sh`"
+        },
+        {
+          "id": "c3",
+          "text": "`.js`"
+        },
+        {
+          "id": "c4",
+          "text": "`.bat`"
+        },
+        {
+          "id": "c5",
+          "text": "`.vbs`"
+        },
+        {
+          "id": "c6",
+          "text": "`.ps1`"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c4",
+        "p2": "c6",
+        "p3": "c5",
+        "p4": "c2",
+        "p5": "c3",
+        "p6": "c1"
+      }
+    },
+    "explanation": "Each file type belongs to one tool: `.bat` to the command prompt, `.ps1` to PowerShell, `.vbs` to the Windows Script Host, `.sh` to the Linux shell, `.js` to a browser or JavaScript runtime, and `.py` to the Python interpreter.",
+    "partExplanations": {
+      "p1": "The command prompt reads `.bat` files.",
+      "p2": "PowerShell reads `.ps1` files and passes objects between steps.",
+      "p3": "The Windows Script Host runs `.vbs` files.",
+      "p4": "The Linux shell reads `.sh` files.",
+      "p5": "A browser or a JavaScript runtime runs `.js` files.",
+      "p6": "The Python interpreter runs `.py` files."
+    },
+    "acronyms": [],
+    "searchTerm": "match script type to tool",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each task into the group that fits it.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Good use of a script"
+        },
+        {
+          "id": "b2",
+          "text": "Not a good use of a script"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Map the same drives at every sign-in"
+        },
+        {
+          "id": "i2",
+          "text": "Restart the training room computers each night"
+        },
+        {
+          "id": "i3",
+          "text": "Collect free disk space from 200 computers"
+        },
+        {
+          "id": "i4",
+          "text": "Install the same package on every desk"
+        },
+        {
+          "id": "i5",
+          "text": "Choose the colours for the company logo"
+        },
+        {
+          "id": "i6",
+          "text": "Replace a failed hard disk drive"
+        },
+        {
+          "id": "i7",
+          "text": "Decide which staff member gets a pay rise"
+        },
+        {
+          "id": "i8",
+          "text": "Repair a cracked screen"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b1",
+        "i3": "b1",
+        "i4": "b1",
+        "i5": "b2",
+        "i6": "b2",
+        "i7": "b2",
+        "i8": "b2"
+      }
+    },
+    "explanation": "A script repeats the same steps on many computers without error, so drive mapping, nightly restarts, inventory collection and package installs fit. Design choices, hardware repair and pay decisions need a person.",
+    "partExplanations": {
+      "i1": "Drive mapping is the same command for every user, so a logon script fits.",
+      "i2": "A scheduled script restarts the computers without a person present.",
+      "i3": "Gathering information from many computers is a standard scripting use.",
+      "i4": "An unattended install script puts the same package on every desk.",
+      "i5": "Design choices need a person, not a list of commands.",
+      "i6": "A failed disk needs a hand and a new part.",
+      "i7": "Pay decisions are a management task.",
+      "i8": "A cracked screen needs a physical repair."
+    },
+    "acronyms": [
+      "HDD"
+    ],
+    "searchTerm": "sort tasks script or not",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "A technician must roll out a new script to 200 computers. Put the steps in the order that limits the risk.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Run the script on a small pilot group"
+        },
+        {
+          "id": "s1",
+          "text": "Read the script and confirm what it changes"
+        },
+        {
+          "id": "s6",
+          "text": "Run the script on the rest of the computers"
+        },
+        {
+          "id": "s3",
+          "text": "Back up the data the script will touch"
+        },
+        {
+          "id": "s2",
+          "text": "Test the script on one lab computer"
+        },
+        {
+          "id": "s5",
+          "text": "Check the results on the pilot computers"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The technician first reads the script to learn its changes, then tests it on one lab computer. The data is backed up before any real computer runs it, a small pilot group follows, and the pilot results are checked before the rest of the fleet runs the script.",
+    "partExplanations": {
+      "0": "Reading the script shows every change before anything runs.",
+      "1": "One lab computer shows the result with no real data at risk.",
+      "2": "The backup protects the data the script will change.",
+      "3": "A small pilot group limits the effect of a fault.",
+      "4": "The pilot results show whether the script did what was asked.",
+      "5": "The rest of the fleet runs the script only after the pilot passes."
+    },
+    "acronyms": [],
+    "searchTerm": "script rollout order steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-8-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.8"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the script file type that fits each request.",
+    "payload": {
+      "fields": [
+        {
+          "id": "shell",
+          "label": "Commands for the Linux shell on a web server",
+          "options": [
+            {
+              "id": "bat",
+              "text": "`.bat`"
+            },
+            {
+              "id": "sh",
+              "text": "`.sh`"
+            },
+            {
+              "id": "ps1",
+              "text": "`.ps1`"
+            }
+          ]
+        },
+        {
+          "id": "logon",
+          "label": "A logon script that uses cmdlets on Windows 11",
+          "options": [
+            {
+              "id": "ps1",
+              "text": "`.ps1`"
+            },
+            {
+              "id": "vbs",
+              "text": "`.vbs`"
+            },
+            {
+              "id": "sh",
+              "text": "`.sh`"
+            }
+          ]
+        },
+        {
+          "id": "tool",
+          "label": "A small reporting tool that needs the Python interpreter",
+          "options": [
+            {
+              "id": "bat",
+              "text": "`.bat`"
+            },
+            {
+              "id": "js",
+              "text": "`.js`"
+            },
+            {
+              "id": "py",
+              "text": "`.py`"
+            }
+          ]
+        },
+        {
+          "id": "prompt",
+          "label": "Commands for the Windows command prompt",
+          "options": [
+            {
+              "id": "vbs",
+              "text": "`.vbs`"
+            },
+            {
+              "id": "bat",
+              "text": "`.bat`"
+            },
+            {
+              "id": "py",
+              "text": "`.py`"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "shell": "sh",
+        "logon": "ps1",
+        "tool": "py",
+        "prompt": "bat"
+      }
+    },
+    "explanation": "The Linux shell reads `.sh` files and PowerShell reads `.ps1` files. A tool that needs the Python interpreter is a `.py` file, and the Windows command prompt reads `.bat` files.",
+    "partExplanations": {
+      "shell": "The Linux shell reads `.sh` files.",
+      "logon": "PowerShell runs `.ps1` files and their cmdlets.",
+      "tool": "A `.py` file needs the Python interpreter.",
+      "prompt": "The command prompt reads `.bat` files."
+    },
+    "acronyms": [],
+    "searchTerm": "choose script file type",
+    "status": "approved"
+  }
+]

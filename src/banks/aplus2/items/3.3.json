@@ -1,1 +1,669 @@
-[]
+[
+  {
+    "id": "a2-3-3-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 1,
+    "stem": "A user taps a link in a text message and installs a game from a web page. Later, ads appear on the home screen even when no browser is open. What is the most likely cause?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An app that came from outside the official store carries adware" },
+        { "id": "b", "text": "The mobile carrier has started to place ads on the home screen" },
+        { "id": "c", "text": "The battery is failing, so the display shows artifacts and ads" },
+        { "id": "d", "text": "The store account is still signed in on a phone that was replaced" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "An app installed from a web page skips the review that the official store performs, so adware can draw ads over the home screen. A carrier does not place ads on the home screen, a failing battery shows colour or brightness faults rather than ads, and a signed-in account cannot draw anything on this phone.",
+    "acronyms": [],
+    "searchTerm": "home screen ads sideloaded app",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A technician turns on developer mode on a company phone to copy log files. What risk stays while the setting remains on?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The screen lock stops working until the phone restarts on its own" },
+        { "id": "b", "text": "An app signed with a debug key can be installed over a cable connection" },
+        { "id": "c", "text": "The phone can no longer join the company wireless network at all" },
+        { "id": "d", "text": "Automatic app updates stop for every installed app until the mode is off" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Developer mode allows an app that is not signed for release to be loaded over a cable connection, so anyone with the phone and a cable can install software that the store never checked. The setting does not touch the screen lock, the wireless connection or app updates.",
+    "acronyms": [],
+    "searchTerm": "developer mode phone risk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A user installs an app that needs root access to change the system font. What has the user done to the Android phone?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Enrolled the phone in the company management console for updates" },
+        { "id": "b", "text": "Moved the phone to a guest profile that holds fewer user rights" },
+        { "id": "c", "text": "Removed the limits the maker placed on apps, so apps can act as the system" },
+        { "id": "d", "text": "Turned on encryption of the whole storage, which hides the files that each app keeps" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Root access removes the limits the maker placed on apps, so any app that is granted it can change system files and read the data of other apps. Enrolment in the console, a guest profile and storage encryption all keep the normal limits in place.",
+    "acronyms": [],
+    "searchTerm": "root access android effect",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A user opens a web page and gets a red warning that the phone is infected. A button on the page offers a free cleaner app. What should the user do first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Install the cleaner, because a warning that names the phone is proof of an infection" },
+        { "id": "b", "text": "Type the warning text into a search engine and follow the first paid result" },
+        { "id": "c", "text": "Turn off mobile data so the page cannot send the warning again" },
+        { "id": "d", "text": "Close the page and check the phone with the security app already installed" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The warning is drawn by the web page itself, so the page cannot know the state of the phone; a cleaner offered this way is usually the payload. Closing the page and using the installed security app tests the phone with software the user already trusts. The other options either install the payload, trust an advert, or hide the page without checking the phone.",
+    "acronyms": [],
+    "searchTerm": "fake infection warning page",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A phone in a desk drawer, with the screen off, uses 1-gigabyte of mobile data in an hour. Which explanation fits best?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The screen is off, so no app can use the mobile data" },
+        { "id": "b", "text": "An installed app is sending data out in the background" },
+        { "id": "c", "text": "The carrier counts the data that the phone never sends" },
+        { "id": "d", "text": "The phone is updating the time from the mobile network" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Apps keep running with the screen off, so traffic from an idle phone points to an app that is uploading data in the background. A screen that is off does not block data, a carrier meters what the phone sends and receives, and a time update costs a few kilobytes rather than a gigabyte.",
+    "acronyms": [],
+    "searchTerm": "idle phone high data use",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A user shows two icons for the same bank app, one of them installed from a web page. Which detail shows the second app is a spoof?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The publisher name under the app details does not match the bank" },
+        { "id": "b", "text": "The icon uses the bank colour scheme but sits on a dark background" },
+        { "id": "c", "text": "The app asks for the account login as soon as it opens its first screen" },
+        { "id": "d", "text": "The app shows the account balance on a large tile on the home screen" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A copy can use the name, icon and colours of the real app, but the publisher name comes from the signing identity and is hard to copy in a store listing. Login screens, colours and large tiles all match how the real app behaves.",
+    "acronyms": [],
+    "searchTerm": "spot spoofed banking app",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 3,
+    "stem": "A phone has been jailbroken so the owner can install a theme. Which risk grows the most?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The phone uses more battery during a long voice call on the move" },
+        { "id": "b", "text": "The screen breaks more easily when the phone is dropped on a hard floor" },
+        { "id": "c", "text": "An app from the theme store can read the files of other apps" },
+        { "id": "d", "text": "The phone cannot connect to a newer wireless access point at the office" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "Jailbreak removes the sandbox that keeps each app inside its own files, so code from an unchecked store can reach other apps and their data. Battery use, screen strength and wireless support are hardware and driver matters that the jailbreak does not change.",
+    "acronyms": [],
+    "searchTerm": "jailbreak app file access",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A user installs a free game, and the phone then shows limited internet connectivity in every app, on mobile data and on wireless. Which cause fits best?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The carrier has capped the data on the account for the rest of the month" },
+        { "id": "b", "text": "The phone antenna was damaged when a metal case was fitted to it" },
+        { "id": "c", "text": "The game needs a newer version of the operating system (OS) than the phone has" },
+        { "id": "d", "text": "The game left a proxy or private network setting on the phone" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "An app can add a proxy or a private network profile, and when that path fails, every app shows limited or no connectivity on every network. A cap on the account would not affect the wireless network, a damaged antenna would show weak signal, and a version mismatch stops the game rather than the whole phone.",
+    "acronyms": ["OS"],
+    "searchTerm": "app added proxy profile connectivity",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A data-usage limit notification arrives on day twelve of the month, though the user changed nothing. Which first step finds the cause?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Check the per-app data list for an app that ran in the background" },
+        { "id": "b", "text": "Replace the subscriber identity module (SIM) card, because meter errors are common" },
+        { "id": "c", "text": "Turn on airplane mode for the rest of the billing month" },
+        { "id": "d", "text": "Remove every app that was installed on the phone in the last year" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "The per-app list shows which app used the data and whether it ran in the background, so it names the cause before anything is changed. Replacing the card, turning on airplane mode or removing a year of apps hides the fault or removes working software without evidence.",
+    "acronyms": ["SIM"],
+    "searchTerm": "data cap early per-app usage",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 1,
+    "stem": "Which source gives the best protection against a malicious app?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "A web page reached from a link in a message" },
+        { "id": "b", "text": "The official store for the phone platform" },
+        { "id": "c", "text": "A folder of installers copied from a colleague" },
+        { "id": "d", "text": "A search advert for a free version of a paid app" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "The official store checks the publisher, scans the package and can remove an app that turns out to be harmful. Links in messages, copied installers and search adverts all reach software that no one has checked.",
+    "acronyms": [],
+    "searchTerm": "safest app download source",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A staff phone managed by the company shows signs of a malicious app. What should the technician do first?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Reset the phone at once, before any evidence is collected" },
+        { "id": "b", "text": "Delete the app silently so the user does not worry" },
+        { "id": "c", "text": "Report it to the security team and follow their isolation step" },
+        { "id": "d", "text": "Move the user to a new phone and leave the old one in a drawer" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A managed phone sends data to company systems, so the security team must know before anything is removed, and they can wipe the work data from the management console. A reset or a quiet deletion destroys the evidence, and a phone left in a drawer still holds the infection.",
+    "acronyms": [],
+    "searchTerm": "managed phone malware report",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 3,
+    "stem": "An app that shows a snow globe asks for the accessibility service. Why is this request a serious concern?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "It lets the app run when the phone is in airplane mode" },
+        { "id": "b", "text": "It turns off the screen lock on every restart" },
+        { "id": "c", "text": "It makes the app use more battery than any other app" },
+        { "id": "d", "text": "It lets the app read the screen and tap for the user" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "The accessibility service exists for screen readers, so it can read what is on screen and act on it, which lets a malicious app capture a login and press buttons in a banking app. A snow globe needs none of this. Airplane mode, the screen lock and battery use are not what this service controls.",
+    "acronyms": [],
+    "searchTerm": "accessibility service malicious app",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A phone becomes warm, slow and empty of battery while it sits charging with the screen off. Which cause fits best?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "An installed app is mining a cryptocurrency in the background" },
+        { "id": "b", "text": "The charger supplies more power than the phone can take while it charges" },
+        { "id": "c", "text": "The phone is downloading a large operating system (OS) update in the background" },
+        { "id": "d", "text": "The screen is set to its brightest level in the display menu" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "Constant processor work with the screen off, plus heat and battery drain, is the pattern of a mining app that was hidden in another download. A charger that is too strong would be limited by the phone, an update runs for minutes rather than hours, and the screen is off in this case.",
+    "acronyms": ["OS"],
+    "searchTerm": "phone hot slow idle mining app",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 3,
+    "stem": "A phone was rooted to install an unpaid version of an app. The user removes the app. Why is that not enough?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The app store keeps a copy of the app that reinstalls itself each night" },
+        { "id": "b", "text": "The change that allowed root access stays on the phone after the app is gone" },
+        { "id": "c", "text": "The user account stays locked until the phone is reset by the maker" },
+        { "id": "d", "text": "The phone keeps a second copy of every installed app inside the system folder" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "Root access is a change to the system itself, so the method that opened it can be used again by any later app. Removing the app does not undo that change; only a reset to a clean, updated image does. The other options describe behaviour that phones do not have.",
+    "acronyms": [],
+    "searchTerm": "root persists after uninstall",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A free flashlight app asks for access to contacts when it is first opened. What is the best response?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Grant it, because an app cannot work without every permission it asks for" },
+        { "id": "b", "text": "Grant it, then remove the contacts from the phone" },
+        { "id": "c", "text": "Refuse the permission and remove the app if it will not run without it" },
+        { "id": "d", "text": "Refuse the permission and keep the app for later use" }
+      ]
+    },
+    "answer": { "correct": ["c"] },
+    "explanation": "A flashlight only needs the lamp, so a request for contacts is a sign that the app wants data it has no use for. Refusing the permission is right, and an app that will not run without it should go. Keeping it turns a useful app into clutter that asks again on every update.",
+    "acronyms": [],
+    "searchTerm": "app asks contacts permission",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 1,
+    "stem": "Which sign points to an app that is sending the user's personal files off the phone?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The app icon changed shape and colour after the last update" },
+        { "id": "b", "text": "The app asks for a newer version of the operating system (OS) to install" },
+        { "id": "c", "text": "The phone shows a low storage warning in the notification shade" },
+        { "id": "d", "text": "Photos of the user appear on a web page that the user never used" }
+      ]
+    },
+    "answer": { "correct": ["d"] },
+    "explanation": "Personal files that turn up somewhere the user never placed them show that data left the phone, and an app with file access is the usual path. An icon change, a version prompt and a storage warning are normal events that say nothing about where data went.",
+    "acronyms": ["OS"],
+    "searchTerm": "personal files leaked from phone",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 3,
+    "stem": "A second-hand phone arrives with developer mode already on and an app store that is not the platform store. Which action removes both risks?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Reset the phone and set it up as new, then turn the settings back off" },
+        { "id": "b", "text": "Turn off developer mode and keep the other app store" },
+        { "id": "c", "text": "Keep both, because a reset cannot remove a store that came with the phone" },
+        { "id": "d", "text": "Update every app and leave the two settings as they are" }
+      ]
+    },
+    "answer": { "correct": ["a"] },
+    "explanation": "A reset removes the apps and accounts that the previous owner left, and setting the phone up as new leaves the risky settings off. Turning off only one setting leaves the unchecked store, a reset does remove apps the previous owner added, and updates do not change which stores the phone trusts.",
+    "acronyms": [],
+    "searchTerm": "second-hand phone developer mode",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A user reports that only some apps show limited internet connectivity, and a new app appears in the list of installed apps the same day. What should the technician check?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The age of the battery and the number of charge cycles it has done so far" },
+        { "id": "b", "text": "The proxy setting and any private network profile the new app added" },
+        { "id": "c", "text": "The number of photos and videos stored on the phone" },
+        { "id": "d", "text": "The screen refresh rate set in the display menu of the phone" }
+      ]
+    },
+    "answer": { "correct": ["b"] },
+    "explanation": "A new app can change the proxy or add a private network profile, and apps that follow that path lose connectivity while others keep working. The battery, the photo count and the refresh rate do not change how traffic leaves the phone.",
+    "acronyms": [],
+    "searchTerm": "app changed proxy setting",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A user installs an app from a web page. Which TWO signs show the app is malicious?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "High data use while the phone sits idle" },
+        { "id": "b", "text": "A new icon on the home screen" },
+        { "id": "c", "text": "Ads that open when no browser is running" },
+        { "id": "d", "text": "A larger install size than the last version" },
+        { "id": "e", "text": "A request to update the app from the web page again" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "Traffic from an idle phone and ads outside the browser both show code that runs without the user's action, which is what malicious apps do. A new icon, a larger package and an update prompt are normal behaviour for an app that is merely badly made.",
+    "acronyms": [],
+    "searchTerm": "signs of malicious phone app",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "stem": "A user must install an app that the official store does not carry. Which TWO steps lower the risk?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Turn on developer mode and leave it on" },
+        { "id": "b", "text": "Confirm the publisher on the maker's own site before the download" },
+        { "id": "c", "text": "Disable the security app for the length of the install" },
+        { "id": "d", "text": "Scan the package with the security app before it is opened" },
+        { "id": "e", "text": "Grant every permission the app asks for at the first prompt" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "The risk comes from software that nobody checked, so the publisher must be confirmed at its own site and the package must be scanned before it runs. Developer mode, a disabled security app and blanket permission grants each add risk instead of lowering it.",
+    "acronyms": [],
+    "searchTerm": "safe install outside store",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["3.3"],
+    "difficulty": 3,
+    "stem": "A phone shows many ads and unexpected app behaviour. Which TWO details help show where the app came from?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "The install date matches the day the symptoms started" },
+        { "id": "b", "text": "The app runs on a phone with the newest operating system (OS)" },
+        { "id": "c", "text": "The app was installed from a link rather than the store" },
+        { "id": "d", "text": "The phone has more than one home screen page" },
+        { "id": "e", "text": "The app has a round icon rather than a square one" }
+      ]
+    },
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "An install date that matches the first symptom ties the app to the fault, and a link-based install shows it skipped the store review. The OS version, the number of home pages and the icon shape say nothing about the source of an app.",
+    "acronyms": ["OS"],
+    "searchTerm": "trace app install source",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": ["3.3"],
+    "difficulty": 3,
+    "stem": "A phone leaks personal files. Which TWO checks find the cause?",
+    "payload": {
+      "options": [
+        { "id": "a", "text": "Run a speed test on the mobile connection" },
+        { "id": "b", "text": "Review which apps hold access to photos and files" },
+        { "id": "c", "text": "Reset the carrier settings on the phone" },
+        { "id": "d", "text": "Look for apps installed from outside the official store" },
+        { "id": "e", "text": "Clear the list of recent calls" }
+      ]
+    },
+    "answer": { "correct": ["b", "d"] },
+    "explanation": "Files leave a phone through an app that can read them, so the permission list names the likely sender, and an app from outside the store is the usual source of one. A speed test, a carrier reset and the call log all leave the cause in place.",
+    "acronyms": [],
+    "searchTerm": "find app leaking files",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A phone shows signs of a malicious app. Put the handling steps in the order they run.",
+    "payload": {
+      "steps": [
+        { "id": "s3", "text": "Remove the app and the permissions it was given" },
+        { "id": "s1", "text": "Note the symptoms and the apps installed on the day they started" },
+        { "id": "s5", "text": "Reset the phone and enrol it again if the scan finds system changes" },
+        { "id": "s2", "text": "Take the phone off wireless and mobile data" },
+        { "id": "s4", "text": "Scan with the security app and check for root or jailbreak" }
+      ]
+    },
+    "answer": { "order": ["s1", "s2", "s3", "s4", "s5"] },
+    "explanation": "The symptoms and the recent installs are recorded first, while the evidence still exists. The phone is then cut off from the network so nothing else leaves it, and only then is the app removed. A scan after the removal finds root or jailbreak, and a phone with system changes needs a reset and enrolment.",
+    "partExplanations": {
+      "0": "Note the symptoms and recent installs before anything is changed.",
+      "1": "Cut the network path so the app cannot send or receive more.",
+      "2": "Remove the app and the permissions it held.",
+      "3": "Scan the phone and check whether the system was changed.",
+      "4": "Reset and enrol again when the scan finds root or jailbreak."
+    },
+    "acronyms": [],
+    "searchTerm": "handle malicious phone app steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each symptom on a phone to the cause that fits it best.",
+    "payload": {
+      "prompts": [
+        { "id": "p1", "text": "Ads open on the home screen with no browser running" },
+        { "id": "p2", "text": "The phone is warm and slow while it sits idle" },
+        { "id": "p3", "text": "The monthly data cap is reached by day twelve" },
+        { "id": "p4", "text": "A page says the phone is infected and offers a cleaner" },
+        { "id": "p5", "text": "Two icons for the bank app show different publishers" },
+        { "id": "p6", "text": "Photos of the user appear on a page the user never used" }
+      ],
+      "choices": [
+        { "id": "c1", "text": "An app with file access is sending the files out" },
+        { "id": "c2", "text": "Adware runs inside a newly installed app" },
+        { "id": "c3", "text": "A copy of a real app was installed as a spoof" },
+        { "id": "c4", "text": "The warning is drawn by the web page itself" },
+        { "id": "c5", "text": "A hidden mining app uses the processor" },
+        { "id": "c6", "text": "An app uploads data in the background" }
+      ]
+    },
+    "answer": {
+      "pairs": { "p1": "c2", "p2": "c5", "p3": "c6", "p4": "c4", "p5": "c3", "p6": "c1" }
+    },
+    "explanation": "Ads outside a browser come from an app that draws over the screen, and constant processor work with the screen off points to mining. Traffic that empties the cap comes from an app that uploads in the background. A warning on a page is drawn by the page, a second icon with a different publisher is a spoof, and files that appear outside the phone were sent by an app that can read them.",
+    "partExplanations": {
+      "p1": "Adware in an installed app draws ads over the home screen.",
+      "p2": "A mining app keeps the processor busy, so the phone is warm and slow.",
+      "p3": "Background upload by one app uses the data cap.",
+      "p4": "The page draws the warning itself and offers its own payload.",
+      "p5": "The publisher name shows which app is the copy.",
+      "p6": "An app with file access sent the photos off the phone."
+    },
+    "acronyms": [],
+    "searchTerm": "match phone symptom to cause",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each finding into the fix that removes it.",
+    "payload": {
+      "buckets": [
+        { "id": "b1", "text": "Remove the app" },
+        { "id": "b2", "text": "Reset the phone" },
+        { "id": "b3", "text": "Turn off a setting" }
+      ],
+      "items": [
+        { "id": "i1", "text": "A game from a web page draws ads on the home screen" },
+        { "id": "i2", "text": "The phone was rooted so a modded app would install" },
+        { "id": "i3", "text": "Developer mode is still on a company phone" },
+        { "id": "i4", "text": "A bank app from a web page has a different publisher" },
+        { "id": "i5", "text": "A jailbroken phone let a theme app change system files" },
+        { "id": "i6", "text": "A store from an unknown web page is trusted in the settings" },
+        { "id": "i7", "text": "An alarm app asks for access to contacts" }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1", "i2": "b2", "i3": "b3", "i4": "b1", "i5": "b2", "i6": "b3", "i7": "b1"
+      }
+    },
+    "explanation": "An app that only misbehaves itself goes when the app goes, and a spoofed app or an app with permissions it does not need belongs in the same group. Root and jailbreak change the system, so only a reset removes them. Developer mode and trust in an unknown store are settings that can be turned off.",
+    "partExplanations": {
+      "i1": "The adware sits in the game, so remove the game.",
+      "i2": "Root changed the system, so the phone needs a reset.",
+      "i3": "Developer mode is a setting on the phone.",
+      "i4": "The spoofed app is the whole fault.",
+      "i5": "Jailbreak changed system files, so the phone needs a reset.",
+      "i6": "Trust in a store is a setting that can be removed.",
+      "i7": "The app asks for data it cannot need, so remove it."
+    },
+    "acronyms": [],
+    "searchTerm": "sort phone findings by fix",
+    "status": "approved"
+  },
+  {
+    "id": "a2-3-3-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": ["3.3"],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Choose the first action for each phone problem.",
+    "payload": {
+      "fields": [
+        {
+          "id": "warning",
+          "label": "A web page says the phone is infected and offers a free cleaner",
+          "options": [
+            { "id": "install", "text": "Install the cleaner from the page" },
+            { "id": "close", "text": "Close the page and scan with the installed security app" },
+            { "id": "airplane", "text": "Turn on airplane mode for the rest of the day" }
+          ]
+        },
+        {
+          "id": "devmode",
+          "label": "A company phone reports that developer mode is on",
+          "options": [
+            { "id": "leave", "text": "Leave it on, because the user may need it later" },
+            { "id": "reset", "text": "Reset the phone as the first step" },
+            { "id": "off", "text": "Turn developer mode off and tell the user why" }
+          ]
+        },
+        {
+          "id": "access",
+          "label": "A photo filter from a web page asks for the accessibility service",
+          "options": [
+            { "id": "grant", "text": "Grant it, so the filter can work" },
+            { "id": "remove", "text": "Refuse it and remove the app" },
+            { "id": "deny", "text": "Refuse it and keep the app for later" }
+          ]
+        },
+        {
+          "id": "leak",
+          "label": "Photos of the user have appeared on a web page the user never used",
+          "options": [
+            { "id": "speed", "text": "Run a speed test on the connection" },
+            { "id": "revoke", "text": "Take away photo access, remove the likely app and report the leak" },
+            { "id": "restart", "text": "Restart the phone and wait for the next update" }
+          ]
+        }
+      ]
+    },
+    "answer": { "values": { "warning": "close", "devmode": "off", "access": "remove", "leak": "revoke" } },
+    "explanation": "The page draws its own warning, so it cannot know the state of the phone and its cleaner is the payload. Developer mode lets software load over a cable, so it comes off at once. A photo filter has no use for the accessibility service, which can read the screen. Files that left the phone came from an app with access to them, so the access goes and the leak is reported.",
+    "partExplanations": {
+      "warning": "The page cannot detect an infection; scan with software the user trusts.",
+      "devmode": "Turning the setting off removes the cable install path.",
+      "access": "The service can read the screen, which a filter does not need.",
+      "leak": "Remove the access the app used and report the leak."
+    },
+    "acronyms": [],
+    "searchTerm": "first action phone security problem",
+    "status": "approved"
+  }
+]

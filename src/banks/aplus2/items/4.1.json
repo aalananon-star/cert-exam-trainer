@@ -1,1 +1,1258 @@
-[]
+[
+  {
+    "id": "a2-4-1-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 1,
+    "stem": "A help desk must send every printer fault to the printer team and every network fault to the network team, without a person reading each ticket first. Which ticket field does this work?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Category, the type of fault the ticket holds"
+        },
+        {
+          "id": "b",
+          "text": "Severity, the effect the fault has on the business"
+        },
+        {
+          "id": "c",
+          "text": "Escalation level, the support tier that owns the work"
+        },
+        {
+          "id": "d",
+          "text": "Progress notes, the record of work already done"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The category names the type of fault, so the ticket system can route it to the printer or network team. Severity measures the effect on the business, the escalation level records which tier owns the work, and progress notes record the work already done.",
+    "acronyms": [],
+    "searchTerm": "ticket category routes fault",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "Two tickets describe the same broken printer. One comes from the orders desk, which cannot print invoices, and the other from one user who can reach another printer. Which field records how much each fault hurts the business?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Category, the family of equipment involved"
+        },
+        {
+          "id": "b",
+          "text": "Severity, the effect on the business"
+        },
+        {
+          "id": "c",
+          "text": "Escalation level, the tier that owns the work"
+        },
+        {
+          "id": "d",
+          "text": "Asset tag, the label on the device"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "Severity records how much the fault affects the business, so the invoice printer outranks the single user. Category groups the equipment family, the escalation level names the owning tier, and the asset tag identifies the device.",
+    "acronyms": [],
+    "searchTerm": "ticket severity business effect",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A technician finds a fault on a payroll server, but the technician has no rights on that server. What is the correct next step in the ticket?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Close the ticket as resolved and ask the user to call back later"
+        },
+        {
+          "id": "b",
+          "text": "Add a progress note and keep trying without the rights"
+        },
+        {
+          "id": "c",
+          "text": "Raise the escalation level and give it to the team with rights"
+        },
+        {
+          "id": "d",
+          "text": "Reassign the ticket to the user who reported the fault today"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Work that needs rights the technician does not hold goes up the escalation path to the team that has them. Closing the ticket hides the fault, a note without the rights leaves the server broken, and sending the ticket to the user gives them work they cannot do.",
+    "acronyms": [],
+    "searchTerm": "escalation level no access",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 1,
+    "stem": "A ticket passes from the night shift to the day shift. Which part of the ticket tells the day technician what was already tried?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The category of the fault"
+        },
+        {
+          "id": "b",
+          "text": "The severity on the ticket"
+        },
+        {
+          "id": "c",
+          "text": "The asset tag of the failed device"
+        },
+        {
+          "id": "d",
+          "text": "Progress notes of the night shift"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "Progress notes record each action and its result, so the day shift reads the history before starting. Category and severity describe the fault, and the asset tag names the device, so none of them records what was tried.",
+    "acronyms": [],
+    "searchTerm": "progress notes shift handover",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A user writes a ticket that says only that the computer is slow. Which rewrite gives the next technician something to work with?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The computer is very slow and has been for a long time"
+        },
+        {
+          "id": "b",
+          "text": "A spreadsheet takes 40 seconds to open since Tuesday's update"
+        },
+        {
+          "id": "c",
+          "text": "The computer needs more memory and perhaps a new drive as well"
+        },
+        {
+          "id": "d",
+          "text": "The user cannot work and needs a faster computer today"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A clear description gives the symptom, the moment it started and a measurable effect, so another technician can reproduce the fault. The other options give a complaint, a guess at the cause, or a demand without facts.",
+    "acronyms": [],
+    "searchTerm": "clear concise issue description",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A technician unpacks 20 new laptops and puts a unique sticker on each case before a user receives it. What does the sticker add to the asset record?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The licence key for the operating system"
+        },
+        {
+          "id": "b",
+          "text": "The date when the warranty ends"
+        },
+        {
+          "id": "c",
+          "text": "The network address the laptop uses at each site"
+        },
+        {
+          "id": "d",
+          "text": "An identifier that ties one case to its record"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The asset tag is the unique identifier that links one physical laptop to its record. The licence key, the warranty end date and the network address are recorded as well, but none of them tells two identical laptops apart.",
+    "acronyms": [],
+    "searchTerm": "asset tag unique identifier",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 3,
+    "stem": "A company must see, in one place, which server hosts the billing application and which user holds each laptop, including the links between them. Which record does this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The help desk ticket queue that holds the open work"
+        },
+        {
+          "id": "b",
+          "text": "The knowledge base library of known faults and fixes"
+        },
+        {
+          "id": "c",
+          "text": "The configuration management database (CMDB)"
+        },
+        {
+          "id": "d",
+          "text": "The software package library of installers"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A configuration management database (CMDB) holds assets and the relationships between them, such as which server hosts which application. A ticket queue holds work, the knowledge base holds fixes, and a package library holds installers.",
+    "acronyms": [
+      "CMDB"
+    ],
+    "searchTerm": "CMDB asset relationships",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 3,
+    "stem": "A laptop is bought, used for three years, then sent to a certified recycler. Which practice keeps the asset record correct from start to finish?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Record the laptop at purchase and leave the record unchanged for good"
+        },
+        {
+          "id": "b",
+          "text": "Update the record at each stage of the procurement life cycle"
+        },
+        {
+          "id": "c",
+          "text": "Record the laptop only when a user reports a fault on it"
+        },
+        {
+          "id": "d",
+          "text": "Delete the record when the warranty on the laptop ends"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The procurement life cycle runs from order to disposal, and each stage must update the record. Recording once at purchase goes stale, recording only at a fault misses most of the life, and deleting the record at the end of the warranty loses a device that is still in use.",
+    "acronyms": [],
+    "searchTerm": "procurement life cycle asset record",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A laptop stops working after 10 months. The asset record shows the date when the maker's warranty ends. What does that date let the technician decide?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the repair is free or chargeable"
+        },
+        {
+          "id": "b",
+          "text": "Which user must be assigned the laptop next"
+        },
+        {
+          "id": "c",
+          "text": "Whether the device needs a new asset tag"
+        },
+        {
+          "id": "d",
+          "text": "Which licence the laptop must carry"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The warranty end date says whether the maker still pays for the repair. The assigned user, the asset tag and the licence have no bearing on who pays for the work.",
+    "acronyms": [],
+    "searchTerm": "warranty end date repair",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A user moves to another department and receives a different laptop. Which asset record change keeps the inventory correct?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the new laptop under the first user's name"
+        },
+        {
+          "id": "b",
+          "text": "Leave the old laptop assigned, because the user still works there"
+        },
+        {
+          "id": "c",
+          "text": "Delete the old record and keep the new one only"
+        },
+        {
+          "id": "d",
+          "text": "Assign the new laptop and return the old one to stock"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The record follows the device: the new laptop goes to the user and the old one comes back to stock. Leaving the old laptop with the user, giving one name two devices, or deleting the old record all make the inventory wrong.",
+    "acronyms": [],
+    "searchTerm": "assigned user device move",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A site has 40 identical workstations, and each technician must install them the same way. Which document should the manager write?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A standard operating procedure (SOP) with the steps in order"
+        },
+        {
+          "id": "b",
+          "text": "An incident report for each of the 40 workstations on site"
+        },
+        {
+          "id": "c",
+          "text": "A knowledge base article about printer faults"
+        },
+        {
+          "id": "d",
+          "text": "A service-level agreement (SLA) with the vendor"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A standard operating procedure (SOP) gives the same ordered steps to every technician, which keeps 40 workstations identical. An incident report describes one event, a printer article covers a different task, and a service-level agreement (SLA) promises a level of service rather than steps.",
+    "acronyms": [
+      "SOP",
+      "SLA"
+    ],
+    "searchTerm": "standard operating procedure steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A server room loses power for two hours. Management asks for one document that records what happened, the effect and the action taken. Which document is it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The asset inventory list"
+        },
+        {
+          "id": "b",
+          "text": "The new-user checklist"
+        },
+        {
+          "id": "c",
+          "text": "The incident report"
+        },
+        {
+          "id": "d",
+          "text": "The software installation procedure"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "An incident report records what happened, the effect and the action taken, which is what management asked for. The inventory, the new-user checklist and the installation procedure each cover a different job.",
+    "acronyms": [],
+    "searchTerm": "incident report outage record",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "The same printer fault arrives five times in one month, and each new technician needs 20 minutes to find the fix. What should the team add to the knowledge base?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An article with the cause, the fix and the checks that confirm it"
+        },
+        {
+          "id": "b",
+          "text": "A copy of every ticket that reported the fault to the help desk"
+        },
+        {
+          "id": "c",
+          "text": "A list of the users who reported the fault in the month"
+        },
+        {
+          "id": "d",
+          "text": "A note that the printer needs a new asset tag"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A knowledge base article holds the cause and the fix, so the next technician finds the answer in minutes. Copies of tickets, lists of users and notes about tags do not explain how to repair the fault.",
+    "acronyms": [],
+    "searchTerm": "knowledge base article repeat fault",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A company signs a contract with an internet provider that promises an answer within four hours. Which document holds that promise?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An internal service-level agreement (SLA) with the help desk"
+        },
+        {
+          "id": "b",
+          "text": "A standard operating procedure (SOP) for the provider"
+        },
+        {
+          "id": "c",
+          "text": "A knowledge base article about provider outages"
+        },
+        {
+          "id": "d",
+          "text": "An external service-level agreement (SLA) with the provider"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "The promise comes from a company outside the business, so it sits in an external service-level agreement (SLA). An internal agreement covers teams inside the business, a standard operating procedure (SOP) gives steps, and a knowledge base article explains a fault.",
+    "acronyms": [
+      "SLA",
+      "SOP"
+    ],
+    "searchTerm": "external SLA provider answer time",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 1,
+    "stem": "A new hire starts on Monday. Which document lists the account, the device and the access the hire needs?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The off-boarding checklist"
+        },
+        {
+          "id": "b",
+          "text": "The new-user setup checklist"
+        },
+        {
+          "id": "c",
+          "text": "The incident report for the outage"
+        },
+        {
+          "id": "d",
+          "text": "The asset warranty record"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "The new-user setup checklist lists the account, the device and the access a hire needs. The off-boarding checklist covers a person who leaves, and the incident report and warranty record cover other work.",
+    "acronyms": [],
+    "searchTerm": "new user onboarding checklist",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A staff member leaves on Friday. Which set of steps belongs to the off-boarding checklist?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Disable the account, recover the device and remove the access"
+        },
+        {
+          "id": "b",
+          "text": "Order the device, attach the tag and add it to the inventory"
+        },
+        {
+          "id": "c",
+          "text": "Install the software package and test the login"
+        },
+        {
+          "id": "d",
+          "text": "Write the knowledge base article and close the ticket"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "Off-boarding disables the account, recovers the device and removes access. Ordering and tagging a device belongs to onboarding, installing software belongs to setup, and writing an article is knowledge work.",
+    "acronyms": [],
+    "searchTerm": "off-boarding checklist remove access",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 3,
+    "stem": "An office must install an accounting program on 60 computers, each pointed at the same licence server. Which document tells a junior technician how to do it?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A standard operating procedure (SOP) for printer faults"
+        },
+        {
+          "id": "b",
+          "text": "A software package custom installation procedure"
+        },
+        {
+          "id": "c",
+          "text": "An external service-level agreement (SLA)"
+        },
+        {
+          "id": "d",
+          "text": "A procurement life cycle report"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A software package custom installation procedure gives the steps for this program and its settings, including the licence server address. The other documents cover printer faults, service promises and purchasing.",
+    "acronyms": [
+      "SOP",
+      "SLA"
+    ],
+    "searchTerm": "software package installation procedure",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "An auditor asks how many monitors the company owns and where each one is. Which document answers the question?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The ticket severity report for the month"
+        },
+        {
+          "id": "b",
+          "text": "The incident report"
+        },
+        {
+          "id": "c",
+          "text": "The inventory list with asset tags and locations"
+        },
+        {
+          "id": "d",
+          "text": "The knowledge base article about this monitor fault"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The inventory list holds the asset tags and the locations, which answers how many monitors there are and where they sit. The other documents record work, incidents or fixes.",
+    "acronyms": [],
+    "searchTerm": "inventory list asset locations",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A ticket must give another technician enough detail to reproduce the fault. Which TWO details make the ticket complete?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The exact steps that lead to the fault"
+        },
+        {
+          "id": "b",
+          "text": "The name of the person who took the call"
+        },
+        {
+          "id": "c",
+          "text": "The full error text or a photo of it"
+        },
+        {
+          "id": "d",
+          "text": "The time the ticket was closed"
+        },
+        {
+          "id": "e",
+          "text": "The technician's view of the user"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
+    "explanation": "The steps and the error text let another technician reach the same fault and see the same message. The caller's name, the close time and a view of the user add nothing to a reproduction.",
+    "acronyms": [],
+    "searchTerm": "ticket detail reproduce fault",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "stem": "A technician sets up a new laptop for a user. Which TWO tasks belong to asset management?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Attach the tag and record the serial number"
+        },
+        {
+          "id": "b",
+          "text": "Record which user holds the device"
+        },
+        {
+          "id": "c",
+          "text": "Write a knowledge base article about the new laptop"
+        },
+        {
+          "id": "d",
+          "text": "Set the severity of the user's open tickets"
+        },
+        {
+          "id": "e",
+          "text": "Approve the next change board agenda"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "Asset management records the tag, the serial number and the user who holds the device. Articles, ticket severity and change approval belong to other processes.",
+    "acronyms": [],
+    "searchTerm": "asset management new laptop",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 3,
+    "stem": "A file server fails on Saturday and runs again on Sunday. Which TWO details belong in the incident report?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The start and end times of the outage"
+        },
+        {
+          "id": "b",
+          "text": "The steps taken to restore service"
+        },
+        {
+          "id": "c",
+          "text": "The holiday rota for the next quarter"
+        },
+        {
+          "id": "d",
+          "text": "The price of every disk held in the store"
+        },
+        {
+          "id": "e",
+          "text": "The name of the person who sold the server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The start and end times and the steps taken to restore service are the core of an incident report. The rota, the disk price and the seller do not describe the incident.",
+    "acronyms": [],
+    "searchTerm": "incident report start end time",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 3,
+    "stem": "A help desk and a network team write an internal service-level agreement (SLA). Which TWO items does it hold?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The answer time for a priority-one ticket"
+        },
+        {
+          "id": "b",
+          "text": "The path used when the target is missed"
+        },
+        {
+          "id": "c",
+          "text": "The bank details of the internet provider"
+        },
+        {
+          "id": "d",
+          "text": "The date when the office lease ends"
+        },
+        {
+          "id": "e",
+          "text": "The serial numbers of the office switches"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "An internal service-level agreement (SLA) sets the answer time and the escalation path for a missed target. Bank details, lease dates and serial numbers belong to contracts or to the inventory.",
+    "acronyms": [
+      "SLA"
+    ],
+    "searchTerm": "internal SLA answer target",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Set each fact to the asset record field that holds it.",
+    "payload": {
+      "fields": [
+        {
+          "id": "sticker",
+          "label": "The number printed on the sticker on the case",
+          "options": [
+            {
+              "id": "user",
+              "text": "Assigned user"
+            },
+            {
+              "id": "tag",
+              "text": "Asset tag"
+            },
+            {
+              "id": "warranty",
+              "text": "Warranty end date"
+            }
+          ]
+        },
+        {
+          "id": "holder",
+          "label": "The staff member who signed for the laptop",
+          "options": [
+            {
+              "id": "purchase",
+              "text": "Purchase record"
+            },
+            {
+              "id": "warranty",
+              "text": "Warranty end date"
+            },
+            {
+              "id": "user",
+              "text": "Assigned user"
+            }
+          ]
+        },
+        {
+          "id": "repair",
+          "label": "The date when free repair by the maker ends",
+          "options": [
+            {
+              "id": "warranty",
+              "text": "Warranty end date"
+            },
+            {
+              "id": "tag",
+              "text": "Asset tag"
+            },
+            {
+              "id": "purchase",
+              "text": "Purchase record"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "label": "The order number and the date the laptop was bought",
+          "options": [
+            {
+              "id": "tag",
+              "text": "Asset tag"
+            },
+            {
+              "id": "purchase",
+              "text": "Purchase record"
+            },
+            {
+              "id": "user",
+              "text": "Assigned user"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "sticker": "tag",
+        "holder": "user",
+        "repair": "warranty",
+        "order": "purchase"
+      }
+    },
+    "explanation": "Each field holds one kind of fact. The sticker number is the asset tag, the person who signed is the assigned user, the end of free repair is the warranty end date, and the order number with its date sits in the purchase record.",
+    "partExplanations": {
+      "sticker": "The sticker number is the asset tag for that one device.",
+      "holder": "The person who signed for the device is the assigned user.",
+      "repair": "Free repair by the maker ends on the warranty end date.",
+      "order": "The order number and its date sit in the purchase record."
+    },
+    "acronyms": [],
+    "searchTerm": "asset record field match",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each job to the document that does it.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Records what happened during an outage and what was done"
+        },
+        {
+          "id": "p2",
+          "text": "Gives the steps for a task that every technician must do the same way"
+        },
+        {
+          "id": "p3",
+          "text": "Holds the cause and the fix of a fault that keeps coming back"
+        },
+        {
+          "id": "p4",
+          "text": "Promises an answer time from a company outside the business"
+        },
+        {
+          "id": "p5",
+          "text": "Lists the account, device and access a new hire needs"
+        },
+        {
+          "id": "p6",
+          "text": "Lists what to disable, recover and remove when a person leaves"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c3",
+          "text": "Knowledge base article"
+        },
+        {
+          "id": "c5",
+          "text": "New-user setup checklist"
+        },
+        {
+          "id": "c1",
+          "text": "Incident report"
+        },
+        {
+          "id": "c6",
+          "text": "Off-boarding checklist"
+        },
+        {
+          "id": "c4",
+          "text": "External service-level agreement (SLA)"
+        },
+        {
+          "id": "c2",
+          "text": "Standard operating procedure (SOP)"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5",
+        "p6": "c6"
+      }
+    },
+    "explanation": "Each document has one job: the incident report records an event, the standard operating procedure (SOP) gives the steps, the knowledge base article explains a known fix, and the external service-level agreement (SLA) carries a supplier's promise. The two checklists cover a person who joins and a person who leaves.",
+    "partExplanations": {
+      "p1": "An incident report records the event, its effect and the action taken.",
+      "p2": "A standard operating procedure (SOP) gives the ordered steps for a task.",
+      "p3": "A knowledge base article holds the cause and the fix of a known fault.",
+      "p4": "An external service-level agreement (SLA) holds a supplier's promise.",
+      "p5": "The new-user setup checklist covers the account, the device and the access.",
+      "p6": "The off-boarding checklist covers the account, the device and the access to remove."
+    },
+    "acronyms": [
+      "SLA",
+      "SOP"
+    ],
+    "searchTerm": "match document to purpose",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each detail into the record that holds it.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "The support ticket"
+        },
+        {
+          "id": "b2",
+          "text": "The asset record"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "The error text the user saw"
+        },
+        {
+          "id": "i2",
+          "text": "The steps that reproduce the fault"
+        },
+        {
+          "id": "i3",
+          "text": "The support tier that now owns the work"
+        },
+        {
+          "id": "i4",
+          "text": "A note of what the night shift tried"
+        },
+        {
+          "id": "i5",
+          "text": "The sticker number on the case"
+        },
+        {
+          "id": "i6",
+          "text": "The staff member who signed for the device"
+        },
+        {
+          "id": "i7",
+          "text": "The date when free repair by the maker ends"
+        },
+        {
+          "id": "i8",
+          "text": "The date when the software licence must be renewed"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b1",
+        "i3": "b1",
+        "i4": "b1",
+        "i5": "b2",
+        "i6": "b2",
+        "i7": "b2",
+        "i8": "b2"
+      }
+    },
+    "explanation": "The ticket carries the fault itself: the error text, the steps to reproduce it, the owning tier and the notes from the last shift. The asset record carries what the company owns and how long it is covered: the sticker number, the holder, the warranty end and the licence renewal date.",
+    "partExplanations": {
+      "i1": "The error text describes the fault, so it goes on the ticket.",
+      "i2": "The steps that reproduce the fault go on the ticket.",
+      "i3": "The owning support tier is tracked on the ticket.",
+      "i4": "The note of work already tried goes on the ticket.",
+      "i5": "The sticker number identifies the device, so it goes in the asset record.",
+      "i6": "The person who signed for the device is recorded in the asset record.",
+      "i7": "The warranty end date belongs to the device record.",
+      "i8": "The licence renewal date belongs to the device record."
+    },
+    "acronyms": [],
+    "searchTerm": "ticket or asset record",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-1-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "4.1"
+    ],
+    "difficulty": 3,
+    "pbqWeight": 6,
+    "stem": "Put the steps for a new hire's first laptop in the order they happen.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s4",
+          "text": "Create the account and add the user to the right groups"
+        },
+        {
+          "id": "s1",
+          "text": "Raise the setup ticket with the start date and the job role"
+        },
+        {
+          "id": "s6",
+          "text": "Brief the user at the desk and close the ticket"
+        },
+        {
+          "id": "s3",
+          "text": "Attach the asset tag and record the device in the inventory"
+        },
+        {
+          "id": "s5",
+          "text": "Test the login and the applications at the desk"
+        },
+        {
+          "id": "s2",
+          "text": "Check the licence and prepare the laptop"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    "explanation": "The ticket opens the work and records the start date and the job role. The licence check and device preparation come next, then the tag and inventory record, then the account and groups, because the account is only useful once the device exists. The desk test proves the setup, and the briefing closes the ticket.",
+    "partExplanations": {
+      "0": "The ticket records the start date and the job role before any work starts.",
+      "1": "The licence check and the laptop preparation come before the device is recorded.",
+      "2": "The asset tag and the inventory entry follow preparation.",
+      "3": "The account and groups are created once the device is ready for the user.",
+      "4": "The login and application test at the desk proves the setup.",
+      "5": "The briefing ends the work, so the ticket closes last."
+    },
+    "acronyms": [],
+    "searchTerm": "new hire laptop setup order",
+    "status": "approved"
+  }
+]

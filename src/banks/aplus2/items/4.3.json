@@ -1,1 +1,1238 @@
-[]
+[
+  {
+    "id": "a2-4-3-mcq-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 1,
+    "stem": "A nightly job copies every selected file on a workstation, whether or not the file changed that day. Which backup type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An incremental backup"
+        },
+        {
+          "id": "b",
+          "text": "A differential backup"
+        },
+        {
+          "id": "c",
+          "text": "A full backup"
+        },
+        {
+          "id": "d",
+          "text": "A synthetic full backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "A full backup copies every selected file each time it runs, so the set stands alone. An incremental copies only what changed since the last job of any type, a differential copies what changed since the last full, and a synthetic full is built from earlier sets rather than from the disk.",
+    "acronyms": [],
+    "searchTerm": "full backup copies every file",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-002",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 1,
+    "stem": "A job copies only the files that changed since the previous job, whatever type that job was. Which backup type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A full backup"
+        },
+        {
+          "id": "b",
+          "text": "An incremental backup"
+        },
+        {
+          "id": "c",
+          "text": "A differential backup"
+        },
+        {
+          "id": "d",
+          "text": "A synthetic full backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An incremental backup takes the changes since the last backup of any type, so each set is small and quick. A full copies everything, a differential measures from the last full only, and a synthetic full is assembled on the backup server.",
+    "acronyms": [],
+    "searchTerm": "incremental backup changes since last job",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-003",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A job copies every file that changed since the last full backup, so each night's set grows larger until the next full runs. Which backup type is this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A differential backup"
+        },
+        {
+          "id": "b",
+          "text": "An incremental backup"
+        },
+        {
+          "id": "c",
+          "text": "A full backup"
+        },
+        {
+          "id": "d",
+          "text": "A synthetic full backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A differential backup measures from the last full, so it repeats the earlier changes and the set grows each night. An incremental measures from the last job of any type and stays small, a full copies everything, and a synthetic full is built from other sets.",
+    "acronyms": [],
+    "searchTerm": "differential backup grows until full",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-004",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A backup server builds a new full backup from the last full and its incrementals, without reading the source disks again. What is this set called?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A differential backup"
+        },
+        {
+          "id": "b",
+          "text": "A mirror of the source disk"
+        },
+        {
+          "id": "c",
+          "text": "A restore point"
+        },
+        {
+          "id": "d",
+          "text": "A synthetic full backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A synthetic full is assembled on the backup server from a full and the incrementals after it, so the busy source is not read again. A differential is a change set, a mirror is a live copy of the disk, and a restore point is a system snapshot, not a backup set.",
+    "acronyms": [],
+    "searchTerm": "synthetic full from incrementals",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-005",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A server is lost on Friday. The schedule is a full backup on Sunday and an incremental each night from Monday to Friday. Which sets does a restore need?",
+    "payload": {
+      "options": [
+                { "id": "a", "text": "Friday's incremental set on its own, with no full backup" },
+        { "id": "b", "text": "Sunday's full backup and Friday's incremental set" },
+        { "id": "c", "text": "Sunday's full and all five incrementals" },
+        { "id": "d", "text": "Sunday's full backup on its own, with no later sets" }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "Each incremental holds only the changes since the job before it, so the restore loads the full and then every incremental in date order. Friday's set alone, or the full with only Friday's set, leaves out the changes from Monday to Thursday, and the full alone is a week out of date.",
+    "acronyms": [],
+    "searchTerm": "incremental restore needs every set",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-006",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A full backup runs on Sunday and a differential runs each night. A report changed on Wednesday and again on Friday. Which set holds the Friday version of the report?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Wednesday's differential"
+        },
+        {
+          "id": "b",
+          "text": "Friday's differential"
+        },
+        {
+          "id": "c",
+          "text": "Sunday's full"
+        },
+        {
+          "id": "d",
+          "text": "Monday's differential"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A differential holds every change since the last full, so Friday's set carries the Friday edit. Wednesday's set stops at the Wednesday version, the full predates both edits, and Monday's set is older still.",
+    "acronyms": [],
+    "searchTerm": "differential restore full plus latest",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-007",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A user saves a new version over a report by mistake. The user wants the earlier report back and the new file kept. Which restore fits?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Restore in place over the current file"
+        },
+        {
+          "id": "b",
+          "text": "Reimage the workstation"
+        },
+        {
+          "id": "c",
+          "text": "Roll the system back to an earlier restore point"
+        },
+        {
+          "id": "d",
+          "text": "Restore to an alternative location"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A restore to another folder brings the earlier report back without touching the file the user now has. An in-place restore would overwrite the new work, a reimage wipes far more than one file, and a restore point covers system files rather than a user document.",
+    "acronyms": [],
+    "searchTerm": "restore to alternative location",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-008",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 1,
+    "stem": "A disk fails and the computer must return to the state of its last backup. Which restore does the technician run?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A restore to an alternative location"
+        },
+        {
+          "id": "b",
+          "text": "An in-place restore over the system"
+        },
+        {
+          "id": "c",
+          "text": "A copy of one folder to a memory stick"
+        },
+        {
+          "id": "d",
+          "text": "A test restore of a sample file"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An in-place restore writes the backup over the system, which is what a failed disk needs. A restore to another location leaves the system as it is, a single-folder copy does not rebuild the computer, and a test restore only proves that a set can be read.",
+    "acronyms": [],
+    "searchTerm": "in-place restore after disk failure",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-009",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "Each month a technician restores a few files from the newest backup set to a spare folder and opens them. Why is this step done?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "To prove the set can be read and is complete"
+        },
+        {
+          "id": "b",
+          "text": "To free space on the backup media"
+        },
+        {
+          "id": "c",
+          "text": "To shorten the next full backup"
+        },
+        {
+          "id": "d",
+          "text": "To update the files on the server"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "A backup that has never been restored is only a hope, so a sample restore shows the set is readable and whole. The step does not free space, does not change the size of the next full, and must not write over the live files.",
+    "acronyms": [],
+    "searchTerm": "test restore proves backup",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-010",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A small company keeps one backup copy in the server room and a second copy in a bank vault across town. Which risk does the second copy cover?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "A user deleting one file by mistake"
+        },
+        {
+          "id": "b",
+          "text": "A fire or flood that destroys the office"
+        },
+        {
+          "id": "c",
+          "text": "A backup job that runs too slowly"
+        },
+        {
+          "id": "d",
+          "text": "A file that changes during the backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "An offsite copy survives an event that destroys the whole building, which the copy in the server room cannot. A deleted file is restored from either copy, a slow job is a schedule problem, and a file that changes mid-job needs a snapshot, not a second site.",
+    "acronyms": [],
+    "searchTerm": "offsite copy fire flood",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-011",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A rotation keeps daily sets for a week, weekly sets for a month and monthly sets for a year. Which rotation scheme is this?",
+    "payload": {
+      "options": [
+                { "id": "a", "text": "The 3-2-1 rule for copies and sites" },
+        { "id": "b", "text": "A synthetic full schedule on the backup server" },
+        { "id": "c", "text": "The Grandfather-Father-Son (GFS) scheme" },
+        { "id": "d", "text": "A differential chain of nightly change sets" }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The Grandfather-Father-Son scheme keeps three tiers of sets: daily, weekly and monthly, each held for its own period. The 3-2-1 rule counts copies and sites, a synthetic full is a type of set, and a differential chain is a run of change sets.",
+    "acronyms": [
+      "GFS"
+    ],
+    "searchTerm": "GFS daily weekly monthly rotation",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-012",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A backup plan keeps three copies of the data on two kinds of media, with one copy at another site. Which practice does the plan follow?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The 3-2-1 rule"
+        },
+        {
+          "id": "b",
+          "text": "The Grandfather-Father-Son (GFS) scheme"
+        },
+        {
+          "id": "c",
+          "text": "A full backup with no rotation"
+        },
+        {
+          "id": "d",
+          "text": "A restore test each month"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The 3-2-1 rule asks for three copies, on two media types, with one copy offsite. The Grandfather-Father-Son scheme sets how long sets are kept, a single full has one copy, and a restore test checks a set rather than placing copies.",
+    "acronyms": [
+      "GFS"
+    ],
+    "searchTerm": "3-2-1 rule copies media site",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-013",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "Sales laptops leave the office for days at a time, so a nightly job on the office network misses them. Which change protects their files?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the nightly job earlier in the evening"
+        },
+        {
+          "id": "b",
+          "text": "Keep a spare laptop in the office for each user"
+        },
+        {
+          "id": "c",
+          "text": "Change the office job to a differential backup"
+        },
+        {
+          "id": "d",
+          "text": "Back up each laptop when it next connects to the network"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A job that runs when the laptop connects catches the files whenever the machine is back, which suits a device that travels. An earlier start still misses the laptop, a spare machine holds no user files, and the backup type does not fix a device that is absent.",
+    "acronyms": [],
+    "searchTerm": "laptop backup when connected",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-014",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A technician must capture the operating system, the installed applications and the settings of a workstation in one set. Which backup type gives this?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "An image backup of the whole disk"
+        },
+        {
+          "id": "b",
+          "text": "A file-level backup of the user folders"
+        },
+        {
+          "id": "c",
+          "text": "A copy of the documents folder to a network share"
+        },
+        {
+          "id": "d",
+          "text": "A differential backup of the system folder"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "An image backup copies the disk as a whole, so the system, the applications and the settings all come back together. A file-level backup of user folders, or a copy of one folder, leaves the system and applications out, and a differential set still covers only the files chosen for it.",
+    "acronyms": [],
+    "searchTerm": "image backup whole disk",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-015",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "A full backup runs on the 1st and an incremental runs each day after it. A restore is needed on the 10th. How many sets must the technician load?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Two sets"
+        },
+        {
+          "id": "b",
+          "text": "Nine sets"
+        },
+        {
+          "id": "c",
+          "text": "Ten sets"
+        },
+        {
+          "id": "d",
+          "text": "One set"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
+    "explanation": "The restore loads the full from the 1st and the nine incrementals from the 2nd to the 10th, which is ten sets. Nine leaves out the full, two would suit a differential chain, and one set cannot hold the whole history.",
+    "acronyms": [],
+    "searchTerm": "count sets for incremental restore",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-016",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "A full backup runs on the 1st and a differential runs each night. A restore on the 10th loads two sets. Which two sets are they?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "The full from the 1st and the differential from the 10th"
+        },
+        {
+          "id": "b",
+          "text": "The full from the 1st and all nine differentials"
+        },
+        {
+          "id": "c",
+          "text": "The differentials from the 9th and the 10th"
+        },
+        {
+          "id": "d",
+          "text": "The full from the 1st and the differential from the 2nd"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
+    "explanation": "The full gives the base and the newest differential holds every change since that full, so two sets are enough. Loading all nine repeats the same changes, two differentials have no base, and the set from the 2nd is eight days out of date.",
+    "acronyms": [],
+    "searchTerm": "count sets for differential restore",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-017",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "Two servers run the same work. One uses a nightly incremental and the other a nightly differential. Why does the differential server's set grow larger each night?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It copies every file on the disk each night"
+        },
+        {
+          "id": "b",
+          "text": "It keeps a copy of each earlier set in the new one"
+        },
+        {
+          "id": "c",
+          "text": "It stores the files without compression"
+        },
+        {
+          "id": "d",
+          "text": "It repeats every change made since the last full"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
+    "explanation": "A differential set holds all changes since the last full, so each night it carries the earlier nights again. It does not copy every file, it does not nest earlier sets, and compression would change the size of any backup type.",
+    "acronyms": [],
+    "searchTerm": "why differential set grows",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-018",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-single",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "Ransomware encrypts a file server and the backup drive that was mapped to it. Which change to the plan prevents the same loss next time?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Run the backup job more often during the day"
+        },
+        {
+          "id": "b",
+          "text": "Keep a copy that the server cannot reach"
+        },
+        {
+          "id": "c",
+          "text": "Change the nightly job to a full backup"
+        },
+        {
+          "id": "d",
+          "text": "Store the backup drive in the same rack"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
+    "explanation": "A copy on media the server cannot write to, such as an offline or offsite set, survives an attack that encrypts every mapped drive. A faster or fuller job still writes to a reachable target, and a drive in the same rack is both reachable and at risk from the same event.",
+    "acronyms": [],
+    "searchTerm": "offline backup against ransomware",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-019",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A team plans a nightly incremental backup. Which TWO statements are true of this type?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Each set holds the changes since the last job of any type"
+        },
+        {
+          "id": "b",
+          "text": "A restore needs the full and every incremental after it"
+        },
+        {
+          "id": "c",
+          "text": "Each set grows larger until the next full runs"
+        },
+        {
+          "id": "d",
+          "text": "A restore needs only the newest set"
+        },
+        {
+          "id": "e",
+          "text": "It removes the need for a full backup"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "An incremental set is small because it holds only the changes since the last job, and that is also why a restore must replay every set in order. The growth belongs to a differential, the newest set alone cannot rebuild the data, and a full is still needed as the base.",
+    "acronyms": [],
+    "searchTerm": "incremental backup two facts",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-020",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A technician must restore one folder from a full backup and four incrementals. Which TWO steps are needed?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Load the full backup first"
+        },
+        {
+          "id": "b",
+          "text": "Apply each incremental in date order"
+        },
+        {
+          "id": "c",
+          "text": "Apply only the newest incremental"
+        },
+        {
+          "id": "d",
+          "text": "Apply the incrementals in any order"
+        },
+        {
+          "id": "e",
+          "text": "Delete the full backup after the restore"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The full gives the base copy and each incremental adds the changes of its day, so the order matters. The newest set alone leaves out the earlier days, another order can overwrite newer files with older ones, and the full is kept for later restores.",
+    "acronyms": [],
+    "searchTerm": "restore folder from incremental chain",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-021",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "stem": "A company writes a backup plan that follows the 3-2-1 rule. Which TWO statements describe that rule?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep three copies of the data"
+        },
+        {
+          "id": "b",
+          "text": "Keep one copy at another site"
+        },
+        {
+          "id": "c",
+          "text": "Keep three copies on the same disk"
+        },
+        {
+          "id": "d",
+          "text": "Use one type of media for every copy"
+        },
+        {
+          "id": "e",
+          "text": "Keep every copy in the same room"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "The rule asks for three copies, on two media types, with one copy offsite. Three copies on one disk share a single failure, one media type removes the second layer of protection, and copies in one room share a fire or flood.",
+    "acronyms": [],
+    "searchTerm": "3-2-1 rule two facts",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-mcq-022",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "mcq-multi",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 3,
+    "stem": "A backup server is set to build a synthetic full each Sunday. Which TWO statements are true of this job?",
+    "payload": {
+      "options": [
+        {
+          "id": "a",
+          "text": "It is built from the last full and the incrementals after it"
+        },
+        {
+          "id": "b",
+          "text": "It does not read the source disks again"
+        },
+        {
+          "id": "c",
+          "text": "It needs the source online for the whole job"
+        },
+        {
+          "id": "d",
+          "text": "It replaces the need for any incremental"
+        },
+        {
+          "id": "e",
+          "text": "It copies every file from the disk each week"
+        }
+      ]
+    },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
+    "explanation": "A synthetic full is assembled on the backup server from the last full and its incrementals, so the busy source is left alone. It does not need the source online, it works alongside the incrementals rather than replacing them, and it does not read the disk.",
+    "acronyms": [],
+    "searchTerm": "synthetic full two facts",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-order-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-order",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 5,
+    "stem": "A technician must restore a folder from a full backup and three incrementals. Put the steps in the order they run.",
+    "payload": {
+      "steps": [
+        {
+          "id": "s3",
+          "text": "Apply the second incremental"
+        },
+        {
+          "id": "s1",
+          "text": "Load the most recent full backup"
+        },
+        {
+          "id": "s4",
+          "text": "Apply the third incremental"
+        },
+        {
+          "id": "s2",
+          "text": "Apply the first incremental, from the day after the full"
+        },
+        {
+          "id": "s5",
+          "text": "Check the restored files and tell the user"
+        }
+      ]
+    },
+    "answer": {
+      "order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "explanation": "The full comes first because every incremental adds to it. The incrementals then run in date order, since each one holds only its own day's changes. The check at the end proves the folder is whole before the user is told.",
+    "partExplanations": {
+      "0": "The full backup gives the base copy of the folder.",
+      "1": "The first incremental adds the changes of the day after the full.",
+      "2": "The second incremental adds the next day's changes.",
+      "3": "The third incremental brings the folder to the newest state.",
+      "4": "The files are checked before the user is told the work is done."
+    },
+    "acronyms": [],
+    "searchTerm": "restore incremental chain steps",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-match-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-match",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Match each backup term to its meaning.",
+    "payload": {
+      "prompts": [
+        {
+          "id": "p1",
+          "text": "Copies every selected file each time it runs"
+        },
+        {
+          "id": "p2",
+          "text": "Copies the changes since the last job of any type"
+        },
+        {
+          "id": "p3",
+          "text": "Copies the changes since the last full backup"
+        },
+        {
+          "id": "p4",
+          "text": "Built from a full and its incrementals on the backup server"
+        },
+        {
+          "id": "p5",
+          "text": "Keeps daily, weekly and monthly sets for set periods"
+        },
+        {
+          "id": "p6",
+          "text": "Three copies, two media types, one copy offsite"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1",
+          "text": "Differential backup"
+        },
+        {
+          "id": "c2",
+          "text": "The 3-2-1 rule"
+        },
+        {
+          "id": "c3",
+          "text": "Full backup"
+        },
+        {
+          "id": "c4",
+          "text": "Synthetic full backup"
+        },
+        {
+          "id": "c5",
+          "text": "Incremental backup"
+        },
+        {
+          "id": "c6",
+          "text": "The Grandfather-Father-Son (GFS) scheme"
+        }
+      ]
+    },
+    "answer": {
+      "pairs": {
+        "p1": "c3",
+        "p2": "c5",
+        "p3": "c1",
+        "p4": "c4",
+        "p5": "c6",
+        "p6": "c2"
+      }
+    },
+    "explanation": "A full copies everything, an incremental takes the changes since the last job, and a differential takes the changes since the last full. A synthetic full is built on the backup server, the Grandfather-Father-Son scheme sets the retention tiers, and the 3-2-1 rule sets how many copies and where they live.",
+    "partExplanations": {
+      "p1": "A full backup copies every selected file.",
+      "p2": "An incremental measures from the last job of any type.",
+      "p3": "A differential measures from the last full.",
+      "p4": "A synthetic full is assembled from earlier sets.",
+      "p5": "The Grandfather-Father-Son scheme keeps three retention tiers.",
+      "p6": "The 3-2-1 rule sets the copies, the media and the offsite copy."
+    },
+    "acronyms": [
+      "GFS"
+    ],
+    "searchTerm": "backup term to meaning",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-buckets-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-buckets",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 6,
+    "stem": "Sort each statement into the backup type it describes.",
+    "payload": {
+      "buckets": [
+        {
+          "id": "b1",
+          "text": "Full"
+        },
+        {
+          "id": "b2",
+          "text": "Incremental"
+        },
+        {
+          "id": "b3",
+          "text": "Differential"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Copies every selected file each time it runs"
+        },
+        {
+          "id": "i2",
+          "text": "Stands alone, so a restore needs no other set"
+        },
+        {
+          "id": "i3",
+          "text": "Holds only the changes since the last job of any type"
+        },
+        {
+          "id": "i4",
+          "text": "A restore needs the full and every later set of this kind"
+        },
+        {
+          "id": "i5",
+          "text": "Holds every change made since the last full backup"
+        },
+        {
+          "id": "i6",
+          "text": "Each set grows larger until the next full runs"
+        },
+        {
+          "id": "i7",
+          "text": "Takes the least time of the three on a nightly job"
+        },
+        {
+          "id": "i8",
+          "text": "A restore needs the full and only the newest set of this kind"
+        }
+      ]
+    },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b1",
+        "i3": "b2",
+        "i4": "b2",
+        "i7": "b2",
+        "i5": "b3",
+        "i6": "b3",
+        "i8": "b3"
+      }
+    },
+    "explanation": "A full copies everything and stands alone. An incremental holds the changes since the last job, so it is the quickest to run and the longest to restore. A differential holds everything since the last full, so it grows each night but restores with one set.",
+    "partExplanations": {
+      "i1": "A full copies every selected file.",
+      "i2": "A full set needs no other set to restore.",
+      "i3": "An incremental measures from the last job of any type.",
+      "i4": "An incremental restore replays every set in order.",
+      "i5": "A differential measures from the last full.",
+      "i6": "A differential repeats the earlier changes, so it grows.",
+      "i7": "An incremental copies the least data, so it finishes first.",
+      "i8": "The newest differential carries every change since the full."
+    },
+    "acronyms": [],
+    "searchTerm": "sort statements by backup type",
+    "status": "approved"
+  },
+  {
+    "id": "a2-4-3-config-001",
+    "exam": "220-1202",
+    "source": "ours",
+    "type": "pbq-config",
+    "objectiveIds": [
+      "4.3"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 4,
+    "stem": "Set each backup job to the type that fits its requirement.",
+    "payload": {
+      "fields": [
+        {
+          "id": "nightly",
+          "label": "A nightly job must finish fast and copy only what changed since the last job of any type",
+          "options": [
+            {
+              "id": "full",
+              "text": "Full backup"
+            },
+            {
+              "id": "differential",
+              "text": "Differential backup"
+            },
+            {
+              "id": "incremental",
+              "text": "Incremental backup"
+            },
+            {
+              "id": "synthetic",
+              "text": "Synthetic full backup"
+            }
+          ]
+        },
+        {
+          "id": "weekly",
+          "label": "A weekly job must let a restore use the last full and one later set",
+          "options": [
+            {
+              "id": "incremental",
+              "text": "Incremental backup"
+            },
+            {
+              "id": "differential",
+              "text": "Differential backup"
+            },
+            {
+              "id": "full",
+              "text": "Full backup"
+            },
+            {
+              "id": "synthetic",
+              "text": "Synthetic full backup"
+            }
+          ]
+        },
+        {
+          "id": "monthly",
+          "label": "A monthly job must copy every selected file, so the set stands alone",
+          "options": [
+            {
+              "id": "synthetic",
+              "text": "Synthetic full backup"
+            },
+            {
+              "id": "incremental",
+              "text": "Incremental backup"
+            },
+            {
+              "id": "full",
+              "text": "Full backup"
+            },
+            {
+              "id": "differential",
+              "text": "Differential backup"
+            }
+          ]
+        },
+        {
+          "id": "rebuild",
+          "label": "The backup server must build a new full from the last full and its incrementals, without reading the source disks",
+          "options": [
+            {
+              "id": "differential",
+              "text": "Differential backup"
+            },
+            {
+              "id": "full",
+              "text": "Full backup"
+            },
+            {
+              "id": "synthetic",
+              "text": "Synthetic full backup"
+            },
+            {
+              "id": "incremental",
+              "text": "Incremental backup"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "values": {
+        "nightly": "incremental",
+        "weekly": "differential",
+        "monthly": "full",
+        "rebuild": "synthetic"
+      }
+    },
+    "explanation": "The nightly job copies the least data as an incremental. A differential lets a restore use the full and one later set. A full stands alone. A synthetic full is built on the backup server from the last full and its incrementals.",
+    "partExplanations": {
+      "nightly": "An incremental copies only the changes since the last job.",
+      "weekly": "A differential carries every change since the full, so one set is enough.",
+      "monthly": "A full copies every selected file and needs no other set.",
+      "rebuild": "A synthetic full is assembled from earlier sets on the server."
+    },
+    "acronyms": [],
+    "searchTerm": "choose backup type for job",
+    "status": "approved"
+  }
+]
