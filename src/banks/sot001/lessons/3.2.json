@@ -103,7 +103,7 @@
       "The damage there was indirect. The attackers did not open a valve or destroy a controller. Compare that with Industroyer opening circuit breakers, which is a direct impact on OT equipment.",
       "The SolarWinds attackers hid in a signed vendor update for a management tool. A signed update still runs with the rights the tool holds, so the signer is not a guarantee of safety.",
       "For a trusted vendor update, do two things. Stage the update on a small group before the rest, and restrict what the management tool may reach while you watch its traffic.",
-      "A wiper destroyed Maersk systems around the world. The company recovered from an offline copy that the malware could not reach. The right recovery is to rebuild the hosts, not to trust a cleaned one.",
+      "A wiper destroyed Maersk systems around the world. The company recovered because one domain controller was offline when the wiper spread, so a copy of the directory survived and the rebuild started from it. The right recovery is to rebuild the hosts, not to trust a cleaned one.",
       "AcidRain disabled satellite modems used by remote sites. Keep an alternate communication path for every remote site, so one modem family is not a single point of failure.",
       "The 2024 CrowdStrike event was a faulty sensor update, not an attack. It still stopped many Windows hosts, so an OT site treats a vendor update as a risk event and stages the rollout.",
       "A shared third-party service can stop many operators at once. When several airlines failed to check in on the same morning, the cause was one shared service, not many separate faults.",

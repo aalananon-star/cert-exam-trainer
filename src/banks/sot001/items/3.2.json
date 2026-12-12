@@ -556,7 +556,7 @@
       "options": [
         {
           "id": "a",
-          "text": "An offline copy kept out of reach of the malware"
+          "text": "A domain controller that was offline when the wiper spread, so its copy of the directory survived"
         },
         {
           "id": "b",
@@ -564,7 +564,7 @@
         },
         {
           "id": "c",
-          "text": "A copy kept on the same domain controller"
+          "text": "A copy kept on a server joined to the same domain"
         },
         {
           "id": "d",
@@ -577,7 +577,7 @@
         "a"
       ]
     },
-    "explanation": "The recovery came from an offline copy that the malware could not reach, because it sat outside the domain the wiper destroyed. A quarantine folder is not a recovery set, a copy on a wiped server goes with it, and no key was given.",
+    "explanation": "One domain controller was offline during the attack, so the wiper never reached its copy of the directory and the rebuild started from it. A quarantine folder is not a recovery set, a copy on a server in the same domain goes with it, and a wiper has no key to give. The lesson is to keep a copy out of the malware's reach.",
     "acronyms": [],
     "searchTerm": "wiper offline backup recovery",
     "status": "approved",
@@ -947,7 +947,7 @@
     ],
     "difficulty": 3,
     "pbqWeight": 6,
-    "stem": "An Industroyer-style attack has opened breakers at a substation. Put the response steps in the order they should run.",
+    "stem": "An Industroyer-style attack has opened breakers at a substation. Put the response steps in the order they should run. Rule: safety first, isolate before you collect, collect before you restore, and file the report once the process is validated.",
     "payload": {
       "steps": [
         {

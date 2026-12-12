@@ -90,7 +90,7 @@
       "4.3"
     ],
     "difficulty": 2,
-    "stem": "A panel computer boots from the first storage device it finds. Which setting stops an attacker from booting a removable copy of an operating system on it?",
+    "stem": "A panel computer starts from any storage device that holds an operating system, so an attacker can plug in a removable copy. Which setting makes the firmware refuse boot files that a trusted key has not signed?",
     "payload": {
       "options": [
         {
@@ -103,7 +103,7 @@
         },
         {
           "id": "c",
-          "text": "Secure Boot with signed boot files"
+          "text": "Secure Boot with a list of trusted signing keys"
         },
         {
           "id": "d",
@@ -116,7 +116,7 @@
         "c"
       ]
     },
-    "explanation": "Secure Boot checks the signature of each boot file against trusted keys, so unsigned code from a removable device will not start. A setup password only guards the settings menu, disk encryption protects the built-in drive, and a screen lock acts after the system has already booted.",
+    "explanation": "Secure Boot checks the signature of each boot file against the trusted keys, so a removable copy with unsigned or altered boot files will not start. A setup password only guards the settings menu, disk encryption protects the built-in drive, and a screen lock acts after the system has already booted.",
     "acronyms": [
       "BIOS"
     ],
