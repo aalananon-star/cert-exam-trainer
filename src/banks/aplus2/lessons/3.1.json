@@ -1,0 +1,187 @@
+[
+  {
+    "id": "a2-3-windows-boot-crash",
+    "exam": "220-1202",
+    "area": "3",
+    "title": "Boot failures, blue screens and shutdowns",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "meaning": [
+      "When Windows does not start, stops with a blue screen or powers off, the timing and the last change give the first clue."
+    ],
+    "rule": [
+      "A blue screen of death (BSOD) shows a stop code. Read the code, and turn off automatic restart if the screen passes too quickly.",
+      "A fault that begins after a new driver or update points to that change. Start in safe mode and roll it back, or use System Restore.",
+      "Memory and hardware faults give random stops. Test memory, one module at a time if needed.",
+      "No operating system (OS) found usually means the firmware looks in the wrong place. Check the boot order, remove other media and confirm the disk is detected.",
+      "If the disk is found but Windows does not load, use the recovery tools to repair the start-up files.",
+      "Sudden power loss with no stop code suggests the power supply or overheating. Check fans, dust and the event log."
+    ],
+    "example": {
+      "intro": "A computer restarts every few hours since last week.",
+      "table": {
+        "caption": "Clues and next step",
+        "head": [
+          "Clue",
+          "Points to",
+          "Next step"
+        ],
+        "rows": [
+          [
+            "Stop code after a driver update",
+            "The driver",
+            "Roll it back"
+          ],
+          [
+            "No stop code, hot case",
+            "Cooling",
+            "Clean and test fans"
+          ],
+          [
+            "Random stop codes",
+            "Memory",
+            "Run a memory test"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician asks what changed last week.",
+        "The event log is read to see whether a stop code was recorded.",
+        "One change is made at a time so that the cause is clear."
+      ]
+    },
+    "trap": {
+      "wrong": "A blue screen always means Windows must be reinstalled.",
+      "why": "Most stop errors come from a driver, hardware or a recent change that can be fixed or undone."
+    },
+    "checkIds": [
+      "a2-3-1-mcq-001",
+      "a2-3-1-mcq-002",
+      "a2-3-1-mcq-006",
+      "a2-3-1-mcq-014",
+      "a2-3-1-mcq-023"
+    ]
+  },
+  {
+    "id": "a2-3-windows-performance",
+    "exam": "220-1202",
+    "area": "3",
+    "title": "Slow performance and low resources",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "meaning": [
+      "A slow computer has a bottleneck somewhere. Measure before changing anything."
+    ],
+    "rule": [
+      "Use Task Manager and Resource Monitor to see whether the processor, memory or disk is full.",
+      "High memory use with many programs open may need more memory. One program whose memory only grows has a memory leak.",
+      "A disk that is always busy or makes noises may be failing. Check the disk health and logs, and back up.",
+      "A nearly full system drive slows the computer and can stop updates. Free space with Disk Cleanup.",
+      "Startup programs slow sign-in. Disable the ones that are not needed and test.",
+      "A slow sign-in for one user suggests a large profile or that account's startup programs.",
+      "A universal serial bus (USB) resource warning can come from too many devices on one unpowered hub."
+    ],
+    "example": {
+      "intro": "Two users report a slow computer, for different reasons.",
+      "table": {
+        "caption": "Evidence and cause",
+        "head": [
+          "Evidence",
+          "Likely cause"
+        ],
+        "rows": [
+          [
+            "Disk at full activity, processor idle",
+            "Disk health or heavy background work"
+          ],
+          [
+            "Memory fills over several hours",
+            "A leaking program"
+          ],
+          [
+            "Only one account is slow to sign in",
+            "Profile size or startup items"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician reads the live graphs while the fault happens.",
+        "A test with another account separates the profile from the machine.",
+        "The fix is confirmed by repeating the same task."
+      ]
+    },
+    "trap": {
+      "wrong": "Adding memory fixes any slow computer.",
+      "why": "Memory helps only when memory is the shortage. A failing disk or a busy program needs a different fix."
+    },
+    "checkIds": [
+      "a2-3-1-mcq-003",
+      "a2-3-1-mcq-004",
+      "a2-3-1-mcq-008",
+      "a2-3-1-mcq-027",
+      "a2-3-1-mcq-028"
+    ]
+  },
+  {
+    "id": "a2-3-windows-services-apps-time",
+    "exam": "220-1202",
+    "area": "3",
+    "title": "Services, applications and time drift",
+    "objectiveIds": [
+      "3.1"
+    ],
+    "meaning": [
+      "Some faults are smaller: one service, one program or the clock."
+    ],
+    "rule": [
+      "A service that will not start may have a disabled startup type, a wrong log-on account or a dependency that is not running. Read the error in Event Viewer.",
+      "Set a disabled service to Manual or Automatic before starting it.",
+      "An application that fails on one file suggests a damaged file. One that fails on all files suggests the program: repair or reinstall it.",
+      "An old program on a newer system may run in compatibility mode.",
+      "A clock that drifts needs a time source. Domain computers take time from the domain.",
+      "A clock that resets after power is removed points to the battery on the main board."
+    ],
+    "example": {
+      "intro": "A reporting tool stops with an error each morning.",
+      "table": {
+        "caption": "Checks",
+        "head": [
+          "Check",
+          "Finding"
+        ],
+        "rows": [
+          [
+            "Is its service running",
+            "Stopped"
+          ],
+          [
+            "Startup type",
+            "Automatic"
+          ],
+          [
+            "Event log",
+            "Its database service failed first"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician reads the error instead of pressing Start again and again.",
+        "The database service is fixed first, because the reporting service depends on it.",
+        "Both services are started and the computer is restarted to confirm."
+      ]
+    },
+    "trap": {
+      "wrong": "If a service will not start, reinstall Windows.",
+      "why": "Check its startup type, account and dependencies first. They explain most failures."
+    },
+    "checkIds": [
+      "a2-3-1-mcq-005",
+      "a2-3-1-mcq-007",
+      "a2-3-1-mcq-009",
+      "a2-3-1-mcq-015",
+      "a2-3-1-mcq-026"
+    ]
+  }
+]

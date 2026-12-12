@@ -1,0 +1,183 @@
+[
+  {
+    "id": "a2-3-mobile-risk-sources",
+    "exam": "220-1202",
+    "area": "3",
+    "title": "Risky app sources and system changes",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "meaning": [
+      "Many phone security faults start with software from outside the official store or with protections switched off."
+    ],
+    "rule": [
+      "The official store checks apps. Sideloading installs from a file or web page and skips that check.",
+      "If an app must come from elsewhere, confirm the publisher and scan the file.",
+      "Rooting on Android and jailbreaking on Apple devices remove the maker's limits, so apps can reach data that they should not.",
+      "Removing an app does not undo root access.",
+      "Developer mode and Universal Serial Bus (USB) debugging let a connected computer control much of the phone. Turn them off when not needed.",
+      "A reset and clean setup remove unknown changes."
+    ],
+    "example": {
+      "intro": "A company checks a phone bought second hand before issuing it.",
+      "table": {
+        "caption": "Findings and action",
+        "head": [
+          "Finding",
+          "Action"
+        ],
+        "rows": [
+          [
+            "Developer mode on",
+            "Turn off after reset"
+          ],
+          [
+            "Unknown app store",
+            "Reset the phone"
+          ],
+          [
+            "Banking app refuses to run",
+            "Suspect root access"
+          ]
+        ]
+      },
+      "steps": [
+        "The phone is reset and set up as new.",
+        "Only the official store is used.",
+        "The technician confirms that the protections are on."
+      ]
+    },
+    "trap": {
+      "wrong": "Uninstalling the app that rooted a phone makes it safe again.",
+      "why": "The system change stays. Restore the maker's software."
+    },
+    "checkIds": [
+      "a2-3-3-mcq-002",
+      "a2-3-3-mcq-003",
+      "a2-3-3-mcq-007",
+      "a2-3-3-mcq-010",
+      "a2-3-3-mcq-028"
+    ]
+  },
+  {
+    "id": "a2-3-mobile-malicious-apps",
+    "exam": "220-1202",
+    "area": "3",
+    "title": "Spotting malicious and spoofed apps",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "meaning": [
+      "A malicious app gives itself away by where it came from and what it asks for."
+    ],
+    "rule": [
+      "A spoofed app copies a real name and logo. Check the publisher, the download count and reviews, or use the link on the company's own site.",
+      "Permissions should match the job. A torch does not need contacts.",
+      "Accessibility access lets an app read the screen and tap. Give it only to apps you trust for that purpose.",
+      "Permission to send messages can cost money through premium numbers.",
+      "A web page that warns of a virus and offers a cleaner is a fake warning. Close it.",
+      "Notification permission given to a site can produce fake alerts. Revoke it in the browser.",
+      "On a managed phone, report a suspected app to the security team."
+    ],
+    "example": {
+      "intro": "A user wants a free flashlight and a bank app.",
+      "table": {
+        "caption": "Warning signs",
+        "head": [
+          "Sign",
+          "Why it matters"
+        ],
+        "rows": [
+          [
+            "Flashlight asks for contacts and messages",
+            "Not needed for light"
+          ],
+          [
+            "Bank app from an unknown publisher",
+            "Possible copy"
+          ],
+          [
+            "Alert that appears with no app open",
+            "A web notification, not a scan"
+          ]
+        ]
+      },
+      "steps": [
+        "The user refuses the permissions.",
+        "The bank app is replaced by the one linked from the bank's site.",
+        "The site's notification permission is removed."
+      ]
+    },
+    "trap": {
+      "wrong": "An app with a familiar logo in the official store is certainly genuine.",
+      "why": "Copies do get listed. Check who published it."
+    },
+    "checkIds": [
+      "a2-3-3-mcq-004",
+      "a2-3-3-mcq-012",
+      "a2-3-3-mcq-015",
+      "a2-3-3-mcq-023",
+      "a2-3-3-mcq-024"
+    ]
+  },
+  {
+    "id": "a2-3-mobile-infection-symptoms",
+    "exam": "220-1202",
+    "area": "3",
+    "title": "Symptoms of a compromised phone",
+    "objectiveIds": [
+      "3.3"
+    ],
+    "meaning": [
+      "A compromised phone often shows it through data use, speed, ads or leaked information."
+    ],
+    "rule": [
+      "Data use while the phone is idle means something is sending or receiving in the background. Check usage by app.",
+      "A warm, slow phone with a flat battery while idle can be mining cryptocurrency.",
+      "Ads on the home screen point to adware.",
+      "No or limited internet after an install can mean the app set a proxy or virtual private network (VPN) profile.",
+      "Photos or files appearing elsewhere mean data has leaked. Review which apps have access.",
+      "After removing the app, change passwords and review signed-in devices, because stolen credentials remain usable."
+    ],
+    "example": {
+      "intro": "A user's data warning arrives in the middle of the month.",
+      "table": {
+        "caption": "Investigation",
+        "head": [
+          "Step",
+          "Finding"
+        ],
+        "rows": [
+          [
+            "Data use by app",
+            "A wallpaper app used most"
+          ],
+          [
+            "Install date",
+            "Same day the use rose"
+          ],
+          [
+            "Source",
+            "A link in a message"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician removes the app and scans the phone.",
+        "The account passwords are changed from a clean device.",
+        "Data use is checked again after a day."
+      ]
+    },
+    "trap": {
+      "wrong": "If a scan is clean, the accounts on the phone are safe.",
+      "why": "Passwords or sessions taken earlier still work until they are changed or ended."
+    },
+    "checkIds": [
+      "a2-3-3-mcq-005",
+      "a2-3-3-mcq-008",
+      "a2-3-3-mcq-013",
+      "a2-3-3-mcq-016",
+      "a2-3-3-mcq-027"
+    ]
+  }
+]

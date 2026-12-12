@@ -1,0 +1,183 @@
+[
+  {
+    "id": "a2-3-pc-network-update-symptoms",
+    "exam": "220-1202",
+    "area": "3",
+    "title": "Network, update and file access symptoms",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "meaning": [
+      "Some security and configuration faults look alike. A technician separates them with simple comparisons."
+    ],
+    "rule": [
+      "No network access: check the network joined, the address and recent changes. An address starting 169.254 means no address server answered.",
+      "If many computers fail after a tool is rolled out, test one that did not receive it.",
+      "Updates that fail can come from a full drive, a wrong clock or damaged system files. `sfc /scannow` repairs protected files.",
+      "Old hardware and unsupported systems receive no more updates.",
+      "If one user cannot open files that others can, check permissions before suspecting malware.",
+      "Real-time protection that switches itself off without a policy is a sign of infection. Scan from trusted media."
+    ],
+    "example": {
+      "intro": "Updates fail on one computer.",
+      "table": {
+        "caption": "Checks",
+        "head": [
+          "Check",
+          "If it fails"
+        ],
+        "rows": [
+          [
+            "Free space",
+            "Clean the drive"
+          ],
+          [
+            "Date and time",
+            "Correct the clock"
+          ],
+          [
+            "System files",
+            "Run the file checker"
+          ]
+        ]
+      },
+      "steps": [
+        "The simple causes are checked first.",
+        "The update log is read for the error.",
+        "If protection keeps switching off, the computer is treated as infected."
+      ]
+    },
+    "trap": {
+      "wrong": "Every access failure means malware.",
+      "why": "Wrong network, lost permission or a full disk give similar symptoms. Compare and check before deciding."
+    },
+    "checkIds": [
+      "a2-3-4-mcq-004",
+      "a2-3-4-mcq-007",
+      "a2-3-4-mcq-008",
+      "a2-3-4-mcq-024",
+      "a2-3-4-mcq-026"
+    ]
+  },
+  {
+    "id": "a2-3-pc-false-alerts-files",
+    "exam": "220-1202",
+    "area": "3",
+    "title": "False alerts, ransomware and altered files",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "meaning": [
+      "Some messages are attacks themselves, and changed files can show what is already running."
+    ],
+    "rule": [
+      "A full page or pop-up that orders a call about a virus, often naming a product that is not installed, is a support scam. Do not call. Close the browser.",
+      "Files with a new extension and a payment note point to ransomware. Disconnect and restore from a clean backup after cleaning.",
+      "Folders replaced by shortcuts on a removable drive suggest malware. Do not open the shortcuts. Scan the drive.",
+      "Renamed or moved files with no user action need a scan.",
+      "Unwanted notices from a program the user did not install suggest a potentially unwanted program (PUP). Remove it.",
+      "If the user chose the program, adjust its notification settings instead.",
+      "A blue warning about an unrecognized app is a reason to check the source before running it."
+    ],
+    "example": {
+      "intro": "Three messages reach the help desk.",
+      "table": {
+        "caption": "Message and response",
+        "head": [
+          "Message",
+          "Response"
+        ],
+        "rows": [
+          [
+            "Call this number now about a virus",
+            "Close it and report"
+          ],
+          [
+            "Files renamed with a payment note",
+            "Disconnect the computer"
+          ],
+          [
+            "Notices from a news app the user installed",
+            "Change notification settings"
+          ]
+        ]
+      },
+      "steps": [
+        "The technician compares the named product with the one installed.",
+        "The ransomware case is isolated first.",
+        "The harmless notices are turned down without removing the app."
+      ]
+    },
+    "trap": {
+      "wrong": "A warning with a company logo and a phone number comes from that company.",
+      "why": "Logos are easy to copy. Use the product installed on the computer and your own support desk."
+    },
+    "checkIds": [
+      "a2-3-4-mcq-001",
+      "a2-3-4-mcq-012",
+      "a2-3-4-mcq-025",
+      "a2-3-4-mcq-027",
+      "a2-3-4-mcq-028"
+    ]
+  },
+  {
+    "id": "a2-3-pc-browser-symptoms",
+    "exam": "220-1202",
+    "area": "3",
+    "title": "Browser warnings, pop-ups and redirection",
+    "objectiveIds": [
+      "3.4"
+    ],
+    "meaning": [
+      "The browser shows many symptoms first. Decide whether the fault is the site, the browser or the computer."
+    ],
+    "rule": [
+      "Pop-ups on one site only usually come from the site. Pop-ups and new tabs everywhere suggest adware or a bad extension.",
+      "Redirection sends a request to a different site. Check extensions, the search setting and the proxy.",
+      "A certificate warning on one site means check the address, name and dates. On every site, check the computer's clock.",
+      "A slow browser: disable extensions one at a time and clear the cache. Compare with a second browser.",
+      "A page that offers a security download is likely a lure. Do not run it.",
+      "Reset the browser settings after removing the cause."
+    ],
+    "example": {
+      "intro": "A user's searches go to an unknown search page.",
+      "table": {
+        "caption": "Checks",
+        "head": [
+          "Check",
+          "Finding"
+        ],
+        "rows": [
+          [
+            "Second browser",
+            "Searches normally"
+          ],
+          [
+            "Extensions",
+            "An unknown one installed last week"
+          ],
+          [
+            "Search setting",
+            "Changed"
+          ]
+        ]
+      },
+      "steps": [
+        "The difference between browsers shows that the fault is inside one browser.",
+        "The extension is removed and the setting restored.",
+        "A scan confirms that nothing put it back."
+      ]
+    },
+    "trap": {
+      "wrong": "A certificate warning on one site means the computer is infected.",
+      "why": "It can be an expired certificate or a wrong address. Read the warning before drawing conclusions."
+    },
+    "checkIds": [
+      "a2-3-4-mcq-005",
+      "a2-3-4-mcq-006",
+      "a2-3-4-mcq-010",
+      "a2-3-4-mcq-014",
+      "a2-3-4-mcq-023"
+    ]
+  }
+]
