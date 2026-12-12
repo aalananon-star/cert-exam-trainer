@@ -1,17 +1,20 @@
 /**
  * Builds the hosted PWA (dist/) and publishes it to the gh-pages branch for GitHub Pages. No Actions involved.
+ * First it makes sure the checks the owner requires have passed (check:quick at this commit; check:full when the last
+ * full pass is over 24 hours old or a major change came after it), running whichever is missing.
  * When the shipped content changed, it first publishes the new content hashes to the Security branch (issue #11),
  * after showing what changed and asking for a yes.
  *
  *   npm run deploy               build, publish hashes if the content changed, commit to gh-pages, push to origin
  *   npm run deploy -- --yes      accept the list of changed content without being asked (needed when no one can type)
- *   npm run deploy -- --dry-run  build and commit in temporary worktrees, but push nothing
+ *   npm run deploy -- --dry-run  build and commit in temporary worktrees, but push nothing (checks are only reported)
  *   npm run deploy -- --force    allow deploying the site from a branch other than main (uncommitted changes are
  *                                always refused, and content hashes are only ever published from main)
  */
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
+import { ensureChecks } from './check-gate';
 import { deploy, preflight } from './deploy-lib';
 import { releaseHashes, shippedHashes } from './hashes-lib';
 
@@ -38,6 +41,10 @@ async function confirm(): Promise<boolean> {
 
 try {
   preflight({ cwd, force });
+  // The owner's rule: the end-to-end suite runs at most once a day or after a major change, so deploy asks for the
+  // quick check at the commit it ships, and for the full check only when the last full pass is old or a major change
+  // came after it. See check-gate.ts.
+  ensureChecks({ cwd, dryRun, exec: (command) => execSync(command, { stdio: 'inherit' }), log: (line) => console.log(`deploy: ${line}`) });
   execSync('npm run build', { stdio: 'inherit' });
   // Everything that can refuse the site push is checked again before the hashes go out.
   const commit = preflight({ cwd, force });

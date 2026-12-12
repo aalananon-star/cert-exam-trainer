@@ -3,7 +3,15 @@
 Start every session: read `HANDOFF.md` (current block only), run `gh issue list` (bugs and `from-app` issues beat all other work).
 
 ## Commands
-- `npm run check`: lint, typecheck, builds, unit, e2e (the full gate; e2e with `--workers=3` if it times out under load).
+- `npm run check:quick` (run per change): lint, typecheck, `build:check`, `build:single`, and only the unit tests that
+  import a file changed since the last passing check (`vitest --changed`; the whole unit suite when `package.json`, the
+  lockfile, a build or test config or `src/test-setup.ts` changed). No e2e. `npm run check:full`: all of that with the
+  whole unit suite, then the Playwright suite (e2e with `--workers=3` if it times out under load). The owner's rule:
+  e2e at most once a day, or when a major change might break everything (a dependency, a build or test config, shared
+  engine code under `src/` outside the bank folders). Each pass is recorded at the commit in `.check-record.json`
+  (git-ignored, only when tracked files are clean); `npm run deploy` runs `check:quick` for the commit it ships and
+  `check:full` only if the last full pass is over 24 h old or a major change came after it (`scripts/check-gate.ts`).
+  `npm run check` no longer exists on purpose: it says which of the two to use.
 - `npx vitest run src/banks` (bank and shipped-bank tests); `BOUNDS_EXAM=CS0-004 npm run check-bounds`.
 - `npm run check-drafts` (draft items, `--ref` = reference slices); `npm run hashes -- --check`.
 - `npm run deploy` (content changes need `-- --yes` after reading the changed-id list). Push and deploy are allowed without asking.

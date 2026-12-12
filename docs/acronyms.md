@@ -53,7 +53,7 @@ The user's own list (`mine`) is stored locally in the setting `userAcronyms:<exa
 
 ## Content check
 
-`src/acronyms/content.test.ts` runs with `npm run test`, and therefore with `npm run check`. For every registered exam it fails if:
+`src/acronyms/content.test.ts` runs with `npm run test`, and therefore with `npm run check:full` (and with `npm run check:quick` whenever a file it imports changed). For every registered exam it fails if:
 
 - any token found in a bundled question (stem, explanation, part explanations, or any string in the payload) has no entry,
 - any token found in a bundled lesson has no entry, or
