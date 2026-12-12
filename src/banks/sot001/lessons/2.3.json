@@ -1,0 +1,131 @@
+[
+  {
+    "id": "so1-2-assessment-scope-surface",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Framework, scope and threat surface",
+    "objectiveIds": ["2.3"],
+    "meaning": [
+      "A risk assessment answers a set question about a set part of the plant. The framework gives the team a repeatable structure and common terms, and the scope says what the assessment covers.",
+      "The threat surface is the part of that scope that an attacker can reach or use. An assessment that misses a path to a controller is confident and wrong."
+    ],
+    "rule": [
+      "A framework gives the team a repeatable structure and common words. The National Institute of Standards and Technology (NIST) publishes one, and the International Society of Automation and the International Electrotechnical Commission publish another as a standard.",
+      "Each assessment then follows the same steps and uses the same words. A framework gives no guarantee, no budget and no device list. It gives a method.",
+      "Scoping comes first. The team lists the plant assets, the network paths between them and the people who touch them. The scope then states what the assessment covers, so nothing important is missed and the work has an end.",
+      "The threat surface describes the exposures. It names the paths where the business network meets the control network, the devices reachable from outside the control network, the remote support links and the maintenance ports.",
+      "The threat surface also names who might use those paths. A group that has attacked similar plants is part of the picture, and so is a curious insider.",
+      "A stand-alone system is still in scope. It has no network link, yet people carry drives to it and take them away, so a problem can walk in through a person.",
+      "A new path changes the surface and needs its own look. A vendor remote-support link that did not exist last year adds a way in that no earlier assessment covered."
+    ],
+    "example": {
+      "intro": "A plant scopes an assessment of its packaging line before the team scores any risk.",
+      "table": {
+        "caption": "What the scope covers",
+        "head": ["Item", "In scope", "Why"],
+        "rows": [
+          ["Line controllers and their switch", "Yes", "They run the process"],
+          ["Vendor support link to the line", "Yes", "A path from outside the control network"],
+          ["Stand-alone label printer", "Yes", "Staff carry drives to it"],
+          ["Office print server", "No", "No path to the line, listed as out of scope"]
+        ]
+      },
+      "steps": [
+        "The team lists the assets and the paths that join them.",
+        "It marks the paths that cross from the business network into the control network, because those are exposures.",
+        "It keeps the stand-alone printer in scope, because a drive can carry a problem to it.",
+        "It writes down what it leaves out, so a reader knows the limit of the result."
+      ]
+    },
+    "trap": {
+      "wrong": "A device with no network connection cannot be part of a risk assessment.",
+      "why": "People, drives and laptops reach an isolated device. A fault can arrive on media, and the device can also carry a fault back out. A stand-alone system stays in scope, with the human path named."
+    },
+    "checkIds": ["so1-2-3-mcq-001", "so1-2-3-mcq-003", "so1-2-3-mcq-004", "so1-2-3-mcq-017", "so1-2-3-mcq-021"]
+  },
+  {
+    "id": "so1-2-likelihood-consequence",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Likelihood, consequence and the rating scale",
+    "objectiveIds": ["2.3"],
+    "meaning": [
+      "A risk score combines two questions. How likely is the event, and how much harm would it cause? Teams often mix the two, and then the score leads them to the wrong work.",
+      "The scale a team uses decides how much the score can carry. A ranked scale is fast and rough. A money-based scale costs more and settles a choice between two designs."
+    ],
+    "rule": [
+      "Likelihood is the chance that the event happens in the period under review. A value of 4 means the event is fairly likely, not that the pump will fail four times.",
+      "Consequence is the harm if the event happens. It covers loss of life or injury, harm to the environment, stopped production, damage to equipment and legal penalty. A value of 5 means severe harm.",
+      "The score comes from both values. A likely event with small harm can score lower than an unlikely event with severe harm, and that order is correct for a plant.",
+      "A qualitative assessment uses ranked words or numbers, such as low, medium and high. It is quick, it needs no money data, and it suits a workshop.",
+      "A quantitative assessment uses money and downtime. Use it when a board must compare two designs, because it puts both in the same unit. Do not use it when the team has no data at all, because a made-up number looks exact and is not.",
+      "Likelihood needs evidence. Incident records from this plant or this sector, and published exploitation of the device or protocol in use, make the value credible.",
+      "Vendor marketing and team size do not make a likelihood credible. They say nothing about how often the event happens."
+    ],
+    "example": {
+      "intro": "A team scores two risks at the same workshop.",
+      "table": {
+        "caption": "Two scores",
+        "head": ["Risk", "Likelihood", "Consequence", "Score"],
+        "rows": [
+          ["Pump seal fails during peak week", "4", "5", "20"],
+          ["Wrong firmware on a spare controller", "2", "4", "8"]
+        ]
+      },
+      "steps": [
+        "The team reads likelihood from the maintenance history of this plant, not from a vendor claim.",
+        "It reads consequence from the safety and production effect of each event.",
+        "It multiplies the two values, so both risks sit on one scale.",
+        "It takes the higher score first, and keeps the reasoning beside each value."
+      ]
+    },
+    "trap": {
+      "wrong": "A high likelihood value means the plant has had that many incidents.",
+      "why": "The value is a rank on the team scale, not a count. A rank of 4 means fairly likely, and the reasoning beside it explains why. Keep the evidence next to the number, or the next reader will read it as a count."
+    },
+    "checkIds": ["so1-2-3-mcq-002", "so1-2-3-mcq-007", "so1-2-3-mcq-018", "so1-2-3-mcq-019"]
+  },
+  {
+    "id": "so1-2-assessment-methods-register",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Assessment methods and the register entry",
+    "objectiveIds": ["2.3"],
+    "meaning": [
+      "One method cannot answer every question. A team picks a method that fits the decision in front of it, then writes the result in a form that someone can act on.",
+      "The register entry and the acceptance criterion turn an assessment into work with an owner and a test."
+    ],
+    "rule": [
+      "A scenario-based assessment walks through how an attacker or a fault could use a path. It suits a new remote-support link, because the team can follow the path step by step.",
+      "A failure-mode and criticality review ranks assets by what happens when each one fails. The asset whose failure stops a safety function comes first, whatever its firmware date or service contract.",
+      "A penetration test shows what a tester can reach from a starting point. It does not show the design that allowed the reach. A flat network between the historian and the business file servers can pass a test and still be a poor design.",
+      "An adversarial emulation copies the behavior of a known group against a test cell that copies the plant. It tests detection and response, and it needs a safe copy to run against.",
+      "A register entry becomes actionable when it names an owner, a treatment and a due date. The workshop date and the framework name give context, and they change nothing.",
+      "Before a control is assessed, the team writes an acceptance criterion. The criterion states what must be true for the control to count as effective, so two reviewers reach the same verdict.",
+      "Treatment follows the entry. An acceptance needs a person with authority and a review date. A control can also be inherited from a supplier, and then the team keeps the supplier evidence on file."
+    ],
+    "example": {
+      "intro": "A team assesses one new vendor link and one old asset.",
+      "table": {
+        "caption": "Method picked for each question",
+        "head": ["Question", "Method", "Result"],
+        "rows": [
+          ["How could the vendor link be used to reach a controller?", "Scenario-based", "Three steps from the link to the line switch"],
+          ["Which asset fails worst?", "Failure-mode and criticality", "Pressure loop with a trip function comes first"],
+          ["Is the reach real?", "Penetration test", "Tester reached the line switch from the vendor laptop"]
+        ]
+      },
+      "steps": [
+        "The scenario gives the path, so the team can decide where to place a control.",
+        "The criticality review orders the assets, so the worst failure gets the first fix.",
+        "The test confirms the reach, and the team also records that the flat design allowed it.",
+        "Each result goes into the register with an owner, a treatment and a due date."
+      ]
+    },
+    "trap": {
+      "wrong": "A penetration test is the strongest assessment, so it can stand in for the others.",
+      "why": "A test shows what one path reaches on one day. It does not rank failures, it does not describe the design that allowed the reach, and it says nothing about an isolated asset with no route in. Use it with the other methods, for the question it answers."
+    },
+    "checkIds": ["so1-2-3-mcq-005", "so1-2-3-mcq-006", "so1-2-3-mcq-008", "so1-2-3-mcq-010", "so1-2-3-mcq-011"]
+  }
+]

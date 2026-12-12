@@ -1,0 +1,135 @@
+[
+  {
+    "id": "so1-5-identification-methods",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Five ways to see what a plant runs",
+    "objectiveIds": ["5.4"],
+    "meaning": [
+      "Vulnerability identification is the work that finds out which software a plant runs and which of it is flawed. Five types of identification look from different sides, and three records help fill the gaps.",
+      "The method decides what the team can see and what it may disturb. A plant with old controllers rarely uses every method."
+    ],
+    "rule": [
+      "External identification looks at the plant from outside its boundary. The services that the internet can reach are its result.",
+      "Internal identification looks from inside the control network. It names the devices and the services that the plant runs on its own zones.",
+      "Passive monitoring reads a copy of the traffic that is already on the wire. It learns the software from the replies a device sends, and it adds no packet.",
+      "Active probing sends packets and reads the answers. It reaches more detail, and it can stop a fragile controller.",
+      "Derived identification works from data the plant already holds. An asset list compared with vendor end-of-support dates shows which devices are exposed, with no capture and no scan.",
+      "Use the vendor for its own firmware. The vendor builds the image, so its security advisory names the fixed version and the models it covers.",
+      "A software bill of materials (SBOM) shows the third-party libraries inside a package, so the team can match a library advisory against a plant application.",
+      "A device that sends nothing and accepts no probe is found by a walkdown. The team reads the records and lists each device by eye."
+    ],
+    "example": {
+      "intro": "A plant with four methods available must choose one for each asset.",
+      "table": {
+        "caption": "Four assets and the method that fits",
+        "head": ["Asset", "Method", "Reason"],
+        "rows": [
+          ["Remote-access gateway", "External identification", "Only its internet-facing services matter"],
+          ["Modern switch", "Passive monitoring from a tap", "It talks, and the tap disturbs nothing"],
+          ["1990s remote terminal unit", "Passive monitoring", "The unit cannot spare time for a probe"],
+          ["Small site with no tooling", "Walkdown with the records", "No capture and no scanner are available"]
+        ]
+      },
+      "steps": [
+        "The gateway is mapped from outside, because its exposed services are the risk.",
+        "The switch is read from a tap, so the team learns its version without a packet.",
+        "The old unit is read the same way, because a probe could stall it.",
+        "The small site lists its devices by hand and matches the list against advisories, which gives a first result with no tool."
+      ]
+    },
+    "trap": {
+      "wrong": "External identification is enough, because an attacker can only reach the internet-facing services.",
+      "why": "An attacker who takes one business host or one vendor laptop moves inward. Internal and derived identification show the devices that such a host can reach, and those are most of the plant."
+    },
+    "checkIds": ["so1-5-4-mcq-001", "so1-5-4-mcq-002", "so1-5-4-mcq-004", "so1-5-4-mcq-017"]
+  },
+  {
+    "id": "so1-5-active-scan-safety",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Active scanning without stopping the plant",
+    "objectiveIds": ["5.4"],
+    "meaning": [
+      "An active scan sends packets that the plant did not ask for. A controller that ran for twenty years may handle such a packet badly.",
+      "The plant can still scan. It needs a window, a test, a limited account and a way back."
+    ],
+    "rule": [
+      "Treat the scan as a risk to the process. A probe can halt, reboot or fault a fragile controller, and a stopped loop can spoil a batch.",
+      "Book the window with the plant owner, and have someone ready to stop the scan. The right time is a booked window, not the quiet of the night with nobody on site.",
+      "Test the probe on an identical spare device first. The spare shows how the controller answers, and it takes the risk instead of the live unit.",
+      "Scan with a temporary account that can only read. A domain administrator account for the whole site turns a scan into a path for a wide breach.",
+      "Keep a known good copy of the program and the settings ready. A quick restore is the answer when a probe upsets a unit.",
+      "Take the least you need. Choose the scan range, the ports and the depth so the probe reaches the target and no more.",
+      "When a device cannot take a probe at all, read its traffic instead. Passive reading uses what the unit already sends, so it spends no extra processor time."
+    ],
+    "example": {
+      "intro": "A team plans a scan of the control zone. Four decisions shape the plan.",
+      "table": {
+        "caption": "Four decisions for one scan",
+        "head": ["Decision", "Choice", "Reason"],
+        "rows": [
+          ["When", "Booked window with the plant owner present", "Someone can stop the scan if a unit faults"],
+          ["How to try it", "Identical spare unit first", "The spare takes the risk, not the live controller"],
+          ["Which account", "Temporary read-only account for the window", "The scan needs to read, not to change"],
+          ["What to have ready", "Known good program and settings copy", "A quick restore if a unit stops"]
+        ]
+      },
+      "steps": [
+        "The spare takes the probe first, and it answers without a fault.",
+        "The window is booked for a low-demand shift, with the plant owner and the vendor on call.",
+        "The scan runs with the temporary account and stops at the ports the team listed.",
+        "The temporary account expires, and the scan result goes into the register with the window and the test."
+      ]
+    },
+    "trap": {
+      "wrong": "Night is the best time to scan, because nobody is on site to be disturbed.",
+      "why": "A quiet site has nobody to stop the scan and nobody to act when a controller stalls. Scan in a booked window with the plant owner present, whatever the hour."
+    },
+    "checkIds": ["so1-5-4-mcq-003", "so1-5-4-mcq-013", "so1-5-4-mcq-014", "so1-5-4-mcq-015", "so1-5-4-mcq-020"]
+  },
+  {
+    "id": "so1-5-triage-and-verify",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Triage, verification and exposure",
+    "objectiveIds": ["5.4"],
+    "meaning": [
+      "A scan produces more findings than a plant can fix. Triage decides the order, and verification decides whether a finding is real here.",
+      "A plant asset scores by what a fault does to people and to the process, not by the number alone."
+    ],
+    "rule": [
+      "When two findings hold the same score, the open path decides. A device that a reachable path can touch comes first.",
+      "A flaw that attackers already use, on a path that reaches the device, leads the queue. A high score with no path can wait.",
+      "Impact on the process beats a higher score. A dosing fault can injure people or spoil the water, so a 6.5 on a dosing controller leads a 9.8 on a historian.",
+      "Verify on the device before you raise the work. Read the running version and capture the service traffic, so the finding rests on the unit and not on the scanner alone.",
+      "A port that no allowed path reaches is not a live exposure. Record that the finding is blocked on that path, and recheck it when the rules change.",
+      "A library that the build never loads is a real flaw that is not reachable. Keep the finding open with a note, and recheck it after any change to the build.",
+      "Close a finding as a false positive only when the scan was wrong. A reachable flaw behind a temporary rule stays open with the rule recorded."
+    ],
+    "example": {
+      "intro": "One scan leaves four findings on four plant assets.",
+      "table": {
+        "caption": "Four findings and the order they take",
+        "head": ["Finding", "Evidence", "Order"],
+        "rows": [
+          ["Dosing controller, score 6.5", "Known exploited, open path, harm to people", "First"],
+          ["Historian, score 9.8", "Open path, data only", "Second"],
+          ["Server port behind a blocking rule", "No allowed path reaches it", "Recorded as blocked"],
+          ["Library that the build never loads", "Affected code is not reachable", "Open with a note"]
+        ]
+      },
+      "steps": [
+        "The analyst checks the path to each asset before the score.",
+        "The dosing controller leads, because a fault there can hurt people.",
+        "The blocked port is recorded with its path, and the team rechecks it when the rule changes.",
+        "The unused library stays open with a note, so a later build change brings it back for review."
+      ]
+    },
+    "trap": {
+      "wrong": "The highest score always comes first, so the historian leads the dosing controller.",
+      "why": "A score describes the flaw, not the plant. A dosing fault can injure people, so the lower score on the controller leads while the higher score on the historian waits."
+    },
+    "checkIds": ["so1-5-4-mcq-007", "so1-5-4-mcq-009", "so1-5-4-mcq-010", "so1-5-4-mcq-011", "so1-5-4-mcq-012"]
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "so1-6-plan-playbook-runbook",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Plan, playbook and runbook",
+    "objectiveIds": ["6.3"],
+    "meaning": [
+      "Three documents carry the plant through an event. The incident response plan sets the stages, the roles and the calls. A playbook gives the steps for one scenario. A runbook gives the exact steps for one system.",
+      "A plant needs all three. A plan with a phone list leaves the technical steps to be invented while the process is at risk."
+    ],
+    "rule": [
+      "The plan names the stages, the roles, who to call and who may declare an event.",
+      "A playbook holds the steps for one scenario, such as a compromised controller. It names the check of the running program against a known copy. It also names the person who may stop the process and the way to reach vendor support for that model.",
+      "A runbook holds the exact steps to restart one system, such as one pump controller.",
+      "A playbook does not promise a fast return. It gives the team a worked path instead of an invented one.",
+      "A plan must work when the network is down. Keep a printed copy and a copy on an isolated drive. A second copy on the same office server fails with that server.",
+      "The plan covers the control network too. A plan for the business network only leaves the team without the hazards of a stop and without the warning that a controller reboot is not safe."
+    ],
+    "example": {
+      "intro": "A plant holds three documents for a controller event. The table shows what each one answers.",
+      "table": {
+        "caption": "Three documents, three jobs",
+        "head": ["Document", "Holds", "Answers"],
+        "rows": [
+          ["Incident response plan", "Stages, roles, calls, who may declare", "Who leads, and what happens in which order"],
+          ["Playbook for a compromised controller", "The checks and the vendor contact", "What the team does for this scenario"],
+          ["Runbook for pump controller 12", "The restart steps for that unit", "Which switch and which value to check"]
+        ]
+      },
+      "steps": [
+        "The plan sets the frame and names the commander and the safety officer.",
+        "The playbook turns the frame into steps for the one scenario the plant faces.",
+        "The runbook gives the operator the exact restart order for one device.",
+        "Copies sit on paper and on an isolated drive, because the network may be the thing that failed."
+      ]
+    },
+    "trap": {
+      "wrong": "A plan with a tested call tree is enough, because the team knows the plant.",
+      "why": "Under stress a team invents technical steps. A playbook fixes the order of the checks, and a runbook fixes the exact restart steps for one device."
+    },
+    "checkIds": ["so1-6-3-mcq-001", "so1-6-3-mcq-010", "so1-6-3-mcq-016", "so1-6-3-mcq-022"]
+  },
+  {
+    "id": "so1-6-exercise-types",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Exercises that measure the response",
+    "objectiveIds": ["6.3"],
+    "meaning": [
+      "An exercise shows what the plan does under pressure. Each kind of exercise measures a different thing, so a plant uses more than one.",
+      "The choice of people in the room matters as much as the scenario. A session without plant staff judges no hazard."
+    ],
+    "rule": [
+      "A tabletop exercise (TTX) talks through a scenario at a table for an hour or two. Nothing runs on the live process. It tests decisions, not timing.",
+      "A simulation puts staff at their real posts. It gives the clearest measure of how long the team needs to answer an event.",
+      "A purple team exercise runs the plant defenders and an outside attack team side by side against a lab copy of the control system. The aim is to see whether the plant detects the staged attack.",
+      "Run a step that may stop a controller on a lab copy of the controller and program, not on a live unit.",
+      "Pick the scenario from recent reports about the devices the plant runs. A generic script teaches little.",
+      "A session with the security team only leaves out the judge of plant hazards and process impact. Operators and the safety officer must join.",
+      "A useful TTX uses the plant's own assets and paths. An eight-hour session or a run on the live control system adds cost and risk, not value.",
+      "A plant with many new operators each year exercises more often, for the shifts and the new staff."
+    ],
+    "example": {
+      "intro": "One plant runs three exercises in a year. The table shows what each one measures.",
+      "table": {
+        "caption": "Three exercises and their measures",
+        "head": ["Exercise", "Setting", "What it measures"],
+        "rows": [
+          ["Tabletop with operators and the safety officer", "A meeting table, no live process", "Whether the decisions and the roles hold"],
+          ["Simulation with staff at their posts", "The real control room", "How long the team needs to answer"],
+          ["Purple team on a lab copy", "A copy of the control system", "Whether the plant detects a staged attack"]
+        ]
+      },
+      "steps": [
+        "The tabletop finds the gaps in the decisions, at low cost and with no risk to the process.",
+        "The simulation puts a clock on the work and shows where the delay sits.",
+        "The purple team tests the detection, not the plan, and shows which alerts never fire.",
+        "Each exercise ends with findings that carry an owner and a due date."
+      ]
+    },
+    "trap": {
+      "wrong": "A tabletop gives a fair measure of how long the response takes.",
+      "why": "A tabletop has no clock on real work and no live systems. Only a simulation with staff at their posts measures the time to answer."
+    },
+    "checkIds": ["so1-6-3-mcq-002", "so1-6-3-mcq-003", "so1-6-3-mcq-004", "so1-6-3-mcq-011", "so1-6-3-mcq-019"]
+  },
+  {
+    "id": "so1-6-preparation-that-pays",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Preparation that pays during an event",
+    "objectiveIds": ["6.3"],
+    "meaning": [
+      "Most of the response is built before the event. A few preparations shorten the worst hours more than any tool.",
+      "The aim is to remove delay and to remove ways in. Both come from routine work that a plant can do in a quiet week."
+    ],
+    "rule": [
+      "Rank the hardening work by the high-value asset list and its process impact, not by the age of the office computers.",
+      "Remove what the plant no longer uses: old modem lines and unused remote paths. Each one is a way in, so removal cuts the attack surface.",
+      "Record where each approved program copy is held, and prove during an exercise that the team can reach it.",
+      "Set the clocks from one time source and keep logs long enough to build a timeline. Disagreeing clocks stall an investigation.",
+      "Give the shift supervisor the authority to stop a unit when safety is at risk. A pre-approved stop removes the delay of a phone chain at three in the morning.",
+      "Turn exercise findings into work with an owner, a due date and a later check that the fix holds.",
+      "Keep an inventory that names the owner of each device, and test the call tree every quarter."
+    ],
+    "example": {
+      "intro": "A plant closes four gaps found in one exercise. The table shows the fix and the effect.",
+      "table": {
+        "caption": "Four gaps and their fixes",
+        "head": ["Gap found", "Fix", "Effect"],
+        "rows": [
+          ["The approved program copies could not be found", "Record where each copy is held and prove the team can reach it", "The team rebuilds a controller without a vendor call"],
+          ["The call tree named a manager who had left", "Review and test the call tree every quarter", "The first call reaches a person who answers"],
+          ["The clocks disagreed by eight minutes", "Set one time source and keep logs longer", "The timeline holds together"],
+          ["The supervisor needed a manager to stop a unit", "Pre-approve the shift supervisor to stop a unit when safety is at risk", "The safe stop starts at once"]
+        ]
+      },
+      "steps": [
+        "The copies matter most, because a controller without a verified program cannot be rebuilt.",
+        "The call tree is checked by a test call, not by a read of the list.",
+        "The clock work is cheap and saves the investigation from a false timeline.",
+        "The stop authority is written down, so the supervisor does not wait for a phone call."
+      ]
+    },
+    "trap": {
+      "wrong": "A finding is closed when it is written in the exercise report.",
+      "why": "A written finding changes nothing. It needs an owner, a date and a check that the change holds in the next exercise."
+    },
+    "checkIds": ["so1-6-3-mcq-005", "so1-6-3-mcq-006", "so1-6-3-mcq-013", "so1-6-3-mcq-015", "so1-6-3-mcq-018"]
+  }
+]

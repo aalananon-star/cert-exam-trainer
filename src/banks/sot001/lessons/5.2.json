@@ -1,0 +1,132 @@
+[
+  {
+    "id": "so1-5-which-record-answers",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Which record answers the question",
+    "objectiveIds": ["5.2"],
+    "meaning": [
+      "A plant holds many record types: process logs, network logs, host logs, sign-in logs and alarms. Each one answers a different question.",
+      "An analyst who names the question first saves time. The record follows from the question, not the other way round."
+    ],
+    "rule": [
+      "A function code log records each download to a controller, with the time, the host that sent it and the version written. It proves that a program was replaced.",
+      "A firewall session log shows that a path was used. It holds addresses and ports, and no payload, so it cannot show the values that were written.",
+      "A full packet capture from a mirror port keeps the payload. Only the capture lets the analyst read the values inside a write to a controller.",
+      "A sign-in and accounting log on a jump host ties each session to the account that opened it. The authentication, authorization and accounting (AAA) log of a plant system does the same.",
+      "The screen audit trail of a human-machine interface (HMI) shows what an operator did at the panel. The session and code logs show what came through a host or through logic.",
+      "A set point that changed with no screen action came from a session or from the program. Compare the session log and the code log for that minute.",
+      "To name the person who moved a set point, read the session log for the engineering host together with the HMI audit trail. One names the account and the other shows the path."
+    ],
+    "example": {
+      "intro": "A dosing pump changed behavior during a maintenance visit. Four questions come to the analyst.",
+      "table": {
+        "caption": "Four questions and the record that answers each one",
+        "head": ["Question", "Record", "What it shows"],
+        "rows": [
+          ["Was the program rewritten?", "Function code log", "The download, the host and the new version"],
+          ["What value was written?", "Packet capture from a mirror port", "The payload of the write"],
+          ["Which account opened the session?", "Sign-in log of the jump host", "The named account and the time"],
+          ["Did someone touch the panel?", "HMI audit trail", "Each screen action with its time"]
+        ]
+      },
+      "steps": [
+        "The function code log shows a download at 14:02 from the engineering workstation, which no work order covers.",
+        "The capture taken at the same minute holds the write, so the analyst reads the new set point.",
+        "The jump host log names the account that reached the workstation, and the HMI trail shows that no one touched the panel.",
+        "The three records together put the change on one account at one minute, and the analyst can now ask its owner why."
+      ]
+    },
+    "trap": {
+      "wrong": "The firewall log shows the session to the controller, so it proves what was written.",
+      "why": "A session log holds addresses, ports and a time. It does not hold the payload, so it cannot show the value. Read the capture for the payload and the code log for the download."
+    },
+    "checkIds": ["so1-5-2-mcq-001", "so1-5-2-mcq-006", "so1-5-2-mcq-008", "so1-5-2-mcq-013", "so1-5-2-mcq-021"]
+  },
+  {
+    "id": "so1-5-tune-keep-coverage",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Tune a rule without losing coverage",
+    "objectiveIds": ["5.2"],
+    "meaning": [
+      "A noisy rule trains staff to ignore alerts. A silent rule hides an attack. Tuning moves a rule between those two failures without losing the traffic it must catch.",
+      "Good tuning is narrow and proven. It cuts the known cause of the noise and keeps a test that shows the rule still fires on a real event."
+    ],
+    "rule": [
+      "Find the cause of the noise first. A reporting tool that writes at each shift change is a known cause. The rule gets a narrow exception for that one tool and stays on for every other write.",
+      "A narrow exception beats a wide one. The rule can name one host, one account or one service, so the rest of the plant keeps its cover.",
+      "Disabling a rule removes its only job. The sensor still sees the traffic, but the warning is gone, and the plant loses its notice of a real write along that path.",
+      "Raising a threshold to its maximum hides an attack under the noise. Instead, narrow the rule to the writes it should catch, then send a test write that must still fire the rule.",
+      "A network performance monitoring (NPM) baseline belongs to each shift. Traffic that is normal at 06:00 may be a departure at 22:00, so alert on a shift that leaves its own pattern.",
+      "A repeat alarm that carries no action damages the alarm system. One alarm repeats 200 times a shift, so the operator silences the whole group and misses a real one. Remove the cause of the repeat.",
+      "After any tune, prove the rule still works. A test write keeps the coverage visible, and the test result belongs in the case record."
+    ],
+    "example": {
+      "intro": "A control-zone signature fires on the operator's own reporting tool at every shift change.",
+      "table": {
+        "caption": "Three fixes and what each one costs",
+        "head": ["Fix", "Effect on noise", "Effect on coverage"],
+        "rows": [
+          ["Add a narrow exception for the one reporting tool", "Noise drops to near zero", "The rule still fires on every other write"],
+          ["Turn the rule off", "Noise stops", "Every real write on that path goes unseen"],
+          ["Raise the threshold to its maximum", "Fewer alerts", "A slow or small attack hides under the limit"]
+        ]
+      },
+      "steps": [
+        "The analyst reads the sensor log and finds that all 30 hits come from the same host and the same service.",
+        "The narrow exception names that host and that service, so the writes behind it stop raising an alert.",
+        "A test write from a different host still fires the rule, which proves the coverage stayed.",
+        "The result and the reason go into the tuning record, so the next analyst does not undo the change."
+      ]
+    },
+    "trap": {
+      "wrong": "Turning a noisy rule off is a safe way to stop the false alarms.",
+      "why": "The rule was the only warning on that path. A disabled rule still sees the traffic and reports nothing, so the plant has no notice of a real write. Tune the rule and prove it still fires."
+    },
+    "checkIds": ["so1-5-2-mcq-003", "so1-5-2-mcq-004", "so1-5-2-mcq-016", "so1-5-2-mcq-018", "so1-5-2-mcq-020"]
+  },
+  {
+    "id": "so1-5-check-data-first",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Check the data before you trust it",
+    "objectiveIds": ["5.2"],
+    "meaning": [
+      "Two tools can report the same event with different times. An account can carry the actions of three people. A sensor can report a value that came from a fault, not from the process.",
+      "The analyst checks the record before acting on it. A wrong time, a shared account or a bad sensor sends the whole investigation the wrong way."
+    ],
+    "rule": [
+      "Check the clock offsets before you build a timeline. Switch logs and controller logs that differ by 90 minutes put events in the wrong order, and one event appears to follow something it started.",
+      "Rank by harm, not by volume. An alert on a safety system comes before a repeat count, because the safety layer is the last barrier before injury.",
+      "Let an automated playbook do the reading. Stop it before any step that changes a controller, a set point or a valve, and give that step to the plant operator.",
+      "Know what a shared account costs. Three operators on one sign-in give every action the same name, so an investigation cannot tie an action to a person.",
+      "Test the data from a sensor before you use it. A clock that runs 40 minutes behind puts the reading at the wrong moment. A reading that jumps each time a nearby motor starts comes from electrical noise, not from the process.",
+      "A detail that a person finds has no rule behind it. A scheduled task that no work order explains is such a detail, and the team must record how it was found and what it means.",
+      "Keep enough history. A plant often learns of an intrusion months after it began, and the old logs are the only timeline left."
+    ],
+    "example": {
+      "intro": "Two records describe one write to a controller. The analyst must decide which one to trust.",
+      "table": {
+        "caption": "Two sources, one event",
+        "head": ["Source", "What it says", "Check before use"],
+        "rows": [
+          ["Control-zone switch log", "The write left the engineering host at 09:12", "Whether its clock matches the controller clock"],
+          ["Controller code log", "The new version arrived at 10:42", "Whether the offset is 90 minutes or a real gap"],
+          ["Flow sensor trend", "The reading jumps with a nearby motor", "Whether the jump is process or electrical noise"]
+        ]
+      },
+      "steps": [
+        "The analyst compares the two clocks and finds a 90-minute offset, so the two records describe the same minute.",
+        "The corrected timeline puts one write at 09:12, not two writes 90 minutes apart.",
+        "The flow reading is set aside for the timeline until the motor fault is cleared, because its value is not the process value.",
+        "The finding goes into the case with the offset and the sensor fault recorded."
+      ]
+    },
+    "trap": {
+      "wrong": "The alert with the most repeats or the newest source deserves the first look.",
+      "why": "Volume and age say nothing about harm. A single alert on a write to a safety system outranks a repeat count, because it can lead to injury."
+    },
+    "checkIds": ["so1-5-2-mcq-005", "so1-5-2-mcq-009", "so1-5-2-mcq-010", "so1-5-2-mcq-017", "so1-5-2-mcq-022"]
+  }
+]

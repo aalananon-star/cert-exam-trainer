@@ -1,0 +1,133 @@
+[
+  {
+    "id": "so1-5-media-at-the-gate",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Removable media at the gate",
+    "objectiveIds": ["5.5"],
+    "meaning": [
+      "A removable drive carries files into a plant that has no other way in. It also carries code, and a plant cannot patch the controller that reads it.",
+      "The plant controls media at the boundary: it scans the drive, limits which drives may enter and blocks the ports that a drive could use."
+    ],
+    "rule": [
+      "Scan the drive before any plant device reads it. The scan comes first, and the copy, the label and the plug come after.",
+      "Keep the scanning kiosk outside the control network. The kiosk sits between the outside world and the plant zones, so a bad file never reaches a controller.",
+      "Move a vendor update to a plant device after the scan. A plant laptop with only the update on it keeps the vendor software out of the rest of the plant.",
+      "A port blocker is a physical insert that stops a plug from reaching the port. A drive cannot connect to a blocked port, and the blocker needs no network or software.",
+      "An unlabelled drive is an unknown item. Give it to security and scan it away from plant equipment, so the team learns where it came from and keeps the evidence.",
+      "When a controller cannot take a patch, limit which media may touch it. A manager signs for each drive, and the plant records who approved it.",
+      "Keep a route for files that does not use a drive. An approved transfer folder or a plant file share moves a small file while the media ban stays in force."
+    ],
+    "example": {
+      "intro": "A vendor arrives with a laptop and a drive to update one workstation.",
+      "table": {
+        "caption": "Four items at the gate and the control for each",
+        "head": ["Item", "Control", "Reason"],
+        "rows": [
+          ["Vendor laptop", "Scan at the kiosk, then use a plant laptop", "The vendor device never joins the control zone"],
+          ["Removable drive", "Scan before any plant device reads it", "A bad file never reaches a controller"],
+          ["Controller port", "Port blocker on the socket", "A drive cannot connect at all"],
+          ["Drive found in a cabinet", "Hand to security, scan off site", "Unknown media stays away from plant gear"]
+        ]
+      },
+      "steps": [
+        "The kiosk scans the vendor laptop and the drive before either one touches the plant.",
+        "The update moves to a plant laptop, and the vendor laptop stays outside the zone.",
+        "The port on the controller keeps its blocker, so no spare drive can be plugged in during the visit.",
+        "The unlabelled drive from the cabinet goes to security, and the team records where it was found."
+      ]
+    },
+    "trap": {
+      "wrong": "A scan at the kiosk is enough, so a vendor laptop may then join the plant network.",
+      "why": "A scan checks the files that were on the device at that moment. The vendor laptop can still carry tools, accounts and updates of its own, so the plant moves the approved file to a plant device."
+    },
+    "checkIds": ["so1-5-5-mcq-001", "so1-5-5-mcq-002", "so1-5-5-mcq-003", "so1-5-5-mcq-014", "so1-5-5-mcq-015"]
+  },
+  {
+    "id": "so1-5-media-records-and-protection",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Track, protect, sanitize, read safely",
+    "objectiveIds": ["5.5"],
+    "meaning": [
+      "A drive without a record cannot be traced. A lost laptop without encryption gives up its files. A drive that moves between zones carries old data into a stricter place.",
+      "Four habits cover these risks: a trace, a lock, a wipe and a safe way to read a disk."
+    ],
+    "rule": [
+      "Trace a drive by its serial number and the person who signed it in. The serial names the exact item, and the person ties it to a time and an owner.",
+      "Keep approved media in a locked cabinet in the control room. The lock limits who can take a drive, and one place holds the sign-out record.",
+      "Compare the count of drives that were scanned with the count that were signed in. A gap shows a drive that entered without a scan.",
+      "Encrypt the drive of a laptop that holds plant data. If the laptop is lost, the encryption stops the files from being read.",
+      "Sanitize a drive before it moves to another zone. The wipe removes the old data, so a file from a looser zone cannot appear in a stricter one.",
+      "Use a write blocker to read a disk taken from a plant device. A write blocker allows reads and refuses every write, so the source stays as it was found.",
+      "Keep the media rules measured. A high rate of failed scans and unlabelled drives in cabinets both show that the rules are not working in practice."
+    ],
+    "example": {
+      "intro": "A media custodian closes the week on one plant.",
+      "table": {
+        "caption": "Four records from one week",
+        "head": ["Record", "Value", "What it shows"],
+        "rows": [
+          ["Drives signed in", "18", "What entered the plant"],
+          ["Drives scanned at the kiosk", "16", "Two drives entered without a scan"],
+          ["Drives sanitized on return", "17", "One drive came back and was not wiped"],
+          ["Unlabelled drives found", "2", "The label rule is not followed"]
+        ]
+      },
+      "steps": [
+        "The custodian compares the two counts and finds two drives that skipped the kiosk.",
+        "The sign-in log names the people who carried them, so the follow-up has a name and a time.",
+        "The drive that came back without a wipe is cleaned before it can move to another zone.",
+        "The two unlabelled drives show that the rules need a review, not just a reminder."
+      ]
+    },
+    "trap": {
+      "wrong": "A drive that comes back to the control room is safe to reuse, because it never left the plant.",
+      "why": "A drive that went to a vendor bench or a looser zone can come back with files. Sanitize it on return, so old data cannot cross into a stricter zone."
+    },
+    "checkIds": ["so1-5-5-mcq-005", "so1-5-5-mcq-006", "so1-5-5-mcq-007", "so1-5-5-mcq-008", "so1-5-5-mcq-009"]
+  },
+  {
+    "id": "so1-5-portable-and-calibration",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Tablets and calibration equipment",
+    "objectiveIds": ["5.5"],
+    "meaning": [
+      "A plant now runs portable devices that are not drives: tablets on the wireless network, calibration laptops that touch sensors and phones that carry plant pictures.",
+      "These devices join the plant with an operating system of their own, so the plant checks them before they connect and logs what they do."
+    ],
+    "rule": [
+      "Check a tablet before it joins the plant wireless network. A posture check reads the patch level and the security app, and it refuses a device that fails.",
+      "Treat calibration equipment as a risk. It often runs an old operating system, and its vendor decides when it is updated, so the plant cannot patch it on its own schedule.",
+      "Give a contractor a plant device that holds only the tool. The contractor software stays off the rest of the plant, and the plant controls the build.",
+      "Turn autorun off on engineering workstations. With autorun off, a drive cannot start a program by itself when it is plugged in.",
+      "Read the endpoint agent log for portable device events. The agent records the drive that connected and the file that was copied, which a firewall log cannot show.",
+      "Write the handling steps into a procedure. The procedure says how to scan, move and store a calibration device, so each technician does the same thing.",
+      "Plan for a lost device. Encryption protects the files, and the endpoint agent shows whether data left the plant on the device."
+    ],
+    "example": {
+      "intro": "A calibration visit brings a laptop, a tool and a tablet into one plant.",
+      "table": {
+        "caption": "Three devices and the control for each",
+        "head": ["Device", "Control", "Reason"],
+        "rows": [
+          ["Calibration laptop", "Plant device with only the tool", "The vendor software stays off the plant network"],
+          ["Old calibration tool", "Procedure, scan and a separate device", "The plant cannot patch its old operating system"],
+          ["Engineer tablet", "Posture check before it joins the wireless network", "A device without patches is refused"]
+        ]
+      },
+      "steps": [
+        "The procedure names the scan step and the separate device for the old tool.",
+        "The contractor runs the tool from the plant device, so no vendor laptop touches a sensor port.",
+        "The tablet passes its posture check, which reads the patch level and the security app.",
+        "The endpoint agent records the files that moved, so the plant can show what left on the device."
+      ]
+    },
+    "trap": {
+      "wrong": "Calibration equipment is safe, because it only reads a sensor.",
+      "why": "Calibration equipment is a computer that runs an old operating system and connects to plant ports. It can carry a flaw the plant cannot patch, so it gets the same checks as any other portable device."
+    },
+    "checkIds": ["so1-5-5-mcq-010", "so1-5-5-mcq-012", "so1-5-5-mcq-016", "so1-5-5-mcq-017", "so1-5-5-mcq-018"]
+  }
+]

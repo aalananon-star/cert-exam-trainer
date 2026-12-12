@@ -1,0 +1,132 @@
+[
+  {
+    "id": "so1-2-risk-register-levels",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "The risk register, risk levels and critical systems",
+    "objectiveIds": ["2.2"],
+    "meaning": [
+      "A risk register is the working list of the risks that a security program has found. Each entry names the risk, the asset it touches, the owner, its rating and the treatment that the team plans. The register turns a pile of findings into a list of work that someone answers for.",
+      "A risk level is a short label, such as low, medium, high or critical, for a risk that a team has compared with the other risks of the plant. The label is only useful when it sets order: the largest risk gets attention and money first."
+    ],
+    "rule": [
+      "A register entry holds more than a title. It names the asset, the fault or threat, the possible effect, the likelihood and the consequence, the owner, the treatment and the date when the team will look again.",
+      "A rating scale orders the work. The team rates every risk with the same scale, then takes the entries at the top first. A scale that gives every risk the same treatment and the same date does no work at all.",
+      "The plant also rates the systems themselves. A critical system holds a safety function, a large part of production or a service that many people need.",
+      "A criticality rating changes three things at once: how strict the controls are, how often the team tests them, and how fast the system must come back after a loss. The rating does not follow the price of the system.",
+      "Each critical system needs a named owner. The owner accepts the risk of that system and approves its changes, because that person answers for how the system runs. The security team advises and checks, and does not take that duty.",
+      "A register stays useful only when it changes. A new path, a new device or a new vendor adds an entry. A closed fault leaves a record of what was done and who checked it."
+    ],
+    "example": {
+      "intro": "A water utility keeps four entries in its risk register after an assessment.",
+      "table": {
+        "caption": "Four register entries",
+        "head": ["Risk", "Asset", "Level", "Owner"],
+        "rows": [
+          ["Unpatched remote support path from a vendor", "Plant firewall and vendor laptop", "Critical", "Plant engineering manager"],
+          ["Shared account on the operator station", "Workstation on the line", "High", "Line supervisor"],
+          ["Spare parts held without firmware records", "Store cupboard", "Medium", "Stores lead"],
+          ["Visitor badges kept after the visit", "Site gate", "Low", "Site security lead"]
+        ]
+      },
+      "steps": [
+        "The team rates all four risks with one scale, so the levels are comparable.",
+        "The remote support path sits first, because a fault there could reach a controller and stop the plant.",
+        "Each entry names a person who answers for the risk, so no entry waits for an unnamed team.",
+        "The team sets a review date for each entry, so the register does not go stale."
+      ]
+    },
+    "trap": {
+      "wrong": "A risk register is a list of every device on the plant network, so the team can count assets.",
+      "why": "A device list is an asset inventory. The register records risks, with an owner, a rating and a planned treatment. The two lists support each other, but one cannot replace the other."
+    },
+    "checkIds": ["so1-2-2-mcq-001", "so1-2-2-mcq-002", "so1-2-2-mcq-008", "so1-2-2-mcq-014"]
+  },
+  {
+    "id": "so1-2-maturity-benchmarks-roadmap",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Maturity, benchmarks, the road map and measures",
+    "objectiveIds": ["2.2"],
+    "meaning": [
+      "A security program needs a starting point and a plan. A maturity assessment gives the starting point, a benchmark shows where the plant sits against its peers, and a road map turns the gaps into ordered work.",
+      "The program also needs measures. A measure that shows coverage and resolution tells leadership whether the program reduces risk. A count of switched-on controls does not."
+    ],
+    "rule": [
+      "A maturity assessment compares current practice with a framework and lists the gaps. It gives a baseline and the gaps to close, not a guarantee and not a list of every open fault on the network.",
+      "A benchmark compares the team with peer plants in the same sector. Use it to find where the team sits and to set a target that the team can reach. Do not copy a peer patch window without a review, and do not use the peer list in place of the register.",
+      "A road map orders the gaps by risk and by dependency, over several phases. It states what comes first, what waits for another fix, and who owns each phase. A road map with no dates and no owners is only a list.",
+      "A measure needs a baseline, a target and a trend. The share of assets in the register, the share of critical findings closed in the agreed time and the number of repeat findings all show how the program behaves over time.",
+      "Listen to the trend, not one number. A count of rules in a firewall or a count of controllers in a plant says what the plant holds, not how well the program works.",
+      "A program is maturing when accepted risks have owners and review dates, and when its own measures set the next road map items. A policy copied from another company, or a register that takes no new entries, shows the opposite."
+    ],
+    "example": {
+      "intro": "A utility finishes a maturity assessment and holds 40 gaps.",
+      "table": {
+        "caption": "From gap to road map",
+        "head": ["Gap", "Risk link", "Phase", "Measure"],
+        "rows": [
+          ["No tested restore for the historian", "Loss of process records", "Phase 1", "Share of restores tested in the quarter"],
+          ["Remote support path without approval", "Reach to a controller", "Phase 1", "Share of remote sessions reviewed"],
+          ["No inventory for spare controllers", "Unknown firmware in the store", "Phase 2", "Share of spares with firmware records"],
+          ["Training given once at hire", "Slow report of a strange device", "Phase 3", "Share of crews trained this year"]
+        ]
+      },
+      "steps": [
+        "The team reads the 40 gaps and groups them by the risk each one lowers.",
+        "The two gaps that reach a controller or the safety of the plant go into phase 1.",
+        "A gap that needs the new inventory first waits for it, so the phases reflect dependency.",
+        "Each phase names one measure, so leadership can see the effect and not only the effort."
+      ]
+    },
+    "trap": {
+      "wrong": "A program is mature when it owns the most controls.",
+      "why": "The number of controls says how much the plant bought, not how well it works. Maturity shows in tested controls, owned accepted risks, measures that drive the plan, and gaps that close between audits."
+    },
+    "checkIds": ["so1-2-2-mcq-003", "so1-2-2-mcq-004", "so1-2-2-mcq-005", "so1-2-2-mcq-012", "so1-2-2-mcq-022"]
+  },
+  {
+    "id": "so1-2-roles-documents-agreements",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Roles, documents and agreements",
+    "objectiveIds": ["2.2"],
+    "meaning": [
+      "A program needs to say who decides, who does the work, who is asked before a decision and who is told after it. It also needs documents that say what the rule is, and agreements that say what a vendor will deliver.",
+      "Clear roles and clear documents remove the common failure: two teams each think the other one owns the risk, and no one owns it."
+    ],
+    "rule": [
+      "A responsible, accountable, consulted and informed (RACI) chart gives each activity four labels. One person is responsible for the work and one person is accountable for the result.",
+      "Exactly one role is accountable for an activity. If two people are accountable, no one is. The team that does the work can be responsible, and still not be accountable for the outcome.",
+      "Consulted means the person gives input before the decision. Informed means the person hears about the decision after it. A plant engineer who must be asked about a change is consulted, not informed.",
+      "A policy states management intent and the rules that apply across the plant. A standard sets the measurable requirement that meets the policy. A standard operating procedure gives the steps for one task, such as scanning a drive at the plant kiosk.",
+      "The document owner approves a change to a standard, and consults the owners of the systems that the change affects. A technician, a vendor or an outside auditor does not approve it alone.",
+      "Agreements carry the commercial side. A master service agreement (MSA) holds the general terms, a statement of work (SOW) holds the deliverables and timeline for one job, and a service-level agreement (SLA) holds the response times.",
+      "An internal SLA binds two teams of the same company, such as the security team and the operations team. An external SLA binds the plant and a supplier. A memorandum of understanding (MOU) records an intent to work together, with no payment and no enforceable service level."
+    ],
+    "example": {
+      "intro": "A plant signs a support contract for its control network, then writes the roles for the work.",
+      "table": {
+        "caption": "Four roles in one upgrade",
+        "head": ["Role", "Who", "What they do"],
+        "rows": [
+          ["Responsible", "Vendor engineer", "Performs the upgrade and records the result"],
+          ["Accountable", "Plant engineering manager", "Accepts the risk and answers for the outcome"],
+          ["Consulted", "Process owner", "Gives input before the window is booked"],
+          ["Informed", "Shift crews", "Hears the plan and the outcome"]
+        ]
+      },
+      "steps": [
+        "The MSA sets the general terms, and the SOW names this upgrade and its date.",
+        "The RACI chart names one accountable person, so the decision has an owner.",
+        "The process owner is consulted before the window, because the change touches production.",
+        "The crews are informed, so they know what will stop and when."
+      ]
+    },
+    "trap": {
+      "wrong": "The security team is accountable for every control risk in the plant, because it runs the security program.",
+      "why": "The security team advises and checks. The system owner or the process owner accepts the risk of the system that they run, and approves its changes. A security team that takes every acceptance leaves no one who answers for the process."
+    },
+    "checkIds": ["so1-2-2-mcq-006", "so1-2-2-mcq-007", "so1-2-2-mcq-009", "so1-2-2-mcq-016", "so1-2-2-mcq-018"]
+  }
+]

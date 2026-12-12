@@ -1,0 +1,141 @@
+[
+  {
+    "id": "so1-3-indicator-types",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "Indicator types and what lasts",
+    "objectiveIds": ["3.4"],
+    "meaning": [
+      "An indicator is one fact that shows an attack or leaves a trace of it. A file hash, a domain name, an account name and a registry key are all indicators.",
+      "Indicators differ in how long they stay useful. An address changes in minutes. A habit of behavior can last for years."
+    ],
+    "rule": [
+      "A single value is an atomic indicator: a file hash, an address, a domain name, a registry key or an account name. It is easy to check and easy for the attacker to change.",
+      "A tactic, technique and procedure (TTP) is a sequence. A scan, then a stolen vendor account, then a program download to a controller is a TTP. It describes how the attacker works.",
+      "A TTP lasts longer than an address. It survives new infrastructure, and it stays useful when addresses and files change. That is why a TTP is the better base for a detection rule.",
+      "A file hash works in a plant with no internet path. Match files on removable media and engineering laptops against it. Do not send it to a web proxy search, because the plant has no web path to search.",
+      "A domain name matters only where a domain name lookup can happen. Use it on the office and boundary side, not inside the plant, and do not discard it, because the office side still resolves names.",
+      "An account name points at sign-in records. For an account like `svc_backup`, look first in the sign-in logs of jump hosts and human-machine interfaces (HMIs).",
+      "A new Run key that starts a program at every logon is a host-based indicator. So is a running process that is not in the plant's approved baseline. That second case most likely means unauthorized code on the host.",
+      "A missing log is an indicator too. When the historian log for one shift is absent while the process kept running, suspect log tampering or a collection failure before any other cause.",
+      "Name the type before you search. The type tells you where to look, and where you look decides whether you find it."
+    ],
+    "example": {
+      "intro": "A plant receives four indicators from different sources.",
+      "table": {
+        "caption": "Four indicators and where each one fits",
+        "head": ["Indicator", "Type", "Where to look"],
+        "rows": [
+          ["A file hash", "Atomic, file", "Removable media and engineering laptops"],
+          ["A domain name", "Atomic, network", "Office and boundary name lookup"],
+          ["An account name", "Atomic, identity", "Sign-in logs on jump hosts and HMIs"],
+          ["Scan, stolen account, download", "TTP", "Session, flow and program change records"]
+        ]
+      },
+      "steps": [
+        "The team sorts the four items by type first.",
+        "It searches the plant side for the hash, because the plant has no web path.",
+        "It searches the office side for the domain name.",
+        "It hunts the TTP across the three record types, because the sequence matters more than any one value."
+      ]
+    },
+    "trap": {
+      "wrong": "A file hash is useless at a plant with no internet, because the team cannot look it up online.",
+      "why": "A lookup is only one use of a hash. The team can match the hash against files on portable drives and engineering laptops inside the plant. The hash needs no internet connection to work."
+    },
+    "checkIds": ["so1-3-4-mcq-001", "so1-3-4-mcq-002", "so1-3-4-mcq-015", "so1-3-4-mcq-016", "so1-3-4-mcq-020"]
+  },
+  {
+    "id": "so1-3-intel-sources-feeds",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "Sources, feeds and sharing formats",
+    "objectiveIds": ["3.4"],
+    "meaning": [
+      "A defender cannot watch every attacker, so the work is shared. A sector group, a vendor and a national agency each publish what they see.",
+      "The skill is to pick the source that fits the question, and to know what each source cannot give."
+    ],
+    "rule": [
+      "A sector information sharing and analysis center (ISAC) collects reports from member organizations under a trust agreement. It gives early warning of attacks on other plants in the same sector.",
+      "A vendor security advisory feed gives the most direct warning about a flaw in the controllers you run. The vendor wrote the firmware, so the vendor knows the fault.",
+      "A national agency advisory names a group and its indicators. Compare the indicators with your own logs, then monitor the ones that fit. Do not block every listed address at once, because the list may be old or broad.",
+      "A bug bounty program covers the company web portal, not the plant. Expect findings about the portal, not about the ladder logic (the program a controller runs) that drives the process.",
+      "A social media post is a lead, not a finding. Check the claim against vendor and agency sources before the team acts on it.",
+      "A free community feed can list good indicators and still be a poor base for a rule. Its entries may be stale or unverified, and a free feed often updates on no fixed schedule.",
+      "A paid commercial feed usually adds context, curation and support. It gives you who saw the indicator, when, and what it was doing, plus a person to call.",
+      "Match the format to the job. A YARA rule finds variants of a malicious toolkit in collected files. A STIX bundle, a structured package for sharing indicators, carries them between tools, so members can import them without reformatting.",
+      "Write down which source told you what. At review time, the source is how you decide whether to trust the next item from it."
+    ],
+    "example": {
+      "intro": "A water utility picks four sources for one year.",
+      "table": {
+        "caption": "Need, source and what it gives",
+        "head": ["Need", "Source", "What it gives"],
+        "rows": [
+          ["Early warning of attacks on other utilities", "Sector ISAC", "Peer reports under a trust agreement"],
+          ["Warning of a flaw in our controllers", "Vendor advisory feed", "The fault and the fixed firmware"],
+          ["A group that targets our sector", "National agency", "Indicators to compare with our logs"],
+          ["A pattern to find files on drives", "YARA rule", "A match on a toolkit family"]
+        ]
+      },
+      "steps": [
+        "The team lists the four questions it must answer next year.",
+        "It assigns one source to each question and writes the reason.",
+        "It drops the bug bounty from the plant list, because that work covers the portal.",
+        "It keeps the paid feed only if the team can name the question that the free feed failed to answer."
+      ]
+    },
+    "trap": {
+      "wrong": "A free community feed is as good as a paid feed, because both list indicators.",
+      "why": "A list of indicators is the easy part. A paid feed adds context, curation and support, and it keeps a schedule. A free feed can be stale or unverified, so a team that relies on it alone acts on old data."
+    },
+    "checkIds": ["so1-3-4-mcq-003", "so1-3-4-mcq-005", "so1-3-4-mcq-006", "so1-3-4-mcq-010", "so1-3-4-mcq-011"]
+  },
+  {
+    "id": "so1-3-apply-indicators",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "Check an indicator before you act on it",
+    "objectiveIds": ["3.4"],
+    "meaning": [
+      "A feed entry is a claim, not a command. The analyst checks the claim against this plant before a firewall rule or a block changes behavior.",
+      "A fast block can cause an outage. A careful check costs an hour and prevents one."
+    ],
+    "rule": [
+      "Ask how old the entry is. An address seen as a command server ninety days ago is old. Addresses are reassigned, so an old block may hit a customer or a partner.",
+      "Ask whether any plant host can reach the entry. An indicator that no host can reach changes nothing inside the plant, and the action belongs at the boundary or not at all.",
+      "Compare the indicator with plant records before you act. Check the asset inventory for the named host or address, and run a suspicious file in a sandbox away from the plant.",
+      "Act at the boundary between the plant and the office network. Two entries there are worth action. The first is a domain that plant staff resolved for the first time, seen in the proxy logs of the industrial demilitarized zone (IDMZ). The second is an outside address that contacted the IDMZ historian.",
+      "Do not act on an entry seen only on a home user's phone, an address in a marketing email, or the printer's own internal address. None of these reaches the plant.",
+      "A long remote support session is a lead. A session to a controller that stays open for fourteen hours, long after the maintenance window, exceeds the approved window and may hide hands-on changes.",
+      "Record the decision. Write the indicator, the check you ran, the result and the action. A later review needs the reason, not only the rule.",
+      "Review blocks on a schedule. An entry that was right last quarter may be wrong this one, because the address now belongs to someone else."
+    ],
+    "example": {
+      "intro": "A plant receives six indicators before a shift change.",
+      "table": {
+        "caption": "Six indicators and the action for each",
+        "head": ["Indicator", "Check", "Action"],
+        "rows": [
+          ["Domain resolved for the first time in the IDMZ", "Proxy log matches plant staff", "Block at the boundary and find the host"],
+          ["Outside address contacting the historian", "Flow record confirms it", "Block and read the historian session log"],
+          ["Address seen ninety days ago", "Reach limit and age", "Log only, no block"],
+          ["File hash from a vendor", "Match on engineering laptops", "Scan the hosts and the drives"],
+          ["Domain seen only on a home phone", "No plant path", "Note it, take no action"],
+          ["Remote session open fourteen hours", "Compare with the window", "Read the session record"]
+        ]
+      },
+      "steps": [
+        "The analyst sorts the six by age and reach first.",
+        "It drops the two entries with no path to the plant.",
+        "It acts on the two boundary entries, with a log entry for each.",
+        "It reads the long remote session record, because the length exceeds the approved window."
+      ]
+    },
+    "trap": {
+      "wrong": "Block every indicator in a new feed at once, before an attacker can use it.",
+      "why": "A block acts on data you have not checked. An old address may now belong to a customer, and a block can stop a valid service. Check age and reach first, then act on the entries that can touch the plant."
+    },
+    "checkIds": ["so1-3-4-mcq-007", "so1-3-4-mcq-012", "so1-3-4-mcq-018", "so1-3-4-mcq-019", "so1-3-4-mcq-021"]
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "so1-4-determinism-and-timing",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Determinism and the timing of the control loop",
+    "objectiveIds": ["4.1"],
+    "meaning": [
+      "A control loop reads its inputs, runs the control logic and writes its outputs on a repeating cycle. Determinism means the cycle takes the same time on every pass, so the process reacts at a known moment.",
+      "An analyst cares because security tools add delay. A tool that is safe on an office network can make a plant trip a breaker or spoil a batch when it sits in the control path."
+    ],
+    "rule": [
+      "The controller scans its program from top to bottom, then starts again. Each scan has a time budget, for example 50 milliseconds for one process. Logic that overruns the budget changes when the outputs update.",
+      "An inline device sits in the path and inspects every frame before it passes. It adds delay to each frame. An 80 millisecond delay on a 50 millisecond loop breaks the timing rule, so the process responds late.",
+      "A passive tap copies the traffic to a monitor and sends the original on without change. Inspection of that copy adds no delay to the loop. Use it to watch traffic between a programmable logic controller (PLC) and a human-machine interface (HMI).",
+      "Do not put heavy software on the controller itself. A full-disk scanner or a web browser takes processor time from the scan and adds a path for malware.",
+      "Set a fixed scan cycle and watch its timing. A watchdog timer trips when the program overruns. The trip is a safe action, but it stops the process, so an overrun is a real production event.",
+      "Test every inline appliance before it goes live. A slow appliance adds delay, and a strict rule set can block a protocol that the vendor system needs.",
+      "Keep the safe state in view. When a network link fails, a safety function must act on its own, for example stop a conveyor when a gate opens. It must not wait for a message that may never arrive."
+    ],
+    "example": {
+      "intro": "A team wants to watch traffic on the link between a PLC and an HMI. It compares three designs before it installs anything.",
+      "table": {
+        "caption": "Three ways to watch one link",
+        "head": ["Design", "Effect on the loop", "Result"],
+        "rows": [
+          ["Inline prevention appliance", "80 milliseconds on each frame", "The loop overruns and the process trips"],
+          ["Passive tap and monitor", "No delay on the loop", "Traffic is copied and checked off the path"],
+          ["Agent on the PLC", "Takes time from the scan", "Logic slows and the watchdog can trip"]
+        ]
+      },
+      "steps": [
+        "The team measures the scan budget first: one pass must finish inside 50 milliseconds.",
+        "The inline appliance would add 80 milliseconds to each frame, so the team rejects it for this link.",
+        "The agent on the PLC would take processor time from the scan, so the team rejects that too.",
+        "The passive tap copies the traffic and leaves the loop alone, so the team fits the tap and checks the copy on a monitor."
+      ]
+    },
+    "trap": {
+      "wrong": "A security tool that adds a few milliseconds is harmless, because the plant network is fast.",
+      "why": "The limit is the scan cycle, not the speed of the network. Delay that lands inside the loop moves the moment when outputs update, and a loop that misses its budget stops following its logic in time."
+    },
+    "checkIds": ["so1-4-1-mcq-004", "so1-4-1-mcq-010", "so1-4-1-mcq-016", "so1-4-1-mcq-019", "so1-4-1-mcq-020"]
+  },
+  {
+    "id": "so1-4-least-privilege-and-zones",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Least privilege, least functionality and zones",
+    "objectiveIds": ["4.1"],
+    "meaning": [
+      "Two rules limit what a person and a device can do. Least privilege gives an account only the rights its task needs. Least functionality keeps only the services and programs that the device must run.",
+      "The same idea applies to the network. A plant divides its network into zones, and each traffic path between zones passes a documented control."
+    ],
+    "rule": [
+      "Least privilege is about rights on an account. An operator who must watch trend graphs but must not change settings gets read-only rights on that one screen, and nothing more.",
+      "Least functionality is about what runs on the device. An operator terminal that no one uses for file sharing has the file-sharing service removed. The service has no job, so it only adds a way in.",
+      "An engineering workstation programs controllers. A web browser and an office suite on the same machine give malware a path to the programming tools, so remove them.",
+      "Compartmentalization puts each function in its own zone. A safety instrumented system (SIS) on its own network, reachable through one documented gateway, keeps a fault in one area away from the other.",
+      "Segmentation limits the harm of a bad host. A flat network lets a compromised office laptop reach controllers. Zones with an allow list between them keep that laptop away from the plant.",
+      "Defense in depth puts more than one control on the same risk: a zone firewall, an allow list on each controller and a host firewall on the workstation. An attacker must pass every layer.",
+      "Simplicity is a security property. Each extra firewall, proxy and gateway is one more device to patch, one more rule set to read and one more place where a fault hides. Prefer the design you can explain and audit.",
+      "Interoperability is the counterweight. When two systems speak different protocols, choose a protocol both support or one documented gateway between them. Do not bridge the two networks with an open rule set."
+    ],
+    "example": {
+      "intro": "A review of one plant finds four requests. Each request is measured against these rules.",
+      "table": {
+        "caption": "Four requests and the rule they follow",
+        "head": ["Request", "Rule", "Effect"],
+        "rows": [
+          ["Remove the unused file-sharing service", "Least functionality", "One path into the terminal is gone"],
+          ["Give the viewer read-only rights on one screen", "Least privilege", "The account cannot change a setting"],
+          ["Put the safety system behind one gateway", "Compartmentalization", "One documented path to the safety system"],
+          ["Add a zone firewall and host firewalls", "Defense in depth", "An attacker must pass more than one layer"]
+        ]
+      },
+      "steps": [
+        "The reviewer asks what each service and each right is for, then removes what has no job.",
+        "The reviewer asks which parts of the plant must talk, and permits only those paths.",
+        "The reviewer adds a second control on the highest risk paths, so one failure is not enough to reach the controller.",
+        "The reviewer then removes any device that adds no control, because complexity hides faults and slows an audit."
+      ]
+    },
+    "trap": {
+      "wrong": "Least privilege and least functionality are the same rule, so one control covers both.",
+      "why": "Least privilege limits the rights of an account. Least functionality limits the services and programs on a device. A read-only account on a terminal still carries risk if the terminal runs a service that no one needs."
+    },
+    "checkIds": ["so1-4-1-mcq-001", "so1-4-1-mcq-002", "so1-4-1-mcq-003", "so1-4-1-mcq-013", "so1-4-1-mcq-018"]
+  },
+  {
+    "id": "so1-4-resilience-and-criticality",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Availability, endurance and criticality",
+    "objectiveIds": ["4.1"],
+    "meaning": [
+      "Resilience is the ability to keep the process running through a fault, and to bring it back when the fault wins. A plant measures it in spare capacity, recovery time and offline copies.",
+      "Criticality decides the order of the work. A team with a small budget starts with the asset whose failure would stop production or hurt a worker."
+    ],
+    "rule": [
+      "High availability needs more than a second device. Two switches on separate paths, with a failover that the team has tested, keep a pumping station running when one switch fails. A spare switch in a cabinet helps only after someone fits it.",
+      "Endurance is the ability to keep going with no deliveries and no outside help. A remote site that must run for 72 hours after a storm needs fuel, stock and power for that period.",
+      "Recoverability is the ability to return to a known state. A team that restores a controller to its last verified program and settings shows recoverability.",
+      "Criticality sets the order of hardening, patching and spare parts. Rank each asset by the effect of its loss: safety, production, the environment, then cost.",
+      "Auditability is the ability to prove what changed and who changed it. A change log that ties each logic change to a named person and a ticket gives that proof.",
+      "Some fixes must go in before the next shutdown. Others cannot go in today. When a fix must wait, apply a compensating control, record the risk with a review date, and keep the exposure small until then.",
+      "Keep copies away from the plant. A backup that sits on the same network as the controller it copies can be lost in the same event."
+    ],
+    "example": {
+      "intro": "A team ranks four assets before it spends its hardening budget.",
+      "table": {
+        "caption": "Ranking by the effect of loss",
+        "head": ["Asset", "Effect of loss", "Rank"],
+        "rows": [
+          ["Safety trip on the gas line", "Risk to people", "1"],
+          ["Main pump controller", "Production stops", "2"],
+          ["Historians and reports", "Records lost, plant runs", "3"],
+          ["Office print server", "No effect on the plant", "4"]
+        ]
+      },
+      "steps": [
+        "The team lists what happens if each asset fails: harm to people first, then a stopped process, then lost records.",
+        "The safety trip takes the top place, so it gets the spare parts and the tested failover first.",
+        "The pump controller comes next, with a tested backup of its program and settings held off the device.",
+        "The office server waits, because its loss does not touch the process."
+      ]
+    },
+    "trap": {
+      "wrong": "A plant is resilient because it holds a spare controller in the store room.",
+      "why": "A spare that is not fitted, not loaded and not tested adds nothing at the moment of failure. Resilience needs a spare that is ready, a failover that has been tested and a known time to recover."
+    },
+    "checkIds": ["so1-4-1-mcq-005", "so1-4-1-mcq-006", "so1-4-1-mcq-007", "so1-4-1-mcq-008", "so1-4-1-mcq-017"]
+  }
+]

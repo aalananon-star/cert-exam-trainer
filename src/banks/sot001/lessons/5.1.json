@@ -1,0 +1,132 @@
+[
+  {
+    "id": "so1-5-asset-inventory-purpose",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Why an asset inventory exists",
+    "objectiveIds": ["5.1"],
+    "meaning": [
+      "An asset inventory is the record of every device, program and service that a plant uses. Each entry gives the asset an identity and a named owner.",
+      "Security work starts from this list. A control, a patch and an incident decision all begin with the same question: which asset is it, and who answers for it?"
+    ],
+    "rule": [
+      "The inventory answers two questions for every asset: what is it, and who owns it? A named owner carries the duty to keep the asset secure and to answer questions about it.",
+      "The owner is a person, not a team and not a place. A serial number, a rack position and a purchase date describe the asset, but they give no one a duty.",
+      "The criticality rating sets the order of work. A device that can hurt people or stop the process comes before a device that only stores reports, even when both carry the same flaw.",
+      "The inventory supports an incident. The owner, the function of the asset and the systems that depend on it give the response team three answers. The team learns whom to call, what the device does and what else is at risk.",
+      "A stale entry costs work. Patch, audit and review effort goes to a pump that was removed two years ago, and the record hides the true state of the plant.",
+      "An unknown device is not closed as a finding. The team first finds out what the device is and who put it there. It may be a rogue access point, or a device that nobody recorded.",
+      "A poor inventory shows itself twice. A device that no one recorded gets no patch, and an incident team cannot say which systems are affected."
+    ],
+    "example": {
+      "intro": "A plant checks four inventory entries before a patch round.",
+      "table": {
+        "caption": "Four entries and what each one gives",
+        "head": ["Entry", "What it gives", "Use"],
+        "rows": [
+          ["Dosing controller with a named owner", "Identity and a person who answers", "The team knows whom to call before it changes the unit"],
+          ["Old mixer with no owner", "A record with no duty", "The unit waits, because nobody accepts the work"],
+          ["Pump removed two years ago", "A stale row", "The team spends effort on equipment that is gone"],
+          ["Device seen on the network, not in the list", "An open question", "The team identifies it and its installer first"]
+        ]
+      },
+      "steps": [
+        "The owned controller moves first, because its criticality and its owner are both recorded.",
+        "The mixer waits until a named person accepts it, because no one answers for its risk today.",
+        "The stale pump row is closed, so it stops taking patch and audit time.",
+        "The unknown device is investigated before anyone adds it to the list, so a rogue unit cannot enter as a normal asset."
+      ]
+    },
+    "trap": {
+      "wrong": "The inventory is a list of hardware, so programs and hosted services stay out of it.",
+      "why": "A hosted service still needs a record. The record must say which duties the vendor holds and which stay with the plant. Without that split, nobody knows who patches the service or who reports an incident on it."
+    },
+    "checkIds": ["so1-5-1-mcq-001", "so1-5-1-mcq-005", "so1-5-1-mcq-007", "so1-5-1-mcq-015", "so1-5-1-mcq-017"]
+  },
+  {
+    "id": "so1-5-discovery-methods",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Find the assets: passive, active and manual",
+    "objectiveIds": ["5.1"],
+    "meaning": [
+      "Discovery is the work that finds the assets. Three methods do it: passive capture, active probing and a manual walkdown with the plant drawings.",
+      "Each method sees a different part of the plant. A team that uses only one method keeps a gap in its list."
+    ],
+    "rule": [
+      "Passive discovery reads a copy of the traffic that already crosses the network. It adds no packet, so it is safe for a live controller, but it sees only devices that talk.",
+      "A quiet device or a device on a serial link sends no network traffic. Passive discovery cannot see it, and no tool setting closes that gap.",
+      "Active discovery sends probes and reads the replies. It finds more detail, and it can stall or fault a fragile controller that receives an unexpected packet.",
+      "A manual walkdown follows the plant drawings and records each device by eye. It finds controllers that sit on serial links and devices that send nothing at all.",
+      "On a mixed plant, combine passive capture for the devices that talk with a walkdown for the devices that do not. Together the two methods cover the floor.",
+      "Plan an active scan as a change. Book a window with the plant owner, test the probe on an identical spare device and keep a known good copy of the program and settings.",
+      "A difference between the count the team expects and the count a tool reports is a clue, not proof. Check the method before you trust the number."
+    ],
+    "example": {
+      "intro": "A team discovers the devices on one line with three methods.",
+      "table": {
+        "caption": "Three methods on the same line",
+        "head": ["Method", "Finds", "Misses"],
+        "rows": [
+          ["Passive capture on a tap", "Devices that send traffic, plus their protocols", "A silent unit and every device on a serial link"],
+          ["Walkdown with the drawings", "Every device on the floor, including serial units", "The traffic each device sends"],
+          ["Active probe in a booked window", "Open services and versions", "A unit that stalls under the probe, if nobody tests it on a spare first"]
+        ]
+      },
+      "steps": [
+        "The tap gives a first list of 40 talking devices within an hour.",
+        "The walkdown finds the 12 devices that the tap could not see, so the list reaches the known count of 52.",
+        "The active probe waits for a window, because the oldest controller on the line has stalled under a probe before."
+      ]
+    },
+    "trap": {
+      "wrong": "The passive tool reports 40 devices, so the line holds 40 devices.",
+      "why": "A passive tool sees only what crosses the network. A serial controller, a powered-down unit and a quiet device all stay hidden, so the report is a floor to check, not a total."
+    },
+    "checkIds": ["so1-5-1-mcq-002", "so1-5-1-mcq-003", "so1-5-1-mcq-004", "so1-5-1-mcq-020"]
+  },
+  {
+    "id": "so1-5-record-attributes-lifecycle",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Attributes, dependencies and the end of life",
+    "objectiveIds": ["5.1"],
+    "meaning": [
+      "An inventory entry holds more than a name. The attributes decide which advisory applies, which other systems depend on the asset, and what must happen when the asset leaves.",
+      "The entry stays alive for the whole life of the asset, from delivery to disposal. Each stage adds or closes a record."
+    ],
+    "rule": [
+      "Record the model and the firmware version of each device. An advisory names both, so the team can find the units at risk within the hour.",
+      "Record the software inside each application. A software bill of materials (SBOM) lists the libraries and their versions, so the team can confirm that an affected library is present or absent.",
+      "Record the links between assets. A configuration management database (CMDB) shows which function sits behind a shared switch or a shared server, so a change can show how far its effects reach.",
+      "Record an exception when an asset cannot take a fix. The entry keeps the compensating control and a review date, so the gap stays visible and comes back for another look.",
+      "Record the end of life. A retired asset moves to the retired list, and its accounts, certificates and network path are closed so that nothing can be reused.",
+      "Record the disposal. Wipe the media by an approved method or destroy it, so drawings and saved credentials do not leave the plant on a drive.",
+      "Record the collection rules in a collection management framework. It states which log sources the plant keeps, where each one goes and how long it is held."
+    ],
+    "example": {
+      "intro": "A vendor advisory names a firmware build. The team walks the records to find the exposed units.",
+      "table": {
+        "caption": "Four records and the question each one answers",
+        "head": ["Record", "What it holds", "Question it answers"],
+        "rows": [
+          ["Firmware version and model", "The build each unit runs", "Which units carry the named build?"],
+          ["Software bill of materials", "The libraries inside an application", "Does the application carry the affected library?"],
+          ["Configuration management database", "The links between assets", "Which functions sit behind this switch?"],
+          ["Exception with a review date", "The compensating control", "Why is this unit still on the old build?"]
+        ]
+      },
+      "steps": [
+        "The advisory names model A and build 4.2, so the team filters the register for both fields and finds nine units.",
+        "The library named in the advisory is not inside the plant application, so the team records that result and closes that part of the advisory.",
+        "Two of the nine units cannot take the fix, so each one gets an exception with a boundary rule and a review date.",
+        "One unit is at the end of its life, so its entry moves to the retired list and its account and network path are closed."
+      ]
+    },
+    "trap": {
+      "wrong": "A retired device can stay on the live list until the next audit.",
+      "why": "A retired entry keeps a patch and an audit target that no longer exists. It also leaves an account, a certificate or a network path open for reuse. Close the record when the asset leaves."
+    },
+    "checkIds": ["so1-5-1-mcq-006", "so1-5-1-mcq-009", "so1-5-1-mcq-011", "so1-5-1-mcq-012", "so1-5-1-mcq-014"]
+  }
+]

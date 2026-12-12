@@ -1,0 +1,136 @@
+[
+  {
+    "id": "so1-1-lockout-tagout",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Lockout/tagout and zero energy",
+    "objectiveIds": ["1.1"],
+    "meaning": [
+      "Lockout/tagout (LOTO) keeps energy away from a machine while a person works on it. A lock holds the isolator shut, and a tag tells other workers who holds the lock and why.",
+      "An analyst cares because a remote command or a logic change can start a motor. The safety step protects the person at the machine, and no schedule pressure makes it optional."
+    ],
+    "rule": [
+      "Find every energy source first: electricity, compressed air, steam, water, hydraulic fluid, gas, a raised load, a wound spring, and stored heat or cold. Isolate all of them, not only the main supply.",
+      "Tell the operator and the control room before the machine stops. The operator confirms that the process is safe to stop, and the shift knows why the machine is quiet.",
+      "Close the isolator, then release what is trapped behind it. A closed valve can still hold pressure, so open a bleed valve and read the gauge.",
+      "Apply a personal lock and keep the key. Each worker who works on the machine fits a personal lock to a group lockbox, so no one can re-energize the machine while a person is inside it.",
+      "Test for zero energy at the work point with a rated meter. A lock does not prove that the line is dead, and a test is the only proof.",
+      "Leave the lock and the tag in place until the work is finished. If a part is missing or the job stops for the day, the machine stays locked and tagged.",
+      "A supervisor may ask a crew to skip the lockout for a quick adjustment. The crew refuses, keeps the lock, and escalates the request to the safety officer."
+    ],
+    "example": {
+      "intro": "Two technicians replace a pump seal and a valve on the same skid. The table shows what each step proves.",
+      "table": {
+        "caption": "Lockout steps on one pump skid",
+        "head": ["Step", "Action", "What it proves"],
+        "rows": [
+          ["1", "List the sources: supply cable, air line, steam jacket", "No source is forgotten"],
+          ["2", "Stop the pump by its normal sequence and tell the control room", "The process is stopped on purpose"],
+          ["3", "Close and lock the isolators, one personal lock from each technician", "No one can re-energize the skid"],
+          ["4", "Open the bleed valve and read the gauge at zero", "Trapped pressure is gone"],
+          ["5", "Test the terminals with a rated meter", "The work point holds no energy"]
+        ]
+      },
+      "steps": [
+        "The list comes before the lock, because a source that nobody names stays live.",
+        "The control room learns of the stop, so an operator does not try to restart the pump from a screen.",
+        "Each technician holds a key. The skid cannot be energized until both locks are off.",
+        "The gauge shows that the air and steam lines are empty, not just closed.",
+        "The meter test confirms zero energy at the exact point that a hand will touch."
+      ]
+    },
+    "trap": {
+      "wrong": "A tag on the isolator makes the machine safe, because workers read the tag and leave the switch alone.",
+      "why": "A tag only warns. Someone can still close the switch, and a tag does not release trapped pressure. The lock blocks the switch, and the meter test proves that the work point holds no energy."
+    },
+    "checkIds": ["so1-1-1-mcq-001", "so1-1-1-mcq-006", "so1-1-1-mcq-012", "so1-1-1-mcq-013", "so1-1-1-mcq-016"]
+  },
+  {
+    "id": "so1-1-hierarchy-of-controls",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "The hierarchy of controls and common hazards",
+    "objectiveIds": ["1.1"],
+    "meaning": [
+      "The hierarchy of controls ranks the ways to deal with a hazard. The strong levels change the task or the equipment. The weak levels lean on people, and people forget.",
+      "The ranking tells an analyst what to propose first. A sign or a rule is a weak control, so a physical barrier or a safer method comes before it."
+    ],
+    "rule": [
+      "The order runs from strongest to weakest. Remove the task, or replace the method with a safer one. Then add an engineering control such as a guard or an interlock, and an administrative control such as a rule or a sign. Personal protective equipment (PPE) comes last.",
+      "Pick the highest level that the job allows. A guard, a rail or a fixed barrier works without a person remembering it.",
+      "For work at height, use a platform or a rail first. A harness on a rated anchor point with a second worker below is the next level, and a warning sign is the weakest.",
+      "For electrical work, isolate and lock the circuit. When a live part cannot be isolated, use voltage-rated gloves with an arc-rated face shield.",
+      "For pressure, close the isolator, bleed the line and read the gauge. For a hot surface, repair the insulation or bar the walkway until the repair is done.",
+      "For a confined space, test the atmosphere first, ventilate it, and keep a standby person at the entry.",
+      "A motor or cabinet rated for a flammable gas atmosphere may run where gas can be present, because its enclosure keeps a flame inside. That rating holds only while the enclosure stays intact.",
+      "A loose cable gland, a missing cover or a cracked window lets gas or dust inside, and the rating then gives no protection.",
+      "For water on energized equipment, stop the water and isolate the cabinet before anyone opens it. For a chemical spill, stop work, contain the spill and protect the drain."
+    ],
+    "example": {
+      "intro": "A walkdown finds four hazards. The table pairs each hazard with the first control and its level in the hierarchy.",
+      "table": {
+        "caption": "Four hazards and their first control",
+        "head": ["Hazard", "First control", "Level"],
+        "rows": [
+          ["Antenna above a walkway", "A platform with a rail, or a harness on a rated anchor", "Engineering"],
+          ["Bare steam line beside a walkway", "New insulation, or bar the walkway", "Engineering"],
+          ["Gas in a pit", "Test the atmosphere, then ventilate", "Engineering"],
+          ["Loose gland on a dust-rated cabinet", "New gland, cabinet sealed and checked", "Engineering"]
+        ]
+      },
+      "steps": [
+        "Each row fixes the hazard with equipment or with a change to the space, so the control holds on every shift.",
+        "A sign at the walkway, or a rule to walk quickly, would sit lower: it depends on each worker reading it and obeying it.",
+        "The pit test comes before entry, because a person who enters first cannot undo the exposure.",
+        "The gland is a small part, but the rating depends on it. A loose gland cancels the protection that the rating promised."
+      ]
+    },
+    "trap": {
+      "wrong": "A warning sign controls the hazard, because workers see it and stay careful.",
+      "why": "A sign is an administrative control. It changes nothing physical, and it fails when a worker is tired, new or in a hurry. It belongs above PPE but below a guard, a rail, an interlock or a safer method."
+    },
+    "checkIds": ["so1-1-1-mcq-003", "so1-1-1-mcq-005", "so1-1-1-mcq-009", "so1-1-1-mcq-015", "so1-1-1-mcq-018"]
+  },
+  {
+    "id": "so1-1-jsa-ppe-briefings",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Job safety analysis, protective equipment and briefings",
+    "objectiveIds": ["1.1"],
+    "meaning": [
+      "A job safety analysis (JSA) turns a task into steps, names the hazard of each step and gives a control for each hazard. The crew writes it before the work starts, with the people who will do the job.",
+      "Personal protective equipment (PPE) and the shift briefings carry the same plan onto the floor. Each one covers a gap that the JSA cannot: the equipment a person wears, and the hazards of the day."
+    ],
+    "rule": [
+      "Build the JSA from the task, not from the job title. Split the work into steps, then list the hazard and the control for every step, and record who agreed.",
+      "Review the JSA when something changes: a different chemical, a different tool or method, a contractor who has not done the task, or a new energy source on the line. A start time that moves by ten minutes changes nothing.",
+      "Match PPE to the hazard. Voltage-rated gloves with an arc-rated face shield fit a low-voltage panel that may hold a charge. A face shield over safety glasses with cut-resistant gloves fits grinding.",
+      "A high-visibility vest, rubber boots and a dust mask for paint spraying do not stop a burn, a cut or an electric shock. Read the safety data sheet before a worker decants a chemical.",
+      "Open the shift with a short briefing on the hazards of the day and the safe plan for the work. Close the task with an outbrief on what went as planned and what must change next time.",
+      "Any worker stops the task when a guard is missing, when a part moves after the lockout, or when the plan no longer matches the job."
+    ],
+    "example": {
+      "intro": "A crew plans three tasks for one shift. The table shows the hazard and the PPE that the JSA selects.",
+      "table": {
+        "caption": "Three tasks and their PPE",
+        "head": ["Task", "Main hazard", "PPE"],
+        "rows": [
+          ["Open a low-voltage panel that may hold a charge", "Electric shock and arc", "Voltage-rated gloves and an arc-rated face shield"],
+          ["Grind a metal casting", "Flying particles and cuts", "Face shield over safety glasses, cut-resistant gloves"],
+          ["Decant cleaning solvent", "Chemical splash and vapor", "Chemical gloves and eye protection, after the safety data sheet"]
+        ]
+      },
+      "steps": [
+        "Each row starts from the hazard, so the equipment answers that hazard and nothing else.",
+        "The panel task adds an arc-rated face shield, because a shock can also throw an arc.",
+        "The grinding task protects the eyes twice, because a face shield alone can be lifted or cracked.",
+        "The solvent task starts at the safety data sheet, because the hazard belongs to the chemical and not to the job title."
+      ]
+    },
+    "trap": {
+      "wrong": "A JSA written for the task covers that task for good, whatever crew does it.",
+      "why": "The analysis describes a crew, a method and a set of hazards. A new chemical, a new tool or a contractor who has not done the task changes the risk, so the crew reviews the JSA before work continues."
+    },
+    "checkIds": ["so1-1-1-mcq-002", "so1-1-1-mcq-010", "so1-1-1-mcq-011", "so1-1-1-mcq-014", "so1-1-1-mcq-021"]
+  }
+]

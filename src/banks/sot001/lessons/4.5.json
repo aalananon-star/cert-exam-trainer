@@ -1,0 +1,131 @@
+[
+  {
+    "id": "so1-4-zones-conduits",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Zones, conduits and one-way paths",
+    "objectiveIds": ["4.5"],
+    "meaning": [
+      "A zone groups the plant assets that share a function and a security need. Each link between two zones is a conduit, and the conduit rule says what may cross that link.",
+      "The design makes the plant smaller and easier to defend. An attacker who takes a host in one zone must still cross a named, controlled link to reach the next zone."
+    ],
+    "rule": [
+      "The zones-and-conduits model names every zone and every link between zones. The conduit rule lists the flows that may pass and the protection on the link, such as an encrypted tunnel or a filtering device.",
+      "A zone boundary is a real device, not a name. Place the filter or gateway on the link, and allow only the named flows. Everything else is refused.",
+      "A virtual local area network (VLAN) is a logical split inside one switch. It is not a strong boundary on its own, because a trunk or a port set to the wrong network joins the two sides again. Keep a safety instrumented system (SIS) on separate hardware from office users.",
+      "Enforce one path where the design allows only one. Permit the named flow, such as a historian copy, and deny the other cross-zone traffic. Then the team has one path to watch and defend.",
+      "A unidirectional gateway, also called a data diode, carries traffic one way only. It has no return path that a rule mistake could open, and it holds that direction in hardware rather than in a rule set. Use it where the requirement is strictly one way, such as plant telemetry to a business dashboard.",
+      "A stateful firewall and a virtual private network (VPN) tunnel both allow a return path by design. That is correct for a two-way flow and wrong for a one-way feed.",
+      "Where a legacy controller cannot protect its own traffic, end the protection at a proxy in the industrial demilitarized zone (IDMZ). The plant backbone then carries protected traffic, and the old device still speaks its own protocol on its short local link."
+    ],
+    "example": {
+      "intro": "A plant sends production totals to a business dashboard and must not receive anything back.",
+      "table": {
+        "caption": "Three options for the same feed",
+        "head": ["Option", "Return path", "Fit for the rule"],
+        "rows": [
+          ["Stateful firewall with one outbound permit", "Possible by design", "Weak for a strict one-way rule"],
+          ["Data diode", "None", "Strong fit: direction is fixed in hardware"],
+          ["Shared flat network for both sides", "Uncontrolled", "No boundary at all"]
+        ]
+      },
+      "steps": [
+        "The team writes the rule first: data leaves the plant, and nothing enters it.",
+        "The firewall can hold that rule today, but a future rule change could open a return path.",
+        "The diode removes the return path itself, so no rule change can create one.",
+        "The team records the diode in the conduit list and keeps the dashboard read-only, so the business side has no reason to ask for a path back."
+      ]
+    },
+    "trap": {
+      "wrong": "A separate VLAN is enough to protect a safety system from the office network.",
+      "why": "A VLAN lives inside one switch. One trunk, one wrong port setting or one shared router joins the two networks again. A safety system needs its own hardware and a conduit device that only allows the named flows."
+    },
+    "checkIds": ["so1-4-5-mcq-008", "so1-4-5-mcq-009", "so1-4-5-mcq-012", "so1-4-5-mcq-018", "so1-4-5-mcq-021"]
+  },
+  {
+    "id": "so1-4-firewall-nac",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Firewall order and who may join the network",
+    "objectiveIds": ["4.5"],
+    "meaning": [
+      "A plant firewall holds a list of rules. The order of that list decides the result, so the same rules in a different order give a different plant.",
+      "Network access control (NAC) decides which device may join a network port. It is the control that stops an unknown laptop from taking an address in the plant."
+    ],
+    "rule": [
+      "A firewall reads its access control list (ACL) from the top and stops at the first rule that matches. A broad permit above a narrow deny hides the deny. Put the specific rule first.",
+      "A firewall does not apply the strictest rule that matches, and it does not disable a deny when a permit covers the same subnet.",
+      "Start from deny and then permit the flows the plant needs. A default deny closes every path that no one has justified, and it suits a plant where each flow should be known.",
+      "A block list of known bad addresses stops only what is on the list. A new address passes until someone adds it, so a block list is a supplement to a default deny, not a substitute.",
+      "A media access control (MAC) address is set by the device and can be changed in software. An allow list of addresses therefore proves nothing about the device behind them.",
+      "A client certificate proves that the device holds the matching private key. A copy of the address or the name does not pass a certificate check, so this is the method for an enrolled vendor laptop.",
+      "Match the method to the visit. A token issued for one afternoon gives access for that visit and stops working when it ends. A permanent address entry or a year-long certificate outlives the work and must be cleaned up later."
+    ],
+    "example": {
+      "intro": "A plant reviews its edge rules and its NAC method after a contractor laptop reached a test cell with a copied address.",
+      "table": {
+        "caption": "Findings and fixes",
+        "head": ["Finding", "Why it failed", "Fix"],
+        "rows": [
+          ["A permit for the vendor subnet sits above a deny for one host", "The first match wins", "Move the host deny to the top"],
+          ["Most cross-zone traffic is permitted", "No path was justified", "Start from deny and permit each named flow"],
+          ["NAC checks a media access control address list", "An address can be copied", "Require a client certificate per device"]
+        ]
+      },
+      "steps": [
+        "The team reads the rule list in order and finds the broad permit first, which explains the packet that should have been denied.",
+        "The team then rewrites the policy from deny, so each remaining permit has a named flow behind it.",
+        "For the contractor, the team issues a certificate to that laptop, so a copy of an address no longer passes.",
+        "For a one-day visit, a token replaces the certificate, and the token expires with the visit."
+      ]
+    },
+    "trap": {
+      "wrong": "A long block list of malicious addresses keeps the plant safe from unknown sources.",
+      "why": "A block list stops only what someone already named. A new address is not on it, so the packet passes. Use a default deny so only known flows cross, and keep the block list as an extra layer."
+    },
+    "checkIds": ["so1-4-5-mcq-001", "so1-4-5-mcq-002", "so1-4-5-mcq-005", "so1-4-5-mcq-006", "so1-4-5-mcq-007"]
+  },
+  {
+    "id": "so1-4-network-detection",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Seeing the plant traffic that matters",
+    "objectiveIds": ["4.5"],
+    "meaning": [
+      "Plant traffic is regular. A controller reads inputs, writes outputs and copies data to a historian on a known schedule.",
+      "Detection starts from that normal pattern. A sensor that understands the industrial protocol can report a write to a set point that no signature would match."
+    ],
+    "rule": [
+      "An OT-aware intrusion detection system (IDS) parses the industrial protocol. It can tell a normal read from a write to a controller set point, even when the bytes match no known signature.",
+      "An OT-aware intrusion prevention system (IPS) adds an action. It can drop a command that falls outside the allowed function codes, so the write does not reach the device.",
+      "Neither device encrypts traffic, replaces a zone firewall or records a year of packets. Plan those jobs as separate controls.",
+      "Wireless monitoring compares the access points it hears with the approved list. It can locate a rogue access point that a stronger key or a hidden network name would not stop, because those defend the plant network and not the tablet that joins another one.",
+      "Record a traffic baseline for each zone. A new flow, such as a nightly session to an outside address, stands out against the baseline. Longer log retention keeps the evidence but does not define normal.",
+      "Read the name resolver log, the server that turns a name into an address, for the pattern of a hidden tunnel: one host asks for many long, random-looking names in a steady rhythm. The size of the cache, the root hints and the uptime describe the resolver, not the host that sends data out.",
+      "Keep an administrative path that does not depend on the production network. An out-of-band path to a plant switch lets the team reach it when the production path fails."
+    ],
+    "example": {
+      "intro": "A sensor on the plant core reports three events in one week.",
+      "table": {
+        "caption": "Three events and what each one means",
+        "head": ["Event", "Reading", "Next step"],
+        "rows": [
+          ["A write to a set point from an engineering host at 02:00", "Outside the change record", "Compare with the change log and the baseline"],
+          ["A new access point near the plant floor", "Not on the approved list", "Locate it and remove it"],
+          ["Many long random names from one controller", "Pattern of a hidden tunnel", "Pull that host off the network and check its program"]
+        ]
+      },
+      "steps": [
+        "The team sorts the events by whether the flow is in the baseline for that zone.",
+        "The set point write is not in the change record, so it needs an owner and a reason before anything else.",
+        "The unknown access point is physical, so the team locates it and removes the device.",
+        "The resolver pattern points to one controller, which gives the team a small place to search."
+      ]
+    },
+    "trap": {
+      "wrong": "A signature sensor on the plant network will catch an attacker who changes a set point.",
+      "why": "A set point write can look like normal protocol traffic, and no signature matches it. You need a sensor that reads the protocol and knows which writes are allowed for that controller."
+    },
+    "checkIds": ["so1-4-5-mcq-013", "so1-4-5-mcq-014", "so1-4-5-mcq-015", "so1-4-5-mcq-016", "so1-4-5-mcq-022"]
+  }
+]

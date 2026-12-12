@@ -1,0 +1,138 @@
+[
+  {
+    "id": "so1-3-stuxnet-triton",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "Stuxnet and Triton: attacks on the process and on safety",
+    "objectiveIds": ["3.2"],
+    "meaning": [
+      "Two events changed how defenders treat a plant. Stuxnet showed that a controller program can damage equipment while the operator display looks normal. Triton showed that an attacker can reach the system that keeps the plant safe.",
+      "Both events happened at plants that were not on the internet. That is why the entry route matters as much as the attack itself."
+    ],
+    "rule": [
+      "Stuxnet damaged centrifuges at a uranium plant. It changed the controller logic, and it fed the operator display a normal reading. The operators saw nothing wrong while the equipment was damaged.",
+      "The lesson is simple. Check the controller program against the approved copy. The display shows what a program tells it to show, so a normal display proves nothing about the logic.",
+      "Rotating equipment can be damaged by software alone. A program that changes speed or valve position at the wrong moment does the damage.",
+      "The plant had no internet path. The code arrived on removable media, carried in during a vendor support visit. A site with no internet is isolated, not immune.",
+      "Triton changed the logic of a safety instrumented system (SIS) at a petrochemical plant. The SIS is the last barrier that brings the process to a safe state. An attacker who controls that barrier can hold the plant in an unsafe condition.",
+      "Defenders now treat an attack on the SIS as a higher level of risk than an attack on the process. The process controller can be stopped. The safety barrier is what stops a release or an explosion.",
+      "Keep the SIS independent. Alert on any logic change in it. Test that the safety logic cannot be changed from the business network.",
+      "Do not share one engineering workstation between the safety system and the process controllers. Do not give operators the safety system administrator password."
+    ],
+    "example": {
+      "intro": "A refinery reviews its safety system after a sector briefing on Triton.",
+      "table": {
+        "caption": "Four checks and what each one finds",
+        "head": ["Check", "What it finds", "Why it matters"],
+        "rows": [
+          ["Compare the SIS logic with the approved copy", "A change made outside a work order", "The display would still look normal"],
+          ["List every host that can reach the SIS", "A path from the business network", "That path is how Triton arrived"],
+          ["Read the change record for the engineering workstation", "One workstation used for both systems", "A shared host links the two control domains"],
+          ["Test the portable drive kiosk", "A drive that was never scanned", "Removable media carried Stuxnet in"]
+        ]
+      },
+      "steps": [
+        "The team starts with the logic comparison, because a normal display hides a logic change.",
+        "It then traces every path to the safety system and cuts the path from the business network.",
+        "It separates the engineering workstation, so a fault in the process side cannot reach the safety side.",
+        "It checks the media process, because the plant has no internet path and a drive is the likely route in."
+      ]
+    },
+    "trap": {
+      "wrong": "The operator display showed every value in range, so the controller program was not changed.",
+      "why": "A program can report false values to the display while it drives the equipment to damage. Compare the program with the approved copy. The display is the last thing to trust, not the first."
+    },
+    "checkIds": ["so1-3-2-mcq-001", "so1-3-2-mcq-002", "so1-3-2-mcq-003", "so1-3-2-mcq-004", "so1-3-2-mcq-019"]
+  },
+  {
+    "id": "so1-3-grid-attacks",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "Grid attacks: BlackEnergy, Industroyer and FrostyGoop",
+    "objectiveIds": ["3.2"],
+    "meaning": [
+      "Three attacks on power and heating systems show how an adversary moves from an office network to the equipment that runs a city. Each one took a different route, and each left its own lesson.",
+      "The pattern is the same in all three. The attacker used a weak entry, then spoke the plant protocol, then acted on the process."
+    ],
+    "rule": [
+      "The 2015 attack on the Ukrainian grid, run with BlackEnergy 3, began on office computers. The entry was a spear-phishing document with a malicious macro.",
+      "In that event the operators lost the human-machine interface (HMI) and could not see the state of the grid. Losing visibility can be as serious as losing control, because the operator cannot decide what to do next.",
+      "Industroyer sent valid control commands straight to grid equipment. It could do that because the grid protocols carry commands with no authentication. The equipment accepts a well-formed command from any host that can reach it.",
+      "The control for that risk is to monitor the control protocol and limit which hosts may send it. A longer password on the display does not help, because no password protects the protocol.",
+      "FrostyGoop sent Modbus writes to heating controllers in Ukrainian cities. The commands came from a business network host that could reach the controllers.",
+      "The control is to segment the control network and alert on writes from unexpected hosts. A color change on the display does nothing for this risk. Neither does a longer operator password.",
+      "Two signs point to a FrostyGoop-style write. A coil write arrives from a host that never sent one before. A set point changes with no work order behind it.",
+      "Read these events together. Office entry, protocol reach, effect on the process. Each step needs its own control, and a control at one step does not cover the next."
+    ],
+    "example": {
+      "intro": "A district heating operator compares its own network with the three events.",
+      "table": {
+        "caption": "Event, entry route and the control that fits",
+        "head": ["Event", "How it reached the process", "Control that fits"],
+        "rows": [
+          ["BlackEnergy", "Spear-phishing macro on an office host", "Mail filtering and staff reporting"],
+          ["Industroyer", "Unauthenticated grid protocol commands", "Protocol monitoring and a sender allow list"],
+          ["FrostyGoop", "Business host with a path to controllers", "Segmentation and an alert on new senders"]
+        ]
+      },
+      "steps": [
+        "The team maps its own office network to the control network and finds one shared route.",
+        "It records which hosts may speak the heating protocol, then alerts on any other sender.",
+        "It checks that a lost HMI still leaves a way to see the process state.",
+        "It adds a work-order check for every set point change, so an unexplained change is visible."
+      ]
+    },
+    "trap": {
+      "wrong": "A stronger password on the operator display would have stopped Industroyer.",
+      "why": "Industroyer sent protocol commands, not sign-in attempts. The grid protocols carry commands with no authentication, so the defense is to limit which hosts may send them and to watch the traffic."
+    },
+    "checkIds": ["so1-3-2-mcq-006", "so1-3-2-mcq-007", "so1-3-2-mcq-008", "so1-3-2-mcq-010", "so1-3-2-mcq-020"]
+  },
+  {
+    "id": "so1-3-business-side-impact",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "When the business side stops the plant",
+    "objectiveIds": ["3.2"],
+    "meaning": [
+      "Several OT events caused damage without a single command to a controller. The plant stopped because a business system, a vendor tool or a shared service failed.",
+      "These events teach a different lesson from Stuxnet. The process was never the target, yet the plant still stopped."
+    ],
+    "rule": [
+      "Colonial Pipeline shut its pipeline after attackers hit its billing system. Operations depended on business records that were no longer trustworthy, so the operator chose to stop the flow.",
+      "The damage there was indirect. The attackers did not open a valve or destroy a controller. Compare that with Industroyer opening circuit breakers, which is a direct impact on OT equipment.",
+      "The SolarWinds attackers hid in a signed vendor update for a management tool. A signed update still runs with the rights the tool holds, so the signer is not a guarantee of safety.",
+      "For a trusted vendor update, do two things. Stage the update on a small group before the rest, and restrict what the management tool may reach while you watch its traffic.",
+      "A wiper destroyed Maersk systems around the world. The company recovered from an offline copy that the malware could not reach. The right recovery is to rebuild the hosts, not to trust a cleaned one.",
+      "AcidRain disabled satellite modems used by remote sites. Keep an alternate communication path for every remote site, so one modem family is not a single point of failure.",
+      "The 2024 CrowdStrike event was a faulty sensor update, not an attack. It still stopped many Windows hosts, so an OT site treats a vendor update as a risk event and stages the rollout.",
+      "A shared third-party service can stop many operators at once. When several airlines failed to check in on the same morning, the cause was one shared service, not many separate faults.",
+      "Log the difference between direct and indirect impact. It decides where you spend the next control budget."
+    ],
+    "example": {
+      "intro": "A plant sorts five past events by how they hurt operations.",
+      "table": {
+        "caption": "Five events and their impact",
+        "head": ["Event", "Impact on OT", "Why"],
+        "rows": [
+          ["Industroyer", "Direct", "It opened breakers with protocol commands"],
+          ["Colonial Pipeline", "Indirect", "The billing system failure stopped the flow"],
+          ["SolarWinds", "Indirect", "A vendor tool gave the attacker a path"],
+          ["Maersk wiper", "Indirect", "Business hosts were destroyed, not the process"],
+          ["FrostyGoop", "Direct", "It wrote set points to heating controllers"]
+        ]
+      },
+      "steps": [
+        "The team marks each event as direct or indirect, using whether a command reached OT equipment.",
+        "It notes the entry for each indirect event: a business system, a vendor tool or a shared service.",
+        "It lists the business systems that operations cannot work without.",
+        "It adds a staged rollout and a reach limit to every vendor tool that touches the plant."
+      ]
+    },
+    "trap": {
+      "wrong": "An attack that only touches office systems cannot stop a pipeline, because the plant network is separate.",
+      "why": "Operations depend on business records for billing, dispatch and delivery. When those records cannot be trusted, the operator may stop the plant by choice. Colonial Pipeline did exactly that."
+    },
+    "checkIds": ["so1-3-2-mcq-012", "so1-3-2-mcq-014", "so1-3-2-mcq-015", "so1-3-2-mcq-017", "so1-3-2-mcq-022"]
+  }
+]

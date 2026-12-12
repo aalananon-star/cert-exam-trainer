@@ -1,0 +1,137 @@
+[
+  {
+    "id": "so1-6-picerl-stages",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "The response stages",
+    "objectiveIds": ["6.1"],
+    "meaning": [
+      "An incident response framework names the stages of a response. One common set is Preparation, Identification, Containment, Eradication, Recovery, and Lessons Learned (PICERL). A plant owner, a vendor and a city team can then report on one event in the same words.",
+      "An analyst uses the stages to say where the team is, what must be finished before it moves on, and what a handover must cover."
+    ],
+    "rule": [
+      "Preparation happens before the event. It covers the plan, the call tree, the spare parts, the flyaway kit and the exercises.",
+      "Identification confirms that an event is real and that an attacker caused it. An alarm alone does not confirm this.",
+      "Containment stops the spread. A firewall rule that cuts the path between two zones is a containment step. The cause stays in place while the team keeps looking.",
+      "Eradication removes the cause. Deleting malicious logic from a controller and reloading the verified program is an eradication step.",
+      "Recovery brings the plant back. The team restores a known good image, confirms that data reaches the operator screens again, and watches the plant.",
+      "Lessons learned turns the event into a change. The team updates a call tree or a plan.",
+      "Frameworks differ in the number of stages. PICERL gives containment, eradication and recovery their own stages. National Institute of Standards and Technology (NIST) Special Publication 800-61 puts all three under a single stage.",
+      "A framework gives the stages and the roles. A playbook gives the exact steps for one scenario."
+    ],
+    "example": {
+      "intro": "A plant uses PICERL for one event. The table shows four steps from that event.",
+      "table": {
+        "caption": "Four steps and their stage",
+        "head": ["Step", "Stage", "Why"],
+        "rows": [
+          ["An operator reports a pump that started with no command", "Identification", "The team must confirm the cause before it acts"],
+          ["The team blocks the path from the engineering zone to the control zone", "Containment", "The spread stops and the cause stays for study"],
+          ["The team deletes a malicious function block and reloads the verified program", "Eradication", "The cause leaves the controller"],
+          ["The team restores the historian image and confirms that trend data flows", "Recovery", "The service works again"]
+        ]
+      },
+      "steps": [
+        "The report alone is a signal. The team reads the log, the batch schedule and the maintenance ticket to identify the cause.",
+        "The block on the zone path contains the event. The plant keeps running, and the malicious code stays where the team can study it.",
+        "The program reload removes the cause. A reload before the block would let the attacker write back in.",
+        "The restore and the data check show that the plant is back. The review comes after this step and changes the plan."
+      ]
+    },
+    "trap": {
+      "wrong": "A containment step also removes the cause, because the attacker can no longer reach the zone.",
+      "why": "Containment buys time by cutting a path. The malicious code stays on the host or in the controller. Eradication removes it, and recovery starts after that."
+    },
+    "checkIds": ["so1-6-1-mcq-001", "so1-6-1-mcq-002", "so1-6-1-mcq-017", "so1-6-1-mcq-021", "so1-6-1-mcq-022"]
+  },
+  {
+    "id": "so1-6-stage-by-evidence",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Naming the stage from the evidence",
+    "objectiveIds": ["6.1"],
+    "meaning": [
+      "The stage follows the evidence, not the alarm. Read what the team did and what it proved, then give the step its name.",
+      "This skill matters at a handover. A new commander needs to know which stage is closed and which stage is open."
+    ],
+    "rule": [
+      "A step belongs to identification when the team confirms the cause. A log, the batch schedule and a maintenance ticket together can show that no person sent the command.",
+      "A step belongs to containment when it cuts a path, even if the team keeps looking for the cause at the same time.",
+      "A step belongs to eradication when it removes the code. A malicious function block deleted, with the verified program reloaded, is eradication.",
+      "A step belongs to recovery when it brings the service back. A restore of a known good image, then a check that trend data reaches the operator screens, is recovery.",
+      "A step belongs to lessons learned when it changes the plan. A review of the call tree after a call to a manager who left is lessons learned.",
+      "A step that only collects facts is still part of identification. A step that restarts a device is recovery, unless the restart is the removal of the cause."
+    ],
+    "example": {
+      "intro": "One event produces four actions. The table names the stage of each.",
+      "table": {
+        "caption": "Four actions, four stages",
+        "head": ["Action", "Stage", "Proof"],
+        "rows": [
+          ["The team confirms that an attacker sent the command", "Identification", "The log shows a remote write with no ticket"],
+          ["The team blocks the zone boundary", "Containment", "The path closes and the plant runs on"],
+          ["The team deletes the loader and reloads the program", "Eradication", "The program hash matches the baseline"],
+          ["The team adds a call-tree review to the yearly exercise", "Lessons learned", "The plan changes"]
+        ]
+      },
+      "steps": [
+        "The first action proves the cause. Nothing has been removed yet, so the event is identified and not contained.",
+        "The second action closes a path. The team may still search for other hosts, and the stage stays containment.",
+        "The third action removes the code and compares hashes. That check is what makes eradication complete.",
+        "The fourth action changes a document. The plant is already back, so this step is lessons learned."
+      ]
+    },
+    "trap": {
+      "wrong": "Once the malicious code is deleted, the event is over.",
+      "why": "Deletion is eradication. The plant still needs a restore or a restart, a check that it works, a watch period and a review. Recovery and lessons learned come after eradication."
+    },
+    "checkIds": ["so1-6-1-mcq-003", "so1-6-1-mcq-004", "so1-6-1-mcq-005", "so1-6-1-mcq-006"]
+  },
+  {
+    "id": "so1-6-incident-command",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Incident command roles",
+    "objectiveIds": ["6.1"],
+    "meaning": [
+      "The incident command structure gives one leader, clear objectives and a defined role for each person. Each responder reports to one leader, so the picture stays in one place.",
+      "The structure matters more in a plant than in an office. A safety step and a network step can compete, and one commander must set the order."
+    ],
+    "rule": [
+      "The incident commander sets the objectives and the plan for the next period. The commander does not lead the hands-on work.",
+      "The operations section carries out the actions, such as isolating a switch port.",
+      "The planning section collects the status from each zone and writes the plan for the next period.",
+      "The logistics section finds relief staff, spare drives and new equipment. The finance and administration section tracks responder hours, vendor contracts and the cost.",
+      "The safety officer reviews any step that can harm a person before it starts, such as work next to a live 480-volt bus.",
+      "The liaison officer is the one contact for a regulator or an outside team.",
+      "Unified command lets two or more organizations with their own authority agree on one set of objectives. Each keeps its authority.",
+      "Span of control keeps each leader over a small group. When one commander directs eleven leaders and misses reports, the model adds a layer so each leader directs fewer people.",
+      "The Incident Command System for Industrial Control Systems (ICS4ICS) adds roles and terms that plant staff and cyber responders already know from emergencies.",
+      "A handover covers the objectives, the current status and the open safety issues."
+    ],
+    "example": {
+      "intro": "A plant stands up a command structure for a control-zone event. The table shows four roles.",
+      "table": {
+        "caption": "Four roles in one response",
+        "head": ["Role", "Job in this event", "Reports to"],
+        "rows": [
+          ["Incident commander", "Sets the objectives and the plan for the next period", "No one inside the response"],
+          ["Safety officer", "Reviews work beside a live bus before it starts", "Incident commander"],
+          ["Planning section", "Collects the status from each zone", "Incident commander"],
+          ["Logistics section", "Finds relief staff and spare drives", "Incident commander"]
+        ]
+      },
+      "steps": [
+        "The commander sets two objectives for the period: keep the safety system working, and stop the spread.",
+        "The operations section isolates the switch port that carries the malicious traffic.",
+        "The safety officer holds one step until the cabinet worker has the right barrier in place.",
+        "The planning section gathers the zone reports, and the commander writes the next period from them."
+      ]
+    },
+    "trap": {
+      "wrong": "The incident commander must also do the technical work, because the commander knows the plant best.",
+      "why": "Command sets the objectives and keeps one chain of authority. The operations section does the technical work. One person cannot do both and keep the whole picture."
+    },
+    "checkIds": ["so1-6-1-mcq-007", "so1-6-1-mcq-009", "so1-6-1-mcq-014", "so1-6-1-mcq-015", "so1-6-1-mcq-016"]
+  }
+]

@@ -1,0 +1,135 @@
+[
+  {
+    "id": "so1-2-change-identify-classify",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Identify and classify the change",
+    "objectiveIds": ["2.5"],
+    "meaning": [
+      "Change management exists to find the effect of a change on safety and production before the change happens. It is not there to stop change, and it is not there to fill a ticket queue.",
+      "The first step is to see the change and record it against the assets it touches. A change that no one records cannot be assessed, and a vendor edit during a support session is a change."
+    ],
+    "rule": [
+      "A change starts with identification. The team records what will change, which assets and processes it touches, and who will do the work.",
+      "Then the team decides whether the flaw or the update applies here. A vendor patch for one release does nothing for a plant that runs another release.",
+      "A remote support engineer who edits a switch setting during a fault has made a change, because a setting was altered. Treat it as a change and record it, even though the visit began as an incident.",
+      "Work that follows an approved procedure, with an approved spare, is a low-risk change and can move on a pre-approved route. The approval exists already, so the team does not repeat it for every identical repair.",
+      "Some changes carry high risk from the start. A change that touches a safety instrumented function is high risk, and so is a version that has never run on that controller model.",
+      "The classification decides the level of review, the test that is needed and the approval that is needed. A misclassified change gets too little review, test or approval.",
+      "The change record follows the asset record. If the team cannot name the controller, the firmware and the process that the change touches, the assessment rests on guesses."
+    ],
+    "example": {
+      "intro": "A plant receives four change requests in one week.",
+      "table": {
+        "caption": "Four requests, four classes",
+        "head": ["Request", "Class", "Why"],
+        "rows": [
+          ["Replace a failed power supply with an approved spare", "Pre-approved", "Procedure and spare reviewed in advance"],
+          ["New firmware on a controller model new to the plant", "High", "Version never ran on this model"],
+          ["Change to a safety instrumented function", "High", "Touches a safety function"],
+          ["Vendor edits a switch setting during a support call", "Recorded change", "A setting was altered"]
+        ]
+      },
+      "steps": [
+        "The team records each request against the asset and the process it touches.",
+        "It checks the procedure and the spare, then lets the pre-approved repair move.",
+        "It sends the two high-risk requests to a full review with a test on a copy.",
+        "It turns the vendor edit into a change record, so the design record stays true."
+      ]
+    },
+    "trap": {
+      "wrong": "A vendor edit during a support session is part of the incident, so it needs no change record.",
+      "why": "The session began as an incident, and the edit still changed a setting in the plant. Record it as a change, test it where the risk asks for a test, and update the configuration record. Otherwise the next investigator reads a design that is no longer true."
+    },
+    "checkIds": ["so1-2-5-mcq-001", "so1-2-5-mcq-002", "so1-2-5-mcq-004", "so1-2-5-mcq-013", "so1-2-5-mcq-022"]
+  },
+  {
+    "id": "so1-2-change-test-approve-backout",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Test, approve and prepare the way back",
+    "objectiveIds": ["2.5"],
+    "meaning": [
+      "A change is approved on evidence: a test result, a rollback plan and the agreement of the people who answer for the process.",
+      "Some changes cannot be undone. Those changes need a different approval, because the plant must accept the risk with no way back."
+    ],
+    "rule": [
+      "Test on a copy first. A staging controller, a lab replica or a test cell lets the team watch the logic run without putting product or people at risk.",
+      "A test in staging does not remove the need for approval, and it does not prove the rollback. The team also tries the rollback plan on the copy.",
+      "The rollback plan states how to return the system to its previous state. A plan that no one has tried leaves a failed change with no proven way back.",
+      "A change request carries the assets and processes that the change touches, the test result and the rollback plan. A brochure and a training history do not belong in it.",
+      "A full review is needed for a change to the logic of a safety instrumented function and for firmware on a controller that holds a pressure loop. An identical spare part and a documented reset can take the pre-approved route.",
+      "The process owner approves a change that alters product quality or the process, because that person answers for the output. The security team reviews the security effect and does not approve the process.",
+      "When a change cannot be reversed, the approval must state that the accepted risk and the recovery plan are sound without a backout. A safety controller that takes a one-way firmware write is the clear case.",
+      "Approval is a decision with a name and a date on it. A change that no one approved is an incident waiting for a cause."
+    ],
+    "example": {
+      "intro": "A team prepares a dryer temperature loop change for approval.",
+      "table": {
+        "caption": "Approval pack",
+        "head": ["Item", "State", "Note"],
+        "rows": [
+          ["Test on the staging controller", "Passed", "Loop held the set point through a step change"],
+          ["Rollback plan", "Tried on staging", "Old program restored in 12 minutes"],
+          ["Process owner approval", "Given", "Quality effect reviewed"],
+          ["Security review", "Given", "No new path, no new account"]
+        ]
+      },
+      "steps": [
+        "The team runs the new logic on the staging controller first.",
+        "It restores the old program on the same controller, so the rollback is proven and not assumed.",
+        "The process owner approves, because the change alters product quality.",
+        "The security team records its review and its date, so the decision has two owners and no gap."
+      ]
+    },
+    "trap": {
+      "wrong": "A change that passed its test in staging can go ahead, because the hard part is done.",
+      "why": "The test shows the new state works. It says nothing about the return. If the change fails in the plant, the team needs a rollback that someone has already tried, or the line waits for a repair it did not plan."
+    },
+    "checkIds": ["so1-2-5-mcq-007", "so1-2-5-mcq-010", "so1-2-5-mcq-014", "so1-2-5-mcq-019", "so1-2-5-mcq-020"]
+  },
+  {
+    "id": "so1-2-change-window-records",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Window, freeze, communication and records",
+    "objectiveIds": ["2.5"],
+    "meaning": [
+      "The approval decides that a change may happen. The window decides when, and the records keep the plant's picture true after it.",
+      "A change that works and leaves the drawings, the baseline and the crews out of date has moved the plant into a state that no one documents."
+    ],
+    "rule": [
+      "Pick the window from the production schedule and the shift handover, not from the office calendar. A controller update at 10:00 on a busy Tuesday competes with production and with the crew change.",
+      "A plant can freeze changes during its busiest month. The freeze covers the routine work, and an urgent security fix still goes ahead as a documented exception with its own approval.",
+      "Tell the people who will feel the change: the crews who run the line, their department head and the process owner. Tell them before the work starts, not after.",
+      "Confirm the spares and a tested backup before the window is booked. A shutdown with a missing module costs the plant a second stop.",
+      "After the work, update the records: the network diagram, the configuration record and the monitoring baseline. An old baseline makes normal behavior look like an anomaly, and the team spends the next month chasing its own change.",
+      "Record what happened during the window, including any step that differed from the plan. A change that ran differently from its plan is the first place to look when a fault appears.",
+      "An emergency change made during an attack follows the same rule. Contain first, then record the change and review it once the attack is contained."
+    ],
+    "example": {
+      "intro": "A plant replaces a network module during a short shutdown.",
+      "table": {
+        "caption": "Window plan",
+        "head": ["Step", "When", "Owner"],
+        "rows": [
+          ["Spare and tested backup confirmed", "One week before", "Engineering manager"],
+          ["Crews and process owner told", "Two days before", "Shift supervisor"],
+          ["Module replaced and verified", "In the window", "Vendor engineer"],
+          ["Diagram, configuration and baseline updated", "Same day", "Network engineer"]
+        ]
+      },
+      "steps": [
+        "The team confirms the spare and the backup before it books the window.",
+        "It tells the crews and the process owner early, so the line knows what will stop.",
+        "It replaces the module and verifies the traffic and the alarms in the window.",
+        "It updates the diagram, the configuration record and the baseline before the shift ends."
+      ]
+    },
+    "trap": {
+      "wrong": "A change that works needs no further work, so the team can close the ticket.",
+      "why": "The plant now runs a new version or a new setting. The diagram, the configuration record and the monitoring baseline still describe the old one. Update them, or the next investigator and the next alert work from a false picture."
+    },
+    "checkIds": ["so1-2-5-mcq-008", "so1-2-5-mcq-011", "so1-2-5-mcq-012", "so1-2-5-mcq-017", "so1-2-5-mcq-018"]
+  }
+]

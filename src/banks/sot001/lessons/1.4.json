@@ -1,0 +1,135 @@
+[
+  {
+    "id": "so1-1-serial-links-modbus",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Serial links and Modbus",
+    "objectiveIds": ["1.4"],
+    "meaning": [
+      "A serial link sends one bit at a time along a cable. Many plant devices still use it, because it is simple, robust and cheap over short runs. Modbus is the most common protocol on these links.",
+      "An analyst must know which standard and which protocol sit on each link. The medium decides how many devices can share the cable. The protocol decides whether a message can be trusted, and most old field protocols cannot prove who sent it."
+    ],
+    "rule": [
+      "`RS-232` joins one device to one device over a short cable, usually under 15 meters. It has no shared bus, so a third device cannot join the conversation.",
+      "`RS-485` uses one pair of wires for many devices, in a line with a master at one end. A plant uses it to reach drives, meters and controllers along one bus of up to about 1200 meters.",
+      "Modbus RTU runs on a serial link. Each message holds a device address, a function code and a data field, and a checksum guards the bits on the wire.",
+      "Modbus TCP runs the same message over plant Ethernet on port 502. The move from a cable to Ethernet changes the transport, not the message. The address becomes a network address, and the function code and data stay the same.",
+      "Modbus has no built-in authentication and no encryption. Any host on the segment can send a request that looks valid, and anyone who can capture the traffic can read it. A firewall rule, a segment boundary or a protocol gateway must supply the check that the protocol lacks.",
+      "Data Highway Plus is a legacy serial network from one controller vendor. It carries controller traffic between old devices. A plant keeps such a network behind a gateway and limits who may reach it.",
+      "A protocol conversion does not fix an old design. When a serial link moves to Ethernet, the plant gains reach and speed, and it also gains a much larger group of possible senders. Plan the segment and the access rule before the link goes live."
+    ],
+    "example": {
+      "intro": "A plant links twelve variable frequency drives along one cable and later connects a new building management system. The table shows which standard fits each job.",
+      "table": {
+        "caption": "Four links and the standard that fits",
+        "head": ["Job", "Standard or protocol", "Why it fits"],
+        "rows": [
+          ["Twelve drives on one cable, up to 800 meters", "`RS-485`", "One wire pair carries many devices"],
+          ["A laptop at the panel, one meter from the port", "`RS-232`", "One device to one device over a short cable"],
+          ["Old controller network kept behind a gateway", "Data Highway Plus", "Legacy serial network with no public design"],
+          ["The same drive messages over plant Ethernet", "Modbus TCP on port 502", "The message moves to Ethernet, and the function codes stay"]
+        ]
+      },
+      "steps": [
+        "The twelve drives share a bus, so the plant needs a multi-drop standard and chooses `RS-485`.",
+        "The laptop cable serves one device for a short time, so `RS-232` is enough.",
+        "The old controller network stays as it is, and a gateway limits who can cross into it.",
+        "The Ethernet link keeps the Modbus message, so the plant opens port 502 to the approved client only and watches the traffic."
+      ]
+    },
+    "trap": {
+      "wrong": "A Modbus link inside the plant fence is safe, because an attacker must first reach the plant network.",
+      "why": "Modbus proves nothing about the sender and hides nothing on the wire. Any device on that cable or segment can send a command that the controller obeys. Treat the link as untrusted and put the check in a firewall, a segment boundary or a gateway."
+    },
+    "checkIds": ["so1-1-4-mcq-001", "so1-1-4-mcq-002", "so1-1-4-mcq-003", "so1-1-4-mcq-004", "so1-1-4-mcq-019"]
+  },
+  {
+    "id": "so1-1-industrial-ethernet",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Industrial Ethernet protocols",
+    "objectiveIds": ["1.4"],
+    "meaning": [
+      "Industrial Ethernet carries control traffic over the same kind of cable and switch as an office network, with rules that keep the timing steady. Several protocols share this base, and each one suits a different job.",
+      "The protocol choice sets the cycle time, the device list and the security features a plant can use. An analyst reads the protocol name on a device and knows what the network exposes and what it protects."
+    ],
+    "rule": [
+      "Profinet runs only on industrial Ethernet. It links controllers, drives and remote input and output (I/O) blocks for a production cell.",
+      "EtherNet/IP carries the Common Industrial Protocol (CIP) over standard Ethernet. A device that speaks CIP for its objects and settings uses EtherNet/IP to send them.",
+      "EtherCAT moves process data through each device as the frame passes. That design gives a repeatable cycle under one millisecond, which suits motion control between a controller and its servo drives.",
+      "Modbus TCP keeps the simple request and reply of Modbus and adds no security. It fits a slow loop with a few values, not a fast motion axis.",
+      "OPC Data Access (DA) is the older OPC interface. It runs on Windows and sends data without encryption, so a plant that needs other operating systems and private sessions must move on.",
+      "OPC Unified Architecture (UA) runs on Linux and Windows. Its secure channel uses certificates to prove the client and to encrypt the session, so a request can be both checked and private.",
+      "Match the protocol to the job and to the devices that support it. A fast cycle, a vendor device list and a security feature each narrow the choice. A protocol that is fast but unsupported by the device is not a fit."
+    ],
+    "example": {
+      "intro": "A machine builder writes four requirements for a new production cell. The table shows the protocol each requirement points to.",
+      "table": {
+        "caption": "Four requirements and their protocols",
+        "head": ["Requirement", "Protocol", "Reason"],
+        "rows": [
+          ["Servo cycle under one millisecond", "EtherCAT", "Process data moves through each device in the same frame"],
+          ["Vendor drives that speak CIP", "EtherNet/IP", "It carries CIP over standard Ethernet"],
+          ["One encrypted session with a proved client", "OPC UA", "A certificate protects the secure channel"],
+          ["A slow level value from a legacy meter", "Modbus TCP", "Simple request and reply, with no security of its own"]
+        ]
+      },
+      "steps": [
+        "The servo need sets a hard cycle limit, so the builder starts with EtherCAT.",
+        "The drive list names CIP devices, so EtherNet/IP joins the design.",
+        "The reporting client needs proof and privacy, so OPC UA provides the secure channel.",
+        "The meter answers slowly and holds no secret, so Modbus TCP is enough, behind a firewall rule that names the client."
+      ]
+    },
+    "trap": {
+      "wrong": "Any Ethernet protocol that is fast enough will do, because the cable and the switch are the same.",
+      "why": "The protocol sets which devices can join, how steady the cycle is and which security features exist. A protocol that the drives do not support cannot run the cell, and a protocol without a secure channel leaves the traffic open on the plant network."
+    },
+    "checkIds": ["so1-1-4-mcq-007", "so1-1-4-mcq-008", "so1-1-4-mcq-009", "so1-1-4-mcq-010", "so1-1-4-mcq-020"]
+  },
+  {
+    "id": "so1-1-utility-building-wireless",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Utility, building and wireless links",
+    "objectiveIds": ["1.4"],
+    "meaning": [
+      "A plant reaches beyond its fence. Utilities talk to substations and remote valves, buildings link chillers and room controls, and meters report over a shared bus. Wireless links cover ground where no cable can go.",
+      "Each of these links has its own protocol and its own exposure. An analyst maps them so that no remote path is forgotten when a plant draws its network boundary."
+    ],
+    "rule": [
+      "Distributed Network Protocol 3 (DNP3) links a utility master to remote outstations. It carries status points, measurements and control commands over a serial or Internet Protocol (IP) link.",
+      "DNP3 offers secure authentication as an optional add-on. The plant can prove the sender with a key on each message and keep the protocol it already runs.",
+      "BACnet joins building systems: chillers, air handlers, lighting and a building console, often from several vendors. It runs on Ethernet and on serial links.",
+      "`KNX` is a building bus for room controls. One bus carries lighting, blinds and heating commands from many suppliers.",
+      "M-Bus is a two-wire meter bus. It carries water and heat readings and also powers the meters, so a building can read many meters over one pair.",
+      "802.15.4 is a low-power wireless standard for battery sensors and a mesh that relays for each other. 802.11 is plant wireless with more bandwidth and more power draw.",
+      "Very high frequency (VHF) radio gives long-range, low-bandwidth telemetry, such as a mountain repeater site. A very small aperture terminal (VSAT) reaches a site with no cable and no cellular coverage through a satellite.",
+      "Wireless adds a path that a cable cannot control. Use encryption, a segment boundary and a device list on every wireless link, and treat the radio range as a boundary you cannot lock."
+    ],
+    "example": {
+      "intro": "A water company links a control center, mountain tanks, a remote valve and an office building. The table shows the link chosen for each site.",
+      "table": {
+        "caption": "Four sites and their links",
+        "head": ["Site", "Link", "Reason"],
+        "rows": [
+          ["Substation status and control", "DNP3 with secure authentication", "Utility telemetry with a proved sender"],
+          ["Mountain tank 40 kilometers away", "VHF radio", "Long range with little data"],
+          ["Valve station with no cable and no cellular signal", "VSAT", "Satellite reaches the site"],
+          ["Office chillers and room controls", "BACnet and `KNX`", "Building systems from many vendors"]
+        ]
+      },
+      "steps": [
+        "The substation carries control commands, so the company turns on DNP3 secure authentication before it exposes the link.",
+        "The mountain site needs range, not speed, so VHF radio carries the readings.",
+        "The valve station has no other path, so a satellite terminal provides one, and the company limits which host may use it.",
+        "The office systems are read and adjusted by the building team, so BACnet and `KNX` stay on a building segment apart from the process control network."
+      ]
+    },
+    "trap": {
+      "wrong": "A radio or satellite link needs no security work, because an attacker must stand close to the antenna.",
+      "why": "The signal leaves the site, and the receiving end joins the plant network. The sender on a satellite or radio path is as remote as any internet client. Prove the sender, encrypt the path where the protocol allows it, and name the hosts that may use the link."
+    },
+    "checkIds": ["so1-1-4-mcq-005", "so1-1-4-mcq-006", "so1-1-4-mcq-012", "so1-1-4-mcq-013", "so1-1-4-mcq-016"]
+  }
+]

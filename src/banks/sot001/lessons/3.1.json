@@ -1,0 +1,140 @@
+[
+  {
+    "id": "so1-3-intel-disciplines",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "Where threat intelligence comes from",
+    "objectiveIds": ["3.1"],
+    "meaning": [
+      "Threat intelligence is knowledge about an adversary that helps you defend a plant. It starts as data from a source. The source decides what the data can show you.",
+      "Analysts name five types of source. The name describes where the data came from, not who wrote it or what it is about."
+    ],
+    "rule": [
+      "Open-source intelligence (OSINT) comes from material that anyone can read: regulator bulletins, vendor advisories, sector news and public forums. It is quick and cheap. It is also public, so your adversary can read the same page.",
+      "Human intelligence comes from a person. An interview with a former integrator about how vendor remote access is set up is human intelligence. It explains intent and practice that no document holds.",
+      "Signals intelligence comes from an intercepted link. A recording of the radio traffic between a control center and its remote terminal units is signals intelligence.",
+      "Imagery intelligence comes from a picture or a sensor image. A photograph of a pipeline route taken by a surveillance aircraft is imagery intelligence.",
+      "Measurement and signature intelligence comes from a measured profile of a thing. A sensor records the acoustic signature of a pump, so the team can recognize the same model at another site.",
+      "To name a type, ask what the source was. A report is open-source, a person is human, a link is signals, a picture is imagery, and a measured profile is signature.",
+      "The type sets the trust question. Public material needs a second source. A person needs a reason to know. A sensor needs a baseline to compare against."
+    ],
+    "example": {
+      "intro": "A water utility builds a threat picture from four sources in one week.",
+      "table": {
+        "caption": "Four sources and their types",
+        "head": ["Source", "Type", "What it gives"],
+        "rows": [
+          ["Regulator bulletin about attacks on pump stations", "Open-source", "Public warning, quick to share"],
+          ["Interview with a retired plant integrator", "Human", "How vendor links are really set up"],
+          ["Radio capture from a remote site link", "Signals", "The commands that were sent"],
+          ["Acoustic profile of a pump model", "Measurement and signature", "A way to find the same model elsewhere"]
+        ]
+      },
+      "steps": [
+        "The team reads the bulletin first, because it is free and fast.",
+        "The interview fills the gap the bulletin leaves: which remote link exists in this plant.",
+        "The radio capture shows what the adversary sent on that link.",
+        "The pump profile lets the team search other sites for the same hardware.",
+        "Each source answers a different question, so the team uses all four."
+      ]
+    },
+    "trap": {
+      "wrong": "A news report about an attack on a water utility is human intelligence, because people wrote it.",
+      "why": "The type names the source of the data, not the author. A news report is public material, so it is open-source intelligence. Human intelligence needs a person who gives the information directly."
+    },
+    "checkIds": ["so1-3-1-mcq-001", "so1-3-1-mcq-002", "so1-3-1-mcq-003", "so1-3-1-mcq-004", "so1-3-1-mcq-005"]
+  },
+  {
+    "id": "so1-3-intel-life-cycle",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "The intelligence life cycle",
+    "objectiveIds": ["3.1"],
+    "meaning": [
+      "The intelligence life cycle is the six steps that turn a question into a finding a defender can use. It runs in a loop, because each round raises the next question.",
+      "An analyst who skips a step wastes work. A round with no scope collects too much. A round with no feedback never improves."
+    ],
+    "rule": [
+      "Direction comes first. It fixes the questions the round must answer, the assets in scope and the attackers that matter to this sector. A round with no direction collects data that nobody asked for.",
+      "Collection gathers the data: feeds, advisories, interviews, sensor readings and plant logs.",
+      "Processing cleans the data. It removes duplicate entries, fixes formats and drops entries that fail a trust check.",
+      "Analysis links the data to a campaign and decides what it means for our own assets. Linking an indicator to a campaign and judging the effect on our equipment are both analysis tasks.",
+      "Dissemination gives the finished finding to the team that will block, patch or watch for the behavior. A finding that stays in the analyst's notes changes nothing.",
+      "Feedback checks whether the answer helped and states what the next round should ask. It closes the loop and starts the next direction stage.",
+      "The stages run in order: direction, collection, processing, analysis, dissemination, then feedback. A round may return to collection when analysis finds a gap.",
+      "Write the scope down at the direction stage. A scope that lives in one person's head cannot be checked at feedback."
+    ],
+    "example": {
+      "intro": "A gas distributor runs one round of the life cycle after a sector warning.",
+      "table": {
+        "caption": "One round, six stages",
+        "head": ["Stage", "Question in this round", "Output"],
+        "rows": [
+          ["Direction", "Which of our sites use the affected controller family?", "A question and a list of sites"],
+          ["Collection", "What do the vendor feed and our asset list say?", "Raw advisories and records"],
+          ["Processing", "Which entries are duplicates or unreadable?", "A clean list"],
+          ["Analysis", "Does this campaign aim at our process?", "A finding for our sites"],
+          ["Dissemination", "Who must act, and on what?", "A task for the engineering team"],
+          ["Feedback", "Did the task help, and what next?", "The next question"]
+        ]
+      },
+      "steps": [
+        "The team writes the question and the sites in scope. This is direction.",
+        "It collects the vendor advisory and the asset records.",
+        "It removes duplicate records and fixes the site names. This is processing.",
+        "It links the campaign to the two sites that run the affected controller. This is analysis, and it states what the finding means for the plant.",
+        "It sends a task to the engineering team, which owns the controller.",
+        "At feedback the team notes that the asset list was out of date, so the next round starts with a collection of asset data."
+      ]
+    },
+    "trap": {
+      "wrong": "Analysis comes first, because you must know what matters before you collect anything.",
+      "why": "Direction comes first. It sets the question and the assets in scope, and collection follows that scope. Analysis without direction answers a question that no one asked, and the result cannot be checked."
+    },
+    "checkIds": ["so1-3-1-mcq-009", "so1-3-1-mcq-010", "so1-3-1-mcq-011", "so1-3-1-mcq-019", "so1-3-1-mcq-022"]
+  },
+  {
+    "id": "so1-3-attack-models",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "Three models that describe an attack",
+    "objectiveIds": ["3.1"],
+    "meaning": [
+      "Defenders need a shared way to describe an attack, so two teams can compare notes. Three models do this job. Each answers a different question.",
+      "The Diamond Model shows the parts of one event. MITRE ATT&CK for industrial control systems names the goal and the behavior. The Cyber Kill Chain for industrial control systems shows the phase."
+    ],
+    "rule": [
+      "The Diamond Model has four vertices: the adversary, the capability, the infrastructure and the victim. The capability is the tool and the exploit it carries. The infrastructure is what carries the attack. The victim is the target network and the operators who run it.",
+      "A shared vertex links two events. When two intrusions use the same infrastructure, the analyst gets a pivot to related activity. The link is a lead, not proof of who is behind it.",
+      "The model does not rank software flaws, and it is not a list of addresses or file hashes. It names the parts of an event.",
+      "MITRE ATT&CK for industrial control systems lists tactics and techniques. A tactic is the adversary goal behind a behavior. A technique is the behavior itself. An unexpected program download to a controller names a technique.",
+      "ATT&CK describes behavior, so it cannot say whether one controller is infected right now. A technique match also does not prove who is responsible.",
+      "The Cyber Kill Chain for industrial control systems splits the access activity from the process attack. It has its own stages, and it does not replace ATT&CK.",
+      "Reconnaissance and tool staging on the business network belong to the early stages. They show that the process attack is still being prepared. They do not mean the risk is zero.",
+      "Pick the model by the question. For a goal, read a tactic. For the parts of one event, draw the diamond. For the phase of an attack, read the kill chain."
+    ],
+    "example": {
+      "intro": "An analyst receives three questions about the same intrusion.",
+      "table": {
+        "caption": "Question, model and answer",
+        "head": ["Question", "Model", "Answer"],
+        "rows": [
+          ["What did the adversary want?", "ATT&CK tactics", "A goal, such as impair process control"],
+          ["Which parts of the event do we know?", "Diamond Model", "Adversary, capability, infrastructure, victim"],
+          ["How far has the attack gone?", "Kill chain for industrial control systems", "Staging is done, the process stage has not started"]
+        ]
+      },
+      "steps": [
+        "The analyst reads the tactic first, to state the goal in one line.",
+        "Then the analyst draws the diamond and finds the pivot: the same infrastructure served an earlier event.",
+        "The kill chain places the event before the process stage, so the plant is warned but not yet damaged.",
+        "The three answers fit together, because each model answered a different question."
+      ]
+    },
+    "trap": {
+      "wrong": "If ATT&CK names a technique, the analyst knows who did it and whether the controller is infected.",
+      "why": "ATT&CK names behavior, not a person and not a live state. A technique match tells you what the adversary did. You still need host data to show an infection, and other evidence to name the actor."
+    },
+    "checkIds": ["so1-3-1-mcq-007", "so1-3-1-mcq-008", "so1-3-1-mcq-014", "so1-3-1-mcq-016", "so1-3-1-mcq-017"]
+  }
+]

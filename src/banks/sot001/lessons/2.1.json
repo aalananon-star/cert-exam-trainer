@@ -1,0 +1,134 @@
+[
+  {
+    "id": "so1-2-risk-appetite-roles",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Risk appetite, owners and program documents",
+    "objectiveIds": ["2.1"],
+    "meaning": [
+      "Governance decides who may take a risk, who answers for it and what the company will not accept. The operational technology (OT) security policy states the rules, and a named owner answers for each critical asset.",
+      "An analyst uses these documents to place a decision. A question about a safety interlock or a plant upgrade goes to the owner, not to the person who found the fault."
+    ],
+    "rule": [
+      "A risk appetite statement gives the limits in plain terms. It may accept a short outage of a billing system and refuse any risk that could injure a worker. A risk above that limit cannot be accepted at site level.",
+      "A steering group of plant operations and security leaders approves the OT security policy. The group meets on a set schedule and holds the budget and the exceptions.",
+      "The accountable owner answers for the risk on an asset. One person holds that duty, even when several people do the work.",
+      "The Responsible, Accountable, Consulted, Informed (RACI) model names four roles. The person who does the task is responsible, the owner is accountable, a specialist gives advice as consulted, and others are told as informed.",
+      "A business impact analysis (BIA) names the critical processes and states how long each one can stop. The continuity plan uses those times to set its order of work.",
+      "A governance structure holds more than a policy. It has a steering group with a meeting schedule and a named owner for each critical asset, and it records decisions and exceptions.",
+      "Keep technical lists in their own records. An open port list, a packet capture or a backup log is evidence, not governance, and none of them decides who accepts a risk."
+    ],
+    "example": {
+      "intro": "A plant reviews one risk decision. The table shows each person and the role the model gives them.",
+      "table": {
+        "caption": "One decision, four roles",
+        "head": ["Person", "Role", "Part in the decision"],
+        "rows": [
+          ["Site engineer", "Responsible", "Puts the compensating control in place"],
+          ["Boiler asset owner", "Accountable", "Accepts or refuses the remaining risk"],
+          ["Safety adviser", "Consulted", "States the effect on people and the process"],
+          ["Shift supervisor", "Informed", "Told when the decision is made"]
+        ]
+      },
+      "steps": [
+        "The engineer finds the gap and tests the compensating control.",
+        "The adviser gives the safety view, and the engineer records it with the finding.",
+        "The owner reads the finding, the control and the safety view, then accepts or refuses the risk within the appetite.",
+        "The supervisor is told the outcome, and the decision goes into the risk register with the date and the owner name."
+      ]
+    },
+    "trap": {
+      "wrong": "The engineer who finds a risk also decides whether the plant accepts it, because that person knows the technical detail.",
+      "why": "Knowledge of the fault is not authority over the process. The accountable owner accepts the risk, and the appetite sets the limit. The engineer supplies the facts and the control."
+    },
+    "checkIds": ["so1-2-1-mcq-001", "so1-2-1-mcq-002", "so1-2-1-mcq-011", "so1-2-1-mcq-012", "so1-2-1-mcq-020"]
+  },
+  {
+    "id": "so1-2-compliance-and-business-drivers",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Compliance, contract and business drivers",
+    "objectiveIds": ["2.1"],
+    "meaning": [
+      "A security program answers to more than a technical rule. A regulator sets a reporting clock, a contract sets an audit right, an insurer sets a notice duty and a customer sets an uptime promise.",
+      "Each duty gives a reason to fund the work, and each one can add a report with its own deadline. An analyst reads the duties first, so no notice goes out late."
+    ],
+    "rule": [
+      "A regulatory duty comes with a clock. A control-system incident may need a report to the regulator within 24 hours, and the clock starts when the plant knows of the event.",
+      "A license is a legal right to operate. A regulator can suspend it when a plant keeps an unsupported control system in service, and the plant then loses the right to run.",
+      "A contract can require an annual OT security audit and give the customer a right to read the report. That duty sits beside the regulation, not under it.",
+      "Several duties can apply to one event. A regulator may order a report while an insurer requires its own notice, and the plant sends both.",
+      "An uptime promise to customers, such as 99.5 percent, is a reliability commitment. It gives a business reason to keep the plant running and to test the recovery plan.",
+      "A security failure shows up as business impact. News coverage costs trust and reputation, a failed batch costs quality, and a chemical spill into a river costs the environment.",
+      "An event that can harm people or services beyond the company becomes a national security matter. A grid or water failure reaches homes, hospitals and other firms.",
+      "Separate a business driver from a technical control. A new safety regulation or a lower insurance premium pushes the program. A firewall rule or a signature update is work the program does."
+    ],
+    "example": {
+      "intro": "A water utility has an incident that spills chlorine gas and stops pumping for six hours. The table shows each impact and its type.",
+      "table": {
+        "caption": "One event, four impacts",
+        "head": ["Impact", "Type", "Evidence"],
+        "rows": [
+          ["Report to the regulator within 24 hours", "Regulatory compliance", "The clock started when the plant knew"],
+          ["Customers read about it on the news", "Reputational impact", "Trust falls after the coverage"],
+          ["Fish killed downstream of the plant", "Environmental impact", "The spill left the site"],
+          ["Insurer asks for its own notice", "Contractual duty", "The policy sets the notice"]
+        ]
+      },
+      "steps": [
+        "The team writes the time the plant knew of the event, because the regulator clock runs from that moment.",
+        "The communications lead prepares one message, and the plant accepts that the news will reach customers.",
+        "The environmental team samples the river and reports the result with the regulator notice.",
+        "The insurer notice goes out beside the regulator report, because one duty does not replace the other."
+      ]
+    },
+    "trap": {
+      "wrong": "One report covers every duty, so the plant can send the regulator report and skip the insurer notice.",
+      "why": "Each duty has its own recipient, its own content and its own clock. A regulator report does not satisfy an insurance policy, and a late notice can void a claim. List every duty for the event and send each one."
+    },
+    "checkIds": ["so1-2-1-mcq-006", "so1-2-1-mcq-007", "so1-2-1-mcq-015", "so1-2-1-mcq-016", "so1-2-1-mcq-018"]
+  },
+  {
+    "id": "so1-2-decisions-safety-continuity",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Decisions that weigh safety, continuity and recovery",
+    "objectiveIds": ["2.1"],
+    "meaning": [
+      "Governance shows in the decisions that trade one need against another. A patch that stops the line, a new remote link, a requested interlock bypass and a flooded control room each need a rule and a person who answers.",
+      "An analyst frames the choice. Safety comes first, the accountable owner decides, and the plan that keeps the process running is not the same as the plan that rebuilds the systems."
+    ],
+    "rule": [
+      "A security patch that stops the line needs a joint decision. Assess the risk with operations, test the patch and book it in the next approved window. Do not apply it in secret, and do not skip it.",
+      "A new path into the plant starts with the harm it could cause. The chance that the path can hurt people or the environment comes before the travel budget or the age of the laptops.",
+      "An interlock bypass is a safety decision, not a production one. Refuse the informal bypass and escalate the risk to the accountable owner for a formal answer.",
+      "Business continuity keeps the critical processes running during a disruption. Disaster recovery restores the systems after it. The BIA sets the times for both.",
+      "A disaster recovery plan states how the systems come back, such as a rebuild at the secondary site after a flood. It sits under the continuity plan and serves it.",
+      "The plan also names who may declare a disruption and who may stop production. A clear rule keeps the decision with the owner when the plant is under pressure.",
+      "Record the decision with its reason, the owner name and the date. A later review can then see why the plant took the risk and what it gained."
+    ],
+    "example": {
+      "intro": "A plant faces three requests in one week. The table shows each request and the governance answer.",
+      "table": {
+        "caption": "Three requests and their answers",
+        "head": ["Request", "Answer", "Reason"],
+        "rows": [
+          ["Apply a critical patch now, with no test", "Test it and book the next window", "The risk is shared with operations"],
+          ["Add a vendor remote link to save travel", "Check the harm the path can cause first", "Safety comes before cost"],
+          ["Bypass a high level interlock to finish the order", "Escalate to the accountable owner", "A bypass is a safety decision"]
+        ]
+      },
+      "steps": [
+        "The patch request goes to a joint review, and the team tests the patch on a lab replica.",
+        "The remote link request is judged on the new path, and the plant asks for a named path and a session record.",
+        "The bypass request moves to the owner, who may refuse it or set a formal, logged condition.",
+        "Each outcome is written in the risk register with the owner name and the date."
+      ]
+    },
+    "trap": {
+      "wrong": "A short shutdown costs more than a breach would, so the plant should skip the patch and keep the line running.",
+      "why": "The cost comparison needs the risk, not only the downtime. A serious flaw on a reachable controller can stop the line for longer than the window and can harm people. Test the patch and schedule it in an approved window, so the plant pays the short cost and removes the large one."
+    },
+    "checkIds": ["so1-2-1-mcq-003", "so1-2-1-mcq-004", "so1-2-1-mcq-010", "so1-2-1-mcq-014", "so1-2-1-mcq-022"]
+  }
+]

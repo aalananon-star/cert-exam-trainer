@@ -1,0 +1,133 @@
+[
+  {
+    "id": "so1-6-crisis-team",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "The crisis team and the commander",
+    "objectiveIds": ["6.2"],
+    "meaning": [
+      "A plant event has two levels of decision. The incident commander runs the technical response. The crisis management team runs the business side of the event.",
+      "The split keeps a technical choice about one switch port away from a business choice about stopping supply to a city."
+    ],
+    "rule": [
+      "The crisis management team decides whether to stop supply to customers, what the plant says in public statements, and how it uses its money.",
+      "The incident commander decides the technical tactics, such as which switch port carries the malicious traffic or how to remove a loader from a controller.",
+      "An executive request goes through the crisis team link to the commander. The commander still sets the tactic for that step.",
+      "One bridge carries the plant team and the cyber team, with one shared event log. Two bridges and hourly emails split the picture.",
+      "One commander sits above the cyber tasks and the physical site tasks. The site guards stay on that bridge.",
+      "The cyber team gets a safety briefing before it enters a plant area, and each outside team gets a local buddy."
+    ],
+    "example": {
+      "intro": "A plant confirms a compromise in its water treatment control system. Four decisions come up.",
+      "table": {
+        "caption": "Four decisions and their owner",
+        "head": ["Decision", "Owner", "Why"],
+        "rows": [
+          ["Which switch port carries the malicious traffic", "Incident commander", "Technical tactic inside the plant network"],
+          ["Whether to stop supply to the city for a day", "Crisis management team", "A business and public decision"],
+          ["Which log shows the first sign of the event", "Incident commander", "Evidence work for the technical response"],
+          ["What the plant says to the press", "Crisis management team", "A public statement about the event"]
+        ]
+      },
+      "steps": [
+        "The commander keeps the technical objectives: keep the safety system working and find the path into the second zone.",
+        "The crisis team takes the supply question, because a day without supply affects customers and the regulator.",
+        "An executive who wants a fast block sends the request through the crisis link, and the commander chooses where to place it.",
+        "Both teams work from one bridge, so the supply decision and the network picture land in one place."
+      ]
+    },
+    "trap": {
+      "wrong": "Because the executive holds the budget, the executive may send a containment order straight to the commander.",
+      "why": "A direct order skips the crisis link and can clash with a safety decision. The request goes through the link, and the commander applies it as a tactic."
+    },
+    "checkIds": ["so1-6-2-mcq-003", "so1-6-2-mcq-013", "so1-6-2-mcq-015", "so1-6-2-mcq-019", "so1-6-2-mcq-020"]
+  },
+  {
+    "id": "so1-6-plant-approval-and-help",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Plant approval, outside help and warnings",
+    "objectiveIds": ["6.2"],
+    "meaning": [
+      "A containment step inside a plant is not a free action. It can hide a live process from the operator, so the plant owner approves it and a rollback plan goes with it.",
+      "Help from outside arrives in a few forms: a peer utility, a retained firm and a sector warning. Each form has its own limits."
+    ],
+    "rule": [
+      "A control action that affects the process needs plant owner approval and a rollback plan. A block on a port that feeds an operator screen can hide a live process.",
+      "The engineer who owns the building systems confirms that the backup supply and the room cooling work.",
+      "A mutual aid agreement with a peer utility gives help arranged before the event: staff and spare parts. A visiting operator gets a briefing and a local buddy first.",
+      "An incident response retainer (IRR) buys a named team, an agreed response time and access to the plant. The plant still writes its own plan and keeps its authority.",
+      "A warning from a sector body helps when it comes from a trusted source. The plant checks the facts against its own inventory before it acts.",
+      "Before the plant shares indicators, it removes plant and customer identifiers.",
+      "A confirmed event that stops the plant usually needs a report to the regulator inside the set time. The policy may also require a notice to the insurer or owner."
+    ],
+    "example": {
+      "intro": "A plant weighs four kinds of help and control during one event.",
+      "table": {
+        "caption": "Four steps and their reason",
+        "head": ["Step", "Reason"],
+        "rows": [
+          ["The plant owner approves a block on the screen port, with a rollback plan", "The block can hide a live level from the operator"],
+          ["Two operators arrive from a peer utility under a mutual aid agreement", "The help was arranged before the event"],
+          ["The plant removes its own name from the indicators it shares", "The sharing body needs the facts, not the plant identity"],
+          ["The plant reports the outage to the regulator in the set time", "The operating permit requires the report"]
+        ]
+      },
+      "steps": [
+        "The block needs the owner, because the operator loses a screen that shows a live process.",
+        "The peer operators arrive with a briefing and a buddy, because they do not know this plant.",
+        "The indicators leave without the plant name, so the sharing body can use them without exposing the plant.",
+        "The regulator report follows the permit, and the insurer notice follows the policy."
+      ]
+    },
+    "trap": {
+      "wrong": "A retainer means the plant can wait for the firm and skip its own plan.",
+      "why": "The retainer adds trained hands and an agreed arrival time. The plan, the commander and the duty to notify stay with the plant."
+    },
+    "checkIds": ["so1-6-2-mcq-004", "so1-6-2-mcq-005", "so1-6-2-mcq-006", "so1-6-2-mcq-007", "so1-6-2-mcq-008"]
+  },
+  {
+    "id": "so1-6-site-safety-and-evidence",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Joint response, site safety and evidence",
+    "objectiveIds": ["6.2"],
+    "meaning": [
+      "A plant event often shows two faces at once: a network alert and a physical sign. One response must carry both.",
+      "Site work adds hazards that a cyber team does not meet in an office. A card in a cabinet and a forced door both need a safe first step."
+    ],
+    "rule": [
+      "A valve that moves after a network alert is one event. Plant operators and the cyber team work it together. The operators read the process and the cyber team reads the network.",
+      "Cards in a cabinet need protection from electrostatic discharge. Use a grounded wrist strap and a grounded mat.",
+      "If a wrist strap fails its continuity test, replace it and test it again before anyone touches a card.",
+      "A forced cabinet with no network alert still needs a site check: look at the room, the locks and the ports that a person can reach.",
+      "A badge found inside a forced cabinet is a site event. Suspend the badge and review every door it opened.",
+      "When the police ask for a device, copy the memory and the program first, and log each handover with the time and the hash.",
+      "The site guard, the plant team and the cyber team share one log, so the physical and network signs land in one timeline."
+    ],
+    "example": {
+      "intro": "A technician and a responder work a substation event. The table shows four signs and the first step for each.",
+      "table": {
+        "caption": "Four signs, four first steps",
+        "head": ["Sign", "First step", "Reason"],
+        "rows": [
+          ["A contractor badge inside a forced-open cabinet", "Suspend the badge and review its doors", "The badge may still open other doors"],
+          ["A cabinet door forced open, with no network alert", "A site check and a review of reachable ports", "The sign is physical, not on the network"],
+          ["A wrist strap that fails its continuity test", "Replace the strap and test it again", "A failed strap leaves the card unprotected"],
+          ["A request from the police for a controller", "Copy memory and program, then log the handover", "The copy lets the team show the evidence later"]
+        ]
+      },
+      "steps": [
+        "The badge moves first, because it still works until someone suspends it.",
+        "The forced door is a site event, so the guards and the plant team look at the room before the network tools.",
+        "The strap test protects the card from a discharge that can destroy it.",
+        "The copy and the handover record let the team show the controller as evidence later."
+      ]
+    },
+    "trap": {
+      "wrong": "A valve that moves after a network alert is a cyber team problem alone.",
+      "why": "The operator sees the process effect and the cyber team sees the network sign. One event needs both, or the team misses half of the evidence."
+    },
+    "checkIds": ["so1-6-2-mcq-001", "so1-6-2-mcq-002", "so1-6-2-mcq-009", "so1-6-2-mcq-011", "so1-6-2-mcq-014"]
+  }
+]

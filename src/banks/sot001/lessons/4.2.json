@@ -1,0 +1,135 @@
+[
+  {
+    "id": "so1-4-escorts-and-tailgating",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Escorts, tailgating and badge records",
+    "objectiveIds": ["4.2"],
+    "meaning": [
+      "Physical access control decides who reaches a plant area, and it leaves a record of each entry. The record is useful only when one badge belongs to one person.",
+      "Most losses at a door come from people, not from locks: a held door, a shared badge or a visitor who walks in behind a group."
+    ],
+    "rule": [
+      "A visitor gets a badge at the gate and stays with an escort. The escort is there because the visitor has no plant safety training and does not know the process hazards. A badge alone does not make a visitor safe near a live process.",
+      "Tailgating is a second person who follows an accepted badge through a door. A turnstile lets one person pass for each accepted badge, so a second person cannot follow.",
+      "An access control vestibule has two interlocked doors. The outer door must close before the inner door opens, and only one person fits inside, so a follower is held back.",
+      "An anti-passback rule refuses a badge that shows a second entry with no recorded exit in between. That rule catches a badge that more than one person uses.",
+      "Passing a badge back through a door at a shift change breaks the log. The entry no longer shows who went in, and the badge holder cannot be held to account for the entry.",
+      "A door that closes and locks itself, with a reader for each person, fixes a held-door habit. A larger sign or a camera does not change the habit by itself.",
+      "When a badge is lost, disable the credential in the access system first, then review its recent entries. A password change does not reach the door.",
+      "A biometric reader ties an entry to one person, not to whoever holds a key. The reader also records the entry against that person."
+    ],
+    "example": {
+      "intro": "A gatehouse reviews one shift and finds four events at the control building door.",
+      "table": {
+        "caption": "Four door events and the control that answers each",
+        "head": ["Event", "Problem", "Control"],
+        "rows": [
+          ["Two people pass on one accepted badge", "Tailgating", "Turnstile or vestibule"],
+          ["The same badge enters twice with no exit", "Shared badge", "Anti-passback rule"],
+          ["A badge is passed back at shift change", "Log no longer names the person", "Door that locks itself, one reader per person"],
+          ["A lost badge is still active", "Unknown holder can enter", "Disable the credential and review entries"]
+        ]
+      },
+      "steps": [
+        "The reviewer matches each event to the rule it breaks.",
+        "A follower is stopped by a design that passes one person per badge, not by a sign.",
+        "A shared badge is caught by a rule that needs an exit before the next entry.",
+        "A lost badge is a live credential until someone disables it, so that step comes first."
+      ]
+    },
+    "trap": {
+      "wrong": "A badge reader on the door proves who entered the room.",
+      "why": "The reader proves only that a valid badge was presented. A shared badge, a held door or a passed-back badge all put a different person inside, and the log then names the wrong one."
+    },
+    "checkIds": ["so1-4-2-mcq-001", "so1-4-2-mcq-003", "so1-4-2-mcq-004", "so1-4-2-mcq-015", "so1-4-2-mcq-016"]
+  },
+  {
+    "id": "so1-4-site-rooms-and-cabinets",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "The site, the rooms and the cabinets",
+    "objectiveIds": ["4.2"],
+    "meaning": [
+      "Physical security works in layers: the site edge, the building, the room, the cabinet and the cable. Each layer answers a different threat.",
+      "A plant also needs to find controls that have failed. A monthly walkdown and a periodic sweep find a propped door, a missing lock or a device that no one put there."
+    ],
+    "rule": [
+      "A perimeter fence delays a person on foot. Steel bollards and a crash-rated barrier stop a vehicle. Each control answers a different threat, so a site may need both.",
+      "The main distribution frame (MDF) room holds the main cross-connect where site cabling meets. It needs the strictest physical control, because every cable on the site passes through it.",
+      "An intermediate distribution frame (IDF) cabinet serves one area of the plant floor. Keep it in a locked room or fit a lock with a controlled key, then review who holds that key.",
+      "A cable that runs through a shared corridor can be cut or tapped. A locked conduit reduces that risk. It does not stop electrical noise, and it does not stop a wrong cable end at the switch.",
+      "Cameras and motion sensors detect. They raise an alert for a guard to check. A lock, a fence or a barrier is what stops an entry, so detection does not replace them.",
+      "A walkdown finds physical controls that have failed or been bypassed: a propped fire door, a cabinet with no lock, a camera aimed at the ceiling.",
+      "An unknown wireless access point under a bench is found fastest with a spectrum analyzer walked around the room. It shows the radio signal, whatever the network says."
+    ],
+    "example": {
+      "intro": "A monthly walkdown covers one plant building.",
+      "table": {
+        "caption": "Walkdown findings and the fix",
+        "head": ["Finding", "Layer", "Fix"],
+        "rows": [
+          ["Fire door propped open", "Building", "Close it, and repair the closer"],
+          ["Cabinet held by a plastic latch", "Cabinet", "Fit a lock with a controlled key"],
+          ["Camera pointed at the ceiling", "Detection", "Re-aim it and check the recording"],
+          ["Unknown wireless access point", "Room", "Find it with a spectrum analyzer and remove it"]
+        ]
+      },
+      "steps": [
+        "The team walks the route and records what it sees, not what the plan says should be there.",
+        "Each finding is matched to the layer that failed, so the fix lands at the right place.",
+        "Detection findings are checked against a response: an alert with no one to answer it changes nothing.",
+        "The team repeats the walkdown on a schedule, because a control that worked last month can fail this month."
+      ]
+    },
+    "trap": {
+      "wrong": "More cameras and motion sensors make the site harder to enter.",
+      "why": "Cameras and sensors report an event. They do not stop one. A site needs a fence, a lock, a barrier or a guard to block an entry, and detection to tell the guard where to go."
+    },
+    "checkIds": ["so1-4-2-mcq-006", "so1-4-2-mcq-007", "so1-4-2-mcq-009", "so1-4-2-mcq-012", "so1-4-2-mcq-017"]
+  },
+  {
+    "id": "so1-4-tamper-and-access-records",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Tamper evidence and access records",
+    "objectiveIds": ["4.2"],
+    "meaning": [
+      "Some areas need proof of what happened, not only a barrier. A tamper label, a two-person rule and a visitor record all leave evidence that a later review can read.",
+      "Evidence matters because a closed cabinet and a running process do not show that no one touched the settings."
+    ],
+    "rule": [
+      "A numbered tamper label shows that a cabinet was opened since the label was fitted. It does not say who opened it, and it does not stop the door.",
+      "When a seal is cut but the process runs well, the team still checks the settings. Running well is not proof that nothing changed.",
+      "Some rooms need two authorized people at the same time, for example a room that holds safety instrumented system (SIS) cabinets. No one is then alone with the safety system.",
+      "A contractor badge record holds the name and company of the visitor, the areas the visitor may enter and the named escort. Record these details before the badge is issued.",
+      "One key for every cabinet, with copies in an open drawer, leaves no record of who opened a cabinet. A missing key also cannot be traced to the cabinets it opens.",
+      "Door logs show badge-sharing patterns: one badge in two buildings far apart within a minute, or a badge used while its holder is on holiday.",
+      "A badge reader on a cabinet door limits access to a named visit and records each opening. A key in an open drawer records nothing."
+    ],
+    "example": {
+      "intro": "A review of one month of cabinet and door records finds four items to answer.",
+      "table": {
+        "caption": "Evidence and what it answers",
+        "head": ["Evidence", "Question it answers", "Limit"],
+        "rows": [
+          ["Cut seal on cabinet C-04", "Was the cabinet opened", "It does not name the person"],
+          ["Cabinet badge valid for one visit", "Who may open it, and when", "Only for that visit"],
+          ["Shared key in an open drawer", "Who opened a cabinet", "No record at all"],
+          ["Badge in two buildings in one minute", "One badge, two people", "Needs a log review to find"]
+        ]
+      },
+      "steps": [
+        "The reviewer reads the seal first: it proves an opening, not an identity.",
+        "The badge record names the person and the visit, so it answers the question the seal leaves open.",
+        "The shared key answers nothing, because no record is made at the cabinet.",
+        "The door log review finds the shared badge, and the team disables it before it is used again."
+      ]
+    },
+    "trap": {
+      "wrong": "A cut tamper seal on a cabinet that still runs correctly needs no follow-up.",
+      "why": "The seal reports an opening, and a correct process does not show that no setting changed. Check the program and the settings against the approved copy, then decide."
+    },
+    "checkIds": ["so1-4-2-mcq-005", "so1-4-2-mcq-013", "so1-4-2-mcq-014", "so1-4-2-mcq-020", "so1-4-2-mcq-022"]
+  }
+]

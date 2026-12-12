@@ -1,0 +1,132 @@
+[
+  {
+    "id": "so1-5-patch-window-and-owner",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "When a patch can go in, and who says so",
+    "objectiveIds": ["5.3"],
+    "meaning": [
+      "Remediation is the work that closes a flaw on a real asset. In a plant, the fix competes with production, safety and certification, so timing is part of the decision.",
+      "The security team names the flaw and the risk. The plant names the window. A change record joins the two."
+    ],
+    "rule": [
+      "A released fix does not go in on the release day. A failed change to a controller can stop a line, so the fix waits for a test and an agreed window.",
+      "The window belongs to the people who carry the output and the safety risk. The production manager and the asset owner agree the time, and the security team brings the flaw and its risk.",
+      "Weigh both sides. The team compares the risk of the flaw against the lost service and the safety effect of the shutdown, then picks the window with the least impact.",
+      "An urgent attack shortens the wait, not the guard. Use the emergency change path, which keeps the test and the rollback and moves the fix sooner than the planned window.",
+      "Write the approval before the work. An approved change record holds the test result, the window and the person who accepted the risk, and it exists before anyone touches the unit.",
+      "Keep one approved build for each controller model. Record it, and plan to move every unit to it, so one test covers the whole fleet.",
+      "Hold a fix only for a real reason. No tested rollback path, or a certification the line depends on, can justify a delay while the team adds another control."
+    ],
+    "example": {
+      "intro": "A firmware flaw scores high on a water plant. The team must place the fix.",
+      "table": {
+        "caption": "Three placements and what each one costs",
+        "head": ["Placement", "Cost", "Who agrees"],
+        "rows": [
+          ["Same day, unplanned", "Line stops during peak demand", "Nobody with the output at risk agreed"],
+          ["Planned window in six weeks", "Known attack path stays open", "Production manager and asset owner"],
+          ["Emergency path this week", "Short test at short notice", "Asset owner, with the security team on site"]
+        ]
+      },
+      "steps": [
+        "The team checks what the fix needs: an eight-hour shutdown and a validation run.",
+        "The flaw is under active attack in the sector, so the planned window in six weeks is too slow.",
+        "The asset owner agrees a low-demand night this week, and the emergency change record holds the test plan and the rollback.",
+        "The boundary rule from the first day stays in place until the new version passes its validation run."
+      ]
+    },
+    "trap": {
+      "wrong": "The security team owns the flaw, so it can order the shutdown alone.",
+      "why": "Security carries no authority over plant output and none over the written safety case for the line. The production manager and the asset owner accept the lost production and the risk of the change, so they set the window."
+    },
+    "checkIds": ["so1-5-3-mcq-001", "so1-5-3-mcq-005", "so1-5-3-mcq-011", "so1-5-3-mcq-012", "so1-5-3-mcq-016"]
+  },
+  {
+    "id": "so1-5-compensating-controls",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Compensating controls and accepted risk",
+    "objectiveIds": ["5.3"],
+    "meaning": [
+      "Some devices cannot take the real fix: the firmware is not certified, the vendor has no patch, or the unit is too old to change. The plant still has to lower the risk.",
+      "A compensating control reduces the risk in another way, and an accepted risk is written down with a person and a date."
+    ],
+    "rule": [
+      "A compensating control does not fix the flaw. It closes the path or watches it, so an attacker has less room to use the flaw while the real fix waits.",
+      "Two controls work well together: a boundary rule that blocks the vulnerable service, and a monitor that alerts on exploit traffic aimed at the same device.",
+      "Virtual patching is a signature or a boundary rule that stops exploit traffic in the network. It buys time with no change to the plant software.",
+      "Uncertified firmware can void the vendor support and the written safety case for a line. Block the remote path first, then wait for the vendor to certify the release.",
+      "Review a temporary control after the fix is validated. A rule that remains after it is needed hides real traffic and slows the next change.",
+      "An accepted risk needs an owner, a reason and a review date. The reason names the real cause, such as a certification the line depends on.",
+      "A compensating control is auditable. The record says which flaw it covers, which path it closes and when someone will check it again."
+    ],
+    "example": {
+      "intro": "A plant cannot patch a field device this quarter. The team builds a case around it.",
+      "table": {
+        "caption": "One flaw, three records",
+        "head": ["Record", "Content", "Purpose"],
+        "rows": [
+          ["Compensating control", "Boundary rule blocks the service and a sensor watches for exploits", "Lowers the chance that the flaw is used"],
+          ["Accepted risk", "Asset owner, the certification reason and a review date", "Keeps the gap visible with a person on it"],
+          ["Review note", "The rule goes when the certified release passes validation", "Stops the temporary control from becoming permanent clutter"]
+        ]
+      },
+      "steps": [
+        "The vendor cannot certify the fixed firmware for this line, so the team does not install it.",
+        "The boundary rule blocks the vulnerable service from every zone except the engineering host.",
+        "A sensor signature alerts on exploit traffic aimed at the device, and the team proves the signature fires with a test.",
+        "The asset owner signs the acceptance with the reason and a review date, and the entry comes back for another look at that date."
+      ]
+    },
+    "trap": {
+      "wrong": "A compensating control removes the flaw, so the finding can be closed.",
+      "why": "The flaw stays on the device. The control lowers the chance that someone can use it, and the finding stays open with the control, the owner and the review date attached."
+    },
+    "checkIds": ["so1-5-3-mcq-002", "so1-5-3-mcq-003", "so1-5-3-mcq-014", "so1-5-3-mcq-018", "so1-5-3-mcq-021"]
+  },
+  {
+    "id": "so1-5-test-rollback-validate",
+    "exam": "SOT-001",
+    "area": "5",
+    "title": "Test, roll back, validate",
+    "objectiveIds": ["5.3"],
+    "meaning": [
+      "A plant patch has three proofs. A test shows that the fix works, a rollback returns the old version, and a validation shows that the process still runs.",
+      "None of the three replaces another. A patch that passes its installer test can still stop a process."
+    ],
+    "rule": [
+      "Test on a lab replica of the controller and its process. The replica runs the same logic under the same load, so the test shows how the fix behaves on the line.",
+      "Keep a tested rollback path before any patch. It returns the unit to its old version if validation fails, so the plant is never left with a broken change.",
+      "Keep a spare unit loaded with the approved version. It restores service fast when a change goes wrong, and it does not replace the lab test.",
+      "Export the program and the configuration before the window opens. That copy rebuilds the unit if the patch fails or wipes a setting.",
+      "Validate the result: the new version string must be right, and the process values must match the tested run. A clean installer only says that the files copied.",
+      "Record the version before and after the change, and the validation result. The pair shows what changed, and the result shows that it held under a real process.",
+      "Lower the chance of a stopped line with two habits: a replica run, and a ready image of the previous version."
+    ],
+    "example": {
+      "intro": "A patch goes to one dosing controller during a booked window.",
+      "table": {
+        "caption": "Four steps of one patch",
+        "head": ["Step", "Record", "Proof it gives"],
+        "rows": [
+          ["Replica run", "Lab result for the new build", "The fix works under the real process"],
+          ["Export before the window", "Program and configuration copy", "The unit can be rebuilt"],
+          ["Install in the window", "Version before and after", "What actually changed"],
+          ["Validation run", "Process values against the lab result", "The line still works"]
+        ]
+      },
+      "steps": [
+        "The replica run passes, so the team knows the fix works with the same logic and load.",
+        "The export is taken and the spare with the old version is ready before the window.",
+        "The install finishes, and the version string confirms the new build on the unit.",
+        "The process values match the lab result, so the change is validated and the record is closed."
+      ]
+    },
+    "trap": {
+      "wrong": "The installer finished with no error, so the patch worked.",
+      "why": "A clean installer says only that the files copied. It says nothing about the process. The patch worked when the version is right and a real process run matches the lab result."
+    },
+    "checkIds": ["so1-5-3-mcq-006", "so1-5-3-mcq-007", "so1-5-3-mcq-008", "so1-5-3-mcq-019", "so1-5-3-mcq-022"]
+  }
+]

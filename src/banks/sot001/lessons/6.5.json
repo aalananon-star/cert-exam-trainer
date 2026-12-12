@@ -1,0 +1,133 @@
+[
+  {
+    "id": "so1-6-documentation-set",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "The documentation set",
+    "objectiveIds": ["6.5"],
+    "meaning": [
+      "An analyst reads the plant documents before touching a device. The documents name the zones, the paths, the firmware and the normal values.",
+      "A device read can pause a controller. A good drawing answers the first questions without a packet on the network."
+    ],
+    "rule": [
+      "The as-built zone diagram and its conduit list say which zones a controller serves and which paths reach it. Read this before any data is pulled.",
+      "An old drawing can be wrong. Walk the plant with the drawing and mark the gaps where a cable path no longer exists.",
+      "The asset list carries a firmware column. It gives the expected firmware for each controller, so an analyst can compare what is installed.",
+      "The control narrative carries the set-point table and the normal range. It tells an analyst whether a move from 42 to 55 degrees was normal.",
+      "The approved program backup is the reference. Compare the program read from the device with this backup to learn whether the logic changed since commissioning.",
+      "A documentation set for incident response holds these records, not the captures. A packet capture and a disk image are evidence, not documentation."
+    ],
+    "example": {
+      "intro": "An analyst prepares for a controller review. The table shows four questions and the record that answers each.",
+      "table": {
+        "caption": "Four questions and their records",
+        "head": ["Question", "Record", "What it gives"],
+        "rows": [
+          ["Which zones does this controller serve?", "As-built zone diagram", "The zones and the conduit paths"],
+          ["Is the installed firmware current?", "Asset list with firmware column", "The expected version for the model"],
+          ["Was a set-point move normal?", "Control narrative set-point table", "The normal range for the process"],
+          ["Did the logic change since commissioning?", "Approved program backup", "The reference for a hash or a compare"]
+        ]
+      },
+      "steps": [
+        "The diagram answers the path question without a scan that could stop a controller.",
+        "The firmware column turns a vague concern into a comparison of two versions.",
+        "The set-point table turns a number into a judgement about the process.",
+        "The backup gives the reference that the device read is measured against."
+      ]
+    },
+    "trap": {
+      "wrong": "A current drawing is not needed if the team can scan the network for the answer.",
+      "why": "A scan can disturb an old controller and stop the process. The drawing gives the paths without touching a device, and a walkdown fixes the gaps."
+    },
+    "checkIds": ["so1-6-5-mcq-001", "so1-6-5-mcq-002", "so1-6-5-mcq-008", "so1-6-5-mcq-012", "so1-6-5-mcq-018"]
+  },
+  {
+    "id": "so1-6-collection-order",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Collect the volatile data first",
+    "objectiveIds": ["6.5"],
+    "meaning": [
+      "Some data disappears when power goes, and some data survives. The order of collection decides what the analyst can still prove later.",
+      "A controller adds a limit that a server does not have: a read can pause the process."
+    ],
+    "rule": [
+      "Volatile data disappears when power goes. Take the running processes and the open network sessions before the machine is shut down or imaged.",
+      "Image the disk only when the host can give no more volatile data. The order is memory and sessions, then the disk.",
+      "Keep the original disk image and work on a copy. The copy lets an analyst use tools without changing the evidence.",
+      "After a restore, match the program hash to the baseline hash. A match shows that the device holds the approved logic.",
+      "Check the clock before a timeline. A file written at 02:03 and a sign-in log at 03:10 may come from two clocks with an offset.",
+      "A read from a live programmable logic controller (PLC) has limits. Protected logic can refuse the upload, some models pause briefly, and the process owner must approve the window.",
+      "The read shows the program and not the person. The workstation audit log and the change ticket name the person."
+    ],
+    "example": {
+      "intro": "A responder meets four kinds of data at one site. The table shows the order.",
+      "table": {
+        "caption": "Four kinds of data in collection order",
+        "head": ["Data", "Survives a power cut", "Step"],
+        "rows": [
+          ["Running processes and open sessions", "No", "Take first"],
+          ["Disk image of the workstation", "Yes", "Take after the sessions"],
+          ["Program read from the controller", "Yes", "Take in an approved window"],
+          ["Restored program hash", "Yes", "Compare with the baseline"]
+        ]
+      },
+      "steps": [
+        "The sessions go first, because a shutdown removes them and they show which host talked to the historian.",
+        "The disk image follows, because the drive keeps its content after the host stops.",
+        "The controller read waits for the process owner, because the read can pause the loop.",
+        "The hash check closes the loop, because it shows the restored logic matches the approved copy."
+      ]
+    },
+    "trap": {
+      "wrong": "A disk image holds every answer, so the team images the host at once.",
+      "why": "Memory and open sessions vanish at power off. Image after the volatile data, or the team loses the record of which process talked to which host."
+    },
+    "checkIds": ["so1-6-5-mcq-003", "so1-6-5-mcq-005", "so1-6-5-mcq-013", "so1-6-5-mcq-014", "so1-6-5-mcq-022"]
+  },
+  {
+    "id": "so1-6-network-and-host-records",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Network and host records",
+    "objectiveIds": ["6.5"],
+    "meaning": [
+      "Most plant networks keep no full packet capture. The records that remain still answer the common questions.",
+      "The analyst matches the question to the record: a session, a flow, a capture, an audit log or a registry key."
+    ],
+    "rule": [
+      "The firewall session log and the historian session record show that a workstation opened a session to the historian at 02:00, even when no capture exists.",
+      "Flow records from switches and firewalls give a timeline of movement between zones when a full capture is missing.",
+      "A capture of a control protocol write proves that a host at that address sent the write at that time. It does not prove intent or approval.",
+      "The workstation audit log and the change ticket name the person who loaded a new program.",
+      "A registry start-up key shows that a program starts each time a user signs in.",
+      "The device connection history shows that a removable drive was connected to the host.",
+      "A deleted file name can remain in the file system index of a disk image. The registry and the print queue do not hold it."
+    ],
+    "example": {
+      "intro": "An analyst has four questions after one event. The table shows the record for each.",
+      "table": {
+        "caption": "Four questions and their records",
+        "head": ["Question", "Record", "What it shows"],
+        "rows": [
+          ["Which workstation opened the historian session?", "Firewall session log", "The address and the time"],
+          ["How far did the attacker move?", "Switch and firewall flow records", "The path between zones"],
+          ["Who loaded the new program?", "Workstation audit log and change ticket", "The account and the ticket"],
+          ["Was a removable drive used?", "Device connection history", "The drive and the time"]
+        ]
+      },
+      "steps": [
+        "The session log answers the first question without a capture, because the firewall recorded the connection.",
+        "The flow records give the order of zone moves, which sets the scope.",
+        "The audit log and the ticket answer who, while the capture only answers which address.",
+        "The device history answers the drive question from the registry, not from the print queue."
+      ]
+    },
+    "trap": {
+      "wrong": "A captured write proves that a named operator made the change.",
+      "why": "The capture proves the address and the time. The account may be shared, so the audit log and the change ticket are needed to name a person."
+    },
+    "checkIds": ["so1-6-5-mcq-004", "so1-6-5-mcq-009", "so1-6-5-mcq-010", "so1-6-5-mcq-015", "so1-6-5-mcq-016"]
+  }
+]

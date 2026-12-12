@@ -1,0 +1,134 @@
+[
+  {
+    "id": "so1-6-flyaway-kit",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "The flyaway kit and the evidence record",
+    "objectiveIds": ["6.4"],
+    "meaning": [
+      "A flyaway kit (FAK) is a packed set of tools, media and records for a site with no working systems: no network, no file share and no power.",
+      "A kit turns an arrival into work. Without it, the first hours go to finding a drawing and a copy of the firmware."
+    ],
+    "rule": [
+      "The kit holds offline copies of the network and loop drawings, and verified copies of the approved controller firmware. With both, the team can rebuild a device from a known state.",
+      "The kit holds no live secrets. A printed list of operator passwords has no place in it.",
+      "The kit holds no working copy of the only event log. The log stays where it is, and a copy stays with the evidence.",
+      "Live process data on a laptop adds risk and little value to a rebuild.",
+      "Evidence from the site follows a custody record. Write down each person who handled the item and the time, and the hash of the item at each handover.",
+      "The record holds facts. A view about the likely attacker, the price of a disk or the names of the next shift do not belong in it.",
+      "A retained firm works under the plant's rules. A scan of the control network needs plant approval, a booked window and a rollback plan."
+    ],
+    "example": {
+      "intro": "A response team packs a kit for a pump station with no network and no power. The table shows four items.",
+      "table": {
+        "caption": "Four items and their reason",
+        "head": ["Item", "In the kit", "Reason"],
+        "rows": [
+          ["Printed network and loop drawings", "Yes", "No drawing file can be opened on site"],
+          ["Verified controller firmware", "Yes", "The unit is rebuilt from a known state"],
+          ["Printed operator password list", "No", "A password list gives an attacker the plant"],
+          ["The only shift event log", "No", "The evidence stays with the chain of custody"]
+        ]
+      },
+      "steps": [
+        "The drawings and the firmware are the two items that allow a rebuild with no link to the plant.",
+        "The password list leaves the kit, because a kit can be lost or stolen.",
+        "The event log stays in place, and a copy with a hash goes into the custody record.",
+        "Each handover gets a name, a time and a hash, so the record shows who held the item."
+      ]
+    },
+    "trap": {
+      "wrong": "A kit with drawings and a laptop is enough, because the rest can be downloaded on site.",
+      "why": "A site with no network and no power downloads nothing. The kit needs offline media and verified firmware, or the rebuild waits for a journey back."
+    },
+    "checkIds": ["so1-6-4-mcq-001", "so1-6-4-mcq-002", "so1-6-4-mcq-010", "so1-6-4-mcq-019", "so1-6-4-mcq-020"]
+  },
+  {
+    "id": "so1-6-declare-and-decide",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Declare the event and take the decisions",
+    "objectiveIds": ["6.4"],
+    "meaning": [
+      "A plant writes its hard decisions before an event, so nobody argues about them at three in the morning.",
+      "Three matrices cover the common cases: who declares an event, when the process stops, and how a payment demand is judged."
+    ],
+    "rule": [
+      "A declaration matrix names who may declare an incident and on which evidence. It settles the call, not the words.",
+      "When a sign appears, apply the criteria and record the call. A valve that moves twice in an hour while the plant runs normally needs the matrix, not a guess.",
+      "A shutdown matrix decides whether the process stops. Its inputs are the risk to people if the process continues, and whether the plant can be held safe in manual control.",
+      "An event can be declared while the process runs under manual watch. The declaration and the shutdown are two separate decisions.",
+      "A ransom demand goes through the payment decision matrix. The first check is a sanctions check against the Office of Foreign Assets Control (OFAC) list, with legal advice.",
+      "An executive signs the payment record, with the legal and insurer advice attached.",
+      "An incident response retainer (IRR) settles the call-out time, the team size, the rates and the scope of the work before the event."
+    ],
+    "example": {
+      "intro": "A plant writes three matrices. The table shows what each one settles.",
+      "table": {
+        "caption": "Three matrices and their decisions",
+        "head": ["Matrix", "Decides", "Example input"],
+        "rows": [
+          ["Declaration matrix", "Who may declare, and on which evidence", "A valve that moves without a command"],
+          ["Shutdown matrix", "Whether the process stops", "Risk to people, and whether manual control holds"],
+          ["Payment decision matrix", "Which checks come before any payment", "A sanctions check and legal advice"]
+        ]
+      },
+      "steps": [
+        "The shift lead applies the declaration criteria to the valve report and records the call either way.",
+        "The shutdown matrix asks whether manual control can hold the process. If it can, the plant runs on under watch.",
+        "The payment matrix runs the sanctions check first, because a payment can break a law on its own.",
+        "The executive signs the record, with the advice attached, so the decision has one owner."
+      ]
+    },
+    "trap": {
+      "wrong": "A declared event means the process must stop at once.",
+      "why": "The declaration starts the response. The shutdown matrix decides the stop, and manual control can hold the process safe while the team works."
+    },
+    "checkIds": ["so1-6-4-mcq-003", "so1-6-4-mcq-005", "so1-6-4-mcq-006", "so1-6-4-mcq-007", "so1-6-4-mcq-021"]
+  },
+  {
+    "id": "so1-6-effects-and-evidence",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Effects, scope and collection order",
+    "objectiveIds": ["6.4"],
+    "meaning": [
+      "A plant event shows itself as an effect on the plant: what the operator can see, what the plant can control, and whether a safety function still works.",
+      "The first analyst task is to set the boundary and to keep the plant safe while evidence is collected."
+    ],
+    "rule": [
+      "An event shows up as an effect on view, control, safety or integrity. A blank screen hides the level in a tank. A valve that ignores a command shows a loss of control. A safety system that no longer trips shows a safety effect.",
+      "Keep the plant safe first. Use local gauges and manual rounds, and trust no screen until someone checks it.",
+      "Move to local manual control, with a safety review, when remote commands no longer reach a valve.",
+      "A safety finding outranks the other work. If the safety system no longer trips on high pressure, involve the safety officer and prove the trip before anything else.",
+      "Set the boundary first: which systems and zones are in scope. Then trace the path from the first host to the last zone reached.",
+      "Collect in the order that loses least. Make the process safe, then take the volatile data, then the disk. A power cut destroys memory and stops the process.",
+      "A download at 03:02 and a checksum change at 03:04, with no change record, shows an unrecorded program change. Read the two records as a pair.",
+      "A root cause analysis (RCA) separates the weakness from the trigger. The trigger started the event; the root cause is the weakness that let it work."
+    ],
+    "example": {
+      "intro": "An event produces four effects at one plant. The table shows the effect and the first safe step.",
+      "table": {
+        "caption": "Four effects and their first safe step",
+        "head": ["Effect", "What the operator sees", "First safe step"],
+        "rows": [
+          ["Loss of view", "The screen shows no level for tank 3", "Read the local gauge and take manual rounds"],
+          ["Loss of control", "A discharge valve ignores a command", "Move to local manual control with a safety review"],
+          ["Safety effect", "The safety system no longer trips on high pressure", "Involve the safety officer and prove the trip"],
+          ["Change on a host", "A program download at 03:02, a checksum change at 03:04", "Treat it as an unrecorded program change"]
+        ]
+      },
+      "steps": [
+        "The blank screen does not prove that tank 3 is empty. The gauge does.",
+        "The valve that ignores a command points to the path, not the valve, so the operator takes local control.",
+        "The failed trip is a safety event. It stops the other analysis until the trip works.",
+        "The download and the checksum change form one record pair, and neither has a change ticket."
+      ]
+    },
+    "trap": {
+      "wrong": "Restarting the screen server is the fastest way to get the level back.",
+      "why": "A restarted server can show a wrong value. Read the local gauge, keep manual control and trust no screen until someone checks it."
+    },
+    "checkIds": ["so1-6-4-mcq-008", "so1-6-4-mcq-009", "so1-6-4-mcq-011", "so1-6-4-mcq-016", "so1-6-4-mcq-017"]
+  }
+]

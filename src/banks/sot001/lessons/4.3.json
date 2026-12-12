@@ -1,0 +1,136 @@
+[
+  {
+    "id": "so1-4-controller-modes-and-ports",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Controller modes, ports and write protection",
+    "objectiveIds": ["4.3"],
+    "meaning": [
+      "A controller runs a program that moves a real process. Hardware controls decide who may change that program and which sockets a cable may reach.",
+      "These controls are small and cheap, and they close the paths that a remote attacker would otherwise use."
+    ],
+    "rule": [
+      "A key switch with `RUN` and `PROGRAM` positions keeps the controller in run mode unless a person with the key selects program mode. In run mode, a program change while the process runs is blocked.",
+      "A controller left in `PROGRAM` mode stops the process from following its logic. The outputs hold their last state, so the process no longer responds to its inputs.",
+      "A write-protect switch or key stops the program in flash memory from being rewritten during normal operation. Set it after a change, and record the change first.",
+      "A keyed port blocker fills a network socket so that no cable can go in. It prevents a connection. It does not encrypt traffic, it does not log an attempt, and it does not raise an alarm.",
+      "A debug service that no plant task uses is a way in. Disable the service, then fit a port blocker on the socket. A firewall rule alone leaves the service running on the device.",
+      "A locked cabinet limits who reaches the controller, and a named list of holders keeps the access under review. A camera or a sign reports or warns, but neither stops the door from opening.",
+      "Some cabinets take a badge reader that is valid for one visit. That record names the person and the time, which a shared key cannot do."
+    ],
+    "example": {
+      "intro": "A technician updates the program on a pump controller during a planned stop.",
+      "table": {
+        "caption": "Each step and the control behind it",
+        "head": ["Step", "Control", "What it prevents"],
+        "rows": [
+          ["Select `PROGRAM` with the key", "Key switch", "A change while the process runs"],
+          ["Load the tested program", "Approved copy on a scanned drive", "An untested or altered file"],
+          ["Select `RUN` and check the output", "Key switch", "A process that stays out of its logic"],
+          ["Set the write protect key", "Write protect", "A silent rewrite after the change"],
+          ["Fit the port blocker", "Port blocker", "A cable into the debug socket"]
+        ]
+      },
+      "steps": [
+        "The shift supervisor holds the key and gives it to the technician for the task.",
+        "The technician loads only the approved copy, then returns the controller to `RUN` and checks the process response.",
+        "The supervisor sets the write protect key, so the program cannot change without another planned task.",
+        "The technician fits the blocker on the debug socket and records the work in the change log."
+      ]
+    },
+    "trap": {
+      "wrong": "A port blocker on a socket gives the team a log of connection attempts.",
+      "why": "A keyed port blocker is a physical device. It keeps a cable out of the socket and no more. Logging and encryption come from a switch or a controller setting, not from the blocker."
+    },
+    "checkIds": ["so1-4-3-mcq-001", "so1-4-3-mcq-002", "so1-4-3-mcq-009", "so1-4-3-mcq-010", "so1-4-3-mcq-013"]
+  },
+  {
+    "id": "so1-4-boot-integrity-and-encryption",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Boot integrity, trusted hardware and drive encryption",
+    "objectiveIds": ["4.3"],
+    "meaning": [
+      "A controller or a workstation can be attacked before its normal software starts. Boot integrity checks the files that start the device, so a swapped or altered copy is caught.",
+      "Encryption protects the disk itself, so a stolen unit gives up no project files."
+    ],
+    "rule": [
+      "Secure Boot checks the signature on each boot file against a key in the firmware. An unsigned removable copy of an operating system fails the check, so the device does not start from it.",
+      "A setup password on the basic input/output system (BIOS) screen helps, but it only guards the settings. It does not measure the boot files or stop a boot from removable media by itself.",
+      "A trusted platform module (TPM) measures the boot files and stores the result. The device can then prove that its boot files are the ones the vendor shipped before it joins the plant network.",
+      "A firmware file can carry a signature. When the controller checks the signature against a key in its hardware, it proves that the file came from the vendor and was not changed on the way.",
+      "A numbered tamper label on a cabinet shows that the door was opened. A cut label on a running plant still means the settings need a check against the approved copy.",
+      "Full-disk encryption on a laptop or an engineering workstation keeps its files from being read on another machine, provided the keys are held outside the disk.",
+      "A setup password and a disk password are not the same. The setup password guards the boot settings, and the disk password guards the data."
+    ],
+    "example": {
+      "intro": "An engineering laptop is prepared for a site visit.",
+      "table": {
+        "caption": "Four settings and the risk each one reduces",
+        "head": ["Setting", "Risk reduced", "Limit"],
+        "rows": [
+          ["Secure Boot with signed boot files", "Boot from a removable operating system", "Needs firmware support"],
+          ["TPM measurement of boot files", "Altered boot files on a trusted unit", "Proves the files, not the program"],
+          ["Full-disk encryption, keys off the disk", "Files read after a theft", "Weak if the key sits on the disk"],
+          ["Tamper label on the cabinet", "An unnoticed opening", "Does not name the person"]
+        ]
+      },
+      "steps": [
+        "The team checks that the laptop firmware can verify signed boot files, then turns Secure Boot on.",
+        "The team turns on disk encryption and keeps the recovery keys in the plant key store, not on the laptop.",
+        "The team writes the settings down, because an audit asks which unit had which control.",
+        "The team fits a seal on the cabinet and compares the seal number at each visit."
+      ]
+    },
+    "trap": {
+      "wrong": "A setup password on the boot screen stops an attacker from booting the device from a removable drive.",
+      "why": "The setup password guards the settings screen, and an attacker with physical access can often clear it. Secure Boot with signed boot files is the control that refuses an unsigned boot file."
+    },
+    "checkIds": ["so1-4-3-mcq-003", "so1-4-3-mcq-004", "so1-4-3-mcq-005", "so1-4-3-mcq-007", "so1-4-3-mcq-014"]
+  },
+  {
+    "id": "so1-4-backups-and-firmware",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Backups, firmware updates and removable media",
+    "objectiveIds": ["4.3"],
+    "meaning": [
+      "A controller can fail, and a firmware update can go wrong. A tested backup and a rollback path decide how long the plant stays down.",
+      "Files reach an isolated controller on removable media. That media is the usual path for malware, so it needs its own rules."
+    ],
+    "rule": [
+      "Keep a backup of each controller program and its settings off the device, and test the restore on a spare unit. A backup that was never restored is only a hope.",
+      "A yearly image of each controller leaves a gap: every change since the image is lost. Take a backup with a fixed schedule and after each approved change.",
+      "A second copy away from the plant protects the program when the plant network is lost. A copy on the controller itself goes down with it.",
+      "Test a firmware update on a spare controller of the same model first, and keep the old firmware ready for a rollback. A production controller on a continuous process is not the test bed.",
+      "Record the model and firmware version of each controller. When an advisory names a flawed version, that record tells the team which units are affected.",
+      "From a vendor laptop to an isolated controller, use a dedicated removable drive that was scanned and is encrypted. A shared office drive or a phone carries whatever the last host had.",
+      "Label and store removable media, and record the scan result. A drive with no record cannot show that it was clean before it touched the controller."
+    ],
+    "example": {
+      "intro": "A vendor supplies a firmware update for a controller model that the plant uses in six places.",
+      "table": {
+        "caption": "The update plan",
+        "head": ["Step", "Action", "Reason"],
+        "rows": [
+          ["1", "Read the firmware inventory", "Find the units at the affected version"],
+          ["2", "Test on a spare of the same model", "See the effect without a live process"],
+          ["3", "Keep the old firmware and a program backup", "A tested rollback path"],
+          ["4", "Schedule a window with the process owner", "A planned stop, not a surprise"],
+          ["5", "Scan the media and record the result", "No malware travels with the file"]
+        ]
+      },
+      "steps": [
+        "The inventory shows four of the six units at the affected version.",
+        "The team loads the update on the spare unit, runs the logic and checks each output.",
+        "The spare passes, and the old firmware is kept with the tested program backup.",
+        "The team applies the update in the agreed window, and records the new version in the inventory."
+      ]
+    },
+    "trap": {
+      "wrong": "A backup is enough if it is taken every year and kept on the controller.",
+      "why": "A copy on the controller is lost with the controller, and a yearly image misses every change since. Keep a tested copy off the device and update it after each approved change."
+    },
+    "checkIds": ["so1-4-3-mcq-006", "so1-4-3-mcq-008", "so1-4-3-mcq-012", "so1-4-3-mcq-015", "so1-4-3-mcq-020"]
+  }
+]

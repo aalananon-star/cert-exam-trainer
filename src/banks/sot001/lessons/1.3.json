@@ -1,0 +1,134 @@
+[
+  {
+    "id": "so1-1-loop-terms",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Target, measurement and output",
+    "objectiveIds": ["1.3"],
+    "meaning": [
+      "Every control loop works with three values: the target, the measurement and the command. The operator or the logic sets the target, a sensor reports the measurement, and the controller sends the command.",
+      "The names matter in an investigation. A report that confuses the target with the measurement sends the responder after the wrong device."
+    ],
+    "rule": [
+      "The set point is the target that the operator or the program wants, for example 4.0 meters of level.",
+      "The process variable is the value that the sensor reports now, for example 3.7 meters.",
+      "The output is the command that the controller sends, for example an inlet valve at 60 percent.",
+      "The controller compares the set point with the process variable and moves the output to reduce the difference. This is a closed loop, because the measurement returns to the controller.",
+      "An open loop runs a fixed sequence and checks nothing. A conveyor that runs for 10 seconds after a start button, and never checks that the box arrived, is an open loop.",
+      "A tag is a named data point with a data type, such as a level or a run command. The logic reads the tag, and a display can read the same tag without running the logic.",
+      "An input brings a value in, and an output drives something out. A level transmitter is an input and a valve positioner is an output.",
+      "A signal is scaled to the range that the device uses. A transmitter sends 4 to 20 milliamps, and the controller shows that range as 0 to 100 percent in engineering units."
+    ],
+    "example": {
+      "intro": "An operator watches a tank loop on a screen. The table names each value that the screen shows.",
+      "table": {
+        "caption": "Four values on one loop",
+        "head": ["Value on the screen", "Name", "Why"],
+        "rows": [
+          ["4.0 meters", "Set point", "The target the operator entered"],
+          ["3.7 meters", "Process variable", "The level the transmitter reports"],
+          ["62 percent", "Output", "The command sent to the inlet valve"],
+          ["High alarm at 4.8 meters", "Alarm limit", "A separate limit, not the target"]
+        ]
+      },
+      "steps": [
+        "The target and the measurement sit close together, and the small gap is the error that the controller works to close.",
+        "The output is a command, so a valve that stays closed while the output rises points to the valve or its wiring.",
+        "The alarm limit is not the set point. A loop can hold its target and still be near a limit.",
+        "A responder reads all three values, because the fault sits between them."
+      ]
+    },
+    "trap": {
+      "wrong": "The set point is the level that the sensor reports, because both values appear on the same screen.",
+      "why": "The sensor reports the process variable, which is what the tank holds now. The set point is the target that a person or a program entered. When the two match, the loop has arrived at its target."
+    },
+    "checkIds": ["so1-1-3-mcq-001", "so1-1-3-mcq-002", "so1-1-3-mcq-003", "so1-1-3-mcq-004", "so1-1-3-mcq-018"]
+  },
+  {
+    "id": "so1-1-logic-languages",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Ladder logic, function blocks, structured text and steps",
+    "objectiveIds": ["1.3"],
+    "meaning": [
+      "A controller program is built in one of a few standard forms. Each form suits a kind of job, and each form has a shape that a reviewer can read.",
+      "An analyst reads the form to judge a change. A rung tells a simple interlock story, and a sequence chart tells a batch story, so the form shows what the logic is meant to do."
+    ],
+    "rule": [
+      "Ladder logic draws contacts and coils on rungs and reads from left to right. A closed contact passes power, and the coil at the end acts.",
+      "Contacts in series must all close before the rung passes power. Contacts side by side give two paths, so either one can close the rung.",
+      "A stop button wired as a normally closed contact fails safe. A broken wire opens the rung, and the motor stops as if the button were pressed.",
+      "A function block diagram wires blocks together on a canvas. Each block has inputs and outputs, and the block holds one function such as a controller or a timer.",
+      "Structured text holds typed statements, such as a test and a choice between branches. It suits calculation and long conditions.",
+      "A sequential function chart joins numbered steps with transitions. Each transition waits for a condition, so a batch runs step by step.",
+      "Choose the form from the job: a simple interlock suits a rung, a batch suits a sequence chart, and a calculation suits structured text."
+    ],
+    "example": {
+      "intro": "A plant reviews three programs. The table matches each job to a logic form.",
+      "table": {
+        "caption": "Three jobs, three forms",
+        "head": ["Job", "Form", "Why it fits"],
+        "rows": [
+          ["Start a fan when two pressure switches both close", "Ladder logic", "Two contacts in series tell the story"],
+          ["Run a batch: fill, heat, mix, drain", "Sequential function chart", "Steps wait for their transitions"],
+          ["Compute an average over six readings", "Structured text", "A short typed calculation"]
+        ]
+      },
+      "steps": [
+        "The series rung and the batch chart both control a sequence, and the chart shows the steps to a reviewer.",
+        "The calculation has no contacts and no steps, so text carries it best.",
+        "A reviewer checks the form against the job before reading the detail.",
+        "A change that turns a clean sequence chart into one long text program makes the next review harder."
+      ]
+    },
+    "trap": {
+      "wrong": "A normally closed stop contact keeps the motor running when its wire breaks, because a closed contact passes power.",
+      "why": "The contact is closed while the button is not pressed, and the rung passes power through it. A broken wire opens the rung, so the rung loses power and the motor stops, which is the safe result."
+    },
+    "checkIds": ["so1-1-3-mcq-005", "so1-1-3-mcq-006", "so1-1-3-mcq-007", "so1-1-3-mcq-008", "so1-1-3-mcq-009"]
+  },
+  {
+    "id": "so1-1-scan-watchdog-timers",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Scan cycle, watchdog and timers",
+    "objectiveIds": ["1.3"],
+    "meaning": [
+      "A controller repeats one cycle: read the inputs, run the logic, write the outputs. The time for one pass is the scan time, and it sets how fast the controller can react.",
+      "Three features depend on that cycle: the watchdog, which catches a frozen program, and two families of timers, which hold a decision for a set time."
+    ],
+    "rule": [
+      "The scan order is fixed: read the inputs, run the logic, write the outputs. A change at an input is seen in the next scan, not in the middle of the current one.",
+      "A short event can fall between two scans. A press that sends a 20 millisecond pulse, with a 60 millisecond scan, is missed because no scan reads it. A latch in the device holds the pulse until the logic reads it.",
+      "The watchdog is a timer that the logic must reset on every scan. If the program freezes, the reset stops, the watchdog trips, and the controller sets its outputs to the safe state and reports a fault.",
+      "An on-delay timer turns its output on after the input stays true for the set time. A 1 second chatter on a pressure switch needs a 5 second on-delay to avoid a false trip.",
+      "An off-delay timer keeps its output on for the set time after the input goes false. A cooling fan runs for 2 minutes after the motor stops.",
+      "A retentive timer keeps its elapsed value when the input drops. It suits a total of run hours across many starts.",
+      "Read the need, then pick the feature. A short low must be ignored, so use an on-delay. A fan must keep running, so use an off-delay. A total must survive a stop, so use a retentive timer. A frozen program must stop the plant safely, so use the watchdog."
+    ],
+    "example": {
+      "intro": "A crew lists four needs on one pump loop. The table matches each need to a feature.",
+      "table": {
+        "caption": "Four needs, four features",
+        "head": ["Need", "Feature", "Result"],
+        "rows": [
+          ["Ignore a low pressure that lasts under 5 seconds", "On-delay timer", "No trip on a short chatter"],
+          ["Run a cooling fan for 2 minutes after the motor stops", "Off-delay timer", "Heat leaves the motor"],
+          ["Record total run hours", "Retentive timer", "The total survives every stop"],
+          ["Stop the process if the program freezes", "Watchdog", "Outputs go to the safe state"]
+        ]
+      },
+      "steps": [
+        "Each need names a time or a failure, so the feature follows from the need.",
+        "The on-delay and the off-delay use the same time value and act at opposite ends of the signal.",
+        "The retentive timer is the only feature that keeps a value across a stop.",
+        "The watchdog watches the program, not the process, so it answers the frozen-program case."
+      ]
+    },
+    "trap": {
+      "wrong": "When the program freezes, the outputs keep their last values until an operator arrives.",
+      "why": "The watchdog stops receiving its reset, so it trips and forces the outputs to the safe state. The controller does not wait for a person, because a frozen program cannot judge the process any more."
+    },
+    "checkIds": ["so1-1-3-mcq-011", "so1-1-3-mcq-012", "so1-1-3-mcq-013", "so1-1-3-mcq-014", "so1-1-3-mcq-015"]
+  }
+]

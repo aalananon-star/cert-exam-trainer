@@ -1,0 +1,134 @@
+[
+  {
+    "id": "so1-4-plant-identities",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Plant identities and the accounts behind them",
+    "objectiveIds": ["4.6"],
+    "meaning": [
+      "An identity says which person or which program is asking. Every action in a plant log is tied to an account, so the account decides what the evidence can prove.",
+      "A shared account records the name, not the person. A dormant account keeps a door open with no one watching it."
+    ],
+    "rule": [
+      "Give each person a named account. When an unauthorized recipe change appears, the log can name the person who made it. A shared account leaves three people under one name, and the evidence cannot separate them.",
+      "A tool that works without a person needs its own account. A dedicated service account with only the rights the job needs runs unattended, keeps attribution and does not leave when a person does.",
+      "A local administrator account on a server gives the tool far more power than the job needs, and it is the account an attacker wants most.",
+      "Review accounts on a schedule. Disable an account with no sign-in for a long period, and confirm with its owner whether the work still exists. Keep the account open only when the owner gives a reason.",
+      "Shared local administrator passwords put one secret on many devices. Reduce the risk with a vault that issues a unique password to one device for a short time and changes it after use.",
+      "Move administrators to named directory accounts with audited sign-in. Then each action on a plant device carries a person's name.",
+      "Keep plant identities separate from the business directory. An office compromise should not open a plant system, and plant accounts follow plant change windows and uptime needs. Separation does not replace a second proof, such as a code from a token."
+    ],
+    "example": {
+      "intro": "A plant reviews four accounts after an audit finding.",
+      "table": {
+        "caption": "Four accounts and the fix",
+        "head": ["Account", "Finding", "Fix"],
+        "rows": [
+          ["`shiftlead`, used by three supervisors", "One name, three people", "Give each supervisor a named account"],
+          ["A reporting tool on an engineer's account", "Stops when the engineer leaves", "Create a service account with read-only rights"],
+          ["An engineer account with no sign-in for 210 days", "Unwatched access", "Disable it and confirm with the owner"],
+          ["One local administrator password on every panel", "One leak opens every device", "Hold each password in a vault and rotate it"]
+        ]
+      },
+      "steps": [
+        "The team starts with attribution: can each action be tied to one person or one tool?",
+        "The shared supervisor account fails that test, so each supervisor receives a named account with the same rights.",
+        "The reporting tool receives its own account, so the job keeps running when the engineer moves on.",
+        "The dormant account is disabled, and the shared panel password moves into a vault that issues one password per device."
+      ]
+    },
+    "trap": {
+      "wrong": "Keeping plant identities in the business directory makes plant access easier to manage, so it is the simpler choice.",
+      "why": "One directory means the same compromise reaches both sides. Keep the plant identities separate so an office event cannot open a plant system, and manage plant accounts on the plant change cycle."
+    },
+    "checkIds": ["so1-4-6-mcq-001", "so1-4-6-mcq-003", "so1-4-6-mcq-013", "so1-4-6-mcq-020", "so1-4-6-mcq-022"]
+  },
+  {
+    "id": "so1-4-authentication-certificates",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Proving identity: factors and certificates",
+    "objectiveIds": ["4.6"],
+    "meaning": [
+      "Authentication proves that the caller is the one it claims to be. A second, independent proof raises the cost of a stolen password.",
+      "A device proves itself with a certificate and a private key. That proof works for controllers and laptops, which cannot type a password."
+    ],
+    "rule": [
+      "Multifactor authentication (MFA) joins two different kinds of proof. A password is something the person knows, and a code from a hardware token is something the person holds.",
+      "A code from a token is a second and independent proof, so a stolen password alone no longer works. A longer password is still one factor, and session recording is a separate control.",
+      "A device certificate proves that the device holds the matching private key. A copy of its address or its name is not enough, so the historian can accept a controller on that proof alone.",
+      "A registration authority checks each request for a certificate. It confirms that the requester is a real, approved device or person before anything is signed.",
+      "A certificate authority (CA) signs what the registration authority approves. It does not judge the request on its own.",
+      "If the private key of the CA is exposed, anyone holds the power to make a certificate that every device already trusts. Stop issuing from that CA, revoke its certificates and rebuild trust from a new one. Renaming the server or extending lifetimes leaves the forged path open.",
+      "Track expiry dates. Renew a certificate before it lapses and confirm that the peer trusts the new one. Waiting turns a planned task into an outage, and turning off the check removes the proof of identity."
+    ],
+    "example": {
+      "intro": "A plant issues certificates to 40 new controllers through one request window.",
+      "table": {
+        "caption": "Who does what in one request",
+        "head": ["Step", "Role", "Decision"],
+        "rows": [
+          ["A controller asks for a certificate", "Registration authority", "Is this an approved device on the asset list?"],
+          ["The request is approved", "Certificate authority", "Sign the request and return the certificate"],
+          ["The controller sends data to the historian", "Device certificate", "The historian trusts the signer and accepts the data"],
+          ["The certificate nears expiry", "Operations team", "Renew early and prove the historian accepts it"]
+        ]
+      },
+      "steps": [
+        "The registration authority matches each request to the asset list, so a device that no one approved does not receive a certificate.",
+        "The certificate authority signs the approved requests, and each controller keeps its private key on the device.",
+        "The historian accepts the controller because the certificate chains to a signer it trusts.",
+        "The team renews each certificate before its end date and tests the new one, so no data path stops without warning."
+      ]
+    },
+    "trap": {
+      "wrong": "A certificate authority decides which devices deserve a certificate.",
+      "why": "The certificate authority signs what it is given. The registration authority is the role that checks the requester against the approved list. Keep the two jobs apart, so one compromised check does not sign for a fake device."
+    },
+    "checkIds": ["so1-4-6-mcq-005", "so1-4-6-mcq-007", "so1-4-6-mcq-008", "so1-4-6-mcq-009", "so1-4-6-mcq-017"]
+  },
+  {
+    "id": "so1-4-remote-support",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Remote support and administrative paths",
+    "objectiveIds": ["4.6"],
+    "meaning": [
+      "Remote support lets a vendor work on a plant device without a site visit. Each path you open is also a path an attacker can use.",
+      "The controls are simple: one hardened entry point, a named person, a short time and a full record."
+    ],
+    "rule": [
+      "A jump box is one host between the business network and the plant network. Remote access goes through it, so the firewall allows one hardened, logged path instead of many direct connections.",
+      "Make the jump box hard to use for an attacker. Require multifactor authentication (MFA) before a session starts, and record each session against the named engineer.",
+      "A shared password sent by email and an account that never expires both weaken the path. So does a direct route from the internet to the plant.",
+      "Give a vendor time-limited privileged access for a bounded job. Approve it, name the engineer, check the secret out of the vault and let it expire when the work ends. A permanent local administrator account on the device outlives the job.",
+      "Authorization follows the role. An operator who changes recipes receives a recipe role and nothing else, so the account cannot download logic to the controller.",
+      "Apply one plant-wide setting with a central tool, such as a Group Policy object for the workstation group. The tool pushes the setting to every host and reports the ones that drift.",
+      "A jump box does not make the plant faster. It does not encrypt every protocol on its own, and it does not remove the need to authenticate the vendor. It concentrates the path, and that is its value."
+    ],
+    "example": {
+      "intro": "A vendor needs one week of support on a single human-machine interface (HMI).",
+      "table": {
+        "caption": "The access package",
+        "head": ["Control", "Setting for this job", "What it prevents"],
+        "rows": [
+          ["Entry point", "Jump box with a recorded session", "Scattered direct links into the plant"],
+          ["Proof of identity", "Password plus a token code", "A stolen password used alone"],
+          ["Duration", "One week, then expiry", "Access that stays after the work"],
+          ["Scope", "One HMI and one role", "Rights that reach the controllers"]
+        ]
+      },
+      "steps": [
+        "The plant approves the job and names the vendor engineer, so the account belongs to one person.",
+        "The engineer signs in to the jump box with two kinds of proof, and the session is recorded.",
+        "The account holds rights on one HMI only, so a mistake cannot reach the controller program.",
+        "The account expires with the week, and the plant reviews the recording before it closes the ticket."
+      ]
+    },
+    "trap": {
+      "wrong": "A vendor account that never expires saves time, because the vendor returns each quarter.",
+      "why": "An account that never expires stays open between visits, with no one watching it. Issue time-limited access for each job and let it expire. The next visit takes one approval, and that approval is the control."
+    },
+    "checkIds": ["so1-4-6-mcq-004", "so1-4-6-mcq-006", "so1-4-6-mcq-014", "so1-4-6-mcq-015", "so1-4-6-mcq-021"]
+  }
+]

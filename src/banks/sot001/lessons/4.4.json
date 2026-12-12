@@ -1,0 +1,132 @@
+[
+  {
+    "id": "so1-4-host-monitoring",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Watching a plant host from the inside",
+    "objectiveIds": ["4.4"],
+    "meaning": [
+      "A host sensor sits on the device itself and reports what happens there. It sees a file change, a new process or a log entry even when no traffic crosses the network.",
+      "Plant hosts need this view because a local change is easy to miss. A controller program or a workstation setting can change between visits and leave no trace on the wire."
+    ],
+    "rule": [
+      "A host-based intrusion detection system (HIDS) watches files, processes and logs on the device. Set it to record the files that matter, such as control programs, recipes and the local account list.",
+      "A hash proves that a file still holds the content it held when the value was taken. Compare a stored value with a fresh one at a set time. If the values differ, the file changed after the first value was written.",
+      "An endpoint protection platform (EPP) is built to stop known bad files and known bad activity on the host. It blocks what it recognizes.",
+      "An endpoint detection and response (EDR) tool goes further. It keeps host history, such as process starts and network connections, and it gives an analyst the data and the actions to investigate and contain an event.",
+      "A network sensor sees traffic only. A change made on the host with no network traffic stays invisible to it, so host and network views work together.",
+      "A programmable logic controller (PLC) runs a small real-time loop. A full endpoint agent can delay that loop past its cycle time, and many controller platforms cannot host the agent at all.",
+      "Leave the controller without a full agent when the platform cannot run one or when the scan would break the timing. Put the control on the path around it instead, such as a host firewall rule and a switch port that carries one approved peer."
+    ],
+    "example": {
+      "intro": "A water plant finds that a controller program changed over a weekend. The team reviews which control would have shown it.",
+      "table": {
+        "caption": "Three controls and what each one sees",
+        "head": ["Control", "What it records", "Gap"],
+        "rows": [
+          ["Network sensor on the plant switch", "Traffic between hosts", "A local edit with no traffic leaves no record"],
+          ["Endpoint agent on the workstation", "File and process history on that host", "The controller itself is not covered"],
+          ["Host-based sensor on the controller host", "Local file and log changes", "Needs a platform that can run the agent"]
+        ]
+      },
+      "steps": [
+        "The team starts from the question: which device changed, and was any traffic involved?",
+        "The network sensor shows no session, so the change did not come over the wire during the weekend.",
+        "The workstation history covers the engineering host, but the edit landed on the controller.",
+        "The controller cannot host a full agent, because the agent would slow its control loop. The team adds a host firewall rule and a strict allow list on the switch port, and it checks the program against its stored hash each night."
+      ]
+    },
+    "trap": {
+      "wrong": "A network sensor covers every host in the zone, so host sensors are not needed.",
+      "why": "A network sensor records sessions between hosts. A file edit, a local account change or a debug port session can happen with no traffic that the sensor reads. The host sensor is the one control that sees the device itself."
+    },
+    "checkIds": ["so1-4-4-mcq-002", "so1-4-4-mcq-003", "so1-4-4-mcq-014", "so1-4-4-mcq-018", "so1-4-4-mcq-019"]
+  },
+  {
+    "id": "so1-4-host-hardening",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Hardening a host and keeping its baseline",
+    "objectiveIds": ["4.4"],
+    "meaning": [
+      "Hardening removes what a host does not need and sets what it does need to a safe value. The result is a baseline: the recorded set of settings the team expects on that platform.",
+      "A plant host drifts. An update, a vendor tool or a quick fix changes a setting, and the host no longer matches the baseline."
+    ],
+    "rule": [
+      "A host firewall decides which peers may reach a port on the device. Use it to cut the paths to one approved host, for example a controller that must answer only the engineering workstation. A firewall rule does not encrypt, record packets or scan the caller.",
+      "A published benchmark, such as a Center for Internet Security (CIS) benchmark, gives a tested set of secure settings for a named operating system and version. It is a starting point for the plant baseline, and the team records every change it makes to fit the process.",
+      "When a host stops matching its baseline, find which settings changed and why before the team restores them. The change may be a setting that the update needs, or a change that no one asked for.",
+      "A factory test header, such as `JTAG`, gives direct access to the board. A person with physical access can read memory, halt the processor or change firmware without signing in, because the operating system and its access rules sit out of the path. Disable the header before the device joins the plant.",
+      "Mount a backup share read-only for the people who use it. The backup job writes with its own account, and the operators only read. A mistake or malware then cannot change the images that a recovery depends on.",
+      "Record the baseline per platform and per version, and check each host against it on a schedule. A check that finds a gap gives the team a task; a check that finds a cause gives it a decision."
+    ],
+    "example": {
+      "intro": "An engineering workstation is patched, and the next baseline check reports four differences.",
+      "table": {
+        "caption": "Baseline check after a patch",
+        "head": ["Difference", "Likely cause", "Action"],
+        "rows": [
+          ["A new service starts at boot", "The update added it", "Confirm with the vendor note, then allow it in the baseline"],
+          ["The screen lock time is now 30 minutes", "A local user changed it", "Restore five minutes and find who changed it"],
+          ["The debug header is enabled", "The board was replaced", "Disable the header before the host returns to the plant"],
+          ["A backup share is writable", "A mount option was lost", "Restore read-only for the operator group"]
+        ]
+      },
+      "steps": [
+        "The team reads each difference as a question, not as a fault.",
+        "Two differences have a known cause in the update and the vendor note, so the baseline changes and the reason is recorded.",
+        "The lock time and the share option have no approved reason, so they are restored.",
+        "The debug header is physical, so it is closed before the host goes back into service."
+      ]
+    },
+    "trap": {
+      "wrong": "A host that differs from its baseline should be rebuilt at once.",
+      "why": "A difference can be a setting that a needed update added. A rebuild costs a production window, and it hides the reason for the change. Find the cause first, then restore or accept it with a record."
+    },
+    "checkIds": ["so1-4-4-mcq-001", "so1-4-4-mcq-012", "so1-4-4-mcq-013", "so1-4-4-mcq-015", "so1-4-4-mcq-016"]
+  },
+  {
+    "id": "so1-4-app-control-privilege",
+    "exam": "SOT-001",
+    "area": "4",
+    "title": "Which code may run, and who may install it",
+    "objectiveIds": ["4.4"],
+    "meaning": [
+      "Application control decides which programs a host will run. Privilege control decides who may change the host.",
+      "Both matter on a plant host. A single unsigned tool can change the process, and a standing administrator right can let any account do it."
+    ],
+    "rule": [
+      "A code signature ties a file to the key that signed it and shows any change made after signing. A valid signature proves where the file came from and that it is unchanged. It does not prove the code is free of flaws, tested on your model or the newest release.",
+      "A file with no signature and no vendor reference cannot be tied to the maker. Get the file and its hash from the vendor, then compare the hash before you install it.",
+      "Test a vendor fix on a spare host first. A tool update can change the protocol, the project format or the way the tool writes to a controller, and a failure on a spare costs nothing.",
+      "Apply a host patch in a production window that the process owner agrees. The safe time comes from the process, not from office hours. Keep a rollback copy even after a successful test.",
+      "Endpoint privilege management (EPM) removes standing administrator rights from user accounts. It lifts the right for a named task, a set time or an approved tool, then takes it back.",
+      "An application allow list is a separate control. It names the programs that may run, and it refuses the rest. EPM and an allow list work well together, but each does its own job.",
+      "Rights follow the role, not the person. A technician who moves to another plant unit keeps only the rights that the new role needs."
+    ],
+    "example": {
+      "intro": "A vendor sends a new version of a programming tool to a plant with three shifts.",
+      "table": {
+        "caption": "Steps before the tool reaches production",
+        "head": ["Step", "Control", "What it answers"],
+        "rows": [
+          ["Check the signature", "Code signing", "Did the vendor sign this file, and is it unchanged?"],
+          ["Install on a spare host", "Test bench", "Does the tool still write to the controller correctly?"],
+          ["Agree a window", "Process owner", "When can the line run without this host?"],
+          ["Lift rights for the task", "Endpoint privilege management", "Who may install it, and for how long?"]
+        ]
+      },
+      "steps": [
+        "The signature tells the team that the file came from the vendor and stayed whole.",
+        "The spare host shows that the tool still talks to the controller model in use, so the team knows the risk before the line sees it.",
+        "The process owner names the window, so the install does not fight a production run.",
+        "The installer receives administrator rights for the task only, and the rights end when the task ends."
+      ]
+    },
+    "trap": {
+      "wrong": "A signed update from the vendor needs no test, because the signature proves it is safe.",
+      "why": "A signature proves who signed the file and that it is unchanged. It says nothing about how the new version behaves with your controller model. Test it on a spare host and keep a rollback copy."
+    },
+    "checkIds": ["so1-4-4-mcq-004", "so1-4-4-mcq-005", "so1-4-4-mcq-006", "so1-4-4-mcq-010", "so1-4-4-mcq-022"]
+  }
+]

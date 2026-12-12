@@ -1,0 +1,139 @@
+[
+  {
+    "id": "so1-3-remote-and-media-vectors",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "Remote access, media and supply chain vectors",
+    "objectiveIds": ["3.3"],
+    "meaning": [
+      "A vector is the path an attacker uses to get in. In an OT environment most paths are ordinary business tools: a vendor support link, a staff remote account, a portable drive or a firmware build.",
+      "Each of these paths exists for a good reason. The task is to see where it reaches and who controls it."
+    ],
+    "rule": [
+      "A vendor support link into a line controller is a remote access vector. So is a staff virtual private network (VPN) account. Remote access is a normal practice, so the control is scope, not a ban.",
+      "Three support engineers who share one vendor login create third-party access that cannot be tied to one person. When a session goes wrong, you cannot say who made the change.",
+      "A contractor account that still works after the contract ended is compromised account credentials. It is a live path with no owner. Disable it at the end date, not at the next review.",
+      "Removable media is a vector because it crosses every network boundary. A Universal Serial Bus (USB) drive left in the control room with the plant name on it is designed to be found and used.",
+      "A vendor firmware update carried in on a portable drive is the same vector. The plant has no internet path, so the drive is the fastest route in.",
+      "A supply chain firmware change is harder to spot. A new programmable logic controller (PLC) can arrive with a hidden maintenance account that the vendor build process added. Compare the build with the vendor's published hash and configuration.",
+      "A misconfiguration is a vector too. During a rushed repair, an engineering laptop can be plugged into a floor switch and answer requests for a human-machine interface (HMI) address.",
+      "An access point that broadcasts the plant network name, but was not installed by the plant team, is an unauthorized device. Treat any device you cannot name as a risk.",
+      "Order the answers by reach. First ask what the path can touch, then who owns it, then when it was last used."
+    ],
+    "example": {
+      "intro": "A plant reviews four support paths before a maintenance window.",
+      "table": {
+        "caption": "Four paths and the fix that fits",
+        "head": ["Path", "Risk", "Fix"],
+        "rows": [
+          ["One shared vendor login", "No name behind a change", "One named account for each engineer"],
+          ["Contractor account still active", "A path with no owner", "Disable it on the end date"],
+          ["Firmware on a portable drive", "Malware crosses the boundary", "Scan the drive at the kiosk first"],
+          ["New PLC with a maintenance account", "A hidden way in", "Check the build against the vendor record"]
+        ]
+      },
+      "steps": [
+        "The team lists every remote path and its owner.",
+        "It removes the shared login and issues named accounts.",
+        "It closes the contractor account on the contract end date.",
+        "It scans the portable drive at the kiosk and compares the new PLC build with the vendor record."
+      ]
+    },
+    "trap": {
+      "wrong": "The plant has no internet path, so removable media cannot bring malware in.",
+      "why": "No internet path closes one route, not all of them. A portable drive carried in during a vendor visit crosses the gap that the missing internet link leaves. Stuxnet reached an isolated plant the same way."
+    },
+    "checkIds": ["so1-3-3-mcq-002", "so1-3-3-mcq-003", "so1-3-3-mcq-017", "so1-3-3-mcq-018", "so1-3-3-mcq-019"]
+  },
+  {
+    "id": "so1-3-phishing-and-cell-vectors",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "Phishing, calls, codes and cell vectors",
+    "objectiveIds": ["3.3"],
+    "meaning": [
+      "Many attacks start with a message to a person, not with a flaw in a system. The message asks for a click, a code or a reply, and the person gives the attacker a way in.",
+      "Phone-based attacks follow the same idea. The attacker takes over the number, so the second factor lands in the attacker's hand."
+    ],
+    "rule": [
+      "A phishing message with an attachment is a common vector. A billing clerk who opens an invoice document gives the attacker a foothold on an office host.",
+      "A voice call that impersonates a vendor is a vector. A caller who claims to be from the controller vendor and asks for the six-digit code on an operator's phone is after the second factor.",
+      "A quick response (QR) code on printed material is a vector. A sticker placed over the parts-ordering poster sends staff to a page that asks for a work sign-in.",
+      "A subscriber identity module (SIM) swap moves a phone number to a new card. The engineer loses service, the carrier reports a password reset, and the sign-in codes stop arriving. The codes are going to the attacker.",
+      "A rogue base station is a fake cell tower near the plant. Phones attach to it, and the attacker logs which equipment phones connect.",
+      "Cell-based vectors act on the phone itself: a SIM swap and a fake tower. A call that asks for a one-time code is a voice vector, but it aims at the same second factor. A QR code and a USB drive are not cell-based.",
+      "Detect these vectors with simple checks. A phone that loses service near the plant, a reset the user did not ask for, or a call that asks for a code all point to the same attack family.",
+      "Train the two habits that stop most of them. Never read a code to a caller, and never sign in to a page that a sticker sent you to."
+    ],
+    "example": {
+      "intro": "An engineer reports that her plant account was used from another city.",
+      "table": {
+        "caption": "Phone record with four events",
+        "head": ["Time", "Event", "Meaning"],
+        "rows": [
+          ["09:12", "Phone loses service", "Possible card change"],
+          ["09:20", "Carrier reports a password reset", "The attacker asked for it"],
+          ["09:26", "Sign-in code sent to the plant account", "The code went to the new card"],
+          ["09:31", "Sign-in from another city", "The attacker used the code"]
+        ]
+      },
+      "steps": [
+        "The team reads the record in time order, because a swap is a sequence, not one event.",
+        "It notes the lost service and the reset request as the first two signs.",
+        "It sees the code arrive after the reset, which means the number had already moved.",
+        "It blocks the account, calls the carrier and reissues the second factor in person."
+      ]
+    },
+    "trap": {
+      "wrong": "A voice call is not a technical attack, so it cannot give an attacker access to a plant account.",
+      "why": "The call is a way to get the second factor. The attacker asks for the code that the system sent, then uses it to sign in. The person does the technical step for the attacker."
+    },
+    "checkIds": ["so1-3-3-mcq-004", "so1-3-3-mcq-005", "so1-3-3-mcq-006", "so1-3-3-mcq-008", "so1-3-3-mcq-021"]
+  },
+  {
+    "id": "so1-3-actors-and-movement",
+    "exam": "SOT-001",
+    "area": "3",
+    "title": "Who attacks a plant, and how they move inside",
+    "objectiveIds": ["3.3"],
+    "meaning": [
+      "The actor type sets the motive, the patience and the resources behind an attack. The movement path shows how far the actor has already gone.",
+      "An analyst who names both can pick the right response. A careless insider needs process change. A patient state group needs detection and isolation."
+    ],
+    "rule": [
+      "A nation-state advanced persistent threat (APT) stays for months and takes design or process data. A group that spends eight months in a water utility and copies a treatment process fits this type.",
+      "A cybercriminal group seeks extortion. A crew that encrypts a plant historian and a file server, then posts a payment page with a countdown, fits this type.",
+      "A hacktivist wants a public effect and usually claims the action. A group that posts a political demand online fits this type.",
+      "An intentional insider acts against the plant or for personal gain. An engineer who copies process files to a personal drive before leaving, or a supervisor who turns off audit logging for the night shift, shows intent.",
+      "An accidental insider causes harm without intent. A wrong set point, a cable in the wrong port or a forgotten badge is a mistake, not an attack.",
+      "An operator who disables a safety interlock to keep the line running is a deliberate act inside the plant. It is still an insider action, even when the aim is production and not damage.",
+      "Actors move in steps. An attacker who controls an office file server uses it to reach an engineering workstation, then the plant network. That path is a pivot from office systems to operational technology (OT).",
+      "Inside the plant, an attacker who takes over a human-machine interface (HMI) can use its saved administrator session to open shares on the historian. That is lateral movement with reused credentials.",
+      "An on-path attacker answers address resolution requests (the lookup that turns a network address into a hardware address), so traffic for the gateway passes through the attacker's host first. Two signs point to it: the gateway address resolves to a different hardware address, and two addresses answer to one hardware address.",
+      "Order the evidence by confidence. Intent needs a pattern, not one odd action. Movement needs a session record, not a hunch."
+    ],
+    "example": {
+      "intro": "A plant reviews three events from one month.",
+      "table": {
+        "caption": "Event, actor type and response",
+        "head": ["Event", "Actor type", "Response"],
+        "rows": [
+          ["Process files copied to a personal drive", "Intentional insider", "Preserve the logs, start a case"],
+          ["Set point typed one decimal wrong", "Accidental insider", "Train and add a second check"],
+          ["Historian session from an HMI account", "Lateral movement", "Isolate the HMI, reset its sessions"]
+        ]
+      },
+      "steps": [
+        "The team names the actor type from the evidence, not from the damage.",
+        "It checks whether a second act supports the same reading.",
+        "It confirms the movement with a session or flow record.",
+        "It picks a response that fits the type: a case for intent, a control change for a mistake."
+      ]
+    },
+    "trap": {
+      "wrong": "Any employee who causes an outage is an intentional insider, because the action came from inside the plant.",
+      "why": "Intent needs evidence of purpose. A wrong set point or a cable in the wrong port is an accident. Look for a second sign, such as copied files or a disabled log, before you call an insider intentional."
+    },
+    "checkIds": ["so1-3-3-mcq-009", "so1-3-3-mcq-010", "so1-3-3-mcq-011", "so1-3-3-mcq-013", "so1-3-3-mcq-016"]
+  }
+]

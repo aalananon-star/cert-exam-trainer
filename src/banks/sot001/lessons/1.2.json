@@ -1,0 +1,134 @@
+[
+  {
+    "id": "so1-1-ot-priorities",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Why safety and uptime come first in OT",
+    "objectiveIds": ["1.2"],
+    "meaning": [
+      "Operational technology (OT) runs a physical process: pumps, valves, motors and the controllers that drive them. A wrong command can hurt a person, damage equipment or release material into the plant or the air.",
+      "So OT ranks the security goals differently. Safety comes first, then availability, and confidentiality comes later. A control that stops the line needs a stronger reason than a control that stops an office server."
+    ],
+    "rule": [
+      "Weigh every control against the process. A new rule, patch or scan that risks a trip or a shutdown is tested first, and the plant owner decides on the window.",
+      "Convergence means that control networks and business networks share data and technology. It brings reporting, remote support and one view of the plant, and it also brings a path between the two sides.",
+      "Two risks arrive with that path: an infection on an office computer can reach a controller, and one set of accounts can sign in to both networks.",
+      "The duties split. The control team owns the loop, the set point, the safe limits and the device that runs the logic. The business team runs payroll, email, sales and the office laptops.",
+      "Patching a control device is harder than patching an office computer. The device may need a plant shutdown before it restarts, and the vendor must certify the firmware for that exact model.",
+      "A stand-alone control network has no path to the internet, and its threat model does not disappear. Removable media, vendor laptops and maintenance tools become the main way in.",
+      "Critical infrastructure sectors such as energy, water, transportation and chemical carry these risks for whole communities, so national security and regulation join the business case."
+    ],
+    "example": {
+      "intro": "A plant connects its control network to the business network for reporting. The table shows three effects of that decision.",
+      "table": {
+        "caption": "One connection, three effects",
+        "head": ["Effect", "Gain", "Risk"],
+        "rows": [
+          ["Historian data flows to a reporting server", "One report for the whole site", "A path from the office to the control zone"],
+          ["Engineers use one account for both networks", "Fewer passwords to manage", "One stolen account reaches both sides"],
+          ["Vendor support is remote", "Faster help from the supplier", "A third party holds a route into the plant"]
+        ]
+      },
+      "steps": [
+        "Each row names the gain first, because the connection exists for a reason and the plant will not remove it.",
+        "The same row names the cost: a path, an account or a route that the control team must now guard.",
+        "The control team keeps the safe limits and the set points, because a business report never decides them.",
+        "The account risk is settled with separate accounts and least privilege, not with trust in the office staff."
+      ]
+    },
+    "trap": {
+      "wrong": "A control network with no internet path cannot be attacked, so it needs no security controls.",
+      "why": "A stand-alone network still takes removable media, vendor laptops and maintenance tools from outside. Those carry the malware, and a shared drive or an unprotected engineering port gives it a way in."
+    },
+    "checkIds": ["so1-1-2-mcq-001", "so1-1-2-mcq-002", "so1-1-2-mcq-017", "so1-1-2-mcq-021", "so1-1-2-mcq-022"]
+  },
+  {
+    "id": "so1-1-field-devices",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Sensors, actuators and the devices around a loop",
+    "objectiveIds": ["1.2"],
+    "meaning": [
+      "A control loop needs three jobs: measure the process, decide what to do, and move something. Each job belongs to a device type, and the device type tells a responder what a fault would break.",
+      "The names matter in a report. A scan that stops in a programmable logic controller (PLC) is a different event from a screen that stops drawing."
+    ],
+    "rule": [
+      "A sensor measures the process variable, such as a level transmitter, a pressure transmitter, a flow meter or a limit switch.",
+      "An actuator moves the final element, such as a valve positioner, a motor starter or a damper drive. A signal from the controller makes it move.",
+      "A PLC reads its inputs, runs its logic and writes its outputs in a repeating scan. It runs ladder logic, owns the loop and sits in a panel with input/output (I/O) terminals.",
+      "A human-machine interface (HMI) is the screen beside the line. The operator reads the process there and sends a command, and the PLC still runs the logic.",
+      "A historian stores past values, so a team can show how a temperature moved over a month.",
+      "A remote terminal unit (RTU) sits at a distant site and sends readings over a radio or telephone link to a central system. An intelligent electronic device (IED) trips a breaker within milliseconds in a substation and also reports voltage and current. A variable frequency drive (VFD) sets the speed of a motor. A relay switches a circuit on or off.",
+      "The two workstations differ. The operator workstation shows the running process. The engineering workstation changes the logic and the configuration."
+    ],
+    "example": {
+      "intro": "A tank farm upgrades one loop. The table shows the device and the job it does.",
+      "table": {
+        "caption": "Devices on one level loop",
+        "head": ["Device", "Job", "What fails if it stops"],
+        "rows": [
+          ["Level transmitter", "Measures the level", "The reading, and every decision that uses it"],
+          ["PLC", "Runs the logic and drives the valve", "Control of the loop"],
+          ["Valve positioner", "Moves the inlet valve", "The ability to change the flow"],
+          ["HMI", "Shows the level and takes a command", "The operator's view, not the loop"],
+          ["Engineering workstation", "Holds and changes the logic", "The next change to the program"]
+        ]
+      },
+      "steps": [
+        "The loop keeps running when the screen fails, because the PLC holds the logic and the outputs.",
+        "The loop stops when the transmitter or the PLC fails, because the measurement or the decision is gone.",
+        "The engineering workstation is the most sensitive device on the list, because it can rewrite the logic.",
+        "Each device has its own trust boundary, so a control placed on the screen does not protect the PLC."
+      ]
+    },
+    "trap": {
+      "wrong": "The screen beside the line runs the process logic, so a person at the screen controls the loop.",
+      "why": "The screen shows values and sends a command. The PLC reads its inputs, runs the logic and writes its outputs, so it decides what the valve does. Stop the screen and the loop keeps running with the last commands."
+    },
+    "checkIds": ["so1-1-2-mcq-004", "so1-1-2-mcq-005", "so1-1-2-mcq-006", "so1-1-2-mcq-010", "so1-1-2-mcq-011"]
+  },
+  {
+    "id": "so1-1-control-system-types",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Control system types: DCS, SCADA, SIS and MES",
+    "objectiveIds": ["1.2"],
+    "meaning": [
+      "A plant groups its controllers into system types. The type says how far the system reaches, how many loops it coordinates and what it protects.",
+      "The type sets the trust boundary and the change rules. A safety system gets the tightest control, because its only job is to stop the process when a limit is passed."
+    ],
+    "rule": [
+      "A distributed control system (DCS) coordinates many loops on a shared plant backbone, all inside one fence. It suits a continuous process such as a refinery or a paper mill.",
+      "A supervisory control and data acquisition (SCADA) system collects values from distant sites over a wide link and gives one central view. Remote terminal units (RTUs) sit at the sites, and the operator watches the whole network from one room.",
+      "A safety instrumented system (SIS) is separate from the main controller. It takes the plant to a safe state when a pressure passes a trip limit, even when the main controller has failed.",
+      "A manufacturing execution system (MES) turns a production order into step-by-step work for the line and reports progress and scrap back to the business systems.",
+      "The historian and the engineering workstation serve every system type, so they belong to none of them.",
+      "Most sites run a mix: a DCS for the process, an SIS for the trips, a SCADA system for remote wells, and an MES above them.",
+      "Each system keeps its own boundary. The SIS gets its own network, its own logic solver and a change process with the safety officer in it."
+    ],
+    "example": {
+      "intro": "A utility runs four systems. The table matches each situation to a system type.",
+      "table": {
+        "caption": "Four situations, four system types",
+        "head": ["Situation", "System type", "Reason"],
+        "rows": [
+          ["Many loops on one plant backbone inside the fence", "DCS", "Coordinated control in one place"],
+          ["40 remote wells over a radio link", "SCADA", "Distant sites, one central view"],
+          ["Trip that must hold when the controller fails", "SIS", "Independent safety path"],
+          ["Production order split into line steps", "MES", "Work instructions and reporting"]
+        ]
+      },
+      "steps": [
+        "The DCS and the SCADA system both watch many points, and distance separates them: one plant, or many sites.",
+        "The safety system answers a different question, and independence is its value.",
+        "The MES belongs above the line, where orders become work.",
+        "A team that protects only the DCS leaves the SIS and the remote sites outside the plan."
+      ]
+    },
+    "trap": {
+      "wrong": "The safety trips are a second program inside the main controller, so the same patch covers both.",
+      "why": "An SIS has its own sensors, its own logic solver and its own final elements. Independence is the point: a fault or a wrong change in the main controller cannot remove the trip, and a patch of that controller does not touch the SIS."
+    },
+    "checkIds": ["so1-1-2-mcq-009", "so1-1-2-mcq-014", "so1-1-2-mcq-015", "so1-1-2-mcq-016"]
+  }
+]

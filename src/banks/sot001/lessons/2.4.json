@@ -1,0 +1,135 @@
+[
+  {
+    "id": "so1-2-residual-risk-acceptance",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Inherent risk, residual risk and the acceptance",
+    "objectiveIds": ["2.4"],
+    "meaning": [
+      "A risk moves through the register twice. The first value is the risk before any control, and the second is the risk that is left after the control works.",
+      "The second value is only honest when someone has tested the control. An untested control gives a lower score on paper and no lower risk in the plant."
+    ],
+    "rule": [
+      "Inherent risk is the score of an event before the team adds a control. A row for a pump failure that no control addresses holds the inherent value.",
+      "Residual risk is the score that remains after the control. A guard rail around a conveyor lowers the chance of injury, and a small chance stays.",
+      "A lower residual score needs evidence that the control works. A firewall rule that no one has tested does not lower the risk, whatever the register says.",
+      "When the residual risk is low enough, the plant can accept it and add no further control. A person with authority for the process signs the acceptance.",
+      "The signer is the process owner, not the service desk lead on duty, not the auditor who tested the control and not the vendor who supplied it. Authority for the process is what makes the signature count.",
+      "An acceptance names the reason, the limits and a review date. An acceptance with no end date is never looked at again, and the risk slowly grows behind it.",
+      "Some controls cannot be fitted at once. A temporary exception then records the shutdown date for the real control and the compensating control that protects the plant until then."
+    ],
+    "example": {
+      "intro": "A plant adds a guard rail at a conveyor and records both scores.",
+      "table": {
+        "caption": "Before and after the control",
+        "head": ["Stage", "Score", "Who is involved"],
+        "rows": [
+          ["Before the rail", "Inherent: 16", "Assessment team"],
+          ["After the rail, tested", "Residual: 4", "Test record on file"],
+          ["Accepted", "Residual: 4", "Process owner signs, review in 12 months"],
+          ["Second control deferred", "Residual: 4", "Exception with shutdown date and a watch by the line"]
+        ]
+      },
+      "steps": [
+        "The team scores the injury risk before the rail, and keeps that value for the record.",
+        "It fits the rail, then tests that the rail stops the reach it was built for.",
+        "It records the lower score and the test that supports it.",
+        "The process owner accepts the remaining risk and sets the review date."
+      ]
+    },
+    "trap": {
+      "wrong": "A risk is gone once the team writes a control into the plan.",
+      "why": "A planned control changes nothing yet. The risk falls when the control is fitted and tested. Until then, the residual score rests on a control that does not exist in the plant."
+    },
+    "checkIds": ["so1-2-4-mcq-001", "so1-2-4-mcq-002", "so1-2-4-mcq-003", "so1-2-4-mcq-012", "so1-2-4-mcq-015"]
+  },
+  {
+    "id": "so1-2-risk-dispositions",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Accept, transfer, avoid and mitigate",
+    "objectiveIds": ["2.4"],
+    "meaning": [
+      "Every risk that stays in the register gets a disposition. The team accepts it, transfers part of it, avoids the activity that creates it, or mitigates it with a control.",
+      "The words sound close and are not. Transfer, in particular, moves money and not duty, and a plant that reads it as removal keeps a risk that no one watches."
+    ],
+    "rule": [
+      "Accept means the plant keeps the risk and adds no further control. The owner with authority signs, and the entry stays in the register with a review date.",
+      "Transfer means another party carries part of the loss. Insurance moves the money loss after an event. A contract can make a system integrator pay for some damage.",
+      "Transfer moves money, not duty. The plant still must keep the water safe, keep the plant running and meet its legal duties. The insurer does not take over the plant.",
+      "Avoid means the plant stops the activity that carries the risk. A remote maintenance link that cannot be secured is removed, and the work moves to an on-site visit.",
+      "Mitigate means a control lowers the chance or the harm. A firewall rule in front of a flaw that the vendor has not fixed is a mitigating control, and the flaw remains.",
+      "A mitigating control that stands in for a missing fix is a compensating control. The team records it and keeps the finding open until the real fix exists.",
+      "No disposition removes the entry on its own. An accepted risk stays visible, and a transferred risk stays in the register with the contract or the policy on file."
+    ],
+    "example": {
+      "intro": "A plant reviews four risks and picks one disposition for each.",
+      "table": {
+        "caption": "Four dispositions",
+        "head": ["Risk", "Disposition", "What changes"],
+        "rows": [
+          ["Remote link that cannot be secured", "Avoid", "Link removed, work moves on site"],
+          ["Flaw with no vendor fix", "Mitigate", "Firewall rule in front of the host"],
+          ["Unlikely flood damage to a store", "Transfer", "Policy pays the loss, plant keeps the duty"],
+          ["Low risk on a spare part store", "Accept", "Owner signs, review in a year"]
+        ]
+      },
+      "steps": [
+        "The team asks whether the activity is needed at all, and avoids the risk where the answer is no.",
+        "Where the activity must stay, it adds a control and records the flaw as still present.",
+        "For a money loss that another party can carry, it buys cover and keeps the safety duty.",
+        "For a low risk that needs no control, the owner signs an acceptance with a review date."
+      ]
+    },
+    "trap": {
+      "wrong": "A risk that the insurer covers can leave the register, because the loss is paid.",
+      "why": "The policy pays money after an event. The plant still runs the process, still owes its safety and legal duties, and still needs controls. The entry stays in the register with the policy on file."
+    },
+    "checkIds": ["so1-2-4-mcq-004", "so1-2-4-mcq-005", "so1-2-4-mcq-006", "so1-2-4-mcq-016", "so1-2-4-mcq-022"]
+  },
+  {
+    "id": "so1-2-audit-evidence-escalation",
+    "exam": "SOT-001",
+    "area": "2",
+    "title": "Audit, evidence, escalation and reporting",
+    "objectiveIds": ["2.4"],
+    "meaning": [
+      "Monitoring needs a check that the control still runs, proof that it ran, and a route for a risk that grows past its limit.",
+      "Leadership hears about risk in the terms that it can act on: safety, production, options and cost."
+    ],
+    "rule": [
+      "An internal audit is run by the plant's own company. An external audit is run by an organization outside it. Both ask the same question: does the control work, and can the team prove it?",
+      "The auditor must be independent of the control. The engineer who designed a control and still runs it should not lead the audit of that control. An auditor from another site, a company audit team or an outside firm can lead it.",
+      "Evidence of operation is stronger than evidence of intent. A test record with the restored file list and the tester name beats a calendar slot, a purchase order or a verbal statement.",
+      "A finding closes when the control is retested and passes, and when the evidence sits with the finding record. A closed ticket and a meeting about the finding prove nothing.",
+      "The control owner runs the control each day and writes its procedure. The audit function tests a sample and reports to the audit committee, so the two duties stay apart.",
+      "A risk that rises above the limit that leadership set goes up the line at once, with the new score. Changing the scale to fit the score hides the rise.",
+      "A report to executives leads with the safety and production effect, then the options and their cost. A number from the Common Vulnerabilities and Exposures (CVE) list and a patch date belong in the technical record, not at the top of that report.",
+      "A trend matters as much as a value. Three months of rising residual risk on one control is a message about the process, not only about the score."
+    ],
+    "example": {
+      "intro": "An auditor visits a plant and reports on one control.",
+      "table": {
+        "caption": "What the auditor found",
+        "head": ["Question", "Evidence offered", "Verdict"],
+        "rows": [
+          ["Did the restore test run?", "Record with the file list and the tester name", "Proven"],
+          ["Did the team plan the test?", "Calendar slot only", "Not proof"],
+          ["Who tested the control?", "The engineer who runs it", "Independence gap"],
+          ["Score above the limit?", "Three months of rising residual risk", "Escalate now"]
+        ]
+      },
+      "steps": [
+        "The auditor reads the record first, because it shows the test and the result.",
+        "A calendar slot shows intent only, so the auditor asks for the result.",
+        "The engineer who runs the control cannot audit it, so another auditor leads that part.",
+        "The rising score goes to leadership with the effect on safety and production, plus options."
+      ]
+    },
+    "trap": {
+      "wrong": "A finding is closed when the control owner marks the ticket closed.",
+      "why": "A closed ticket records a decision, not a working control. The finding closes when someone retests the control, the test passes, and the evidence sits with the finding record."
+    },
+    "checkIds": ["so1-2-4-mcq-007", "so1-2-4-mcq-009", "so1-2-4-mcq-011", "so1-2-4-mcq-014", "so1-2-4-mcq-018"]
+  }
+]

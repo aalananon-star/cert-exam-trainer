@@ -29,7 +29,11 @@ objectives document version 2.1). Registered as the seventh exam:
   items were sharpened: repeat facts replaced, second true options removed, garbled distractors fixed, match choices
   taken off the diagonal, and the longest-option tell cut in 4.2 (83% to 28%) and 4.3 (83% to 17%).
   Checks after: 21/21 bank tests, `806 items ... no problems`, 0 duplicate pairs, tsc and lint clean.
-- Next: 93 lessons (three per objective) with the checkId fit audit, then the full quota test and the ship (Tasks 5–6).
+- **Lessons done:** 93 lessons in `src/banks/sot001/lessons/` (three per objective), written from the items, then a
+  copy pass and a checkId fit audit. The fit audit moved three ids. `bank.test.ts` now holds the lesson block, and the
+  acronym check covers the lesson text. Tools: `content-drafts/lessons/sot001/` (`check.cjs`, `verify.cjs`, `fit.cjs`).
+  Checks: 25/25 bank tests, `93 lessons ... no problems`, `93 lessons, 458 checked questions ... no problems`.
+- Next: Task 6 ship — `npm run check`, `npm run build:single`, `BOUNDS_EXAM=SOT-001 npm run check-bounds`, deploy, live check.
 
 # (history) SY0-801 is live (release 436d027fa011)
 

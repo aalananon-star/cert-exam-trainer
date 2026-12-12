@@ -1,0 +1,135 @@
+[
+  {
+    "id": "so1-1-legacy-embedded-platforms",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Legacy and embedded platforms",
+    "objectiveIds": ["1.5"],
+    "meaning": [
+      "An embedded system runs one fixed program on a chip, with no disk and no general-purpose operating system (OS). Many controllers, sensors and drives are built this way, because the design is small, cheap and steady for years.",
+      "Some of these platforms outlive their support. The vendor stops issuing fixes, the protocol has no public specification, and the device still runs a critical loop. The analyst must find those devices and choose a control that fits the hardware."
+    ],
+    "rule": [
+      "An embedded platform carries its program in firmware. It starts in seconds and does one job, so a general-purpose update tool has nothing to install.",
+      "A real-time operating system (RTOS) gives each cycle the same time window. The controller reads its inputs, runs the logic and writes its outputs inside that window every time. A delay of a few milliseconds can move a valve late.",
+      "A legacy platform shows itself in clear signs. The vendor has stopped issuing firmware fixes, or the device speaks a custom protocol with no public specification.",
+      "A legacy device also shows in what it cannot do. It cannot run an agent, cannot use the current transport layer security (TLS) version, and cannot prove who sent a command.",
+      "A network scan can stop a legacy controller. A probe or a malformed request can stall the device, and a stalled controller interrupts the process. Check the vendor guidance and use a passive method before you send active probes.",
+      "A controller with no network stack takes a program change through a cable at its programming port. A technician walks to the panel and loads the file there.",
+      "When a device cannot be fixed, use a compensating control: a segment boundary, a gateway, a strict device list and a watch on the link. Record the device and the control in the asset register so the gap stays visible."
+    ],
+    "example": {
+      "intro": "A plant finds four old devices during an inventory. The table shows what each one shows and what the team does.",
+      "table": {
+        "caption": "Four devices and their handling",
+        "head": ["Device", "Sign", "Action"],
+        "rows": [
+          ["Pump controller, 2009", "Vendor issued no firmware fix for three years", "Keep it behind a gateway and watch the link"],
+          ["Compressor board", "Custom protocol with no public specification", "Allow only the engineering host to reach it"],
+          ["Old drive network", "Takes program changes through the programming port", "Book a site visit and log the change"],
+          ["Batch controller", "Stalls when a scanner sends probes", "Use a passive check and a planned window"]
+        ]
+      },
+      "steps": [
+        "The team first records each device, its firmware and its owner in the asset register.",
+        "For the pump controller, no fix exists, so the team picks a segment boundary and a watch on the link.",
+        "The compressor board is unknown to any scanner, so the team writes a strict allow rule for the engineering host.",
+        "The batch controller can stall, so the team reads its traffic passively and saves any active check for a window with operations."
+      ]
+    },
+    "trap": {
+      "wrong": "If a scanner reports the legacy controller as clean, the device carries no risk.",
+      "why": "The scanner reads what the device answers and nothing more. A device with no agent, no fix and no authentication can answer cleanly and still accept a command from any host on its segment. Judge the platform, not one scan result."
+    },
+    "checkIds": ["so1-1-5-mcq-001", "so1-1-5-mcq-002", "so1-1-5-mcq-003", "so1-1-5-mcq-004", "so1-1-5-mcq-019"]
+  },
+  {
+    "id": "so1-1-virtualization-sdn-middleware",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Virtualization, containers, software-defined networks and middleware",
+    "objectiveIds": ["1.5"],
+    "meaning": [
+      "A modern plant often runs control and support functions on servers, not on one box per function. Virtualization packs several machines onto one host, and a software-defined network (SDN) sets switch rules from one console.",
+      "These designs save space and make changes faster. They also add a layer that a plant must watch, because one fault at that layer can reach every function above it."
+    ],
+    "rule": [
+      "A hypervisor is the layer that assigns processor time and memory to each virtual machine (VM). It sits between the hardware and the guests.",
+      "Each VM keeps its own operating system and drivers. A flaw in the hypervisor can reach every guest on the host at once.",
+      "A VM depends on three things: the server, the hypervisor and the network. If any of them stops, control stops with it, and one host outage can take several control functions down together.",
+      "A container shares the host operating system (OS) kernel. It carries the application and its libraries, not a full machine, so it starts faster and uses less memory. The shared kernel is also a shared risk.",
+      "An SDN controller sends flow rules to every switch from one place. The security team can keep the same segmentation rule on every switch, and a change reaches all of them in one step.",
+      "Middleware translates between two systems that cannot read each other, such as a historian and a business reporting tool. It moves and converts the data, and it holds no control logic.",
+      "Virtual guests still need patches, a backup and a recovery test. The host adds a new single point of failure, so size the host, test a restore and keep the guests on separate segments."
+    ],
+    "example": {
+      "intro": "A plant replaces six physical servers with two hosts. The table shows the role of each part of the new design.",
+      "table": {
+        "caption": "Parts of a virtual plant server",
+        "head": ["Part", "Job", "Risk it adds"],
+        "rows": [
+          ["Hypervisor", "Shares processor and memory between guests", "One flaw can reach every guest"],
+          ["Virtual machine", "Runs its own OS and application", "Depends on host and network to stay up"],
+          ["Container", "Runs one tool on the host kernel", "A kernel fault crosses every container"],
+          ["SDN controller", "Sends the same switch rules everywhere", "One console holds every rule"],
+          ["Middleware", "Converts historian data for a report", "One more link to watch and patch"]
+        ]
+      },
+      "steps": [
+        "The team lists each function and the host it now runs on, so one host loss shows the full set of functions at risk.",
+        "Rules that used to sit on one switch move to the SDN controller, which keeps the same segmentation on every switch.",
+        "The reporting link uses middleware, and the team adds it to the patch list and the monitoring list.",
+        "A restore test on a second host proves that the guests can come back after a host fault."
+      ]
+    },
+    "trap": {
+      "wrong": "A virtual controller is easier to run than a physical one, because it needs no hardware checks and no backup.",
+      "why": "Virtualization removes one box and adds a shared platform. The controller now depends on the server, the hypervisor and the network, and a fault in any of them stops it. Keep the backup, test the restore and treat the host as critical."
+    },
+    "checkIds": ["so1-1-5-mcq-005", "so1-1-5-mcq-006", "so1-1-5-mcq-007", "so1-1-5-mcq-008", "so1-1-5-mcq-009"]
+  },
+  {
+    "id": "so1-1-cloud-edge-vendor-services",
+    "exam": "SOT-001",
+    "area": "1",
+    "title": "Cloud, edge, analytics and vendor services",
+    "objectiveIds": ["1.5"],
+    "meaning": [
+      "Plants now use cloud services, on-site edge devices, analytics tools and vendor support links. Each choice moves data or access across a boundary that the plant does not fully own.",
+      "The analyst asks two questions about each design. Where does the decision run if the network fails? Who holds the data and the access path? The answers set the risk and the controls."
+    ],
+    "rule": [
+      "A private cloud offers self-service and automation on hardware that the company runs, for its own users. A public cloud runs on a provider's hardware. A hybrid cloud keeps control on site and sends selected data, such as a summary dashboard, to the provider.",
+      "Data sent to a cloud service leaves plant control and depends on the provider. Read the contract for where the data sits, who can read it and what happens when the link fails.",
+      "A decision that guards people or equipment belongs at the edge, close to the process. A local controller keeps a pump safe when the wide area network (WAN) link to the control center drops, and its response time stays short and predictable.",
+      "A model can flag an unusual pattern, such as vibration that warns of a bearing fault. Test the model against known normal and known fault cases, and watch for drift when the process or its sensors change. A model never replaces the safety system that trips the plant.",
+      "A generative artificial intelligence (AI) tool can draft a procedure, and a qualified person must check the draft against plant rules and safety limits before use. The tool does not run the change.",
+      "An original equipment manufacturer (OEM) that monitors plant equipment needs a named access path, limited permissions and a record of each session. The agreement states the path, the time limit and the data that the vendor may read.",
+      "A dedicated fiber link between two company sites gives a predictable path that avoids internet outages. It does not remove the need for encryption, and it does not stop misuse by someone inside."
+    ],
+    "example": {
+      "intro": "A plant plans four additions. The table shows where each one runs and the control it needs.",
+      "table": {
+        "caption": "Four additions and their placement",
+        "head": ["Addition", "Where it runs", "Control"],
+        "rows": [
+          ["High pressure stop for a remote pump", "Edge controller beside the pump", "Local logic that needs no network"],
+          ["Production summary dashboard", "Provider cloud", "Contract terms and a data limit"],
+          ["Vibration warning model", "Plant server", "Test cases, a drift watch and no trip duty"],
+          ["OEM turbine monitoring", "Vendor cloud with a link", "Named path, session record and a time limit"]
+        ]
+      },
+      "steps": [
+        "The pump stop protects equipment, so the team keeps the logic at the edge and tests it with the link down.",
+        "The dashboard carries summaries only, so the team limits the fields and writes the data terms into the contract.",
+        "The vibration model is tested on normal and fault data, and the team keeps the trip duty with the safety system.",
+        "The vendor link gets a named path and a log, and the plant reviews the record after each session."
+      ]
+    },
+    "trap": {
+      "wrong": "If a cloud dashboard shows the pressure trend, the cloud service can make the safety decision when pressure rises.",
+      "why": "A cloud service depends on a long network path that can fail or slow down. A decision that guards people or equipment must run locally, so that it still works when the link drops. The cloud can report and warn, not guard."
+    },
+    "checkIds": ["so1-1-5-mcq-012", "so1-1-5-mcq-015", "so1-1-5-mcq-016", "so1-1-5-mcq-021", "so1-1-5-mcq-022"]
+  }
+]

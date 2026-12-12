@@ -1,0 +1,134 @@
+[
+  {
+    "id": "so1-6-containment",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Contain the event without stopping the plant",
+    "objectiveIds": ["6.6"],
+    "meaning": [
+      "Containment stops the spread while the process keeps running. In a plant, the fastest action is often the worst one.",
+      "A block on a path buys time. A power cut ends view and control of a live process."
+    ],
+    "rule": [
+      "A block on the path between two zones at the firewall contains the event and leaves the plant running.",
+      "A power cut to a controller removes view and control of a live process. It is a poor first containment step.",
+      "The safety instrumented system (SIS) stays fully working during containment. It must still trip on a real hazard.",
+      "When the cause is unknown and the spread must stop, apply the block now and record it for a later fix.",
+      "Keep a temporary block, record it, and replace it with a permanent rule. A block that someone removes at the end of a shift leaves no trace.",
+      "Containment actions include a firewall block on a zone boundary and a cable pulled from a suspect switch port.",
+      "A program reload, a password reset and a restore belong to eradication or recovery, not to containment."
+    ],
+    "example": {
+      "intro": "An attacker on an engineering workstation sends commands into a second control zone. The table shows four possible steps.",
+      "table": {
+        "caption": "Four steps and their stage",
+        "head": ["Step", "Stage", "Effect on the plant"],
+        "rows": [
+          ["Block the path between the zones at the firewall", "Containment", "The plant runs on, and the spread stops"],
+          ["Power off the controller in the second zone", "Not containment", "The operator loses view and control"],
+          ["Reload the control program on the engineering station", "Eradication", "The cause leaves the host"],
+          ["Restore the historian from its last backup", "Recovery", "The trend data returns"]
+        ]
+      },
+      "steps": [
+        "The block is the first step, because it closes the path and keeps the process visible.",
+        "The power cut loses the safety case and the operator picture, so the team does not use it while the plant runs.",
+        "The program reload removes code rather than closing a path, so it is eradication.",
+        "The restore returns a service, so it is recovery and it waits for the cause to be gone."
+      ]
+    },
+    "trap": {
+      "wrong": "Cutting power is the fastest way to contain an attacker on a controller.",
+      "why": "A power cut ends visibility and control of a live process, and it can break the safety case. Block the path, keep the process running and keep the safety system working."
+    },
+    "checkIds": ["so1-6-6-mcq-001", "so1-6-6-mcq-002", "so1-6-6-mcq-003", "so1-6-6-mcq-018", "so1-6-6-mcq-019"]
+  },
+  {
+    "id": "so1-6-eradication",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Eradicate the cause",
+    "objectiveIds": ["6.6"],
+    "meaning": [
+      "Eradication removes the cause and proves that it is gone. A block just buys time until this work is done.",
+      "Some devices can be cleaned. Others cannot, and the plant replaces them."
+    ],
+    "rule": [
+      "Eradication removes the cause: stop the loaders, delete the unapproved logic and close the persistence entries.",
+      "A unit with no firmware fix and no clean state is replaced with a clean unit, and the vulnerable path stays blocked.",
+      "A compromised host with no trusted data is wiped and rebuilt from a known good image. A backup taken after the compromise is not a clean base.",
+      "Shared local accounts on the hosts the attacker reached need a new password on every copy, not a new name.",
+      "Recovery that starts before eradication is confirmed meets the cause again and loses the system a second time.",
+      "Eradication actions include deleting unapproved logic and removing a persistence entry, with a check that the entry stays gone.",
+      "Comparing live values with expected values belongs to recovery checks, and a review with the process owners belongs to lessons learned."
+    ],
+    "example": {
+      "intro": "A team plans the removal work for three devices. The table shows the step for each.",
+      "table": {
+        "caption": "Three devices and their removal step",
+        "head": ["Device", "State", "Step"],
+        "rows": [
+          ["Controller with no firmware fix", "Cannot be cleaned", "Replace it and keep the path blocked"],
+          ["Engineering workstation", "No trusted data", "Wipe it and rebuild from a known good image"],
+          ["Hosts with a shared local account", "Reached by the attacker", "Change every shared password and check the copies"]
+        ]
+      },
+      "steps": [
+        "The controller leaves service, because no clean state exists for that model.",
+        "The workstation is rebuilt, because a wipe removes more than a restore from a doubtful backup.",
+        "The shared password changes on every copy, because one missed copy keeps the attacker in.",
+        "Only after these steps does the team check that the cause is gone and start recovery."
+      ]
+    },
+    "trap": {
+      "wrong": "Renaming a shared account removes the attacker's access.",
+      "why": "The attacker may hold the old name and the password, or a copy of the account. Change every shared password and check for the copies."
+    },
+    "checkIds": ["so1-6-6-mcq-005", "so1-6-6-mcq-006", "so1-6-6-mcq-007", "so1-6-6-mcq-008", "so1-6-6-mcq-020"]
+  },
+  {
+    "id": "so1-6-recovery-and-report",
+    "exam": "SOT-001",
+    "area": "6",
+    "title": "Recover, report and review",
+    "objectiveIds": ["6.6"],
+    "meaning": [
+      "Recovery brings the plant back in a controlled way. A fast restart that hides a fault is worse than a staged one.",
+      "The event also has a legal clock and a review. Both start before the plant is fully back."
+    ],
+    "rule": [
+      "Recovery starts after eradication. Restore the backup taken before the event, after an integrity check. A backup from during the event can hold the cause.",
+      "Before the team hands a line back, check that live values match the expected values for that line.",
+      "Restart in stages, with operators and safety staff at the screens. A full restart at once hides a fault until the line is already moving.",
+      "Keep a set watch period with closer logging before normal cover returns. The event is not closed when the line runs again.",
+      "The legal reporting clock starts when the event is confirmed, and the report must reach the regulator inside the set window. The legal or compliance contact makes the report with manager approval.",
+      "The usual recipients of a reportable event are the regulator, the sector sharing center and law enforcement.",
+      "The pre-approved decision matrix names who may call an emergency shutdown when containment fails and the process may harm staff.",
+      "The lessons learned review takes every group in the response, plus the process owners."
+    ],
+    "example": {
+      "intro": "A plant comes back after a controller event. The table shows four steps and their condition.",
+      "table": {
+        "caption": "Four recovery steps and their conditions",
+        "head": ["Step", "Condition", "Reason"],
+        "rows": [
+          ["Restore the line from a backup", "The backup is from before the event and passes an integrity check", "A backup from during the event can hold the cause"],
+          ["Hand the line back to the operators", "Live values match the expected values", "The line works as the plant expects"],
+          ["Return to normal logging", "The watch period ends", "Closer logging catches a second attempt"],
+          ["Hold the lessons learned review", "Every response group and the process owners attend", "The review covers the whole event"]
+        ]
+      },
+      "steps": [
+        "The backup choice comes first, because the wrong one puts the cause back.",
+        "The value check shows that the restored logic runs the line as expected.",
+        "The watch period stays until the plant shows no sign of a second attempt.",
+        "The review turns the timeline into changes with owners."
+      ]
+    },
+    "trap": {
+      "wrong": "The event is closed when the plant is back in service.",
+      "why": "The plant still needs a watch period and a review. The review names what slowed the team and turns it into a change."
+    },
+    "checkIds": ["so1-6-6-mcq-009", "so1-6-6-mcq-010", "so1-6-6-mcq-011", "so1-6-6-mcq-012", "so1-6-6-mcq-014"]
+  }
+]
