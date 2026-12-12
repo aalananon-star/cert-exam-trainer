@@ -7,7 +7,7 @@ Each PBQ is a template plus data. `questionSchema` (`src/domain/schema.ts`) chec
 - IDs must be unique within each list (prompts, options, steps, spots, buckets, items, columns).
 - `pbqWeight` is 1–6. It sets the PBQ's share of the score.
 - Every part is scored on its own, and partial credit is given.
-- `partExplanations` is keyed by part ID and shown on the results screen.
+- `partExplanations` is keyed by part ID and shown on the results screen: the step id for terminal steps, the zone id for diagrams, and so on. **Order PBQs are the exception: key them by position (`"0"`, `"1"`, ...), not by step id.** The steps are shuffled for each learner, and a position is what the results screen shows.
 
 ## Terminal (`pbq-terminal`)
 

@@ -75,14 +75,14 @@ Total **936 items = 792 MCQ + 144 PBQ**.
 
 **Files:** `src/banks/aplus2/items/<objective>.json`, one file per objective.
 
-- [ ] Domain 1 (1.1–1.11): 286 items, one agent per objective, 26 each.
-- [ ] Domain 2 (2.1–2.11): 286 items, one agent per objective, 26 each.
-- [ ] Domain 3 (3.1–3.4): 104 items, one agent per objective, 26 each.
-- [ ] Domain 4 (4.1–4.10): 260 items, one agent per objective, 26 each.
-- [ ] Each agent reads `docs/content-drafting.md`, `docs/pbq-authoring.md`, `src/banks/aplus2/meta.ts` and its
+- [x] Domain 1 (1.1–1.11): 286 items, one agent per objective, 26 each.
+- [x] Domain 2 (2.1–2.11): 286 items, one agent per objective, 26 each.
+- [x] Domain 3 (3.1–3.4): 104 items, one agent per objective, 26 each.
+- [x] Domain 4 (4.1–4.10): 260 items, one agent per objective, 26 each.
+- [x] Each agent reads `docs/content-drafting.md`, `docs/pbq-authoring.md`, `src/banks/aplus2/meta.ts` and its
   objective in `docs/sources/220-1202.md`, then writes 26 items and validates its own file.
-- [ ] `npm run check-drafts -- --exam 220-1202 ...` after each objective.
-- [ ] `npx vitest run src/banks/aplus2` after each domain.
+- [x] `npm run check-drafts -- --exam 220-1202 ...` after each objective (936 items, no problems on 2026-12-12).
+- [x] `npx vitest run src/banks/aplus2` after each domain.
 
 ### Task 4: Near-duplicate sweep and blind review
 

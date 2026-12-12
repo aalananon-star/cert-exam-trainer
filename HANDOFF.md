@@ -1,19 +1,57 @@
-# NEXT: draft the 220-1202 objectives (A+ Core 2 is registered, bank empty)
+# NEXT: A+ Core 2 near-duplicate sweep, blind review and lessons (936 items drafted and audited, not deployed)
 
-**A+ Core 2 registered (2026-12-12):** the eighth exam is in the app with an empty bank, not deployed. Do not deploy
-until it has items, because the card would show 0 questions.
-- `docs/sources/220-1202.md` holds the facts, the 36 objectives, the domain scope, the 200 printed acronyms and the two
-  notes (Windows 10/11 in scope; 2.6 is a printed ten-step order).
-- `src/banks/aplus2/` holds `meta.ts` (four domains 28/28/23/21, 36 objectives, 200 printed acronyms), `meta.test.ts`,
-  `fixture.ts` (four Core 2 questions), `items.ts`, `questions.ts`, `bank.test.ts` and 36 empty item files.
-- Registered in `paths.ts` (`220-1202` -> `aplus2`/`a2`), `metas.ts`, `index.ts`, `paths.test.ts`,
-  `tests/e2e/bounds.spec.ts` and `scripts/hashes-lib.test.ts`; five `a2-` tips in `src/tips/list.ts`.
-- Plan: `docs/superpowers/plans/2026-12-12-aplus-core2-bank.md`. Quota 26 per objective (22 MCQ + 4 PBQ), 936 items,
-  108 lessons (three per objective).
-- Green: `npx vitest run src/banks/aplus2 src/banks/paths.test.ts src/banks/registry.test.ts src/tips
-  scripts/hashes-lib.test.ts` (75 passed, 2 skipped), `tsc --noEmit`, `npm run lint`.
-- Next: Task 3, domain 1 (1.1–1.11, 286 items), one agent per objective, `check-drafts` after each objective and
-  `npx vitest run src/banks/aplus2` after the domain.
+**State (2026-12-12, branch `main`; none of the audit work is pushed or deployed):**
+- A+ Core 2 (`220-1202`, `aplus2`/`a2`): 936 approved items, 26 per objective (22 MCQ + 4 PBQ), no lessons yet. Do not
+  deploy until the 108 lessons exist (plan Task 5), because the card would show 936 questions and an empty Learn screen.
+  Plan: `docs/superpowers/plans/2026-12-12-aplus-core2-bank.md`; Tasks 1 to 3 are ticked. Facts: `docs/sources/220-1202.md`.
+- The codebuff audit (`.superpowers/audit-codebuff-banks-2026-12-12.md`) is fixed on `main` in small commits: A+ key fixes,
+  the two "undefined" acronyms (and the schema now rejects undefined, null, TBD and empty meanings), one chunk per bank,
+  item fixes for A+, SOT, DS and SY, tips, the central acronym table, diagram numbering, shared test code, docs.
+  Where an audit finding was not changed, the reason is in the commit message or below.
+- **Acronyms are one table now.** `src/acronyms/masterData.ts` (548 terms) is read through `src/acronyms/master.ts`; each
+  bank's `meta.acronyms` is `acronymsFor('<code>')`. A term lists the exams that use it (`official` = printed in the
+  objectives, `community` = the tests use it), its meanings (alternates for real clashes such as ESD, MAC, AIS) and, for
+  an exam whose printed objectives word it differently, a `form` (A+ CAC, WISP, NAS, RADIUS stay as printed, flagged).
+  `src/acronyms/master.test.ts` guards it; how to add a term is in `docs/acronyms.md` ("The central table").
+- **Build:** `scripts/pwa-budget.ts` (`bankChunk`) gives each bank its own chunk in the hosted build; the main bundle is
+  0.72 MiB (budget 1 MiB) and a bank chunk may use 0.75 of the 3 MiB precache limit (`src/content/pwa-build.test.ts`).
+  All chunks still load at start (the bank API is synchronous), so this is a size guard, not lazy loading.
+- **Diagrams:** fields are numbered on the picture and beside each field (`DiagramView.tsx`); `diagramFieldProblems` in
+  `src/content/quality.ts` checks every diagram item's stem against that.
+- **Shared test code:** `describeShippedLessons`, multi-answer key checks and `describeBankTargets` in
+  `src/banks/shippedChecks.ts`; `src/banks/registration.test.ts` (the six registration lists agree);
+  `src/banks/loadItems.ts` (`orderedItems`) used by all eight `items.ts`; `hashes-lib.test.ts` and `bounds.spec.ts` read
+  `paths.ts`. A bank that falls short of a target records a justified exception the test reads and removes when met.
+- **Checks (new, owner's policy):** e2e must not run on every commit or deploy. `npm run check:quick` = lint, typecheck,
+  both builds and the unit tests related to changed files (the whole unit suite when package.json, the lockfile, a
+  build or test config or the test setup changed); `npm run check:full` = the old check with e2e. A pass is recorded in
+  `.check-record.json` (git-ignored; written only when tracked files are clean and HEAD did not move during the run).
+  `npm run deploy` runs `check:quick` for the commit it ships and `check:full` only when the last full pass is over 24 h
+  old or a major change (dependency, build or test config, engine code under `src/` outside the bank folders, `public/`,
+  `tests/`) came after it; `--dry-run` only reports. (Measured: one changed bank item file relates to 52 of the 138 unit
+  test files, because the UI tests load the whole bank registry; a docs-only change relates to none.) Code: `scripts/check-gate.ts`, `scripts/check.ts`, tests in
+  `scripts/check-gate.test.ts`. `npm run check` is gone on purpose (it prints which of the two to use).
+
+**Next:**
+1. A+ Task 4: near-duplicate sweep at 0.35 plus the answer-overlap check, then the blind review (one reviewer per
+   domain); fix every mismatch.
+2. A+ Task 5: 108 lessons (three per objective), then switch on `perObjective: 3, count: 108` in the
+   `describeShippedLessons` call of `src/banks/aplus2/bank.test.ts` (a comment there says so).
+3. A+ Task 6: `npm run check:full`, `BOUNDS_EXAM=220-1202 npm run check-bounds`, deploy, confirm the live card shows 936.
+
+**Open for the owner (ratchet exceptions, not fixed on purpose):**
+- Multi-answer keys sit first in many authored items (DS 0.81, SY 0.86, SOT 0.79, A+ 0.75 of the most common position)
+  and the key is often the longest option (SOT 0.75). Options are shuffled when shown, so length is the real tell. The
+  test records today's values as ceilings; rebalancing means rewriting about 550 live multi items.
+- PBQ shapes: SOT is short of about 26 and A+ of about 35 PBQs against the per-template targets (diagram, data,
+  hotspot, terminal), and A+ domain 3 (23% of the exam) has the same 26 per objective as the others. Re-templating
+  changes live items and the "exactly 26 per objective" plan tests, so it waits for a decision.
+- Moving `sy8-3-2-terminal-001` to `sy8-2-5-terminal-001` (a live bank) will show in the deploy changed-id list.
+- Not verified: Security+ V8 objectives PDF is not in the repo (2.1, 5.4, 5.5 unchecked); DS "7 lessons with
+  example/check mismatches" was not named in the audit and is unchecked; letter-citing explanations remain in
+  `cy1-1-1-mcq-009`, `cy1-2-3-mcq-020`, `da2-2-2-mcq-021`; SecOT+ lacks IEC 62443, NIST SP 800-82 and the Purdue model
+  (a content gap, not an item error).
+- `scripts/test-lock.sh` (untracked, not mine) refers to a CLAUDE.md section that does not exist.
 
 ## (history) the seven-exam queue (A+, Linux+, PenTest+, Cloud+, Network+, Server+)
 
@@ -42,8 +80,8 @@ empty; each further build needs its objectives PDF in `_WorkingData/<cert>/` fir
 **SOT-001 build started (2026-12-11).** SecOT+ launched 2026-12-08 (SOT-001 V1, 95 questions, 90 minutes, pass 750,
 objectives document version 2.1). Registered as the seventh exam:
 - `docs/sources/SOT-001.md` holds the facts, the 31 objectives, the domain scope and the printed acronym forms.
-- `src/banks/sot001/` holds `meta.ts` (six domains 14/17/14/18/22/15, 31 objectives, 137 printed acronyms plus 37
-  community terms), `meta.test.ts`, `fixture.ts` (four OT questions), `items.ts`, `questions.ts`, `bank.test.ts` and
+- `src/banks/sot001/` holds `meta.ts` (six domains 14/17/14/18/22/15, 31 objectives, 137 printed acronyms plus community
+  terms: 51 on 2026-12-12, generated from the central acronym table), `meta.test.ts`, `fixture.ts` (four OT questions), `items.ts`, `questions.ts`, `bank.test.ts` and
   31 empty item files.
 - Registered in `paths.ts` (`SOT-001` -> `sot001`/`so1`), `metas.ts`, `index.ts`, `paths.test.ts`,
   `tests/e2e/bounds.spec.ts` and `scripts/hashes-lib.test.ts`.
@@ -82,7 +120,8 @@ objectives document version 2.1). Registered as the seventh exam:
   `bank.test.ts` and `meta.test.ts`.
 - Registered in `paths.ts` (`SY0-801` -> `sy801`/`sy8`), `metas.ts` and `index.ts`; `paths.test.ts`,
   `tests/e2e/bounds.spec.ts` (EXAMS) and `scripts/hashes-lib.test.ts` (ITEMS) list it. Five SY0-801 tips added.
-- **Bank: 816 items = 705 MCQs (621 single + 84 multi) + 111 PBQs.** The plan's 30 items per objective came up one
+- **Bank: 816 items = 705 MCQs (621 single + 84 multi) + 111 PBQs** (817 since the 2026-12-12 audit fixes: one terminal
+  PBQ moved from 3.2 to 2.5 and a new one took its place in 3.2). The plan's 30 items per objective came up one
   MCQ and one PBQ short for 1.1, 1.2 and 1.3, because `describeBankTargets` splits 500/80 by the 16% weight over three
   objectives (27 MCQ + 5 PBQ each). Those three objectives carry 32 items each, and the plan records the new totals.
 - One drafting agent per objective, six at once, each validated with
@@ -90,7 +129,8 @@ objectives document version 2.1). Registered as the seventh exam:
 - Green: `npx vitest run src/banks/sy801` (25 tests), `npx tsc --noEmit`, `npm run lint`, `npm run build`,
   `npm run build:single` and `src/content/pwa-build.test.ts`.
 - **`vite.config.ts` change:** the sixth bank pushed the bundle to about 5.4 MiB, over the workbox precache limit, so
-  `npm run build` failed. `maximumFileSizeToCacheInBytes` is now 8 MiB.
+  `npm run build` failed. `maximumFileSizeToCacheInBytes` was raised to 8 MiB then; on 2026-12-12 it went back to 3 MiB
+  with one chunk per bank (`scripts/pwa-budget.ts`), so that note is history.
 - Full unit suite (`CHECK=1 npx vitest run --maxWorkers=3`): 1343 passed, 15 failed, and every failure was a timeout
   under load (git hooks at 10 s, DOM tests at 5 s). All five files pass when run alone, with `dist/` built.
 - `BOUNDS_EXAM=SY0-801 npm run check-bounds`: 8 passed (2.2 min), including every SY0-801 item and its review at
@@ -168,7 +208,7 @@ approved MCQs of that objective); bank tests 29/29; tsc and lint clean. **Not de
 **Left to do for 801:** nothing. The lesson change shipped as release `7dd86f5e8e42` (gh-pages `4d18807`): the live
 Learn screen shows the new check lists, and the 1.3 lesson check shows the salt question at item 4 of 5.
 
-# (history) DS0-002 bank in the repo, not yet reviewed or deployed
+# (history) DS0-002 is live (release 00a9dc514aef); notes from building it
 
 **Done this session:** CompTIA DataSys+ DS0-002 is the fifth exam.
 - `src/banks/datasys/` with `meta.ts` (6 domains 19/17/18/19/14/13, 20 objectives, 117 official acronyms plus
@@ -220,11 +260,10 @@ Checked on the live site: the deployed bundle holds all 57 phrases, and finished
 (for example `list backup files folder`, `retrieval service no results`, `client connection to replica`) with their own
 phrase in the Learn more button, so none of them falls back to the objective wording.
 
-**Next bank: Security+ V8 (SY0-801).** Research is in git now: `docs/sources/SY0-801.md` (exam facts, five domains
+**Security+ V8 (SY0-801) was the next bank, and is built and live (see the SY0-801 section above).** Its research is in git: `docs/sources/SY0-801.md` (exam facts, five domains
 16/24/19/27/14, all 27 objective sentences, 106 printed acronyms and their quirks, the preview caveat), plus a row and
 weights in `docs/sources/comptia-exam-facts.md`. The plan is `docs/superpowers/plans/2026-12-11-sy0-801-bank.md`:
-810 items (30 per objective: 702 MCQ + 108 PBQ), id prefix `sy8`, folder `sy801`, 81 lessons, then deploy. Nothing is
-built or registered yet: no `src/banks/sy801/`, no meta, no paths entry. The working copies of the research (source
+810 items (30 per objective: 702 MCQ + 108 PBQ), id prefix `sy8`, folder `sy801`, 81 lessons, then deploy. The working copies of the research (source
 notes and the full topic bullet lists) stay in `content-drafts/sy0-801/` and are git-ignored.
 
 **SecAI+ diagram fix (2026-12-11).** The owner reported that the stage fields under `cy1-2-2-diagram-001`

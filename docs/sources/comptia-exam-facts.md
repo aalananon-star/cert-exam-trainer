@@ -31,7 +31,7 @@ Passing scores are on the 100 to 900 scale. "VERIFY" marks a figure with one sou
 ## Domain weights found
 
 - **220-1201:** Mobile Devices 13, Networking 23, Hardware 25, Virtualization and Cloud Computing 11, Hardware and Network Troubleshooting 28. (Third-party; VERIFY.)
-- **220-1202:** Operating Systems 28, Security 28, Software Troubleshooting 23, Operational Procedures 21. (Third-party; VERIFY.)
+- **220-1202:** Operating Systems 28, Security 28, Software Troubleshooting 23, Operational Procedures 21. (Objectives PDF, Document Version 4.0, verified 2026-12-12; see `docs/sources/220-1202.md`.)
 - **N10-009:** Networking Concepts 23, Network Implementation 20, Network Operations 19, Network Security 14, Network Troubleshooting 24. (One source differs; VERIFY.)
 - **SY0-701:** General Security Concepts 12; Threats, Vulnerabilities, and Mitigations 22; Security Operations 28; the other two not found.
 - **SY0-801:** General Security Concepts 16, Threats, Vulnerabilities, and Attacks 24, Security Architecture 19, Security Operations 27, Security Program Management and Oversight 14. (Objectives PDF, verified 2026-12-11.)
@@ -41,7 +41,6 @@ Passing scores are on the 100 to 900 scale. "VERIFY" marks a figure with one sou
 - **CV0-004:** Cloud Architecture 23, Deployment 19, Security 19, Operations 17, Troubleshooting 12, DevOps Fundamentals 10. (One third-party source; others disagree; VERIFY.)
 - **CS0-004:** Security Operations 34, Vulnerability Management 26, Incident Response and Management 24, Reporting and Communication 16. (Matches the owner's draft objectives PDF; 34 confirmed on CompTIA's page.)
 - **CNX-001:** Network Architecture Design 31 (VERIFY), Network Security 28, Network Operations, Monitoring, and Performance 16, Network Troubleshooting 25.
-- **SOT-001 (draft):** six domains; OT Cybersecurity Architecture, Design, and Engineering 18, OT Threat Intelligence 14, OT Security Operations 22, OT Incident Management 15; two not found.
 - **DS0-002:** Database Fundamentals 19, Database Deployment 17, Database Management and Maintenance 18, Data and Database Security 19, Business Continuity 14, Data Integration 13. (Objectives v3.0, verified 2026-12-11.)
 - **DS0-001, PT0-003, PK0-005, FC0-U71, CAS-005, DY0-001:** sources conflict or give too little; take the weights from the objectives PDF.
 
