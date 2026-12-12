@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { primerText } from '../../domain/primer';
+import { shownTopics } from '../../primer/match';
 import { describeShippedBank } from '../shippedChecks';
 import { aplus2Items } from './items';
 import { aplus2Meta } from './meta';
@@ -6,7 +8,8 @@ import { aplus2Meta } from './meta';
 // Checks on the shipped 220-1202 bank, including the locked content targets.
 // The plan's quota and the lesson block land with the drafting and lesson tasks, so a partly
 // drafted bank is still checked for schema, ids, keys and acronyms.
-describeShippedBank(aplus2Meta, aplus2Items);
+// The command primer topics shown for this bank must pass its acronym list too.
+describeShippedBank(aplus2Meta, aplus2Items, { extraText: shownTopics(aplus2Items).map(primerText) });
 
 describe('220-1202 bank under construction', () => {
   it('keeps only approved items', () => {
