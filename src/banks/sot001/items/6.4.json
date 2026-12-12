@@ -150,33 +150,33 @@
     "type": "mcq-single",
     "objectiveIds": ["6.4"],
     "difficulty": 3,
-    "stem": "A shutdown decision matrix helps a team choose between stopping a process and letting it run during an event. Which pair of inputs belongs at the top of that matrix?",
+    "stem": "An event meets the declaration criteria, but the operators can hold the process safe in manual. What does the shutdown matrix decide here?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "The value of lost output and the delivery dates"
+          "text": "The event is declared, and the process runs on under manual watch"
         },
         {
           "id": "b",
-          "text": "The risk to people and the state of the process"
+          "text": "The event is declared, so the process must stop at once"
         },
         {
           "id": "c",
-          "text": "The number of zones the team can reach"
+          "text": "The process keeps running, so no declaration is needed"
         },
         {
           "id": "d",
-          "text": "The time the vendor needs to answer a call"
+          "text": "The matrix applies only after the process has stopped"
         }
       ]
     },
     "answer": {
-      "correct": ["b"]
+      "correct": ["a"]
     },
-    "explanation": "A shutdown decision starts with harm to people and with whether the process can be held safe where it is; production value comes after those. Reachability and vendor response time shape the plan, not the safety case.",
+    "explanation": "Declaration and shutdown are separate calls with their own evidence. The matrix can hold a declared event at manual control while the team works, as long as the process stays safe. A declaration alone does not force a stop, a running process does not remove the duty to declare, and the matrix is used before a stop rather than after it.",
     "acronyms": [],
-    "searchTerm": "shutdown decision matrix safety process",
+    "searchTerm": "declare without shutdown manual watch",
     "status": "approved"
   },
   {
@@ -402,33 +402,33 @@
     "type": "mcq-single",
     "objectiveIds": ["6.4"],
     "difficulty": 1,
-    "stem": "What is an incident response retainer (IRR)?",
+    "stem": "The plant's retained firm wants to run its own scanner across the control network on the first night. What should the plant do?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "A hardware appliance that records all plant traffic"
+          "text": "Let the firm scan, because the retainer covers its tools"
         },
         {
           "id": "b",
-          "text": "A contract for outside response, with agreed terms"
+          "text": "Require plant approval, a booked window and a rollback plan"
         },
         {
           "id": "c",
-          "text": "A set of spare controllers in a locked store"
+          "text": "Refuse the scan and take the firm's word for the plant state"
         },
         {
           "id": "d",
-          "text": "A rule that sets which events get declared"
+          "text": "Ask the firm to scan the office network instead and report back"
         }
       ]
     },
     "answer": {
       "correct": ["b"]
     },
-    "explanation": "An IRR is a contract made before an event so an outside team answers a call under agreed rates and times. A traffic recorder is a monitoring control. Spare controllers are stock, and the declaration rule is the matrix.",
-    "acronyms": ["IRR"],
-    "searchTerm": "incident response retainer contract terms",
+    "explanation": "The retainer buys a team, not the right to probe fragile controllers. A scan can stall an old device, so it runs in a window that the plant approves, with a known good copy ready. The contract does not waive that rule, a flat refusal leaves the team without evidence, and a scan of the office network says nothing about the control zones.",
+    "acronyms": [],
+    "searchTerm": "retained firm scan approval window",
     "status": "approved"
   },
   {
@@ -582,33 +582,33 @@
     "type": "mcq-single",
     "objectiveIds": ["6.4"],
     "difficulty": 2,
-    "stem": "A historian trend shows the feedwater set point moved from 120 to 145 at 02:14. No work order covers the change and no operator entry explains it. What does the data set show?",
+    "stem": "A workstation log shows a program download to a controller at 03:02, and the program checksum on that controller changes at 03:04. No change record exists. What does the pair of records show?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "A normal tuning change that the night shift made"
+          "text": "A routine backup that copied the program"
         },
         {
           "id": "b",
-          "text": "A sensor fault, because the measured value moved with the valve position"
+          "text": "A checksum fault on the controller itself"
         },
         {
           "id": "c",
-          "text": "A change with no approved cause, so the data cannot be trusted"
+          "text": "An unrecorded program change on the controller"
         },
         {
           "id": "d",
-          "text": "A planned change that the work order system lost"
+          "text": "A clock error between the two devices"
         }
       ]
     },
     "answer": {
       "correct": ["c"]
     },
-    "explanation": "The process data shows a set point change with no work order and no operator entry, so the team cannot treat the record as the plant's own request. A tuning change needs a work order. A sensor fault would not move the set point itself, only the measured value. A lost work order is possible but it is an assumption, not a finding.",
+    "explanation": "The download and the changed checksum line up two minutes apart with no change record, so someone wrote a new program to the controller outside the process. A backup reads a program and leaves the checksum as it was. A checksum fault would not follow a download, and a clock error shifts times rather than creating a change.",
     "acronyms": [],
-    "searchTerm": "historian set point change unapproved",
+    "searchTerm": "program download checksum changed no record",
     "status": "approved"
   },
   {
@@ -873,19 +873,19 @@
       "prompts": [
         {
           "id": "p1",
-          "text": "The operator cannot see the level in tank 3 on any screen"
+          "text": "The tank level page stops updating while the process keeps running"
         },
         {
           "id": "p2",
-          "text": "A valve moves when no one sends a command"
+          "text": "A pump starts each time the operator presses stop"
         },
         {
           "id": "p3",
-          "text": "The trip on the compressor no longer stops the motor"
+          "text": "The gas detector reads high but the trip never fires"
         },
         {
           "id": "p4",
-          "text": "The trend shows a change that no work order explains"
+          "text": "The daily flow report differs from the meter total"
         }
       ],
       "choices": [
@@ -915,12 +915,12 @@
         "p4": "c1"
       }
     },
-    "explanation": "A blind operator has lost view. A valve that moves on its own shows that commands come from somewhere else, which is a loss of control. A trip that no longer stops the motor is a loss of a safety function. A record that no approved action explains is a loss of data integrity.",
+    "explanation": "A page that no longer updates hides the true state, which is a loss of view. A command that produces the opposite action shows that the operator has lost control. A reading that never reaches the trip leaves a safety function lost. A report that disagrees with the meter is a loss of data integrity.",
     "partExplanations": {
-      "p1": "No display of the level is a loss of view.",
-      "p2": "Movement without a command shows lost control of the valve.",
-      "p3": "A trip that does not act is a lost safety function.",
-      "p4": "A change with no cause undermines the integrity of the record."
+      "p1": "A frozen page hides the current level, which is a loss of view.",
+      "p2": "Stop that starts the pump means the operator lost control.",
+      "p3": "A high reading with no trip means the safety function is lost.",
+      "p4": "A report that disagrees with the meter is lost data integrity."
     },
     "acronyms": [],
     "searchTerm": "symptom to impact match view control",

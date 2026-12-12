@@ -4,18 +4,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 1,
     "stem": "A reporting tool must read tag history from the plant historian every minute, all day, with no person at the keyboard. Which account should the tool use?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A dedicated service account with read-only rights" },
-        { "id": "b", "text": "A shared operator account used by the shift team" },
-        { "id": "c", "text": "The plant engineer's individual account" },
-        { "id": "d", "text": "The local administrator account on the historian" }
+        {
+          "id": "a",
+          "text": "A shared operator account that the whole shift team uses"
+        },
+        {
+          "id": "b",
+          "text": "A dedicated service account with read-only rights"
+        },
+        {
+          "id": "c",
+          "text": "The plant engineer's individual account"
+        },
+        {
+          "id": "d",
+          "text": "The local administrator account on the historian"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A service account belongs to the tool, not to a person, so it can run unattended with only the rights the job needs. A shared operator account breaks attribution, an engineer's account leaves when that person does, and a local administrator account gives the tool far more power than a read needs.",
     "acronyms": [],
     "searchTerm": "service account for reporting tool",
@@ -26,20 +44,40 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 1,
     "stem": "A new human-machine interface (HMI) arrives with the factory administrator login still set. What must happen before the device joins the plant network?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The default password is replaced with a unique one kept in the vault" },
-        { "id": "b", "text": "The factory login is kept so the vendor can support the device" },
-        { "id": "c", "text": "The login is shared with the shift team to save time" },
-        { "id": "d", "text": "The device is placed on the business network until it is configured" }
+        {
+          "id": "a",
+          "text": "The login is shared with the shift team to save time"
+        },
+        {
+          "id": "b",
+          "text": "The factory login is kept unchanged so the vendor can always support the device"
+        },
+        {
+          "id": "c",
+          "text": "The default password is replaced with a unique one kept in the vault"
+        },
+        {
+          "id": "d",
+          "text": "The device is placed on the business network until it is configured"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Factory logins are published in manuals, so anyone who knows the model can use them. Replacing the password before connection closes that door. Keeping the factory login, sharing it, or parking the device on the business network all leave an easy entry into the plant.",
-    "acronyms": ["HMI"],
+    "acronyms": [
+      "HMI"
+    ],
     "searchTerm": "default password new HMI",
     "status": "approved"
   },
@@ -48,18 +86,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "Three shift supervisors sign in to the same account named `shiftlead`. An unauthorized recipe change appears in the log. What does the shared account prevent?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Tying the change to one person" },
-        { "id": "b", "text": "The change being recorded at all" },
-        { "id": "c", "text": "The account being disabled after the incident" },
-        { "id": "d", "text": "The recipe being restored from a backup" }
+        {
+          "id": "a",
+          "text": "Tying the change to one person"
+        },
+        {
+          "id": "b",
+          "text": "The change being recorded at all"
+        },
+        {
+          "id": "c",
+          "text": "The account being disabled after the incident"
+        },
+        {
+          "id": "d",
+          "text": "The recipe being restored from a backup"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "The log shows the account name, not the person, so three supervisors share the blame and the evidence cannot name one. The change is still recorded, the account can still be disabled, and a backup still restores the recipe. Use individual accounts when an action must be traced.",
     "acronyms": [],
     "searchTerm": "shared account attribution problem",
@@ -70,18 +126,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "An operator must change recipes but must never download logic to the controller. Which control enforces this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A role that carries recipe rights only" },
-        { "id": "b", "text": "The engineer account, borrowed for the shift" },
-        { "id": "c", "text": "Membership in the local administrator group" },
-        { "id": "d", "text": "A longer password on the operator account" }
+        {
+          "id": "a",
+          "text": "A longer password on the operator account"
+        },
+        {
+          "id": "b",
+          "text": "The engineer account, borrowed for the shift"
+        },
+        {
+          "id": "c",
+          "text": "Membership in the local administrator group"
+        },
+        {
+          "id": "d",
+          "text": "A role that carries recipe rights only"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Authorization follows the role: the recipe role grants recipe work and nothing else. Borrowing the engineer account or joining the administrator group hands over the logic rights the operator must not have, and password length changes who can sign in, not what the account may do.",
     "acronyms": [],
     "searchTerm": "operator recipe rights least privilege",
@@ -92,18 +166,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 1,
     "stem": "A vendor engineer signs in to the jump box with a password and a code from a hardware token. What does the code add?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A second, independent proof of identity" },
-        { "id": "b", "text": "A longer password for the same factor" },
-        { "id": "c", "text": "A shared secret stored on the jump box" },
-        { "id": "d", "text": "A record of the session for later review" }
+        {
+          "id": "a",
+          "text": "A shared secret stored on the jump box"
+        },
+        {
+          "id": "b",
+          "text": "A longer password for the same factor"
+        },
+        {
+          "id": "c",
+          "text": "A second, independent proof of identity"
+        },
+        {
+          "id": "d",
+          "text": "A record of the session for later review"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "The password is something the engineer knows and the token code is something the engineer holds, so a stolen password alone no longer works. Length is still one factor, a stored shared secret is not the token, and session recording is a separate control.",
     "acronyms": [],
     "searchTerm": "multifactor sign-in vendor jump box",
@@ -114,18 +206,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "A plant standard requires every engineering workstation to lock after five idle minutes. Which tool applies that setting to all of them at once?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A Group Policy object applied to the workstation group" },
-        { "id": "b", "text": "A local setting changed by hand on each host" },
-        { "id": "c", "text": "A firewall rule at the plant edge" },
-        { "id": "d", "text": "A certificate template on the certificate authority" }
+        {
+          "id": "a",
+          "text": "A local setting changed by hand on each host"
+        },
+        {
+          "id": "b",
+          "text": "A Group Policy object applied to the workstation group"
+        },
+        {
+          "id": "c",
+          "text": "A firewall rule at the plant edge"
+        },
+        {
+          "id": "d",
+          "text": "A certificate template on the plant certificate authority"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Group Policy pushes one setting to every host in the group and reports the ones that drift. Hand edits vary by host, a firewall rule does not touch session locking, and a certificate template has nothing to do with idle time.",
     "acronyms": [],
     "searchTerm": "Group Policy idle lock workstations",
@@ -136,20 +246,40 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "A controller must prove its own identity to the historian before the historian accepts its data. Which control does this?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A device certificate that the controller presents" },
-        { "id": "b", "text": "A shared password typed by the operator" },
-        { "id": "c", "text": "A media access control (MAC) address allow list" },
-        { "id": "d", "text": "A network address translation rule" }
+        {
+          "id": "a",
+          "text": "A device certificate that the controller presents"
+        },
+        {
+          "id": "b",
+          "text": "A shared password typed by the operator"
+        },
+        {
+          "id": "c",
+          "text": "A media access control (MAC) address allow list held on the switch"
+        },
+        {
+          "id": "d",
+          "text": "A network address translation rule"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A device certificate proves the controller holds the matching private key, so a copy of its address or name is not enough. An operator password proves a person, a MAC address can be copied, and address translation hides addresses rather than proving identity.",
-    "acronyms": ["MAC"],
+    "acronyms": [
+      "MAC"
+    ],
     "searchTerm": "device certificate mutual authentication",
     "status": "approved"
   },
@@ -158,18 +288,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "A team requests certificates for 40 new controllers. Who checks that each request comes from a real, approved device before a certificate is issued?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The registration authority" },
-        { "id": "b", "text": "The certificate authority on its own" },
-        { "id": "c", "text": "The network switch that carries the request" },
-        { "id": "d", "text": "The vendor that sold the controller" }
+        {
+          "id": "a",
+          "text": "The vendor that sold the controller"
+        },
+        {
+          "id": "b",
+          "text": "The certificate authority on its own"
+        },
+        {
+          "id": "c",
+          "text": "The network switch that carries the request"
+        },
+        {
+          "id": "d",
+          "text": "The registration authority"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "The registration authority checks the requester and approves or rejects the request before the certificate authority signs anything. The certificate authority signs what it is given, the switch only moves traffic, and the vendor has no record of the plant's approval.",
     "acronyms": [],
     "searchTerm": "registration authority certificate request",
@@ -180,20 +328,40 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 3,
     "stem": "The private key of the plant certificate authority (CA) is exposed. What must the team do first?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Stop issuing from that CA, revoke its certificates and rebuild trust from a new CA" },
-        { "id": "b", "text": "Rename the CA server so the old name no longer resolves" },
-        { "id": "c", "text": "Issue longer-lived certificates from the same CA" },
-        { "id": "d", "text": "Move the CA server to the business network for monitoring" }
+        {
+          "id": "a",
+          "text": "Rename the CA server so the old name no longer resolves"
+        },
+        {
+          "id": "b",
+          "text": "Stop issuing from that CA, revoke its certificates and rebuild trust from a new CA"
+        },
+        {
+          "id": "c",
+          "text": "Issue longer-lived certificates from the same CA"
+        },
+        {
+          "id": "d",
+          "text": "Move the CA server to the business network for monitoring"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Anyone with the CA private key can mint a certificate that every device already trusts, so the trust must be rebuilt, not hidden. Renaming, extending lifetimes, or moving the server leaves the forged-certificate path open. Revocation and a new trust anchor close it.",
-    "acronyms": ["CA"],
+    "acronyms": [
+      "CA"
+    ],
     "searchTerm": "CA private key compromise response",
     "status": "approved"
   },
@@ -202,20 +370,41 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "A wireless access point must check each device's credentials against the central directory before it lets the device on the network. Which service does the access point use?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Remote Authentication Dial-in User Service (RADIUS)" },
-        { "id": "b", "text": "Domain Name System (DNS)" },
-        { "id": "c", "text": "A syslog collector" },
-        { "id": "d", "text": "A file share on the plant server" }
+        {
+          "id": "a",
+          "text": "A syslog collector"
+        },
+        {
+          "id": "b",
+          "text": "Domain Name System (DNS) lookups that resolve the device name"
+        },
+        {
+          "id": "c",
+          "text": "Remote Authentication Dial-in User Service (RADIUS)"
+        },
+        {
+          "id": "d",
+          "text": "A file share on the plant server"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "RADIUS takes the credentials from the access point, checks them against the directory and returns accept or reject, which is the network access control decision. DNS resolves names, syslog stores messages and a file share stores files; none of them approves a device.",
-    "acronyms": ["RADIUS", "DNS"],
+    "acronyms": [
+      "RADIUS",
+      "DNS"
+    ],
     "searchTerm": "RADIUS network access check",
     "status": "approved"
   },
@@ -224,20 +413,42 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 3,
     "stem": "A network team wants each administrator's commands on a router logged and limited to what the administrator's role allows. Which protocol fits?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Terminal Access Controller Access-control System Plus" },
-        { "id": "b", "text": "RADIUS" },
-        { "id": "c", "text": "Lightweight Directory Access Protocol (LDAP)" },
-        { "id": "d", "text": "Simple Network Management Protocol (SNMP)" }
+        {
+          "id": "a",
+          "text": "Simple Network Management Protocol (SNMP)"
+        },
+        {
+          "id": "b",
+          "text": "RADIUS"
+        },
+        {
+          "id": "c",
+          "text": "Lightweight Directory Access Protocol (LDAP) directory lookups"
+        },
+        {
+          "id": "d",
+          "text": "Terminal Access Controller Access-control System Plus"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Terminal Access Controller Access-control System Plus separates authentication from per-command authorization and keeps a command record, which is what role-limited, logged administration needs. RADIUS is built for all-or-nothing network access, LDAP is a directory lookup, and SNMP manages devices rather than controlling who may type which command.",
-    "acronyms": ["RADIUS", "LDAP", "SNMP"],
+    "acronyms": [
+      "RADIUS",
+      "LDAP",
+      "SNMP"
+    ],
     "searchTerm": "TACACS command authorization",
     "status": "approved"
   },
@@ -246,20 +457,40 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 3,
     "stem": "A company lets staff use one sign-in for mail, payroll and the plant dashboard. What is the main risk in operational technology (OT) terms?",
     "payload": {
       "options": [
-        { "id": "a", "text": "One stolen identity can reach the plant dashboard as well as office tools" },
-        { "id": "b", "text": "Staff must remember fewer passwords than before" },
-        { "id": "c", "text": "The dashboard loads more slowly for each user" },
-        { "id": "d", "text": "Certificates expire more often on the dashboard" }
+        {
+          "id": "a",
+          "text": "One stolen identity can reach the plant dashboard as well as office tools"
+        },
+        {
+          "id": "b",
+          "text": "Staff must remember fewer passwords than before"
+        },
+        {
+          "id": "c",
+          "text": "The dashboard loads more slowly for each user"
+        },
+        {
+          "id": "d",
+          "text": "Certificates expire more often on the dashboard"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Single sign-on widens what one credential opens, so an office phishing loss becomes a route into plant data. Fewer passwords is the benefit, not the risk. Load time and certificate lifetime do not follow from sharing a sign-in.",
-    "acronyms": ["OT"],
+    "acronyms": [
+      "OT"
+    ],
     "searchTerm": "single sign-on OT blast radius",
     "status": "approved"
   },
@@ -268,18 +499,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "An access review finds an engineer's account enabled with no sign-in for 210 days. What is the best action?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Disable the account and confirm with its owner" },
-        { "id": "b", "text": "Keep it open because the engineer may return" },
-        { "id": "c", "text": "Share it with a new hire to save setup time" },
-        { "id": "d", "text": "Change only its password and leave it enabled" }
+        {
+          "id": "a",
+          "text": "Share it with a new hire so the new person can start faster"
+        },
+        {
+          "id": "b",
+          "text": "Keep it open because the engineer may return"
+        },
+        {
+          "id": "c",
+          "text": "Disable the account and confirm with its owner"
+        },
+        {
+          "id": "d",
+          "text": "Change only its password and leave it enabled"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A dormant account with plant rights is an unwatched door, so it is disabled and the owner confirms whether it is needed. Keeping it, sharing it, or just changing the password leaves the access in place with no one watching it.",
     "acronyms": [],
     "searchTerm": "dormant account access review",
@@ -290,20 +539,40 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "A vendor needs access to one human-machine interface (HMI) for a one-week update. Which access model fits best?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Time-limited privileged access with approval, checked out through the vault" },
-        { "id": "b", "text": "A permanent local administrator account on the HMI" },
-        { "id": "c", "text": "One shared account for the whole vendor team" },
-        { "id": "d", "text": "Direct remote desktop from the internet for speed" }
+        {
+          "id": "a",
+          "text": "A permanent local administrator account on the HMI"
+        },
+        {
+          "id": "b",
+          "text": "Time-limited privileged access with approval, checked out through the vault"
+        },
+        {
+          "id": "c",
+          "text": "One shared account for the whole vendor team"
+        },
+        {
+          "id": "d",
+          "text": "Direct remote desktop from the internet for speed"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "The work is bounded in time and scope, so the access should be too: approval, a named engineer, a checked-out secret and automatic expiry. A permanent account, a shared login and a direct internet path all outlive the job and cannot be tied to one person.",
-    "acronyms": ["HMI"],
+    "acronyms": [
+      "HMI"
+    ],
     "searchTerm": "time-limited vendor privileged access",
     "status": "approved"
   },
@@ -312,18 +581,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "Why place a jump box between the business network and the plant network for remote support?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It gives one hardened, logged path instead of many direct connections" },
-        { "id": "b", "text": "It encrypts every controller protocol automatically" },
-        { "id": "c", "text": "It removes the need for vendor authentication" },
-        { "id": "d", "text": "It makes the plant network run faster" }
+        {
+          "id": "a",
+          "text": "It makes the plant network run faster"
+        },
+        {
+          "id": "b",
+          "text": "It encrypts every controller protocol automatically without any setup step"
+        },
+        {
+          "id": "c",
+          "text": "It removes the need for vendor authentication"
+        },
+        {
+          "id": "d",
+          "text": "It gives one hardened, logged path instead of many direct connections"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "A jump box concentrates remote access into one host that can be hardened, patched and recorded, and the firewall then allows only that host. It does not speak every controller protocol, it adds authentication rather than removing it, and it has no effect on plant network speed.",
     "acronyms": [],
     "searchTerm": "jump box vendor access path",
@@ -334,20 +621,40 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 1,
     "stem": "Why should each human-machine interface (HMI) have its own local administrator password instead of one password for the plant?",
     "payload": {
       "options": [
-        { "id": "a", "text": "One stolen password would otherwise open every HMI" },
-        { "id": "b", "text": "Local passwords never expire on their own" },
-        { "id": "c", "text": "Shared passwords cannot be typed on an HMI keypad" },
-        { "id": "d", "text": "A single password is harder for staff to remember" }
+        {
+          "id": "a",
+          "text": "One stolen password would otherwise open every HMI"
+        },
+        {
+          "id": "b",
+          "text": "Local passwords never expire on their own unless someone sets a rule"
+        },
+        {
+          "id": "c",
+          "text": "Shared passwords cannot be typed on an HMI keypad"
+        },
+        {
+          "id": "d",
+          "text": "A single password is harder for staff to remember"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "A unique password limits a loss to one device; a plant-wide password turns one leak into access to every screen. Local passwords still need rotation, HMI keypads accept shared text, and remembering one password is easier, not harder.",
-    "acronyms": ["HMI"],
+    "acronyms": [
+      "HMI"
+    ],
     "searchTerm": "unique local password per HMI",
     "status": "approved"
   },
@@ -356,18 +663,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "A certificate on the historian expires in 30 days. What should the team do?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Renew it now and confirm the controller trusts the new one" },
-        { "id": "b", "text": "Wait for the outage and renew on the day" },
-        { "id": "c", "text": "Turn off certificate checks on the controller" },
-        { "id": "d", "text": "Copy the old certificate onto a second server" }
+        {
+          "id": "a",
+          "text": "Wait for the outage and renew on the day"
+        },
+        {
+          "id": "b",
+          "text": "Renew it now and confirm the controller trusts the new one"
+        },
+        {
+          "id": "c",
+          "text": "Turn off certificate checks on the controller"
+        },
+        {
+          "id": "d",
+          "text": "Copy the old certificate onto a second historian server as a spare copy"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Renewing early and testing the new certificate keeps the data path alive and proves the controller accepts it. Waiting turns a planned task into an outage, disabling checks removes the identity proof, and copying the certificate does not extend its life.",
     "acronyms": [],
     "searchTerm": "certificate expiry renewal historian",
@@ -378,18 +703,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 1,
     "stem": "An audit must show which technician changed a controller program. Which condition makes that possible?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Each technician signs in with a separate account" },
-        { "id": "b", "text": "All technicians share one maintenance login" },
-        { "id": "c", "text": "The controller keeps no log of changes" },
-        { "id": "d", "text": "The change is made from the operator console" }
+        {
+          "id": "a",
+          "text": "The controller keeps no log of changes"
+        },
+        {
+          "id": "b",
+          "text": "All technicians share one maintenance login for the plant"
+        },
+        {
+          "id": "c",
+          "text": "Each technician signs in with a separate account"
+        },
+        {
+          "id": "d",
+          "text": "The change is made from the operator console"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A record can name a person only when the account belongs to that person. A shared login leaves the name of the group, no log leaves nothing to read, and the console used says nothing about who was at it.",
     "acronyms": [],
     "searchTerm": "individual account audit attribution",
@@ -400,21 +743,45 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "Which TWO duties belong to a registration authority?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Verify that the requester is who they claim to be" },
-        { "id": "b", "text": "Approve or reject each certificate request" },
-        { "id": "c", "text": "Sign the certificate with the CA private key" },
-        { "id": "d", "text": "Store every user's private key for safekeeping" },
-        { "id": "e", "text": "Set the firewall rules for the plant zone" }
+        {
+          "id": "a",
+          "text": "Verify that the requester is who they claim to be"
+        },
+        {
+          "id": "b",
+          "text": "Approve or reject each certificate request"
+        },
+        {
+          "id": "c",
+          "text": "Sign the certificate with the CA private key"
+        },
+        {
+          "id": "d",
+          "text": "Store every user's private key for safekeeping"
+        },
+        {
+          "id": "e",
+          "text": "Set the firewall rules for the plant zone"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "The registration authority is the check before issuance: it proves the requester's identity and decides whether the request goes forward. The certificate authority signs, no one should hold another user's private key, and firewall rules belong to the network team.",
-    "acronyms": ["CA"],
+    "acronyms": [
+      "CA"
+    ],
     "searchTerm": "registration authority duties",
     "status": "approved"
   },
@@ -423,21 +790,45 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 3,
     "stem": "Which TWO controls reduce the risk of shared local administrator passwords on plant human-machine interface (HMI) devices?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Keep each device password unique in a vault that checks it out and rotates it" },
-        { "id": "b", "text": "Move administrators to named directory accounts with audited sign-in" },
-        { "id": "c", "text": "Post the password in the control room so the shift can find it" },
-        { "id": "d", "text": "Use one password for every HMI so staff memorize it once" },
-        { "id": "e", "text": "Turn off the HMI audit log to save disk space" }
+        {
+          "id": "a",
+          "text": "Keep each device password unique in a vault that checks it out and rotates it"
+        },
+        {
+          "id": "b",
+          "text": "Move administrators to named directory accounts with audited sign-in"
+        },
+        {
+          "id": "c",
+          "text": "Post the password in the control room so the shift can find it"
+        },
+        {
+          "id": "d",
+          "text": "Use one password for every HMI so staff memorize it once"
+        },
+        {
+          "id": "e",
+          "text": "Turn off the HMI audit log to save disk space"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "A vault with checkout and rotation removes the standing shared secret, and named directory accounts restore attribution. Posting the password spreads it further, one password for every device turns one leak into many, and turning off the log removes the evidence.",
-    "acronyms": ["HMI"],
+    "acronyms": [
+      "HMI"
+    ],
     "searchTerm": "shared local admin password risk",
     "status": "approved"
   },
@@ -446,21 +837,45 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "stem": "Which TWO features make a jump box effective for vendor support?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Multifactor authentication (MFA) before any session starts" },
-        { "id": "b", "text": "Session recording tied to the named vendor engineer" },
-        { "id": "c", "text": "A shared password emailed to the vendor team" },
-        { "id": "d", "text": "A direct route from the internet to the plant" },
-        { "id": "e", "text": "An account that never expires for repeat visits" }
+        {
+          "id": "a",
+          "text": "Multifactor authentication (MFA) before any session starts"
+        },
+        {
+          "id": "b",
+          "text": "Session recording tied to the named vendor engineer"
+        },
+        {
+          "id": "c",
+          "text": "A shared password emailed to the vendor team"
+        },
+        {
+          "id": "d",
+          "text": "A direct route from the internet to the plant"
+        },
+        {
+          "id": "e",
+          "text": "An account that never expires for repeat visits"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "MFA raises the cost of a stolen password, and recording tied to a named engineer makes each action attributable. An emailed shared password and a direct internet route weaken the path, and an account that never expires leaves access behind after the job.",
-    "acronyms": ["MFA"],
+    "acronyms": [
+      "MFA"
+    ],
     "searchTerm": "jump box vendor support controls",
     "status": "approved"
   },
@@ -469,21 +884,45 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 3,
     "stem": "Which TWO reasons support keeping plant identities separate from the business directory?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A compromise in the office directory should not open plant systems" },
-        { "id": "b", "text": "Plant accounts follow a different change and availability cycle" },
-        { "id": "c", "text": "Plant devices are unable to use any directory service" },
-        { "id": "d", "text": "Business staff never need access to plant data" },
-        { "id": "e", "text": "Separation removes the need for a second factor" }
+        {
+          "id": "a",
+          "text": "A compromise in the office directory should not open plant systems"
+        },
+        {
+          "id": "b",
+          "text": "Plant accounts follow a different change and availability cycle"
+        },
+        {
+          "id": "c",
+          "text": "Plant devices are unable to use any directory service"
+        },
+        {
+          "id": "d",
+          "text": "Business staff never need access to plant data"
+        },
+        {
+          "id": "e",
+          "text": "Separation removes the need for a second factor"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "Separation limits the blast radius of an office compromise and lets plant accounts follow plant change windows and uptime needs. Many plant devices can use a directory, some staff do need plant data through controlled paths, and separation never removes the need for MFA.",
-    "acronyms": ["MFA"],
+    "acronyms": [
+      "MFA"
+    ],
     "searchTerm": "separate OT and business identities",
     "status": "approved"
   },
@@ -492,30 +931,75 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "pbq-match",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Match each account situation to the account type it describes.",
     "payload": {
       "prompts": [
-        { "id": "p1", "text": "A backup agent signs in with its own credential, never a person" },
-        { "id": "p2", "text": "Three shift supervisors use one login named shiftlead" },
-        { "id": "p3", "text": "Each technician signs in with their own name" },
-        { "id": "p4", "text": "An account that may change controller logic and firmware" },
-        { "id": "p5", "text": "An account held on the panel for use when the network is down" },
-        { "id": "p6", "text": "The factory login that arrives with a new device" }
+        {
+          "id": "p1",
+          "text": "A backup agent signs in with its own credential, never a person"
+        },
+        {
+          "id": "p2",
+          "text": "Three shift supervisors use one login named shiftlead"
+        },
+        {
+          "id": "p3",
+          "text": "Each technician signs in with their own name"
+        },
+        {
+          "id": "p4",
+          "text": "An account that may change controller logic and firmware"
+        },
+        {
+          "id": "p5",
+          "text": "An account held on the panel for use when the network is down"
+        },
+        {
+          "id": "p6",
+          "text": "The factory login that arrives with a new device"
+        }
       ],
       "choices": [
-        { "id": "c1", "text": "Service account" },
-        { "id": "c2", "text": "Shared account" },
-        { "id": "c3", "text": "Individual account" },
-        { "id": "c4", "text": "Privileged account" },
-        { "id": "c5", "text": "Local account" },
-        { "id": "c6", "text": "Default account" }
+        {
+          "id": "c1",
+          "text": "Service account"
+        },
+        {
+          "id": "c2",
+          "text": "Shared account"
+        },
+        {
+          "id": "c3",
+          "text": "Individual account"
+        },
+        {
+          "id": "c4",
+          "text": "Privileged account"
+        },
+        {
+          "id": "c5",
+          "text": "Local account"
+        },
+        {
+          "id": "c6",
+          "text": "Default account"
+        }
       ]
     },
     "answer": {
-      "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5", "p6": "c6" }
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5",
+        "p6": "c6"
+      }
     },
     "explanation": "Each description names how the account is owned and used: by a program, by a group, by one person, by a powerful role, by the device itself, or by the vendor before setup.",
     "partExplanations": {
@@ -535,27 +1019,63 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "pbq-buckets",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Sort each control into the identity step it serves.",
     "payload": {
       "buckets": [
-        { "id": "ident", "text": "Identification" },
-        { "id": "authn", "text": "Authentication" },
-        { "id": "authz", "text": "Authorization" }
+        {
+          "id": "ident",
+          "text": "Identification"
+        },
+        {
+          "id": "authn",
+          "text": "Authentication"
+        },
+        {
+          "id": "authz",
+          "text": "Authorization"
+        }
       ],
       "items": [
-        { "id": "i1", "text": "A badge number typed at the gate reader" },
-        { "id": "i2", "text": "A password plus a one-time code" },
-        { "id": "i3", "text": "A role that allows recipe changes only" },
-        { "id": "i4", "text": "A user name shown on the sign-in screen" },
-        { "id": "i5", "text": "A device certificate presented to the switch" },
-        { "id": "i6", "text": "A policy that denies logic download to operators" }
+        {
+          "id": "i1",
+          "text": "A badge number typed at the gate reader"
+        },
+        {
+          "id": "i2",
+          "text": "A password plus a one-time code"
+        },
+        {
+          "id": "i3",
+          "text": "A role that allows recipe changes only"
+        },
+        {
+          "id": "i4",
+          "text": "A user name shown on the sign-in screen"
+        },
+        {
+          "id": "i5",
+          "text": "A device certificate presented to the switch"
+        },
+        {
+          "id": "i6",
+          "text": "A policy that denies logic download to operators"
+        }
       ]
     },
     "answer": {
-      "placements": { "i1": "ident", "i2": "authn", "i3": "authz", "i4": "ident", "i5": "authn", "i6": "authz" }
+      "placements": {
+        "i1": "ident",
+        "i2": "authn",
+        "i3": "authz",
+        "i4": "ident",
+        "i5": "authn",
+        "i6": "authz"
+      }
     },
     "explanation": "Identification is the claim of who or what you are, authentication is the proof of that claim, and authorization is what the proven identity may do.",
     "partExplanations": {
@@ -575,7 +1095,9 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "pbq-config",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "pbqWeight": 4,
     "stem": "Choose the identity control that fits each plant situation.",
@@ -585,41 +1107,84 @@
           "id": "vendor",
           "label": "A vendor must reach one HMI for a scheduled update",
           "options": [
-            { "id": "direct", "text": "A direct remote desktop path from the internet" },
-            { "id": "jump", "text": "A jump box with MFA, approval and session recording" },
-            { "id": "shared", "text": "A shared operator login for the vendor team" }
+            {
+              "id": "direct",
+              "text": "A direct remote desktop path from the internet"
+            },
+            {
+              "id": "jump",
+              "text": "A jump box with MFA, approval and session recording"
+            },
+            {
+              "id": "shared",
+              "text": "A shared operator login for the vendor team"
+            }
           ]
         },
         {
           "id": "leaver",
           "label": "A contractor leaves and 12 people know the shared admin password",
           "options": [
-            { "id": "rotate", "text": "Check out from the vault, then rotate the password" },
-            { "id": "yearly", "text": "Change the password at the next yearly review" },
-            { "id": "note", "text": "Write the new password on the panel door" }
+            {
+              "id": "rotate",
+              "text": "Check out from the vault, then rotate the password"
+            },
+            {
+              "id": "yearly",
+              "text": "Change the password at the next yearly review"
+            },
+            {
+              "id": "note",
+              "text": "Write the new password on the panel door"
+            }
           ]
         },
         {
           "id": "newhmi",
           "label": "A new HMI still has the factory login",
           "options": [
-            { "id": "change", "text": "Change the default password before it joins the network" },
-            { "id": "keep", "text": "Keep it so the vendor can support the device" },
-            { "id": "business", "text": "Put it on the business network first" }
+            {
+              "id": "change",
+              "text": "Change the default password before it joins the network"
+            },
+            {
+              "id": "keep",
+              "text": "Keep it so the vendor can support the device"
+            },
+            {
+              "id": "business",
+              "text": "Put it on the business network first"
+            }
           ]
         },
         {
           "id": "roles",
           "label": "Engineers download logic, and operators must not",
           "options": [
-            { "id": "roles", "text": "Separate engineer and operator roles with least privilege" },
-            { "id": "admin", "text": "Add every operator to the local administrator group" },
-            { "id": "borrow", "text": "Let operators borrow an engineer account on each shift" }
+            {
+              "id": "roles",
+              "text": "Separate engineer and operator roles with least privilege"
+            },
+            {
+              "id": "admin",
+              "text": "Add every operator to the local administrator group"
+            },
+            {
+              "id": "borrow",
+              "text": "Let operators borrow an engineer account on each shift"
+            }
           ]
         }
       ]
     },
-    "answer": { "values": { "vendor": "jump", "leaver": "rotate", "newhmi": "change", "roles": "roles" } },
+    "answer": {
+      "values": {
+        "vendor": "jump",
+        "leaver": "rotate",
+        "newhmi": "change",
+        "roles": "roles"
+      }
+    },
     "explanation": "Vendor work is bounded, so it goes through one hardened path with approval and recording. A secret known to a dozen people must be rotated at once. A factory login is public in the manual and must be replaced. Roles decide what each person may do, and borrowing an engineer account defeats them.",
     "partExplanations": {
       "vendor": "One approved, recorded path through a jump box limits what the vendor can reach.",
@@ -627,7 +1192,10 @@
       "newhmi": "The factory login is published, so it is replaced before connection.",
       "roles": "Separate roles keep logic rights with engineers only."
     },
-    "acronyms": ["HMI", "MFA"],
+    "acronyms": [
+      "HMI",
+      "MFA"
+    ],
     "searchTerm": "identity control for plant situation",
     "status": "approved"
   },
@@ -636,61 +1204,148 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "pbq-data",
-    "objectiveIds": ["4.6"],
+    "objectiveIds": [
+      "4.6"
+    ],
     "difficulty": 2,
     "pbqWeight": 4,
     "stem": "Use the access review table to answer each question about the plant accounts.",
     "payload": {
       "caption": "Access review, plant systems",
-      "columns": ["Account", "Type", "Role", "Days since sign-in", "Enabled"],
+      "columns": [
+        "Account",
+        "Type",
+        "Role",
+        "Days since sign-in",
+        "Enabled"
+      ],
       "rows": [
-        ["e.ward", "Individual", "Engineer", "3", "Yes"],
-        ["svc-historian", "Service", "Reader", "12", "Yes"],
-        ["shared-shift", "Shared", "Operator", "1", "Yes"],
-        ["j.okafor", "Individual", "Engineer", "210", "Yes"],
-        ["old-vendor", "Individual", "Administrator", "400", "No"],
-        ["plc-local", "Local", "Operator", "45", "Yes"]
+        [
+          "e.ward",
+          "Individual",
+          "Engineer",
+          "3",
+          "Yes"
+        ],
+        [
+          "svc-historian",
+          "Service",
+          "Reader",
+          "12",
+          "Yes"
+        ],
+        [
+          "shared-shift",
+          "Shared",
+          "Operator",
+          "1",
+          "Yes"
+        ],
+        [
+          "j.okafor",
+          "Individual",
+          "Engineer",
+          "210",
+          "Yes"
+        ],
+        [
+          "old-vendor",
+          "Individual",
+          "Administrator",
+          "400",
+          "No"
+        ],
+        [
+          "plc-local",
+          "Local",
+          "Operator",
+          "45",
+          "Yes"
+        ]
       ],
       "fields": [
         {
           "id": "stale",
           "label": "Number of enabled people with no sign-in for more than 90 days",
           "options": [
-            { "id": "one", "text": "1" },
-            { "id": "two", "text": "2" },
-            { "id": "three", "text": "3" }
+            {
+              "id": "one",
+              "text": "1"
+            },
+            {
+              "id": "two",
+              "text": "2"
+            },
+            {
+              "id": "three",
+              "text": "3"
+            }
           ]
         },
         {
           "id": "action",
           "label": "Best action for j.okafor",
           "options": [
-            { "id": "keep", "text": "Keep the role as it is" },
-            { "id": "disable", "text": "Disable the account and confirm with the owner" },
-            { "id": "share", "text": "Share the role with a new hire" }
+            {
+              "id": "keep",
+              "text": "Keep the role as it is"
+            },
+            {
+              "id": "disable",
+              "text": "Disable the account and confirm with the owner"
+            },
+            {
+              "id": "share",
+              "text": "Share the role with a new hire"
+            }
           ]
         },
         {
           "id": "shared",
           "label": "Why shared-shift needs review even though it signed in today",
           "options": [
-            { "id": "trace", "text": "Its actions cannot be traced to one person" },
-            { "id": "schedule", "text": "It signs in on a fixed schedule" },
-            { "id": "service", "text": "It is a service account with no owner" }
+            {
+              "id": "trace",
+              "text": "Its actions cannot be traced to one person"
+            },
+            {
+              "id": "schedule",
+              "text": "It signs in on a fixed schedule"
+            },
+            {
+              "id": "service",
+              "text": "It is a service account with no owner"
+            }
           ]
         },
         {
           "id": "service",
           "label": "Why svc-historian is judged differently from a person",
           "options": [
-            { "id": "service", "text": "It is a service account that signs in on a schedule" },
-            { "id": "human", "text": "It is a person with a short account name" },
-            { "id": "disable", "text": "It should be disabled like any other account" }
+            {
+              "id": "service",
+              "text": "It is a service account that signs in on a schedule"
+            },
+            {
+              "id": "human",
+              "text": "It is a person with a short account name"
+            },
+            {
+              "id": "disable",
+              "text": "It should be disabled like any other account"
+            }
           ]
         }
       ]
     },
-    "answer": { "values": { "stale": "one", "action": "disable", "shared": "trace", "service": "service" } },
+    "answer": {
+      "values": {
+        "stale": "one",
+        "action": "disable",
+        "shared": "trace",
+        "service": "service"
+      }
+    },
     "explanation": "Only j.okafor is an enabled person past 90 days; old-vendor is already disabled, which is not one of the stale accounts to act on. A dormant engineer account is disabled and confirmed with its owner. The shared login fails attribution even when it is active, and the service account is judged by its schedule, not by a person's absence.",
     "partExplanations": {
       "stale": "j.okafor at 210 days is the only enabled person past 90; old-vendor is disabled.",

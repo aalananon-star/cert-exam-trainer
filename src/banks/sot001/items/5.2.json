@@ -794,7 +794,7 @@
         },
         {
           "id": "b",
-          "text": "Add the known reporting tool to the rule exceptions"
+          "text": "Narrow the rule to the writes it is meant to catch"
         },
         {
           "id": "c",
@@ -816,9 +816,9 @@
         "d"
       ]
     },
-    "explanation": "A narrow exception removes the known noise, and a test write proves the rule still catches real ones. Disabling the rule loses the detection. A maximum threshold hides low-volume events. Deleting other rules throws away coverage.",
+    "explanation": "Narrowing the rule to the writes it should catch removes the normal traffic it matched, and a test write proves it still catches real ones. Disabling the rule loses the detection. A maximum threshold hides low-volume events. Deleting other rules throws away coverage.",
     "acronyms": [],
-    "searchTerm": "tuning rule exception test",
+    "searchTerm": "tuning rule scope test write",
     "status": "approved"
   },
   {

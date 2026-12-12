@@ -4,18 +4,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 1,
     "stem": "A plant operator terminal runs a file-sharing service that no one uses. The team removes it. Which design principle does this follow?",
     "payload": {
       "options": [
-        { "id": "a", "text": "High availability" },
-        { "id": "b", "text": "Defense in depth" },
-        { "id": "c", "text": "Least functionality" },
-        { "id": "d", "text": "Non-repudiation" }
+        {
+          "id": "a",
+          "text": "High availability"
+        },
+        {
+          "id": "b",
+          "text": "Defense in depth"
+        },
+        {
+          "id": "c",
+          "text": "Least functionality"
+        },
+        {
+          "id": "d",
+          "text": "Non-repudiation"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Least functionality keeps only the services a device needs, so an unused file share is removed and cannot be attacked. High availability keeps a service running through a failure, defense in depth adds layers, and non-repudiation proves who did an action; none of them asks for the service to be gone.",
     "acronyms": [],
     "searchTerm": "least functionality remove unused service",
@@ -26,20 +44,40 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 1,
     "stem": "An operator needs to watch trend graphs on a human-machine interface (HMI) but must not change settings. The account is created with read-only rights on that one screen. Which principle does this follow?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Least privilege" },
-        { "id": "b", "text": "Least functionality" },
-        { "id": "c", "text": "Defense in depth" },
-        { "id": "d", "text": "High availability" }
+        {
+          "id": "a",
+          "text": "Least privilege"
+        },
+        {
+          "id": "b",
+          "text": "Least functionality"
+        },
+        {
+          "id": "c",
+          "text": "Defense in depth"
+        },
+        {
+          "id": "d",
+          "text": "High availability"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Least privilege gives an account only the rights the job needs, so the operator reads the trend and cannot change a set point. Least functionality is about the services on a device, not the rights of a person. Defense in depth and high availability describe layers and uptime, not this restriction.",
-    "acronyms": ["HMI"],
+    "acronyms": [
+      "HMI"
+    ],
     "searchTerm": "least privilege read-only operator account",
     "status": "approved"
   },
@@ -48,20 +86,40 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "A plant keeps its safety instrumented system (SIS) on its own network, reachable only through one documented gateway. Which principle does this design show?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Determinism" },
-        { "id": "b", "text": "Simplicity" },
-        { "id": "c", "text": "Auditability" },
-        { "id": "d", "text": "Compartmentalization" }
+        {
+          "id": "a",
+          "text": "Determinism"
+        },
+        {
+          "id": "b",
+          "text": "Simplicity"
+        },
+        {
+          "id": "c",
+          "text": "Auditability"
+        },
+        {
+          "id": "d",
+          "text": "Compartmentalization"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Compartmentalization puts a critical function in its own zone so a problem elsewhere cannot reach it, and the single gateway is the controlled crossing. Determinism is a repeatable cycle time, simplicity reduces parts, and auditability is about records, not separation.",
-    "acronyms": ["SIS"],
+    "acronyms": [
+      "SIS"
+    ],
     "searchTerm": "compartmentalization safety system network",
     "status": "approved"
   },
@@ -70,20 +128,40 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "An engineer proposes a host-based scanner that reads the whole disk of a programmable logic controller (PLC) every hour. Why is this a poor fit for the controller?",
     "payload": {
       "options": [
-        { "id": "a", "text": "It fills the controller disk with reports" },
-        { "id": "b", "text": "It can delay the control scan cycle, so the process responds late" },
-        { "id": "c", "text": "It needs a license that the plant does not own" },
-        { "id": "d", "text": "It writes logs that no one reads" }
+        {
+          "id": "a",
+          "text": "It fills the controller disk with reports"
+        },
+        {
+          "id": "b",
+          "text": "It can delay the control scan cycle, so the process responds late"
+        },
+        {
+          "id": "c",
+          "text": "It needs a license that the plant does not own"
+        },
+        {
+          "id": "d",
+          "text": "It writes logs that no one reads"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A controller runs a fixed scan cycle, and a heavy local scan takes processor time from it, which makes the process respond late. Disk space, licensing and unused logs are minor worries next to a late control action. Design the check to run elsewhere, or on a passive copy.",
-    "acronyms": ["PLC"],
+    "acronyms": [
+      "PLC"
+    ],
     "searchTerm": "controller scan cycle disk scan delay",
     "status": "approved"
   },
@@ -92,18 +170,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "A pumping station must keep working when one network switch fails. Which design meets this need?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Two switches on separate paths, with a failover that is tested" },
-        { "id": "b", "text": "One switch with a faster backplane" },
-        { "id": "c", "text": "A longer cable run to the control room" },
-        { "id": "d", "text": "A spare switch kept in a locked cabinet" }
+        {
+          "id": "a",
+          "text": "Two switches on separate paths, with a failover that is tested"
+        },
+        {
+          "id": "b",
+          "text": "One switch with a faster backplane"
+        },
+        {
+          "id": "c",
+          "text": "A longer cable run to the control room"
+        },
+        {
+          "id": "d",
+          "text": "A spare switch kept in a locked cabinet"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Redundancy only helps when the second path is connected and the failover is proven, so two switches on separate paths meet the need. A faster switch is still one point of failure, a longer cable adds nothing, and a spare in a cabinet is not in service when the failure happens.",
     "acronyms": [],
     "searchTerm": "redundant switches tested failover",
@@ -114,18 +210,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "A remote pumping site must keep running for 72 hours with no deliveries and no outside help after a storm. Which property does the site need?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Recoverability" },
-        { "id": "b", "text": "Observability" },
-        { "id": "c", "text": "Endurance" },
-        { "id": "d", "text": "Interoperability" }
+        {
+          "id": "a",
+          "text": "Recoverability"
+        },
+        {
+          "id": "b",
+          "text": "Observability"
+        },
+        {
+          "id": "c",
+          "text": "Endurance"
+        },
+        {
+          "id": "d",
+          "text": "Interoperability"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "Endurance is the ability to keep going through a long outage on the resources already on site, such as fuel and spares. Recoverability is getting back to a known state after a failure, observability is seeing what happens, and interoperability is systems working together.",
     "acronyms": [],
     "searchTerm": "endurance 72 hour outage fuel spares",
@@ -136,18 +250,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 1,
     "stem": "After an incident, a team restores a controller to its last verified program and settings. Which principle does this action show?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Least functionality" },
-        { "id": "b", "text": "Recoverability" },
-        { "id": "c", "text": "Determinism" },
-        { "id": "d", "text": "Auditability" }
+        {
+          "id": "a",
+          "text": "Least functionality"
+        },
+        {
+          "id": "b",
+          "text": "Recoverability"
+        },
+        {
+          "id": "c",
+          "text": "Determinism"
+        },
+        {
+          "id": "d",
+          "text": "Auditability"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Recoverability is the ability to return a device to a known good state, and a verified program and settings file is exactly that state. Least functionality removes services, determinism keeps a fixed cycle, and auditability keeps records; the restore is the recovery step itself.",
     "acronyms": [],
     "searchTerm": "recoverability restore verified program",
@@ -158,18 +290,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "A plant has a limited budget and starts hardening with the asset whose failure would stop production and put workers at risk. Which principle guides that order?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Simplicity" },
-        { "id": "b", "text": "Observability" },
-        { "id": "c", "text": "Interoperability" },
-        { "id": "d", "text": "Criticality" }
+        {
+          "id": "a",
+          "text": "Simplicity"
+        },
+        {
+          "id": "b",
+          "text": "Observability"
+        },
+        {
+          "id": "c",
+          "text": "Interoperability"
+        },
+        {
+          "id": "d",
+          "text": "Criticality"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Criticality puts effort on the asset whose loss hurts most, so the work starts there. Simplicity reduces parts, observability shows the state of the plant, and interoperability lets systems exchange data; none of them sets the order of work.",
     "acronyms": [],
     "searchTerm": "criticality asset hardening order",
@@ -180,18 +330,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "Every change to controller logic must trace to a named person and a ticket. Which principle does the change log support?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Auditability" },
-        { "id": "b", "text": "High availability" },
-        { "id": "c", "text": "Least privilege" },
-        { "id": "d", "text": "Compartmentalization" }
+        {
+          "id": "a",
+          "text": "Auditability"
+        },
+        {
+          "id": "b",
+          "text": "High availability"
+        },
+        {
+          "id": "c",
+          "text": "Least privilege"
+        },
+        {
+          "id": "d",
+          "text": "Compartmentalization"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Auditability means the record shows who changed what and when, so a later review can follow the chain. High availability is uptime, least privilege limits rights, and compartmentalization separates zones; the log is a record of actions, not a control on access or uptime.",
     "acronyms": [],
     "searchTerm": "auditability controller change log",
@@ -202,20 +370,42 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "A team must watch traffic between a PLC and an HMI without adding delay to the control loop. Which approach fits?",
     "payload": {
       "options": [
-        { "id": "a", "text": "An inline intrusion prevention system (IPS) on the link" },
-        { "id": "b", "text": "A host agent on the PLC that inspects each packet" },
-        { "id": "c", "text": "A passive tap that copies traffic to a monitor" },
-        { "id": "d", "text": "A proxy that rewrites every packet before it arrives" }
+        {
+          "id": "a",
+          "text": "An inline intrusion prevention system (IPS) on the link"
+        },
+        {
+          "id": "b",
+          "text": "A host agent on the PLC that inspects each packet"
+        },
+        {
+          "id": "c",
+          "text": "A passive tap that copies traffic to a monitor"
+        },
+        {
+          "id": "d",
+          "text": "A proxy that rewrites every packet before it arrives"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A passive tap copies the traffic, so the monitor sees it and the loop waits for nothing. An inline IPS, a per-packet agent and a rewriting proxy all sit in the path and can add delay, which is the risk the team must avoid.",
-    "acronyms": ["PLC", "HMI", "IPS"],
+    "acronyms": [
+      "PLC",
+      "HMI",
+      "IPS"
+    ],
     "searchTerm": "passive tap monitoring no delay",
     "status": "approved"
   },
@@ -224,18 +414,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "Two vendor systems must exchange process data, but each supports a different protocol. What is the best first step?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Replace both systems with one product" },
-        { "id": "b", "text": "Choose a protocol both support, or a documented gateway between them" },
-        { "id": "c", "text": "Run both protocols on the same cable without a gateway" },
-        { "id": "d", "text": "Send the data by email at the end of each shift" }
+        {
+          "id": "a",
+          "text": "Replace both systems with one product"
+        },
+        {
+          "id": "b",
+          "text": "Choose a protocol both support, or a documented gateway between them"
+        },
+        {
+          "id": "c",
+          "text": "Run both protocols on the same cable without a gateway"
+        },
+        {
+          "id": "d",
+          "text": "Send the data by email at the end of each shift"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Interoperability is solved at the boundary: pick a common protocol or put one documented gateway between the systems. Replacing both systems is costly, mixing two protocols on one cable invites errors, and email is neither timely nor controlled.",
     "acronyms": [],
     "searchTerm": "interoperability protocol gateway",
@@ -246,18 +454,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 3,
     "stem": "A design adds a second firewall, a proxy and two gateways between the plant and the office. Which principle is now most at risk?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Simplicity" },
-        { "id": "b", "text": "Redundancy" },
-        { "id": "c", "text": "Auditability" },
-        { "id": "d", "text": "Criticality" }
+        {
+          "id": "a",
+          "text": "Simplicity"
+        },
+        {
+          "id": "b",
+          "text": "Redundancy"
+        },
+        {
+          "id": "c",
+          "text": "Auditability"
+        },
+        {
+          "id": "d",
+          "text": "Criticality"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "Each added device is another rule set to keep correct and another place to fail, so simplicity suffers. Redundancy is not the problem here, because the extra parts do not serve as tested backups. Auditability and criticality are not reduced by the count of devices alone.",
     "acronyms": [],
     "searchTerm": "simplicity too many gateways",
@@ -268,18 +494,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "A plant puts a zone firewall between office and plant, an allow list on each controller, and a host firewall on the engineering workstation. Which principle does this show?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Least functionality" },
-        { "id": "b", "text": "Determinism" },
-        { "id": "c", "text": "Interoperability" },
-        { "id": "d", "text": "Defense in depth" }
+        {
+          "id": "a",
+          "text": "Least functionality"
+        },
+        {
+          "id": "b",
+          "text": "Determinism"
+        },
+        {
+          "id": "c",
+          "text": "Interoperability"
+        },
+        {
+          "id": "d",
+          "text": "Defense in depth"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "Defense in depth puts several independent controls along the path, so one failure does not open the plant. Least functionality is about unused services, determinism about a fixed cycle, and interoperability about systems exchanging data; the three controls are layers.",
     "acronyms": [],
     "searchTerm": "defense in depth layered controls",
@@ -290,20 +534,40 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "An engineering workstation that programs PLCs also has a web browser and an office suite. Why should they be removed?",
     "payload": {
       "options": [
-        { "id": "a", "text": "They use part of the software license budget" },
-        { "id": "b", "text": "They add paths for malware to reach the programming tools" },
-        { "id": "c", "text": "They make the screen harder to read in bright light" },
-        { "id": "d", "text": "They change the PLC scan cycle directly" }
+        {
+          "id": "a",
+          "text": "They use part of the software license budget"
+        },
+        {
+          "id": "b",
+          "text": "They add paths for malware to reach the programming tools"
+        },
+        {
+          "id": "c",
+          "text": "They make the screen harder to read in bright light"
+        },
+        {
+          "id": "d",
+          "text": "They change the PLC scan cycle directly"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "A browser and an office suite open files and pages from outside the plant, and each is a way in for malware that could then reach the programming tools. Licensing and screen glare are not security issues, and software on the workstation does not set the controller scan cycle.",
-    "acronyms": ["PLC"],
+    "acronyms": [
+      "PLC"
+    ],
     "searchTerm": "engineering workstation remove browser",
     "status": "approved"
   },
@@ -312,18 +576,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 3,
     "stem": "A controller has a known flaw, but the vendor fix needs a plant shutdown that is six weeks away. What is the best action now?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Shut the plant down today without a plan" },
-        { "id": "b", "text": "Ignore the flaw until the shutdown arrives" },
-        { "id": "c", "text": "Apply a compensating control and record the risk with a review date" },
-        { "id": "d", "text": "Turn off the controller logging to reduce the load" }
+        {
+          "id": "a",
+          "text": "Shut the plant down today without a plan"
+        },
+        {
+          "id": "b",
+          "text": "Ignore the flaw until the shutdown arrives"
+        },
+        {
+          "id": "c",
+          "text": "Apply a compensating control and record the risk with a review date"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the controller logging to reduce the load"
+        }
       ]
     },
-    "answer": { "correct": ["c"] },
+    "answer": {
+      "correct": [
+        "c"
+      ]
+    },
     "explanation": "A compensating control lowers the risk until the fix can be applied, and the record keeps the decision visible with a review date. An unplanned shutdown may be unsafe, ignoring the flaw leaves it open, and turning off logging removes the evidence needed to watch for abuse.",
     "acronyms": [],
     "searchTerm": "compensating control patch shutdown delay",
@@ -334,18 +616,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 3,
     "stem": "A control loop must respond within 50 milliseconds, but an inline security appliance adds 80 milliseconds. What is the best design change?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Move the inspection to a passive copy outside the loop" },
-        { "id": "b", "text": "Accept the delay because security comes first" },
-        { "id": "c", "text": "Remove the loop watchdog to save time" },
-        { "id": "d", "text": "Raise the loop set point until the delay matters less" }
+        {
+          "id": "a",
+          "text": "Move the inspection to a passive copy outside the loop"
+        },
+        {
+          "id": "b",
+          "text": "Accept the delay because security comes first"
+        },
+        {
+          "id": "c",
+          "text": "Remove the loop watchdog to save time"
+        },
+        {
+          "id": "d",
+          "text": "Raise the loop set point until the delay matters less"
+        }
       ]
     },
-    "answer": { "correct": ["a"] },
+    "answer": {
+      "correct": [
+        "a"
+      ]
+    },
     "explanation": "The loop cannot absorb 80 milliseconds, so inspection belongs on a passive copy where it adds no delay. Accepting the delay changes the process behavior, removing the watchdog takes away a safety check, and a higher set point does not make the response faster.",
     "acronyms": [],
     "searchTerm": "inline appliance control loop delay",
@@ -356,18 +656,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 3,
     "stem": "A safety function must stop a conveyor when a gate opens. If the network link fails, what should the design do?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Keep the conveyor running so production continues" },
-        { "id": "b", "text": "Wait for an operator to call the control room" },
-        { "id": "c", "text": "Log the failure and retry for ten minutes" },
-        { "id": "d", "text": "Stop the conveyor, so the safe state is kept" }
+        {
+          "id": "a",
+          "text": "Keep the conveyor running so production continues"
+        },
+        {
+          "id": "b",
+          "text": "Wait for an operator to call the control room"
+        },
+        {
+          "id": "c",
+          "text": "Log the failure and retry for ten minutes"
+        },
+        {
+          "id": "d",
+          "text": "Stop the conveyor, so the safe state is kept"
+        }
       ]
     },
-    "answer": { "correct": ["d"] },
+    "answer": {
+      "correct": [
+        "d"
+      ]
+    },
     "explanation": "A safety function must fail to the safe state, and here the safe state is a stopped conveyor. Running on, waiting for a call or retrying all leave the hazard in place while the link is down. Safety outranks production in this decision.",
     "acronyms": [],
     "searchTerm": "fail safe conveyor gate link failure",
@@ -378,18 +696,36 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-single",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "A flat plant network lets a compromised office laptop reach controllers. Which change best limits the harm?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Longer passwords on the office laptops" },
-        { "id": "b", "text": "Segmentation with an allow list between the zones" },
-        { "id": "c", "text": "A second antivirus product on the office laptops" },
-        { "id": "d", "text": "A larger log server for the plant" }
+        {
+          "id": "a",
+          "text": "Longer passwords on the office laptops"
+        },
+        {
+          "id": "b",
+          "text": "Segmentation with an allow list between the zones"
+        },
+        {
+          "id": "c",
+          "text": "A second antivirus product on the office laptops"
+        },
+        {
+          "id": "d",
+          "text": "A larger log server for the plant"
+        }
       ]
     },
-    "answer": { "correct": ["b"] },
+    "answer": {
+      "correct": [
+        "b"
+      ]
+    },
     "explanation": "Segmentation cuts the path from the office to the controllers, and the allow list keeps only the traffic the plant needs. Longer passwords and a second antivirus help one laptop but not the flat path, and a larger log server records the harm instead of blocking it.",
     "acronyms": [],
     "searchTerm": "segmentation allow list blast radius",
@@ -400,21 +736,45 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "Which TWO design choices help keep a control loop deterministic?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Run inspection on a passive copy of the traffic" },
-        { "id": "b", "text": "Install a full-disk scanner on the controller" },
-        { "id": "c", "text": "Set a fixed scan cycle and watch its timing" },
-        { "id": "d", "text": "Add a web browser to the HMI for operator email" },
-        { "id": "e", "text": "Send every log line to a cloud service as it happens" }
+        {
+          "id": "a",
+          "text": "Run inspection on a passive copy of the traffic"
+        },
+        {
+          "id": "b",
+          "text": "Install a full-disk scanner on the controller"
+        },
+        {
+          "id": "c",
+          "text": "Set a fixed scan cycle and watch its timing"
+        },
+        {
+          "id": "d",
+          "text": "Add a web browser to the HMI for operator email"
+        },
+        {
+          "id": "e",
+          "text": "Send every log line to a cloud service as it happens"
+        }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": {
+      "correct": [
+        "a",
+        "c"
+      ]
+    },
     "explanation": "A passive copy keeps inspection out of the loop, and a fixed cycle with timing checks makes the response repeatable. A disk scanner on the controller, a browser on the HMI and a live log stream all take time from the loop or add new work to it.",
-    "acronyms": ["HMI"],
+    "acronyms": [
+      "HMI"
+    ],
     "searchTerm": "deterministic control loop passive inspection",
     "status": "approved"
   },
@@ -423,19 +783,41 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 3,
     "stem": "Which TWO results are likely if an inline security appliance is added to a control network without testing?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The appliance adds no delay at all" },
-        { "id": "b", "text": "The control loop responds late and a process trips" },
-        { "id": "c", "text": "The plant uses less electrical power" },
-        { "id": "d", "text": "The appliance blocks a protocol the vendor system needs" },
-        { "id": "e", "text": "The controller program rewrites itself" }
+        {
+          "id": "a",
+          "text": "The appliance adds no delay at all"
+        },
+        {
+          "id": "b",
+          "text": "The control loop responds late and a process trips"
+        },
+        {
+          "id": "c",
+          "text": "The plant uses less electrical power"
+        },
+        {
+          "id": "d",
+          "text": "The appliance blocks a protocol the vendor system needs"
+        },
+        {
+          "id": "e",
+          "text": "The controller program rewrites itself"
+        }
       ]
     },
-    "answer": { "correct": ["b", "d"] },
+    "answer": {
+      "correct": [
+        "b",
+        "d"
+      ]
+    },
     "explanation": "An untested inline device can add delay that the loop cannot absorb, and its default rules can block a required industrial protocol. It does not remove delay, save power or change the controller program on its own; those claims do not follow from adding an appliance.",
     "acronyms": [],
     "searchTerm": "inline appliance untested control network",
@@ -446,21 +828,46 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "Which THREE traits fit a resilient OT design?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Spare capacity that carries the load after a failure" },
-        { "id": "b", "text": "A single path for all plant traffic" },
-        { "id": "c", "text": "A failover that is tested, with a known recovery time" },
-        { "id": "d", "text": "Offline copies of the controller programs" },
-        { "id": "e", "text": "One shared administrator account for every engineer" }
+        {
+          "id": "a",
+          "text": "Spare capacity that carries the load after a failure"
+        },
+        {
+          "id": "b",
+          "text": "A single path for all plant traffic"
+        },
+        {
+          "id": "c",
+          "text": "A failover that is tested, with a known recovery time"
+        },
+        {
+          "id": "d",
+          "text": "Offline copies of the controller programs"
+        },
+        {
+          "id": "e",
+          "text": "One shared administrator account for every engineer"
+        }
       ]
     },
-    "answer": { "correct": ["a", "c", "d"] },
+    "answer": {
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
     "explanation": "Resilience needs capacity to absorb a failure, a failover that has been proven, and a copy of the logic to restore. A single path is a single point of failure, and one shared account removes accountability without adding resilience.",
-    "acronyms": ["OT"],
+    "acronyms": [
+      "OT"
+    ],
     "searchTerm": "resilient OT design spare capacity failover",
     "status": "approved"
   },
@@ -469,19 +876,41 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "mcq-multi",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "stem": "Which TWO reasons support keeping a stand-alone control network?",
     "payload": {
       "options": [
-        { "id": "a", "text": "There is no remote path for an attacker to reuse" },
-        { "id": "b", "text": "The plant keeps running when the office network is down" },
-        { "id": "c", "text": "It removes the need for backups" },
-        { "id": "d", "text": "It makes patching unnecessary" },
-        { "id": "e", "text": "It removes the need for physical security" }
+        {
+          "id": "a",
+          "text": "There is no remote path for an attacker to reuse"
+        },
+        {
+          "id": "b",
+          "text": "The plant keeps running when the office network is down"
+        },
+        {
+          "id": "c",
+          "text": "It removes the need for backups"
+        },
+        {
+          "id": "d",
+          "text": "It makes patching unnecessary"
+        },
+        {
+          "id": "e",
+          "text": "It removes the need for physical security"
+        }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": {
+      "correct": [
+        "a",
+        "b"
+      ]
+    },
     "explanation": "A stand-alone network removes the remote route an attacker could pivot through, and it keeps the plant independent of the office. It does not remove the need for backups, patching or physical security; those duties stay with the plant team.",
     "acronyms": [],
     "searchTerm": "stand-alone control network reasons",
@@ -492,29 +921,76 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "pbq-match",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Match each design decision to the principle it follows.",
     "payload": {
       "prompts": [
-        { "id": "p1", "text": "Remove every service the controller does not need" },
-        { "id": "p2", "text": "Give the trend screen a read-only account" },
-        { "id": "p3", "text": "Put the safety system on its own network with one gateway" },
-        { "id": "p4", "text": "Keep the scan cycle fixed and watch its timing" },
-        { "id": "p5", "text": "Copy traffic to a monitor without inline delay" },
-        { "id": "p6", "text": "Harden the asset whose loss stops the plant first" }
+        {
+          "id": "p1",
+          "text": "Remove every service the controller does not need"
+        },
+        {
+          "id": "p2",
+          "text": "Give the trend screen a read-only account"
+        },
+        {
+          "id": "p3",
+          "text": "Put the safety system on its own network with one gateway"
+        },
+        {
+          "id": "p4",
+          "text": "Keep the scan cycle fixed and watch its timing"
+        },
+        {
+          "id": "p5",
+          "text": "Copy traffic to a monitor without inline delay"
+        },
+        {
+          "id": "p6",
+          "text": "Harden the asset whose loss stops the plant first"
+        }
       ],
       "choices": [
-        { "id": "c1", "text": "Least functionality" },
-        { "id": "c2", "text": "Least privilege" },
-        { "id": "c3", "text": "Compartmentalization" },
-        { "id": "c4", "text": "Determinism" },
-        { "id": "c5", "text": "Observability" },
-        { "id": "c6", "text": "Criticality" }
+        {
+          "id": "c4",
+          "text": "Determinism"
+        },
+        {
+          "id": "c1",
+          "text": "Least functionality"
+        },
+        {
+          "id": "c5",
+          "text": "Observability"
+        },
+        {
+          "id": "c2",
+          "text": "Least privilege"
+        },
+        {
+          "id": "c6",
+          "text": "Criticality"
+        },
+        {
+          "id": "c3",
+          "text": "Compartmentalization"
+        }
       ]
     },
-    "answer": { "pairs": { "p1": "c1", "p2": "c2", "p3": "c3", "p4": "c4", "p5": "c5", "p6": "c6" } },
+    "answer": {
+      "pairs": {
+        "p1": "c1",
+        "p2": "c2",
+        "p3": "c3",
+        "p4": "c4",
+        "p5": "c5",
+        "p6": "c6"
+      }
+    },
     "explanation": "Each decision names one principle: unused services are least functionality, a read-only account is least privilege, a separate safety network is compartmentalization, a fixed cycle is determinism, a passive copy is observability, and the first asset to harden follows criticality.",
     "partExplanations": {
       "p1": "Unused services are removed, so the device offers less to attack.",
@@ -533,26 +1009,64 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "pbq-buckets",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "pbqWeight": 6,
     "stem": "Sort each design feature into the goal it serves.",
     "payload": {
       "buckets": [
-        { "id": "b1", "text": "Resilience" },
-        { "id": "b2", "text": "Observability" },
-        { "id": "b3", "text": "Simplicity" }
+        {
+          "id": "b1",
+          "text": "Resilience"
+        },
+        {
+          "id": "b2",
+          "text": "Observability"
+        },
+        {
+          "id": "b3",
+          "text": "Simplicity"
+        }
       ],
       "items": [
-        { "id": "i1", "text": "A spare pump that starts when the duty pump fails" },
-        { "id": "i2", "text": "A tap that copies plant traffic to a monitor" },
-        { "id": "i3", "text": "One documented path between two zones" },
-        { "id": "i4", "text": "A tested failover to a second control room" },
-        { "id": "i5", "text": "A dashboard that shows the scan cycle timing" },
-        { "id": "i6", "text": "One gateway instead of three parallel routes" }
+        {
+          "id": "i1",
+          "text": "A spare pump that starts when the duty pump fails"
+        },
+        {
+          "id": "i2",
+          "text": "A tap that copies plant traffic to a monitor"
+        },
+        {
+          "id": "i3",
+          "text": "One documented path between two zones"
+        },
+        {
+          "id": "i4",
+          "text": "A tested failover to a second control room"
+        },
+        {
+          "id": "i5",
+          "text": "A dashboard that shows the scan cycle timing"
+        },
+        {
+          "id": "i6",
+          "text": "One gateway instead of three parallel routes"
+        }
       ]
     },
-    "answer": { "placements": { "i1": "b1", "i2": "b2", "i3": "b3", "i4": "b1", "i5": "b2", "i6": "b3" } },
+    "answer": {
+      "placements": {
+        "i1": "b1",
+        "i2": "b2",
+        "i3": "b3",
+        "i4": "b1",
+        "i5": "b2",
+        "i6": "b3"
+      }
+    },
     "explanation": "The spare pump and the tested failover keep the plant running, so they serve resilience. The tap and the timing dashboard show what is happening, so they serve observability. One path and one gateway remove parts, so they serve simplicity.",
     "partExplanations": {
       "i1": "A standby pump carries the duty after a failure.",
@@ -571,20 +1085,45 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "pbq-order",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 3,
     "pbqWeight": 5,
     "stem": "Arrange the steps for adding passive monitoring to a plant network into the correct sequence.",
     "payload": {
       "steps": [
-        { "id": "s1", "text": "Confirm the switch supports port mirroring and has a free session" },
-        { "id": "s2", "text": "Book a change window with the plant owner" },
-        { "id": "s3", "text": "Configure the mirror to copy the traffic, not to block it" },
-        { "id": "s4", "text": "Connect the monitor and confirm it sees the expected traffic" },
-        { "id": "s5", "text": "Compare the capture with the baseline and record the result" }
+        {
+          "id": "s1",
+          "text": "Confirm the switch supports port mirroring and has a free session"
+        },
+        {
+          "id": "s2",
+          "text": "Book a change window with the plant owner"
+        },
+        {
+          "id": "s3",
+          "text": "Configure the mirror to copy the traffic, not to block it"
+        },
+        {
+          "id": "s4",
+          "text": "Connect the monitor and confirm it sees the expected traffic"
+        },
+        {
+          "id": "s5",
+          "text": "Compare the capture with the baseline and record the result"
+        }
       ]
     },
-    "answer": { "order": ["s2", "s1", "s3", "s4", "s5"] },
+    "answer": {
+      "order": [
+        "s2",
+        "s1",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
     "explanation": "The change is booked first, because the plant owner sets the window. The team then confirms the switch can mirror traffic, configures a copy-only session, connects the monitor and checks that traffic arrives, and finally compares the capture with the baseline and records the outcome.",
     "partExplanations": {
       "0": "The plant owner sets the window before any switch change.",
@@ -602,7 +1141,9 @@
     "exam": "SOT-001",
     "source": "ours",
     "type": "pbq-config",
-    "objectiveIds": ["4.1"],
+    "objectiveIds": [
+      "4.1"
+    ],
     "difficulty": 2,
     "pbqWeight": 4,
     "stem": "Choose the principle that each design decision follows.",
@@ -612,47 +1153,90 @@
           "id": "readonly",
           "label": "A vendor receives read-only access to one tag for 30 days",
           "options": [
-            { "id": "least", "text": "Least privilege" },
-            { "id": "comp", "text": "Compartmentalization" },
-            { "id": "det", "text": "Determinism" }
+            {
+              "id": "least",
+              "text": "Least privilege"
+            },
+            {
+              "id": "comp",
+              "text": "Compartmentalization"
+            },
+            {
+              "id": "det",
+              "text": "Determinism"
+            }
           ]
         },
         {
           "id": "zones",
           "label": "Two control zones exchange one protocol through an allow list",
           "options": [
-            { "id": "least", "text": "Least privilege" },
-            { "id": "comp", "text": "Compartmentalization" },
-            { "id": "det", "text": "Determinism" }
+            {
+              "id": "least",
+              "text": "Least privilege"
+            },
+            {
+              "id": "comp",
+              "text": "Compartmentalization"
+            },
+            {
+              "id": "det",
+              "text": "Determinism"
+            }
           ]
         },
         {
           "id": "cycle",
           "label": "A loop keeps a fixed cycle and the team watches its timing",
           "options": [
-            { "id": "least", "text": "Least privilege" },
-            { "id": "comp", "text": "Compartmentalization" },
-            { "id": "det", "text": "Determinism" }
+            {
+              "id": "least",
+              "text": "Least privilege"
+            },
+            {
+              "id": "comp",
+              "text": "Compartmentalization"
+            },
+            {
+              "id": "det",
+              "text": "Determinism"
+            }
           ]
         },
         {
-          "id": "unused",
-          "label": "Each new feature must remove an unused service first",
+          "id": "account",
+          "label": "An operator account gets rights only for its own shift screens",
           "options": [
-            { "id": "least", "text": "Least privilege" },
-            { "id": "comp", "text": "Compartmentalization" },
-            { "id": "det", "text": "Determinism" }
+            {
+              "id": "least",
+              "text": "Least privilege"
+            },
+            {
+              "id": "comp",
+              "text": "Compartmentalization"
+            },
+            {
+              "id": "det",
+              "text": "Determinism"
+            }
           ]
         }
       ]
     },
-    "answer": { "values": { "readonly": "least", "zones": "comp", "cycle": "det", "unused": "least" } },
-    "explanation": "Read-only access for a limited time gives the vendor only what the job needs, and removing unused services does the same for the device, so both follow least functionality or least privilege. A zone boundary with an allow list is compartmentalization, and a fixed, watched cycle is determinism.",
+    "answer": {
+      "values": {
+        "readonly": "least",
+        "zones": "comp",
+        "cycle": "det",
+        "account": "least"
+      }
+    },
+    "explanation": "Read-only access for a limited time gives the vendor only what the job needs, and an account limited to its own shift screens does the same for an operator, so both follow least privilege. A zone boundary with an allow list is compartmentalization, and a fixed, watched cycle is determinism.",
     "partExplanations": {
       "readonly": "The vendor gets one tag and no more, for a limited time.",
       "zones": "The zones are separated and only one protocol crosses the boundary.",
       "cycle": "The cycle stays fixed and its timing is watched.",
-      "unused": "Unused services are removed, so the device offers less to attack."
+      "account": "The account gets rights only for the screens its shift uses."
     },
     "acronyms": [],
     "searchTerm": "OT principle decision config",

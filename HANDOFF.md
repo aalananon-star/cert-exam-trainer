@@ -24,7 +24,12 @@ objectives document version 2.1). Registered as the seventh exam:
   because they are not on the SOT-001 acronym list.
 - **Near-duplicate sweep done:** 7 stem pairs at 0.35 and 1 same-objective key pair; all fixed (PBQ template stems
   reworded, `so1-6-2-mcq-014` rewritten to a failed strap continuity test). Both sweeps now report 0 pairs.
-- Next: blind review of all 806 items, then 93 lessons with the checkId fit audit, then ship (Tasks 4–6).
+- **Blind review done:** nine reviewers solved each of the 806 items before reading its key. Four keys were wrong
+  (`so1-5-5-mcq-010`, `so1-6-4-mcq-005`, `so1-6-6-mcq-005`, and the order key of `so1-1-1-order-001`). About 35 other
+  items were sharpened: repeat facts replaced, second true options removed, garbled distractors fixed, match choices
+  taken off the diagonal, and the longest-option tell cut in 4.2 (83% to 28%) and 4.3 (83% to 17%).
+  Checks after: 21/21 bank tests, `806 items ... no problems`, 0 duplicate pairs, tsc and lint clean.
+- Next: 93 lessons (three per objective) with the checkId fit audit, then the full quota test and the ship (Tasks 5–6).
 
 # (history) SY0-801 is live (release 436d027fa011)
 

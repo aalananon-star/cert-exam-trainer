@@ -1109,7 +1109,7 @@
       "fields": [
         {
           "id": "worst",
-          "label": "Which risk has the highest score?",
+          "label": "Which risk scores 20 on a vendor remote link?",
           "options": [
             {
               "id": "r01",
@@ -1195,7 +1195,7 @@
     },
     "explanation": "R-01 and R-04 both score 20, so either can be the highest and both should be worked before the rest. R-01, R-02 and R-04 score above 10, which is three entries. R-04 is urgent because an unauthenticated controller can be commanded by anyone who reaches it, whatever its age.",
     "partExplanations": {
-      "worst": "R-01 scores 4 times 5, which is 20; R-04 also scores 20, so either answer is the top score.",
+      "worst": "R-01 scores 4 times 5, which is 20, on a vendor remote path. R-04 also scores 20, but it is a serial link to a remote terminal unit, not a vendor path.",
       "count": "R-01, R-02 and R-04 are above 10; R-03 and R-05 are not.",
       "review": "Two entries share the top score, so both outrank the cheaper and the lowest ones.",
       "legacy": "No authentication means any reachable sender can issue commands."

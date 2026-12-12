@@ -127,36 +127,36 @@
     "objectiveIds": [
       "5.3"
     ],
-    "difficulty": 1,
-    "stem": "Why does the asset inventory need the firmware and software version of each device?",
+    "difficulty": 2,
+    "stem": "A plant runs 14 controllers on four different firmware builds. Which practice keeps the versions under control?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "The vendor charges a support fee for each version that stays listed in the record"
+          "text": "One approved build per model, recorded, with a plan to move every unit to it"
         },
         {
           "id": "b",
-          "text": "The version field sets the device address on the control network segment"
+          "text": "The newest build on every unit, installed on the day the vendor releases it"
         },
         {
           "id": "c",
-          "text": "A new vendor advisory can be matched to the exact units it affects"
+          "text": "Whatever build each controller shipped with, left unchanged for its whole life"
         },
         {
           "id": "d",
-          "text": "Version data removes the need to keep configuration backups of each unit"
+          "text": "A different build on each unit, so one flaw cannot affect them all at once"
         }
       ]
     },
     "answer": {
       "correct": [
-        "c"
+        "a"
       ]
     },
-    "explanation": "An advisory names product versions, so the inventory must hold the same detail to show which units need the fix. Vendors do not charge by recorded version, an address is set by configuration, and a version record never replaces a backup.",
+    "explanation": "Version management names one approved build per model and records it, so one test covers the fleet and every unit can be moved on purpose. The newest build on release day skips the test, the shipped build leaves known flaws in place, and a mix of builds multiplies the test and support work instead of lowering the risk.",
     "acronyms": [],
-    "searchTerm": "inventory firmware version match advisory",
+    "searchTerm": "approved build per controller model",
     "status": "approved"
   },
   {

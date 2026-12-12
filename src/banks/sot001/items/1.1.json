@@ -964,19 +964,19 @@
     },
     "answer": {
       "order": [
-        "s3",
-        "s1",
         "s2",
+        "s1",
+        "s3",
         "s4",
         "s5",
         "s6"
       ]
     },
-    "explanation": "The pump is stopped by its normal sequence, the operators are told, and every source is listed before any lock is applied. Locks and tags go on each isolation point, stored energy is released, and a test proves the work point is dead.",
+    "explanation": "Every source is listed before anything moves, then the operators are told and the pump stops by its normal sequence. Locks and tags go on each isolation point, stored energy is released, and a test proves the work point is dead.",
     "partExplanations": {
-      "0": "The normal stop sequence comes first, so the pump is not stopped by pulling power.",
+      "0": "Every energy source is listed first, so nothing is missed when the pump stops.",
       "1": "Operators are told before their process loses the pump.",
-      "2": "Every source, including pressure and gravity, is listed before isolation.",
+      "2": "The pump is stopped by its normal sequence, not by pulling power.",
       "3": "Each source is isolated and locked, with a tag at the lock.",
       "4": "Stored energy is released after isolation, not before.",
       "5": "The test proves zero energy at the work point before hands go in."

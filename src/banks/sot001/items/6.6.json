@@ -167,36 +167,36 @@
     "objectiveIds": [
       "6.6"
     ],
-    "difficulty": 1,
-    "stem": "The team finds unapproved logic in a controller. It deletes the logic and reloads the verified program. Which process is this?",
+    "difficulty": 3,
+    "stem": "A compromised controller model has no firmware fix, and the vendor says the unit cannot be cleaned. Which eradication step fits the plant?",
     "payload": {
       "options": [
         {
           "id": "a",
-          "text": "Containment"
+          "text": "Replace the unit with a clean one and keep the vulnerable path blocked"
         },
         {
           "id": "b",
-          "text": "Eradication"
+          "text": "Leave the unit in place and watch its traffic for a month"
         },
         {
           "id": "c",
-          "text": "Recovery"
+          "text": "Restore the unit from the backup taken on the day of the event"
         },
         {
           "id": "d",
-          "text": "Lessons learned"
+          "text": "Move the unit to a separate zone and leave it in service for the rest of the run"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b"
+        "a"
       ]
     },
-    "explanation": "Eradication removes the cause from the asset, and the delete and reload of a verified program do that. Containment only limits the spread and leaves the cause in place. Recovery returns the asset to service and checks it. Lessons learned reviews the event after service returns.",
+    "explanation": "Eradication removes the cause from the plant. An asset that cannot be cleaned leaves only one route: swap in a clean unit and block the path the cause used. Watching keeps the cause in service. A backup from the day of the event may carry it back. A move changes the address, not the cause.",
     "acronyms": [],
-    "searchTerm": "eradication delete logic reload program",
+    "searchTerm": "no firmware fix replace unit",
     "status": "approved"
   },
   {

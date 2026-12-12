@@ -34,11 +34,11 @@
         { "id": "a", "text": "The tool has a license limit of 40 devices" },
         { "id": "b", "text": "The plant has more subnets than the tool can scan" },
         { "id": "c", "text": "Some devices do not talk enough for the tool to see them" },
-        { "id": "d", "text": "The missing devices are all powered off and cannot answer" }
+        { "id": "d", "text": "The missing devices do not run the agent that the tool installs" }
       ]
     },
     "answer": { "correct": ["c"] },
-    "explanation": "Passive discovery only sees what crosses the network, so a quiet or serial-only device can stay hidden. A license limit and the subnet count are guesses with no evidence, and nothing shows that the 12 missing devices are off.",
+    "explanation": "Passive discovery only sees what crosses the network, so a quiet or serial-only device can stay hidden. A license limit and the subnet count are guesses with no evidence, and a passive tool installs no agent, so a missing agent explains nothing.",
     "acronyms": [],
     "searchTerm": "passive discovery misses quiet devices",
     "status": "approved"
@@ -474,7 +474,7 @@
     "stem": "A remote terminal unit (RTU) leaves the plant. Which THREE tasks close its record safely?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Wipe or destroy its storage by an approved method" },
+        { "id": "a", "text": "Record the disposal method and the date in its entry" },
         { "id": "b", "text": "Remove or disable its accounts and certificates" },
         { "id": "c", "text": "Mark it retired and take it off the live list" },
         { "id": "d", "text": "Keep its network address open for a future use" },
@@ -482,7 +482,7 @@
       ]
     },
     "answer": { "correct": ["a", "b", "c"] },
-    "explanation": "Disposal wipes the media, closes the accounts and certificates, and moves the entry to the retired list, so nothing is left to reuse. An address left open or an owner left in place keeps a live thread to a device that no longer exists.",
+    "explanation": "The record shows how and when the unit was disposed of, the accounts and certificates are closed, and the entry moves to the retired list, so nothing is left to reuse. An address left open or an owner left in place keeps a live thread to a device that no longer exists.",
     "acronyms": ["RTU"],
     "searchTerm": "RTU decommission close record",
     "status": "approved"

@@ -92,7 +92,7 @@
       "3.2"
     ],
     "difficulty": 1,
-    "stem": "A plant network has no internet connection. Investigators find the malware on engineering workstations that were updated from a contractor laptop. Which route did the malware use?",
+    "stem": "A plant network has no internet connection. A vendor engineer copies a firmware update to an engineering workstation from a portable drive carried in a bag, and the malware appears on that workstation. Which route did the malware use?",
     "payload": {
       "options": [
         {
@@ -556,7 +556,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A tested offline backup"
+          "text": "An offline copy kept out of reach of the malware"
         },
         {
           "id": "b",
@@ -577,7 +577,7 @@
         "a"
       ]
     },
-    "explanation": "The recovery came from a copy that the malware could not reach, and it had been tested. A quarantine folder is not a recovery set, a copy on a wiped server goes with it, and no key was given.",
+    "explanation": "The recovery came from an offline copy that the malware could not reach, because it sat outside the domain the wiper destroyed. A quarantine folder is not a recovery set, a copy on a wiped server goes with it, and no key was given.",
     "acronyms": [],
     "searchTerm": "wiper offline backup recovery",
     "status": "approved",
@@ -867,7 +867,7 @@
         },
         {
           "id": "c",
-          "text": "Rejoin the same encrypted domain controller"
+          "text": "Rejoin the domain controller that the wiper encrypted"
         },
         {
           "id": "d",
@@ -885,7 +885,7 @@
         "b"
       ]
     },
-    "explanation": "A wiper destroys data, so recovery needs a copy it could not reach, and a rebuilt host is safer than a cleaned one with unknown leftovers. The encrypted controller, the plant media and a promised key cannot be trusted.",
+    "explanation": "A wiper destroys data, so recovery needs a copy it could not reach, and a rebuilt host is safer than a cleaned one with unknown leftovers. A domain controller the wiper encrypted, the plant media and a promised key cannot be trusted.",
     "acronyms": [],
     "searchTerm": "wiper recovery rebuild backup",
     "status": "approved",
