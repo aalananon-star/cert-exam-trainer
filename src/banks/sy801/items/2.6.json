@@ -897,15 +897,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Treat message text as untrusted and strip instruction-like lines"
+          "text": "Require human approval before any action that changes data"
         },
         {
           "id": "b",
-          "text": "Let the assistant send mail without asking a person"
+          "text": "Load every attachment into the same prompt"
         },
         {
           "id": "c",
-          "text": "Require human approval before any action that changes data"
+          "text": "Let the assistant send mail without asking a person"
         },
         {
           "id": "d",
@@ -913,14 +913,14 @@
         },
         {
           "id": "e",
-          "text": "Load every attachment into the same prompt"
+          "text": "Treat message text as untrusted and strip instruction-like lines"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "e"
       ]
     },
     "explanation": "Filtering the message content and putting a person in front of actions both keep a hostile line from turning into action. Sending mail without approval opens the path, logging less hides an attack, and loading every attachment adds more untrusted text.",
@@ -942,30 +942,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Record where each training file came from and review the source"
-        },
-        {
-          "id": "b",
           "text": "Accept any file that is offered without review"
         },
         {
-          "id": "c",
-          "text": "Test the tuned model against a fixed set of known-bad examples"
-        },
-        {
-          "id": "d",
+          "id": "b",
           "text": "Remove every label so the model learns on its own"
         },
         {
+          "id": "c",
+          "text": "Publish the whole training set on a public site so anyone can check it"
+        },
+        {
+          "id": "d",
+          "text": "Test the tuned model against a fixed set of known-bad examples"
+        },
+        {
           "id": "e",
-          "text": "Publish the whole training set on a public site"
+          "text": "Record where each training file came from and review the source"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "d",
+        "e"
       ]
     },
     "explanation": "Knowing where the data came from lets the team reject a bad source, and a fixed set of known-bad examples shows whether the model learned something wrong. Accepting files unread invites poisoning, removing labels weakens quality control, and publishing the set exposes it to tampering.",
@@ -987,7 +987,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The provider may keep the logs and use them for its own training"
+          "text": "The provider may charge for each request"
         },
         {
           "id": "b",
@@ -995,22 +995,22 @@
         },
         {
           "id": "c",
-          "text": "The logs take up space on the local file server"
+          "text": "The chat window may scroll long answers past the visible area of the screen"
         },
         {
           "id": "d",
-          "text": "The provider may charge for each request"
+          "text": "The logs take up space on the local file server"
         },
         {
           "id": "e",
-          "text": "The chat window may scroll past the visible area"
+          "text": "The provider may keep the logs and use them for its own training"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "e"
       ]
     },
     "explanation": "A provider that keeps the logs can use them later, and a model that learned them can repeat a person's details to someone else; both expose personal data. Disk use, billing and a scrolling window are ordinary usability or cost matters, not privacy exposure.",
@@ -1034,23 +1034,23 @@
       "options": [
         {
           "id": "a",
-          "text": "It tries to make the model break its own safety rules"
-        },
-        {
-          "id": "b",
-          "text": "It permanently changes the model's weights"
-        },
-        {
-          "id": "c",
           "text": "Output filters and refusal checks reduce it"
         },
         {
+          "id": "b",
+          "text": "It always needs a software exploit"
+        },
+        {
+          "id": "c",
+          "text": "It tries to make the model break its own safety rules"
+        },
+        {
           "id": "d",
-          "text": "It requires access to the training data"
+          "text": "It permanently changes the model's weights"
         },
         {
           "id": "e",
-          "text": "It always needs a software exploit"
+          "text": "It requires access to the training data"
         }
       ]
     },

@@ -915,19 +915,19 @@
       "options": [
         {
           "id": "a",
-          "text": "A job can finish while the copied files are unreadable"
-        },
-        {
-          "id": "b",
           "text": "The restore time shows whether the target can be met"
         },
         {
+          "id": "b",
+          "text": "The job log removes the need for any written retention rule"
+        },
+        {
           "id": "c",
-          "text": "A finished job proves the copies are encrypted"
+          "text": "A job can finish while the copied files are unreadable"
         },
         {
           "id": "d",
-          "text": "The job log replaces the need for a retention rule"
+          "text": "A finished job proves the copies are encrypted"
         },
         {
           "id": "e",
@@ -938,7 +938,7 @@
     "answer": {
       "correct": [
         "a",
-        "b"
+        "c"
       ]
     },
     "explanation": "A job status says the copy was written, not that it can be read back, and a restore measures the real time to recovery. Encryption and retention are separate settings, and a standby site still covers a lost data center.",
@@ -960,30 +960,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Placing a load balancer across two servers"
+          "text": "Deleting old log files every night"
         },
         {
           "id": "b",
-          "text": "Running the service in a second region"
+          "text": "Placing a load balancer across two servers"
         },
         {
           "id": "c",
-          "text": "Rewriting the payment module for speed"
-        },
-        {
-          "id": "d",
           "text": "Lengthening the administrator password"
         },
         {
+          "id": "d",
+          "text": "Rewriting the payment module for speed"
+        },
+        {
           "id": "e",
-          "text": "Deleting old log files every night"
+          "text": "Running the service in a second region"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "e"
       ]
     },
     "explanation": "A load balancer and a second region both keep the service reachable when one server or site fails, and neither needs a code change. A rewrite is work on the code, a longer password changes access control, and deleting logs has no effect on uptime.",
@@ -1009,11 +1009,11 @@
         },
         {
           "id": "b",
-          "text": "The recovery time and recovery point targets"
+          "text": "The current marketing budget"
         },
         {
           "id": "c",
-          "text": "The current marketing budget"
+          "text": "A list of staff birthdays"
         },
         {
           "id": "d",
@@ -1021,15 +1021,15 @@
         },
         {
           "id": "e",
-          "text": "A list of staff birthdays"
+          "text": "The recovery time and recovery point targets"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b",
-        "d"
+        "d",
+        "e"
       ]
     },
     "explanation": "A recovery plan sets the restore order, the time and data targets, and the people who declare and respond. A marketing budget and staff birthdays do not help anyone recover a system.",
@@ -1062,7 +1062,7 @@
         },
         {
           "id": "c",
-          "text": "Keep every server in one zone for low latency"
+          "text": "Take a monthly backup and stop there"
         },
         {
           "id": "d",
@@ -1070,7 +1070,7 @@
         },
         {
           "id": "e",
-          "text": "Take a monthly backup and stop there"
+          "text": "Keep every server in a single zone so that latency stays low"
         }
       ]
     },

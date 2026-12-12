@@ -861,30 +861,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Dozens of near-identical statements per page"
-        },
-        {
-          "id": "b",
-          "text": "One statement with a poor plan"
-        },
-        {
-          "id": "c",
           "text": "A statement count that grows with the number of rows"
         },
         {
+          "id": "b",
+          "text": "Dozens of near-identical statements per page"
+        },
+        {
+          "id": "c",
+          "text": "A disk that is nearly full"
+        },
+        {
           "id": "d",
-          "text": "A missing backup of the table"
+          "text": "One statement with a poor plan"
         },
         {
           "id": "e",
-          "text": "A disk that is nearly full"
+          "text": "A missing backup of the table"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "b"
       ]
     },
     "explanation": "Repeated look-alike statements and a count that rises with the row count are the query-per-row pattern that mapping layers create. A single poor plan is a statement-level problem, and a missing backup or a full disk is not about the query count.",
@@ -910,11 +910,11 @@
         },
         {
           "id": "b",
-          "text": "Load related rows with one join"
+          "text": "Fetch the whole table and page in memory"
         },
         {
           "id": "c",
-          "text": "Filter the rows in the query"
+          "text": "Load related rows with one join"
         },
         {
           "id": "d",
@@ -922,15 +922,15 @@
         },
         {
           "id": "e",
-          "text": "Fetch the whole table and page in memory"
+          "text": "Filter the rows in the query"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "A projection reads fewer columns, a join removes the extra round trips, and a query filter stops unneeded rows at the server. A row loop adds a statement per row, and fetching and paging in memory moves the whole table.",
@@ -952,7 +952,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Query count and duration per page at production-like volume"
+          "text": "The number of round trips to the server"
         },
         {
           "id": "b",
@@ -960,7 +960,7 @@
         },
         {
           "id": "c",
-          "text": "The number of round trips to the server"
+          "text": "The build time"
         },
         {
           "id": "d",
@@ -968,14 +968,14 @@
         },
         {
           "id": "e",
-          "text": "The build time"
+          "text": "Query count and duration per page at production-like volume"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "e"
       ]
     },
     "explanation": "Counting statements and timing them at realistic volume shows the load the change creates, and round trips show the network cost. Source size, comment count and build time describe the code, not the database work.",
@@ -997,30 +997,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Batch several inserts into one call"
-        },
-        {
-          "id": "b",
-          "text": "Open a new connection for each statement"
-        },
-        {
-          "id": "c",
           "text": "Replace a row loop with one statement"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "Batch several inserts into one call"
+        },
+        {
+          "id": "c",
           "text": "Print a line after each row"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "Commit after every row"
+        },
+        {
+          "id": "e",
+          "text": "Open a new connection for each statement"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "b"
       ]
     },
     "explanation": "A batched insert and a single set-based statement each turn many calls into one. A new connection per statement adds handshakes, printing adds no calls but no savings, and a commit per row keeps the count as high as before.",

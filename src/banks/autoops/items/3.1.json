@@ -1510,26 +1510,26 @@
         },
         {
           "id": "b",
-          "text": "Make the repository private and stop there"
-        },
-        {
-          "id": "c",
-          "text": "Wait for the token to expire"
-        },
-        {
-          "id": "d",
           "text": "Review service logs for any use of the token"
         },
         {
-          "id": "e",
+          "id": "c",
           "text": "Rename the token in the pipeline settings"
+        },
+        {
+          "id": "d",
+          "text": "Wait for the token to expire"
+        },
+        {
+          "id": "e",
+          "text": "Make the repository private and stop there"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "d"
+        "b"
       ]
     },
     "explanation": "A published token must be treated as exposed: revoke it so it stops working, replace it, and check logs for use. Making the repository private does not undo copies already taken, waiting leaves the token live, and renaming it does not change the secret.",
@@ -1551,30 +1551,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Compare the file's modification time with the build time"
+          "text": "Verify its signature against the publisher's public key"
         },
         {
           "id": "b",
-          "text": "Compare its content digest with the recorded digest"
-        },
-        {
-          "id": "c",
           "text": "Confirm the file size is under the registry limit"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Check that the file name ends with the expected extension"
         },
         {
+          "id": "d",
+          "text": "Compare its content digest with the recorded digest"
+        },
+        {
           "id": "e",
-          "text": "Verify its signature against the publisher's public key"
+          "text": "Compare the file's modification time with the build time"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "e"
+        "a",
+        "d"
       ]
     },
     "explanation": "A recorded digest and a verifiable signature both change if the content changes, and the signature also shows who published it. Timestamps, a size limit and a file extension can all stay the same while the contents are altered.",
@@ -1596,19 +1596,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Install tools by hand on the runner after it starts"
+          "text": "Pin the base image and tool versions"
         },
         {
           "id": "b",
-          "text": "Share a single workspace among all jobs"
+          "text": "Install tools by hand on the runner after it starts"
         },
         {
           "id": "c",
-          "text": "Define the build machine in a versioned image or template"
+          "text": "Share a single workspace among all jobs"
         },
         {
           "id": "d",
-          "text": "Pin the base image and tool versions"
+          "text": "Define the build machine in a versioned image or template"
         },
         {
           "id": "e",
@@ -1618,7 +1618,7 @@
     },
     "answer": {
       "correct": [
-        "c",
+        "a",
         "d"
       ]
     },
@@ -1641,19 +1641,19 @@
       "options": [
         {
           "id": "a",
-          "text": "`preinstall`"
-        },
-        {
-          "id": "b",
           "text": "`prebuild`"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "`postinstall`"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "`postbuild`"
+        },
+        {
+          "id": "d",
+          "text": "`preinstall`"
         },
         {
           "id": "e",
@@ -1663,8 +1663,8 @@
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "a",
+        "c"
       ]
     },
     "explanation": "npm runs a script named `pre` plus the script name before it and one named `post` plus the name after it, so `prebuild` and `postbuild` surround `build`. The install hooks run during `npm install`, not during a build, and `test` runs only when called.",
@@ -1686,23 +1686,23 @@
       "options": [
         {
           "id": "a",
-          "text": "Commit a lockfile that pins exact versions with integrity hashes"
-        },
-        {
-          "id": "b",
-          "text": "Let the resolver take the newest version at each build"
-        },
-        {
-          "id": "c",
           "text": "Review a new dependency before it joins the approved list"
         },
         {
+          "id": "b",
+          "text": "Download from any mirror that responds first"
+        },
+        {
+          "id": "c",
+          "text": "Commit a lockfile that pins exact versions with integrity hashes"
+        },
+        {
           "id": "d",
-          "text": "Turn off integrity checks to speed up downloads"
+          "text": "Let the resolver take the newest version at each build"
         },
         {
           "id": "e",
-          "text": "Download from any mirror that responds first"
+          "text": "Turn off integrity checks to speed up downloads"
         }
       ]
     },
@@ -1735,7 +1735,7 @@
         },
         {
           "id": "b",
-          "text": "Build timestamps for each stage"
+          "text": "National identification numbers"
         },
         {
           "id": "c",
@@ -1743,18 +1743,18 @@
         },
         {
           "id": "d",
-          "text": "Product category names in the catalog"
+          "text": "Build timestamps for each stage"
         },
         {
           "id": "e",
-          "text": "National identification numbers"
+          "text": "Product category names in the catalog"
         }
       ]
     },
     "answer": {
       "correct": [
-        "c",
-        "e"
+        "b",
+        "c"
       ]
     },
     "explanation": "Card numbers and national identification numbers are regulated, high-value data that tests can handle as tokens. Run counts, timestamps and category names carry no sensitive identity or financial value.",
@@ -1778,7 +1778,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Component names and versions"
+          "text": "The supplier or origin of each component"
         },
         {
           "id": "b",
@@ -1786,22 +1786,22 @@
         },
         {
           "id": "c",
-          "text": "The supplier or origin of each component"
+          "text": "Names of everyone who approved the merge"
         },
         {
           "id": "d",
-          "text": "Test pass rates for each release"
+          "text": "Component names and versions"
         },
         {
           "id": "e",
-          "text": "Names of everyone who approved the merge"
+          "text": "Test pass rates for each release"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "d"
       ]
     },
     "explanation": "An SBOM is an inventory of the components in software, with their versions and where they come from. Build passwords, test results and approver names belong in other systems.",

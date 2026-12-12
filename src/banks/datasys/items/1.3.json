@@ -865,26 +865,26 @@
         },
         {
           "id": "b",
-          "text": "Enforcing a foreign key rule on every insert"
-        },
-        {
-          "id": "c",
-          "text": "Checking a client's exit status and stopping the job"
-        },
-        {
-          "id": "d",
           "text": "Rendering a page for a visitor"
         },
         {
-          "id": "e",
+          "id": "c",
+          "text": "Enforcing a foreign key rule on every insert"
+        },
+        {
+          "id": "d",
           "text": "Choosing the best index for a query"
+        },
+        {
+          "id": "e",
+          "text": "Checking a client's exit status and stopping the job"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "e"
       ]
     },
     "explanation": "Shell scripts coordinate files, commands and exit statuses well, so an archive copy and a status check fit. A foreign key is enforced by the database, a page is rendered by a web server, and index choice comes from query plans rather than from shell logic.",
@@ -906,7 +906,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A stored procedure"
+          "text": "A form check in the browser"
         },
         {
           "id": "b",
@@ -914,22 +914,22 @@
         },
         {
           "id": "c",
-          "text": "A script started by the database job scheduler"
+          "text": "A stored procedure"
         },
         {
           "id": "d",
-          "text": "A form check in the browser"
+          "text": "A desktop shortcut"
         },
         {
           "id": "e",
-          "text": "A desktop shortcut"
+          "text": "A script started by the database job scheduler"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "A stored procedure is kept and run inside the database, and the scheduler starts its work on the database host. A page check, a form check and a shortcut all run on the user's machine.",
@@ -955,15 +955,15 @@
         },
         {
           "id": "b",
-          "text": "Type a fixed run date into the code"
-        },
-        {
-          "id": "c",
           "text": "Wrap the work in a transaction"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Log each run with an identifier"
+        },
+        {
+          "id": "d",
+          "text": "Type a fixed run date into the code"
         },
         {
           "id": "e",
@@ -974,8 +974,8 @@
     "answer": {
       "correct": [
         "a",
-        "c",
-        "d"
+        "b",
+        "c"
       ]
     },
     "explanation": "A check before insert avoids duplicates, a transaction keeps a partial run from being committed, and a run identifier makes each attempt easy to trace. A fixed date makes the rerun overwrite the wrong period, and ignoring errors hides the failure that the rerun is meant to fix.",
@@ -997,15 +997,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The user can change or skip them"
+          "text": "They can check input early and save a round trip"
         },
         {
           "id": "b",
-          "text": "They run with the database service account's rights"
+          "text": "They replace server-side constraints"
         },
         {
           "id": "c",
-          "text": "They can check input early and save a round trip"
+          "text": "The user can change or skip them"
         },
         {
           "id": "d",
@@ -1013,7 +1013,7 @@
         },
         {
           "id": "e",
-          "text": "They replace server-side constraints"
+          "text": "They run with the database service account's rights"
         }
       ]
     },

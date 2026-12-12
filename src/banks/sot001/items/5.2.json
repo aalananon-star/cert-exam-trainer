@@ -747,26 +747,26 @@
         },
         {
           "id": "b",
-          "text": "The program version record inside the controller"
-        },
-        {
-          "id": "c",
           "text": "The historian trend for the pump"
         },
         {
+          "id": "c",
+          "text": "The program version record inside the controller"
+        },
+        {
           "id": "d",
-          "text": "The HMI alarm history"
+          "text": "The firewall deny count for the zone"
         },
         {
           "id": "e",
-          "text": "The firewall deny count for the zone"
+          "text": "The HMI alarm history"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "c"
       ]
     },
     "explanation": "The workstation log names the download and the host; the controller record shows the version it now holds. The trend and the alarm history show the effect on the process. A deny count shows traffic that never arrived.",
@@ -790,11 +790,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Disable the rule until the next quarterly review"
+          "text": "Disable the rule and leave it off until the next quarterly review"
         },
         {
           "id": "b",
-          "text": "Narrow the rule to the writes it is meant to catch"
+          "text": "Delete the other rules in the sensor set"
         },
         {
           "id": "c",
@@ -806,14 +806,14 @@
         },
         {
           "id": "e",
-          "text": "Delete the other rules in the sensor set"
+          "text": "Narrow the rule to the writes it is meant to catch"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "d",
+        "e"
       ]
     },
     "explanation": "Narrowing the rule to the writes it should catch removes the normal traffic it matched, and a test write proves it still catches real ones. Disabling the rule loses the detection. A maximum threshold hides low-volume events. Deleting other rules throws away coverage.",
@@ -835,15 +835,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The sign-in and session log for the engineering host"
-        },
-        {
-          "id": "b",
           "text": "The firewall build log for the plant edge"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "The HMI audit trail for the operator screen"
+        },
+        {
+          "id": "c",
+          "text": "The sign-in and session log for the engineering host"
         },
         {
           "id": "d",
@@ -857,7 +857,7 @@
     },
     "answer": {
       "correct": [
-        "a",
+        "b",
         "c"
       ]
     },
@@ -882,19 +882,19 @@
       "options": [
         {
           "id": "a",
-          "text": "The HMI screen shows the last value and no update time"
-        },
-        {
-          "id": "b",
           "text": "The historian and the controller report the same value"
         },
         {
+          "id": "b",
+          "text": "The reading jumps each time the nearby motor starts"
+        },
+        {
           "id": "c",
-          "text": "The sensor clock runs 40 minutes behind the controller clock"
+          "text": "The HMI screen shows the last value and no update time"
         },
         {
           "id": "d",
-          "text": "The reading jumps each time the nearby motor starts"
+          "text": "The sensor clock runs 40 minutes behind the controller clock"
         },
         {
           "id": "e",
@@ -904,7 +904,7 @@
     },
     "answer": {
       "correct": [
-        "c",
+        "b",
         "d"
       ]
     },

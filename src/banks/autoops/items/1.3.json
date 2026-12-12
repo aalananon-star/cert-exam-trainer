@@ -1459,15 +1459,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Copy the template into a folder per environment"
+          "text": "Pin the region as a literal in each resource"
         },
         {
           "id": "b",
-          "text": "Replace hard-coded names with input variables"
+          "text": "Embed the production credentials in the template"
         },
         {
           "id": "c",
-          "text": "Embed the production credentials in the template"
+          "text": "Replace hard-coded names with input variables"
         },
         {
           "id": "d",
@@ -1475,13 +1475,13 @@
         },
         {
           "id": "e",
-          "text": "Pin the region as a literal in each resource"
+          "text": "Copy the template into a folder per environment"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
+        "c",
         "d"
       ]
     },
@@ -1504,30 +1504,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Build a new image for each release"
+          "text": "Keep long-lived hosts and rebuild them yearly"
         },
         {
           "id": "b",
-          "text": "Patch packages over a remote shell"
-        },
-        {
-          "id": "c",
-          "text": "Replace instances rather than upgrading them"
-        },
-        {
-          "id": "d",
           "text": "Edit configuration files on running hosts"
         },
         {
+          "id": "c",
+          "text": "Patch packages over a remote shell"
+        },
+        {
+          "id": "d",
+          "text": "Replace instances rather than upgrading them"
+        },
+        {
           "id": "e",
-          "text": "Keep long-lived hosts and rebuild them yearly"
+          "text": "Build a new image for each release"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "d",
+        "e"
       ]
     },
     "explanation": "Immutable deployments ship new images and swap instances. Remote patching and live edits are in-place changes, and long-lived hosts are changed in place between yearly rebuilds.",
@@ -1549,23 +1549,23 @@
       "options": [
         {
           "id": "a",
-          "text": "It describes the desired end state"
-        },
-        {
-          "id": "b",
-          "text": "Steps run in the order the author lists them"
-        },
-        {
-          "id": "c",
-          "text": "The tool works out the changes needed"
-        },
-        {
-          "id": "d",
           "text": "The author writes the existence checks for each step"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "It describes the desired end state"
+        },
+        {
+          "id": "c",
           "text": "The tool can preview the differences before acting"
+        },
+        {
+          "id": "d",
+          "text": "Steps run in the order the author lists them"
+        },
+        {
+          "id": "e",
+          "text": "The tool works out the changes needed"
         },
         {
           "id": "f",
@@ -1575,7 +1575,7 @@
     },
     "answer": {
       "correct": [
-        "a",
+        "b",
         "c",
         "e"
       ]
@@ -1599,15 +1599,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Appending a line to a configuration file"
+          "text": "Adding one to a retry counter"
         },
         {
           "id": "b",
-          "text": "Setting a DNS record to a given address"
+          "text": "Appending a line to a configuration file"
         },
         {
           "id": "c",
-          "text": "Creating a new numbered backup"
+          "text": "Setting a DNS record to a given address"
         },
         {
           "id": "d",
@@ -1615,13 +1615,13 @@
         },
         {
           "id": "e",
-          "text": "Adding one to a retry counter"
+          "text": "Creating a new numbered backup"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
+        "c",
         "d"
       ]
     },
@@ -1646,30 +1646,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Diff live settings against the committed definition"
+          "text": "Preview live infrastructure and review the differences"
         },
         {
           "id": "b",
-          "text": "Count the commits made to the repository each week"
-        },
-        {
-          "id": "c",
-          "text": "Check that the pipeline run from last week passed"
-        },
-        {
-          "id": "d",
           "text": "Restart the hosts and then read their boot logs"
         },
         {
+          "id": "c",
+          "text": "Diff live settings against the committed definition"
+        },
+        {
+          "id": "d",
+          "text": "Count the commits made to the repository each week"
+        },
+        {
           "id": "e",
-          "text": "Preview live infrastructure and review the differences"
+          "text": "Check that the pipeline run from last week passed"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "e"
+        "c"
       ]
     },
     "explanation": "Drift is a mismatch between live settings and the definition, so only a comparison reveals it. Commit counts, an old passing run and a restart log do not compare the two states.",
@@ -1691,11 +1691,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Rolling back means redeploying an earlier version"
+          "text": "Hosts can be hot-patched without a rebuild"
         },
         {
           "id": "b",
-          "text": "Hosts can be hot-patched without a rebuild"
+          "text": "Testing before release is no longer required"
         },
         {
           "id": "c",
@@ -1703,11 +1703,11 @@
         },
         {
           "id": "d",
-          "text": "Testing before release is no longer required"
+          "text": "Secrets can be baked in safely"
         },
         {
           "id": "e",
-          "text": "Secrets can be baked in safely"
+          "text": "Rolling back means redeploying an earlier version"
         },
         {
           "id": "f",
@@ -1717,8 +1717,8 @@
     },
     "answer": {
       "correct": [
-        "a",
         "c",
+        "e",
         "f"
       ]
     },
@@ -1741,11 +1741,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Keeping a fleet at a stated size"
+          "text": "A multi-step data repair run in a fixed sequence"
         },
         {
           "id": "b",
-          "text": "Holding a firewall to a stated rule set"
+          "text": "Keeping a fleet at a stated size"
         },
         {
           "id": "c",
@@ -1757,14 +1757,14 @@
         },
         {
           "id": "e",
-          "text": "A multi-step data repair run in a fixed sequence"
+          "text": "Holding a firewall to a stated rule set"
         }
       ]
     },
     "answer": {
       "correct": [
-        "c",
-        "e"
+        "a",
+        "c"
       ]
     },
     "explanation": "One-off, order-dependent work is naturally a list of actions. Maintaining a fleet size, a rule set, or user accounts are lasting end states that declarative tools keep true.",

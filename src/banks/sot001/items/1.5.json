@@ -767,7 +767,7 @@
         },
         {
           "id": "b",
-          "text": "The device speaks a custom protocol with no public specification"
+          "text": "The device supports the current transport layer security (TLS) version"
         },
         {
           "id": "c",
@@ -775,7 +775,7 @@
         },
         {
           "id": "d",
-          "text": "The device supports the current transport layer security (TLS) version"
+          "text": "The device speaks a custom protocol with no public specification"
         },
         {
           "id": "e",
@@ -786,7 +786,7 @@
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "No vendor fixes and a private protocol that no outside tool can speak are the common marks of a legacy platform. Quarterly advisories, a current transport layer security (TLS) version and a modern hypervisor all point to a supported, maintained system.",
@@ -810,15 +810,15 @@
       "options": [
         {
           "id": "a",
-          "text": "A hypervisor flaw can reach every guest at once"
+          "text": "Patching the guests becomes unnecessary"
         },
         {
           "id": "b",
-          "text": "Each function now needs its own physical control panel"
+          "text": "A hypervisor flaw can reach every guest at once"
         },
         {
           "id": "c",
-          "text": "The plant loses all network segmentation"
+          "text": "Each control function now needs its own separate physical control panel"
         },
         {
           "id": "d",
@@ -826,13 +826,13 @@
         },
         {
           "id": "e",
-          "text": "Patching the guests becomes unnecessary"
+          "text": "The plant loses all network segmentation"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
+        "b",
         "d"
       ]
     },
@@ -857,15 +857,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The decision keeps working when the wide area network (WAN) link fails"
+          "text": "The plant no longer needs backups"
         },
         {
           "id": "b",
-          "text": "Edge devices never need security patches"
+          "text": "The decision keeps working when the wide area network (WAN) link fails"
         },
         {
           "id": "c",
-          "text": "Cloud storage becomes free of charge"
+          "text": "Edge devices never need security patches"
         },
         {
           "id": "d",
@@ -873,13 +873,13 @@
         },
         {
           "id": "e",
-          "text": "The plant no longer needs backups"
+          "text": "Cloud storage becomes free of charge"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
+        "b",
         "d"
       ]
     },
@@ -904,11 +904,11 @@
       "options": [
         {
           "id": "a",
-          "text": "The model runs on the newest graphics processing unit (GPU)"
+          "text": "The model takes the place of the plant's safety system when a trip is needed"
         },
         {
           "id": "b",
-          "text": "The model was tested against known normal and known fault cases"
+          "text": "Someone watches for drift when the process or its sensors change"
         },
         {
           "id": "c",
@@ -916,18 +916,18 @@
         },
         {
           "id": "d",
-          "text": "Someone watches for drift when the process or its sensors change"
+          "text": "The model runs on the newest graphics processing unit (GPU)"
         },
         {
           "id": "e",
-          "text": "The model replaces the plant's safety system for trips"
+          "text": "The model was tested against known normal and known fault cases"
         }
       ]
     },
     "answer": {
       "correct": [
         "b",
-        "d"
+        "e"
       ]
     },
     "explanation": "A model earns trust when it separates known good from known bad cases, and when its accuracy is watched as the process and sensors change. New hardware, public training data and replacing a safety system say nothing about accuracy, and a model must never take over a safety function.",

@@ -867,15 +867,15 @@
       "options": [
         {
           "id": "a",
-          "text": "A full name with a home address"
-        },
-        {
-          "id": "b",
           "text": "A product serial number"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "A mobile phone number"
+        },
+        {
+          "id": "c",
+          "text": "A full name with a home address"
         },
         {
           "id": "d",
@@ -889,7 +889,7 @@
     },
     "answer": {
       "correct": [
-        "a",
+        "b",
         "c"
       ]
     },
@@ -914,30 +914,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Store only a payment token"
-        },
-        {
-          "id": "b",
-          "text": "Keep the full card number for five years"
-        },
-        {
-          "id": "c",
           "text": "Let the payment provider hold the card data"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "Send card numbers to finance by email"
+        },
+        {
+          "id": "c",
           "text": "Copy card numbers into the reporting database"
         },
         {
+          "id": "d",
+          "text": "Store only a payment token"
+        },
+        {
           "id": "e",
-          "text": "Send card numbers to finance by email"
+          "text": "Keep the full card number for five years"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "d"
       ]
     },
     "explanation": "Storing only tokens and leaving the card data with the provider both shrink the systems that hold it. Long retention, reporting copies and email each add systems and people to the audit.",
@@ -961,7 +961,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The record type and its owner"
+          "text": "How long the record is kept"
         },
         {
           "id": "b",
@@ -969,11 +969,11 @@
         },
         {
           "id": "c",
-          "text": "How long the record is kept"
+          "text": "The name of the backup operator"
         },
         {
           "id": "d",
-          "text": "The name of the backup operator"
+          "text": "The record type and its owner"
         },
         {
           "id": "e",
@@ -984,7 +984,7 @@
     "answer": {
       "correct": [
         "a",
-        "c"
+        "d"
       ]
     },
     "explanation": "A schedule names what is kept, who owns it and for how long. Dashboard styling, the backup operator and the column count do not decide retention.",
@@ -1006,30 +1006,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Minimization of collected data"
+          "text": "Sale of personal data to third parties"
         },
         {
           "id": "b",
-          "text": "Indefinite storage of every record"
+          "text": "Minimization of collected data"
         },
         {
           "id": "c",
-          "text": "Accuracy of the stored data"
+          "text": "Indefinite storage of every record"
         },
         {
           "id": "d",
-          "text": "Open public access to all records"
+          "text": "Accuracy of the stored data"
         },
         {
           "id": "e",
-          "text": "Sale of personal data to third parties"
+          "text": "Open public access to all records"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "Minimization and accuracy are two of the regulation's principles for personal data. Storing everything forever, publishing it and selling it all conflict with the same rules.",

@@ -735,30 +735,30 @@
       "options": [
         {
           "id": "a",
-          "text": "The assets and processes the change will touch"
-        },
-        {
-          "id": "b",
           "text": "The technician's training history"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "The rollback plan and the test result"
         },
         {
+          "id": "c",
+          "text": "The office fire drill schedule"
+        },
+        {
           "id": "d",
-          "text": "The vendor's marketing brochure"
+          "text": "The assets and processes the change will touch"
         },
         {
           "id": "e",
-          "text": "The office fire drill schedule"
+          "text": "The vendor's marketing brochure"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "A reviewer needs to know what the change touches and how it will be undone if it fails, so those two belong in the request. Training history, a brochure and a drill schedule do not describe the change or its risk. Without scope and rollback, approval is a guess.",
@@ -780,29 +780,29 @@
       "options": [
         {
           "id": "a",
-          "text": "Replacing a failed indicator lamp with an identical spare"
+          "text": "Clearing a known fault with the vendor's documented reset"
         },
         {
           "id": "b",
-          "text": "Changing the logic of a safety instrumented function"
+          "text": "Replacing a failed indicator lamp with an identical spare"
         },
         {
           "id": "c",
-          "text": "Swapping a damaged network cable for the same type"
-        },
-        {
-          "id": "d",
           "text": "Updating firmware on the controller that holds a pressure loop"
         },
         {
+          "id": "d",
+          "text": "Changing the logic of a safety instrumented function"
+        },
+        {
           "id": "e",
-          "text": "Clearing a known fault with the vendor's documented reset"
+          "text": "Swapping a damaged network cable for the same type"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
+        "c",
         "d"
       ]
     },
@@ -827,30 +827,30 @@
       "options": [
         {
           "id": "a",
-          "text": "The crews who run the line"
+          "text": "The training vendor for the office staff"
         },
         {
           "id": "b",
-          "text": "Every employee in the company"
-        },
-        {
-          "id": "c",
           "text": "The supplier of the packaging film"
         },
         {
+          "id": "c",
+          "text": "The crews who run the line"
+        },
+        {
           "id": "d",
-          "text": "The process owner for the line"
+          "text": "Every employee in the company"
         },
         {
           "id": "e",
-          "text": "The training vendor for the office staff"
+          "text": "The process owner for the line"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "d"
+        "c",
+        "e"
       ]
     },
     "explanation": "The operators need the timing so they can stop and restart the line, and the process owner accepts the loss and the risk. A company-wide note, a film supplier and a training vendor are not affected by this stop. Tell the people who act on the information.",
@@ -876,26 +876,26 @@
         },
         {
           "id": "b",
-          "text": "The change touches a safety instrumented function"
-        },
-        {
-          "id": "c",
           "text": "The new version has never run on this controller model"
         },
         {
+          "id": "c",
+          "text": "The work will happen on the day shift"
+        },
+        {
           "id": "d",
-          "text": "The vendor is based in the same country"
+          "text": "The change touches a safety instrumented function"
         },
         {
           "id": "e",
-          "text": "The work will happen on the day shift"
+          "text": "The vendor is based in the same country"
         }
       ]
     },
     "answer": {
       "correct": [
         "b",
-        "c"
+        "d"
       ]
     },
     "explanation": "A safety function can shut the plant down or fail to, and an untested version on this model can behave in ways no one has seen, so both raise risk. Earlier approval, the vendor's location and the shift do not by themselves increase the effect of a failure.",

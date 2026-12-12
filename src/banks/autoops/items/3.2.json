@@ -1507,34 +1507,34 @@
       "options": [
         {
           "id": "a",
-          "text": "A dependency download timed out during a package mirror outage"
-        },
-        {
-          "id": "b",
-          "text": "A runner lost its network connection partway through the job"
-        },
-        {
-          "id": "c",
           "text": "A unit test fails because the code now returns a different value"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "A dependency download timed out during a package mirror outage"
+        },
+        {
+          "id": "c",
           "text": "The linter found an unused variable"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "The compiler reported a missing semicolon"
         },
         {
-          "id": "f",
+          "id": "e",
           "text": "A security scan found a critical vulnerability"
+        },
+        {
+          "id": "f",
+          "text": "A runner lost its network connection partway through the job"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "f"
       ]
     },
     "explanation": "Transient infrastructure faults often disappear on a second attempt, so a mirror timeout and a lost connection suit retries. A failing assertion, a lint finding, a compile error and a scan finding are deterministic and will fail again until the code changes.",
@@ -1556,19 +1556,19 @@
       "options": [
         {
           "id": "a",
-          "text": "The second job consumes a file that the first job produces"
-        },
-        {
-          "id": "b",
           "text": "The first job's result decides whether the second runs"
         },
         {
+          "id": "b",
+          "text": "Both jobs read the same source files and change nothing"
+        },
+        {
           "id": "c",
-          "text": "The two jobs run on runners with different operating systems"
+          "text": "The second job consumes a file that the first job produces"
         },
         {
           "id": "d",
-          "text": "Both jobs read the same source files and change nothing"
+          "text": "The two jobs run on runners with different operating systems"
         },
         {
           "id": "e",
@@ -1579,7 +1579,7 @@
     "answer": {
       "correct": [
         "a",
-        "b"
+        "c"
       ]
     },
     "explanation": "Sequencing is needed when one job needs the other's output or when its outcome gates the next. Different operating systems, shared read-only inputs and different durations do not create a dependency.",
@@ -1601,7 +1601,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Tune the rules to match the frameworks the project uses"
+          "text": "Stop publishing scan reports to developers"
         },
         {
           "id": "b",
@@ -1613,18 +1613,18 @@
         },
         {
           "id": "d",
-          "text": "Lower every rule to informational severity"
+          "text": "Tune the rules to match the frameworks the project uses"
         },
         {
           "id": "e",
-          "text": "Stop publishing scan reports to developers"
+          "text": "Lower every rule to informational severity"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "d"
       ]
     },
     "explanation": "Tuning rules and documenting reviewed suppressions remove noise while keeping an audit trail. Excluding the source, lowering all severities and hiding reports would also hide genuine findings.",
@@ -1646,7 +1646,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Pass credentials into the container at run time from a vault"
+          "text": "Add the token early in the build and delete it in a later layer"
         },
         {
           "id": "b",
@@ -1654,7 +1654,7 @@
         },
         {
           "id": "c",
-          "text": "Add the token early in the build and delete it in a later layer"
+          "text": "Pass credentials into the container at run time from a vault"
         },
         {
           "id": "d",
@@ -1668,8 +1668,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "Run-time injection and a build-time secret mount both keep the value out of the stored layers. A deleted token stays in the earlier layer, and `ENV` lines and a copied `.env` file are stored in the image.",
@@ -1695,26 +1695,26 @@
         },
         {
           "id": "b",
-          "text": "Duplicated code in the changed files stays below a set percentage"
-        },
-        {
-          "id": "c",
           "text": "The number of commits per day stays above a minimum"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "The repository stays under a fixed number of total lines"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "Each file begins with a header comment"
+        },
+        {
+          "id": "e",
+          "text": "Duplicated code in the changed files stays below a set percentage"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "e"
       ]
     },
     "explanation": "Complexity and duplication in changed code are direct quality measures. Commit frequency, total size and header comments say little about the quality of a change.",
@@ -1736,30 +1736,30 @@
       "options": [
         {
           "id": "a",
-          "text": "It can give a confident explanation that does not match the real cause"
+          "text": "It can analyze only logs from successful runs"
         },
         {
           "id": "b",
-          "text": "Logs sent out may expose secrets or personal data if not redacted"
+          "text": "It can give a confident explanation that does not match the real cause"
         },
         {
           "id": "c",
-          "text": "It cannot read text-based log files"
-        },
-        {
-          "id": "d",
           "text": "It must have the original source code deleted first"
         },
         {
+          "id": "d",
+          "text": "Logs sent out may expose secrets or personal data if not redacted"
+        },
+        {
           "id": "e",
-          "text": "It can analyze only logs from successful runs"
+          "text": "It cannot read text-based log files"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "d"
       ]
     },
     "explanation": "Plausible but wrong explanations need human verification, and sensitive content in logs needs redaction before leaving the organization. These tools are built to read text logs, need no change to the source code, and are most useful on failed runs.",
@@ -1783,15 +1783,15 @@
       "options": [
         {
           "id": "a",
-          "text": "A package job and the compile job whose output it bundles"
-        },
-        {
-          "id": "b",
           "text": "A smoke test and the staging deployment it checks"
         },
         {
+          "id": "b",
+          "text": "A license report job and a spell check of the docs"
+        },
+        {
           "id": "c",
-          "text": "A publish job and the signing job that makes its signature"
+          "text": "A package job and the compile job whose output it bundles"
         },
         {
           "id": "d",
@@ -1803,15 +1803,15 @@
         },
         {
           "id": "f",
-          "text": "A license report job and a spell check of the docs"
+          "text": "A publish job and the signing job that makes its signature"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b",
-        "c"
+        "c",
+        "f"
       ]
     },
     "explanation": "Each of the first three pairs has a later job that needs something the earlier job creates. The lint job and documentation build, the two separate suites and the license and spell checks share nothing and can run side by side.",

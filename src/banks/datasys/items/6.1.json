@@ -847,11 +847,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Compare the file hash with the manifest"
+          "text": "Load the rows, then look for errors"
         },
         {
           "id": "b",
-          "text": "Load the rows, then look for errors"
+          "text": "Rename the target table every night"
         },
         {
           "id": "c",
@@ -859,18 +859,18 @@
         },
         {
           "id": "d",
-          "text": "Drop the source table after the copy"
+          "text": "Compare the file hash with the manifest"
         },
         {
           "id": "e",
-          "text": "Rename the target table every night"
+          "text": "Drop the source table after the copy"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "d"
       ]
     },
     "explanation": "A hash check proves the file arrived intact, and a column check proves the feed still fits the staging table, so both stop bad data before it is written. Loading first and checking later puts the bad rows in the table. Dropping the source removes data that the next run needs, and renaming the target every night breaks every report that points at it.",
@@ -900,22 +900,22 @@
         },
         {
           "id": "c",
-          "text": "A shared `NFS` mount over the internet"
-        },
-        {
-          "id": "d",
           "text": "A public download `URL`"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "A managed file transfer service"
+        },
+        {
+          "id": "e",
+          "text": "A shared `NFS` mount over the internet"
         }
       ]
     },
     "answer": {
       "correct": [
         "b",
-        "e"
+        "d"
       ]
     },
     "explanation": "`SFTP` encrypts the session and its transfers can be logged, and a managed file transfer service adds scheduling and an audit record on top. Anonymous `FTP` sends the data in clear text. An `NFS` mount exposed to the internet shares a directory with the network, and a public `URL` gives no control over who downloads the files.",
@@ -942,7 +942,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A page layout change can break the parser"
+          "text": "It removes the need to follow the site's terms"
         },
         {
           "id": "b",
@@ -950,22 +950,22 @@
         },
         {
           "id": "c",
-          "text": "It removes the need to follow the site's terms"
+          "text": "A page layout change can break the parser"
         },
         {
           "id": "d",
-          "text": "It needs a parser for the page structure"
+          "text": "It always delivers a nested format"
         },
         {
           "id": "e",
-          "text": "It always delivers a nested format"
+          "text": "It needs a parser for the page structure"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "d"
+        "c",
+        "e"
       ]
     },
     "explanation": "A scraper reads the page structure, so it needs a parser and can break when the layout changes. It has no published contract of the kind an `API` gives, so it is the more fragile option. It never overrides the site's terms, and the result can be flat or nested depending on the page.",

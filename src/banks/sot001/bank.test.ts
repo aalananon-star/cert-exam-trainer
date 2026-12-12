@@ -14,11 +14,6 @@ const lessons = await shippedLessons(sot001Meta.code);
 // The lesson text and the command primer topics must pass the acronym list too, so every acronym they use must be on it and written out.
 describeShippedBank(sot001Meta, sot001Items, {
   extraText: [...lessons.map(lessonText), ...shownTopics(sot001Items).map(primerText)],
-  multiBias: {
-    positionMax: 0.8,
-    longestMax: 0.76,
-    why: 'Authored multi-answer keys sit first in most items and are the longest option in 75%; options are shuffled when shown. Rebalance when the items are next revised.',
-  },
 });
 
 // Every template holds at least 10 PBQs now, so no exception is recorded (the per-template target is the plain default).

@@ -761,7 +761,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A vendor support link into a line controller"
+          "text": "A phishing email sent to someone in the finance team"
         },
         {
           "id": "b",
@@ -769,22 +769,22 @@
         },
         {
           "id": "c",
-          "text": "A USB drive left in a meeting room"
+          "text": "A vendor support link into a line controller"
         },
         {
           "id": "d",
-          "text": "A QR code on the canteen wall"
+          "text": "A USB drive left in a meeting room"
         },
         {
           "id": "e",
-          "text": "A phishing email to the finance team"
+          "text": "A QR code on the canteen wall"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "A vendor support link and a staff VPN account both give a person a session from outside the plant, which is remote access. A drive, a printed code and an email reach an asset or a person by other paths and do not by themselves open a remote session.",
@@ -810,19 +810,19 @@
       "options": [
         {
           "id": "a",
-          "text": "An engineer copies process files to a personal drive before leaving"
-        },
-        {
-          "id": "b",
-          "text": "A supervisor turns off audit logging for the night shift"
-        },
-        {
-          "id": "c",
           "text": "A technician types a set point one decimal place wrong"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "A fitter plugs a network cable into the wrong port"
+        },
+        {
+          "id": "c",
+          "text": "A supervisor turns off audit logging for the night shift"
+        },
+        {
+          "id": "d",
+          "text": "An engineer copies process files to a personal drive before leaving"
         },
         {
           "id": "e",
@@ -832,8 +832,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "d"
       ]
     },
     "explanation": "Copying files out before leaving and turning off logging both serve a hidden purpose, which fits an intentional insider. A wrong set point, a wrong port and a forgotten badge are common mistakes with no gain for the person, so they fit an accidental insider.",
@@ -859,26 +859,26 @@
         },
         {
           "id": "b",
-          "text": "A fake tower that nearby phones attach to"
-        },
-        {
-          "id": "c",
           "text": "A QR code that opens a fake portal"
         },
         {
+          "id": "c",
+          "text": "A call that asks for a one-time code"
+        },
+        {
           "id": "d",
-          "text": "A USB drive with a firmware file"
+          "text": "A fake tower that nearby phones attach to"
         },
         {
           "id": "e",
-          "text": "A call that asks for a one-time code"
+          "text": "A USB drive with a firmware file"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "A moved SIM and a fake tower both act on the cellular link a phone or a modem uses, so they are cell-based vectors. A printed code, a drive and a voice call use other paths, and the call that asks for a one-time code is vishing rather than a cellular attack.",
@@ -904,15 +904,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The gateway address resolves to a different hardware address twice in one day"
+          "text": "The historian disk is nearly full"
         },
         {
           "id": "b",
-          "text": "Two different addresses answer to the same hardware address"
+          "text": "The plant clock drifts by three seconds a day"
         },
         {
           "id": "c",
-          "text": "The historian disk is nearly full"
+          "text": "Two different addresses answer to the same hardware address"
         },
         {
           "id": "d",
@@ -920,14 +920,14 @@
         },
         {
           "id": "e",
-          "text": "The plant clock drifts by three seconds a day"
+          "text": "The gateway address resolves to a different hardware address twice in one day"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "e"
       ]
     },
     "explanation": "A gateway that changes hardware address, and two addresses that claim one hardware address, both mean someone answers for another host, which is an on-path attack. Disk space, a printer and clock drift are separate faults and none of them changes who answers for an address.",

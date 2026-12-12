@@ -1242,31 +1242,31 @@
         },
         {
           "id": "b",
-          "text": "The requested host name appears in the certificate"
-        },
-        {
-          "id": "c",
           "text": "The certificate was issued in the client's own country"
         },
         {
-          "id": "d",
-          "text": "The chain leads to a CA that the client trusts"
+          "id": "c",
+          "text": "The requested host name appears in the certificate"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "The current date falls inside the validity period"
         },
         {
-          "id": "f",
+          "id": "e",
           "text": "The server's private key is sent to the client for comparison"
+        },
+        {
+          "id": "f",
+          "text": "The chain leads to a CA that the client trusts"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
+        "c",
         "d",
-        "e"
+        "f"
       ]
     },
     "explanation": "A client confirms that the certificate covers the host name it requested, that the chain ends at a CA in its trust store, and that today falls inside the validity dates. Response time and the issuing country play no part, and a private key is never sent to a client.",
@@ -1290,7 +1290,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Store it in a shared backend with encryption at rest"
+          "text": "Delete it after each run so that no copy remains"
         },
         {
           "id": "b",
@@ -1298,22 +1298,22 @@
         },
         {
           "id": "c",
-          "text": "Email a copy to each reviewer before every apply"
+          "text": "Store it in a shared backend with encryption at rest"
         },
         {
           "id": "d",
-          "text": "Limit read access to the people and jobs that run applies"
+          "text": "Email a copy to each reviewer before every apply"
         },
         {
           "id": "e",
-          "text": "Delete it after each run so that no copy remains"
+          "text": "Limit read access to the people and jobs that run applies"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "d"
+        "c",
+        "e"
       ]
     },
     "explanation": "Encrypted shared storage and tight read access keep secrets in the state away from people who do not need them. A public repository and emailed copies spread them, and deleting the state after each run loses the record of which real resources exist.",
@@ -1335,34 +1335,34 @@
       "options": [
         {
           "id": "a",
-          "text": "Delete the report and wait for the next scheduled check"
-        },
-        {
-          "id": "b",
-          "text": "Reapply the declared configuration to restore the intended values"
-        },
-        {
-          "id": "c",
-          "text": "Rename the drifted resources so they no longer match"
-        },
-        {
-          "id": "d",
           "text": "Turn off the configuration comparison job for the affected systems"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "Restart the affected systems to clear the difference"
+        },
+        {
+          "id": "c",
           "text": "Change the declared configuration to adopt the live values"
         },
         {
+          "id": "d",
+          "text": "Delete the report and wait for the next scheduled check"
+        },
+        {
+          "id": "e",
+          "text": "Rename the drifted resources so they no longer match"
+        },
+        {
           "id": "f",
-          "text": "Restart the affected systems to clear the difference"
+          "text": "Reapply the declared configuration to restore the intended values"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "e"
+        "c",
+        "f"
       ]
     },
     "explanation": "Drift is closed either by pushing the declared values back onto the system or by accepting the live values into the declaration. Deleting the report, renaming resources, disabling the comparison and restarting systems all leave the live settings and the declaration different.",
@@ -1384,15 +1384,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Allow TCP 5432 from `10.0.2.0/24`"
-        },
-        {
-          "id": "b",
           "text": "Allow TCP 5432 from `0.0.0.0/0`"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "Allow all TCP ports from `10.0.2.0/24`"
+        },
+        {
+          "id": "c",
+          "text": "Allow TCP 22 from `0.0.0.0/0`"
         },
         {
           "id": "d",
@@ -1400,14 +1400,14 @@
         },
         {
           "id": "e",
-          "text": "Allow TCP 22 from `0.0.0.0/0`"
+          "text": "Allow TCP 5432 from `10.0.2.0/24`"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "d"
+        "d",
+        "e"
       ]
     },
     "explanation": "Least privilege here means one source, one port, and a default deny for the rest. Opening 5432 to every address, opening every port to the app subnet, and allowing remote login from anywhere each grant more than the application needs.",
@@ -1439,7 +1439,7 @@
         },
         {
           "id": "c",
-          "text": "Probe a lightweight path that exercises the service's dependencies"
+          "text": "Remove an instance after a single slow reply"
         },
         {
           "id": "d",
@@ -1447,7 +1447,7 @@
         },
         {
           "id": "e",
-          "text": "Remove an instance after a single slow reply"
+          "text": "Probe a lightweight path that exercises the service's dependencies"
         },
         {
           "id": "f",
@@ -1457,7 +1457,7 @@
     },
     "answer": {
       "correct": [
-        "c",
+        "e",
         "f"
       ]
     },
@@ -1484,15 +1484,15 @@
         },
         {
           "id": "b",
-          "text": "Subnets double the number of usable addresses in the network"
+          "text": "Tiers in separate subnets automatically encrypt their traffic"
         },
         {
           "id": "c",
-          "text": "Traffic between subnets no longer needs a router"
+          "text": "Subnets double the number of usable addresses in the network"
         },
         {
           "id": "d",
-          "text": "Tiers in separate subnets automatically encrypt their traffic"
+          "text": "Traffic between subnets no longer needs a router"
         },
         {
           "id": "e",

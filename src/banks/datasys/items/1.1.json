@@ -861,30 +861,30 @@
       "options": [
         {
           "id": "a",
-          "text": "A payroll run that must post or undo several table changes as one transaction"
+          "text": "A set of embeddings that users search by similarity"
         },
         {
           "id": "b",
-          "text": "A catalog whose items gain new optional fields every week"
-        },
-        {
-          "id": "c",
           "text": "An inventory report that joins stock, orders and suppliers"
         },
         {
+          "id": "c",
+          "text": "A catalog whose items gain new optional fields every week"
+        },
+        {
           "id": "d",
-          "text": "A feed of click events with a different shape for each page"
+          "text": "A payroll run that must post or undo several table changes as one transaction"
         },
         {
           "id": "e",
-          "text": "A set of embeddings that users search by similarity"
+          "text": "A feed of click events with a different shape for each page"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "Multi-table transactions and joins across several entities are the relational strengths. Fast-changing optional fields favour documents, per-page event shapes suit documents, and similarity search needs a vector index rather than either model.",
@@ -906,7 +906,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Document store"
+          "text": "Message queue store"
         },
         {
           "id": "b",
@@ -922,15 +922,15 @@
         },
         {
           "id": "e",
-          "text": "Message queue store"
+          "text": "Document store"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
         "b",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "Document, key-value and graph stores are three of the non-relational types that the objectives name. A spreadsheet is a file format, and a message queue moves events; neither is a database type in the objectives.",
@@ -952,30 +952,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Reading a whole order needs one fetch instead of five joins"
+          "text": "Storage always falls because repeated values are removed"
         },
         {
           "id": "b",
-          "text": "A value that appears in many orders must now be changed in every document that holds it"
-        },
-        {
-          "id": "c",
-          "text": "Foreign key checks between the documents are enforced by every document engine"
-        },
-        {
-          "id": "d",
           "text": "Every field must be declared before the first insert"
         },
         {
+          "id": "c",
+          "text": "Reading a whole order needs one fetch instead of five joins"
+        },
+        {
+          "id": "d",
+          "text": "Foreign key checks between the documents are enforced by every document engine"
+        },
+        {
           "id": "e",
-          "text": "Storage always falls because repeated values are removed"
+          "text": "A value that appears in many orders must now be changed in every document that holds it"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "e"
       ]
     },
     "explanation": "One document reads as one unit, which removes the joins for a whole order. Because values such as a customer name are now copied into each document, a change must reach every copy. Foreign key checks between documents are not a given, documents need no declared fields, and repeated values and field names can raise storage use.",
@@ -997,23 +997,23 @@
       "options": [
         {
           "id": "a",
-          "text": "Structured data cannot be stored in a document store"
+          "text": "Every document whose fields are named is structured data"
         },
         {
           "id": "b",
-          "text": "Semistructured data has a known shape with optional or varying fields"
-        },
-        {
-          "id": "c",
-          "text": "Unstructured data must be loaded into fixed columns first"
-        },
-        {
-          "id": "d",
           "text": "Images and audio files are unstructured data"
         },
         {
+          "id": "c",
+          "text": "Structured data cannot be stored in a document store"
+        },
+        {
+          "id": "d",
+          "text": "Semistructured data has a known shape with optional or varying fields"
+        },
+        {
           "id": "e",
-          "text": "Every document whose fields are named is structured data"
+          "text": "Unstructured data must be loaded into fixed columns first"
         }
       ]
     },

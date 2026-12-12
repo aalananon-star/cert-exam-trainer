@@ -779,30 +779,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Copying a fixed report to a portal every morning"
+          "text": "Grouping free-text support tickets by the topic they describe"
         },
         {
           "id": "b",
-          "text": "Predicting which customers will leave"
-        },
-        {
-          "id": "c",
           "text": "Moving files into folders by a fixed name pattern"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Detecting unusual network traffic"
         },
         {
+          "id": "d",
+          "text": "Copying a fixed report to a portal every morning"
+        },
+        {
           "id": "e",
-          "text": "Grouping support tickets by topic"
+          "text": "Predicting which customers will leave"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "A fixed report copy and a name-pattern file move follow stated rules, so a bot can do them exactly. Prediction, anomaly detection and topic grouping depend on patterns learned from examples.",
@@ -824,30 +824,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Require a citation for each factual claim"
+          "text": "Use a longer prompt with no sources"
         },
         {
           "id": "b",
-          "text": "Show the retrieved passages next to the answer"
-        },
-        {
-          "id": "c",
           "text": "Raise the sampling temperature"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Remove the document store"
         },
         {
+          "id": "d",
+          "text": "Show the retrieved passages next to the answer"
+        },
+        {
           "id": "e",
-          "text": "Use a longer prompt with no sources"
+          "text": "Require a citation for each factual claim"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "d",
+        "e"
       ]
     },
     "explanation": "A required citation makes every claim traceable, and visible passages let the reader check the basis. More temperature adds variation, and removing the store or the sources leaves the answer ungrounded.",
@@ -869,19 +869,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Answers quote a price list that changed last quarter"
-        },
-        {
-          "id": "b",
-          "text": "Answers take longer than a minute to arrive"
-        },
-        {
-          "id": "c",
           "text": "Products added last week are missing from the answers"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "Answers quote a price list that changed last quarter"
+        },
+        {
+          "id": "c",
           "text": "The model refuses an unsafe request"
+        },
+        {
+          "id": "d",
+          "text": "Answers take longer than a full minute to arrive on screen"
         },
         {
           "id": "e",
@@ -892,7 +892,7 @@
     "answer": {
       "correct": [
         "a",
-        "c"
+        "b"
       ]
     },
     "explanation": "Old prices and missing new products both show that the source or the index predates the change. Slow replies, a refusal and a scrolling window are unrelated to the age of the data.",
@@ -914,30 +914,30 @@
       "options": [
         {
           "id": "a",
-          "text": "pandas for cleaning tabular data"
+          "text": "An R package for web page layout"
         },
         {
           "id": "b",
-          "text": "Tidyverse for Python unit tests"
+          "text": "pandas for cleaning tabular data"
         },
         {
           "id": "c",
-          "text": "scikit-learn for training a classifier"
-        },
-        {
-          "id": "d",
           "text": "NumPy for managing user sessions"
         },
         {
+          "id": "d",
+          "text": "scikit-learn for training a classifier"
+        },
+        {
           "id": "e",
-          "text": "An R package for web page layout"
+          "text": "Tidyverse for Python unit tests"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "pandas is built for tabular cleaning and scikit-learn for model training. Tidyverse is an R collection, NumPy handles numeric arrays rather than sessions, and an R package is not a layout tool.",

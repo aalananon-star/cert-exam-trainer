@@ -1084,19 +1084,19 @@
       "options": [
         {
           "id": "a",
-          "text": "The host name and port"
-        },
-        {
-          "id": "b",
           "text": "The database name"
         },
         {
+          "id": "b",
+          "text": "The host name and port"
+        },
+        {
           "id": "c",
-          "text": "The backup schedule"
+          "text": "The index names"
         },
         {
           "id": "d",
-          "text": "The index names"
+          "text": "The backup schedule"
         },
         {
           "id": "e",
@@ -1133,7 +1133,7 @@
         },
         {
           "id": "b",
-          "text": "A second name server for the zone"
+          "text": "A longer password policy"
         },
         {
           "id": "c",
@@ -1141,18 +1141,18 @@
         },
         {
           "id": "d",
-          "text": "A longer password policy"
+          "text": "A nightly full backup"
         },
         {
           "id": "e",
-          "text": "A nightly full backup"
+          "text": "A second name server for the zone"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "e"
       ]
     },
     "explanation": "Two servers behind a balancer and a second resolver each remove a place where the whole path would stop. A larger disk, a longer password and a backup do not add a second working component to the path.",
@@ -1174,19 +1174,19 @@
       "options": [
         {
           "id": "a",
-          "text": "It cannot be reached directly from the internet"
+          "text": "It removes the need for authentication"
         },
         {
           "id": "b",
-          "text": "Only the application tier can open the port"
-        },
-        {
-          "id": "c",
           "text": "It makes every query run faster"
         },
         {
+          "id": "c",
+          "text": "Only the application tier can open the port"
+        },
+        {
           "id": "d",
-          "text": "It removes the need for authentication"
+          "text": "It cannot be reached directly from the internet"
         },
         {
           "id": "e",
@@ -1196,8 +1196,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "d"
       ]
     },
     "explanation": "A private subnet has no inbound route from the internet and lets a rule admit only the application tier. It does not change query speed, replace authentication or shrink backups.",
@@ -1219,7 +1219,7 @@
       "options": [
         {
           "id": "a",
-          "text": "That the port accepts a connection"
+          "text": "That the backup job ran"
         },
         {
           "id": "b",
@@ -1227,11 +1227,11 @@
         },
         {
           "id": "c",
-          "text": "That the disk is half full"
+          "text": "That the data disk is no more than half full"
         },
         {
           "id": "d",
-          "text": "That the backup job ran"
+          "text": "That the port accepts a connection"
         },
         {
           "id": "e",
@@ -1241,8 +1241,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "d"
       ]
     },
     "explanation": "A port check proves the listener is up, and a small query proves the engine can answer, so together they show the node can serve traffic. Disk usage, backup status and normalization are not measures of readiness.",

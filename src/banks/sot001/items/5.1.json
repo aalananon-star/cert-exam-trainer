@@ -406,13 +406,13 @@
     "payload": {
       "options": [
         { "id": "a", "text": "The firmware version on each device" },
-        { "id": "b", "text": "The colour of the device label" },
-        { "id": "c", "text": "The device model" },
-        { "id": "d", "text": "The number of operators on each shift" },
+        { "id": "b", "text": "The device model" },
+        { "id": "c", "text": "The number of operators on each shift" },
+        { "id": "d", "text": "The colour of the device label" },
         { "id": "e", "text": "The delivery date of the spare parts" }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": { "correct": ["a", "b"] },
     "explanation": "The advisory names a model and a firmware version, so the team needs both records to find the devices at risk. Label colour, operator count and spare delivery date do not say which device runs the affected software.",
     "acronyms": [],
     "searchTerm": "inventory firmware model advisory",
@@ -431,8 +431,8 @@
         { "id": "a", "text": "Passive capture of a copy of the plant traffic" },
         { "id": "b", "text": "A manual walkdown with the plant drawings" },
         { "id": "c", "text": "A scan of the public internet" },
-        { "id": "d", "text": "A count of the vendor invoices" },
-        { "id": "e", "text": "A survey of the office print queue" }
+        { "id": "d", "text": "A survey of the office print queue" },
+        { "id": "e", "text": "A count of the vendor invoices" }
       ]
     },
     "answer": { "correct": ["a", "b"] },
@@ -452,13 +452,13 @@
     "payload": {
       "options": [
         { "id": "a", "text": "The control loop gains a shorter cycle time" },
-        { "id": "b", "text": "A patch misses a device that nobody recorded" },
-        { "id": "c", "text": "The plant uses less electrical power" },
-        { "id": "d", "text": "The incident team cannot say which systems are affected" },
-        { "id": "e", "text": "The vendor stops charging for support" }
+        { "id": "b", "text": "The incident team cannot say which systems are affected" },
+        { "id": "c", "text": "A patch misses a device that nobody recorded" },
+        { "id": "d", "text": "The vendor stops charging for support" },
+        { "id": "e", "text": "The plant uses less electrical power" }
       ]
     },
-    "answer": { "correct": ["b", "d"] },
+    "answer": { "correct": ["b", "c"] },
     "explanation": "A device that no one recorded gets no patch, and without a map of assets the team cannot scope an incident. A short list changes no cycle time, power use or support fee, so those results do not follow from a poor inventory.",
     "acronyms": ["OT"],
     "searchTerm": "poor inventory missed device incident scope",
@@ -474,14 +474,14 @@
     "stem": "A remote terminal unit (RTU) leaves the plant. Which THREE tasks close its record safely?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Record the disposal method and the date in its entry" },
-        { "id": "b", "text": "Remove or disable its accounts and certificates" },
-        { "id": "c", "text": "Mark it retired and take it off the live list" },
+        { "id": "a", "text": "Mark it retired and take it off the live list" },
+        { "id": "b", "text": "Leave its owner name in place without change" },
+        { "id": "c", "text": "Remove or disable its accounts and certificates" },
         { "id": "d", "text": "Keep its network address open for a future use" },
-        { "id": "e", "text": "Leave its owner name in place without change" }
+        { "id": "e", "text": "Record the disposal method and the date in its entry" }
       ]
     },
-    "answer": { "correct": ["a", "b", "c"] },
+    "answer": { "correct": ["a", "c", "e"] },
     "explanation": "The record shows how and when the unit was disposed of, the accounts and certificates are closed, and the entry moves to the retired list, so nothing is left to reuse. An address left open or an owner left in place keeps a live thread to a device that no longer exists.",
     "acronyms": ["RTU"],
     "searchTerm": "RTU decommission close record",

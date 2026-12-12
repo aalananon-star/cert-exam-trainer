@@ -776,30 +776,30 @@
       "options": [
         {
           "id": "a",
-          "text": "It has no built-in authentication of the sender"
-        },
-        {
-          "id": "b",
-          "text": "It exists in a serial form and a form that runs over Ethernet"
-        },
-        {
-          "id": "c",
           "text": "It encrypts every request with a shared key"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "It works only over wireless links"
         },
         {
-          "id": "e",
+          "id": "c",
           "text": "It requires a certificate on every controller"
+        },
+        {
+          "id": "d",
+          "text": "It exists in a serial form and a form that runs over Ethernet"
+        },
+        {
+          "id": "e",
+          "text": "It has no built-in authentication of the sender"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "d",
+        "e"
       ]
     },
     "explanation": "Modbus has a serial form, Modbus RTU, and an Ethernet form, Modbus TCP, and neither checks who sent a request. It has no encryption, it does not need certificates, and it is not limited to wireless links.",
@@ -824,30 +824,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Modbus RTU"
-        },
-        {
-          "id": "b",
-          "text": "EtherNet/IP"
-        },
-        {
-          "id": "c",
-          "text": "Profinet"
-        },
-        {
-          "id": "d",
           "text": "`RS-485`"
         },
         {
+          "id": "b",
+          "text": "Profinet"
+        },
+        {
+          "id": "c",
+          "text": "VHF voice radio"
+        },
+        {
+          "id": "d",
+          "text": "EtherNet/IP"
+        },
+        {
           "id": "e",
-          "text": "VHF radio"
+          "text": "Modbus RTU"
         }
       ]
     },
     "answer": {
       "correct": [
         "b",
-        "c"
+        "d"
       ]
     },
     "explanation": "EtherNet/IP and Profinet are both industrial Ethernet protocols used for control traffic. Modbus RTU and `RS-485` are serial, and VHF radio is a wireless medium.",
@@ -873,30 +873,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Profibus"
+          "text": "`RS-232`"
         },
         {
           "id": "b",
-          "text": "802.15.4"
+          "text": "Profibus"
         },
         {
           "id": "c",
-          "text": "EtherCAT"
+          "text": "802.15.4"
         },
         {
           "id": "d",
-          "text": "VSAT"
+          "text": "EtherCAT"
         },
         {
           "id": "e",
-          "text": "`RS-232`"
+          "text": "VSAT"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "c",
+        "e"
       ]
     },
     "explanation": "802.15.4 is a short-range wireless standard and VSAT is a satellite link, so both are wireless. Profibus, EtherCAT and `RS-232` all need a cable.",
@@ -921,19 +921,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Sessions can be encrypted and authenticated with certificates"
-        },
-        {
-          "id": "b",
           "text": "The server runs on Linux as well as Windows"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "The plant no longer needs any network segmentation"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Every controller can drop its own access control"
+        },
+        {
+          "id": "d",
+          "text": "Sessions can be encrypted and authenticated with certificates"
         },
         {
           "id": "e",
@@ -944,7 +944,7 @@
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "OPC UA secures sessions with certificates and encryption, and it is platform independent, so a Linux server is supported. It does not remove the need for segmentation, controller access control or addressing; those remain part of the design.",

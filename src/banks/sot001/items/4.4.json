@@ -751,11 +751,11 @@
       "options": [
         {
           "id": "a",
-          "text": "The agent's scan can delay the control loop past its cycle time"
+          "text": "The agent removes the need for a host firewall"
         },
         {
           "id": "b",
-          "text": "The agent can change the controller's network address"
+          "text": "The agent stops the controller from reading its inputs"
         },
         {
           "id": "c",
@@ -763,18 +763,18 @@
         },
         {
           "id": "d",
-          "text": "The agent stops the controller from reading its inputs"
+          "text": "The agent can change the controller's network address"
         },
         {
           "id": "e",
-          "text": "The agent removes the need for a host firewall"
+          "text": "The agent's scan can delay the control loop past its cycle time"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "The two real limits are timing and support: a heavy scan can break the control loop, and a legacy platform may have no compatible agent. An agent does not reassign addresses, does not stop the input path by design, and never replaces a host firewall.",
@@ -796,30 +796,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Restrict the laptop with a host firewall to the one device it supports"
-        },
-        {
-          "id": "b",
-          "text": "Give the laptop a static address in the controller subnet"
-        },
-        {
-          "id": "c",
           "text": "Scan the laptop with the plant anti-malware before it connects"
         },
         {
+          "id": "b",
+          "text": "Restrict the laptop with a host firewall to the one device it supports"
+        },
+        {
+          "id": "c",
+          "text": "Give the laptop a static address in the controller subnet"
+        },
+        {
           "id": "d",
-          "text": "Let the laptop keep its own unrestricted remote access tool"
+          "text": "Add the laptop to the controller's administrator group for as long as the visit lasts"
         },
         {
           "id": "e",
-          "text": "Add the laptop to the controller's administrator group for the visit"
+          "text": "Let the laptop keep its own unrestricted remote access tool"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "b"
       ]
     },
     "explanation": "A narrow host firewall limits where the laptop can go, and a scan before connection catches known malware on a machine the plant does not manage. A static address widens reach, a personal remote tool bypasses plant controls, and permanent administrator rights outlast the visit.",
@@ -841,7 +841,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A new unsigned service starts with the operating system"
+          "text": "Hardening settings no longer match the approved baseline"
         },
         {
           "id": "b",
@@ -849,15 +849,15 @@
         },
         {
           "id": "c",
-          "text": "Hardening settings no longer match the approved baseline"
+          "text": "A new unsigned service starts with the operating system"
         },
         {
           "id": "d",
-          "text": "The vendor tool takes longer to open a large project"
+          "text": "The mouse pointer speed was changed by the operator"
         },
         {
           "id": "e",
-          "text": "The mouse pointer speed was changed by the operator"
+          "text": "The vendor tool takes much longer than before to open a large project"
         }
       ]
     },
@@ -894,11 +894,11 @@
         },
         {
           "id": "c",
-          "text": "Grant administrator rights for a named task and a set time"
+          "text": "Record the network flows between the workstation and the controller"
         },
         {
           "id": "d",
-          "text": "Record the network flows between the workstation and the controller"
+          "text": "Grant administrator rights for a named task and a set time"
         },
         {
           "id": "e",
@@ -909,7 +909,7 @@
     "answer": {
       "correct": [
         "a",
-        "c"
+        "d"
       ]
     },
     "explanation": "EPM controls who holds administrator rights and for how long, so it removes standing rights and lifts them for a named task. An application allow list, flow records and patch scheduling are separate controls, though they often work alongside EPM.",

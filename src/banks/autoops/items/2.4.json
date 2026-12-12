@@ -1247,11 +1247,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Review the branch protection rules on the code repository"
+          "text": "Confirm the agent can reach the server's check-in port"
         },
         {
           "id": "b",
-          "text": "Compare the agent host's clock with the server's time"
+          "text": "Review the branch protection rules on the code repository"
         },
         {
           "id": "c",
@@ -1259,18 +1259,18 @@
         },
         {
           "id": "d",
-          "text": "Confirm the agent can reach the server's check-in port"
+          "text": "Compare staging and production database schemas"
         },
         {
           "id": "e",
-          "text": "Compare staging and production database schemas"
+          "text": "Compare the agent host's clock with the server's time"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "a",
+        "e"
       ]
     },
     "explanation": "Clock drift can make the server reject signed requests or certificates, and an unreachable port stops the connection. Branch protection, build log verbosity and database schemas have no bearing on agent communication.",
@@ -1292,35 +1292,35 @@
       "options": [
         {
           "id": "a",
-          "text": "An environment variable the code needs is unset"
-        },
-        {
-          "id": "b",
-          "text": "The log level in the configuration is set to debug"
-        },
-        {
-          "id": "c",
-          "text": "The configuration path passed at launch is wrong"
-        },
-        {
-          "id": "d",
-          "text": "Old log files from the last release remain on disk"
-        },
-        {
-          "id": "e",
           "text": "Another process already holds the listening port"
         },
         {
-          "id": "f",
+          "id": "b",
+          "text": "Old log files from the last release remain on disk"
+        },
+        {
+          "id": "c",
+          "text": "The log level in the configuration is set to debug"
+        },
+        {
+          "id": "d",
           "text": "The deployment ran outside business hours"
+        },
+        {
+          "id": "e",
+          "text": "The configuration path passed at launch is wrong"
+        },
+        {
+          "id": "f",
+          "text": "An environment variable the code needs is unset"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c",
-        "e"
+        "e",
+        "f"
       ]
     },
     "explanation": "A missing variable, a wrong configuration path and a port already in use each stop a process during start-up. A debug log level, old log files and the time of the deployment do not stop the process from running.",
@@ -1342,19 +1342,19 @@
       "options": [
         {
           "id": "a",
-          "text": "The certificate's end date has passed"
-        },
-        {
-          "id": "b",
-          "text": "The certificate was issued less than a day ago"
-        },
-        {
-          "id": "c",
           "text": "The certificate name does not match the requested host"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "The certificate covers several host names"
+        },
+        {
+          "id": "c",
+          "text": "The certificate's end date has passed"
+        },
+        {
+          "id": "d",
+          "text": "The certificate was issued less than a day ago"
         },
         {
           "id": "e",
@@ -1387,30 +1387,30 @@
       "options": [
         {
           "id": "a",
-          "text": "`{\"retries\": [1, 2]}`"
-        },
-        {
-          "id": "b",
           "text": "`{\"retries\": 3,}`"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "`{\"retries\": null}`"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "`{\"retries\": true}`"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "`{retries: 3}`"
+        },
+        {
+          "id": "e",
+          "text": "`{\"retries\": [1, 2]}`"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "e"
+        "a",
+        "d"
       ]
     },
     "explanation": "A comma after the last member and an unquoted member name both break the JSON grammar. Arrays, `null` and `true` are valid values.",
@@ -1434,19 +1434,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Ending a line with a space and a `#` comment"
+          "text": "Indenting two sibling keys by different amounts"
         },
         {
           "id": "b",
-          "text": "Quoting a string value with double quotes"
-        },
-        {
-          "id": "c",
           "text": "Indenting a nested key with a tab character"
         },
         {
+          "id": "c",
+          "text": "Quoting a string value with double quotes"
+        },
+        {
           "id": "d",
-          "text": "Indenting two sibling keys by different amounts"
+          "text": "Ending a line with a space and a `#` comment"
         },
         {
           "id": "e",
@@ -1456,8 +1456,8 @@
     },
     "answer": {
       "correct": [
-        "c",
-        "d"
+        "a",
+        "b"
       ]
     },
     "explanation": "YAML does not allow tabs for indentation, and siblings must line up. Trailing comments, quoted strings and dash-prefixed list items are all ordinary YAML.",
@@ -1481,7 +1481,7 @@
       "options": [
         {
           "id": "a",
-          "text": "`404 Not Found`"
+          "text": "`401 Unauthorized`"
         },
         {
           "id": "b",
@@ -1489,7 +1489,7 @@
         },
         {
           "id": "c",
-          "text": "`401 Unauthorized`"
+          "text": "`422 Unprocessable Content`"
         },
         {
           "id": "d",
@@ -1497,7 +1497,7 @@
         },
         {
           "id": "e",
-          "text": "`422 Unprocessable Content`"
+          "text": "`404 Not Found`"
         }
       ]
     },

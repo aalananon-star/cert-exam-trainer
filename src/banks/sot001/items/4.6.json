@@ -752,30 +752,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Verify that the requester is who they claim to be"
+          "text": "Set the firewall rules for the plant zone"
         },
         {
           "id": "b",
-          "text": "Approve or reject each certificate request"
-        },
-        {
-          "id": "c",
           "text": "Sign the certificate with the CA private key"
         },
         {
+          "id": "c",
+          "text": "Verify that the requester is who they claim to be"
+        },
+        {
           "id": "d",
-          "text": "Store every user's private key for safekeeping"
+          "text": "Keep a copy of every user's private key so that it is safe"
         },
         {
           "id": "e",
-          "text": "Set the firewall rules for the plant zone"
+          "text": "Approve or reject each certificate request"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "e"
       ]
     },
     "explanation": "The registration authority is the check before issuance: it proves the requester's identity and decides whether the request goes forward. The certificate authority signs, no one should hold another user's private key, and firewall rules belong to the network team.",
@@ -799,11 +799,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Keep each device password unique in a vault that checks it out and rotates it"
+          "text": "Turn off the HMI audit log to save disk space"
         },
         {
           "id": "b",
-          "text": "Move administrators to named directory accounts with audited sign-in"
+          "text": "Use one password for every HMI so staff memorize it once"
         },
         {
           "id": "c",
@@ -811,18 +811,18 @@
         },
         {
           "id": "d",
-          "text": "Use one password for every HMI so staff memorize it once"
+          "text": "Move administrators to named directory accounts with audited sign-in"
         },
         {
           "id": "e",
-          "text": "Turn off the HMI audit log to save disk space"
+          "text": "Keep each device password unique in a vault that checks it out and rotates it"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "d",
+        "e"
       ]
     },
     "explanation": "A vault with checkout and rotation removes the standing shared secret, and named directory accounts restore attribution. Posting the password spreads it further, one password for every device turns one leak into many, and turning off the log removes the evidence.",
@@ -846,11 +846,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Multifactor authentication (MFA) before any session starts"
+          "text": "A direct route from the internet to the plant"
         },
         {
           "id": "b",
-          "text": "Session recording tied to the named vendor engineer"
+          "text": "Multifactor authentication (MFA) before any session starts"
         },
         {
           "id": "c",
@@ -858,18 +858,18 @@
         },
         {
           "id": "d",
-          "text": "A direct route from the internet to the plant"
+          "text": "An account that never expires for repeat visits"
         },
         {
           "id": "e",
-          "text": "An account that never expires for repeat visits"
+          "text": "Session recording tied to the named vendor engineer"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "e"
       ]
     },
     "explanation": "MFA raises the cost of a stolen password, and recording tied to a named engineer makes each action attributable. An emailed shared password and a direct internet route weaken the path, and an account that never expires leaves access behind after the job.",
@@ -897,26 +897,26 @@
         },
         {
           "id": "b",
-          "text": "Plant accounts follow a different change and availability cycle"
+          "text": "Plant devices are technically unable to use a directory service of any kind"
         },
         {
           "id": "c",
-          "text": "Plant devices are unable to use any directory service"
+          "text": "Plant accounts follow a different change and availability cycle"
         },
         {
           "id": "d",
-          "text": "Business staff never need access to plant data"
+          "text": "Separation removes the need for a second factor"
         },
         {
           "id": "e",
-          "text": "Separation removes the need for a second factor"
+          "text": "Business staff never need access to plant data"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "c"
       ]
     },
     "explanation": "Separation limits the blast radius of an office compromise and lets plant accounts follow plant change windows and uptime needs. Many plant devices can use a directory, some staff do need plant data through controlled paths, and separation never removes the need for MFA.",

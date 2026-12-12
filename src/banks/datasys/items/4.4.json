@@ -881,7 +881,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Parameterized queries in the affected code path"
+          "text": "A database account with only the grants the feature needs"
         },
         {
           "id": "b",
@@ -893,7 +893,7 @@
         },
         {
           "id": "d",
-          "text": "A database account with only the grants the feature needs"
+          "text": "Parameterized queries in the affected code path"
         },
         {
           "id": "e",
@@ -903,8 +903,8 @@
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "a",
+        "b"
       ]
     },
     "explanation": "Hiding error text removes hints an attacker uses, and narrow grants cap what an injected statement can reach. Parameterized queries fix the flaw itself rather than limiting it, disabling the log destroys the evidence, and password length does not stop an injection that reuses an open session.",
@@ -928,7 +928,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Trust every request that comes from the internal network"
+          "text": "Keep one flat network for all workloads"
         },
         {
           "id": "b",
@@ -936,11 +936,11 @@
         },
         {
           "id": "c",
-          "text": "Keep one flat network for all workloads"
+          "text": "Give administrators permanent owner rights"
         },
         {
           "id": "d",
-          "text": "Give administrators permanent owner rights"
+          "text": "Trust every request that comes from the internal network"
         },
         {
           "id": "e",
@@ -983,7 +983,7 @@
         },
         {
           "id": "c",
-          "text": "A planned price change reflected in the records"
+          "text": "A planned and announced price change that the records now reflect"
         },
         {
           "id": "d",
@@ -1028,22 +1028,22 @@
         },
         {
           "id": "c",
-          "text": "Backup jobs stop on their own"
+          "text": "Encryption at rest turns itself off"
         },
         {
           "id": "d",
-          "text": "The attack surface stays wider than it needs to be"
+          "text": "Backup jobs stop on their own"
         },
         {
           "id": "e",
-          "text": "Encryption at rest turns itself off"
+          "text": "The attack surface stays wider than it needs to be"
         }
       ]
     },
     "answer": {
       "correct": [
         "b",
-        "d"
+        "e"
       ]
     },
     "explanation": "A missing fix leaves a published weakness that an attacker can use, and every extra reachable service adds to the surface. Patching has no effect on query speed in this sense, and it neither stops backups nor turns encryption off.",

@@ -743,30 +743,30 @@
       "options": [
         {
           "id": "a",
-          "text": "An endpoint agent that blocks unapproved drives"
+          "text": "A weekly firewall rule review"
         },
         {
           "id": "b",
-          "text": "A screen lock on the HMI"
-        },
-        {
-          "id": "c",
-          "text": "A device allow list kept by serial number"
-        },
-        {
-          "id": "d",
           "text": "A longer patch window each quarter"
         },
         {
+          "id": "c",
+          "text": "A screen lock on the HMI"
+        },
+        {
+          "id": "d",
+          "text": "An endpoint agent that blocks unapproved drives"
+        },
+        {
           "id": "e",
-          "text": "A weekly firewall rule review"
+          "text": "A device allow list kept by serial number"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "d",
+        "e"
       ]
     },
     "explanation": "The agent blocks a drive it does not know, and the serial allow list states which drives may connect at all. A screen lock protects the display, a patch window plans updates, and a firewall review covers network rules; none of them controls a drive.",
@@ -791,11 +791,11 @@
       "options": [
         {
           "id": "a",
-          "text": "It often runs an old operating system"
+          "text": "It is always encrypted at rest"
         },
         {
           "id": "b",
-          "text": "It is always encrypted at rest"
+          "text": "It often runs an old operating system"
         },
         {
           "id": "c",
@@ -803,13 +803,13 @@
         },
         {
           "id": "d",
-          "text": "It stays in the control room all year"
+          "text": "It stays inside the control room for the whole of the year"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
+        "b",
         "c"
       ]
     },
@@ -836,22 +836,22 @@
         },
         {
           "id": "b",
-          "text": "Approve changes to the firewall rules"
+          "text": "Patch the controllers each month"
         },
         {
           "id": "c",
-          "text": "Sanitize drives when they come back"
+          "text": "Approve changes to the firewall rules"
         },
         {
           "id": "d",
-          "text": "Patch the controllers each month"
+          "text": "Sanitize drives when they come back"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "d"
       ]
     },
     "explanation": "The custodian owns the drives, so the log and the cleaning of returned media are that person's work. Firewall approval and controller patching belong to the network and control teams.",
@@ -873,26 +873,26 @@
       "options": [
         {
           "id": "a",
-          "text": "Many drives fail the kiosk scan"
-        },
-        {
-          "id": "b",
           "text": "Fewer patches are installed this year"
         },
         {
+          "id": "b",
+          "text": "Patch windows are shorter than last year"
+        },
+        {
           "id": "c",
-          "text": "Drives turn up in cabinets with no label"
+          "text": "Many drives fail the kiosk scan"
         },
         {
           "id": "d",
-          "text": "Patch windows are shorter than last year"
+          "text": "Drives turn up in cabinets with no label"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "d"
       ]
     },
     "explanation": "A high failure rate and unlabelled drives both show that the rules are not working in practice. Patch counts and window length belong to the patch program, not to media handling.",

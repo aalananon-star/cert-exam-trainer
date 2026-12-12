@@ -13,11 +13,6 @@ const lessons = await shippedLessons(dataSysMeta.code);
 // The command primer topics shown for this bank must pass its acronym list too, and so must the lessons.
 describeShippedBank(dataSysMeta, dataSysItems, {
   extraText: [...lessons.map(lessonText), ...shownTopics(dataSysItems).map(primerText)],
-  multiBias: {
-    positionMax: 0.82,
-    longestMax: 0.66,
-    why: 'Authored multi-answer keys sit first in most items and are the longest option in 65%; options are shuffled when shown. Rebalance when the items are next revised.',
-  },
 });
 describeBankTargets(dataSysMeta, dataSysItems);
 describeShippedLessons(dataSysMeta, dataSysItems, lessons, { prefix: 'ds', perObjective: 3 });

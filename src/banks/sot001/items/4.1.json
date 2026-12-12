@@ -745,30 +745,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Run inspection on a passive copy of the traffic"
+          "text": "Send every log line to a cloud service as it happens"
         },
         {
           "id": "b",
-          "text": "Install a full-disk scanner on the controller"
-        },
-        {
-          "id": "c",
-          "text": "Set a fixed scan cycle and watch its timing"
-        },
-        {
-          "id": "d",
           "text": "Add a web browser to the HMI for operator email"
         },
         {
+          "id": "c",
+          "text": "Install a full-disk scanner on the controller"
+        },
+        {
+          "id": "d",
+          "text": "Run inspection on a passive copy of the traffic"
+        },
+        {
           "id": "e",
-          "text": "Send every log line to a cloud service as it happens"
+          "text": "Set a fixed scan cycle and watch its timing"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "d",
+        "e"
       ]
     },
     "explanation": "A passive copy keeps inspection out of the loop, and a fixed cycle with timing checks makes the response repeatable. A disk scanner on the controller, a browser on the HMI and a live log stream all take time from the loop or add new work to it.",
@@ -792,29 +792,29 @@
       "options": [
         {
           "id": "a",
-          "text": "The appliance adds no delay at all"
-        },
-        {
-          "id": "b",
-          "text": "The control loop responds late and a process trips"
-        },
-        {
-          "id": "c",
-          "text": "The plant uses less electrical power"
-        },
-        {
-          "id": "d",
           "text": "The appliance blocks a protocol the vendor system needs"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "The plant uses less electrical power"
+        },
+        {
+          "id": "c",
           "text": "The controller program rewrites itself"
+        },
+        {
+          "id": "d",
+          "text": "The control loop responds late and a process trips"
+        },
+        {
+          "id": "e",
+          "text": "The appliance adds no delay at all"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
+        "a",
         "d"
       ]
     },
@@ -837,15 +837,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Spare capacity that carries the load after a failure"
+          "text": "A failover that is tested, with a known recovery time"
         },
         {
           "id": "b",
-          "text": "A single path for all plant traffic"
+          "text": "Spare capacity that carries the load after a failure"
         },
         {
           "id": "c",
-          "text": "A failover that is tested, with a known recovery time"
+          "text": "A single path for all plant traffic"
         },
         {
           "id": "d",
@@ -853,14 +853,14 @@
         },
         {
           "id": "e",
-          "text": "One shared administrator account for every engineer"
+          "text": "One shared administrator account that every engineer signs in with"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c",
+        "b",
         "d"
       ]
     },
@@ -885,30 +885,30 @@
       "options": [
         {
           "id": "a",
-          "text": "There is no remote path for an attacker to reuse"
-        },
-        {
-          "id": "b",
-          "text": "The plant keeps running when the office network is down"
-        },
-        {
-          "id": "c",
-          "text": "It removes the need for backups"
-        },
-        {
-          "id": "d",
           "text": "It makes patching unnecessary"
         },
         {
-          "id": "e",
+          "id": "b",
           "text": "It removes the need for physical security"
+        },
+        {
+          "id": "c",
+          "text": "There is no remote path for an attacker to reuse"
+        },
+        {
+          "id": "d",
+          "text": "It removes the need for backups"
+        },
+        {
+          "id": "e",
+          "text": "The plant keeps running when the office network is down"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "e"
       ]
     },
     "explanation": "A stand-alone network removes the remote route an attacker could pivot through, and it keeps the plant independent of the office. It does not remove the need for backups, patching or physical security; those duties stay with the plant team.",
@@ -1256,30 +1256,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Compartmentalization, because a fault or breach stays inside one zone"
-        },
-        {
-          "id": "b",
-          "text": "Determinism, because each control loop keeps a fixed and predictable scan time"
-        },
-        {
-          "id": "c",
           "text": "Defense in depth, because an attacker meets several separate barriers"
         },
         {
+          "id": "b",
+          "text": "Compartmentalization, because a fault or breach stays inside one zone"
+        },
+        {
+          "id": "c",
+          "text": "Determinism, because each control loop keeps a fixed and predictable scan time"
+        },
+        {
           "id": "d",
-          "text": "Interoperability, because every zone uses the same protocol"
+          "text": "Endurance, because each zone can run for days without help"
         },
         {
           "id": "e",
-          "text": "Endurance, because each zone can run for days without help"
+          "text": "Interoperability, because every zone uses the same protocol"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "b"
       ]
     },
     "explanation": "Separate zones keep a fault or a breach inside one compartment, and a filtered conduit makes each crossing a controlled step, which is compartmentalization. An attacker must pass the zone boundary, the conduit filter and then the controls on each host in turn, so there are several independent barriers, which is defense in depth. Determinism is about predictable control timing, interoperability is about systems exchanging data, and endurance is about running through a long outage; zones and conduit filters do not provide those.",

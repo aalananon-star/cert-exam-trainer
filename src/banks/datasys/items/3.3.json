@@ -1095,30 +1095,30 @@
       "options": [
         {
           "id": "a",
-          "text": "`CREATE VIEW report_v AS SELECT id FROM orders;`"
-        },
-        {
-          "id": "b",
           "text": "`UPDATE orders SET status = 2;`"
         },
         {
-          "id": "c",
-          "text": "`ALTER TABLE orders ADD COLUMN note TEXT;`"
+          "id": "b",
+          "text": "`DELETE FROM orders WHERE id = 9;`"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "`SELECT * FROM orders;`"
         },
         {
+          "id": "d",
+          "text": "`ALTER TABLE orders ADD COLUMN note TEXT;`"
+        },
+        {
           "id": "e",
-          "text": "`DELETE FROM orders WHERE id = 9;`"
+          "text": "`CREATE VIEW report_v AS SELECT id FROM orders;`"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "d",
+        "e"
       ]
     },
     "explanation": "`CREATE VIEW` and `ALTER TABLE` change the structure of the database, which is what DDL covers. `UPDATE` and `DELETE` change rows and `SELECT` reads them, so all three are DML or query statements rather than definition statements.",
@@ -1143,19 +1143,19 @@
       "options": [
         {
           "id": "a",
-          "text": "It is calculated when a row is read"
-        },
-        {
-          "id": "b",
-          "text": "It takes storage in every row"
-        },
-        {
-          "id": "c",
           "text": "Its value always follows the current values of the columns in its expression"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "It is calculated when a row is read"
+        },
+        {
+          "id": "c",
           "text": "It must be the primary key of the table"
+        },
+        {
+          "id": "d",
+          "text": "It takes storage in every row"
         },
         {
           "id": "e",
@@ -1166,7 +1166,7 @@
     "answer": {
       "correct": [
         "a",
-        "c"
+        "b"
       ]
     },
     "explanation": "Without a persisted value, the engine evaluates the expression as rows are read, so the result always follows the columns it uses and takes no space in the row. A persisted column is the one that takes space, a computed column is not a key candidate here, and filtering on it is allowed.",
@@ -1192,11 +1192,11 @@
         },
         {
           "id": "b",
-          "text": "An equality filter names the leading index column"
+          "text": "A filter starts `LIKE` with a wildcard"
         },
         {
           "id": "c",
-          "text": "A filter starts `LIKE` with a wildcard"
+          "text": "A range filter names the leading index column"
         },
         {
           "id": "d",
@@ -1204,14 +1204,14 @@
         },
         {
           "id": "e",
-          "text": "A range filter names the leading index column"
+          "text": "An equality filter names the leading index column"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c",
+        "b",
         "d"
       ]
     },
@@ -1234,7 +1234,7 @@
       "options": [
         {
           "id": "a",
-          "text": "To remove duplicate values from the tables"
+          "text": "To keep a fixed historical snapshot"
         },
         {
           "id": "b",
@@ -1242,22 +1242,22 @@
         },
         {
           "id": "c",
-          "text": "To enforce referential integrity"
+          "text": "To reach first normal form"
         },
         {
           "id": "d",
-          "text": "To keep a fixed historical snapshot"
+          "text": "To enforce referential integrity"
         },
         {
           "id": "e",
-          "text": "To reach first normal form"
+          "text": "To remove duplicate values from the tables"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "a",
+        "b"
       ]
     },
     "explanation": "Denormalization copies values so reads need fewer joins, and a snapshot that must never change is a natural place for a fixed copy. Removing duplicates is the aim of normalization, referential integrity comes from keys, and first normal form forbids the repeating values that a denormalized design accepts.",

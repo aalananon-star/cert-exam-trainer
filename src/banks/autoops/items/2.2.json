@@ -265,7 +265,7 @@
       "options": [
         {
           "id": "a",
-          "text": "SSH, the Secure Shell protocol"
+          "text": "WinRM, the Windows Remote Management service"
         },
         {
           "id": "b",
@@ -273,11 +273,11 @@
         },
         {
           "id": "c",
-          "text": "WinRM, the Windows Remote Management service"
+          "text": "A syslog stream to a collector"
         },
         {
           "id": "d",
-          "text": "A syslog stream to a collector"
+          "text": "SSH, the Secure Shell protocol"
         },
         {
           "id": "e",
@@ -288,7 +288,7 @@
     "answer": {
       "correct": [
         "a",
-        "c"
+        "d"
       ]
     },
     "explanation": "SSH reaches Linux hosts and WinRM reaches Windows hosts, and both let a control node run commands remotely. A zone transfer copies name records, a syslog stream carries log lines, and a `cron` entry is local scheduling on one machine.",
@@ -476,15 +476,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The server needs no login credential for each managed host"
-        },
-        {
-          "id": "b",
           "text": "No extra software is installed on any of the managed hosts"
         },
         {
+          "id": "b",
+          "text": "The server needs no login credential for each managed host"
+        },
+        {
           "id": "c",
-          "text": "Each host can report whether it matches its desired state"
+          "text": "Changes reach every host at the same instant"
         },
         {
           "id": "d",
@@ -492,14 +492,14 @@
         },
         {
           "id": "e",
-          "text": "Changes reach every host at the same instant"
+          "text": "Each host can report whether it matches its desired state"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "e"
       ]
     },
     "explanation": "An agent proves its identity to the server with its own key or certificate, so the server never signs in to the hosts, and the agent can keep reporting whether its host matches the desired state. Agent-based management does require installed software, the server keeps every host's settings centrally, and hosts check in on their own schedule rather than all at once.",
@@ -761,11 +761,11 @@
       "options": [
         {
           "id": "a",
-          "text": "They converge on one state, so reapplying is safe"
+          "text": "A failed step must be guarded by an `if` check in the file"
         },
         {
           "id": "b",
-          "text": "Their steps run in the written order, from top to bottom"
+          "text": "They converge on one state, so reapplying is safe"
         },
         {
           "id": "c",
@@ -773,7 +773,7 @@
         },
         {
           "id": "d",
-          "text": "A failed step must be guarded by an `if` check in the file"
+          "text": "Their steps run in the written order, from top to bottom"
         },
         {
           "id": "e",
@@ -783,7 +783,7 @@
     },
     "answer": {
       "correct": [
-        "a",
+        "b",
         "c"
       ]
     },
@@ -806,31 +806,31 @@
       "options": [
         {
           "id": "a",
-          "text": "They are built from code on demand"
+          "text": "They are shared by every team for months"
         },
         {
           "id": "b",
-          "text": "They are destroyed after the test run or branch ends"
-        },
-        {
-          "id": "c",
           "text": "They keep long-lived data that staff patch by hand"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "They start from a known baseline each time"
         },
         {
+          "id": "d",
+          "text": "They are built from code on demand"
+        },
+        {
           "id": "e",
-          "text": "They are shared by every team for months"
+          "text": "They are destroyed after the test run or branch ends"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b",
-        "d"
+        "c",
+        "d",
+        "e"
       ]
     },
     "explanation": "Ephemeral environments are created from code, start from a known baseline and are removed when their purpose is done. Long-lived data patched by hand and months of shared use describe persistent environments.",
@@ -1055,30 +1055,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Consumers can fall behind or restart without losing messages"
-        },
-        {
-          "id": "b",
-          "text": "The producer waits for the consumer reply before it continues"
-        },
-        {
-          "id": "c",
           "text": "More workers can be added to share the load"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "The producer must know the address of each consumer"
         },
         {
-          "id": "e",
+          "id": "c",
           "text": "Messages are never delayed"
+        },
+        {
+          "id": "d",
+          "text": "Consumers can fall behind or restart without losing messages"
+        },
+        {
+          "id": "e",
+          "text": "The producer waits for the consumer reply before it continues"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "d"
       ]
     },
     "explanation": "A queue stores messages until they are handled, so consumers can restart or lag, and several workers can read from it to share the work. Waiting for a reply, tracking consumer addresses and zero delay are not what a queue provides; it decouples the two sides, so messages can wait until a consumer is ready.",
@@ -1300,11 +1300,11 @@
       "options": [
         {
           "id": "a",
-          "text": "A new file uploaded to object storage"
+          "text": "A new message arriving on a work queue"
         },
         {
           "id": "b",
-          "text": "A new message arriving on a work queue"
+          "text": "A local policy cache refreshing on a pull agent"
         },
         {
           "id": "c",
@@ -1312,18 +1312,18 @@
         },
         {
           "id": "d",
-          "text": "A foreground job finishing in an interactive shell"
+          "text": "A new file uploaded to object storage"
         },
         {
           "id": "e",
-          "text": "A local policy cache refreshing on a pull agent"
+          "text": "A foreground job finishing in an interactive shell"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "Functions are started by events such as an upload or a queued message. Saving a file in an editor, a shell job ending and an agent refreshing its cache are local happenings that do not raise a cloud event.",

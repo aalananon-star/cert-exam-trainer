@@ -907,30 +907,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Attacks that use the flaw are seen in the wild"
-        },
-        {
-          "id": "b",
-          "text": "The scanner was installed last year"
-        },
-        {
-          "id": "c",
-          "text": "The host is internet-facing and holds customer records"
-        },
-        {
-          "id": "d",
           "text": "The report runs to many pages"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "The host is internet-facing and holds customer records"
+        },
+        {
+          "id": "c",
           "text": "The analyst who ran the scan is on leave"
+        },
+        {
+          "id": "d",
+          "text": "Attacks that use the flaw are seen in the wild"
+        },
+        {
+          "id": "e",
+          "text": "The scanner was installed last year"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "Active attacks raise the chance of use, and an exposed host with valuable data raises the damage if it is used. The scanner's age, the report length and the analyst's leave say nothing about this finding's risk.",
@@ -952,30 +952,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Cloud security posture management"
-        },
-        {
-          "id": "b",
-          "text": "Password spraying"
-        },
-        {
-          "id": "c",
-          "text": "Source code review"
-        },
-        {
-          "id": "d",
           "text": "Shoulder surfing"
         },
         {
-          "id": "e",
+          "id": "b",
           "text": "Disk defragmentation"
+        },
+        {
+          "id": "c",
+          "text": "Password spraying"
+        },
+        {
+          "id": "d",
+          "text": "Source code review"
+        },
+        {
+          "id": "e",
+          "text": "Cloud security posture management"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "d",
+        "e"
       ]
     },
     "explanation": "Posture management and code review both look for weaknesses before they are used. Password spraying and shoulder surfing are attacks, and defragmentation is a disk maintenance task.",
@@ -999,15 +999,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Rescan the host and check the finding is gone"
+          "text": "Try the known attack against the patched host and see it fail"
         },
         {
           "id": "b",
-          "text": "Close the ticket at the end of the change window"
+          "text": "Lower the severity to low"
         },
         {
           "id": "c",
-          "text": "Try the known attack against the patched host and see it fail"
+          "text": "Close the ticket at the end of the change window"
         },
         {
           "id": "d",
@@ -1015,14 +1015,14 @@
         },
         {
           "id": "e",
-          "text": "Lower the severity to low"
+          "text": "Rescan the host and check the finding is gone"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "e"
       ]
     },
     "explanation": "A rescan and a controlled retry of the known attack both test the host itself. Closing on schedule assumes the fix worked, the vendor cannot change your finding, and lowering severity hides the result.",
@@ -1044,11 +1044,11 @@
       "options": [
         {
           "id": "a",
-          "text": "A published scope that names the systems in bounds"
+          "text": "Safe harbor for researchers who follow the rules"
         },
         {
           "id": "b",
-          "text": "A promise to pay for every report received"
+          "text": "A published scope that names the systems in bounds"
         },
         {
           "id": "c",
@@ -1056,23 +1056,23 @@
         },
         {
           "id": "d",
-          "text": "Safe harbor for researchers who follow the rules"
-        },
-        {
-          "id": "e",
           "text": "A list of internal staff passwords"
         },
         {
+          "id": "e",
+          "text": "A rule that no report is ever published, even after it is fixed"
+        },
+        {
           "id": "f",
-          "text": "A rule that no report is ever published"
+          "text": "A promise to pay for every report received"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c",
-        "d"
+        "b",
+        "c"
       ]
     },
     "explanation": "A scope tells researchers what they may test, a response time sets expectations, and safe harbor protects those who follow the rules. Paying for every report invites junk, a password list is a secret, and a ban on publication discourages careful research.",

@@ -871,11 +871,11 @@
       "options": [
         {
           "id": "a",
-          "text": "A standby node on separate storage in another zone"
+          "text": "A second database on the same disk"
         },
         {
           "id": "b",
-          "text": "Two application servers behind a load balancer"
+          "text": "A nightly full backup to the same array"
         },
         {
           "id": "c",
@@ -883,18 +883,18 @@
         },
         {
           "id": "d",
-          "text": "A nightly full backup to the same array"
+          "text": "A standby node on separate storage in another zone"
         },
         {
           "id": "e",
-          "text": "A second database on the same disk"
+          "text": "Two application servers behind a load balancer"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "d",
+        "e"
       ]
     },
     "explanation": "A standby with its own storage and a load-balanced pair each survive the loss of one part. A bigger server, a backup on the failing array, and a second database on the same disk all share the same failure.",
@@ -918,30 +918,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Higher commit latency for every write"
-        },
-        {
-          "id": "b",
-          "text": "Writes can stall when the link degrades"
-        },
-        {
-          "id": "c",
-          "text": "The local copy stops accepting reads"
-        },
-        {
-          "id": "d",
           "text": "The transaction log stops growing"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "Higher commit latency for every write"
+        },
+        {
+          "id": "c",
+          "text": "Writes can stall when the link degrades"
+        },
+        {
+          "id": "d",
           "text": "Indexes must be rebuilt after each commit"
+        },
+        {
+          "id": "e",
+          "text": "The local copy stops accepting reads"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "Each commit waits for the distant copy, so latency grows with the round trip, and a poor link holds commits open. Local reads continue, the log still grows, and indexes are maintained as usual.",
@@ -963,7 +963,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Its current lag behind the primary"
+          "text": "The brand of its network cable"
         },
         {
           "id": "b",
@@ -971,7 +971,7 @@
         },
         {
           "id": "c",
-          "text": "The brand of its network cable"
+          "text": "Its current lag behind the primary"
         },
         {
           "id": "d",
@@ -985,8 +985,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "Lag shows how much data a promoted copy could lose, and the replication mode sets that expectation. Cable branding, office furniture, and light colour do not describe the copy's state.",
@@ -1008,30 +1008,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Replication delay between the nodes"
+          "text": "The colour of the login page"
         },
         {
           "id": "b",
-          "text": "Health of the link between the sites"
-        },
-        {
-          "id": "c",
           "text": "The number of rows in the audit table"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "The version of the client spreadsheet"
         },
         {
+          "id": "d",
+          "text": "Health of the link between the sites"
+        },
+        {
           "id": "e",
-          "text": "The colour of the login page"
+          "text": "Replication delay between the nodes"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "d",
+        "e"
       ]
     },
     "explanation": "Delay and link health decide whether a takeover would lose data or fail, so both belong in monitoring. Row counts, spreadsheet versions, and page styling say nothing about the pair's readiness.",

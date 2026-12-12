@@ -1476,19 +1476,19 @@
       "options": [
         {
           "id": "a",
-          "text": "A missing colon after a `def` line"
+          "text": "A file path that does not exist"
         },
         {
           "id": "b",
-          "text": "A list index that is out of range"
-        },
-        {
-          "id": "c",
           "text": "An opening bracket with no matching closing bracket"
         },
         {
+          "id": "c",
+          "text": "A list index that is out of range"
+        },
+        {
           "id": "d",
-          "text": "A file path that does not exist"
+          "text": "A missing colon after a `def` line"
         },
         {
           "id": "e",
@@ -1502,8 +1502,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "A missing colon and an unclosed bracket are syntax errors, found when Python parses the file. An out-of-range index, a missing path, an absent key and a division by zero can only be detected while the code runs.",
@@ -1525,11 +1525,11 @@
       "options": [
         {
           "id": "a",
-          "text": "A `ZeroDivisionError` when `count` is `0`"
+          "text": "An unclosed quote in a PowerShell string"
         },
         {
           "id": "b",
-          "text": "A `FileNotFoundError` from opening a deleted log"
+          "text": "An `IndentationError` on an unindented `if` body"
         },
         {
           "id": "c",
@@ -1541,19 +1541,19 @@
         },
         {
           "id": "e",
-          "text": "An `IndentationError` on an unindented `if` body"
+          "text": "A `ZeroDivisionError` when `count` is `0`"
         },
         {
           "id": "f",
-          "text": "An unclosed quote in a PowerShell string"
+          "text": "A `FileNotFoundError` from opening a deleted log"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b",
-        "d"
+        "d",
+        "e",
+        "f"
       ]
     },
     "explanation": "Dividing by zero, opening a missing file and reading an absent key all fail while the program is running. A missing `fi`, a bad indent and an unclosed quote stop the script from being parsed.",
@@ -1579,11 +1579,11 @@
         },
         {
           "id": "b",
-          "text": "Stage the edited file with `git add`"
+          "text": "Force-push the branch to the remote"
         },
         {
           "id": "c",
-          "text": "Force-push the branch to the remote"
+          "text": "Stage the edited file with `git add`"
         },
         {
           "id": "d",
@@ -1598,7 +1598,7 @@
     "answer": {
       "correct": [
         "a",
-        "b"
+        "c"
       ]
     },
     "explanation": "The markers must be removed by editing the file, and `git add` marks the path as resolved. Pushing, deleting the other branch and compacting the repository are not steps of the resolution.",
@@ -1620,30 +1620,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Run `ssh -v` to see which keys the client offers"
-        },
-        {
-          "id": "b",
-          "text": "Compare the key fingerprint with the server account's keys"
-        },
-        {
-          "id": "c",
-          "text": "Regenerate the HTTPS personal access token"
-        },
-        {
-          "id": "d",
           "text": "Turn off TLS certificate verification in Git"
         },
         {
-          "id": "e",
+          "id": "b",
           "text": "Clear the local name-resolution cache"
+        },
+        {
+          "id": "c",
+          "text": "Compare the key fingerprint with the server account's keys"
+        },
+        {
+          "id": "d",
+          "text": "Regenerate the HTTPS personal access token"
+        },
+        {
+          "id": "e",
+          "text": "Run `ssh -v` to see which keys the client offers"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "e"
       ]
     },
     "explanation": "Verbose output shows which keys are offered, and the fingerprint comparison shows whether the server knows any of them. An HTTPS token, TLS verification and name caching are unrelated to SSH key matching.",
@@ -1673,7 +1673,7 @@
         },
         {
           "id": "b",
-          "text": "PowerShell `Set-StrictMode -Version Latest`"
+          "text": "PowerShell `$ErrorActionPreference = \"SilentlyContinue\"`"
         },
         {
           "id": "c",
@@ -1681,7 +1681,7 @@
         },
         {
           "id": "d",
-          "text": "PowerShell `$ErrorActionPreference = \"SilentlyContinue\"`"
+          "text": "PowerShell `Set-StrictMode -Version Latest`"
         },
         {
           "id": "e",
@@ -1692,7 +1692,7 @@
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "`set -u` and strict mode both flag a variable that was read before it was assigned. `set -x` traces commands, silencing errors hides them, and `set -f` disables wildcard expansion.",
@@ -1714,7 +1714,7 @@
       "options": [
         {
           "id": "a",
-          "text": "`git switch main`"
+          "text": "`git checkout 3f9a2c1`"
         },
         {
           "id": "b",
@@ -1722,7 +1722,7 @@
         },
         {
           "id": "c",
-          "text": "`git log --oneline`"
+          "text": "`git switch main`"
         },
         {
           "id": "d",
@@ -1730,14 +1730,14 @@
         },
         {
           "id": "e",
-          "text": "`git checkout 3f9a2c1`"
+          "text": "`git log --oneline`"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "Switching to an existing branch or creating a new one at the current commit attaches `HEAD` to a branch. Viewing the log only reads data, `restore --staged` only unstages files, and checking out a commit hash leaves `HEAD` detached.",
@@ -1763,11 +1763,11 @@
         },
         {
           "id": "b",
-          "text": "The token was revoked by its owner"
+          "text": "The working copy is in a detached `HEAD` state"
         },
         {
           "id": "c",
-          "text": "An old cached token is still being sent"
+          "text": "The token was revoked by its owner"
         },
         {
           "id": "d",
@@ -1775,15 +1775,15 @@
         },
         {
           "id": "e",
-          "text": "The working copy is in a detached `HEAD` state"
+          "text": "An old cached token is still being sent"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "Expired, revoked and stale cached credentials all fail the login. A merge conflict and a detached `HEAD` concern the local working copy and cannot affect a clone.",

@@ -920,15 +920,15 @@
       "options": [
         {
           "id": "a",
-          "text": "NetFlow records from a router"
+          "text": "A screenshot of a dashboard"
         },
         {
           "id": "b",
-          "text": "IPFIX records from a switch"
+          "text": "A packet capture file"
         },
         {
           "id": "c",
-          "text": "A packet capture file"
+          "text": "IPFIX records from a switch"
         },
         {
           "id": "d",
@@ -936,14 +936,14 @@
         },
         {
           "id": "e",
-          "text": "A screenshot of a dashboard"
+          "text": "NetFlow records from a router"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "e"
       ]
     },
     "explanation": "NetFlow and IPFIX both export summary records about conversations, such as addresses, ports and byte counts, without the payload. A capture file and a mirrored port both carry full packets, and a dashboard screenshot is a picture of results, not a data source.",
@@ -967,15 +967,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Raise the threshold so it fires after more events"
+          "text": "Disable logging on the source"
         },
         {
           "id": "b",
-          "text": "Suppress it for a known scheduled job"
+          "text": "Raise the threshold so it fires after more events"
         },
         {
           "id": "c",
-          "text": "Disable logging on the source"
+          "text": "Suppress it for a known scheduled job"
         },
         {
           "id": "d",
@@ -989,8 +989,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "A higher threshold and a suppression window for known-good activity both cut false positives while keeping the rule useful. Disabling logging or deleting the archive hides the evidence, and removing the owner leaves no one accountable for the rule.",
@@ -1012,30 +1012,30 @@
       "options": [
         {
           "id": "a",
-          "text": "It installs no software on the monitored host"
-        },
-        {
-          "id": "b",
           "text": "It uses remote interfaces and stored credentials"
         },
         {
-          "id": "c",
-          "text": "It needs a kernel driver on every host"
+          "id": "b",
+          "text": "It cannot collect performance data"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "It can only watch endpoint devices"
         },
         {
+          "id": "d",
+          "text": "It installs no software on the monitored host"
+        },
+        {
           "id": "e",
-          "text": "It cannot collect performance data"
+          "text": "It needs a kernel driver on every host"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "Agentless monitoring reaches a host through remote interfaces with stored credentials, so nothing is installed there. A kernel driver belongs to an agent, the approach works for servers and network devices as well as endpoints, and it does collect performance data.",
@@ -1065,19 +1065,19 @@
         },
         {
           "id": "c",
-          "text": "Retain events for later search"
+          "text": "Rotate every user password"
         },
         {
           "id": "d",
-          "text": "Sign the collector's code"
+          "text": "Retain events for later search"
         },
         {
           "id": "e",
-          "text": "Defragment the collector disk"
+          "text": "Sign the collector's code"
         },
         {
           "id": "f",
-          "text": "Rotate every user password"
+          "text": "Defragment the disk of the log collector"
         }
       ]
     },
@@ -1085,7 +1085,7 @@
       "correct": [
         "a",
         "b",
-        "c"
+        "d"
       ]
     },
     "explanation": "A log pipeline collects events, parses them into a common format and retains them for search, which is what a SIEM needs. Code signing, disk defragmentation and password rotation are useful tasks elsewhere but are not steps that move events into the SIEM.",

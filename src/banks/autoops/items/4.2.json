@@ -1340,23 +1340,23 @@
       "options": [
         {
           "id": "a",
-          "text": "A memory leak crashes the application during business hours"
-        },
-        {
-          "id": "b",
-          "text": "A database upgrade runs in a maintenance window announced a week earlier"
-        },
-        {
-          "id": "c",
           "text": "An expired certificate makes the site unreachable"
         },
         {
+          "id": "b",
+          "text": "A release is paused while the team reviews the change"
+        },
+        {
+          "id": "c",
+          "text": "A memory leak crashes the application during business hours"
+        },
+        {
           "id": "d",
-          "text": "A scheduled restart happens in the agreed overnight window"
+          "text": "A database upgrade runs in a maintenance window announced a week earlier"
         },
         {
           "id": "e",
-          "text": "A release is paused while the team reviews the change"
+          "text": "A scheduled restart happens in the agreed overnight window"
         }
       ]
     },
@@ -1385,7 +1385,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Minutes of downtime allowed in the window"
+          "text": "Hours that pass between two failures"
         },
         {
           "id": "b",
@@ -1393,22 +1393,22 @@
         },
         {
           "id": "c",
-          "text": "Percentage of monthly fees credited to customers in the window"
+          "text": "Minutes of downtime allowed in the window"
         },
         {
           "id": "d",
-          "text": "Number of on-call shifts each engineer covers"
+          "text": "Percentage of monthly fees credited to customers in the window"
         },
         {
           "id": "e",
-          "text": "Hours that pass between two failures"
+          "text": "Number of on-call shifts each engineer covers"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "An error budget is the failure an SLO allows, which can be stated as minutes of downtime or as a count of failed requests. A fee credit belongs to an SLA, on-call shifts are staffing, and the time between failures is MTBF.",
@@ -1434,19 +1434,19 @@
       "options": [
         {
           "id": "a",
-          "text": "People describe what happened candidly when they do not fear punishment"
-        },
-        {
-          "id": "b",
           "text": "Most causes sit in the system and the process, which can be fixed"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "Nobody outside the team needs to hear the outcome of the review"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Follow-up actions become optional once the review report is closed"
+        },
+        {
+          "id": "d",
+          "text": "People describe what happened candidly when they do not fear punishment"
         },
         {
           "id": "e",
@@ -1457,7 +1457,7 @@
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "A blameless review gets honest accounts and points at causes in the system and process that the team can change. Keeping the outcome private, making actions optional and skipping the timeline would weaken what the review is for.",
@@ -1479,30 +1479,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Probing from inside the provider's own network"
-        },
-        {
-          "id": "b",
-          "text": "Probing from several regions every minute"
-        },
-        {
-          "id": "c",
           "text": "Counting a slow or error response as a failed check"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "Publishing the method and the exclusions with the figure"
+        },
+        {
+          "id": "c",
           "text": "Counting full outages as downtime and ignoring partial errors"
         },
         {
+          "id": "d",
+          "text": "Probing from several regions every minute"
+        },
+        {
           "id": "e",
-          "text": "Publishing the method and the exclusions with the figure"
+          "text": "Probing from inside the provider's own network"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "d"
+        "c",
+        "e"
       ]
     },
     "explanation": "Probes inside the provider network miss routing and access problems that customers see, and ignoring partial errors leaves real harm out of the figure. Multi-region probes, strict failure rules and a published method make the figure more honest, not better looking.",
@@ -1528,26 +1528,26 @@
         },
         {
           "id": "b",
-          "text": "Hardware and dependencies can fail, so it cannot be guaranteed"
-        },
-        {
-          "id": "c",
-          "text": "It makes the SLA cheaper for the provider to run"
-        },
-        {
-          "id": "d",
           "text": "It cannot be measured with a probe"
         },
         {
-          "id": "e",
+          "id": "c",
+          "text": "Hardware and dependencies can fail, so it cannot be guaranteed"
+        },
+        {
+          "id": "d",
           "text": "It sets the mean time between failures to zero"
+        },
+        {
+          "id": "e",
+          "text": "It makes the SLA cheaper for the provider to run"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "c"
       ]
     },
     "explanation": "A 100% target leaves no allowance for failure or change, and real hardware and dependencies do fail. It does not lower cost, a probe can check it, and it does not set MTBF to zero.",
@@ -1572,15 +1572,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The 270-minute outage pulls the mean time to repair up to 75 minutes"
+          "text": "Each outage took about 75 minutes to repair"
         },
         {
           "id": "b",
-          "text": "The median of 11 minutes shows a typical repair better than the mean"
+          "text": "The mean and the median must agree"
         },
         {
           "id": "c",
-          "text": "Each outage took about 75 minutes to repair"
+          "text": "The median of 11 minutes shows a typical repair better than the mean"
         },
         {
           "id": "d",
@@ -1588,14 +1588,14 @@
         },
         {
           "id": "e",
-          "text": "The mean and the median must agree"
+          "text": "The 270-minute outage pulls the mean time to repair up to 75 minutes"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "e"
       ]
     },
     "explanation": "The mean is (8 + 10 + 12 + 270) / 4 = 75 minutes, pulled up by one long outage, while the median is (10 + 12) / 2 = 11 minutes and describes a typical repair. No outage took about 75 minutes, deleting data hides the problem, and the two measures do not have to agree.",

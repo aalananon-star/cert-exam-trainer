@@ -896,30 +896,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Its recovery point and recovery time"
-        },
-        {
-          "id": "b",
-          "text": "The owner who can authorise a failover"
-        },
-        {
-          "id": "c",
-          "text": "The colour scheme of its dashboard"
-        },
-        {
-          "id": "d",
           "text": "The version of its client library"
         },
         {
-          "id": "e",
+          "id": "b",
           "text": "The names of its former administrators"
+        },
+        {
+          "id": "c",
+          "text": "The owner who can authorise a failover"
+        },
+        {
+          "id": "d",
+          "text": "Its recovery point and recovery time"
+        },
+        {
+          "id": "e",
+          "text": "The colour scheme of its dashboard"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "d"
       ]
     },
     "explanation": "The entry needs the two targets so the team knows what to meet, and it needs the person who may declare a failover so the decision has an owner. Dashboard styling, a client library version, and former staff names do not drive recovery.",
@@ -943,11 +943,11 @@
       "options": [
         {
           "id": "a",
-          "text": "It names a server that was retired last year"
+          "text": "It is stored off site as well as on line"
         },
         {
           "id": "b",
-          "text": "Its steps cite a console that no longer exists"
+          "text": "It names a server that was retired last year"
         },
         {
           "id": "c",
@@ -959,14 +959,14 @@
         },
         {
           "id": "e",
-          "text": "It is stored off site as well as on line"
+          "text": "Its steps cite a console that no longer exists"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "e"
       ]
     },
     "explanation": "A plan that names retired servers or removed consoles cannot be followed, which is the mark of a stale document. A version number, stated targets, and an off-site copy are signs of good practice.",
@@ -990,30 +990,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Keep the standby loaded and applying logs continuously"
+          "text": "Move the plan document to a shared drive"
         },
         {
           "id": "b",
-          "text": "Script and rehearse the client switch"
-        },
-        {
-          "id": "c",
-          "text": "Add more full backups to the schedule"
-        },
-        {
-          "id": "d",
           "text": "Increase the archive retention period"
         },
         {
+          "id": "c",
+          "text": "Keep the standby loaded and applying logs continuously"
+        },
+        {
+          "id": "d",
+          "text": "Add more full backups to the schedule"
+        },
+        {
           "id": "e",
-          "text": "Move the plan document to a shared drive"
+          "text": "Script and rehearse the client switch"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "e"
       ]
     },
     "explanation": "A loaded standby shortens the gap between the decision and a usable copy, and a rehearsed switch cuts the time clients spend on the wrong address. More full backups, longer retention, and a document's location do not shorten the failover itself.",
@@ -1035,19 +1035,19 @@
       "options": [
         {
           "id": "a",
-          "text": "The time taken to restore service"
+          "text": "The size of the licence invoice"
         },
         {
           "id": "b",
-          "text": "How much data was lost at the switch"
+          "text": "The time taken to restore service"
         },
         {
           "id": "c",
-          "text": "The number of tables in the schema"
+          "text": "How much data was lost at the switch"
         },
         {
           "id": "d",
-          "text": "The size of the licence invoice"
+          "text": "The number of tables in the schema"
         },
         {
           "id": "e",
@@ -1057,8 +1057,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "The report compares what happened with the recovery time and the recovery point, so both the elapsed time and the lost data belong in it. The schema count, the licence cost, and a tool list say nothing about recovery.",

@@ -739,15 +739,15 @@
         },
         {
           "id": "b",
-          "text": "Which updates each device is missing"
+          "text": "Which accounts have weak passwords"
         },
         {
           "id": "c",
-          "text": "Which protocols cross a given link"
+          "text": "Which updates each device is missing"
         },
         {
           "id": "d",
-          "text": "Which accounts have weak passwords"
+          "text": "Which protocols cross a given link"
         },
         {
           "id": "e",
@@ -758,7 +758,7 @@
     "answer": {
       "correct": [
         "a",
-        "c"
+        "d"
       ]
     },
     "explanation": "A passive tap sees the conversations and the protocols that are already in use, so it answers those two questions. It sends no probe, so it cannot list missing updates or test passwords, and it sees nothing from a device that is powered off.",
@@ -780,31 +780,31 @@
       "options": [
         {
           "id": "a",
-          "text": "Test the scan on an identical spare device first"
-        },
-        {
-          "id": "b",
-          "text": "Scan during peak production to see real traffic"
-        },
-        {
-          "id": "c",
-          "text": "Book the window with the plant owner"
-        },
-        {
-          "id": "d",
           "text": "Use a permanent administrator login for every device"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "Book the window with the plant owner"
+        },
+        {
+          "id": "c",
           "text": "Keep a known good program and settings copy ready"
+        },
+        {
+          "id": "d",
+          "text": "Test the scan on an identical spare device first"
+        },
+        {
+          "id": "e",
+          "text": "Scan during peak production to see real traffic"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
+        "b",
         "c",
-        "e"
+        "d"
       ]
     },
     "explanation": "A spare device shows how the probe behaves without risk, the agreed window puts the plant in control, and a known good copy allows a quick restore. Peak production is the worst time to add load, and a permanent administrator login gives the scan more rights than it needs.",
@@ -826,15 +826,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The vendor has published a fixed version"
-        },
-        {
-          "id": "b",
           "text": "The identifier appears on the known exploited list"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "The asset runs the affected version on a path that is open"
+        },
+        {
+          "id": "c",
+          "text": "The vendor has published a fixed version"
         },
         {
           "id": "d",
@@ -848,8 +848,8 @@
     },
     "answer": {
       "correct": [
-        "b",
-        "c"
+        "a",
+        "b"
       ]
     },
     "explanation": "A flaw that attackers already use, on a device that runs the affected build behind an open path, is exploitable here and now. A fix being ready is good news, a low score lowers urgency, and a device that is off has no live exposure.",
@@ -871,30 +871,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Read the running firmware version on the device"
-        },
-        {
-          "id": "b",
-          "text": "Accept the scanner output as it stands"
-        },
-        {
-          "id": "c",
-          "text": "Check that the path the attack needs is open"
-        },
-        {
-          "id": "d",
           "text": "Ask another plant what it did"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "Read the running firmware version on the device"
+        },
+        {
+          "id": "c",
           "text": "Wait for the next annual audit"
+        },
+        {
+          "id": "d",
+          "text": "Check that the path the attack needs is open"
+        },
+        {
+          "id": "e",
+          "text": "Accept the scanner output as it stands and schedule nothing more"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "The finding is real when the device runs the affected version and an attacker has a path to it, so those two checks confirm it. The scanner output is the claim under test, another plant's action is not evidence, and an annual audit is far too slow.",

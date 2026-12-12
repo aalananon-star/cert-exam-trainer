@@ -891,7 +891,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A one-time code from an authenticator app"
+          "text": "A row-level access policy"
         },
         {
           "id": "b",
@@ -903,7 +903,7 @@
         },
         {
           "id": "d",
-          "text": "A row-level access policy"
+          "text": "A one-time code from an authenticator app"
         },
         {
           "id": "e",
@@ -913,8 +913,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "d"
       ]
     },
     "explanation": "A one-time code proves possession of a device and a fingerprint proves a physical trait, so both are authentication factors. A role grant, a row-level policy and a restricted view decide what an already identified user may see, which is authorization.",
@@ -938,15 +938,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The account holds only the grants its job needs"
-        },
-        {
-          "id": "b",
           "text": "The account shares its password with the operations team"
         },
         {
+          "id": "b",
+          "text": "The account signs in without a second factor to avoid prompts"
+        },
+        {
           "id": "c",
-          "text": "The account uses the database owner role for convenience"
+          "text": "The account holds only the grants its job needs"
         },
         {
           "id": "d",
@@ -954,13 +954,13 @@
         },
         {
           "id": "e",
-          "text": "The account signs in without a second factor to avoid prompts"
+          "text": "The account uses the database owner role for convenience"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
+        "c",
         "d"
       ]
     },
@@ -989,26 +989,26 @@
         },
         {
           "id": "b",
-          "text": "The number of rows in the table"
+          "text": "The compliance state of the requesting device"
         },
         {
           "id": "c",
-          "text": "The last backup time"
-        },
-        {
-          "id": "d",
           "text": "The fill factor of an index"
         },
         {
+          "id": "d",
+          "text": "The number of rows in the table"
+        },
+        {
           "id": "e",
-          "text": "The compliance state of the requesting device"
+          "text": "The last backup time"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "e"
+        "b"
       ]
     },
     "explanation": "Attribute-based policies combine user attributes such as department with environment attributes such as device health. Row counts, backup times and index settings describe the database's state, not the request, so a policy engine does not use them as access attributes.",
@@ -1032,30 +1032,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Disable certificate checks on internal clients"
-        },
-        {
-          "id": "b",
           "text": "Keep an inventory of every certificate with its expiry date"
         },
         {
+          "id": "b",
+          "text": "Reuse one self-signed certificate for every service"
+        },
+        {
           "id": "c",
-          "text": "Store the private key in the source repository"
+          "text": "Disable certificate checks on internal clients"
         },
         {
           "id": "d",
-          "text": "Alert the owning team well before the expiry date"
+          "text": "Store the private key in the source repository"
         },
         {
           "id": "e",
-          "text": "Reuse one self-signed certificate for every service"
+          "text": "Alert the owning team well before the expiry date"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "a",
+        "e"
       ]
     },
     "explanation": "An inventory shows what exists and when it expires, and an early alert gives time to renew. Turning checks off hides failures and allows interception, a private key in the repository is exposed to everyone with read access, and one self-signed certificate everywhere multiplies the impact of a single expiry.",

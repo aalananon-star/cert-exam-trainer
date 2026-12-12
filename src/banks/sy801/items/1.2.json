@@ -897,30 +897,30 @@
       "options": [
         {
           "id": "a",
-          "text": "The change owner"
+          "text": "The receptionist at the front desk"
         },
         {
           "id": "b",
-          "text": "The stakeholders who use the service"
-        },
-        {
-          "id": "c",
-          "text": "A backup operator for an unrelated system"
-        },
-        {
-          "id": "d",
           "text": "A new starter who has not started yet"
         },
         {
+          "id": "c",
+          "text": "The stakeholders who use the service"
+        },
+        {
+          "id": "d",
+          "text": "The change owner"
+        },
+        {
           "id": "e",
-          "text": "The receptionist at the front desk"
+          "text": "A backup operator for an unrelated system"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "d"
       ]
     },
     "explanation": "The owner is accountable and the stakeholders speak for the users, so both belong on the request. A backup operator for another system, a new starter and a receptionist have no role in this service unless they are named as stakeholders.",
@@ -942,11 +942,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Test a copy in a staging environment"
+          "text": "Plan a manual rebuild in case the change fails"
         },
         {
           "id": "b",
-          "text": "Plan a manual rebuild in case the change fails"
+          "text": "Skip the impact analysis to save time"
         },
         {
           "id": "c",
@@ -954,7 +954,7 @@
         },
         {
           "id": "d",
-          "text": "Skip the impact analysis to save time"
+          "text": "Remove the tool from the allow list first"
         },
         {
           "id": "e",
@@ -962,15 +962,15 @@
         },
         {
           "id": "f",
-          "text": "Remove the tool from the allow list first"
+          "text": "Test a copy in a staging environment"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b",
-        "c"
+        "c",
+        "f"
       ]
     },
     "explanation": "Testing, a manual rebuild plan and a low-use window all cut the chance and the cost of failure. Skipping the impact analysis, hiding the change and blocking the tool all add risk.",
@@ -992,11 +992,11 @@
       "options": [
         {
           "id": "a",
-          "text": "It blocks the programs the list names"
+          "text": "It allows only the programs the list names"
         },
         {
           "id": "b",
-          "text": "It allows only the programs the list names"
+          "text": "It applies only to servers"
         },
         {
           "id": "c",
@@ -1008,14 +1008,14 @@
         },
         {
           "id": "e",
-          "text": "It applies only to servers"
+          "text": "It blocks the programs the list names"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "A deny list stops the named programs from starting, which can take out a tool someone depends on. Allowing only named programs describes an allow list, and a list change still needs a test and applies to any host.",
@@ -1037,15 +1037,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The approval decision with its date"
-        },
-        {
-          "id": "b",
           "text": "The test results"
         },
         {
+          "id": "b",
+          "text": "The vendor's sales brochure"
+        },
+        {
           "id": "c",
-          "text": "The updated diagram or procedure"
+          "text": "The staff holiday list"
         },
         {
           "id": "d",
@@ -1053,19 +1053,19 @@
         },
         {
           "id": "e",
-          "text": "The vendor's sales brochure"
+          "text": "The updated diagram or procedure"
         },
         {
           "id": "f",
-          "text": "The staff holiday list"
+          "text": "The approval decision with its date"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b",
-        "c"
+        "e",
+        "f"
       ]
     },
     "explanation": "Approval, test results and updated documents show what was decided, what was checked and what is now true. The cleaning schedule, a brochure and a holiday list say nothing about the change.",

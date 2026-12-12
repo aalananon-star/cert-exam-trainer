@@ -1076,15 +1076,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Atomicity"
-        },
-        {
-          "id": "b",
           "text": "Consistency"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "High availability"
+        },
+        {
+          "id": "c",
+          "text": "Vertical scaling"
         },
         {
           "id": "d",
@@ -1092,14 +1092,14 @@
         },
         {
           "id": "e",
-          "text": "Vertical scaling"
+          "text": "Atomicity"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "e"
       ]
     },
     "explanation": "Atomicity makes the move all-or-nothing, and consistency keeps the stock rules true at the end. High availability, portability and vertical scaling describe the platform, not what one transaction must guarantee.",
@@ -1121,15 +1121,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Its data type and length"
-        },
-        {
-          "id": "b",
           "text": "Its allowed values or null rule"
         },
         {
+          "id": "b",
+          "text": "Its data type and length"
+        },
+        {
           "id": "c",
-          "text": "The name of the backup job"
+          "text": "The load balancer port"
         },
         {
           "id": "d",
@@ -1137,7 +1137,7 @@
         },
         {
           "id": "e",
-          "text": "The load balancer port"
+          "text": "The name of the backup job"
         }
       ]
     },
@@ -1166,11 +1166,11 @@
       "options": [
         {
           "id": "a",
-          "text": "It runs few, large aggregate queries"
+          "text": "It stores only the current day of data"
         },
         {
           "id": "b",
-          "text": "It is read-mostly and refreshed in batches"
+          "text": "It runs few, large aggregate queries"
         },
         {
           "id": "c",
@@ -1178,18 +1178,18 @@
         },
         {
           "id": "d",
-          "text": "It depends on strict normalization for write speed"
+          "text": "It is read-mostly and refreshed in batches"
         },
         {
           "id": "e",
-          "text": "It stores only the current day of data"
+          "text": "It depends on strict normalization for write speed"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "d"
       ]
     },
     "explanation": "Analytical systems run large aggregate reads over history and are refreshed in batches, so they are read-mostly. Single-row inserts and write-tuned normalization belong to transaction systems, and an analytical store keeps history rather than one day.",
@@ -1211,30 +1211,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Who runs each job and when it runs"
+          "text": "The names of all past employees"
         },
         {
           "id": "b",
-          "text": "The escalation contact when a job fails"
-        },
-        {
-          "id": "c",
           "text": "The full entity relationship diagram"
         },
         {
+          "id": "c",
+          "text": "The escalation contact when a job fails"
+        },
+        {
           "id": "d",
-          "text": "The cost of the database licence"
+          "text": "Who runs each job and when it runs"
         },
         {
           "id": "e",
-          "text": "The names of all past employees"
+          "text": "The cost of the database licence"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "d"
       ]
     },
     "explanation": "A maintenance procedure must say who owns each job, when it runs and whom to call when it fails. A diagram belongs in the design documents, and licence costs and staff history are not part of running the job.",

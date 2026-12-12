@@ -855,30 +855,30 @@
       "options": [
         {
           "id": "a",
-          "text": "TLS on the database connection"
-        },
-        {
-          "id": "b",
           "text": "Full-disk encryption on the server"
         },
         {
-          "id": "c",
-          "text": "A VPN tunnel between two sites"
+          "id": "b",
+          "text": "A nightly full backup"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Column masking on the salary table"
         },
         {
+          "id": "d",
+          "text": "A VPN tunnel between two sites"
+        },
+        {
           "id": "e",
-          "text": "A nightly full backup"
+          "text": "TLS on the database connection"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "d",
+        "e"
       ]
     },
     "explanation": "TLS encrypts a session and a VPN encrypts traffic between sites, so both protect data while it travels. Disk encryption protects stored files, masking changes the values rather than the channel, and a backup copies data without securing the path.",
@@ -903,30 +903,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Remove direct identifiers such as names"
-        },
-        {
-          "id": "b",
           "text": "Keep the exact date of birth for each row"
         },
         {
-          "id": "c",
-          "text": "Generalize ages into ranges"
+          "id": "b",
+          "text": "Store the mapping table beside the dataset"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "Keep the full postal code for each row"
         },
         {
+          "id": "d",
+          "text": "Remove direct identifiers such as names"
+        },
+        {
           "id": "e",
-          "text": "Store the mapping table beside the dataset"
+          "text": "Generalize ages into ranges"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "d",
+        "e"
       ]
     },
     "explanation": "Removing direct identifiers and grouping values into ranges both reduce the detail that allows a match to another source. Exact dates, full postal codes and a mapping held with the data each give a way back to the person.",
@@ -948,30 +948,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Accounts with no sign-in for a long period"
-        },
-        {
-          "id": "b",
-          "text": "Connection requests from unexpected hosts"
-        },
-        {
-          "id": "c",
           "text": "Rewrite of every stored procedure"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "Rebuild of every index in the schema"
         },
         {
+          "id": "c",
+          "text": "Shortening of the backup retention period to one week"
+        },
+        {
+          "id": "d",
+          "text": "Connection requests from unexpected hosts"
+        },
+        {
           "id": "e",
-          "text": "Shortening of the backup retention"
+          "text": "Accounts with no sign-in for a long period"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "d",
+        "e"
       ]
     },
     "explanation": "An account audit asks who still needs access and where sessions come from, so dormant accounts and odd source hosts are the findings it seeks. Rewriting code, rebuilding indexes and changing retention belong to other reviews.",
@@ -997,7 +997,7 @@
         },
         {
           "id": "b",
-          "text": "Statements built by joining user input"
+          "text": "Unused space in a data file"
         },
         {
           "id": "c",
@@ -1005,18 +1005,18 @@
         },
         {
           "id": "d",
-          "text": "Slow index builds during a release"
+          "text": "Statements built by joining user input"
         },
         {
           "id": "e",
-          "text": "Unused space in a data file"
+          "text": "Slow index builds during a release"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "A code audit reads the code for secrets and for input that can change a statement, which are security defects. Statistics, index build time and free space are performance and storage topics.",

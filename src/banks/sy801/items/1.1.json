@@ -901,7 +901,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A firewall rule that drops inbound traffic on port 23"
+          "text": "A policy that bans removable media on servers"
         },
         {
           "id": "b",
@@ -913,7 +913,7 @@
         },
         {
           "id": "d",
-          "text": "A policy that bans removable media on servers"
+          "text": "A firewall rule that drops inbound traffic on port 23"
         },
         {
           "id": "e",
@@ -946,7 +946,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A device inside the office network is trusted by default"
+          "text": "Microsegmentation removes the need to log requests"
         },
         {
           "id": "b",
@@ -954,22 +954,22 @@
         },
         {
           "id": "c",
-          "text": "One strong sign-in at the start of the day covers every later request"
-        },
-        {
-          "id": "d",
           "text": "The design assumes an attacker may already be inside"
         },
         {
+          "id": "d",
+          "text": "One strong sign-in at the start of the day covers every later request"
+        },
+        {
           "id": "e",
-          "text": "Microsegmentation removes the need to log requests"
+          "text": "A device inside the office network is trusted by default"
         }
       ]
     },
     "answer": {
       "correct": [
         "b",
-        "d"
+        "c"
       ]
     },
     "explanation": "Zero trust checks each request on its identity and context and plans for a breach that has already happened. Trusting internal devices, treating one sign-in as enough for the day and dropping logs are all assumptions the model rejects.",
@@ -991,11 +991,11 @@
       "options": [
         {
           "id": "a",
-          "text": "A digital signature made with the sender's private key"
+          "text": "An audit log kept in a store that cannot be edited"
         },
         {
           "id": "b",
-          "text": "An audit log kept in a store that cannot be edited"
+          "text": "Sign-in logging turned off, so no record can be altered"
         },
         {
           "id": "c",
@@ -1003,18 +1003,18 @@
         },
         {
           "id": "d",
-          "text": "A checksum sent in the same email as the file"
+          "text": "A digital signature made with the sender's private key"
         },
         {
           "id": "e",
-          "text": "Sign-in logging turned off, so no record can be altered"
+          "text": "A checksum sent in the same email as the file"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "A private-key signature ties the message to one key holder, and an uneditable audit log keeps a record that no one can rewrite. A shared account gives no identity, a checksum proves only that the file did not change, and turning logging off removes evidence instead of protecting it.",
@@ -1040,7 +1040,7 @@
         },
         {
           "id": "b",
-          "text": "Rights granted for a scheduled task and removed when it ends"
+          "text": "Permanent database owner rights for the service"
         },
         {
           "id": "c",
@@ -1048,18 +1048,18 @@
         },
         {
           "id": "d",
-          "text": "Permanent database owner rights for the service"
+          "text": "Full rights on every database, to avoid permission errors during month end"
         },
         {
           "id": "e",
-          "text": "Full rights on every database, to avoid permission errors during month end"
+          "text": "Rights granted for a scheduled task and removed when it ends"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "e"
       ]
     },
     "explanation": "Least privilege scopes the rights to the job and the time needed, so a read-only role and a temporary grant fit. A shared account, permanent owner rights and full rights on every database all exceed what the reporting service needs and widen the damage if the account is abused.",

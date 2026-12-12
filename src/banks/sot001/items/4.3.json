@@ -743,19 +743,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Secure Boot that checks signed boot files"
-        },
-        {
-          "id": "b",
-          "text": "A longer patch cable to the cabinet switch"
-        },
-        {
-          "id": "c",
           "text": "A trusted platform module (TPM) that measures the boot files"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "Secure Boot that checks signed boot files"
+        },
+        {
+          "id": "c",
           "text": "A spare power supply in the cabinet"
+        },
+        {
+          "id": "d",
+          "text": "A longer patch cable to the cabinet switch"
         },
         {
           "id": "e",
@@ -766,7 +766,7 @@
     "answer": {
       "correct": [
         "a",
-        "c"
+        "b"
       ]
     },
     "explanation": "Secure Boot blocks unsigned boot code, and a trusted platform module records measurements that show whether the boot files changed. Cable length, a spare supply and a screen lock do not act on the boot chain.",
@@ -790,7 +790,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Keep the only copy on the controller itself"
+          "text": "Delete older copies to save space"
         },
         {
           "id": "b",
@@ -798,7 +798,7 @@
         },
         {
           "id": "c",
-          "text": "Take one backup at commissioning and never again"
+          "text": "Keep the only copy on the controller itself"
         },
         {
           "id": "d",
@@ -806,7 +806,7 @@
         },
         {
           "id": "e",
-          "text": "Delete older copies to save space"
+          "text": "Take one backup at commissioning and never again"
         }
       ]
     },
@@ -835,30 +835,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Encrypt the traffic that reaches the port"
+          "text": "Raise the link speed of the port while maintenance is under way"
         },
         {
           "id": "b",
-          "text": "Record every connection attempt on the port"
+          "text": "Encrypt the traffic that reaches the port"
         },
         {
           "id": "c",
-          "text": "Block a cable from being inserted into the socket"
+          "text": "Show that the port is deliberately out of use"
         },
         {
           "id": "d",
-          "text": "Raise the link speed of the port for maintenance"
+          "text": "Block a cable from being inserted into the socket"
         },
         {
           "id": "e",
-          "text": "Show that the port is deliberately out of use"
+          "text": "Record every connection attempt on the port"
         }
       ]
     },
     "answer": {
       "correct": [
         "c",
-        "e"
+        "d"
       ]
     },
     "explanation": "The blocker fills the socket so a cable cannot enter without the key, and its presence marks the port as intentionally closed. It has no electrical or software function, so it cannot encrypt, log or change speed.",
@@ -884,15 +884,15 @@
         },
         {
           "id": "b",
-          "text": "A company wallpaper on the desktop"
+          "text": "A firmware password that blocks boot from another device"
         },
         {
           "id": "c",
-          "text": "A longer power cable in the travel bag"
+          "text": "A company wallpaper on the desktop"
         },
         {
           "id": "d",
-          "text": "A firmware password that blocks boot from another device"
+          "text": "A longer power cable in the travel bag"
         },
         {
           "id": "e",
@@ -903,7 +903,7 @@
     "answer": {
       "correct": [
         "a",
-        "d"
+        "b"
       ]
     },
     "explanation": "Disk encryption keeps the files unreadable off the device, and a firmware password stops a boot from another disk or drive. A wallpaper, a cable and an office alarm do not protect the data once the laptop is gone.",

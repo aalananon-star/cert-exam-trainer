@@ -764,30 +764,30 @@
       "options": [
         {
           "id": "a",
-          "text": "A firewall between the zones that permits only the named flows"
+          "text": "A jump host in the industrial demilitarized zone (IDMZ) for every administrative path"
         },
         {
           "id": "b",
-          "text": "A longer password on the office computer"
-        },
-        {
-          "id": "c",
-          "text": "A second antivirus product on the office computer"
-        },
-        {
-          "id": "d",
           "text": "One shared administrator account for both zones"
         },
         {
+          "id": "c",
+          "text": "A firewall between the zones that permits only the named flows"
+        },
+        {
+          "id": "d",
+          "text": "A second antivirus product on the office computer"
+        },
+        {
           "id": "e",
-          "text": "A jump host in the industrial demilitarized zone (IDMZ) for every administrative path"
+          "text": "A longer password on the office computer"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "e"
+        "c"
       ]
     },
     "explanation": "A zone firewall and a single brokered administrative path both break the direct route from office to controller. A longer password and a second antivirus help the office host a little but leave the path intact, and one shared account makes the crossing easier to abuse. The goal is to remove the direct path, not to harden one end of it.",
@@ -811,30 +811,30 @@
       "options": [
         {
           "id": "a",
-          "text": "The switch logs show every expected port in use"
+          "text": "The NAC server was restarted last week"
         },
         {
           "id": "b",
-          "text": "Two different hosts present the same MAC address on different ports"
+          "text": "The switch logs show every expected port in use and no port that is new"
         },
         {
           "id": "c",
-          "text": "The approved list has not changed for a month"
-        },
-        {
-          "id": "d",
           "text": "A device appears with an address that belongs to an approved printer"
         },
         {
+          "id": "d",
+          "text": "The approved list has not changed for a month"
+        },
+        {
           "id": "e",
-          "text": "The NAC server was restarted last week"
+          "text": "Two different hosts present the same MAC address on different ports"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "c",
+        "e"
       ]
     },
     "explanation": "One address in two places, or an address used by a device that is not the enrolled one, both show that the address is being copied. A stable list, a server restart and normal port use are ordinary and prove nothing about a copy. Move those devices to certificate-based checks and investigate the duplicate.",
@@ -859,19 +859,19 @@
       "options": [
         {
           "id": "a",
-          "text": "It has no return path that a misconfiguration could open"
+          "text": "It can be managed from the business network without a second link"
         },
         {
           "id": "b",
-          "text": "It costs less than every firewall on the market"
+          "text": "It has no return path that a misconfiguration could open"
         },
         {
           "id": "c",
-          "text": "It enforces the direction in hardware, not in a rule set"
+          "text": "It costs less than every firewall on the market"
         },
         {
           "id": "d",
-          "text": "It can be managed from the business network without a second link"
+          "text": "It enforces the direction in hardware, not in a rule set"
         },
         {
           "id": "e",
@@ -881,8 +881,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "A diode has no return path and enforces direction physically, so a rule mistake cannot turn it around. Price is not the reason, management usually needs its own path, and a diode inspects less content than a firewall, not more. Choose it when the requirement is strictly one direction.",
@@ -904,11 +904,11 @@
       "options": [
         {
           "id": "a",
-          "text": "It encrypts every packet between the plant and the business network"
+          "text": "It parses the industrial protocol and recognizes a write to a controller"
         },
         {
           "id": "b",
-          "text": "It parses the industrial protocol and recognizes a write to a controller"
+          "text": "It can drop a command that falls outside the allowed function codes"
         },
         {
           "id": "c",
@@ -916,18 +916,18 @@
         },
         {
           "id": "d",
-          "text": "It stores a year of packet captures for every zone"
+          "text": "It encrypts every packet between the plant and the business network"
         },
         {
           "id": "e",
-          "text": "It can drop a command that falls outside the allowed function codes"
+          "text": "It stores a year of packet captures for every zone"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "e"
+        "a",
+        "b"
       ]
     },
     "explanation": "Protocol awareness lets the device understand a controller write, and prevention lets it drop a command outside the approved set. It does not encrypt traffic, replace the firewall, or promise a year of captures. Only the combination of protocol parsing and an enforced rule is new here.",
@@ -1422,15 +1422,15 @@
       "options": [
         {
           "id": "a",
-          "text": "A zone is a group of assets that share the same security requirements"
-        },
-        {
-          "id": "b",
           "text": "A zone must match exactly one subnet and may not span two"
         },
         {
+          "id": "b",
+          "text": "A zone ends where the plant ends, so one plant holds exactly one zone"
+        },
+        {
           "id": "c",
-          "text": "A conduit is a group of assets that share the same security requirements"
+          "text": "A zone is a group of assets that share the same security requirements"
         },
         {
           "id": "d",
@@ -1438,13 +1438,13 @@
         },
         {
           "id": "e",
-          "text": "A zone ends where the plant ends, so one plant holds exactly one zone"
+          "text": "A conduit is a group of assets that share the same security requirements"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
+        "c",
         "d"
       ]
     },
@@ -1512,19 +1512,19 @@
       "options": [
         {
           "id": "a",
-          "text": "The level of the safety zone is whatever its controller datasheet claims"
+          "text": "The business zone needs no filtering on its conduits to the plant side, because its target level is lower than the safety zone's"
         },
         {
           "id": "b",
-          "text": "The plant gets one level for everything, taken from the zone with the higher target"
-        },
-        {
-          "id": "c",
           "text": "The safety zone and its conduits must resist a more capable attacker than the business zone does"
         },
         {
+          "id": "c",
+          "text": "The plant gets one level for everything, taken from the zone with the higher target"
+        },
+        {
           "id": "d",
-          "text": "The business zone needs no filtering on its conduits to the plant side, because its target level is lower than the safety zone's"
+          "text": "The level of the safety zone is whatever its controller datasheet claims"
         },
         {
           "id": "e",
@@ -1534,7 +1534,7 @@
     },
     "answer": {
       "correct": [
-        "c",
+        "b",
         "e"
       ]
     },

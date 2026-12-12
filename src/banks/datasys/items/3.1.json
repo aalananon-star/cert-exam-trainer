@@ -1111,15 +1111,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The job failed or did not start"
-        },
-        {
-          "id": "b",
           "text": "The job ran past its finish window"
         },
         {
+          "id": "b",
+          "text": "The licence text was updated"
+        },
+        {
           "id": "c",
-          "text": "A new user account was created last month"
+          "text": "The job failed or did not start"
         },
         {
           "id": "d",
@@ -1127,14 +1127,14 @@
         },
         {
           "id": "e",
-          "text": "The licence text was updated"
+          "text": "A new user account was created last month"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "c"
       ]
     },
     "explanation": "Failure and lateness are the two outcomes that break the next morning's reports. Account creation, hardware model and licence text do not change when the job runs.",
@@ -1160,26 +1160,26 @@
         },
         {
           "id": "b",
-          "text": "Size rises 1% a month with three years of headroom"
-        },
-        {
-          "id": "c",
           "text": "The growth rate has doubled in each of the last three months"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "An archive table was deleted last year"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "Backups are stored on another volume"
+        },
+        {
+          "id": "e",
+          "text": "Size rises 1% a month with three years of headroom"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "b"
       ]
     },
     "explanation": "A breach of the floor is urgent, and a growth rate that keeps doubling soon exhausts the volume. Slow growth with years of headroom is healthy, and the other two facts reduce pressure rather than add it.",
@@ -1201,7 +1201,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The buffer cache hit ratio falls steadily"
+          "text": "Page faults rise as the working set grows"
         },
         {
           "id": "b",
@@ -1213,7 +1213,7 @@
         },
         {
           "id": "d",
-          "text": "Page faults rise as the working set grows"
+          "text": "The buffer cache hit ratio falls steadily"
         },
         {
           "id": "e",
@@ -1246,7 +1246,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Alert on failed sign-in attempts per minute"
+          "text": "Set the session limit from the observed peak plus headroom"
         },
         {
           "id": "b",
@@ -1254,22 +1254,22 @@
         },
         {
           "id": "c",
-          "text": "Set the session limit from the observed peak plus headroom"
-        },
-        {
-          "id": "d",
           "text": "Alert on the total sessions since the server started"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "Silence connection alerts at night"
+        },
+        {
+          "id": "e",
+          "text": "Alert on failed sign-in attempts per minute"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "e"
       ]
     },
     "explanation": "Failures per minute reveal an attack or a broken client, and a limit based on the real peak warns before users are refused. Alerting on each new session is noise, a lifetime total only grows, and silencing at night hides real outages.",

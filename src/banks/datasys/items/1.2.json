@@ -860,15 +860,15 @@
       "options": [
         {
           "id": "a",
-          "text": "`CREATE INDEX idx_total ON orders (total)`"
+          "text": "`UPDATE orders SET total = 10`"
         },
         {
           "id": "b",
-          "text": "`INSERT INTO orders (total) VALUES (10)`"
+          "text": "`CREATE INDEX idx_total ON orders (total)`"
         },
         {
           "id": "c",
-          "text": "`DROP TABLE archive_2025`"
+          "text": "`INSERT INTO orders (id, total) VALUES (7, 10)`"
         },
         {
           "id": "d",
@@ -876,14 +876,14 @@
         },
         {
           "id": "e",
-          "text": "`UPDATE orders SET total = 10`"
+          "text": "`DROP TABLE archive_2025`"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "e"
       ]
     },
     "explanation": "`CREATE` and `DROP` change the objects in the database, which is what DDL does. `INSERT` and `UPDATE` change rows, and `COMMIT` ends a transaction; those belong to other subtypes.",
@@ -907,30 +907,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Every customer row appears at least once"
+          "text": "The result comes back sorted on the join key"
         },
         {
           "id": "b",
-          "text": "Order columns are null when a customer has no order"
+          "text": "Every customer row appears at least once"
         },
         {
           "id": "c",
-          "text": "Customers without an order are dropped"
-        },
-        {
-          "id": "d",
           "text": "Both tables must hold the same number of rows"
         },
         {
+          "id": "d",
+          "text": "Customers without an order are dropped"
+        },
+        {
           "id": "e",
-          "text": "The result comes back sorted on the join key"
+          "text": "Order columns are null when a customer has no order"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "e"
       ]
     },
     "explanation": "The left table is preserved, so every customer appears, and a missing match leaves the order columns null. Dropping unmatched rows is what an `INNER JOIN` does, row counts need not match, and a join does not sort the result.",
@@ -952,11 +952,11 @@
       "options": [
         {
           "id": "a",
-          "text": "The engine keeps the parsed form, so repeated calls skip parsing"
+          "text": "A procedure cannot run inside a transaction"
         },
         {
           "id": "b",
-          "text": "A user can be granted `EXECUTE` without direct rights on the tables"
+          "text": "A procedure must return a result set"
         },
         {
           "id": "c",
@@ -964,18 +964,18 @@
         },
         {
           "id": "d",
-          "text": "A procedure cannot run inside a transaction"
+          "text": "A user can be granted `EXECUTE` without direct rights on the tables"
         },
         {
           "id": "e",
-          "text": "A procedure must return a result set"
+          "text": "The engine keeps the parsed form, so repeated calls skip parsing"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "d",
+        "e"
       ]
     },
     "explanation": "The saved plan is reused, which saves parse and plan work on each call, and `EXECUTE` rights let a user run the procedure without table grants. Procedures do take parameters, do run inside transactions, and need not return a result set.",
@@ -997,30 +997,30 @@
       "options": [
         {
           "id": "a",
-          "text": "`UNION` removes duplicate rows; `UNION ALL` keeps them"
-        },
-        {
-          "id": "b",
           "text": "`UNION ALL` skips the duplicate removal, so it is usually faster"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "`UNION` always returns rows in sorted order"
         },
         {
+          "id": "c",
+          "text": "`UNION` removes duplicate rows; `UNION ALL` keeps them"
+        },
+        {
           "id": "d",
-          "text": "`UNION ALL` cannot be combined with `ORDER BY`"
+          "text": "`UNION` requires a `GROUP BY` in each branch"
         },
         {
           "id": "e",
-          "text": "`UNION` requires a `GROUP BY` in each branch"
+          "text": "`UNION ALL` cannot be combined with `ORDER BY`"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "c"
       ]
     },
     "explanation": "`UNION` compares and removes duplicates, and `UNION ALL` writes both results as they come, which is why it is cheaper. `UNION` gives no ordering guarantee, `ORDER BY` is allowed after `UNION ALL`, and neither form needs a `GROUP BY`.",

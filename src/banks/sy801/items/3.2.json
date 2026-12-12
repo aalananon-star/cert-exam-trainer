@@ -899,30 +899,30 @@
       "options": [
         {
           "id": "a",
-          "text": "A health report that confirms the disk is encrypted and patched"
-        },
-        {
-          "id": "b",
-          "text": "A match against the asset inventory of known devices"
-        },
-        {
-          "id": "c",
           "text": "A longer minimum password length for every user"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "A health report that confirms the disk is encrypted and patched"
+        },
+        {
+          "id": "c",
           "text": "A desktop wallpaper set by the service desk"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "A weekly full backup of the device"
+        },
+        {
+          "id": "e",
+          "text": "A match against the asset inventory of known devices"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "e"
       ]
     },
     "explanation": "A health report and an inventory match both describe the device itself, which is what device trust needs. Password length is a user credential rule, a wallpaper is cosmetic, and a backup protects data but says nothing about the device's current state.",
@@ -944,11 +944,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Removing an unused file-sharing service"
+          "text": "Closing an unused management port"
         },
         {
           "id": "b",
-          "text": "Closing an unused management port"
+          "text": "Renaming the administrator account"
         },
         {
           "id": "c",
@@ -956,18 +956,18 @@
         },
         {
           "id": "d",
-          "text": "Renaming the administrator account"
+          "text": "Installing a second web browser"
         },
         {
           "id": "e",
-          "text": "Installing a second web browser"
+          "text": "Removing an unused file-sharing service"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "e"
       ]
     },
     "explanation": "A service and a port are each a way in, so removing the unused ones shrinks the surface. A second cable adds redundancy, renaming an account does not remove a way in, and a second browser adds software rather than removing it.",
@@ -993,11 +993,11 @@
         },
         {
           "id": "b",
-          "text": "Management traffic stays off the production network"
+          "text": "The firewall can then allow management from the internet"
         },
         {
           "id": "c",
-          "text": "Administrators no longer need to sign in"
+          "text": "Management traffic stays off the production network"
         },
         {
           "id": "d",
@@ -1005,14 +1005,14 @@
         },
         {
           "id": "e",
-          "text": "The firewall can then allow management from the internet"
+          "text": "Administrators no longer need to sign in"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "c"
       ]
     },
     "explanation": "A separate path keeps management usable during a production fault and keeps that traffic away from user data. Administrators still sign in, logs are still needed, and exposing management to the internet is the opposite of the goal.",
@@ -1034,30 +1034,30 @@
       "options": [
         {
           "id": "a",
-          "text": "A user still holds rights from a role they left two years ago"
-        },
-        {
-          "id": "b",
           "text": "A user has more access than their current role needs"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "A user changed their password last week"
         },
         {
+          "id": "c",
+          "text": "A user has one directory account"
+        },
+        {
           "id": "d",
-          "text": "A user works from a laptop on some days"
+          "text": "A user still holds rights from a role they left two years ago"
         },
         {
           "id": "e",
-          "text": "A user has one directory account"
+          "text": "A user works from a laptop on some days"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "Old rights that were never removed and access beyond the current role are both accumulated privilege. A password change, a laptop and a single account are normal and say nothing about extra rights.",

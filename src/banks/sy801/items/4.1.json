@@ -918,30 +918,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Network segmentation between user and server zones"
-        },
-        {
-          "id": "b",
-          "text": "A longer password for the local administrator"
-        },
-        {
-          "id": "c",
           "text": "Least privilege on service accounts"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "A larger mailbox quota for staff"
+        },
+        {
+          "id": "c",
           "text": "A nightly full backup of the workstation"
         },
         {
+          "id": "d",
+          "text": "A longer password for the local administrator"
+        },
+        {
           "id": "e",
-          "text": "A larger mailbox quota for staff"
+          "text": "Network segmentation between user and server zones"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "e"
       ]
     },
     "explanation": "Segmentation cuts the paths an attacker can take, and least privilege limits what a stolen service account can reach. A longer password slows one guess path but does not limit movement, a backup restores data after damage, and a mailbox quota has no security effect.",
@@ -963,19 +963,19 @@
       "options": [
         {
           "id": "a",
-          "text": "A honeypot that records every connection"
+          "text": "A patch that fixes a reported flaw"
         },
         {
           "id": "b",
-          "text": "A honeyfile that alerts when opened"
-        },
-        {
-          "id": "c",
           "text": "A canary account that pages the team on sign-in"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "A firewall rule that allows web traffic"
+        },
+        {
+          "id": "d",
+          "text": "A honeyfile that alerts when opened"
         },
         {
           "id": "e",
@@ -983,15 +983,15 @@
         },
         {
           "id": "f",
-          "text": "A patch that fixes a reported flaw"
+          "text": "A honeypot that records every connection"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
         "b",
-        "c"
+        "d",
+        "f"
       ]
     },
     "explanation": "A honeypot, a honeyfile and a canary account are all decoys that exist to catch activity that should not happen. A firewall allow rule, a nightly backup and a patch are ordinary protective or recovery measures, not deception.",
@@ -1013,30 +1013,30 @@
       "options": [
         {
           "id": "a",
-          "text": "A network-based intrusion detection sensor"
-        },
-        {
-          "id": "b",
-          "text": "A host-based intrusion detection agent"
-        },
-        {
-          "id": "c",
-          "text": "A web application firewall"
-        },
-        {
-          "id": "d",
           "text": "A host-based intrusion prevention agent"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "A web application firewall"
+        },
+        {
+          "id": "c",
           "text": "A wireless intrusion prevention system"
+        },
+        {
+          "id": "d",
+          "text": "A network-based intrusion detection sensor"
+        },
+        {
+          "id": "e",
+          "text": "A host-based intrusion detection agent"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "a",
+        "e"
       ]
     },
     "explanation": "Host-based detection and prevention agents are installed on the computer they watch. A network detection sensor and a wireless prevention system watch network traffic, and a web application firewall sits in front of a web application.",
@@ -1064,7 +1064,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A sender policy record that lists allowed sending servers"
+          "text": "A content filter that scans attachments"
         },
         {
           "id": "b",
@@ -1072,22 +1072,22 @@
         },
         {
           "id": "c",
-          "text": "A signature that covers the message headers and body"
-        },
-        {
-          "id": "d",
           "text": "A certificate revocation list for the web server"
         },
         {
+          "id": "d",
+          "text": "A signature that covers the message headers and body"
+        },
+        {
           "id": "e",
-          "text": "A content filter that scans attachments"
+          "text": "A sender policy record that lists allowed sending servers"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "d",
+        "e"
       ]
     },
     "explanation": "DMARC compares the sending server against the sender policy record and checks the message signature, then applies its policy. A brand indicator record only controls the logo, a revocation list concerns certificates, and an attachment filter is a separate control.",

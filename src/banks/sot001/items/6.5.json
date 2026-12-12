@@ -733,30 +733,30 @@
       "options": [
         {
           "id": "a",
-          "text": "The firewall session log"
-        },
-        {
-          "id": "b",
-          "text": "The switch flow records"
-        },
-        {
-          "id": "c",
           "text": "The disk image of a workstation"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "The saved program backup from a controller"
         },
         {
-          "id": "e",
+          "id": "c",
           "text": "The printed alarm sheet from the operator desk"
+        },
+        {
+          "id": "d",
+          "text": "The firewall session log"
+        },
+        {
+          "id": "e",
+          "text": "The switch flow records"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "d",
+        "e"
       ]
     },
     "explanation": "Session and flow records describe traffic between hosts, so they count as network data. A disk image is host data. A program backup holds logic, not traffic. A printed alarm sheet records process events.",
@@ -778,7 +778,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The zone diagram and its conduit list"
+          "text": "The memory capture from a workstation"
         },
         {
           "id": "b",
@@ -786,7 +786,7 @@
         },
         {
           "id": "c",
-          "text": "The memory capture from a workstation"
+          "text": "The file timeline from a disk image"
         },
         {
           "id": "d",
@@ -794,14 +794,14 @@
         },
         {
           "id": "e",
-          "text": "The file timeline from a disk image"
+          "text": "The zone diagram and its conduit list"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "e"
       ]
     },
     "explanation": "The zone diagram and the asset list describe the plant as designed, so the team knows what should be there. A memory capture, a packet capture and a file timeline are evidence taken during the event, not documents that describe the design.",
@@ -825,30 +825,30 @@
       "options": [
         {
           "id": "a",
-          "text": "The file timestamps on the engineering project"
-        },
-        {
-          "id": "b",
-          "text": "The system event log around the change"
-        },
-        {
-          "id": "c",
           "text": "The switch flow records for the zone"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "The zone diagram from last year"
         },
         {
+          "id": "c",
+          "text": "The system event log around the change"
+        },
+        {
+          "id": "d",
+          "text": "The file timestamps on the engineering project"
+        },
+        {
           "id": "e",
-          "text": "The printed shift plan from the operator desk"
+          "text": "The printed shift plan taken from the desk of the operator"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "d"
       ]
     },
     "explanation": "File timestamps show when the project file was last written, and the event log shows which tool ran around that time. Flow records and a drawing show paths, not the moment of a disk write. A shift plan is not a host record.",
@@ -870,11 +870,11 @@
       "options": [
         {
           "id": "a",
-          "text": "The upload can be refused when the logic is protected"
+          "text": "The process owner must approve the time window"
         },
         {
           "id": "b",
-          "text": "The read can cause a brief pause on some models"
+          "text": "The upload can be refused when the logic is protected"
         },
         {
           "id": "c",
@@ -882,11 +882,11 @@
         },
         {
           "id": "d",
-          "text": "The process owner must approve the time window"
+          "text": "The read proves which person made the last change"
         },
         {
           "id": "e",
-          "text": "The read proves which person made the last change"
+          "text": "The read can cause a brief pause on some models"
         }
       ]
     },
@@ -894,7 +894,7 @@
       "correct": [
         "a",
         "b",
-        "d"
+        "e"
       ]
     },
     "explanation": "An upload can be blocked by logic protection, can pause a controller for a moment, and needs a window that the process owner approves. It does not write to the device. It also cannot name the person who made the change, so use the workstation log for that.",

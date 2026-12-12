@@ -853,30 +853,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Compare a recomputed checksum with the stored value"
-        },
-        {
-          "id": "b",
           "text": "Read the file size from the job log"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "Restore the file to a test instance and run checks"
         },
         {
+          "id": "c",
+          "text": "Confirm that the job finished before the midnight window closed"
+        },
+        {
           "id": "d",
-          "text": "Confirm that the job finished before midnight"
+          "text": "Count the files in the backup folder"
         },
         {
           "id": "e",
-          "text": "Count the files in the backup folder"
+          "text": "Compare a recomputed checksum with the stored value"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "e"
       ]
     },
     "explanation": "A matching checksum proves the bytes are intact, and a test restore proves the file loads and the data arrives. A size from the log and a finish time describe the job rather than the file, and counting files says nothing about their contents.",
@@ -898,7 +898,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Each file holds every change since the last full backup"
+          "text": "A restore needs the full backup and every later incremental in order"
         },
         {
           "id": "b",
@@ -906,11 +906,11 @@
         },
         {
           "id": "c",
-          "text": "A restore needs only the newest file"
+          "text": "Each file holds every change since the last full backup"
         },
         {
           "id": "d",
-          "text": "A restore needs the full backup and every later incremental in order"
+          "text": "A restore needs only the newest file"
         },
         {
           "id": "e",
@@ -920,8 +920,8 @@
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "a",
+        "b"
       ]
     },
     "explanation": "An incremental captures the change set since the previous backup, so the chain must be applied from the full copy forward. Holding every change since the last full backup describes a differential, a restore cannot start from the newest file alone, and the files stay small rather than growing.",
@@ -943,11 +943,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Run the job inside a maintenance window"
+          "text": "Compress the backup file"
         },
         {
           "id": "b",
-          "text": "Compress the backup file"
+          "text": "Add more checksums to the job"
         },
         {
           "id": "c",
@@ -955,18 +955,18 @@
         },
         {
           "id": "d",
-          "text": "Take the copy from a read replica"
+          "text": "Run the job inside a maintenance window"
         },
         {
           "id": "e",
-          "text": "Add more checksums to the job"
+          "text": "Take the copy from a read replica"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "d"
+        "d",
+        "e"
       ]
     },
     "explanation": "A maintenance window keeps the read load away from peak hours, and a replica leaves the primary free to serve users. Compression and extra checksums add processor work, and writing to the data volume competes with the database for the same disks.",
@@ -988,30 +988,30 @@
       "options": [
         {
           "id": "a",
-          "text": "The list of tables changed during the day"
-        },
-        {
-          "id": "b",
           "text": "The start and end time of each job"
         },
         {
-          "id": "c",
-          "text": "The names of users who signed in"
-        },
-        {
-          "id": "d",
+          "id": "b",
           "text": "The size of the production database's cache"
         },
         {
-          "id": "e",
+          "id": "c",
           "text": "The result of each job and any missed schedule"
+        },
+        {
+          "id": "d",
+          "text": "The names of users who signed in"
+        },
+        {
+          "id": "e",
+          "text": "The list of tables changed during the day"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "e"
+        "a",
+        "c"
       ]
     },
     "explanation": "Times and results show whether every job ran and how long it took, and a missed schedule shows a gap before it becomes an outage. Table changes, sign-in names and cache size belong to other reports.",

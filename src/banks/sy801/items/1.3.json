@@ -906,26 +906,26 @@
         },
         {
           "id": "b",
-          "text": "Encrypting a backup with one shared key"
-        },
-        {
-          "id": "c",
-          "text": "Signing a document with the sender's private key"
-        },
-        {
-          "id": "d",
           "text": "Hashing a download so users can check it"
         },
         {
-          "id": "e",
+          "id": "c",
+          "text": "Encrypting a backup with one shared key"
+        },
+        {
+          "id": "d",
           "text": "Salting a password before it is stored"
+        },
+        {
+          "id": "e",
+          "text": "Signing a document with the sender's private key"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "e"
       ]
     },
     "explanation": "Asymmetric cryptography uses a key pair, as when a public key encrypts for its owner or a private key signs. One shared key is symmetric encryption, and hashing and salting are one-way operations with no key pair.",
@@ -947,34 +947,34 @@
       "options": [
         {
           "id": "a",
-          "text": "It makes the stored hash reversible for support staff"
-        },
-        {
-          "id": "b",
-          "text": "The same password produces different stored values"
-        },
-        {
-          "id": "c",
           "text": "It removes the need for a long password"
         },
         {
-          "id": "d",
-          "text": "Precomputed tables must be rebuilt for each salt"
-        },
-        {
-          "id": "e",
+          "id": "b",
           "text": "It encrypts the password so staff can read it back"
         },
         {
-          "id": "f",
+          "id": "c",
           "text": "It shortens the hash so it fits in the database"
+        },
+        {
+          "id": "d",
+          "text": "It makes the stored hash reversible for support staff"
+        },
+        {
+          "id": "e",
+          "text": "Precomputed tables must be rebuilt for each salt"
+        },
+        {
+          "id": "f",
+          "text": "The same password produces different stored values"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "e",
+        "f"
       ]
     },
     "explanation": "A unique salt changes the input for each account, so equal passwords give different hashes and a precomputed table no longer pays off. A salt does not reverse a hash, does not replace password length, and does not encrypt or shorten anything.",
@@ -996,15 +996,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Rotate keys on a schedule"
+          "text": "Email keys to new staff when they ask"
         },
         {
           "id": "b",
-          "text": "Share one key across every system to simplify tracking"
+          "text": "Rotate keys on a schedule"
         },
         {
           "id": "c",
-          "text": "Restrict key access to the roles that need it"
+          "text": "Store keys beside the backups they protect"
         },
         {
           "id": "d",
@@ -1012,19 +1012,19 @@
         },
         {
           "id": "e",
-          "text": "Store keys beside the backups they protect"
+          "text": "Share one key across every system to simplify tracking"
         },
         {
           "id": "f",
-          "text": "Email keys to new staff when they ask"
+          "text": "Restrict key access to the roles that need it"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c",
-        "d"
+        "b",
+        "d",
+        "f"
       ]
     },
     "explanation": "Scheduled rotation limits the life of a leaked key, least privilege limits who can use it, and a quorum-held recovery copy keeps data recoverable without one person holding all power. One shared key widens every breach, storing keys with the data defeats encryption, and email is not a safe path for a key.",
@@ -1046,7 +1046,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A certificate binds a public key to an identity"
+          "text": "A certificate can be revoked before it expires"
         },
         {
           "id": "b",
@@ -1054,7 +1054,7 @@
         },
         {
           "id": "c",
-          "text": "A certificate can be revoked before it expires"
+          "text": "A certificate binds a public key to an identity"
         },
         {
           "id": "d",

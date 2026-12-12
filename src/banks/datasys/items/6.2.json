@@ -777,26 +777,26 @@
         },
         {
           "id": "b",
-          "text": "The row count is below the control total"
+          "text": "A numeric column rejects a text value"
         },
         {
           "id": "c",
-          "text": "An invisible mark appears at the start of the first field name"
+          "text": "The row count is below the control total"
         },
         {
           "id": "d",
-          "text": "The load finishes faster than usual"
+          "text": "An invisible mark appears at the start of the first field name"
         },
         {
           "id": "e",
-          "text": "A numeric column rejects a text value"
+          "text": "The load finishes faster than usual"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "d"
       ]
     },
     "explanation": "Garbled accented letters and a leading mark are both read-side encoding faults. A low row count means missing data, a faster run says nothing about encoding, and a numeric rejection is a type or mapping problem.",
@@ -818,30 +818,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Compare the file hash with the value the sender recorded"
-        },
-        {
-          "id": "b",
-          "text": "Compare the row count with the control total"
-        },
-        {
-          "id": "c",
           "text": "Check the file's modification time"
         },
         {
+          "id": "b",
+          "text": "Confirm which account owns the file"
+        },
+        {
+          "id": "c",
+          "text": "Compare the file hash with the value the sender recorded"
+        },
+        {
           "id": "d",
-          "text": "Read the first ten rows by eye"
+          "text": "Compare the row count with the control total"
         },
         {
           "id": "e",
-          "text": "Confirm which account owns the file"
+          "text": "Read the first ten rows by eye"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "d"
       ]
     },
     "explanation": "A hash covers every byte and a control total covers every record, so together they catch damage and missing rows. Time, ownership and a quick look at the top of the file can all pass while the data is wrong.",
@@ -863,30 +863,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Map the renamed column in the transform"
-        },
-        {
-          "id": "b",
-          "text": "Add the missing target column with a default"
-        },
-        {
-          "id": "c",
-          "text": "Raise the statement timeout"
-        },
-        {
-          "id": "d",
           "text": "Change the file character set"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "Map the renamed column in the transform"
+        },
+        {
+          "id": "c",
+          "text": "Add the missing target column with a default"
+        },
+        {
+          "id": "d",
           "text": "Restart the load host"
+        },
+        {
+          "id": "e",
+          "text": "Raise the statement timeout"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "A mismatch is closed either by mapping the new name or by shaping the target to accept it. Timeouts, encoding and a restart leave the name and the structure as they are, so the same error returns.",
@@ -912,7 +912,7 @@
         },
         {
           "id": "b",
-          "text": "A required column is missing from every record"
+          "text": "A date column holds an impossible value"
         },
         {
           "id": "c",
@@ -920,7 +920,7 @@
         },
         {
           "id": "d",
-          "text": "A date column holds an impossible value"
+          "text": "A required column is missing from every record"
         },
         {
           "id": "e",

@@ -939,30 +939,30 @@
       "options": [
         {
           "id": "a",
-          "text": "The helper is an extension that asks to read all sites"
+          "text": "The document was opened during work hours"
         },
         {
           "id": "b",
-          "text": "The page runs script that rewrites the sign-in form"
-        },
-        {
-          "id": "c",
           "text": "The message that carried the link arrived by email"
         },
         {
+          "id": "c",
+          "text": "The helper is an extension that asks to read all sites"
+        },
+        {
           "id": "d",
-          "text": "The laptop uses a wired network connection"
+          "text": "The page runs script that rewrites the sign-in form"
         },
         {
           "id": "e",
-          "text": "The document was opened during work hours"
+          "text": "The laptop uses a wired network connection"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "d"
       ]
     },
     "explanation": "An extension with access to every site, and script that changes the page the user sees, both act inside the browser. How the link arrived, whether the laptop is wired, and the time of day say nothing about the vector once the page is open.",
@@ -984,15 +984,15 @@
       "options": [
         {
           "id": "a",
-          "text": "A managed service provider with remote access to customer sites"
+          "text": "A QR code stuck over a cafe menu"
         },
         {
           "id": "b",
-          "text": "A logistics provider that ships devices with preinstalled software"
+          "text": "A browser cookie left on a shared laptop"
         },
         {
           "id": "c",
-          "text": "A QR code stuck over a cafe menu"
+          "text": "A managed service provider with remote access to customer sites"
         },
         {
           "id": "d",
@@ -1000,14 +1000,14 @@
         },
         {
           "id": "e",
-          "text": "A browser cookie left on a shared laptop"
+          "text": "A logistics provider that ships devices with preinstalled software"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "e"
       ]
     },
     "explanation": "A provider with remote access, and a shipper that supplies devices with software already on them, both reach the customer through a partner, which is the supply chain. A QR sticker, a follower at the door and a leftover cookie are physical, human and browser vectors.",
@@ -1031,35 +1031,35 @@
       "options": [
         {
           "id": "a",
-          "text": "Someone claims to be a contractor and asks for a door code"
-        },
-        {
-          "id": "b",
           "text": "A visitor pass is handed to a person who did not sign in"
         },
         {
+          "id": "b",
+          "text": "A router keeps the password printed on its label"
+        },
+        {
           "id": "c",
-          "text": "A copied fingerprint image is used on a biometric reader"
+          "text": "An unsecured Bluetooth keyboard accepts a pairing from any nearby device"
         },
         {
           "id": "d",
-          "text": "A USB drive is left in a meeting room"
+          "text": "Someone claims to be a contractor and asks for a door code"
         },
         {
           "id": "e",
-          "text": "An unsecured Bluetooth keyboard accepts any pairing"
+          "text": "A USB drive is left in a meeting room"
         },
         {
           "id": "f",
-          "text": "A router keeps the password printed on its label"
+          "text": "A copied fingerprint image is used on a biometric reader"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b",
-        "c"
+        "d",
+        "f"
       ]
     },
     "explanation": "A false contractor, a passed-on visitor pass and a copied fingerprint all use people or their identity, which is the human-based vector. A dropped drive is external media, an open Bluetooth keyboard is signal-based, and a factory router password is a network infrastructure weakness.",
@@ -1083,19 +1083,19 @@
       "options": [
         {
           "id": "a",
-          "text": "A Bluetooth peripheral accepts pairing from any device nearby"
-        },
-        {
-          "id": "b",
           "text": "An NFC sticker opens a web link as soon as a phone touches it"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "A printer keeps the password it shipped with"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "A remote desktop service answers from the internet"
+        },
+        {
+          "id": "d",
+          "text": "A Bluetooth peripheral accepts pairing from any device nearby"
         },
         {
           "id": "e",
@@ -1106,7 +1106,7 @@
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "Open Bluetooth pairing and an NFC sticker that acts on contact both use radio signals at short range, which is the signal-based vector. A printer password, an exposed remote desktop and a shared VPN account are separate vectors and do not depend on a nearby radio link.",

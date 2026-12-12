@@ -911,7 +911,7 @@
         },
         {
           "id": "b",
-          "text": "The affected service is reachable from the internet"
+          "text": "The team writes the flaw into a ticket"
         },
         {
           "id": "c",
@@ -919,18 +919,18 @@
         },
         {
           "id": "d",
-          "text": "The team writes the flaw into a ticket"
+          "text": "The server disk is encrypted at rest"
         },
         {
           "id": "e",
-          "text": "The server disk is encrypted at rest"
+          "text": "The affected service is reachable from the internet"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "e"
       ]
     },
     "explanation": "Ready exploit code and internet reachability both make an attack easier to carry out. A redundant supply, a ticket and disk encryption do not make the flaw easier to reach or use.",
@@ -952,19 +952,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Removing duplicate entries from the collected data"
-        },
-        {
-          "id": "b",
           "text": "Writing the questions the round must answer"
         },
         {
+          "id": "b",
+          "text": "Removing duplicate entries from the collected data"
+        },
+        {
           "id": "c",
-          "text": "Converting every feed into one common format"
+          "text": "Blocking the addresses at the network edge"
         },
         {
           "id": "d",
-          "text": "Blocking the addresses at the network edge"
+          "text": "Converting every feed into one common format"
         },
         {
           "id": "e",
@@ -974,8 +974,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "Processing cleans and shapes the collected data: duplicates out, one format in, and entries that cannot be trusted dropped. The questions belong to direction, and blocking or sharing belongs to the teams that act on the findings.",
@@ -997,11 +997,11 @@
       "options": [
         {
           "id": "a",
-          "text": "How critical the affected asset is"
+          "text": "When the scanner licence expires"
         },
         {
           "id": "b",
-          "text": "Whether attackers are exploiting the flaw now"
+          "text": "Who ran the scan that morning"
         },
         {
           "id": "c",
@@ -1009,18 +1009,18 @@
         },
         {
           "id": "d",
-          "text": "When the scanner licence expires"
+          "text": "Whether attackers are exploiting the flaw now"
         },
         {
           "id": "e",
-          "text": "Who ran the scan that morning"
+          "text": "How critical the affected asset is"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "d",
+        "e"
       ]
     },
     "explanation": "Asset criticality and active exploitation change how much a fix is worth and how soon it is needed. Report length, licence dates and the scan operator say nothing about risk.",
@@ -1042,30 +1042,30 @@
       "options": [
         {
           "id": "a",
-          "text": "It gives one shared identifier for a known flaw"
+          "text": "It proves the flaw is being exploited today"
         },
         {
           "id": "b",
-          "text": "It points readers to references about the flaw"
+          "text": "It always ships together with the vendor's own fix"
         },
         {
           "id": "c",
-          "text": "It always ships the vendor's fix"
+          "text": "It gives one shared identifier for a known flaw"
         },
         {
           "id": "d",
-          "text": "It sets the fix order for your own network"
+          "text": "It points readers to references about the flaw"
         },
         {
           "id": "e",
-          "text": "It proves the flaw is being exploited today"
+          "text": "It sets the fix order for your own network"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "d"
       ]
     },
     "explanation": "The entry standardizes the name and gives references that lead to more detail. It does not carry a fix, does not prioritize for a given network and does not show that attacks are happening.",

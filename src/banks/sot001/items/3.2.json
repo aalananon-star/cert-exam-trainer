@@ -765,30 +765,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Keep the safety system independent and monitor its logic"
-        },
-        {
-          "id": "b",
-          "text": "Encrypt the operator display to stop the attack"
-        },
-        {
-          "id": "c",
           "text": "Test that safety logic cannot be changed from the business network"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "Give operators the safety system administrator password"
+        },
+        {
+          "id": "c",
           "text": "Move the safety logic onto the process controller"
         },
         {
+          "id": "d",
+          "text": "Encrypt the operator display to stop the attack"
+        },
+        {
           "id": "e",
-          "text": "Give operators the safety system administrator password"
+          "text": "Keep the safety system independent and monitor its logic"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "e"
       ]
     },
     "explanation": "The attack reached the safety logic, so defenders must keep the safety system apart and confirm that no business path can change it. Encrypting a display, merging the safety logic into the process controller and sharing an administrator password all weaken that separation.",
@@ -813,30 +813,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Coil writes from a host that never sent them before"
-        },
-        {
-          "id": "b",
           "text": "A set point changes with no work order behind it"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "A printer jams in the plant office"
         },
         {
+          "id": "c",
+          "text": "Antivirus definitions are one day old"
+        },
+        {
           "id": "d",
-          "text": "The clock on the operator display drifts by a minute"
+          "text": "Coil writes from a host that never sent them before"
         },
         {
           "id": "e",
-          "text": "Antivirus definitions are one day old"
+          "text": "The clock on the operator display drifts by a minute"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "A write from an unexpected host and a set point that no one ordered both point to commands sent outside the normal process. A printer, a clock drift and old definitions say nothing about control writes.",
@@ -863,7 +863,7 @@
         },
         {
           "id": "b",
-          "text": "Rebuild the hosts instead of trusting a cleaned one"
+          "text": "Reuse the install media that was in the plant"
         },
         {
           "id": "c",
@@ -871,18 +871,18 @@
         },
         {
           "id": "d",
-          "text": "Reuse the install media that was in the plant"
+          "text": "Wait for a decryption key from the attacker"
         },
         {
           "id": "e",
-          "text": "Wait for a decryption key from the attacker"
+          "text": "Rebuild the hosts instead of trusting a cleaned one"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "e"
       ]
     },
     "explanation": "A wiper destroys data, so recovery needs a copy it could not reach, and a rebuilt host is safer than a cleaned one with unknown leftovers. A domain controller the wiper encrypted, the plant media and a promised key cannot be trusted.",
@@ -909,11 +909,11 @@
         },
         {
           "id": "b",
-          "text": "Give the management agent broad rights so it can fix anything"
+          "text": "Restrict what the agent may reach and watch its traffic"
         },
         {
           "id": "c",
-          "text": "Restrict what the agent may reach and watch its traffic"
+          "text": "Give the management agent broad rights so it can fix anything"
         },
         {
           "id": "d",
@@ -928,7 +928,7 @@
     "answer": {
       "correct": [
         "a",
-        "c"
+        "b"
       ]
     },
     "explanation": "A small first group shows a bad update before it reaches everything, and limited reach plus monitoring caps what a bad agent can do. Broad rights, a same-hour rollout and no logs all increase the damage.",

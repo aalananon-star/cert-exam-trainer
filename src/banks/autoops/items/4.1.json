@@ -1304,15 +1304,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Paying for two full pools while both exist"
+          "text": "The idle pool drifting from the live one if they are built differently"
         },
         {
           "id": "b",
-          "text": "Users running mixed versions for hours during the switch"
+          "text": "Traffic weights that must be tuned at each step"
         },
         {
           "id": "c",
-          "text": "The idle pool drifting from the live one if they are built differently"
+          "text": "Paying for two full pools while both exist"
         },
         {
           "id": "d",
@@ -1324,7 +1324,7 @@
         },
         {
           "id": "f",
-          "text": "Traffic weights that must be tuned at each step"
+          "text": "Users running mixed versions for hours during the switch"
         }
       ]
     },
@@ -1353,34 +1353,34 @@
       "options": [
         {
           "id": "a",
-          "text": "Linting"
+          "text": "A commit message check"
         },
         {
           "id": "b",
-          "text": "Integration tests"
-        },
-        {
-          "id": "c",
-          "text": "Static code analysis"
-        },
-        {
-          "id": "d",
-          "text": "Load tests"
-        },
-        {
-          "id": "e",
           "text": "Unit tests"
         },
         {
+          "id": "c",
+          "text": "Load tests"
+        },
+        {
+          "id": "d",
+          "text": "Static code analysis"
+        },
+        {
+          "id": "e",
+          "text": "Integration tests"
+        },
+        {
           "id": "f",
-          "text": "A commit message check"
+          "text": "Linting"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "c",
+        "e"
       ]
     },
     "explanation": "Integration tests check the candidate against its real dependencies and load tests need realistic hardware and data, so both run against the deployed candidate. Linting, static analysis and the commit message check read files, and unit tests exercise functions without the deployed system.",
@@ -1402,34 +1402,34 @@
       "options": [
         {
           "id": "a",
-          "text": "The updated instances fail the health check"
-        },
-        {
-          "id": "b",
           "text": "Some requests are still served by old instances"
         },
         {
-          "id": "c",
-          "text": "Errors on updated instances are higher than on old ones"
-        },
-        {
-          "id": "d",
-          "text": "Each batch takes about as long as the previous one"
-        },
-        {
-          "id": "e",
+          "id": "b",
           "text": "The balancer lists both versions in rotation"
         },
         {
-          "id": "f",
+          "id": "c",
+          "text": "The updated instances fail the health check"
+        },
+        {
+          "id": "d",
           "text": "Each batch briefly takes a few instances out of rotation while they drain"
+        },
+        {
+          "id": "e",
+          "text": "Errors on updated instances are higher than on old ones"
+        },
+        {
+          "id": "f",
+          "text": "Each batch takes about as long as the previous one"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "Failing health checks and a higher error rate on the new instances are signs the release is faulty. Old instances still serving, both versions in rotation, steady batch times and instances draining out of rotation are all normal during a rolling update.",
@@ -1451,11 +1451,11 @@
       "options": [
         {
           "id": "a",
-          "text": "A fix to the discount calculation"
+          "text": "An edit to the office wiki page about travel expenses"
         },
         {
           "id": "b",
-          "text": "An update to the on-call rota for the support team"
+          "text": "A rename of the team chat channel used for standups"
         },
         {
           "id": "c",
@@ -1463,22 +1463,22 @@
         },
         {
           "id": "d",
-          "text": "A new dashboard added to the monitoring system"
+          "text": "An update to the on-call rota for the support team"
         },
         {
           "id": "e",
-          "text": "An edit to the office wiki page about travel expenses"
+          "text": "A fix to the discount calculation"
         },
         {
           "id": "f",
-          "text": "A rename of the team chat channel used for standups"
+          "text": "A new dashboard added to the monitoring system"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "Code and dependency changes can break behavior that worked before, so the regression suite reruns it. A rota, a dashboard, a wiki page and a channel name do not change the behavior of the application.",
@@ -1500,7 +1500,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Response-time percentiles such as p95"
+          "text": "Days since the last commit"
         },
         {
           "id": "b",
@@ -1508,22 +1508,22 @@
         },
         {
           "id": "c",
-          "text": "Requests handled per second"
+          "text": "Response-time percentiles such as p95"
         },
         {
           "id": "d",
-          "text": "Branch coverage of the code"
+          "text": "Requests handled per second"
         },
         {
           "id": "e",
-          "text": "Days since the last commit"
+          "text": "Branch coverage of the code"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "d"
       ]
     },
     "explanation": "Load tests measure how the running service responds under traffic, which shows up as latency percentiles and throughput. Unit test counts, coverage and commit age describe the code base rather than its behavior under load.",
@@ -1545,7 +1545,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Blue-green deployment"
+          "text": "Unplugging the balancer during the update"
         },
         {
           "id": "b",
@@ -1553,27 +1553,27 @@
         },
         {
           "id": "c",
-          "text": "Canary release"
-        },
-        {
-          "id": "d",
-          "text": "Updating the only host after stopping its service"
-        },
-        {
-          "id": "e",
           "text": "Rolling update"
         },
         {
+          "id": "d",
+          "text": "Blue-green deployment"
+        },
+        {
+          "id": "e",
+          "text": "Updating the only host after stopping its service"
+        },
+        {
           "id": "f",
-          "text": "Unplugging the balancer during the update"
+          "text": "Canary release"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
         "c",
-        "e"
+        "d",
+        "f"
       ]
     },
     "explanation": "Blue-green, canary and rolling updates always leave part of the capacity serving while the new version arrives. Stopping everything, updating a single host in place and removing the balancer all leave users without service.",

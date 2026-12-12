@@ -10,9 +10,5 @@ const autoOpsItems = await shippedItems('autoops');
 // The command primer topics shown for this bank must pass its acronym list too.
 describeShippedBank(autoOpsMeta, autoOpsItems, {
   extraText: shownTopics(autoOpsItems).map(primerText),
-  multiBias: {
-    positionMax: 0.73,
-    why: 'Authored multi-answer keys sit first in 73% of items; options are shuffled when shown. Rebalance when the items are next revised.',
-  },
 });
 describeBankTargets(autoOpsMeta, autoOpsItems);

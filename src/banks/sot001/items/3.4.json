@@ -765,7 +765,7 @@
         },
         {
           "id": "b",
-          "text": "An outside address contacting the IDMZ historian"
+          "text": "The printer's own internal address"
         },
         {
           "id": "c",
@@ -777,14 +777,14 @@
         },
         {
           "id": "e",
-          "text": "The printer's own internal address"
+          "text": "An outside address contacting the IDMZ historian"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "e"
       ]
     },
     "explanation": "Both findings cross the boundary: a proxy log shows the domain being used, and an outside host is reaching the historian. A home phone, a marketing footer and the printer's own address are not plant traffic, so blocking them changes nothing at the boundary.",
@@ -808,7 +808,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It describes behaviour that survives new infrastructure"
+          "text": "It never needs a review"
         },
         {
           "id": "b",
@@ -816,22 +816,22 @@
         },
         {
           "id": "c",
-          "text": "It stays useful when addresses and files change"
+          "text": "It describes behaviour that survives new infrastructure"
         },
         {
           "id": "d",
-          "text": "It never needs a review"
+          "text": "It is always shorter to write"
         },
         {
           "id": "e",
-          "text": "It is always shorter to write"
+          "text": "It stays useful when addresses and files change"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "A TTP is the method, so a new address or file does not make it obsolete. It can be shared like any text, but that is not why it lasts, and no indicator is exempt from review. Write detections around the method and keep the artifacts as supporting detail.",
@@ -855,30 +855,30 @@
       "options": [
         {
           "id": "a",
-          "text": "How old is the entry?"
-        },
-        {
-          "id": "b",
-          "text": "Can any plant host reach that address?"
-        },
-        {
-          "id": "c",
-          "text": "Is the address a round number?"
-        },
-        {
-          "id": "d",
           "text": "Did the feed use a logo on its page?"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "How old is the entry?"
+        },
+        {
+          "id": "c",
+          "text": "Can any plant host reach that address?"
+        },
+        {
+          "id": "d",
           "text": "Is the address longer than ten characters?"
+        },
+        {
+          "id": "e",
+          "text": "Is the address a round number?"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "Age tells the team whether the address may have changed owners, and reachability tells it whether the block can affect the plant at all. Number shape, a logo and text length say nothing about the risk. Check both answers before a rule goes in.",
@@ -900,30 +900,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Check the asset inventory for the named host or address"
-        },
-        {
-          "id": "b",
           "text": "Run the file in a sandbox away from the plant"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "Forward it to every employee"
         },
         {
+          "id": "c",
+          "text": "Delete the matching logs"
+        },
+        {
           "id": "d",
-          "text": "Wait for the next annual audit"
+          "text": "Check the asset inventory for the named host or address"
         },
         {
           "id": "e",
-          "text": "Delete the matching logs"
+          "text": "Wait for the next annual audit"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b"
+        "d"
       ]
     },
     "explanation": "The inventory says whether the indicator even points at something the plant owns, and a sandbox shows what the file does without risking a controller. Broadcasting, waiting a year and deleting logs either spread noise or destroy evidence. Validate, then contain.",

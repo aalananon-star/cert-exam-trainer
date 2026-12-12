@@ -1508,23 +1508,23 @@
       "options": [
         {
           "id": "a",
-          "text": "The build number"
-        },
-        {
-          "id": "b",
-          "text": "The commit hash"
-        },
-        {
-          "id": "c",
           "text": "The runner host name"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "The branch name"
+        },
+        {
+          "id": "c",
           "text": "The tag name"
         },
         {
+          "id": "d",
+          "text": "The build number"
+        },
+        {
           "id": "e",
-          "text": "The branch name"
+          "text": "The commit hash"
         },
         {
           "id": "f",
@@ -1535,7 +1535,7 @@
     "answer": {
       "correct": [
         "b",
-        "d",
+        "c",
         "e"
       ]
     },
@@ -1560,30 +1560,30 @@
       "options": [
         {
           "id": "a",
-          "text": "A manual start from the CI interface"
-        },
-        {
-          "id": "b",
-          "text": "A push to a release branch that changes only a docs file"
-        },
-        {
-          "id": "c",
           "text": "A push of a new tag to the shared remote"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "A schedule set with a cron expression"
         },
         {
-          "id": "e",
+          "id": "c",
+          "text": "A manual start from the CI interface"
+        },
+        {
+          "id": "d",
           "text": "A merge of a reviewed pull request into `main`"
+        },
+        {
+          "id": "e",
+          "text": "A push to a release branch that changes only a docs file"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "d"
+        "b",
+        "c"
       ]
     },
     "explanation": "A manual start and a schedule need no push. A branch push, a tag push and a merge all update the repository, and each acts as a push trigger, even when the tag adds no new commit.",
@@ -1607,30 +1607,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Changes to it are reviewed in pull requests"
+          "text": "Secrets can be written in plain text in the file without risk"
         },
         {
           "id": "b",
-          "text": "Pipeline runs can no longer fail once the file is committed"
-        },
-        {
-          "id": "c",
           "text": "Older commits build with the pipeline version that matched them"
         },
         {
+          "id": "c",
+          "text": "Pipeline runs can no longer fail once the file is committed"
+        },
+        {
           "id": "d",
-          "text": "The CI server no longer needs runners to execute its jobs"
+          "text": "Changes to it are reviewed in pull requests"
         },
         {
           "id": "e",
-          "text": "Secrets can be written in plain text in the file without risk"
+          "text": "The CI server no longer needs runners to execute its jobs"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "A versioned file is reviewed and traced like code, and each old commit carries the pipeline that fits it. A stored file does not prevent failures, still needs runners, and plain-text secrets in a repository are a risk.",
@@ -1654,35 +1654,35 @@
       "options": [
         {
           "id": "a",
-          "text": "`Jenkinsfile` and Jenkins"
-        },
-        {
-          "id": "b",
-          "text": "`.gitlab-ci.yml` and GitHub Actions"
-        },
-        {
-          "id": "c",
-          "text": "`.github/workflows/release.yml` and GitHub Actions"
-        },
-        {
-          "id": "d",
-          "text": "`.gitlab-ci.yml` and GitLab"
-        },
-        {
-          "id": "e",
           "text": "`.github/workflows/release.yml` and GitLab"
         },
         {
-          "id": "f",
+          "id": "b",
           "text": "`Jenkinsfile` and GitHub Actions"
+        },
+        {
+          "id": "c",
+          "text": "`.gitlab-ci.yml` and GitLab"
+        },
+        {
+          "id": "d",
+          "text": "`Jenkinsfile` and Jenkins"
+        },
+        {
+          "id": "e",
+          "text": "`.github/workflows/release.yml` and GitHub Actions"
+        },
+        {
+          "id": "f",
+          "text": "`.gitlab-ci.yml` and GitHub Actions"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
         "c",
-        "d"
+        "d",
+        "e"
       ]
     },
     "explanation": "Jenkins reads a `Jenkinsfile`, GitLab reads `.gitlab-ci.yml` in the repository root, and GitHub Actions reads workflow files in `.github/workflows/`. GitHub Actions does not read `.gitlab-ci.yml`, GitLab does not read files in `.github/workflows/`, and GitHub Actions does not read a `Jenkinsfile`.",
@@ -1704,11 +1704,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Keep it in the secrets vault and reference it by name"
+          "text": "Share one secret across all repositories and teams"
         },
         {
           "id": "b",
-          "text": "Paste it into the pipeline file so reviewers can see it"
+          "text": "Print it in the job log when a check fails"
         },
         {
           "id": "c",
@@ -1716,18 +1716,18 @@
         },
         {
           "id": "d",
-          "text": "Print it in the job log when a check fails"
+          "text": "Paste it into the pipeline file so reviewers can see it"
         },
         {
           "id": "e",
-          "text": "Share one secret across all repositories and teams"
+          "text": "Keep it in the secrets vault and reference it by name"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "A vault keeps the value out of files and logs, and separate secrets limit the damage if one leaks. Pasting it in a file, printing it in a log or sharing one value widely all expose it.",
@@ -1749,30 +1749,30 @@
       "options": [
         {
           "id": "a",
-          "text": "The identity of the person who typed the command"
-        },
-        {
-          "id": "b",
           "text": "The access token the bot uses to post its replies"
         },
         {
-          "id": "c",
-          "text": "The full command with its arguments and the time"
+          "id": "b",
+          "text": "The identity of the person who typed the command"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "The emoji reactions other people add to the bot reply"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "The color theme of the person's chat client"
+        },
+        {
+          "id": "e",
+          "text": "The full command with its arguments and the time"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "e"
       ]
     },
     "explanation": "An audit trail answers who ran what and when, so it needs the person, the command with arguments and the time. A token is a secret that must stay out of logs, and reactions and themes say nothing about the action.",
@@ -1794,30 +1794,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Check the webhook delivery log for the request and its response status"
-        },
-        {
-          "id": "b",
-          "text": "Delete the repository and add it again with the same settings"
-        },
-        {
-          "id": "c",
-          "text": "Check that the receiver URL is reachable from the git server network"
-        },
-        {
-          "id": "d",
           "text": "Raise the CPU count of the runners that pick up pipeline jobs"
         },
         {
-          "id": "e",
+          "id": "b",
           "text": "Rotate the passwords of all developers who can push to the repository"
+        },
+        {
+          "id": "c",
+          "text": "Delete the repository and add it again with the same settings"
+        },
+        {
+          "id": "d",
+          "text": "Check that the receiver URL is reachable from the git server network"
+        },
+        {
+          "id": "e",
+          "text": "Check the webhook delivery log for the request and its response status"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "d",
+        "e"
       ]
     },
     "explanation": "The delivery log shows whether a request was sent and what came back, and a reachability test shows whether the sender can get to the receiver at all. Recreating the repository, adding CPU and rotating passwords change nothing about delivery.",

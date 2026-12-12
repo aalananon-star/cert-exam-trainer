@@ -895,7 +895,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Data at rest"
+          "text": "Data in disposal"
         },
         {
           "id": "b",
@@ -903,22 +903,22 @@
         },
         {
           "id": "c",
-          "text": "Data in transit"
+          "text": "Data at rest"
         },
         {
           "id": "d",
-          "text": "Data in disposal"
+          "text": "Data in retention"
         },
         {
           "id": "e",
-          "text": "Data in retention"
+          "text": "Data in transit"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "The three states are at rest, in use, and in transit, because they describe where the data is right now. Creation, retention, and disposal are stages of the data management life cycle, which describe how long the data has been in the organization.",
@@ -940,30 +940,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Hashing with a strong algorithm"
-        },
-        {
-          "id": "b",
-          "text": "Encryption with a managed key"
-        },
-        {
-          "id": "c",
           "text": "Tokenization with a protected vault"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "Deidentification of the dataset"
+        },
+        {
+          "id": "c",
           "text": "Salting before storage"
         },
         {
+          "id": "d",
+          "text": "Encryption with a managed key"
+        },
+        {
           "id": "e",
-          "text": "Deidentification of the dataset"
+          "text": "Hashing with a strong algorithm"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "c"
+        "a",
+        "d"
       ]
     },
     "explanation": "Encryption is reversed with the key, and tokenization is reversed with the vault mapping, so both allow recovery. A hash is one-way, a salt only changes the input to a hash, and deidentification is meant to remove the link back to a person, so none of those three can give the original value back.",
@@ -985,7 +985,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Running the nightly backup job"
+          "text": "Approving requests for access"
         },
         {
           "id": "b",
@@ -993,7 +993,7 @@
         },
         {
           "id": "c",
-          "text": "Approving requests for access"
+          "text": "Running the nightly backup job"
         },
         {
           "id": "d",
@@ -1007,8 +1007,8 @@
     },
     "answer": {
       "correct": [
-        "b",
-        "c"
+        "a",
+        "b"
       ]
     },
     "explanation": "The owner decides how sensitive the data is and who may use it. Backups and encryption settings are custodian work, and clearing duplicates is a stewardship and data-quality task.",
@@ -1030,11 +1030,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Blocking writes to removable media"
+          "text": "Extending the screen-lock timeout"
         },
         {
           "id": "b",
-          "text": "Increasing the screen resolution"
+          "text": "Renaming the local data folder"
         },
         {
           "id": "c",
@@ -1042,18 +1042,18 @@
         },
         {
           "id": "d",
-          "text": "Renaming the local data folder"
+          "text": "Increasing the screen resolution"
         },
         {
           "id": "e",
-          "text": "Extending the screen-lock timeout"
+          "text": "Blocking writes to removable media"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "Blocking removable media stops one common copy path, and a data loss prevention agent watches for sensitive content leaving the device. Screen resolution and a folder name change nothing about copying, and a longer screen-lock timeout makes exposure to a passer-by more likely, not less.",

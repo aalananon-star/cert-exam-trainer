@@ -910,30 +910,30 @@
       "options": [
         {
           "id": "a",
-          "text": "An unsigned program running from a temporary folder"
-        },
-        {
-          "id": "b",
-          "text": "A browser cache cleared by the user at sign-out"
-        },
-        {
-          "id": "c",
-          "text": "An outbound connection to an address no one can account for"
-        },
-        {
-          "id": "d",
           "text": "A printer driver updated by the print server"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "An outbound connection to an address no one can account for"
+        },
+        {
+          "id": "c",
+          "text": "A browser cache cleared by the user at sign-out"
+        },
+        {
+          "id": "d",
           "text": "A scheduled backup that ran at 01:00"
+        },
+        {
+          "id": "e",
+          "text": "An unsigned program running from a temporary folder"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "e"
       ]
     },
     "explanation": "An unsigned program in a temporary folder and traffic to an unexplained address both point to malicious activity. A cleared cache, a managed printer driver update and a scheduled backup are all normal events that need no investigation on their own.",
@@ -955,19 +955,19 @@
       "options": [
         {
           "id": "a",
-          "text": "One common password tried against many accounts"
+          "text": "A network link flooded with traffic sent from many hosts"
         },
         {
           "id": "b",
-          "text": "Many passwords tried against a single account"
-        },
-        {
-          "id": "c",
           "text": "A file's timestamp changed after an edit"
         },
         {
+          "id": "c",
+          "text": "One common password tried against many accounts"
+        },
+        {
           "id": "d",
-          "text": "A link flooded with traffic from many hosts"
+          "text": "Many passwords tried against a single account"
         },
         {
           "id": "e",
@@ -977,8 +977,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "d"
       ]
     },
     "explanation": "Trying one password across many accounts is spraying, and trying many passwords on one account is brute force; both are credential attacks. A changed timestamp is a file-system artifact, flooding a link is a denial-of-service attack, and a copied badge is a physical intrusion.",
@@ -1000,23 +1000,23 @@
       "options": [
         {
           "id": "a",
-          "text": "Intercepting traffic between two hosts"
-        },
-        {
-          "id": "b",
-          "text": "Planting a false address in a resolver cache"
-        },
-        {
-          "id": "c",
           "text": "Calling a user and pretending to be the service desk"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "Posting a QR code that leads to a fake page"
         },
         {
-          "id": "e",
+          "id": "c",
           "text": "Texting a user about a held parcel"
+        },
+        {
+          "id": "d",
+          "text": "Planting a false address in a resolver cache"
+        },
+        {
+          "id": "e",
+          "text": "Intercepting traffic between two hosts"
         },
         {
           "id": "f",
@@ -1026,8 +1026,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "d",
+        "e"
       ]
     },
     "explanation": "Intercepting traffic is an on-path attack, and a false resolver record is cache poisoning; both work at the network layer. A phone call, a QR poster, a text message and a dropped USB drive all rely on a person doing something, so they are social engineering.",
@@ -1052,35 +1052,35 @@
       "options": [
         {
           "id": "a",
-          "text": "Inserting a command into a database query"
-        },
-        {
-          "id": "b",
-          "text": "Writing past the end of an input buffer"
-        },
-        {
-          "id": "c",
-          "text": "Requesting parent folders to read a system file"
-        },
-        {
-          "id": "d",
           "text": "Following an employee through a locked door"
         },
         {
+          "id": "b",
+          "text": "Reading a code from a screen in an open office"
+        },
+        {
+          "id": "c",
+          "text": "Inserting a command into a database query"
+        },
+        {
+          "id": "d",
+          "text": "Writing past the end of an input buffer"
+        },
+        {
           "id": "e",
-          "text": "Sending a fake invoice to a senior manager"
+          "text": "Sending a fake invoice by email to a senior manager"
         },
         {
           "id": "f",
-          "text": "Reading a code from a screen in an open office"
+          "text": "Requesting parent folders to read a system file"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b",
-        "c"
+        "c",
+        "d",
+        "f"
       ]
     },
     "explanation": "Injection, a buffer overflow and directory traversal all abuse how the application handles input, so they are application attacks. Following someone through a door, sending a fake invoice and reading a screen are physical or social engineering attacks.",

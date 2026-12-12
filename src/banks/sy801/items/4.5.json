@@ -908,19 +908,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Disable the account and revoke its sessions"
+          "text": "Add the account to the on-call group"
         },
         {
           "id": "b",
-          "text": "Remove the roles the account held"
+          "text": "Disable the account and revoke its sessions"
         },
         {
           "id": "c",
-          "text": "Extend the account's password expiry"
+          "text": "Remove the roles the account held"
         },
         {
           "id": "d",
-          "text": "Add the account to the on-call group"
+          "text": "Extend the account's password expiry"
         },
         {
           "id": "e",
@@ -930,8 +930,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "Deprovisioning disables the account, ends its active sessions and removes the access it held. Extending expiry, adding the account to a group and copying it to a test group all keep or widen access for someone who has left.",
@@ -953,30 +953,30 @@
       "options": [
         {
           "id": "a",
-          "text": "A code from a soft token app"
-        },
-        {
-          "id": "b",
-          "text": "A second password for the same account"
-        },
-        {
-          "id": "c",
-          "text": "A fingerprint scan"
-        },
-        {
-          "id": "d",
           "text": "A longer password"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "A code from a soft token app"
+        },
+        {
+          "id": "c",
           "text": "A password hint"
+        },
+        {
+          "id": "d",
+          "text": "A fingerprint scan"
+        },
+        {
+          "id": "e",
+          "text": "A second password for the same account"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "A soft token code is something the user has, and a fingerprint is something the user is, so each adds a new factor. A second password, a longer password and a password hint are all knowledge, the same factor as the first password.",
@@ -1002,26 +1002,26 @@
         },
         {
           "id": "b",
-          "text": "Each application must store its own copy of the user password"
-        },
-        {
-          "id": "c",
           "text": "Disabling the central account ends access to the applications"
         },
         {
+          "id": "c",
+          "text": "Each application must store its own copy of the user password"
+        },
+        {
           "id": "d",
-          "text": "Single sign-on removes the need for a second factor"
+          "text": "Single sign-on encrypts the data each application stores"
         },
         {
           "id": "e",
-          "text": "Single sign-on encrypts the data each application stores"
+          "text": "Single sign-on removes the need for a second factor"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "b"
       ]
     },
     "explanation": "Single sign-on concentrates risk, so one stolen session reaches every connected application, and it also concentrates control, so disabling the central account cuts access at once. Applications do not store the password, a second factor is still needed, and encryption of stored data is a separate control.",
@@ -1043,30 +1043,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Give the account only the rights its job needs"
-        },
-        {
-          "id": "b",
-          "text": "Let staff sign in with the account when their own fails"
-        },
-        {
-          "id": "c",
           "text": "Rotate the account's credential on a schedule"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "Set the account's password to never expire"
         },
         {
-          "id": "e",
+          "id": "c",
           "text": "Add the account to the domain administrators group"
+        },
+        {
+          "id": "d",
+          "text": "Give the account only the rights its job needs"
+        },
+        {
+          "id": "e",
+          "text": "Let staff sign in with the account when their own fails"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "d"
       ]
     },
     "explanation": "Least privilege limits what a stolen service account can do, and scheduled rotation limits how long a leaked credential works. Sharing the account with staff removes accountability, a password that never expires keeps a leaked one valid, and adding it to a privileged group widens the damage.",

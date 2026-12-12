@@ -733,11 +733,11 @@
       "options": [
         {
           "id": "a",
-          "text": "The version before and after the change"
+          "text": "The vendor's sales contact for the region"
         },
         {
           "id": "b",
-          "text": "The vendor's sales contact for the region"
+          "text": "The version before and after the change"
         },
         {
           "id": "c",
@@ -745,18 +745,18 @@
         },
         {
           "id": "d",
-          "text": "The validation result from the process run"
+          "text": "The price of the software licence"
         },
         {
           "id": "e",
-          "text": "The price of the software licence"
+          "text": "The validation result from the process run"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "d"
+        "b",
+        "e"
       ]
     },
     "explanation": "The before and after versions show what changed, and the validation result shows the change held under a real process run. A sales contact, a break schedule and a licence price say nothing about the state of the device.",
@@ -782,26 +782,26 @@
         },
         {
           "id": "b",
-          "text": "No tested rollback path exists for the controller"
-        },
-        {
-          "id": "c",
           "text": "The vendor issued the release on a Friday"
         },
         {
+          "id": "c",
+          "text": "The patch would void a certification the line depends on"
+        },
+        {
           "id": "d",
-          "text": "The patch is free of charge to the plant"
+          "text": "No tested rollback path exists for the controller"
         },
         {
           "id": "e",
-          "text": "The patch would void a certification the line depends on"
+          "text": "The patch is free of charge to the plant"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "e"
+        "c",
+        "d"
       ]
     },
     "explanation": "No way back and a lost certification are real reasons to hold the fix while the team finds another control. A small patch, the day of release and a free licence do not raise the risk of the change.",
@@ -823,30 +823,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Block the vulnerable port at the boundary firewall"
-        },
-        {
-          "id": "b",
-          "text": "Turn off the plant historian for the month"
-        },
-        {
-          "id": "c",
-          "text": "Alert on exploit traffic with a signature"
-        },
-        {
-          "id": "d",
           "text": "Give every operator administrator rights"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "Alert on exploit traffic with a signature"
+        },
+        {
+          "id": "c",
           "text": "Remove the asset from the inventory"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the plant historian for the month"
+        },
+        {
+          "id": "e",
+          "text": "Block the vulnerable port at the boundary firewall"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "e"
       ]
     },
     "explanation": "Closing the path and watching for the exploit reduce the risk while the fix waits. Stopping the historian loses evidence, wider rights widen the attack path, and hiding the asset from the inventory only hides the risk.",
@@ -868,30 +868,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Patch every controller in the plant at the same time"
-        },
-        {
-          "id": "b",
           "text": "Run a full process cycle on a replica and compare the result"
         },
         {
-          "id": "c",
-          "text": "Skip the vendor release note to save time"
-        },
-        {
-          "id": "d",
+          "id": "b",
           "text": "Keep the previous image ready to restore"
         },
         {
-          "id": "e",
+          "id": "c",
           "text": "Apply the patch during peak demand"
+        },
+        {
+          "id": "d",
+          "text": "Patch every controller in the plant at the same time"
+        },
+        {
+          "id": "e",
+          "text": "Skip the vendor release note to save time"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "a",
+        "b"
       ]
     },
     "explanation": "A replica run shows the patch under the real process, and a ready image limits the damage if the change fails. A plant-wide change, an unread release note and peak-hour work all raise the chance of a stop.",

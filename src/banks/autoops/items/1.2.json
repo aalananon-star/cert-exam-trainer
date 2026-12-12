@@ -1456,30 +1456,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Run a linter on the staged files"
-        },
-        {
-          "id": "b",
-          "text": "Scan the staged changes for credentials"
-        },
-        {
-          "id": "c",
-          "text": "Publish the finished build to production"
-        },
-        {
-          "id": "d",
           "text": "Mirror the repository to a backup remote"
         },
         {
-          "id": "e",
+          "id": "b",
+          "text": "Publish the finished build to production"
+        },
+        {
+          "id": "c",
+          "text": "Scan the staged changes for credentials"
+        },
+        {
+          "id": "d",
           "text": "Delete branches that were merged last week"
+        },
+        {
+          "id": "e",
+          "text": "Run a linter on the staged files"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "e"
       ]
     },
     "explanation": "Linting the staged files and scanning them for credentials are quick checks on what is about to be committed, which is the job of `pre-commit`. Publishing to production, mirroring to a backup remote and pruning merged branches are not checks on a commit and belong in other automation.",
@@ -1501,11 +1501,11 @@
       "options": [
         {
           "id": "a",
-          "text": "A pre-release version has lower precedence than its release"
+          "text": "Raising the major number resets minor and patch to zero"
         },
         {
           "id": "b",
-          "text": "Build metadata after `+` is ignored when comparing precedence"
+          "text": "Leading zeros are allowed in numeric parts, as in `1.02.0`"
         },
         {
           "id": "c",
@@ -1513,23 +1513,23 @@
         },
         {
           "id": "d",
-          "text": "Raising the major number resets minor and patch to zero"
+          "text": "A patch release may remove a public feature"
         },
         {
           "id": "e",
-          "text": "Leading zeros are allowed in numeric parts, as in `1.02.0`"
+          "text": "A pre-release version has lower precedence than its release"
         },
         {
           "id": "f",
-          "text": "A patch release may remove a public feature"
+          "text": "Build metadata after `+` is ignored when comparing precedence"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "b",
-        "d"
+        "e",
+        "f"
       ]
     },
     "explanation": "A pre-release sorts below its release, build metadata after `+` is ignored in precedence, and raising the major number resets minor and patch to zero. `1.10.0` outranks `1.9.0` because the numbers compare numerically, leading zeros are not allowed, and a patch release carries only compatible bug fixes.",
@@ -1551,7 +1551,7 @@
       "options": [
         {
           "id": "a",
-          "text": "`git push origin main`"
+          "text": "`git push origin --delete old-branch`"
         },
         {
           "id": "b",
@@ -1559,11 +1559,11 @@
         },
         {
           "id": "c",
-          "text": "`git push origin --delete old-branch`"
+          "text": "`git commit -m 'Add docs'`"
         },
         {
           "id": "d",
-          "text": "`git commit -m 'Add docs'`"
+          "text": "`git push origin main`"
         },
         {
           "id": "e",
@@ -1574,7 +1574,7 @@
     "answer": {
       "correct": [
         "a",
-        "c"
+        "d"
       ]
     },
     "explanation": "`git push` sends commits to the remote, and `git push origin --delete old-branch` removes a branch there. `git fetch` only downloads, while `git commit` and `git add` change the local repository and index.",
@@ -1596,34 +1596,34 @@
       "options": [
         {
           "id": "a",
-          "text": "`release/2.4`"
+          "text": "`-urgent`"
         },
         {
           "id": "b",
-          "text": "`feature/oauth login`"
-        },
-        {
-          "id": "c",
-          "text": "`hotfix..2.4.1`"
-        },
-        {
-          "id": "d",
-          "text": "`feature/oauth-login`"
-        },
-        {
-          "id": "e",
           "text": "`fix/login.lock`"
         },
         {
+          "id": "c",
+          "text": "`release/2.4`"
+        },
+        {
+          "id": "d",
+          "text": "`feature/oauth login`"
+        },
+        {
+          "id": "e",
+          "text": "`feature/oauth-login`"
+        },
+        {
           "id": "f",
-          "text": "`-urgent`"
+          "text": "`hotfix..2.4.1`"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "d"
+        "c",
+        "e"
       ]
     },
     "explanation": "`release/2.4` and `feature/oauth-login` follow Git's naming rules. A space, the `..` sequence, a name ending in `.lock` and a leading hyphen are all rejected.",
@@ -1645,30 +1645,30 @@
       "options": [
         {
           "id": "a",
-          "text": "A `pre-commit` scan of staged changes for key patterns"
+          "text": "Giving credential files an innocent-looking extension"
         },
         {
           "id": "b",
-          "text": "Base64 encoding passwords before committing them"
-        },
-        {
-          "id": "c",
-          "text": "Reading secrets from the environment or a secret store at run time"
-        },
-        {
-          "id": "d",
           "text": "A note in the `README` asking contributors not to commit secrets"
         },
         {
+          "id": "c",
+          "text": "A `pre-commit` scan of staged changes for key patterns"
+        },
+        {
+          "id": "d",
+          "text": "Base64 encoding passwords before committing them"
+        },
+        {
           "id": "e",
-          "text": "Giving credential files an innocent-looking extension"
+          "text": "Reading secrets from the environment or a secret store at run time"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "A `pre-commit` scan stops credentials before they enter history, and reading them at run time keeps them out of the code. Base64 is easily reversed, a `README` note relies on everyone remembering it and enforces nothing, and a harmless extension hides nothing from a reader.",
@@ -1690,15 +1690,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Keep each branch focused on one change"
+          "text": "Share one branch among unrelated tickets"
         },
         {
           "id": "b",
-          "text": "Merge or rebase `main` into the branch regularly"
+          "text": "Keep a branch open for months to batch several releases"
         },
         {
           "id": "c",
-          "text": "Keep a branch open for months to batch several releases"
+          "text": "Merge or rebase `main` into the branch regularly"
         },
         {
           "id": "d",
@@ -1706,19 +1706,19 @@
         },
         {
           "id": "e",
-          "text": "Commit to `main` directly to skip the review"
+          "text": "Keep each branch focused on one change"
         },
         {
           "id": "f",
-          "text": "Share one branch among unrelated tickets"
+          "text": "Commit to `main` directly to skip the review"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b",
-        "d"
+        "c",
+        "d",
+        "e"
       ]
     },
     "explanation": "Focused branches, regular syncing with `main`, and deleting the branch after the merge keep feature branching short-lived. Months-long branches drift from `main`, committing straight to `main` skips review, and sharing one branch mixes unrelated work.",
@@ -1740,19 +1740,19 @@
       "options": [
         {
           "id": "a",
-          "text": "A fix for a bug found in 2.4 testing"
-        },
-        {
-          "id": "b",
           "text": "A new feature planned for 2.5"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "The version bump and changelog entry for 2.4.0"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "A large refactor of the storage layer"
+        },
+        {
+          "id": "d",
+          "text": "A fix for a bug found in 2.4 testing"
         },
         {
           "id": "e",
@@ -1762,8 +1762,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "A stabilizing branch takes fixes and release chores such as the version bump and changelog. New features, large refactors and tool experiments belong on `main` or their own branches so they do not destabilize 2.4.",

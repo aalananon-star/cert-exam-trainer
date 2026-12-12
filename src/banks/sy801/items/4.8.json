@@ -897,15 +897,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The physical access log for the door"
+          "text": "The flow records from the core switch"
         },
         {
           "id": "b",
-          "text": "The surveillance footage for the corridor"
+          "text": "The payroll report for the month"
         },
         {
           "id": "c",
-          "text": "The payroll report for the month"
+          "text": "The surveillance footage for the corridor"
         },
         {
           "id": "d",
@@ -913,14 +913,14 @@
         },
         {
           "id": "e",
-          "text": "The flow records from the core switch"
+          "text": "The physical access log for the door"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "e"
       ]
     },
     "explanation": "The door log shows when a credential was used, and the footage shows who was there, so together they confirm the entry. A payroll report says nothing about movement, the antivirus log covers detections on hosts, and flow records cover network traffic rather than the room.",
@@ -942,7 +942,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A memory dump from the host"
+          "text": "A list of the ports that were open"
         },
         {
           "id": "b",
@@ -950,7 +950,7 @@
         },
         {
           "id": "c",
-          "text": "A list of open ports"
+          "text": "A screenshot of the desktop"
         },
         {
           "id": "d",
@@ -958,14 +958,14 @@
         },
         {
           "id": "e",
-          "text": "A screenshot of the desktop"
+          "text": "A memory dump from the host"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "e"
       ]
     },
     "explanation": "A memory dump keeps running processes and in-memory code, and a bit-level copy keeps deleted files and slack space, so both hold more than a file copy. A port list and a screenshot are summaries, and a home folder copy takes only live files.",
@@ -995,15 +995,15 @@
         },
         {
           "id": "c",
-          "text": "How much the case will cost to present"
-        },
-        {
-          "id": "d",
           "text": "Which vendor built the disk that holds it"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "How many users the server serves each day"
+        },
+        {
+          "id": "e",
+          "text": "How much the case will cost to present"
         }
       ]
     },
@@ -1034,7 +1034,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A NetFlow export from a router"
+          "text": "A capture file from a mirrored switch port"
         },
         {
           "id": "b",
@@ -1042,22 +1042,22 @@
         },
         {
           "id": "c",
-          "text": "A capture file from a mirrored switch port"
+          "text": "A NetFlow export from a router"
         },
         {
           "id": "d",
-          "text": "A memory dump from a server"
+          "text": "A syslog message from a firewall"
         },
         {
           "id": "e",
-          "text": "A syslog message from a firewall"
+          "text": "A memory dump from a server"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "b",
+        "c"
       ]
     },
     "explanation": "NetFlow and IPFIX both export summaries of each conversation, such as addresses, ports and byte counts, without the payload. A mirrored port capture holds full packets, a memory dump is host memory, and a syslog message is a single log line.",

@@ -406,13 +406,13 @@
     "payload": {
       "options": [
         { "id": "a", "text": "Ladder logic" },
-        { "id": "b", "text": "Structured text" },
-        { "id": "c", "text": "Function block diagram" },
+        { "id": "b", "text": "Function block diagram" },
+        { "id": "c", "text": "A formula typed into a spreadsheet cell" },
         { "id": "d", "text": "Python" },
-        { "id": "e", "text": "A spreadsheet formula" }
+        { "id": "e", "text": "Structured text" }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": { "correct": ["a", "b"] },
     "explanation": "Ladder logic draws contacts and coils, and a function block diagram draws wired blocks, so both are graphical. Structured text is typed statements, Python is a scripting language, and a spreadsheet formula is a calculation, so none of those three is a graphical control language.",
     "acronyms": [],
     "searchTerm": "graphical control logic languages",
@@ -428,14 +428,14 @@
     "stem": "Which TWO jobs fit a timer in control logic?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Store the controller program for a backup" },
-        { "id": "b", "text": "Delay a trip until a low condition has lasted 5 seconds" },
+        { "id": "a", "text": "Delay a trip until a low condition has lasted 5 seconds" },
+        { "id": "b", "text": "Hold a cooling fan on for 2 minutes after a motor stops" },
         { "id": "c", "text": "Assign a network address to a transmitter" },
-        { "id": "d", "text": "Hold a cooling fan on for 2 minutes after a motor stops" },
+        { "id": "d", "text": "Store the controller program for a backup" },
         { "id": "e", "text": "Encrypt traffic between the controller and the display" }
       ]
     },
-    "answer": { "correct": ["b", "d"] },
+    "answer": { "correct": ["a", "b"] },
     "explanation": "Timers wait for a set period, so they delay a trip and hold an output on after a stop. A backup, an address assignment and encryption are jobs for storage, network setup and cryptography, not for a timer.",
     "acronyms": [],
     "searchTerm": "timer jobs delay hold output",
@@ -451,14 +451,14 @@
     "stem": "Which TWO statements about tags are correct?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A tag has a name and a data type" },
-        { "id": "b", "text": "A display can read a tag without running the control logic" },
+        { "id": "a", "text": "A tag changes value only when the controller reboots" },
+        { "id": "b", "text": "A tag has a name and a data type" },
         { "id": "c", "text": "A tag must match the physical label on its cable" },
-        { "id": "d", "text": "A tag changes value only when the controller reboots" },
-        { "id": "e", "text": "A tag is another name for the scan time" }
+        { "id": "d", "text": "A tag is another name for the scan time" },
+        { "id": "e", "text": "A display can read a tag without running the control logic" }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": { "correct": ["b", "e"] },
     "explanation": "A tag carries a name and a data type, and other clients such as a human-machine interface (HMI) can read it without running the logic. A cable label is a physical marking, a tag updates as the logic and the inputs change, and scan time is a duration, not a data point.",
     "acronyms": ["HMI"],
     "searchTerm": "tag name data type HMI read",
@@ -474,14 +474,14 @@
     "stem": "Which TWO values does a closed control loop compare?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The scan time" },
-        { "id": "b", "text": "The set point" },
-        { "id": "c", "text": "The tag name" },
-        { "id": "d", "text": "The alarm horn" },
-        { "id": "e", "text": "The process variable" }
+        { "id": "a", "text": "The tag name" },
+        { "id": "b", "text": "The process variable" },
+        { "id": "c", "text": "The alarm horn" },
+        { "id": "d", "text": "The set point" },
+        { "id": "e", "text": "The scan time" }
       ]
     },
-    "answer": { "correct": ["b", "e"] },
+    "answer": { "correct": ["b", "d"] },
     "explanation": "A closed loop compares the target, the set point, with the measured process variable, and acts on the difference. Scan time is a timing figure, a tag name is a label, and an alarm horn is an output device, so none of them is a value the loop compares.",
     "acronyms": [],
     "searchTerm": "closed loop compares values",

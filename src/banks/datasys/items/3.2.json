@@ -1103,26 +1103,26 @@
         },
         {
           "id": "b",
-          "text": "What the administrator ate for lunch"
+          "text": "The colour of the change ticket"
         },
         {
           "id": "c",
-          "text": "The rollback plan"
-        },
-        {
-          "id": "d",
           "text": "The serial number of the office printer"
         },
         {
+          "id": "d",
+          "text": "What the administrator ate for lunch"
+        },
+        {
           "id": "e",
-          "text": "The colour of the change ticket"
+          "text": "The rollback plan"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "c"
+        "e"
       ]
     },
     "explanation": "The script version identifies exactly what ran, and the rollback plan says how to undo it. The other three have no bearing on the change or its recovery.",
@@ -1144,30 +1144,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Disable the transaction log"
-        },
-        {
-          "id": "b",
           "text": "Rebuild the index"
         },
         {
-          "id": "c",
-          "text": "Delete half of the table"
-        },
-        {
-          "id": "d",
+          "id": "b",
           "text": "Reorganize the index"
         },
         {
-          "id": "e",
+          "id": "c",
           "text": "Drop the statistics"
+        },
+        {
+          "id": "d",
+          "text": "Disable the transaction log"
+        },
+        {
+          "id": "e",
+          "text": "Delete half of the table"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "a",
+        "b"
       ]
     },
     "explanation": "A rebuild writes the index into compact pages and a reorganize compacts it in place; both keep every row. Disabling the log risks recovery, deleting rows loses data, and dropping statistics harms planning.",
@@ -1193,7 +1193,7 @@
         },
         {
           "id": "b",
-          "text": "Check the brand of the server"
+          "text": "Run an integrity check on the copy"
         },
         {
           "id": "c",
@@ -1201,7 +1201,7 @@
         },
         {
           "id": "d",
-          "text": "Run an integrity check on the copy"
+          "text": "Check the brand of the server"
         },
         {
           "id": "e",
@@ -1212,7 +1212,7 @@
     "answer": {
       "correct": [
         "a",
-        "d"
+        "b"
       ]
     },
     "explanation": "Matching row counts prove the load completed, and an integrity check proves the files are sound. Hardware brand, licence count and network reachability do not test the copy itself.",
@@ -1234,15 +1234,15 @@
       "options": [
         {
           "id": "a",
-          "text": "The table needs fewer columns"
+          "text": "The table no longer needs any index to answer a query"
         },
         {
           "id": "b",
-          "text": "The table no longer needs indexes"
+          "text": "Range queries touch only the partitions they need"
         },
         {
           "id": "c",
-          "text": "Range queries touch only the partitions they need"
+          "text": "Old periods can be removed by dropping a partition"
         },
         {
           "id": "d",
@@ -1250,14 +1250,14 @@
         },
         {
           "id": "e",
-          "text": "Old periods can be removed by dropping a partition"
+          "text": "The table needs fewer columns"
         }
       ]
     },
     "answer": {
       "correct": [
-        "c",
-        "e"
+        "b",
+        "c"
       ]
     },
     "explanation": "Pruning cuts the pages a query reads, and dropping a partition removes a period faster than a mass delete. Partitioning does not change column count, remove the need for indexes or shrink a whole-database backup.",

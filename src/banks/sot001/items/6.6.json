@@ -733,30 +733,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Blocking a zone boundary at the firewall"
-        },
-        {
-          "id": "b",
-          "text": "Reloading the verified control program"
-        },
-        {
-          "id": "c",
           "text": "Resetting the shared local account passwords"
         },
         {
-          "id": "d",
+          "id": "b",
           "text": "Pulling the network cable from a suspect switch port"
         },
         {
-          "id": "e",
+          "id": "c",
           "text": "Restoring the line from a known good backup"
+        },
+        {
+          "id": "d",
+          "text": "Reloading the verified control program"
+        },
+        {
+          "id": "e",
+          "text": "Blocking a zone boundary at the firewall"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "d"
+        "b",
+        "e"
       ]
     },
     "explanation": "Containment cuts the paths that an event uses, and both the zone rule and the pulled cable do that. A program reload removes the cause, which is eradication. A password reset closes a way back in, which is eradication work. A restore brings service back, which is recovery.",
@@ -778,11 +778,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Deleting unapproved logic from a controller"
+          "text": "Blocking traffic between two control zones"
         },
         {
           "id": "b",
-          "text": "Blocking traffic between two control zones"
+          "text": "Deleting unapproved logic from a controller"
         },
         {
           "id": "c",
@@ -800,7 +800,7 @@
     },
     "answer": {
       "correct": [
-        "a",
+        "b",
         "c"
       ]
     },
@@ -823,19 +823,19 @@
       "options": [
         {
           "id": "a",
-          "text": "The cause is removed and its removal is checked"
-        },
-        {
-          "id": "b",
           "text": "The regulator has published the event"
         },
         {
+          "id": "b",
+          "text": "The lessons learned report is signed"
+        },
+        {
           "id": "c",
-          "text": "A known good backup is available and tested"
+          "text": "The cause is removed and its removal is checked"
         },
         {
           "id": "d",
-          "text": "The lessons learned report is signed"
+          "text": "A known good backup is available and tested"
         },
         {
           "id": "e",
@@ -845,8 +845,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "d"
       ]
     },
     "explanation": "Recovery needs a clean asset to restore and a sound copy to restore from, or the work is wasted. Publication by a regulator is not a step in the response and may come much later. The lessons learned report follows recovery. The vendor's presence on site is a staffing detail, not a condition.",
@@ -868,19 +868,19 @@
       "options": [
         {
           "id": "a",
-          "text": "A timeline of what worked and what slowed the team"
+          "text": "The restore of every operator screen from the most recent backup"
         },
         {
           "id": "b",
-          "text": "A change to the call tree that named a former manager"
+          "text": "A firewall rule that blocks a zone boundary"
         },
         {
           "id": "c",
-          "text": "The restore of the operator screens from backup"
+          "text": "A change to the call tree that named a former manager"
         },
         {
           "id": "d",
-          "text": "A firewall rule that blocks a zone boundary"
+          "text": "A timeline of what worked and what slowed the team"
         },
         {
           "id": "e",
@@ -890,8 +890,8 @@
     },
     "answer": {
       "correct": [
-        "a",
-        "b"
+        "c",
+        "d"
       ]
     },
     "explanation": "The review rebuilds the timeline and turns each weak point into a change, such as a corrected call tree. The restore belongs to recovery. The firewall rule belongs to containment. The erase of the logic belongs to eradication.",

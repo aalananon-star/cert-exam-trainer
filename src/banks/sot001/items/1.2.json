@@ -405,14 +405,14 @@
     "stem": "Which TWO items can change the physical process without a person touching a valve or switch?",
     "payload": {
       "options": [
-        { "id": "a", "text": "An actuator that moves a valve" },
-        { "id": "b", "text": "A sensor that measures tank level" },
-        { "id": "c", "text": "A controller output that drives a motor starter" },
-        { "id": "d", "text": "A historian that stores past values" },
+        { "id": "a", "text": "A sensor that measures tank level" },
+        { "id": "b", "text": "An actuator that moves a valve" },
+        { "id": "c", "text": "A historian that stores past values" },
+        { "id": "d", "text": "A controller output that drives a motor starter" },
         { "id": "e", "text": "A screen that shows the process trend" }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": { "correct": ["b", "d"] },
     "explanation": "An actuator moves a physical part, and a controller output can start a motor, so both change the process on their own. A sensor only measures, a historian only records, and a trend screen only shows values.",
     "acronyms": [],
     "searchTerm": "devices that change the process",
@@ -428,14 +428,14 @@
     "stem": "A site separates control work from business work. Which TWO tasks belong to the control team?",
     "payload": {
       "options": [
-        { "id": "a", "text": "Keeping a loop inside its safe operating limits" },
-        { "id": "b", "text": "Running the payroll application" },
-        { "id": "c", "text": "Choosing the set point for a temperature loop" },
-        { "id": "d", "text": "Managing the company email service" },
-        { "id": "e", "text": "Issuing office laptops to new staff" }
+        { "id": "a", "text": "Running the payroll application" },
+        { "id": "b", "text": "Issuing new office laptops to the staff who join" },
+        { "id": "c", "text": "Keeping a loop inside its safe operating limits" },
+        { "id": "d", "text": "Choosing the set point for a temperature loop" },
+        { "id": "e", "text": "Managing the company email service" }
       ]
     },
-    "answer": { "correct": ["a", "c"] },
+    "answer": { "correct": ["c", "d"] },
     "explanation": "The control team owns the process itself, so safe limits and set points are its decisions. Payroll, email and office laptops are business services that the business team runs.",
     "acronyms": [],
     "searchTerm": "control team versus business team tasks",
@@ -451,14 +451,14 @@
     "stem": "Which TWO traits make patching a control device harder than patching an office computer?",
     "payload": {
       "options": [
-        { "id": "a", "text": "The device may need a plant shutdown before it can restart" },
-        { "id": "b", "text": "The vendor must certify the firmware for that exact model" },
+        { "id": "a", "text": "The device has no serial number to track" },
+        { "id": "b", "text": "The device cannot run unattended for longer than a single working day" },
         { "id": "c", "text": "The device has no way to store a configuration" },
-        { "id": "d", "text": "The device cannot run unattended for more than a day" },
-        { "id": "e", "text": "The device has no serial number to track" }
+        { "id": "d", "text": "The device may need a plant shutdown before it can restart" },
+        { "id": "e", "text": "The vendor must certify the firmware for that exact model" }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": { "correct": ["d", "e"] },
     "explanation": "A restart can stop production, so it waits for a planned outage, and a certified firmware release is the only one the vendor supports. Control devices do store configuration, run for years unattended, and carry model and serial data.",
     "acronyms": [],
     "searchTerm": "OT patching shutdown certified firmware",
@@ -474,14 +474,14 @@
     "stem": "Which TWO risks appear when a business network is connected to a control network?",
     "payload": {
       "options": [
-        { "id": "a", "text": "An infection on an office computer can reach a controller" },
-        { "id": "b", "text": "One set of accounts can sign in to both networks" },
-        { "id": "c", "text": "Process values can be stored for later analysis" },
-        { "id": "d", "text": "Operators can see alarms on a screen" },
-        { "id": "e", "text": "A vendor can support the plant from another city" }
+        { "id": "a", "text": "A vendor can support the plant from another city" },
+        { "id": "b", "text": "Process values can be stored for later analysis" },
+        { "id": "c", "text": "One set of accounts can sign in to both networks" },
+        { "id": "d", "text": "An infection on an office computer can reach a controller" },
+        { "id": "e", "text": "Operators can see alarms on a screen" }
       ]
     },
-    "answer": { "correct": ["a", "b"] },
+    "answer": { "correct": ["c", "d"] },
     "explanation": "A link between the networks gives malware a path to the controller, and shared accounts remove the boundary between the two sides. Storing values, showing alarms and remote support are useful outcomes that do not by themselves add this risk.",
     "acronyms": [],
     "searchTerm": "convergence risks shared accounts",

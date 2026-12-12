@@ -893,7 +893,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Run a tabletop exercise with the response team"
+          "text": "Restore service from a backup"
         },
         {
           "id": "b",
@@ -905,17 +905,17 @@
         },
         {
           "id": "d",
-          "text": "Restore service from a backup"
+          "text": "Keep the incident playbooks current"
         },
         {
           "id": "e",
-          "text": "Keep the incident playbooks current"
+          "text": "Run a tabletop exercise with the response team"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
+        "d",
         "e"
       ]
     },
@@ -938,30 +938,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Image the disk with a write blocker"
-        },
-        {
-          "id": "b",
           "text": "Boot the original disk to look around"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "Hash the image when it is collected"
         },
         {
+          "id": "c",
+          "text": "Rename the evidence files to match the case"
+        },
+        {
           "id": "d",
-          "text": "Delete the oldest log files"
+          "text": "Image the disk with a write blocker"
         },
         {
           "id": "e",
-          "text": "Rename the evidence files to match the case"
+          "text": "Delete the oldest log files"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "b",
+        "d"
       ]
     },
     "explanation": "A write blocker stops changes to the source, and a hash taken at collection proves the copy is unchanged. Booting the original disk writes to it, deleting logs destroys evidence, and renaming files breaks the record.",
@@ -983,30 +983,30 @@
       "options": [
         {
           "id": "a",
-          "text": "An advisory sent to all staff"
-        },
-        {
-          "id": "b",
           "text": "A report to a regulator when the law requires it"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "A lessons-learned meeting"
         },
         {
-          "id": "d",
+          "id": "c",
           "text": "A call to law enforcement when a crime is suspected"
         },
         {
-          "id": "e",
+          "id": "d",
           "text": "An update to the response playbook"
+        },
+        {
+          "id": "e",
+          "text": "An advisory sent to all staff"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "a",
+        "c"
       ]
     },
     "explanation": "A regulator and law enforcement are outside the organisation and receive reports when duties or suspicions apply. Staff advisories are internal, and the review and the playbook update come after the incident.",
@@ -1028,15 +1028,15 @@
       "options": [
         {
           "id": "a",
-          "text": "A timeline of what happened"
+          "text": "A full memory image from each host"
         },
         {
           "id": "b",
-          "text": "The root cause"
+          "text": "The home addresses of the response team"
         },
         {
           "id": "c",
-          "text": "A raw packet capture of the whole incident"
+          "text": "A timeline of what happened"
         },
         {
           "id": "d",
@@ -1044,19 +1044,19 @@
         },
         {
           "id": "e",
-          "text": "A full memory image from each host"
+          "text": "The root cause"
         },
         {
           "id": "f",
-          "text": "The home addresses of the response team"
+          "text": "A raw packet capture of the whole incident"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "b",
-        "d"
+        "c",
+        "d",
+        "e"
       ]
     },
     "explanation": "A report tells the story, the cause and the fixes that follow. Packet captures and memory images are evidence for investigators, and personal addresses of staff do not belong in it.",

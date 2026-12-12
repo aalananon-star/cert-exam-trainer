@@ -1467,7 +1467,7 @@
       "options": [
         {
           "id": "a",
-          "text": "`true`"
+          "text": "`3.14`"
         },
         {
           "id": "b",
@@ -1475,22 +1475,22 @@
         },
         {
           "id": "c",
-          "text": "`{\"host\": \"web01\", \"port\": 443}`"
+          "text": "`true`"
         },
         {
           "id": "d",
-          "text": "`3.14`"
+          "text": "`(\"a\", \"b\", \"c\")`"
         },
         {
           "id": "e",
-          "text": "`(\"a\", \"b\", \"c\")`"
+          "text": "`{\"host\": \"web01\", \"port\": 443}`"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "d"
+        "c"
       ]
     },
     "explanation": "A boolean and a floating-point number are single primitive values. An array, an object (a set of named values) and a tuple each hold several values, so they are collections.",
@@ -1512,30 +1512,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Install packages by name with no version"
+          "text": "Lock indirect dependencies to exact versions"
         },
         {
           "id": "b",
-          "text": "Pin each package to an exact version in `requirements.txt`"
+          "text": "Install packages by name with no version"
         },
         {
           "id": "c",
-          "text": "Use open-ended `>=` ranges for each package"
+          "text": "Pin each package to an exact version in `requirements.txt`"
         },
         {
           "id": "d",
-          "text": "Upgrade all packages automatically when a container starts"
+          "text": "Use open-ended `>=` ranges for each package"
         },
         {
           "id": "e",
-          "text": "Lock indirect dependencies to exact versions"
+          "text": "Upgrade all packages automatically when a container starts"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "e"
+        "a",
+        "c"
       ]
     },
     "explanation": "Exact pins, including for the packages that the listed ones pull in, make every build install the same versions. Unpinned names, open-ended ranges and start-up upgrades let versions drift between builds.",
@@ -1565,26 +1565,26 @@
         },
         {
           "id": "c",
-          "text": "The full payment card number"
-        },
-        {
-          "id": "d",
-          "text": "The severity level"
-        },
-        {
-          "id": "e",
           "text": "The reporting component's name"
         },
         {
-          "id": "f",
+          "id": "d",
           "text": "The user's private encryption key"
+        },
+        {
+          "id": "e",
+          "text": "The severity level"
+        },
+        {
+          "id": "f",
+          "text": "The full payment card number"
         }
       ]
     },
     "answer": {
       "correct": [
         "b",
-        "d",
+        "c",
         "e"
       ]
     },
@@ -1607,30 +1607,30 @@
       "options": [
         {
           "id": "a",
-          "text": "`-n`"
-        },
-        {
-          "id": "b",
-          "text": "`-i`"
-        },
-        {
-          "id": "c",
           "text": "`-c`"
         },
         {
-          "id": "d",
+          "id": "b",
+          "text": "`-l`"
+        },
+        {
+          "id": "c",
           "text": "`-q`"
         },
         {
+          "id": "d",
+          "text": "`-n`"
+        },
+        {
           "id": "e",
-          "text": "`-l`"
+          "text": "`-i`"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "d"
+        "c",
+        "e"
       ]
     },
     "explanation": "The `-i` option ignores letter case and `-q` suppresses output so only the exit status reports whether a match exists. `-n` prints line numbers, `-c` prints a count and `-l` prints file names, so each of those writes output.",
@@ -1652,11 +1652,11 @@
       "options": [
         {
           "id": "a",
-          "text": "`deploy()`"
+          "text": "`deploy(\"shop\", env=\"prod\")`"
         },
         {
           "id": "b",
-          "text": "`deploy(\"shop\")`"
+          "text": "`deploy(\"shop\", \"prod\", \"extra\")`"
         },
         {
           "id": "c",
@@ -1664,23 +1664,23 @@
         },
         {
           "id": "d",
-          "text": "`deploy(\"shop\", env=\"prod\")`"
+          "text": "`deploy(\"shop\")`"
         },
         {
           "id": "e",
-          "text": "`deploy(\"shop\", \"prod\", \"extra\")`"
+          "text": "`deploy(\"shop\", \"prod\")`"
         },
         {
           "id": "f",
-          "text": "`deploy(\"shop\", \"prod\")`"
+          "text": "`deploy()`"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
+        "a",
         "d",
-        "f"
+        "e"
       ]
     },
     "explanation": "The parameter `app` is required and `env` has a default, so `app` can be passed alone, `env` can be passed by keyword, or both can be passed by position. `deploy()` and `deploy(env=\"prod\")` leave out `app`, and three positional values are one more than the function accepts.",
@@ -1702,7 +1702,7 @@
       "options": [
         {
           "id": "a",
-          "text": "`v2`"
+          "text": "`v2.10.1`"
         },
         {
           "id": "b",
@@ -1710,7 +1710,7 @@
         },
         {
           "id": "c",
-          "text": "`v2.10.1`"
+          "text": "`v3.0`"
         },
         {
           "id": "d",
@@ -1718,14 +1718,14 @@
         },
         {
           "id": "e",
-          "text": "`v3.0`"
+          "text": "`v2`"
         }
       ]
     },
     "answer": {
       "correct": [
         "b",
-        "e"
+        "c"
       ]
     },
     "explanation": "The pattern needs a leading `v`, one or more digits, a literal dot and one or more digits, with nothing after them. `v2` has no dot part, `v2.10.1` has an extra `.1` after the match, and `2.10` lacks the `v`.",
@@ -1747,30 +1747,30 @@
       "options": [
         {
           "id": "a",
-          "text": "Packages are shared by all users of the machine"
+          "text": "Installs do not change the system-wide packages"
         },
         {
           "id": "b",
-          "text": "Two projects can use different versions of the same package"
-        },
-        {
-          "id": "c",
-          "text": "Packages update themselves when new releases appear"
-        },
-        {
-          "id": "d",
           "text": "The `requirements.txt` file is no longer needed"
         },
         {
+          "id": "c",
+          "text": "Packages are shared by all users of the machine"
+        },
+        {
+          "id": "d",
+          "text": "Two projects can use different versions of the same package"
+        },
+        {
           "id": "e",
-          "text": "Installs do not change the system-wide packages"
+          "text": "Packages update themselves when new releases appear"
         }
       ]
     },
     "answer": {
       "correct": [
-        "b",
-        "e"
+        "a",
+        "d"
       ]
     },
     "explanation": "A virtual environment isolates a project's packages, so versions can differ between projects and the system installation stays untouched. It does not share packages across users, does not update anything automatically, and still relies on `requirements.txt` to describe what to install.",

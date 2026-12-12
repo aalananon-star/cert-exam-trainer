@@ -1350,15 +1350,15 @@
       "options": [
         {
           "id": "a",
-          "text": "Add the local credentials file to `.gitignore`"
+          "text": "Run a secret scanner before commits are accepted"
         },
         {
           "id": "b",
-          "text": "Rename the key variable to something less obvious"
+          "text": "Store the key in the `README` for the team"
         },
         {
           "id": "c",
-          "text": "Run a secret scanner before commits are accepted"
+          "text": "Add the local credentials file to `.gitignore`"
         },
         {
           "id": "d",
@@ -1366,7 +1366,7 @@
         },
         {
           "id": "e",
-          "text": "Store the key in the `README` for the team"
+          "text": "Rename the key variable to something less obvious"
         }
       ]
     },
@@ -1397,11 +1397,11 @@
       "options": [
         {
           "id": "a",
-          "text": "The token lacks the scope the endpoint requires"
+          "text": "The identity's policy denies that action on that resource"
         },
         {
           "id": "b",
-          "text": "The token expired a minute ago"
+          "text": "The token lacks the scope the endpoint requires"
         },
         {
           "id": "c",
@@ -1409,18 +1409,18 @@
         },
         {
           "id": "d",
-          "text": "The identity's policy denies that action on that resource"
+          "text": "The request carried no authorization header"
         },
         {
           "id": "e",
-          "text": "The request carried no authorization header"
+          "text": "The token expired a minute ago"
         }
       ]
     },
     "answer": {
       "correct": [
         "a",
-        "d"
+        "b"
       ]
     },
     "explanation": "A 403 means the caller is authenticated but not allowed, which fits a missing scope or a policy that denies the action. An expired token, a wrong secret and a missing header are authentication failures that produce a 401.",
@@ -1445,23 +1445,23 @@
       "options": [
         {
           "id": "a",
-          "text": "Environment variables set for the current process"
-        },
-        {
-          "id": "b",
           "text": "The shared credentials and config files in the user's home folder"
         },
         {
-          "id": "c",
+          "id": "b",
           "text": "Role credentials supplied by the container or instance metadata"
         },
         {
+          "id": "c",
+          "text": "Text typed into the application log by each user session"
+        },
+        {
           "id": "d",
-          "text": "The name of the current `git` branch checked out in the repository"
+          "text": "Environment variables set for the current process"
         },
         {
           "id": "e",
-          "text": "Text typed into the application log by each user session"
+          "text": "The name of the current `git` branch checked out in the repository"
         }
       ]
     },
@@ -1469,7 +1469,7 @@
       "correct": [
         "a",
         "b",
-        "c"
+        "d"
       ]
     },
     "explanation": "The chain reads environment variables, the shared files and the role credentials a host or container provides. A branch name and a log file are not credential sources.",
@@ -1494,7 +1494,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It chains to a certificate authority the client trusts"
+          "text": "It is listed in the client's credentials file"
         },
         {
           "id": "b",
@@ -1502,23 +1502,23 @@
         },
         {
           "id": "c",
-          "text": "It is within its validity dates"
-        },
-        {
-          "id": "d",
           "text": "It was issued by the same CA as the client's own certificate"
         },
         {
+          "id": "d",
+          "text": "It is within its validity dates"
+        },
+        {
           "id": "e",
-          "text": "It is listed in the client's credentials file"
+          "text": "It chains to a certificate authority the client trusts"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
         "b",
-        "c"
+        "d",
+        "e"
       ]
     },
     "explanation": "The client verifies the chain of trust, the host name and the validity period. The server certificate does not have to share an issuer with the client's certificate, and a credentials file plays no part in validation.",
@@ -1543,11 +1543,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Putting it in the query string of the URL"
+          "text": "Sending it in the body of a token request over HTTPS"
         },
         {
           "id": "b",
-          "text": "Sending it in a request header over HTTPS"
+          "text": "Reading it from a secret store on the server at run time"
         },
         {
           "id": "c",
@@ -1555,18 +1555,18 @@
         },
         {
           "id": "d",
-          "text": "Reading it from a secret store on the server at run time"
+          "text": "Putting it in the query string of the URL"
         },
         {
           "id": "e",
-          "text": "Sending it in the body of a token request over HTTPS"
+          "text": "Sending it in a request header over HTTPS"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "d"
       ]
     },
     "explanation": "URLs are written to proxy logs, browser history and referrer headers, and page source is visible to every visitor. A header or body sent over HTTPS and a server-side secret store keep the key out of those places.",
@@ -1592,7 +1592,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Turning on verbose debug output for the CLI"
+          "text": "Requesting a token with a short lifetime"
         },
         {
           "id": "b",
@@ -1608,14 +1608,14 @@
         },
         {
           "id": "e",
-          "text": "Requesting a token with a short lifetime"
+          "text": "Turning on verbose debug output for the CLI"
         }
       ]
     },
     "answer": {
       "correct": [
-        "a",
-        "c"
+        "c",
+        "e"
       ]
     },
     "explanation": "Debug output often includes request headers, and echoing a variable writes its value straight to the log. A masked secret, an environment variable and a short lifetime reduce exposure or do not print the value.",
