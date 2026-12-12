@@ -435,8 +435,8 @@
         { "id": "e", "text": "An NTFS volume gives the Mac full write access" }
       ]
     },
-    "answer": { "correct": ["c", "e"] },
-    "explanation": "exFAT has no 4-gigabyte limit and both systems read and write it. APFS is not read by Windows, a large file needs no split on a current file system, and macOS reads NTFS but cannot write to it without extra software.",
+    "answer": { "correct": ["a", "c"] },
+    "explanation": "FAT32 stops at 4 gigabytes for one file, so a 20-gigabyte file does not fit on it. exFAT has no such limit and both systems read and write it. APFS is not read by Windows, a large file needs no split on a current file system, and macOS reads NTFS but cannot write to it without extra software.",
     "acronyms": ["USB", "FAT32", "APFS", "exFAT", "NTFS"],
     "searchTerm": "large backup file windows mac",
     "status": "approved"
