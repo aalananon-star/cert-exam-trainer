@@ -784,4 +784,34 @@ export const TIPS: readonly Tip[] = [
     exam: 'SY0-801',
     text: 'You have {minutes} minutes for up to {maxQuestions} questions, and you need a scaled score of at least {passingScore} to pass. Give each question about a minute and bank the rest for the hands-on tasks.',
   },
+  {
+    id: 'so1-safety-first',
+    group: 'study',
+    exam: 'SOT-001',
+    text: 'When two answers both look good, safety decides. A step that stops a live process, removes a safety interlock or cuts power to a controller is almost never the right answer here.',
+  },
+  {
+    id: 'so1-goal-order',
+    group: 'study',
+    exam: 'SOT-001',
+    text: 'Rank the goals in the order this exam uses: safety of people first, then availability of the process, then confidentiality of the data. Many answers turn on that order.',
+  },
+  {
+    id: 'so1-name-the-control',
+    group: 'test-room',
+    exam: 'SOT-001',
+    text: 'Name what an option really adds: an account right, a device setting, a network rule or a physical lock. An option that claims more than its own kind can do is the wrong one.',
+  },
+  {
+    id: 'so1-order-task-ends',
+    group: 'test-room',
+    exam: 'SOT-001',
+    text: 'On an order task, find the step that must happen before any work starts and the step that only happens after proof of zero energy or a safe state. Those two ends settle most of the sequence.',
+  },
+  {
+    id: 'so1-read-the-process',
+    group: 'test-room',
+    exam: 'SOT-001',
+    text: 'Read what the process is doing in the stem before you read the options: running, stopped for a shutdown, or already unsafe. The process state removes half the wrong options.',
+  },
 ];

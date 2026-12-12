@@ -29,6 +29,8 @@ async function submit(page: Page) {
 }
 
 for (const seed of SEEDS) test(`mock exam screens (seed ${seed}) pass axe`, async ({ page }) => {
+  // Every question and every panel takes an axe pass, so give this walk more than the default budget.
+  test.slow();
   await page.goto(`${singleUrl}?seed=${seed}`);
   await openExam(page, 'DA0-002');
   await page.getByRole('button', { name: 'Start mock exam: DA0-002' }).click();

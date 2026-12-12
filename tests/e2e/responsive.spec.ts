@@ -66,6 +66,9 @@ test('a lesson and its numeric check item fit and are axe clean in light and dar
 });
 
 for (const seed of SEEDS) test(`every exam item fits and is axe clean (seed ${seed})`, async ({ page }) => {
+  // Nine items, each checked for fit and axe in two schemes, now takes about 40 seconds with seven banks in
+  // the single build, so the default 30 second budget is too short for this walk.
+  test.slow();
   await startExam(page, seed);
   for (let i = 1; i <= TOTAL; i++) {
     await expect(page.getByText(`Question ${i} of ${TOTAL}`)).toBeVisible();
