@@ -1638,5 +1638,112 @@
     "searchTerm": "malware file indicators hotspot",
     "status": "approved",
     "type": "pbq-hotspot"
+  },
+  {
+    "id": "sy8-2-5-terminal-001",
+    "exam": "SY0-801",
+    "source": "ours",
+    "type": "pbq-terminal",
+    "objectiveIds": [
+      "2.5"
+    ],
+    "difficulty": 2,
+    "pbqWeight": 3,
+    "stem": "A remote-access gateway log shows repeated sign-in failures. Review the log, then complete each step.",
+    "payload": {
+      "output": [
+        "$ tail -n 6 gateway.log",
+        "09:12:04 login failed user=asmith source=203.0.113.44 reason=bad password",
+        "09:12:09 login failed user=asmith source=203.0.113.44 reason=bad password",
+        "09:12:15 login failed user=rpatel source=203.0.113.44 reason=bad password",
+        "09:12:22 login failed user=jdiaz source=203.0.113.44 reason=bad password",
+        "09:12:31 login ok user=svc-backup source=203.0.113.44 method=password",
+        "09:12:31 session opened user=svc-backup tunnel=split"
+      ],
+      "steps": [
+        {
+          "id": "find",
+          "label": "Type a command that shows every failed login line in gateway.log"
+        },
+        {
+          "id": "act",
+          "label": "Choose the best next action",
+          "options": [
+            {
+              "id": "ignore",
+              "text": "Ignore the failures because the gateway encrypts every session"
+            },
+            {
+              "id": "contain",
+              "text": "Lock the affected accounts, block the source and investigate the service sign-in"
+            },
+            {
+              "id": "quiet",
+              "text": "Turn off logging so the noise stops"
+            },
+            {
+              "id": "share",
+              "text": "Email the log to every user in the company"
+            }
+          ]
+        },
+        {
+          "id": "rotate",
+          "label": "Which credential should be rotated first?",
+          "options": [
+            {
+              "id": "svc",
+              "text": "The service account, because it signed in from the same external address"
+            },
+            {
+              "id": "first",
+              "text": "The first user, because the first failure was for that name"
+            },
+            {
+              "id": "short",
+              "text": "The user with the shortest name"
+            },
+            {
+              "id": "last",
+              "text": "The last user, because the last failure was for that name"
+            }
+          ]
+        }
+      ]
+    },
+    "answer": {
+      "accept": {
+        "find": [
+          "grep failed gateway.log",
+          "grep \"failed\" gateway.log",
+          "grep 'failed' gateway.log",
+          "grep failed ./gateway.log",
+          "grep -i failed gateway.log",
+          "grep -n failed gateway.log",
+          "cat gateway.log | grep failed",
+          "grep \"login failed\" gateway.log",
+          "grep 'login failed' gateway.log",
+          "grep -i \"login failed\" gateway.log",
+          "grep -n \"login failed\" gateway.log",
+          "cat gateway.log | grep \"login failed\"",
+          "grep \"login failed\" ./gateway.log"
+        ],
+        "act": [
+          "contain"
+        ],
+        "rotate": [
+          "svc"
+        ]
+      }
+    },
+    "explanation": "The failures come from one external address and end with a successful service sign-in, which points to a password attack that reached a service account. The right move is to lock the accounts, block the source and investigate, then rotate the service credential; ignoring the log, turning off logging or sharing it does nothing to stop the attack.",
+    "partExplanations": {
+      "find": "grep failed gateway.log prints only the lines that contain the word failed.",
+      "act": "Containment comes first: lock the accounts, block the source and investigate the successful sign-in.",
+      "rotate": "The service account is the one that signed in from the attacking address, so its credential is the priority."
+    },
+    "acronyms": [],
+    "searchTerm": "gateway log failed logins",
+    "status": "approved"
   }
 ]

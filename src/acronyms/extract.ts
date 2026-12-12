@@ -25,6 +25,8 @@ export const NOT_ACRONYMS: ReadonlySet<string> = new Set([
   'FAILURE',
   // Names, not acronyms: the MITRE Corporation, its ATT&CK knowledge base (read as ATT and CK), the WHOIS lookup and the LISTEN socket state in ss output.
   'MITRE', 'ATT', 'CK', 'WHOIS', 'LISTEN',
+  // Action words in real ufw output, as in "ALLOW IN" and "DENY IN" (IN is above).
+  'ALLOW', 'DENY',
   'TWO', 'THREE', 'FOUR', 'NO', 'YES',
 ]);
 

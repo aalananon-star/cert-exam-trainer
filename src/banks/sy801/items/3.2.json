@@ -1229,7 +1229,7 @@
     ],
     "difficulty": 2,
     "pbqWeight": 6,
-    "stem": "Put the steps of a zero trust access decision in the order they run.",
+    "stem": "Put the steps of a zero trust access decision in the order they run. Rule: identity is proved before the device is checked, and the policy decision is made after both.",
     "payload": {
       "steps": [
         {
@@ -1282,7 +1282,7 @@
     "status": "approved"
   },
   {
-    "id": "sy8-3-2-terminal-001",
+    "id": "sy8-3-2-terminal-002",
     "exam": "SY0-801",
     "source": "ours",
     "type": "pbq-terminal",
@@ -1291,101 +1291,78 @@
     ],
     "difficulty": 2,
     "pbqWeight": 3,
-    "stem": "A remote-access gateway log shows repeated sign-in failures. Review the log, then complete each step.",
+    "stem": "A new database host must take connections on port 5432 only from the application subnet, 10.20.0.0/24. Review its host firewall rules, then complete each step.",
     "payload": {
       "output": [
-        "$ tail -n 6 gateway.log",
-        "09:12:04 login failed user=asmith source=203.0.113.44 reason=bad password",
-        "09:12:09 login failed user=asmith source=203.0.113.44 reason=bad password",
-        "09:12:15 login failed user=rpatel source=203.0.113.44 reason=bad password",
-        "09:12:22 login failed user=jdiaz source=203.0.113.44 reason=bad password",
-        "09:12:31 login ok user=svc-backup source=203.0.113.44 method=password",
-        "09:12:31 session opened user=svc-backup tunnel=split"
+        "$ sudo ufw status numbered",
+        "Status: active",
+        "",
+        "     To                         Action      From",
+        "     --                         ------      ----",
+        "[ 1] 22/tcp                     ALLOW IN    10.0.5.0/24",
+        "[ 2] 5432/tcp                   ALLOW IN    Anywhere",
+        "[ 3] 8080/tcp                   DENY IN     Anywhere"
       ],
       "steps": [
         {
-          "id": "find",
-          "label": "Type a command that shows every failed login line in gateway.log"
-        },
-        {
-          "id": "act",
-          "label": "Choose the best next action",
+          "id": "broad",
+          "label": "Choose the rule that is too broad for this host",
           "options": [
             {
-              "id": "ignore",
-              "text": "Ignore the failures because the gateway encrypts every session"
+              "id": "r1",
+              "text": "Rule 1, port 22 from 10.0.5.0/24"
             },
             {
-              "id": "contain",
-              "text": "Lock the affected accounts, block the source and investigate the service sign-in"
+              "id": "r2",
+              "text": "Rule 2, port 5432 from anywhere"
             },
             {
-              "id": "quiet",
-              "text": "Turn off logging so the noise stops"
-            },
-            {
-              "id": "share",
-              "text": "Email the log to every user in the company"
+              "id": "r3",
+              "text": "Rule 3, deny port 8080 from anywhere"
             }
           ]
         },
         {
-          "id": "rotate",
-          "label": "Which credential should be rotated first?",
-          "options": [
-            {
-              "id": "svc",
-              "text": "The service account, because it signed in from the same external address"
-            },
-            {
-              "id": "first",
-              "text": "The first user, because the first failure was for that name"
-            },
-            {
-              "id": "short",
-              "text": "The user with the shortest name"
-            },
-            {
-              "id": "last",
-              "text": "The last user, because the last failure was for that name"
-            }
-          ]
+          "id": "remove",
+          "label": "Type a command that deletes the broad rule by its number"
+        },
+        {
+          "id": "allow",
+          "label": "Type a command that allows port 5432 over tcp only from 10.20.0.0/24"
         }
       ]
     },
     "answer": {
       "accept": {
-        "find": [
-          "grep failed gateway.log",
-          "grep \"failed\" gateway.log",
-          "grep 'failed' gateway.log",
-          "grep failed ./gateway.log",
-          "grep -i failed gateway.log",
-          "grep -n failed gateway.log",
-          "cat gateway.log | grep failed",
-          "grep \"login failed\" gateway.log",
-          "grep 'login failed' gateway.log",
-          "grep -i \"login failed\" gateway.log",
-          "grep -n \"login failed\" gateway.log",
-          "cat gateway.log | grep \"login failed\"",
-          "grep \"login failed\" ./gateway.log"
+        "broad": [
+          "r2"
         ],
-        "act": [
-          "contain"
+        "remove": [
+          "sudo ufw delete 2",
+          "ufw delete 2",
+          "sudo ufw --force delete 2",
+          "sudo ufw delete allow 5432/tcp",
+          "sudo ufw delete allow 5432"
         ],
-        "rotate": [
-          "svc"
+        "allow": [
+          "sudo ufw allow from 10.20.0.0/24 to any port 5432 proto tcp",
+          "sudo ufw allow proto tcp from 10.20.0.0/24 to any port 5432",
+          "sudo ufw allow from 10.20.0.0/24 to any port 5432",
+          "ufw allow from 10.20.0.0/24 to any port 5432 proto tcp",
+          "ufw allow from 10.20.0.0/24 to any port 5432"
         ]
       }
     },
-    "explanation": "The failures come from one external address and end with a successful service sign-in, which points to a password attack that reached a service account. The right move is to lock the accounts, block the source and investigate, then rotate the service credential; ignoring the log, turning off logging or sharing it does nothing to stop the attack.",
+    "explanation": "Rule 2 lets any address reach the database, which breaks least privilege and gives an attacker on any network a path to it. Deleting that rule and adding one that names only the application subnet leaves the port open to the one group that needs it. The SSH rule is already limited to the admin subnet, and the deny rule closes a port the host does not use.",
     "partExplanations": {
-      "find": "grep failed gateway.log prints only the lines that contain the word failed.",
-      "act": "Containment comes first: lock the accounts, block the source and investigate the successful sign-in.",
-      "rotate": "The service account is the one that signed in from the attacking address, so its credential is the priority."
+      "broad": "Only rule 2 is open to every source address, so it is the one to narrow.",
+      "remove": "Deleting rule 2 by its number removes the open path before the narrower rule goes in.",
+      "allow": "The new rule names the application subnet as the only source for port 5432."
     },
-    "acronyms": [],
-    "searchTerm": "gateway log failed logins",
+    "acronyms": [
+      "SSH"
+    ],
+    "searchTerm": "host firewall allow subnet only",
     "status": "approved"
   }
 ]

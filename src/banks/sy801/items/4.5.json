@@ -1152,7 +1152,7 @@
         },
         {
           "id": "approvers",
-          "label": "Number of active approver accounts",
+          "label": "Number of approver accounts that signed in within the last 90 days",
           "options": [
             {
               "id": "one",
@@ -1209,15 +1209,15 @@
     "answer": {
       "values": {
         "stale": "two",
-        "approvers": "three",
+        "approvers": "one",
         "action": "disable",
         "service": "service"
       }
     },
-    "explanation": "Two human accounts, t.okafor and j.park, have gone more than 90 days without a sign-in. Of the three approver accounts, a.reyes signed in 10 days ago and t.okafor 192 days ago, so two are active; j.park is the third and is stale. A stale approver account should be disabled after the owner confirms, and svc-report is a service account whose sign-in pattern follows the job, not a person.",
+    "explanation": "Two human accounts, t.okafor and j.park, have gone more than 90 days without a sign-in. Three accounts hold the approver role, but only a.reyes signed in within the last 90 days (10 days ago), so one approver account is active. A stale approver account should be disabled after the owner confirms, and svc-report is a service account whose sign-in pattern follows the job, not a person.",
     "partExplanations": {
       "stale": "t.okafor at 192 days and j.park at 272 days are both over 90; svc-report is a service account, so it is not counted.",
-      "approvers": "a.reyes, t.okafor and j.park all hold the approver role, so three accounts carry it.",
+      "approvers": "a.reyes, t.okafor and j.park hold the approver role, but t.okafor (192 days) and j.park (272 days) are over 90 days, so only a.reyes is active.",
       "action": "A stale privileged account is disabled, and the owner confirms before the role is removed.",
       "service": "A service account signs in when its job runs, so its date shows the job, not a person."
     },

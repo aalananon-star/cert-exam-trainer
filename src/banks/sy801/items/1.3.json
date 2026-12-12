@@ -76,7 +76,7 @@
         "b"
       ]
     },
-    "explanation": "A signature made with the sender's private key can be checked by anyone who holds the sender's public key, and it covers a hash of the file, so any later change breaks the check. Encrypting with the sender's own public key hides nothing from an attacker, signing needs the signer's own private key, and the sender does not hold the recipient's private key.",
+    "explanation": "A signature made with the sender's private key can be checked by anyone who holds the sender's public key, and it covers a hash of the file, so any later change breaks the check. Encrypting with the sender's own public key would lock the file against the recipient and prove nothing about who sent it, signing needs the signer's own private key, and the sender does not hold the recipient's private key.",
     "acronyms": [],
     "searchTerm": "digital signature sender private key",
     "status": "approved"
@@ -603,7 +603,7 @@
         "d"
       ]
     },
-    "explanation": "Record-level encryption uses a separate key for each record, which limits the damage when one key leaks. Volume and file encryption work at the storage layer, and database-level encryption normally covers the whole store under one arrangement.",
+    "explanation": "Record-level encryption uses a separate key for each record, which limits the damage when one key leaks. Volume-level and file-level encryption protect a whole volume or a whole file under one key, and database-level encryption protects the store or selected columns under the database keys, not a key for each record.",
     "acronyms": [],
     "searchTerm": "record level encryption per record key",
     "status": "approved"

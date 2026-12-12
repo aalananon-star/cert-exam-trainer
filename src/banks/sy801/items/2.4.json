@@ -1368,7 +1368,19 @@
           "systemctl disable telnet.socket",
           "sudo systemctl disable --now telnet.socket",
           "sudo systemctl stop telnet.socket",
-          "sudo systemctl disable telnet.socket"
+          "sudo systemctl disable telnet.socket",
+          "systemctl disable --now telnet.service",
+          "systemctl --now disable telnetd",
+          "systemctl disable telnetd --now",
+          "systemctl mask --now telnetd",
+          "systemctl mask --now telnet.socket",
+          "sudo systemctl disable --now telnet.service",
+          "sudo systemctl --now disable telnetd",
+          "sudo systemctl mask --now telnetd",
+          "sudo systemctl mask --now telnet.socket",
+          "sudo systemctl stop telnetd && sudo systemctl disable telnetd",
+          "systemctl stop telnetd && systemctl disable telnetd",
+          "sudo systemctl stop telnet.socket && sudo systemctl disable telnet.socket"
         ],
         "block": [
           "o2"

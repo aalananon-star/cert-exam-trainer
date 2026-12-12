@@ -15,7 +15,8 @@ describeShippedBank(sy801Meta, sy801Items, { extraText: [...lessons.map(lessonTe
 describeBankTargets(sy801Meta, sy801Items);
 
 // The plan's quota: 30 items for each objective, and 32 for the three domain 1 objectives, which the
-// weighted minimum in describeBankTargets needs at 27 MCQ and 5 PBQ each. The bank totals 816 items.
+// weighted minimum in describeBankTargets needs at 27 MCQ and 5 PBQ each. The bank totals 817 items: the 816 shipped,
+// plus one terminal PBQ for 3.2 that replaced the log-analysis terminal moved to 2.5 (sy8-3-2-terminal-001 became sy8-2-5-terminal-001).
 describe('SY0-801 plan targets (approved items only)', () => {
   const approved = sy801Items.filter((q) => q.status === 'approved');
   const own = (id: string) => approved.filter((q) => q.objectiveIds[0] === id);
@@ -28,8 +29,8 @@ describe('SY0-801 plan targets (approved items only)', () => {
     expect(short).toEqual([]);
   });
 
-  it('has 816 approved items in total', () => {
-    expect(approved).toHaveLength(816);
+  it('has 817 approved items in total', () => {
+    expect(approved).toHaveLength(817);
   });
 
   it('insists on approved status, so no item stops at draft', () => {

@@ -1287,7 +1287,7 @@
         "02:00:02 INFO  rec 1041 overdue 412 days",
         "02:00:02 INFO  rec 1088 overdue 402 days hold",
         "02:00:02 INFO  rec 1102 overdue 390 days hold",
-        "02:00:03 WARN  job stopped: hold check not confirmed"
+        "02:00:03 WARN  job stopped: legal check not confirmed"
       ],
       "steps": [
         {
@@ -1331,14 +1331,21 @@
           "grep hold ./retention.log",
           "grep -n hold retention.log",
           "grep -i hold retention.log",
-          "cat retention.log | grep hold"
+          "cat retention.log | grep hold",
+          "grep -n \"hold\" retention.log",
+          "grep -ni hold retention.log",
+          "grep hold < retention.log"
         ],
         "count": [
           "grep -c hold retention.log",
           "grep -c \"hold\" retention.log",
           "grep -c 'hold' retention.log",
           "grep -c hold ./retention.log",
-          "cat retention.log | grep -c hold"
+          "cat retention.log | grep -c hold",
+          "grep hold retention.log | wc -l",
+          "grep -ci hold retention.log",
+          "grep -ic hold retention.log",
+          "grep -c hold < retention.log"
         ],
         "action": [
           "skip"
