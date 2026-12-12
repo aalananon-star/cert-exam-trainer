@@ -116,19 +116,19 @@
     "type": "mcq-single",
     "objectiveIds": ["1.1"],
     "difficulty": 2,
-    "stem": "A 64-gigabyte USB drive must carry files larger than 4 gigabytes and be read and written on both Windows 11 and macOS computers. Which file system should the drive use?",
+    "stem": "A shared USB drive is formatted with exFAT. A technician wants to give each Windows account different access rights to the folders on it, but the folder properties show no Security tab. Why?",
     "payload": {
       "options": [
-        { "id": "a", "text": "exFAT" },
-        { "id": "b", "text": "NTFS" },
-        { "id": "c", "text": "APFS" },
-        { "id": "d", "text": "ext4" }
+        { "id": "a", "text": "exFAT does not store file permissions" },
+        { "id": "b", "text": "Removable drives are too small to hold permission lists" },
+        { "id": "c", "text": "BitLocker has not been turned on for the drive" },
+        { "id": "d", "text": "Windows sets permissions on the system volume only" }
       ]
     },
     "answer": { "correct": ["a"] },
-    "explanation": "exFAT holds files larger than 4 gigabytes and both Windows and macOS read and write it without extra software. NTFS is read-only on macOS by default, APFS is an Apple format that Windows cannot read, and ext4 is a Linux format that Windows also cannot read.",
-    "acronyms": ["USB", "exFAT", "NTFS", "APFS"],
-    "searchTerm": "exfat windows macos large files",
+    "explanation": "exFAT keeps no access control list for files or folders, so Windows has nothing to show on a Security tab. Per-account permissions need a file system such as NTFS. The size of the drive does not matter, BitLocker encrypts a drive but adds no folder permissions, and NTFS data volumes take permissions as well as the system volume.",
+    "acronyms": ["USB", "exFAT", "NTFS"],
+    "searchTerm": "exfat no permissions security tab",
     "status": "approved"
   },
   {
@@ -405,26 +405,11 @@
     "stem": "A support lead reviews the operating system (OS) update status of older Chrome OS laptops, Android phones and iPads. Which TWO statements about update limitations are true?",
     "payload": {
       "options": [
-        {
-          "id": "a",
-          "text": "A maker can end new releases for an older model while its newer models keep receiving them"
-        },
-        {
-          "id": "b",
-          "text": "A Chrome OS laptop stops receiving updates on a date the maker sets for that model"
-        },
-        {
-          "id": "c",
-          "text": "Every Android phone receives each new release on the same day, whatever its maker or carrier"
-        },
-        {
-          "id": "d",
-          "text": "An older iPad can be made to accept the newest iPadOS release by adding storage"
-        },
-        {
-          "id": "e",
-          "text": "Turning on automatic updates in settings makes a retired model receive new releases"
-        }
+        { "id": "a", "text": "A maker can end new releases for an older model while its newer models keep receiving them" },
+        { "id": "b", "text": "A Chrome OS laptop stops receiving updates on a date the maker sets for that model" },
+        { "id": "c", "text": "Every Android phone receives each new release on the same day, whatever its maker or carrier" },
+        { "id": "d", "text": "An older iPad can be made to accept the newest iPadOS release by adding storage" },
+        { "id": "e", "text": "Turning on automatic updates in settings makes a retired model receive new releases" }
       ]
     },
     "answer": { "correct": ["a", "b"] },
@@ -440,20 +425,20 @@
     "type": "mcq-multi",
     "objectiveIds": ["1.1"],
     "difficulty": 2,
-    "stem": "A user must carry a 20-gigabyte backup file on a USB drive between a Windows 11 computer and a Mac. Which TWO statements are true?",
+    "stem": "A user is moving from a Windows 11 computer to a Mac and asks what may not carry over. Which TWO statements are true?",
     "payload": {
       "options": [
-        { "id": "a", "text": "A FAT32 volume cannot hold a file that large" },
-        { "id": "b", "text": "An APFS volume opens on Windows without extra software" },
-        { "id": "c", "text": "An exFAT volume holds the file and both systems read and write it" },
-        { "id": "d", "text": "A large file must be split on every file system" },
-        { "id": "e", "text": "An NTFS volume gives the Mac full write access" }
+        { "id": "a", "text": "A program built only for Windows does not run natively on macOS" },
+        { "id": "b", "text": "Every Windows device driver also installs on macOS" },
+        { "id": "c", "text": "An older printer may have no driver from its maker for macOS" },
+        { "id": "d", "text": "A Windows license key also activates the macOS edition of any program" },
+        { "id": "e", "text": "macOS cannot open a picture file that was saved on a Windows computer" }
       ]
     },
     "answer": { "correct": ["a", "c"] },
-    "explanation": "FAT32 stops at 4 gigabytes for one file, so a 20-gigabyte file does not fit on it. exFAT has no such limit and both systems read and write it. APFS is not read by Windows, a large file needs no split on a current file system, and macOS reads NTFS but cannot write to it without extra software.",
-    "acronyms": ["USB", "FAT32", "APFS", "exFAT", "NTFS"],
-    "searchTerm": "large backup file windows mac",
+    "explanation": "Applications and drivers are built for one operating system. A Windows program needs a macOS version or extra software such as a virtual machine, and a printer works only if its maker or Apple supplies a driver for macOS. Windows drivers do not install on macOS, a license key covers only what the seller says it covers, and common picture formats open on both systems.",
+    "acronyms": [],
+    "searchTerm": "windows to mac compatibility drivers applications",
     "status": "approved"
   },
   {
