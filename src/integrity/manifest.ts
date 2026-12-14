@@ -7,7 +7,7 @@ export const HASHES_FILE = 'content-hashes.json';
 export const HASHES_URL = `https://raw.githubusercontent.com/aalananon-star/cert-exam-trainer/${HASHES_BRANCH}/${HASHES_FILE}`;
 
 const hash = z.string().regex(/^[0-9a-f]{64}$/);
-const hashes = z.record(hash);
+const hashes = z.record(z.string(), hash);
 const releaseInfo = { id: hash, date: z.string().min(1), commit: z.string().min(1), appVersion: z.string().min(1) };
 
 export const manifestSchema = z
@@ -15,7 +15,7 @@ export const manifestSchema = z
     format: z.literal(1),
     algorithm: z.literal('SHA-512/256'),
     /** The newest release, with a hash for every item. */
-    current: z.object({ ...releaseInfo, exams: z.record(z.object({ hash, meta: hash, questions: hashes, lessons: hashes })) }),
+    current: z.object({ ...releaseInfo, exams: z.record(z.string(), z.object({ hash, meta: hash, questions: hashes, lessons: hashes })) }),
     /** Earlier releases, newest first, with exam hashes only. */
     history: z.array(z.object({ ...releaseInfo, exams: hashes })),
   })

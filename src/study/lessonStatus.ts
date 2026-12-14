@@ -7,7 +7,7 @@ export type LessonState = 'not-started' | 'in-progress' | 'done';
 export const DONE_THRESHOLD = 0.8;
 
 /** Per lesson: the best check score so far (0..1), or null once opened but never checked. */
-const statusSchema = z.record(z.object({ best: z.number().min(0).max(1).nullable() }).strict());
+const statusSchema = z.record(z.string(), z.object({ best: z.number().min(0).max(1).nullable() }).strict());
 export type LessonStatus = z.infer<typeof statusSchema>;
 
 const key = (exam: string) => `lessonStatus:${exam}`;

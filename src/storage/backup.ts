@@ -33,7 +33,7 @@ const fileSchema = z.object({
   version: z.literal(1),
   exportedAt: z.string(),
   userQuestions: z.array(z.unknown()),
-  settings: z.record(z.unknown()),
+  settings: z.record(z.string(), z.unknown()),
   results: z.array(examResultSchema),
   srs: z.array(srsRecordSchema),
 });

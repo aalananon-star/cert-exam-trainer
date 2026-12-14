@@ -27,7 +27,7 @@ const base = {
   difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   stem: z.string().min(1),
   explanation: z.string(),
-  partExplanations: z.record(z.string()).optional(),
+  partExplanations: z.record(z.string(), z.string()).optional(),
   searchTerm: z.string().refine(isValidSearchTerm, 'search term: 2 to 6 words, at most 50 characters, letters, digits, spaces, hyphens, periods').optional(),
   acronyms: z.array(z.string()),
   status: z.enum(['draft', 'reviewed', 'approved']),
@@ -40,7 +40,7 @@ const mcqAnswer = z.object({ correct: z.array(z.string().min(1)).min(1) });
 
 const mcqFields = {
   ...base,
-  pbqWeight: z.undefined({ invalid_type_error: 'pbqWeight is only allowed on pbq-* types' }),
+  pbqWeight: z.never({ error: 'pbqWeight is only allowed on pbq-* types' }).optional(),
   payload: mcqPayload,
   answer: mcqAnswer,
 };
@@ -51,7 +51,7 @@ const questionUnion = z.discriminatedUnion('type', [
   z.object({
     ...base,
     type: z.literal('numeric'),
-    pbqWeight: z.undefined({ invalid_type_error: 'pbqWeight is only allowed on pbq-* types' }),
+    pbqWeight: z.never({ error: 'pbqWeight is only allowed on pbq-* types' }).optional(),
     payload: z.object({ prefix: z.string().min(1).max(4).optional(), suffix: z.string().min(1).max(8).optional() }).strict(),
     answer: z.object({ value: z.number().finite(), tolerance: z.number().finite().min(0) }).strict(),
   }).strict(),

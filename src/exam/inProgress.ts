@@ -26,7 +26,7 @@ export type MockAnswers = Pick<MockInProgress, 'startedAt' | 'savedAt' | 'respon
 
 const isoDate = z.string().refine((s) => !Number.isNaN(Date.parse(s)), 'not a date');
 const order = z.array(z.string());
-const responsesSchema = z.record(z.union([z.array(z.string()), z.record(z.string())]));
+const responsesSchema = z.record(z.string(), z.union([z.array(z.string()), z.record(z.string(), z.string())]));
 const answersSchema = z.object({ startedAt: isoDate, savedAt: isoDate, responses: responsesSchema, flagged: z.array(z.string()) });
 const schema = z.object({
   exam: z.object({
@@ -37,7 +37,7 @@ const schema = z.object({
         question: questionSchema,
         optionOrder: order.optional(),
         elementOrder: order.optional(),
-        partOrders: z.record(order).optional(),
+        partOrders: z.record(z.string(), order).optional(),
       }),
     ),
     mcqCount: z.number(),

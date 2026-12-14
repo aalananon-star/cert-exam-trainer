@@ -5,7 +5,7 @@ import type { Question } from './types';
 export type PartMap = Record<string, string>;
 
 const item = z.object({ id: z.string().min(1), text: z.string().min(1) });
-const partMap = z.record(z.string().min(1));
+const partMap = z.record(z.string(), z.string().min(1));
 
 const coord = z.number().finite();
 const node = z.object({ id: z.string().min(1), x: coord, y: coord, w: z.number().positive(), h: z.number().positive(), text: z.string().optional() });
@@ -39,7 +39,7 @@ export const pbqSchemas = {
       output: z.array(z.string()).min(1),
       steps: z.array(z.object({ id: z.string().min(1), label: z.string().min(1), options: z.array(item).min(2).optional() })).min(1),
     }),
-    answer: z.object({ accept: z.record(z.array(z.string().trim().min(1)).min(1)) }),
+    answer: z.object({ accept: z.record(z.string(), z.array(z.string().trim().min(1)).min(1)) }),
   },
   'pbq-data': {
     payload: z.object({
@@ -288,7 +288,7 @@ export function pbqIssues(type: PbqTemplate, payload: unknown, answer: unknown):
   const out: Issue[] = [];
   for (const [key, schema, value] of [['payload', s.payload, payload], ['answer', s.answer, answer]] as const) {
     const r = schema.safeParse(value);
-    if (!r.success) r.error.issues.forEach((i) => out.push({ path: [key, ...i.path], message: i.message }));
+    if (!r.success) r.error.issues.forEach((i) => out.push({ path: [key, ...i.path.map((p) => (typeof p === 'symbol' ? String(p) : p))], message: i.message }));
   }
   if (out.length) return out;
 
