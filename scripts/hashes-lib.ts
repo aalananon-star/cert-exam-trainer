@@ -48,7 +48,7 @@ export function readPublished(cwd: string, remote: string, run: Run = defaultRun
   } catch (e) {
     // Exit code 2 is git's "no such ref"; anything else is a failure to ask.
     if ((e as { status?: number }).status === 2) return null;
-    throw new Error(`Could not read the published hashes from ${remote}. Check the connection and try again`);
+    throw new Error(`Could not read the published hashes from ${remote}. Check the connection and try again`, { cause: e });
   }
   const ref = `refs/remotes/${remote}/${HASHES_BRANCH}`;
   run('git', ['fetch', '-q', remote, `${HASHES_BRANCH}:${ref}`], cwd);

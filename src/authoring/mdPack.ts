@@ -221,7 +221,7 @@ export function parseMarkdown(md: string, opts: MdOptions): MdResult {
       try {
         pbq = JSON.parse(fence) as Record<string, unknown>;
       } catch (e) {
-        throw new Error(`Question ${n}: pbq block is not valid JSON (${(e as Error).message})`);
+        throw new Error(`Question ${n}: pbq block is not valid JSON (${(e as Error).message})`, { cause: e });
       }
       q = {
         pbqWeight: 2,

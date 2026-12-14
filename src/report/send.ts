@@ -41,7 +41,7 @@ export async function sendReport(url: string, req: ReportRequest, fetchFn: typeo
   }
   if (res.status >= 500) return { kind: 'down' };
 
-  let body: unknown = null;
+  let body: unknown;
   try {
     body = await res.json();
   } catch {

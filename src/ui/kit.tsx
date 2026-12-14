@@ -37,7 +37,6 @@ export function useLoad<T>(load: () => Promise<T>, deps: DependencyList): [T | n
       if (showLoading) setData(undefined);
       return load().then((d) => void (live.current && setData(d)), () => void (live.current && setData(null)));
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     deps,
   );
   useEffect(() => {
@@ -76,7 +75,7 @@ export function useCountdown(deadline: number | undefined, now: () => number, on
 }
 
 /** A ref plus a request to focus it after the next render (for buttons that replace themselves). */
-export function useFocusLater<T extends HTMLElement>(): [React.RefObject<T>, () => void] {
+export function useFocusLater<T extends HTMLElement>(): [React.RefObject<T | null>, () => void] {
   const ref = useRef<T>(null);
   const [want, setWant] = useState(false);
   useEffect(() => {

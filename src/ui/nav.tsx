@@ -134,7 +134,7 @@ export function NavBar({ label, backLabel, onBack, onHome }: { label: string; ba
 }
 
 /** True while the page, not counting `exclude`, is taller than the window. */
-export function useTallPage(exclude: RefObject<HTMLElement>): boolean {
+export function useTallPage(exclude: RefObject<HTMLElement | null>): boolean {
   const [tall, setTall] = useState(false);
   useEffect(() => {
     const check = () => {

@@ -64,5 +64,8 @@ export default defineConfig(({ command }) => ({
     include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts', 'relay/src/**/*.test.ts'],
     passWithNoTests: true,
     env: { VITE_BANK: 'fixture' },
+    // Git and build-reading tests wait on the machine when every jsdom file runs at once.
+    testTimeout: 20_000,
+    hookTimeout: 30_000,
   },
 }));

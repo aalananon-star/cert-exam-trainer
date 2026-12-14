@@ -76,7 +76,7 @@ interface Pending {
  * Cloudflare shows a challenge the learner has to complete.
  */
 export function useTurnstile(siteKey: string): {
-  boxRef: RefObject<HTMLDivElement>;
+  boxRef: RefObject<HTMLDivElement | null>;
   getToken(): Promise<string>;
   needsAction: boolean;
 } {

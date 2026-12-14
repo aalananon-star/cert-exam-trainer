@@ -123,7 +123,7 @@ async function handleAllowed(
   form.set('secret', env.TURNSTILE_SECRET);
   form.set('response', report.turnstileToken);
   if (ip !== 'unknown') form.set('remoteip', ip);
-  let verified = false;
+  let verified: boolean;
   try {
     const v = await fetchFn(VERIFY_URL, { method: 'POST', body: form });
     verified = v.ok && ((await v.json()) as { success?: boolean }).success === true;

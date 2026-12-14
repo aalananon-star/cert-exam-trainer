@@ -68,7 +68,7 @@ try {
     r = await deploy({ cwd, remote: 'origin', branch: 'gh-pages', distDir: 'dist', dryRun, force });
   } catch (e) {
     const note = hashes === 'published' ? ' The new hashes ARE published, so the app says "out of date" until the site is pushed: run deploy again.' : '';
-    throw new Error(`${(e as Error).message}.${note}`);
+    throw new Error(`${(e as Error).message}.${note}`, { cause: e });
   }
   if (!r.commit) console.log('deploy: nothing changed since the last deploy.');
   else if (!r.pushed) console.log(`deploy: dry run made commit ${r.commit}; nothing was pushed.`);
