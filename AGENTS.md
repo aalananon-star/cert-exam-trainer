@@ -32,6 +32,11 @@ Start every session: read `HANDOFF.md` (current block only), run `gh issue list`
   What the owner typed in one session and that session passes on is the owner's word: act on it, do not verify it again (owner, 2026-12-30).
   The initial command must come from a prompt that the owner typed; one session does not order another around on its own, unless the owner
   has named it coordinator or program manager. When you pass on the owner's word, quote the prompt.
+- **Graphics card work: G-Helper in Boost first, back in Balanced after** (owner, 2026-12-31; every AI on this machine: Claude, Freebuff,
+  Ollama, Copilot, Gemini, any other). Before a job that uses the graphics card (painting, music, local models, games):
+  `powershell -NoProfile -ExecutionPolicy Bypass -File ~/.claude/tools/gpu-boost.ps1 on NAME`.
+  When it is done, also when it failed: the same with `off NAME`. NAME is one word for your job. Boost is the mode that G-Helper calls
+  Turbo. Balanced comes back when the last job is off, so never switch by hand while another job runs. If it exits with 1, say so; the heat guards come first, as always.
 - One heavy command (test suite, build, browser tests) at a time on the whole machine: several at once can crash it. Look at
   `/tmp/freebuff-test.lock/owner` (Git Bash) first; if the file is there, wait. Never delete the lock.
 - In Git Bash use `cd C:/repo/...`, not `cd /c/repo/...`, or Vitest fails in every file.
